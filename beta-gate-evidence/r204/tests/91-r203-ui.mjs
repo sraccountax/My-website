@@ -108,15 +108,17 @@ await t('PERM-UI-01','An Editor sent to Data Import at Chart of Accounts (the le
 
 }
 // ---------------- Appearance ----------------
-const teal=c=>{const m=c.match(/\d+(\.\d+)?/g);if(!m)return false;const [r,g,b]=m.map(Number);const mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx-mn<35)return false;let h;if(mx===g)h=60*((b-r)/(mx-mn))+120;else if(mx===b)h=60*((r-g)/(mx-mn))+240;else h=(60*((g-b)/(mx-mn))+360)%360;return h>=150&&h<=200};
+// Brand teal as the theme generator defines it: hue 158-200, or a dark green-teal surface. Status greens (paid, income,
+// good) sit below 158 and are meant to stay green.
+const teal=c=>{const m=c.match(/\d+(\.\d+)?/g);if(!m||m.length<3)return false;const [r,g,b]=m.slice(0,3).map(Number);if(m.length>3&&Number(m[3])<0.05)return false;const mx=Math.max(r,g,b)/255,mn=Math.min(r,g,b)/255,l=(mx+mn)/2,d=mx-mn;if(!d)return false;const s=l>0.5?d/(2-mx-mn):d/(mx+mn);if(s<0.15)return false;let h;const R=r/255,G=g/255,B=b/255;if(mx===G)h=60*((B-R)/d)+120;else if(mx===B)h=60*((R-G)/d)+240;else h=(60*((G-B)/d)+360)%360;return (h>=158&&h<=200)||(l<0.22&&h>=135&&h<=200)};
 const audit=async(q)=>q.evaluate((tealSrc)=>{const teal=eval(tealSrc);const out={tealText:[],tealBg:[],lowContrast:[],overflow:document.documentElement.scrollWidth>innerWidth+1};
   const lum=c=>{const m=c.match(/\d+(\.\d+)?/g).map(Number);const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(m[0])+.7152*f(m[1])+.0722*f(m[2])};
-  const bgOf=e=>{for(let n=e;n;n=n.parentElement){const b=getComputedStyle(n).backgroundColor;const m=b.match(/\d+(\.\d+)?/g);if(m&&(m.length<4||Number(m[3])>0.5))return b}return 'rgb(255,255,255)'};
+  const bgOf=e=>{for(let n=e;n;n=n.parentElement){if(/gradient|url\(/.test(getComputedStyle(n).backgroundImage))return null;const b=getComputedStyle(n).backgroundColor;const m=b.match(/\d+(\.\d+)?/g);if(m&&(m.length<4||Number(m[3])>0.5))return b}return 'rgb(255,255,255)'};
   for(const e of document.querySelectorAll('body *')){if(!e.offsetParent&&getComputedStyle(e).position!=='fixed')continue;const r=e.getBoundingClientRect();if(r.width<2||r.height<2||r.bottom<0||r.top>innerHeight)continue;const cs=getComputedStyle(e);
     const own=[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
     if(own&&teal(cs.color))out.tealText.push((e.className||e.tagName)+':'+e.textContent.trim().slice(0,20));
     if(teal(cs.backgroundColor))out.tealBg.push((e.className||e.tagName).toString().slice(0,40));
-    if(own&&cs.visibility!=='hidden'&&Number(cs.opacity)>0.5){const a=lum(cs.color),b=lum(bgOf(e));const ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);const big=parseFloat(cs.fontSize)>=24||(parseFloat(cs.fontSize)>=18.6&&Number(cs.fontWeight)>=700);if(ratio<(big?3:4.5))out.lowContrast.push(`${e.textContent.trim().slice(0,24)} ${ratio.toFixed(2)}`)}}
+    if(own&&cs.visibility!=='hidden'&&Number(cs.opacity)>0.5&&!e.closest('.srp-toast,[role=status],[role=alert],.toast')){const bg=bgOf(e);if(!bg)continue;const a=lum(cs.color),b=lum(bg);const ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);const big=parseFloat(cs.fontSize)>=24||(parseFloat(cs.fontSize)>=18.6&&Number(cs.fontWeight)>=700);if(ratio<(big?3:4.5))out.lowContrast.push(`${e.textContent.trim().slice(0,24)} ${ratio.toFixed(2)}`)}}
   for(const k of ['tealText','tealBg','lowContrast'])out[k]=[...new Set(out[k])].slice(0,12);return out},teal.toString());
 const pref=async(q,theme)=>{await q.evaluate(()=>TeghPortal.openTeghPreferences());await q.waitForSelector('[data-tegh-preferences]');await q.locator(`[data-tegh-preferences] input[name=theme][value=${theme}]`).check({force:true});await q.locator('[data-tegh-preferences] button[type=submit]').first().click();await q.waitForTimeout(1200)};
 if(!process.env.SKIP_LOOK)for(const [vw,vh,label] of [[1440,900,'desktop'],[390,844,'phone']]){

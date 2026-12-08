@@ -1,0 +1,51 @@
+[
+ {
+  "id": "PERM-01",
+  "area": "R203-API",
+  "title": "Server refuses import types a role lacks: Viewer cannot validate customers; Editor cannot validate Chart of Accounts or Opening Balances (company.settings); Editor can validate customers",
+  "status": "PASS",
+  "evidence": "{\"viewerCustomers\":403,\"editorCoa\":403,\"editorOpening\":403,\"editorCustomers\":200}"
+ },
+ {
+  "id": "PERM-02",
+  "area": "R203-API",
+  "title": "A preview cannot be committed by another person, from another company, or after the role loses the permission",
+  "status": "PASS",
+  "evidence": "{\"byEditor\":404,\"otherCompany\":404,\"afterDowngrade\":403,\"cancel\":200}"
+ },
+ {
+  "id": "DUP-01",
+  "area": "R203-API",
+  "title": "Retrying one commit (two identical requests at once) posts once: one 201, one 409; one customer created",
+  "status": "PASS",
+  "evidence": "{\"statuses\":[201,409],\"customers\":\"1\"}"
+ },
+ {
+  "id": "DUP-02",
+  "area": "R203-API",
+  "title": "The same customer file validated twice and both previews committed one after the other: the second commit creates nothing",
+  "status": "PASS",
+  "evidence": "{\"c1\":201,\"c2\":422,\"customers\":\"1\"}"
+ },
+ {
+  "id": "DUP-03",
+  "area": "R203-API",
+  "title": "The same customer file validated twice and both previews committed at the same moment (double-click across two tabs): one customer",
+  "status": "PASS",
+  "evidence": "{\"c1\":201,\"c2\":422,\"customers\":\"1\"}"
+ },
+ {
+  "id": "DUP-04",
+  "area": "R203-API",
+  "title": "The same opening-balance file validated twice and both previews committed at once: one journal, the other refused cleanly (409, not 500)",
+  "status": "PASS",
+  "evidence": "{\"c1\":409,\"c2\":201,\"c2code\":\"opening_balance_duplicate\",\"journals\":\"1\"}"
+ },
+ {
+  "id": "DUP-05",
+  "area": "R203-API",
+  "title": "The same customer-invoice file validated twice and both committed at once: one invoice",
+  "status": "PASS",
+  "evidence": "{\"c1\":201,\"c2\":422,\"c2body\":\"{\\\"error\\\":\\\"Choose between 1 and 5,000 eligible records.\\\",\\\"code\\\":\\\"import_selection_required\\\"}\",\"invoices\":\"1\",\"p1ready\":{\"rowsRead\":1,\"ready\":1,\"warnings\":0,\"errors\":0,\"duplicates\":0,\"booksStartDate\":\"2026-01-01\",\"originalTotalCents\":0,\"previouslyPaidCents\":0,\"outstandingTotalCents\":0,\"openingDocuments\":0,\"regularDrafts\":1,\"recordsRead\":1,\"readyRecords\":1}}"
+ }
+]
