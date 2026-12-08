@@ -1,0 +1,26 @@
+
+/* R203b: tokens the generated layer below uses, and fixes it cannot derive from colours alone. */
+html[data-tegh-design] { --rail-ink: #e9e4dd; --field-edge: #8a8178; --navy: var(--rail); --tegh-forest: var(--rail); --tegh-emerald: var(--copper); }
+html[data-tegh-design][data-tegh-theme="dark"] { --rail-ink: #e9e4dd; --field-edge: #7d7f82; }
+/* Form fields: a visible boundary (3:1 or more against the field and the page), WCAG 1.4.11. */
+html[data-tegh-design] body :is(.sr-gate-panel, .srp-page-body, .srp-form, [data-tegh-preferences]) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]), select, textarea) { border-color: var(--field-edge) !important; }
+/* Data Import drop zone: a near-white panel with light text in the dark theme (also in R201). */
+html[data-tegh-design][data-tegh-theme="dark"] body .srp-import-dropzone { background: var(--inset) !important; border-color: var(--field-edge) !important; color: var(--graphite) !important; }
+html[data-tegh-design][data-tegh-theme="dark"] body .srp-import-dropzone :is(strong, span, small, em) { color: var(--secondary-ink) !important; }
+html[data-tegh-design][data-tegh-theme="dark"] body .srp-import-dropzone strong { color: var(--graphite) !important; }
+html[data-tegh-design] body .srp-import-dropzone.drag { border-color: var(--copper) !important; background: var(--inset) !important; }
+/* Sidebar text and icons sit on the graphite rail in both themes. */
+html[data-tegh-design] body .sidebar { color: var(--rail-ink) !important; }
+
+/* The active navigation item is copper in both themes; its label and icon use the text colour made for copper. */
+html[data-tegh-design] body :is(.sidebar, #r19-mobile-nav, .tegh-top-menubar) :is(.active, [aria-current="page"]),
+html[data-tegh-design] body :is(.sidebar, #r19-mobile-nav, .tegh-top-menubar) :is(.active, [aria-current="page"]) * { color: var(--on-copper) !important; }
+
+/* Carbon Dark: the phone bottom bar was a white strip in the dark theme (also in R201). */
+html[data-tegh-design][data-tegh-theme="dark"] body #r19-mobile-nav { background: var(--card) !important; border-color: var(--edge) !important; box-shadow: none !important; }
+html[data-tegh-design][data-tegh-theme="dark"] body #r19-mobile-nav :is(button, summary, a) { color: var(--secondary-ink) !important; }
+html[data-tegh-design][data-tegh-theme="dark"] body #r19-mobile-nav :is(button[aria-current="page"], [aria-current="page"]) { color: var(--copper) !important; background: transparent !important; }
+html[data-tegh-design][data-tegh-theme="dark"] body #r19-mobile-nav [aria-current="page"] * { color: var(--copper) !important; }
+
+/* Carbon Dark: two dashboard controls kept a mint label. */
+html[data-tegh-design][data-tegh-theme="dark"] body :is(.r17-dashboard-profit label, .r17-dashboard-actions [data-edit-quick-actions]) { color: var(--copper) !important; }
