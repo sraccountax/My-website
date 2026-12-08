@@ -1,0 +1,56 @@
+theme dark
+{
+ "dashboard": [
+  "r22-sr-only|Posted monthly figur|1.05|rgb(28, 29, 30)|23,24,25"
+ ],
+ "je": [
+  "srp-required-marker|•|3.00|rgb(194, 65, 12)|35,36,37"
+ ],
+ "bank": [
+  "srp-required-marker|•|3.00|rgb(194, 65, 12)|35,36,37"
+ ],
+ "custinv": [
+  "srp-required-marker|•|3.43|rgb(194, 65, 12)|23,24,25"
+ ],
+ "register": [],
+ "payments": [
+  "srp-required-marker|•|3.00|rgb(194, 65, 12)|35,36,37"
+ ],
+ "vendinv": [
+  "srp-required-marker|•|3.43|rgb(194, 65, 12)|23,24,25"
+ ],
+ "customers": [],
+ "users": [
+  "srp-required-marker|•|3.00|rgb(194, 65, 12)|35,36,37"
+ ],
+ "import": [],
+ "taxcodes": [
+  "srp-required-marker|•|3.00|rgb(194, 65, 12)|35,36,37"
+ ],
+ "reports": [
+  "r27-sr-only|Search reports|1.92|rgb(68, 83, 78)|35,36,37",
+  "r27-sr-only|Report category|1.92|rgb(68, 83, 78)|35,36,37"
+ ],
+ "tb": [
+  "srp-required-marker|•|3.00|rgb(194, 65, 12)|35,36,37"
+ ],
+ "monthend": [
+  "tegh-health-error|Confirmation status |1.80|rgb(189, 184, 178)|255,242,240",
+  "B|Confirmation status |1.80|rgb(189, 184, 178)|255,242,240"
+ ],
+ "manualj": [
+  "srp-required-marker|•|3.00|rgb(194, 65, 12)|35,36,37"
+ ],
+ "company": [
+  "srp-required-marker|•|3.00|rgb(194, 65, 12)|35,36,37"
+ ],
+ "prefs": [],
+ "guided": [
+  "I|↥|1.05|rgb(241, 238, 234)|237,246,241"
+ ],
+ "command": [],
+ "payroll": [],
+ "account": [
+  "srp-required-marker|•|3.00|rgb(194, 65, 12)|35,36,37"
+ ]
+}

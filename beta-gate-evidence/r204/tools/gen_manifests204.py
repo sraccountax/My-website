@@ -18,8 +18,8 @@ for name in ['RELEASE-MANIFEST.json','PACKAGE-MANIFEST.json','tegh-build.json']:
             out['r203CacheToken']=d.get('cacheToken')
         out[k]=v
     out['release']='R204';out['package']=PKG;out['packageFile']=PKG+'.zip';out['cacheToken']=TOKEN;out['generatedAt']=now
-    out['revision']='R204 corrected R203 (audit): strict CSV reading for every import, Graphite and Copper / Carbon Dark applied across the signed-in app, field borders and the dark import drop zone. '+str(d['revision'])
-    out['testStatus']=('R204: R203 audit probes and the full gate on this exact ZIP on the local HTTPS gate host; see R204-CHANGES.md and the audit report. '
+    out['revision']='R204 corrected R203 (audit): strict CSV reading for every import, Graphite and Copper / Carbon Dark applied across the signed-in app, field borders and the dark import drop zone, and Carbon Dark contrast on copper fills. '+str(d['revision'])
+    out['testStatus']=('R204: R203 audit probes and the full gate on the local HTTPS gate host (full gate on R204 before the F-08 contrast fix; theme-affected suites and a 4-look contrast scan after it); see R204-CHANGES.md and the audit report. '
                        'IONOS/host acceptance still open. Previous: '+str(d['testStatus']))
     out['fileManifest']['entries']=len(files)
     json.dump(out,open(name,'w'),indent=2,ensure_ascii=False);open(name,'a').write('\n')

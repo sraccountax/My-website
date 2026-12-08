@@ -13,14 +13,27 @@ html[data-tegh-design] body .srp-import-dropzone.drag { border-color: var(--copp
 html[data-tegh-design] body .sidebar { color: var(--rail-ink) !important; }
 
 /* The active navigation item is copper in both themes; its label and icon use the text colour made for copper. */
-html[data-tegh-design] body :is(.sidebar, #r19-mobile-nav, .tegh-top-menubar) :is(.active, [aria-current="page"]),
-html[data-tegh-design] body :is(.sidebar, #r19-mobile-nav, .tegh-top-menubar) :is(.active, [aria-current="page"]) * { color: var(--on-copper) !important; }
+html[data-tegh-design] body :is(.sidebar, .tegh-top-menubar) :is(.active, [aria-current="page"]),
+html[data-tegh-design] body :is(.sidebar, .tegh-top-menubar) :is(.active, [aria-current="page"]) * { color: var(--on-copper) !important; }
 
 /* Carbon Dark: the phone bottom bar was a white strip in the dark theme (also in R201). */
 html[data-tegh-design][data-tegh-theme="dark"] body #r19-mobile-nav { background: var(--card) !important; border-color: var(--edge) !important; box-shadow: none !important; }
 html[data-tegh-design][data-tegh-theme="dark"] body #r19-mobile-nav :is(button, summary, a) { color: var(--secondary-ink) !important; }
-html[data-tegh-design][data-tegh-theme="dark"] body #r19-mobile-nav :is(button[aria-current="page"], [aria-current="page"]) { color: var(--copper) !important; background: transparent !important; }
-html[data-tegh-design][data-tegh-theme="dark"] body #r19-mobile-nav [aria-current="page"] * { color: var(--copper) !important; }
+html[data-tegh-design] body #r19-mobile-nav :is(button[aria-current="page"], [aria-current="page"]) { color: var(--copper) !important; background: transparent !important; }
+html[data-tegh-design] body #r19-mobile-nav [aria-current="page"] * { color: var(--copper) !important; }
 
 /* Carbon Dark: two dashboard controls kept a mint label. */
 html[data-tegh-design][data-tegh-theme="dark"] body :is(.r17-dashboard-profit label, .r17-dashboard-actions [data-edit-quick-actions]) { color: var(--copper) !important; }
+
+/* R204: dark active Journal Entry tab sits on light copper, so it takes the dark on-copper ink */
+html[data-tegh-design][data-tegh-theme="dark"] body .r187-je-tabs > button.active { color: var(--on-copper) !important; }
+/* R204: two legacy white surfaces had no dark rule; copper text on them was 2:1 */
+html[data-tegh-design][data-tegh-theme="dark"] body .srp-support-tabs { background: var(--card) !important; border-color: var(--edge) !important; }
+html[data-tegh-design][data-tegh-theme="dark"] body .tegh-month-stages li > b { background: var(--inset) !important; color: var(--secondary-ink) !important; border-color: var(--edge) !important; }
+html[data-tegh-design][data-tegh-theme="dark"] body .r151-remove { color: #f2a094 !important; }
+/* R204: dark primary buttons: polish-r32 forces white ink, but the fill resolves to Carbon Dark copper, which is light */
+html[data-tegh-design][data-tegh-theme="dark"] body .srp-btn:not(.secondary):not(.danger):not(.ghost):not(:disabled) { background: var(--copper) !important; color: var(--on-copper) !important; }
+/* R204: legacy light tiles left in Carbon Dark */
+html[data-tegh-design][data-tegh-theme="dark"] body .tegh-guided-task header i { background: var(--inset) !important; color: var(--copper) !important; }
+html[data-tegh-design][data-tegh-theme="dark"] body .tegh-health-error { background: color-mix(in srgb, #e5484d 16%, var(--card)) !important; border-color: color-mix(in srgb, #e5484d 45%, var(--edge)) !important; color: var(--graphite) !important; }
+html[data-tegh-design][data-tegh-theme="dark"] body .tegh-health-error * { color: inherit !important; }

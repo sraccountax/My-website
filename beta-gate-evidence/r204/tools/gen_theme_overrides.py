@@ -70,7 +70,8 @@ def text_token(c, dark, sel):
     if ACTIVE.search(sel) and (l >= 0.6 or re.search(r'sidebar|nav', sel)):
         return 'var(--on-copper)'
     if dark:
-        return 'var(--copper)' if l < 0.85 else 'var(--graphite)'
+        # near-black teal ink in a dark rule is text on a bright accent fill, which is now copper
+        return 'var(--on-copper)' if l < 0.22 else 'var(--copper)' if l < 0.85 else 'var(--graphite)'
     if l < 0.30:
         return 'var(--graphite)'
     if l >= 0.6:
@@ -154,6 +155,11 @@ for key in order:
     blocks.setdefault((key[0], key[1]), []).extend(decls)
 out = []
 for (wrap, sel), decls in blocks.items():
+    # R204: a solid copper fill always carries on-copper ink. Dark copper is light, so legacy white or
+    # dark-teal text left on it falls to about 2:1 (or 1:1 when the text itself became copper).
+    fill = [imp for n, v, imp in decls if n == 'background' and v == 'var(--copper)']
+    if fill:
+        decls = [d for d in decls if d[0] != 'color'] + [('color', 'var(--on-copper)', any(fill))]
     body = ';'.join(f'{n}:{v}' + (' !important' if imp else '') for n, v, imp in decls)
     block = f'{sel}{{{body}}}'
     for w in reversed(wrap):

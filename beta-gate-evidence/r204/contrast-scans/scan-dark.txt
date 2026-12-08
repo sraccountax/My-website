@@ -1,0 +1,83 @@
+theme dark
+{
+ "dashboard": [
+  "r22-sr-only|Posted monthly figur|1.05|rgb(28, 29, 30)|23,24,25"
+ ],
+ "je": [
+  "srp-required-marker|•|3.00|rgb(194, 65, 12)|35,36,37"
+ ],
+ "bank": [
+  "srp-required-marker|•|3.00|rgb(194, 65, 12)|35,36,37",
+  "active|Post Transactions|1.00|rgb(230, 167, 127)|230,167,127",
+  "active|1|2.06|rgb(255, 255, 255)|230,167,127"
+ ],
+ "custinv": [
+  "srp-required-marker|•|3.43|rgb(194, 65, 12)|23,24,25",
+  "r151-remove|×|1.82|rgb(138, 44, 34)|35,36,37"
+ ],
+ "register": [],
+ "payments": [
+  "srp-required-marker|•|3.00|rgb(194, 65, 12)|35,36,37"
+ ],
+ "vendinv": [
+  "srp-required-marker|•|3.43|rgb(194, 65, 12)|23,24,25",
+  "r151-remove|×|1.82|rgb(138, 44, 34)|35,36,37"
+ ],
+ "customers": [],
+ "users": [
+  "B|Receivables|2.06|rgb(255, 255, 255)|230,167,127",
+  "BUTTON|Your Account|2.06|rgb(230, 167, 127)|255,255,255",
+  "active|Users|2.06|rgb(255, 255, 255)|230,167,127",
+  "srp-required-marker|•|3.00|rgb(194, 65, 12)|35,36,37"
+ ],
+ "import": [
+  "B|Receivables|2.06|rgb(255, 255, 255)|230,167,127"
+ ],
+ "taxcodes": [
+  "B|Receivables|2.06|rgb(255, 255, 255)|230,167,127",
+  "srp-required-marker|•|3.00|rgb(194, 65, 12)|35,36,37"
+ ],
+ "reports": [
+  "B|Receivables|2.06|rgb(255, 255, 255)|230,167,127",
+  "r27-sr-only|Search reports|1.92|rgb(68, 83, 78)|35,36,37",
+  "r27-sr-only|Report category|1.92|rgb(68, 83, 78)|35,36,37"
+ ],
+ "tb": [
+  "B|Receivables|2.06|rgb(255, 255, 255)|230,167,127",
+  "srp-required-marker|•|3.00|rgb(194, 65, 12)|35,36,37"
+ ],
+ "monthend": [
+  "B|Receivables|2.06|rgb(255, 255, 255)|230,167,127",
+  "B|1|2.06|rgb(230, 167, 127)|255,255,255",
+  "B|2|1.97|rgb(189, 184, 178)|255,255,255",
+  "B|3|1.97|rgb(189, 184, 178)|255,255,255",
+  "B|4|1.97|rgb(189, 184, 178)|255,255,255",
+  "B|5|1.97|rgb(189, 184, 178)|255,255,255",
+  "tegh-health-error|Confirmation status |1.80|rgb(189, 184, 178)|255,242,240",
+  "B|Confirmation status |1.80|rgb(189, 184, 178)|255,242,240"
+ ],
+ "manualj": [
+  "srp-required-marker|•|3.00|rgb(194, 65, 12)|35,36,37"
+ ],
+ "company": [
+  "B|General Ledger|2.06|rgb(255, 255, 255)|230,167,127",
+  "srp-required-marker|•|3.00|rgb(194, 65, 12)|35,36,37"
+ ],
+ "prefs": [
+  "B|General Ledger|2.06|rgb(255, 255, 255)|230,167,127"
+ ],
+ "guided": [
+  "I|↥|1.05|rgb(241, 238, 234)|237,246,241",
+  "primary|Upload Statement →|1.00|rgb(230, 167, 127)|230,167,127",
+  "primary|View Invoices →|1.00|rgb(230, 167, 127)|230,167,127",
+  "SPAN|T|2.06|rgb(255, 255, 255)|230,167,127"
+ ],
+ "command": [],
+ "payroll": [],
+ "account": [
+  "B|Payroll Support|2.06|rgb(255, 255, 255)|230,167,127",
+  "active|Your Account|2.06|rgb(255, 255, 255)|230,167,127",
+  "BUTTON|Users|2.06|rgb(230, 167, 127)|255,255,255",
+  "srp-required-marker|•|3.00|rgb(194, 65, 12)|35,36,37"
+ ]
+}
