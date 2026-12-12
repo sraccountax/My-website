@@ -1,0 +1,120 @@
+/* Screen palette shared by the shell, sign-in form and dashboard. */
+html[data-tegh-design] {
+  --paper: #f5f3ef;
+  --card: #fffdfa;
+  --inset: #ede9e3;
+  --edge: #d5cfc6;
+  --graphite: #292827;
+  --secondary-ink: #615b55;
+  --copper: #884721;
+  --on-copper: #fffdfa;
+  --copper-fill: #884721;
+  --rail: #2e2d2b;
+}
+html[data-tegh-design][data-tegh-theme="dark"] {
+  --paper: #171819;
+  --card: #232425;
+  --inset: #2d2e30;
+  --edge: #48494a;
+  --graphite: #f1eeea;
+  --secondary-ink: #bdb8b2;
+  --copper: #e6a77f;
+  --on-copper: #231913;
+  --copper-fill: #c47a45;
+  --rail: #1c1d1e;
+}
+html[data-tegh-design] {
+  --tegh-page: var(--paper) !important;
+  --r19-canvas: var(--paper) !important;
+  --r17-canvas: var(--paper) !important;
+  --tegh-surface: var(--card) !important;
+  --tegh-surface-elevated: var(--card) !important;
+  --tegh-menu-surface: var(--card) !important;
+  --r19-surface: var(--card) !important;
+  --r17-surface: var(--card) !important;
+  --surface: var(--card) !important;
+  --tegh-surface-soft: var(--inset) !important;
+  --tegh-accent-soft: var(--inset) !important;
+  --surface-2: var(--inset) !important;
+  --srp-soft: var(--inset) !important;
+  --tegh-line: var(--edge) !important;
+  --tegh-border: var(--edge) !important;
+  --tegh-menu-border: var(--edge) !important;
+  --r19-line: var(--edge) !important;
+  --r17-line: var(--edge) !important;
+  --line: var(--edge) !important;
+  --srp-line: var(--edge) !important;
+  --tegh-text: var(--graphite) !important;
+  --tegh-ink: var(--graphite) !important;
+  --r19-ink: var(--graphite) !important;
+  --r17-ink: var(--graphite) !important;
+  --ink: var(--graphite) !important;
+  --srp-ink: var(--graphite) !important;
+  --tegh-muted: var(--secondary-ink) !important;
+  --r19-muted: var(--secondary-ink) !important;
+  --r17-muted: var(--secondary-ink) !important;
+  --srp-muted: var(--secondary-ink) !important;
+  --tegh-accent: var(--copper) !important;
+  --tegh-accent-strong: var(--copper) !important;
+  --tegh-focus: var(--copper) !important;
+  --r19-green: var(--copper) !important;
+  --r17-accent: var(--copper) !important;
+  --brand: var(--copper) !important;
+  --srp-accent: var(--copper) !important;
+  --tegh-nav-start: var(--rail) !important;
+  --tegh-nav-middle: var(--rail) !important;
+  --tegh-nav-end: var(--rail) !important;
+  --tegh-nav-accent: #e6a77f !important;
+}
+html[data-tegh-design] body :is(.sr-gate, .sr-session-loader) {
+  color-scheme: inherit;
+  --sr-navy: var(--graphite);
+  --sr-muted: var(--secondary-ink);
+  --sr-soft: var(--secondary-ink);
+  --sr-ink: var(--graphite);
+  --sr-line: var(--edge);
+  --sr-teal: var(--copper);
+  --sr-teal-ink: var(--copper);
+  background: var(--paper) !important;
+  color: var(--graphite) !important;
+}
+html[data-tegh-design] body .sr-gate-story { background: var(--rail) !important; }
+html[data-tegh-design] body .sr-gate-story::before { display: none; }
+html[data-tegh-design] body .sr-gate-story .sr-gate-kicker { color: #e6a77f !important; }
+html[data-tegh-design] body .sr-gate-panel {
+  background: var(--card) !important;
+  border: 1px solid var(--edge) !important;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 8%) !important;
+}
+html[data-tegh-design] body .sr-gate-panel :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea, .sr-gate-actions button, .sr-gate-actions a),
+html[data-tegh-design] body .sr-gate-choice button[aria-selected="true"] { background: var(--card) !important; border-color: var(--edge) !important; }
+html[data-tegh-design] body :is(.sr-gate-choice, .sr-gate-panel .sr-gate-progress, .sr-gate-panel .sr-gate-error, .sr-gate-panel .sr-mfa-key, .sr-gate-panel .sr-mfa-recovery) { background: var(--inset) !important; }
+html[data-tegh-design] body .sr-gate-primary,
+html[data-tegh-design] body .sr-gate-primary:hover:not(:disabled) {
+  background: var(--copper-fill) !important;
+  color: var(--on-copper) !important;
+  box-shadow: none !important;
+}
+html[data-tegh-design] body .sr-gate-panel :is(button,a,input):focus-visible { outline-color: var(--copper) !important; }
+html[data-tegh-design] body .sr-session-loader h1 { color: var(--graphite) !important; }
+html[data-tegh-design] body .sr-session-loader p { color: var(--secondary-ink) !important; }
+html[data-tegh-design] body .r177-dash {
+  --d-card: var(--card);
+  --d-line: var(--edge);
+  --d-ink: var(--graphite);
+  --d-ink-2: var(--secondary-ink);
+  --d-ink-3: var(--secondary-ink);
+  --d-chip: var(--inset);
+  --d-accent: var(--copper);
+  --d-btn: var(--copper);
+  --d-btn-ink: var(--on-copper);
+  --d-hero: var(--inset);
+  --d-hero-line: var(--edge);
+}
+html[data-tegh-design] body .tc {
+  --tc-surface: var(--card);
+  --tc-ink: var(--graphite);
+  --tc-ink-2: var(--secondary-ink);
+  --tc-ink-3: var(--secondary-ink);
+  --tc-focus: var(--copper);
+}
