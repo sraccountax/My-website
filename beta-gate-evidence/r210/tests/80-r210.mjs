@@ -63,6 +63,7 @@ try {
 
   await t('R210-07', 'Transaction currencies: add GBP with two dated rates, delete one rate, remove GBP (unused → deleted); the home currency cannot be removed', async () => {
     o.cid = US;
+    need('dated', await o.call('currencies/policy', {method: 'POST', json: {policy: 'dated', maxAgeDays: 7}})); // R210: rates by date is an opt-in
     need('gbp', await o.call('currencies', {method: 'POST', json: {currency: 'GBP', rateToBaseMicros: 1_270_000, rateDate: '2026-09-01'}}));
     need('gbp2', await o.call('currencies', {method: 'POST', json: {currency: 'GBP', rateToBaseMicros: 1_280_000, rateDate: '2026-10-01'}}));
     const before = sql(`SELECT COUNT(*) FROM company_exchange_rates WHERE company_id='${US}' AND currency_code='GBP'`);

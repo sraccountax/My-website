@@ -14,7 +14,7 @@ Tegh 5.9.9, build 5990, Schema 46, on top of R209. Release token `5990-r210-coun
 
 ## Currencies
 - **The home currency is chosen from the world's currencies at creation and cannot be changed afterwards.** The server refuses a change (`home_currency_locked`), and Company Details shows it as fixed.
-- **Worldwide currencies are always available.** They no longer depend on the old site switch.
+- **Worldwide currencies are always available.** They no longer depend on the old site switch. New companies keep the existing rate rule: a typed exchange rate is accepted. "Rates by date" stays an opt-in under Currency Exchange Rates. It is also the default for new companies when the old Worldwide currencies switch is set for that person, as in R181.
 - **Transaction currencies** (Settings › Currency Exchange Rates):
   - **Remove a currency.** It is deleted with its rates if nothing uses it. If any document uses it, it is deactivated instead and its history stays. The home currency cannot be removed.
   - **Delete one dated exchange rate.** Documents keep the rate they were recorded with.
