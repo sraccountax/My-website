@@ -1,0 +1,57 @@
+## signin
+auto-dark vs dark @1440: differs in (0, 0, 1440, 900)
+auto-dark vs dark @390: differs in (0, 0, 390, 844)
+## dashboard
+auto-light vs light @1440: differs in (581, 8, 1392, 774)
+auto-dark vs dark @1440: differs in (581, 9, 1392, 774)
+## bank
+auto-dark vs dark @390: differs in (11, 398, 379, 721)
+## custinv
+## register
+auto-light vs light @1440: differs in (753, 140, 754, 141)
+auto-dark vs dark @1440: differs in (25, 832, 45, 850)
+## payments
+auto-light vs light @1440: differs in (271, 9, 1137, 783)
+auto-dark vs dark @390: differs in (50, 707, 340, 710)
+## customers
+## newcustomer
+## vendinv
+## newvendor
+## je
+## manualj
+## tb
+auto-light vs light @1440: differs in (1135, 9, 1414, 67)
+auto-dark vs dark @1440: differs in (25, 832, 45, 850)
+## reports
+auto-dark vs dark @1440: differs in (827, 9, 1137, 757)
+auto-dark vs dark @390: differs in (25, 373, 365, 780)
+## taxcodes
+auto-dark vs dark @390: differs in (10, 7, 380, 780)
+## taxreport
+auto-dark vs dark @390: differs in (10, 7, 380, 780)
+## monthend
+## import
+## users
+## account
+auto-dark vs dark @390: differs in (10, 7, 380, 497)
+## company
+auto-dark vs dark @390: differs in (10, 7, 380, 98)
+## prefs
+auto-light vs light @1440: differs in (294, 9, 1137, 582)
+auto-dark vs dark @1440: differs in (294, 9, 1137, 715)
+## guided
+## command
+## payroll
+## inventory
+## analyst
+## invintel
+auto-dark vs dark @390: differs in (362, 701, 366, 704)
+## create
+auto-light vs light @1440: differs in (23, 8, 1261, 850)
+auto-dark vs dark @1440: differs in (23, 846, 42, 850)
+signin-1440-light islands ['dark section.sr-gate-story rgb(46, 45, 43)']
+signin-1440-dark islands ['dark section.sr-gate-story rgb(46, 45, 43)']
+signin-1440-auto-light islands ['dark section.sr-gate-story rgb(46, 45, 43)']
+signin-390-light islands ['dark section.sr-gate-story rgb(46, 45, 43)']
+signin-390-dark islands ['dark section.sr-gate-story rgb(46, 45, 43)']
+signin-390-auto-light islands ['dark section.sr-gate-story rgb(46, 45, 43)']

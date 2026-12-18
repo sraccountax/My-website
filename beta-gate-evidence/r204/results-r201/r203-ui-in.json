@@ -1,0 +1,86 @@
+[
+ {
+  "id": "TAB-01",
+  "area": "R203-UI",
+  "title": "Two tabs, two companies: tab B switches to another company; tab A keeps its company for its next requests and its next write (an import preview), and after a refresh",
+  "status": "PASS",
+  "evidence": "{\"ON\":\"5d7a1f\",\"BC\":\"e5bc1f\",\"tabB\":\"e5bc1f\",\"tabAHeaders\":[\"5d7a1f\"],\"tabAWrite\":\"5d7a1f\",\"tabAAfterRefresh\":\"5d7a1f\",\"newTabDefault\":\"5d7a1f\",\"errs\":[]}"
+ },
+ {
+  "id": "CSV-01",
+  "area": "R203-UI",
+  "title": "Malformed CSV end to end: two product rows that each contain an inch mark (5\") must not merge into one record",
+  "status": "FAIL",
+  "evidence": "{\"previewStored\":true,\"rows\":1,\"names\":[\"Pipe 5 mxenvfd1,Product,12.00,4000\\\\nB-mxenvfd1,Bolt 3 mxenvfd1\"],\"toast\":\"1 selected in current search · 1 selected in entire preview · 1 eligible · 0 need attention\"}"
+ },
+ {
+  "id": "CSV-02",
+  "area": "R203-UI",
+  "title": "Malformed CSV: an unclosed quote is refused with a correction message and no preview is stored",
+  "status": "FAIL",
+  "evidence": "{\"stored\":\"1\",\"message\":\"\"}"
+ },
+ {
+  "id": "SEL-01",
+  "area": "R203-UI",
+  "title": "Stale selection: choose a large file, then at once a small one, and validate: the preview is of the second file only",
+  "status": "PASS",
+  "evidence": "{\"nameShown\":\"small-mxenvfd1.csv\",\"previewFile\":\"small-mxenvfd1.csv\",\"rows\":\"1\",\"summaryRows\":\"1\"}"
+ },
+ {
+  "id": "SEL-02",
+  "area": "R203-UI",
+  "title": "A file over 5 MB after a valid one clears the selection: Validate does not send the earlier file",
+  "status": "FAIL",
+  "evidence": "{\"nameShown\":\"ok-mxenvfd1.csv\",\"earlierFileValidated\":\"0\"}"
+ },
+ {
+  "id": "SEL-03",
+  "area": "R203-UI",
+  "title": "Switching import type while a validation is running discards the late result (no stale preview on the new type)",
+  "status": "PASS",
+  "evidence": "{\"selected\":\"vendors\",\"summary\":false}"
+ },
+ {
+  "id": "CSV-03",
+  "area": "R203-UI",
+  "title": "Journal Entry import reads CSV with the same strict rules: an inch mark in a memo keeps each journal line separate; an unclosed quote is refused",
+  "status": "FAIL",
+  "evidence": "{\"bothLinesShown\":true,\"unclosedMessage\":\"\",\"page\":\"Journal Entry Journal Expense Voucher Interbank Transfer Import Recurring Bulk Journal Import Import up to 250 balanced journals from CSV or Excel. Every line sharing one Journal ID is selected and posted as one complete journal. Excel Template CSV Template Excel Sample CSV Sample Journal File• Colu\"}"
+ },
+ {
+  "id": "PERM-UI-01",
+  "area": "R203-UI",
+  "title": "An Editor sent to Data Import at Chart of Accounts (the ledger \"Import setup\" handoff) lands on a type the role may use; Chart of Accounts and Opening Balances are not offered",
+  "status": "FAIL",
+  "evidence": "{\"offered\":[\"customers\",\"vendors\",\"products_services\",\"employees\",\"customer_invoices\",\"vendor_invoices\",\"bank_statements\",\"journal_entries\"]}"
+ },
+ {
+  "id": "LOOK-desktop-light",
+  "area": "R203-UI",
+  "title": "Graphite and Copper on desktop (1440px): sign-in, dashboard, Data Import and Invoice Register; no teal left, text contrast AA, no sideways scroll, no page errors",
+  "status": "FAIL",
+  "evidence": "{\"themeAttr\":\"light\",\"errs\":[],\"signin\":{\"tealText\":[\"SMALL:TEGH - The Efficient\",\"sr-gate-kicker:Quiet financial inte\",\"P:Banking, invoicing, \",\"sr-gate-link:Forgot password?\"],\"tealBg\":[\"B\",\"SPAN\",\"sr-gate-dot\"],\"lowContrast\":[],\"overflow\":false},\"dashboard\":{\"tealText\":[\"B:Banking\",\"B:Receivables\",\"B:Payables\",\"B:General Ledger\",\"B:Payroll Support\",\"B:Reports\",\"B:Advanced Accounting\",\"B:Settings\",\"B:Gate Test ON Corp\",\"H1:Good Afternoon, Gate\",\"r19-dashboard-date:Tue, Dec 8, 2026, 12\",\"tf-pill:Company Feed\"],\"tealBg\":[\"sidebar \",\"srp-nav-parent srp-nav-direct active\",\"tf-dot\",\"r144-dot\",\"DI"
+ },
+ {
+  "id": "LOOK-desktop-dark",
+  "area": "R203-UI",
+  "title": "Carbon Dark on desktop (1440px): sign-in, dashboard, Data Import and Invoice Register; no teal left, text contrast AA, no sideways scroll, no page errors",
+  "status": "FAIL",
+  "evidence": "{\"themeAttr\":\"dark\",\"errs\":[],\"signin\":{\"tealText\":[\"SPAN:T\",\"SMALL:TEGH - The Efficient\",\"sr-gate-kicker:Quiet financial inte\",\"P:Banking, invoicing, \",\"sr-gate-link:Forgot password?\"],\"tealBg\":[\"B\",\"SPAN\",\"sr-gate-dot\"],\"lowContrast\":[],\"overflow\":false},\"dashboard\":{\"tealText\":[\"B:Banking\",\"B:Receivables\",\"B:Payables\",\"B:General Ledger\",\"B:Payroll Support\",\"B:Reports\",\"B:Advanced Accounting\",\"B:Settings\",\"r19-dashboard-date:Tue, Dec 8, 2026, 12\",\"B:Tegh brief\",\"BUTTON:Cash in the bank is \",\"BUTTON:No customer invoices\"],\"tealBg\":[\"app\",\"sidebar \",\"srp-nav-parent srp-nav-direct active\",\"stag"
+ },
+ {
+  "id": "LOOK-phone-light",
+  "area": "R203-UI",
+  "title": "Graphite and Copper on phone (390px): sign-in, dashboard, Data Import and Invoice Register; no teal left, text contrast AA, no sideways scroll, no page errors",
+  "status": "FAIL",
+  "evidence": "{\"themeAttr\":\"light\",\"errs\":[],\"signin\":{\"tealText\":[\"SMALL:TEGH - The Efficient\",\"sr-gate-link:Forgot password?\"],\"tealBg\":[\"B\",\"SPAN\"],\"lowContrast\":[],\"overflow\":false},\"dashboard\":{\"tealText\":[\"B:Gate Test ON Corp\",\"H1:Good Afternoon, Gate\",\"tf-pill:Company Feed\",\"B:Tegh brief\",\"srp-btn secondary:See All Insights\",\"BUTTON:Cash in the bank is \",\"BUTTON:No customer invoices\",\"BUTTON:Profit so far this y\",\"SPAN:Home\",\"SPAN:Create\",\"B:Preferences Saved\",\"SPAN:Navigation, text siz\"],\"tealBg\":[\"sidebar \",\"tf-dot\",\"r144-dot\"],\"lowContrast\":[\"Settings 1.07\"],\"overflow\":false},\"import\":{\"tealText\":"
+ },
+ {
+  "id": "LOOK-phone-dark",
+  "area": "R203-UI",
+  "title": "Carbon Dark on phone (390px): sign-in, dashboard, Data Import and Invoice Register; no teal left, text contrast AA, no sideways scroll, no page errors",
+  "status": "FAIL",
+  "evidence": "{\"themeAttr\":\"dark\",\"errs\":[],\"signin\":{\"tealText\":[\"SPAN:T\",\"SMALL:TEGH - The Efficient\",\"sr-gate-link:Forgot password?\"],\"tealBg\":[\"B\",\"SPAN\"],\"lowContrast\":[],\"overflow\":false},\"dashboard\":{\"tealText\":[\"B:Tegh brief\",\"BUTTON:Cash in the bank is \",\"BUTTON:No customer invoices\",\"BUTTON:Profit so far this y\",\"SPAN:Home\",\"SPAN:Create\"],\"tealBg\":[\"app\",\"sidebar \",\"stage\",\"topbar\",\"r19-mobile-menu\",\"srp-company-trigger\",\"srp-global-search\",\"tegh-shell-utility\",\"bell srp-sites-notification\",\"SUMMARY\",\"srp-page tegh-motion-settled r19-dashboa\",\"srp-page-body r17-dashboard r19-dashboar\"],\"lowContras"
+ }
+]

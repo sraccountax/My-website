@@ -1,0 +1,23 @@
+[
+ {
+  "id": "R195-01",
+  "area": "R195",
+  "title": "Canada: a new company keeps the four Canadian set-up steps (company, bank statement, opening balances, first invoice), counted 1 of 4",
+  "status": "PASS",
+  "evidence": "200 [\"company\",\"bank-import\",\"opening-balances\",\"first-invoice\"] 1/4"
+ },
+ {
+  "id": "UI-01",
+  "area": "R195",
+  "title": "India: a new user creates an India company with the India form and the dashboard lists the India set-up steps in order, TDS and payroll marked optional and not counted",
+  "status": "FAIL",
+  "evidence": "page.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#sr-login-form [name=edition]')\u001b[22m\n"
+ },
+ {
+  "id": "UI-02",
+  "area": "R195",
+  "title": "India: each set-up button opens its page (Company details, Chart of accounts, India Masters for GST and TDS, payroll set-up, Opening balances, bank statement import, new invoice)",
+  "status": "FAIL",
+  "evidence": "{\"opened\":{},\"bad\":[],\"errs\":[]}"
+ }
+]

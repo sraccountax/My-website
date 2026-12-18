@@ -1,0 +1,29 @@
+theme light
+{
+ "dashboard": [],
+ "je": [],
+ "bank": [
+  "srp-required-marker|•|4.28|rgb(194, 65, 12)|237,233,227"
+ ],
+ "custinv": [],
+ "register": [],
+ "payments": [],
+ "vendinv": [],
+ "customers": [],
+ "users": [],
+ "import": [],
+ "taxcodes": [],
+ "reports": [],
+ "tb": [],
+ "monthend": [],
+ "manualj": [],
+ "company": [],
+ "prefs": [],
+ "guided": [],
+ "command": [
+  "tegh-assist-pin|☆|3.11|rgb(184, 137, 47)|255,253,250",
+  "tegh-assist-pin|★|3.11|rgb(184, 137, 47)|255,253,250"
+ ],
+ "payroll": [],
+ "account": []
+}

@@ -1,0 +1,72 @@
+[
+ {
+  "id": "R210-01",
+  "area": "R210",
+  "title": "A company in another country (United States, Germany) is created with its own home currency and the general edition; no India or Canada details are needed",
+  "status": "PASS",
+  "evidence": "201 201 [\"United States|USD|CA\",\"Germany|EUR|CA\"]"
+ },
+ {
+  "id": "R210-02",
+  "area": "R210",
+  "title": "Choosing India at company creation (India pack on) makes an India company in the same sign-in; no edition is chosen at login",
+  "status": "PASS",
+  "evidence": "201  India|INR|IN"
+ },
+ {
+  "id": "R210-03",
+  "area": "R210",
+  "title": "India pack off: choosing India still creates the company (general edition, INR); India-only details are not stored and nothing tells the person a pack is missing",
+  "status": "PASS",
+  "evidence": "201 India|INR|CA pan=\"\""
+ },
+ {
+  "id": "R210-04",
+  "area": "R210",
+  "title": "The sign-in lists every company with its own edition (Canadian, Indian and other countries together)",
+  "status": "PASS",
+  "evidence": "{\"us\":\"CA\",\"de\":\"CA\",\"in\":\"IN\",\"inOff\":\"CA\",\"pack\":true,\"n\":144}"
+ },
+ {
+  "id": "R210-05",
+  "area": "R210",
+  "title": "India pages answer for the India company and stay closed for the others in the same session (no edition_mismatch)",
+  "status": "PASS",
+  "evidence": "india:IN 200 india:US 404 india_only dash US 200 IN 200 "
+ },
+ {
+  "id": "R210-06",
+  "area": "R210",
+  "title": "The home currency cannot be changed after creation (409 home_currency_locked); other details still save",
+  "status": "PASS",
+  "evidence": "409 home_currency_locked 200  United States|USD|CA"
+ },
+ {
+  "id": "R210-07",
+  "area": "R210",
+  "title": "Transaction currencies: add GBP with two dated rates, delete one rate, remove GBP (unused → deleted); the home currency cannot be removed",
+  "status": "PASS",
+  "evidence": "rates 2->1; del 200 again 404; remove 200 removed; home 409 home_currency_locked; after 0/0; audit 2"
+ },
+ {
+  "id": "R210-08",
+  "area": "R210",
+  "title": "A currency used by a document is deactivated instead of deleted; the document and its rate stay",
+  "status": "PASS",
+  "evidence": "200 deactivated active|invoice 0|1"
+ },
+ {
+  "id": "R210-09",
+  "area": "R210",
+  "title": "Sign-in page has no country or edition chooser",
+  "status": "PASS",
+  "evidence": "controls 0"
+ },
+ {
+  "id": "R210-10",
+  "area": "R210",
+  "title": "Classic and new dashboards and the main pages load without the loading error for a US, an India and a German company in one sign-in (company switched in the app)",
+  "status": "PASS",
+  "evidence": "seen {\"US\":\"company_e430210d9e3a07dd06b9ae453ccdfef6|CA\",\"IN\":\"company_58f825c774c2a4f946d89697de2d70e0|IN\",\"DE\":\"company_206a252bd2f34a747e4c9ac36055c289|CA\"} bad [] api≥400 []"
+ }
+]

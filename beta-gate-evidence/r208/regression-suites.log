@@ -1,0 +1,32 @@
+=== 41-r166 15:21
+file:///srv/gate/t/41-r166.mjs:6
+if(!CID)throw new Error('run 19-r151.mjs first');
+              ^
+
+Error: run 19-r151.mjs first
+    at file:///srv/gate/t/41-r166.mjs:6:15
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.5
+=== 71-r193 15:21
+FAIL     UI-03      Large company: a report over the complete-row limit (General Ledger Detail, fiscal year to | Volume Northwind Ltd (the R161 large company) is not on this installation
+=== 76-r198 15:22
+file:///srv/gate/t/lib.mjs:41
+  if(r.s!==200)throw new Error('login '+r.s+' '+JSON.stringify(r.b));
+                     ^
+
+Error: login 401 {"error":"Email or password is incorrect.","code":"invalid_credentials"}
+    at S.login (file:///srv/gate/t/lib.mjs:41:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///srv/gate/t/76-r198.mjs:24:18
+
+Node.js v22.23.5
+=== 91-r203-ui 15:22
+FAIL     LOOK-desktop-light Graphite and Copper on desktop (1440px): sign-in, dashboard, Data Import and Invoice Regis | {"themeAttr":"light","errs":[],"signin":{"tealText":[],"tealBg":["B"],"lowContrast":[],"overflow":false},"dashboard":{"tealText":[],"tealBg":[],"lowContrast":[],"overflow":false},"import":{"tealText":
+FAIL     LOOK-desktop-dark Carbon Dark on desktop (1440px): sign-in, dashboard, Data Import and Invoice Register; no  | {"themeAttr":"dark","errs":[],"signin":{"tealText":[],"tealBg":["B"],"lowContrast":[],"overflow":false},"dashboard":{"tealText":[],"tealBg":[],"lowContrast":[],"overflow":false},"import":{"tealText":[
+=== 61-r187 15:24
+FAIL     UI-13      Journal Entry: each line's account drop-down offers "+ Add new GL account…" | {"lines":2,"withAdd":0,"errs":[]}
+FAIL     UI-12      A Viewer sees no "+ Add new" options | page.waitForFunction: Timeout 40000ms exceeded.
+SEL-DONE

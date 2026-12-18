@@ -1,0 +1,86 @@
+[
+ {
+  "id": "TAB-01",
+  "area": "R203-UI",
+  "title": "Two tabs, two companies: tab B switches to another company; tab A keeps its company for its next requests and its next write (an import preview), and after a refresh",
+  "status": "PASS",
+  "evidence": "{\"ON\":\"3ce61a\",\"BC\":\"6639fb\",\"tabB\":\"6639fb\",\"tabAHeaders\":[\"3ce61a\"],\"tabAWrite\":\"3ce61a\",\"tabAAfterRefresh\":\"3ce61a\",\"newTabDefault\":\"3ce61a\",\"errs\":[]}"
+ },
+ {
+  "id": "CSV-01",
+  "area": "R203-UI",
+  "title": "Malformed CSV end to end: two product rows that each contain an inch mark (5\") must not merge into one record",
+  "status": "PASS",
+  "evidence": "{\"previewStored\":true,\"rows\":2,\"names\":[\"Pipe 5\\\" mxeqklfc\",\"Bolt 3\\\" mxeqklfc\"],\"toast\":\"2 selected in current search · 2 selected in entire preview · 2 eligible · 0 need attention\"}"
+ },
+ {
+  "id": "CSV-02",
+  "area": "R203-UI",
+  "title": "Malformed CSV: an unclosed quote is refused with a correction message and no preview is stored",
+  "status": "PASS",
+  "evidence": "{\"stored\":\"0\",\"message\":\"Line 2 of the CSV file has a quoted field that is missing its closing quotation mark. Correct the file and validate it again.\"}"
+ },
+ {
+  "id": "SEL-01",
+  "area": "R203-UI",
+  "title": "Stale selection: choose a large file, then at once a small one, and validate: the preview is of the second file only",
+  "status": "PASS",
+  "evidence": "{\"nameShown\":\"small-mxeqklfc.csv\",\"previewFile\":\"small-mxeqklfc.csv\",\"rows\":\"1\",\"summaryRows\":\"1\"}"
+ },
+ {
+  "id": "SEL-02",
+  "area": "R203-UI",
+  "title": "A file over 5 MB after a valid one clears the selection: Validate does not send the earlier file",
+  "status": "PASS",
+  "evidence": "{\"nameShown\":\"No file selected\",\"earlierFileValidated\":\"0\"}"
+ },
+ {
+  "id": "SEL-03",
+  "area": "R203-UI",
+  "title": "Switching import type while a validation is running discards the late result (no stale preview on the new type)",
+  "status": "PASS",
+  "evidence": "{\"selected\":\"vendors\",\"summary\":false}"
+ },
+ {
+  "id": "CSV-03",
+  "area": "R203-UI",
+  "title": "Journal Entry import reads CSV with the same strict rules: an inch mark in a memo keeps each journal line separate; an unclosed quote is refused",
+  "status": "PASS",
+  "evidence": "{\"bothLinesShown\":true,\"unclosedMessage\":\"Line 2 of the CSV file has a quoted field that is missing its closing quotation mark. Correct the file and validate it again.\",\"page\":\"Journal Entry Journal Expense Voucher Interbank Transfer Import Recurring Bulk Journal Import Import up to 250 balanced journals from CSV or Excel. Every line sharing one Journal ID is selected and posted as one complete journal. Excel Template CSV Template Excel Sample CSV Sample Journal File• Colu\"}"
+ },
+ {
+  "id": "PERM-UI-01",
+  "area": "R203-UI",
+  "title": "An Editor sent to Data Import at Chart of Accounts (the ledger \"Import setup\" handoff) lands on a type the role may use; Chart of Accounts and Opening Balances are not offered",
+  "status": "PASS",
+  "evidence": "{\"selected\":\"customers\",\"offered\":[\"customers\",\"vendors\",\"products_services\",\"employees\",\"customer_invoices\",\"vendor_invoices\",\"bank_statements\",\"journal_entries\"]}"
+ },
+ {
+  "id": "LOOK-desktop-light",
+  "area": "R203-UI",
+  "title": "Graphite and Copper on desktop (1440px): sign-in, dashboard, Data Import and Invoice Register; no teal left, text contrast AA, no sideways scroll, no page errors",
+  "status": "PASS",
+  "evidence": "{\"themeAttr\":\"light\",\"errs\":[],\"signin\":{\"tealText\":[],\"tealBg\":[\"B\"],\"lowContrast\":[],\"overflow\":false},\"dashboard\":{\"tealText\":[],\"tealBg\":[],\"lowContrast\":[],\"overflow\":false},\"import\":{\"tealText\":[],\"tealBg\":[],\"lowContrast\":[],\"overflow\":false},\"invoices\":{\"tealText\":[],\"tealBg\":[],\"lowContrast\":[],\"overflow\":false}}"
+ },
+ {
+  "id": "LOOK-desktop-dark",
+  "area": "R203-UI",
+  "title": "Carbon Dark on desktop (1440px): sign-in, dashboard, Data Import and Invoice Register; no teal left, text contrast AA, no sideways scroll, no page errors",
+  "status": "PASS",
+  "evidence": "{\"themeAttr\":\"dark\",\"errs\":[],\"signin\":{\"tealText\":[],\"tealBg\":[\"B\"],\"lowContrast\":[],\"overflow\":false},\"dashboard\":{\"tealText\":[],\"tealBg\":[],\"lowContrast\":[],\"overflow\":false},\"import\":{\"tealText\":[],\"tealBg\":[],\"lowContrast\":[],\"overflow\":false},\"invoices\":{\"tealText\":[],\"tealBg\":[],\"lowContrast\":[],\"overflow\":false}}"
+ },
+ {
+  "id": "LOOK-phone-light",
+  "area": "R203-UI",
+  "title": "Graphite and Copper on phone (390px): sign-in, dashboard, Data Import and Invoice Register; no teal left, text contrast AA, no sideways scroll, no page errors",
+  "status": "FAIL",
+  "evidence": "{\"themeAttr\":\"light\",\"errs\":[],\"signin\":{\"tealText\":[],\"tealBg\":[\"B\"],\"lowContrast\":[],\"overflow\":false},\"dashboard\":{\"tealText\":[],\"tealBg\":[],\"lowContrast\":[\"Home 1.02\"],\"overflow\":false},\"import\":{\"tealText\":[],\"tealBg\":[],\"lowContrast\":[],\"overflow\":false},\"invoices\":{\"tealText\":[],\"tealBg\":[],\"lowContrast\":[],\"overflow\":false}}"
+ },
+ {
+  "id": "LOOK-phone-dark",
+  "area": "R203-UI",
+  "title": "Carbon Dark on phone (390px): sign-in, dashboard, Data Import and Invoice Register; no teal left, text contrast AA, no sideways scroll, no page errors",
+  "status": "PASS",
+  "evidence": "{\"themeAttr\":\"dark\",\"errs\":[],\"signin\":{\"tealText\":[],\"tealBg\":[\"B\"],\"lowContrast\":[],\"overflow\":false},\"dashboard\":{\"tealText\":[],\"tealBg\":[],\"lowContrast\":[],\"overflow\":false},\"import\":{\"tealText\":[],\"tealBg\":[],\"lowContrast\":[],\"overflow\":false},\"invoices\":{\"tealText\":[],\"tealBg\":[],\"lowContrast\":[],\"overflow\":false}}"
+ }
+]

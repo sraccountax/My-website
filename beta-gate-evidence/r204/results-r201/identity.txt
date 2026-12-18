@@ -1,0 +1,4 @@
+zip: /srv/gate/r201.zip
+7c5fb2592bcb80643b54bb558abf5665135e6ce113ea90657c3187c125b44540  /srv/gate/r201.zip
+tag: r201
+FILE-MANIFEST: all 458 entries OK
