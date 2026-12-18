@@ -289,3 +289,115 @@ function handle_ledger_currency_r211(string $sub): never
     }
     fail('Not found.', 404, 'route_not_found');
 }
+
+/* ---------- R212: the currency columns every ledger report shows ---------- */
+
+/** Fill any lines still without transaction fields before a report reads them (outside the report's read snapshot). */
+function tegh_r211_ensure_filled(string $companyId, int $limit = 3000): void
+{
+    if (!tegh_r211_schema_ready() || db()->inTransaction()) return;
+    try {
+        $st = db()->prepare('SELECT 1 FROM journal_lines jl JOIN journal_entries je ON je.id=jl.journal_entry_id WHERE je.company_id=? AND jl.txn_currency IS NULL LIMIT 1');
+        $st->execute([$companyId]);
+        if ($st->fetchColumn()) db_transaction_retry(static fn(): int => tegh_r211_backfill($companyId, $limit));
+    } catch (Throwable $e) { error_log('R212 fill: ' . $e->getMessage()); }
+}
+
+/** SELECT fragment: the line's transaction currency, rate and amounts (home values for any line not yet filled). */
+function tegh_r212_txn_sql(string $alias, string $home): string
+{
+    $home = preg_match('/^[A-Z]{3}$/', $home) ? $home : 'CAD';
+    if (!tegh_r211_schema_ready()) return "'$home' txn_currency,1000000 txn_rate_micros,$alias.debit_cents txn_debit_cents,$alias.credit_cents txn_credit_cents";
+    return "COALESCE($alias.txn_currency,'$home') txn_currency,COALESCE($alias.txn_rate_micros,1000000) txn_rate_micros,COALESCE($alias.txn_debit_cents,$alias.debit_cents) txn_debit_cents,COALESCE($alias.txn_credit_cents,$alias.credit_cents) txn_credit_cents";
+}
+
+function tegh_r212_rate_text(int $micros): string
+{
+    return number_format($micros / 1_000_000, 6, '.', '');
+}
+
+/** Row fields for a ledger line read with tegh_r212_txn_sql(). */
+function tegh_r212_row_fields(array $r, string $home): array
+{
+    return ['txnCurrency' => (string)$r['txn_currency'], 'txnDebitCents' => (int)$r['txn_debit_cents'], 'txnCreditCents' => (int)$r['txn_credit_cents'],
+        'rate' => tegh_r212_rate_text((int)$r['txn_rate_micros']), 'homeCurrency' => $home];
+}
+
+/** Blank currency fields for rows that are not ledger lines (opening balances, drafts). */
+function tegh_r212_blank_fields(string $home): array
+{
+    return ['txnCurrency' => '', 'txnDebitCents' => null, 'txnCreditCents' => null, 'rate' => '', 'homeCurrency' => $home];
+}
+
+/** Column specs (tegh_report_columns_5980 shape) placed before the home Debit and Credit columns. */
+function tegh_r212_column_spec(): array
+{
+    return [['txnCurrency', 'Transaction Currency', 'identifier', 12], ['txnDebitCents', 'Transaction Debit', 'money', 16], ['txnCreditCents', 'Transaction Credit', 'money', 16],
+        ['rate', 'Rate to Home', 'text', 12], ['homeCurrency', 'Home Currency', 'identifier', 11]];
+}
+
+/** Marks the transaction-amount columns so every output formats them in the row's own currency. */
+function tegh_r212_mark_model(array $m): array
+{
+    $m['rowCurrencyKey'] = 'txnCurrency';
+    $m['foreignColumns'] = ['txnDebitCents', 'txnCreditCents'];
+    return $m;
+}
+
+/* ---------- R212: currency fields in the Report Builder catalogue ---------- */
+
+/** Measures in a document's or line's own currency: a summary must be split by currency to add them up. */
+const TEGH_R212_TXN_MEASURES = ['txnDebit', 'txnCredit', 'txnNet', 'foreignTotal', 'foreignBalance', 'foreignAmount'];
+
+function tegh_r212_rb_currency_fields(array $sources): array
+{
+    $home = static fn(string $companyCol): string => "(SELECT co.currency FROM companies co WHERE co.id=$companyCol)";
+    $rate = static fn(string $expr): string => "CAST(ROUND(($expr)/1000000,6) AS CHAR)";
+    if (isset($sources['gl']) && tegh_r211_schema_ready()) {
+        $h = $home('je.company_id');
+        $sources['gl']['fields'] += [
+            'txnCurrency' => ['Transaction currency', "COALESCE(jl.txn_currency,$h)", 'text', 'dim'],
+            'homeCurrency' => ['Home currency', $h, 'text', 'dim'],
+            'txnRate' => ['Rate to home', $rate('COALESCE(jl.txn_rate_micros,1000000)'), 'text', 'dim'],
+            'txnDebit' => ['Transaction debit (own currency)', 'COALESCE(jl.txn_debit_cents,jl.debit_cents)', 'money', 'measure'],
+            'txnCredit' => ['Transaction credit (own currency)', 'COALESCE(jl.txn_credit_cents,jl.credit_cents)', 'money', 'measure'],
+            'txnNet' => ['Transaction net (own currency)', 'COALESCE(jl.txn_debit_cents,jl.debit_cents)-COALESCE(jl.txn_credit_cents,jl.credit_cents)', 'money', 'measure'],
+        ];
+        foreach (['debit' => 'Debit (home currency)', 'credit' => 'Credit (home currency)', 'net' => 'Net (debit − credit, home currency)'] as $k => $label) if (isset($sources['gl']['fields'][$k])) $sources['gl']['fields'][$k][0] = $label;
+    }
+    foreach (['invoices' => 'i', 'bills' => 'b', 'notes' => 'n', 'expenses' => 'e'] as $src => $a) {
+        if (!isset($sources[$src])) continue;
+        $f = &$sources[$src]['fields'];
+        $f['currency'] ??= ['Currency', "$a.currency", 'text', 'dim'];
+        $f['currency'][0] = 'Transaction currency';
+        $f['homeCurrency'] = ['Home currency', $home("$a.company_id"), 'text', 'dim'];
+        $f['txnRate'] = ['Rate to home', $rate("$a.exchange_rate_micros"), 'text', 'dim'];
+        $f['foreignTotal'] = ['Total (own currency)', "COALESCE($a.foreign_total_cents,$a.total_cents)", 'money', 'measure'];
+        if ($src === 'invoices' || $src === 'bills') $f['foreignBalance'] = ['Open balance (own currency)', "COALESCE($a.foreign_balance_cents,$a.balance_cents)", 'money', 'measure'];
+        foreach (['total' => 'Total (home currency)', 'balance' => 'Open balance (home currency)', 'subtotal' => 'Subtotal (home currency)'] as $k => $label) if (isset($f[$k])) $f[$k][0] = $label;
+        unset($f);
+    }
+    foreach (['payments' => 'p', 'bank' => 'bt'] as $src => $a) {
+        if (!isset($sources[$src])) continue;
+        $f = &$sources[$src]['fields'];
+        $f['currency'] ??= ['Currency', "$a.currency", 'text', 'dim'];
+        $f['currency'][0] = 'Transaction currency';
+        $f['homeCurrency'] = ['Home currency', $home("$a.company_id"), 'text', 'dim'];
+        $f['txnRate'] = ['Rate to home', $rate("$a.exchange_rate_micros"), 'text', 'dim'];
+        $f['foreignAmount'] = ['Amount (own currency)', "COALESCE($a.foreign_amount_cents,$a.amount_cents)", 'money', 'measure'];
+        if (isset($f['amount'])) $f['amount'][0] = 'Amount (home currency)';
+        unset($f);
+    }
+    return $sources;
+}
+
+/** A summary that adds up own-currency amounts must keep the currencies apart (rows or columns by currency). */
+function tegh_r212_rb_check_spec(array $spec): void
+{
+    if (($spec['mode'] ?? '') !== 'summary') return;
+    if (!array_intersect($spec['values'] ?? [], TEGH_R212_TXN_MEASURES)) return;
+    $split = array_merge($spec['rows'] ?? [], [(string)($spec['columns'] ?? '')]);
+    if (!array_intersect($split, ['txnCurrency', 'currency'])) {
+        fail('Amounts in their own currency can only be added up per currency. Add "Transaction currency" to the rows or columns, or use the home-currency amount.', 422, 'report_builder_currency_split_required');
+    }
+}

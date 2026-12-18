@@ -1,0 +1,51 @@
+[
+ {
+  "id": "R212-01",
+  "area": "R212",
+  "title": "General Ledger Account Report (receivables 1200): each line shows Transaction Currency, Transaction Debit/Credit, Rate to Home and Home Currency beside the home Debit/Credit; the USD lines show USD 1,000.00 and USD 400.00 at their own rates; the CAD invoice is CAD at 1",
+  "status": "PASS",
+  "evidence": "{\"lines\":[\"CAD:50000:0:1.000000:CAD:50000:0\",\"USD:0:40000:1.365000:CAD:0:54600\",\"USD:100000:0:1.365000:CAD:136500:0\"],\"cols\":[\"date\",\"voucher\",\"reference\",\"description\",\"accountCode\",\"accountName\",\"lineMemo\",\"txnCurrency\",\"txnDebitCents\",\"txnCreditCents\",\"rate\",\"homeCurrency\",\"debitCents\",\"creditCents\",\"balanceCents\"],\"rowCurrencyKey\":\"txnCurrency\",\"foreignColumns\":[\"txnDebitCents\",\"txnCreditCents\"]}"
+ },
+ {
+  "id": "R212-02",
+  "area": "R212",
+  "title": "Day Book: the receipt shows the bank line at 1.40 and the receivable at 1.365 (both USD 400.00) and the exchange gain as a CAD line",
+  "status": "PASS",
+  "evidence": "[\"1010:USD:40000:0:1.400000\",\"1200:USD:0:40000:1.365000\",\"6850:CAD:0:1400:1.000000\"]"
+ },
+ {
+  "id": "R212-03",
+  "area": "R212",
+  "title": "General Ledger Detail and the Bank General Ledger Report carry the same currency columns; totals stay in the home currency only",
+  "status": "PASS",
+  "evidence": "{\"gl\":15,\"bank\":[\"USD:40000:1.400000\"],\"totals\":[\"debitCents\",\"creditCents\"]}"
+ },
+ {
+  "id": "R212-04",
+  "area": "R212",
+  "title": "Report Builder is available to everyone and its catalogue has the currency fields: transaction currency, rate, own-currency amounts and home currency (General Ledger, invoices, bills, payments, bank)",
+  "status": "PASS",
+  "evidence": "{\"missing\":[],\"sources\":[\"gl\",\"invoices\",\"invoiceLines\",\"bills\",\"billLines\",\"notes\",\"payments\",\"expenses\",\"bank\",\"taxLines\",\"customers\",\"vendors\"]}"
+ },
+ {
+  "id": "R212-05",
+  "area": "R212",
+  "title": "A summary of receivables by transaction currency adds each currency separately: USD 1,000.00 debit and 400.00 credit; CAD 500.00 debit; home amounts beside them",
+  "status": "PASS",
+  "evidence": "{\"CAD\":[50000,0,50000],\"USD\":[100000,40000,136500]}"
+ },
+ {
+  "id": "R212-06",
+  "area": "R212",
+  "title": "Adding up own-currency amounts without splitting by currency is refused with a clear message (home amounts are allowed)",
+  "status": "PASS",
+  "evidence": "422 report_builder_currency_split_required \"Amounts in their own currency can only be added up per currency. Add \"Transaction currency\" to the rows or columns, or use the home-currency amount.\"; home 200"
+ },
+ {
+  "id": "R212-07",
+  "area": "R212",
+  "title": "A list of invoices shows the transaction currency, own-currency total, rate, home currency and home total on each row",
+  "status": "PASS",
+  "evidence": "[\"CAD:50000:1.000000:CAD:50000\",\"USD:100000:1.365000:CAD:136500\"]"
+ }
+]

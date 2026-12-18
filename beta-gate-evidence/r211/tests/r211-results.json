@@ -25,7 +25,7 @@
   "area": "R211",
   "title": "Receiving USD 400 at 1.40: the bank line is at 1.40 and the receivable at the invoice rate 1.365, both USD 400.00; the realized exchange gain (6850) is a CAD-only line",
   "status": "PASS",
-  "evidence": "1010:56000:0:USD:1400000:40000:0 1200:0:54600:USD:1365000:0:40000 6850:0:1400:CAD:1000000:0:1400 · pid payment_2de675ae9718f321e76dcbbffc2d9aef"
+  "evidence": "1010:56000:0:USD:1400000:40000:0 1200:0:54600:USD:1365000:0:40000 6850:0:1400:CAD:1000000:0:1400 · pid payment_2c3e9b813c8570931cef722d09962cf4"
  },
  {
   "id": "R211-05",
@@ -53,6 +53,6 @@
   "area": "R211",
   "title": "Back-fill across the whole test host: every company's older entries get the fields, each balances in its transaction currency, and no home amount changes",
   "status": "PASS",
-  "evidence": "{\"companies\":69,\"nulls\":0,\"unbalancedInTxn\":0,\"badList\":\"NULL\",\"lines\":\"CAD:55305,EUR:4,INR:153,USD:89\",\"homeSame\":true}"
+  "evidence": "{\"companies\":1,\"nulls\":0,\"unbalancedInTxn\":0,\"badList\":\"NULL\",\"lines\":\"CAD:55787,EUR:4,INR:155,USD:145\",\"homeSame\":true}"
  }
 ]
