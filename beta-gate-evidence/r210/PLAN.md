@@ -34,7 +34,7 @@ Status: working plan, 17 Dec 2026. Base: R209 (Tegh 5.9.9, build 5990, Schema 46
   - chosen from all world currencies when the company is created;
   - locked from then on;
   - defaults to the country's currency.
-  - *Decision needed:* for Canada, I recommend keeping the home currency at CAD, because GST/HST returns and CRA payroll must be in CAD. All other countries can choose freely.
+  - *Decided:* Canadian companies keep CAD as the home currency, because GST/HST returns and CRA payroll must be in CAD. All other countries choose freely.
 - **Transaction currencies:**
   - add them at creation or later;
   - edit and delete them (deleting is blocked while any document uses the currency; deactivating is offered instead);
@@ -58,7 +58,11 @@ Status: working plan, 17 Dec 2026. Base: R209 (Tegh 5.9.9, build 5990, Schema 46
 - **Setup at company creation or later:**
   - inventory off: products work as today (simple items);
   - inventory on: stocked items, locations, units of measure, reorder levels.
-- **Cost method:** weighted average (perpetual) or FIFO. Specific identification is available for serialized items. LIFO is not offered, because IFRS and ASPE (Canada) don't allow it. US GAAP does, so it can be added for US companies later.
+- **Cost method** (chosen when inventory is turned on; changing it later is a recorded change in accounting policy):
+  - weighted average (perpetual, recalculated on every receipt);
+  - FIFO (cost layers, the oldest consumed first);
+  - LIFO (cost layers, the newest consumed first). *Decided: included.* It is offered only where the company's framework allows it: US GAAP (ASC 330). IFRS (IAS 2), ASPE 3031 (Canada) and Ind AS 2 / AS 2 (India) prohibit LIFO. For those companies the option is shown as unavailable, with the reason, and the server refuses it. A US company that uses LIFO for tax must also use it in its financial statements (the LIFO conformity rule), so the choice is recorded with the framework. LIFO companies get a LIFO reserve report (the difference from FIFO), because lenders and US GAAP disclosure need it.
+  - Specific identification stays out of the first release, as recommended.
 - **Automatic movements:**
   - a vendor bill receives stock at cost;
   - a customer invoice issues stock and posts cost of goods sold against inventory;
@@ -84,7 +88,7 @@ Status: working plan, 17 Dec 2026. Base: R209 (Tegh 5.9.9, build 5990, Schema 46
 - **Production data:** additive migrations only, with a backup taken first and a rehearsed rollback. Nothing touches IONOS without your separate approval.
 - **Scope:** inventory and the report engine are each several weeks of work. They ship in stages behind a per-company switch, so the rest of Tegh keeps working while they mature.
 
-## 5. Decisions I need from you
-1. Canada's home currency: keep it locked at CAD (recommended) or allow any currency?
-2. Inventory cost methods for the first release: weighted average and FIFO (recommended), or also specific identification from day one?
-3. Phase order after R210: reports first (recommended, because inventory reports depend on the engine) or inventory first?
+## 5. Decisions (answered 18 Dec 2026)
+1. Canada's home currency: locked at CAD.
+2. Inventory cost methods: weighted average and FIFO, plus LIFO where the framework allows it (US GAAP). No specific identification in the first release.
+3. Phase order after R210: report engine first (R211 ledger currency fields, R212 report engine), then the AR/AP document model, then inventory.
