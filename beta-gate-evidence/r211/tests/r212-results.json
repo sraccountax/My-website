@@ -47,5 +47,19 @@
   "title": "A list of invoices shows the transaction currency, own-currency total, rate, home currency and home total on each row",
   "status": "PASS",
   "evidence": "[\"CAD:50000:1.000000:CAD:50000\",\"USD:100000:1.365000:CAD:136500\"]"
+ },
+ {
+  "id": "R212-08",
+  "area": "R212",
+  "title": "Customer Invoice & Note Register: each row shows Transaction Currency, its own-currency totals, Rate to Home, Home Currency and the home totals (USD invoice: USD 1,000.00 at 1.365 = CAD 1,365.00)",
+  "status": "PASS",
+  "evidence": "{\"got\":[\"CAD:50000:1.000000:CAD:50000\",\"USD:100000:1.365000:CAD:136500\"],\"c\":[\"date\",\"number\",\"documentKind\",\"originalNumber\",\"party\",\"dueDate\",\"reference\",\"displayStatus\",\"foreignSubtotalCents\",\"foreignTaxCents\",\"foreignTotalCents\",\"foreignBalanceCents\",\"foreignCurrency\",\"rate\",\"homeCurrency\",\"termsDays\",\"termsSource\",\"subtotalCents\",\"taxCents\",\"totalCents\",\"balanceCents\"]}"
+ },
+ {
+  "id": "R212-09",
+  "area": "R212",
+  "title": "Expense Register and Bank Transaction Report carry Transaction Currency, Rate to Home, Home Currency and a home amount; transaction amounts are formatted in each row's own currency",
+  "status": "PASS",
+  "evidence": "{\"ec\":[\"date\",\"expenseNumber\",\"vendor\",\"accountCode\",\"accountName\",\"taxCode\",\"currency\",\"foreignTotalCents\",\"rate\",\"homeCurrency\",\"subtotalCents\",\"gstHstCents\",\"pstCents\",\"totalCents\",\"status\"],\"bc\":[\"date\",\"bankAccount\",\"description\",\"reference\",\"currency\",\"moneyOutCents\",\"moneyInCents\",\"balanceCents\",\"rate\",\"homeCurrency\",\"homeAmountCents\",\"accountCode\",\"accountName\",\"status\"],\"ef\":[\"foreignTotalCents\"],\"bf\":[\"moneyOutCents\",\"moneyInCents\",\"balanceCents\"]}"
  }
 ]

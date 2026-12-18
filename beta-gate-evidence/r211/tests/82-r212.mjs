@@ -67,6 +67,20 @@ try {
     const got = r.rows.map(x => [x.currency, x.foreignTotal, x.txnRate, x.homeCurrency, x.total].join(':')).sort();
     return {ok: JSON.stringify(got) === JSON.stringify(['CAD:50000:1.000000:CAD:50000', 'USD:100000:1.365000:CAD:136500']), info: JSON.stringify(got)};
   });
+  await t('R212-08', 'Customer Invoice & Note Register: each row shows Transaction Currency, its own-currency totals, Rate to Home, Home Currency and the home totals (USD invoice: USD 1,000.00 at 1.365 = CAD 1,365.00)', async () => {
+    const m = await out('invoice-register', 'start=2026-09-01&end=2026-10-31');
+    const got = (m.rows || []).map(r => [r.foreignCurrency, r.foreignTotalCents, r.rate, r.homeCurrency, r.totalCents].join(':')).sort();
+    const c = cols(m);
+    return {ok: JSON.stringify(got) === JSON.stringify(['CAD:50000:1.000000:CAD:50000', 'USD:100000:1.365000:CAD:136500']) && ['foreignCurrency', 'rate', 'homeCurrency', 'foreignTotalCents', 'totalCents'].every(x => c.includes(x)), info: JSON.stringify({got, c})};
+  });
+  await t('R212-09', 'Expense Register and Bank Transaction Report carry Transaction Currency, Rate to Home, Home Currency and a home amount; transaction amounts are formatted in each row\'s own currency', async () => {
+    const e = await out('expense-register', 'start=2026-09-01&end=2026-10-31');
+    const b = await out('bank-transactions', 'start=2026-09-01&end=2026-10-31');
+    const ec = cols(e), bc = cols(b);
+    const ok = ['currency', 'foreignTotalCents', 'rate', 'homeCurrency', 'totalCents'].every(x => ec.includes(x)) && ['currency', 'rate', 'homeCurrency', 'homeAmountCents'].every(x => bc.includes(x))
+      && (e.foreignColumns || []).includes('foreignTotalCents') && (b.foreignColumns || []).includes('moneyInCents');
+    return {ok, info: JSON.stringify({ec, bc, ef: e.foreignColumns, bf: b.foreignColumns})};
+  });
 } finally {
   save('r212.json');
 }
