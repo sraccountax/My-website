@@ -1,0 +1,37 @@
+[
+ {
+  "id": "R214-01",
+  "area": "R214",
+  "title": "Balance sheet: profit of earlier fiscal years is in Retained Earnings and only this fiscal year's profit is current earnings (1,000.00 in 2025, 800.00 in 2026); total equity and the balance are unchanged",
+  "status": "PASS",
+  "evidence": "{\"re\":{\"accountCode\":\"3200\",\"accountName\":\"Retained earnings (profit of earlier fiscal years)\",\"section\":\"Equity\",\"amountCents\":100000},\"cur\":{\"accountCode\":\"\",\"accountName\":\"Current year earnings (2026-01-01 to 2026-09-30)\",\"section\":\"Equity\",\"amountCents\":80000},\"totals\":{\"assetsCents\":200000,\"liabilitiesCents\":20000,\"equityCents\":180000,\"liabilitiesEquityCents\":200000,\"differenceCents\":0}}"
+ },
+ {
+  "id": "R214-02",
+  "area": "R214",
+  "title": "Balance sheet: a customer deposit (200.00) is shown as a liability and Accounts Receivable is shown before it (500.00), while the ledger keeps 1200 at 300.00",
+  "status": "PASS",
+  "evidence": "{\"ar\":{\"accountCode\":\"1200\",\"accountName\":\"Accounts Receivable\",\"section\":\"Other assets\",\"amountCents\":50000},\"dep\":{\"accountCode\":\"\",\"accountName\":\"Customer deposits and credit balances\",\"section\":\"Other liabilities\",\"amountCents\":20000},\"ledger\":30000}"
+ },
+ {
+  "id": "R214-03",
+  "area": "R214",
+  "title": "Void \"reverse on a date\": the September invoice stays in September, a reversing entry is posted on 1 October, the receivables subledger agrees with the ledger on both dates, and restoring it is refused",
+  "status": "PASS",
+  "evidence": "{\"void\":[200,\"reverse_on_date\",null],\"orig\":\"posted\",\"sep\":-187000,\"oct\":-180000,\"restore\":[409,\"void_restore_dated_reversal\"],\"sepAr\":\"{\\\"openingNetDebitCents\\\":0,\\\"movementNetDebitCents\\\":37000,\\\"closingNetDebitCents\\\":37000,\\\"companyControlReconciliation\\\":{\\\"scope\\\":\\\"Whole company; not restricted by report search or party filters\\\",\\\"asOf\\\":\\\"2\",\"octAr\":\"{\\\"openingNetDebitCents\\\":0,\\\"movementNetDebitCents\\\":30000,\\\"closingNetDebitCents\\\":30000,\\\"companyControlReconciliation\\\":{\\\"scope\\\":\\\"Whole company; not restricted by report search or party filters\\\",\\\"asOf\\\":\\\"2\",\"ok1\":\"ok\"}"
+ },
+ {
+  "id": "R214-04",
+  "area": "R214",
+  "title": "Declining balance (200%): the first month is 333.33 on 10,000.00 over 60 months, later months fall, and the schedule ends exactly at the residual value",
+  "status": "PASS",
+  "evidence": "{\"first\":[33333,32222,31148],\"last\":[12055,12055,12055],\"sum\":1000000,\"n\":60}"
+ },
+ {
+  "id": "R214-05",
+  "area": "R214",
+  "title": "Impairment: writing a straight-line asset down to a recoverable 6,000.00 posts a 4,000.00 loss against accumulated depreciation and re-plans the remaining depreciation to 6,000.00",
+  "status": "PASS",
+  "evidence": "{\"s\":201,\"b\":{\"journalEntryId\":\"journal_ffe0a8b82382eeeb29f1b168a3954f1a\",\"lossCents\":400000,\"carryingBeforeCents\":1000000,\"recoverableCents\":600000,\"replannedMonths\":60,\"futureDepreciationCents\":600000},\"future\":600000,\"accum\":-400000}"
+ }
+]
