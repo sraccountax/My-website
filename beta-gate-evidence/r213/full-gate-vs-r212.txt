@@ -1,0 +1,8 @@
+NEW: ['e2e:W11-01', 'e2e:W12-01', 'e2e:W15-01', 'e2e:W18-02', 'e2e:W3-02', 'e2e:W4-01', 'e2e:W6-01', 'e2e:W7-01', 'r144ui:UI-01-desk', 'r144ui:UI-01-phone', 'r144ui:UI-02-desk', 'r144ui:UI-02-phone', 'r144ui:UI-03-desk', 'r144ui:UI-03-phone', 'r144ui:UI-04-desk', 'r144ui:UI-04-phone', 'r144ui:UI-05-desk', 'r144ui:UI-05-phone', 'r195:UI-02']
+FIXED: ['r192:R192-04']
+COUNT 22 40
+
+Notes: the r144ui, r195 and e2e differences were caused by an interrupted duplicate gate run that left three
+release switches on (newDashboard, editIssuedInvoices, indiaEdition). After restoring them to their defaults
+(off), journeys144 passed 11/11, 73-r195 passed, and e2e failed only on the known baseline checks
+(W8-01, W13-01..03, W14-01).
