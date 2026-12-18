@@ -81,6 +81,11 @@ try {
       && (e.foreignColumns || []).includes('foreignTotalCents') && (b.foreignColumns || []).includes('moneyInCents');
     return {ok, info: JSON.stringify({ec, bc, ef: e.foreignColumns, bf: b.foreignColumns})};
   });
+  await t('R212-10', 'Receivable Ageing shows each open document\'s transaction currency beside the home currency (USD invoice listed as USD; the as-of amount stays in CAD)', async () => {
+    const m = await out('ar-ageing', 'asOf=2026-10-31');
+    const got = (m.rows || []).map(r => [r.number, r.currency, r.homeCurrency].join(':')).sort();
+    return {ok: JSON.stringify(got) === JSON.stringify(['INV-1001:USD:CAD', 'INV-1002:CAD:CAD']) && cols(m).includes('currency'), info: JSON.stringify(got)};
+  });
 } finally {
   save('r212.json');
 }
