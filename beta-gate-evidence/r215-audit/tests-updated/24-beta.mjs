@@ -62,7 +62,7 @@ await t('BS-06','Password reset: the email carries a one-time link; the new pass
   const session=await old.call('auth/me',{company:false});
   return {ok:req.s===200&&!!token&&done.s===200&&reuse.s>=400&&newOk&&!oldOk&&session.s===401,info:`request ${req.s}; link ${token?'in email':'missing'}; reset ${done.s}; reuse ${reuse.s}; new password ${newOk}; old password ${oldOk?'still works':'refused'}; earlier session ${session.s}`}});
 await t('BS-07','Accepting an invitation records the terms and privacy versions shown on the published Terms and Privacy pages',async()=>{
-  const page=async f=>(await (await fetch('https://gate.test/'+f)).text()).match(/(?:document\s+)?version:\s*(\d{4}-\d\d-\d\d[a-z0-9.-]*)/i)?.[1]; // R215: pages say "Version: 2026-10-21-beta.1"
+  const page=async f=>(await (await fetch('https://gate.test/'+f)).text()).replace(/<[^>]+>/g,'').match(/(?:document\s+)?version:\s*(\d{4}-\d\d-\d\d[a-z0-9.-]*)/i)?.[1]; // R215: pages say "Version: 2026-10-21-beta.1"
   const terms=await page('terms.html'),privacy=await page('privacy.html');
   const row=sql(`SELECT CONCAT(ta.terms_version,'|',ta.privacy_version) FROM terms_acceptances ta JOIN users u ON u.id=ta.user_id WHERE u.email='${memberEmail}' ORDER BY ta.accepted_at DESC LIMIT 1`);
   return {ok:!!terms&&row===`${terms}|${privacy}`,info:`pages: terms ${terms}, privacy ${privacy}; recorded ${row}`}});

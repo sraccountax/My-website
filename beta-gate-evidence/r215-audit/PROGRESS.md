@@ -11,4 +11,4 @@ Test server: /srv/gate (synthetic data only). Register: REGISTER.md. Coverage: C
 - [x] B5 performance (perf2 baseline vs after)
 - [x] B6 UI/UX and accessibility (UI-001..005)
 - [x] B7 functional gaps and baseline failures (AUD-002..008, FUNC-001)
-- [ ] Package, full gate, release notes
+- [x] Package, full gate, release notes (gate-r215full/RESULTS.md; B-08 was an outdated test copy, passes at 2.45 s)

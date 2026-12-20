@@ -50,3 +50,11 @@ The full audit register is in `beta-gate-evidence/r215-audit/REGISTER.md` of the
 - Audit probes `sec-r215`, `xss-r215`, `integrity-r215`, `perf-r215`, `perf2-r215` and `a11y-r215` are in the evidence folder.
 - Full gate on the R215 package: see the evidence folder.
 - All of this was tested on the test server only. Nothing was run on IONOS.
+
+## Deployment (staging first)
+1. Back up the database and the current files on the staging site.
+2. Upload the package contents over the existing installation. Keep `config/` and the secrets as they are; do not rotate app.secret.
+3. No schema change: schema stays 46. On the first request that needs it, the app adds the index `journal_lines_txn_currency_idx` on `journal_lines (txn_currency)`. To roll it back: `ALTER TABLE journal_lines DROP INDEX journal_lines_txn_currency_idx;`.
+4. Clear the browser cache or hard-reload; the asset token is 5990-r215-audit.
+5. Check sign-in, the dashboard, Match and Post, an invoice, Profit and Loss and the Balance Sheet on a test company. Then run the document posting check (Settings) on a test company.
+6. Production needs your separate authorization. Rollback: restore the previous files; the index can stay or be dropped.
