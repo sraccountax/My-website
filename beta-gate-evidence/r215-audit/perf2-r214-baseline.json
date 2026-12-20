@@ -1,0 +1,99 @@
+{
+ "company": "company_9affe8862207011ce6535cfb6ea082d7",
+ "counts": {
+  "journalLines": "31351",
+  "bankLines": "3000",
+  "pending": "3000",
+  "invoices": "5000",
+  "bills": "2000"
+ },
+ "api": {
+  "workspace": {
+   "status": 200,
+   "medianMs": 1153,
+   "kb": 13319
+  },
+  "workspace/summary": {
+   "status": 200,
+   "medianMs": 186,
+   "kb": 3
+  },
+  "bank-transactions/list": {
+   "status": 200,
+   "medianMs": 310,
+   "kb": 67
+  },
+  "bank-transactions/list?pending": {
+   "status": 200,
+   "medianMs": 47,
+   "kb": 67
+  },
+  "professional-output/v5980/trial-balance": {
+   "status": 200,
+   "medianMs": 258,
+   "kb": 7
+  },
+  "professional-output/v5980/balance-sheet": {
+   "status": 200,
+   "medianMs": 865,
+   "kb": 4
+  },
+  "professional-output/v5980/profit-loss": {
+   "status": 200,
+   "medianMs": 150,
+   "kb": 11
+  },
+  "professional-output/v5980/day-book": {
+   "status": 200,
+   "medianMs": 435,
+   "kb": 4354
+  },
+  "professional-output/v5980/general-ledger": {
+   "status": 200,
+   "medianMs": 555,
+   "kb": 2420
+  },
+  "professional-output/v5980/invoice-register": {
+   "status": 200,
+   "medianMs": 359,
+   "kb": 3520
+  },
+  "professional-output/v5980/ar-ageing": {
+   "status": 200,
+   "medianMs": 674,
+   "kb": 860
+  },
+  "professional-output/v5980/customer-balances": {
+   "status": 200,
+   "medianMs": 634,
+   "kb": 74
+  },
+  "documents/trade": {
+   "status": 413,
+   "medianMs": 99,
+   "kb": 0
+  },
+  "documents/trade/check": {
+   "status": 200,
+   "medianMs": 1492,
+   "kb": 0
+  }
+ },
+ "ui": {
+  "signInToDashboardMs": 2766,
+  "matchAndPost": 1201,
+  "matchAndPostRows": 5,
+  "dayBookMonth": 1956,
+  "dayBookMonthRows": 1,
+  "invoiceRegister": 2165,
+  "invoiceRegisterRows": 5000,
+  "customers": 390,
+  "customersRows": 400,
+  "reportsTimedOut": true,
+  "reports": 180080,
+  "reportsRows": 0,
+  "heapMb": 56,
+  "domNodes": 2764
+ },
+ "errs": []
+}
