@@ -1,0 +1,135 @@
+[
+ {
+  "id": "R216-01",
+  "area": "R216",
+  "title": "A purchase order is a commitment: creating and confirming it posts nothing (no journal entries, no stock), and it is numbered PO-00001",
+  "status": "PASS",
+  "evidence": "{\"number\":\"PO-00001\",\"status\":\"open\",\"before\":\"0\",\"after\":\"0\",\"stock\":\"0|0\"}"
+ },
+ {
+  "id": "R216-02",
+  "area": "R216",
+  "title": "Receipt of 6 widgets at 5.00: Dr Inventory 30.00, Cr Goods Received Not Invoiced 30.00; stock 6 at 30.00; nothing owed to the vendor yet (AP 0)",
+  "status": "PASS",
+  "evidence": "{\"s\":201,\"num\":\"GRN-00001\",\"inv\":3000,\"grni\":-3000,\"ap\":0,\"stock\":\"6000|3000\"}"
+ },
+ {
+  "id": "R216-03",
+  "area": "R216",
+  "title": "Receiving more than is left on the order (5 when 4 remain) is refused and changes nothing",
+  "status": "PASS",
+  "evidence": "{\"s\":409,\"code\":\"order_event_over\"}"
+ },
+ {
+  "id": "R216-04",
+  "area": "R216",
+  "title": "Vendor invoice from the order for the 6 received, billed at 5.50 + HST: AP 37.29 (33.00 + 4.29); GRNI cleared to 0; Inventory stays 30.00 (no second stock-in); the 3.00 price difference goes to Purchase Price Variance; HST recoverable 4.29",
+  "status": "PASS",
+  "evidence": "{\"s\":201,\"ap\":-3729,\"grni\":0,\"inv\":3000,\"ppv\":300,\"itc\":429,\"stock\":\"6000|3000\"}"
+ },
+ {
+  "id": "R216-05",
+  "area": "R216",
+  "title": "Billing 2 more before they arrive books them as a normal vendor invoice line: stock in 2 at 10.00 (Inventory 40.00, 8 units), AP +11.30; the order shows 8 received and 8 billed",
+  "status": "PASS",
+  "evidence": "{\"s\":201,\"inv\":4000,\"stock\":\"8000|4000\",\"ap\":-4859,\"done\":8,\"billed\":8}"
+ },
+ {
+  "id": "R216-06",
+  "area": "R216",
+  "title": "Receiving the last 2: Inventory 50.00 (10 units), GRNI 10.00 credit; the order check agrees with the ledger (GRNI 10.00 = 2 received not invoiced)",
+  "status": "PASS",
+  "evidence": "{\"s\":201,\"inv\":5000,\"grni\":-1000,\"check\":{\"ledgerCents\":1000,\"ordersCents\":1000,\"differenceCents\":0,\"openCount\":1,\"open\":[{\"order\":\"PO-00001\",\"orderId\":\"order_e9c494add90c3147593bf0e563bfca1f\",\"description\":\"Widgets\",\"quantity\":2,\"valueCents\":1000}]},\"status\":\"ok\"}"
+ },
+ {
+  "id": "R216-07",
+  "area": "R216",
+  "title": "Closing an order with goods received but not invoiced is refused, so Goods Received Not Invoiced cannot be stranded",
+  "status": "PASS",
+  "evidence": "{\"s\":409,\"code\":\"order_not_settled\"}"
+ },
+ {
+  "id": "R216-08",
+  "area": "R216",
+  "title": "A receipt whose quantity is already billed cannot be reversed (GRN-00001 is billed; only 2 are free on the line)",
+  "status": "PASS",
+  "evidence": "{\"s\":409,\"code\":\"order_event_invoiced\"}"
+ },
+ {
+  "id": "R216-09",
+  "area": "R216",
+  "title": "Delivery of 3 widgets: stock out at FIFO cost 15.00 (3 × 5.00) into Goods Delivered Not Invoiced; no revenue and no Cost of Sales yet; stock 7 at 35.00",
+  "status": "PASS",
+  "evidence": "{\"s\":201,\"gdni\":1500,\"inv\":3500,\"cogs\":0,\"stock\":\"7000|3500\"}"
+ },
+ {
+  "id": "R216-10",
+  "area": "R216",
+  "title": "Invoice from the order for all 5: revenue 60.00, HST 7.80, AR 67.80; Cost of Sales 25.00 (15.00 from the delivery, 10.00 for the 2 shipped with the invoice); GDNI back to 0; stock 5 at 25.00; the order closes",
+  "status": "PASS",
+  "evidence": "{\"s\":201,\"rev\":-6000,\"hst\":-780,\"ar\":6780,\"cogs\":2500,\"gdni\":0,\"inv\":2500,\"stock\":\"5000|2500\",\"status\":\"closed\"}"
+ },
+ {
+  "id": "R216-11",
+  "area": "R216",
+  "title": "Void the invoice on 20 Sep (reversing entry): revenue, HST, AR and Cost of Sales back to 0; the 2 shipped with the invoice come back (stock 7 at 35.00); the 3 delivered stay in GDNI (15.00); the order reopens with 3 delivered and 0 invoiced",
+  "status": "PASS",
+  "evidence": "{\"s\":200,\"rev\":0,\"ar\":0,\"cogs\":0,\"gdni\":1500,\"inv\":3500,\"stock\":\"7000|3500\",\"status\":\"open\",\"done\":3,\"billed\":0}"
+ },
+ {
+  "id": "R216-12",
+  "area": "R216",
+  "title": "The voided order invoice cannot be restored on top of the reopened order quantities",
+  "status": "PASS",
+  "evidence": "{\"s\":409,\"code\":\"order_restore_blocked\"}"
+ },
+ {
+  "id": "R216-13",
+  "area": "R216",
+  "title": "Reverse the delivery on 21 Sep: stock back 3 at 15.00 (10 at 50.00), GDNI 0; the order check agrees with the ledger",
+  "status": "PASS",
+  "evidence": "{\"s\":200,\"gdni\":0,\"inv\":5000,\"stock\":\"10000|5000\",\"ck\":[{\"ledgerCents\":0,\"ordersCents\":0,\"differenceCents\":0,\"openCount\":0,\"open\":[]},{\"ledgerCents\":1000,\"ordersCents\":1000,\"differenceCents\":0,\"openCount\":1,\"open\":[{\"order\":\"PO-00001\",\"orderId\":\"order_e9c494add90c3147593bf0e563bfca1f\",\"description\":\"Widgets\",\"quantity\":2,\"valueCents\":1000}]}]}"
+ },
+ {
+  "id": "R216-14",
+  "area": "R216",
+  "title": "Service received before the bill: Dr Professional Fees 200.00 / Cr GRNI 200.00 (accrued); the bill then clears GRNI, so the expense is 200.00 once, HST recoverable +26.00 (total 31.59 with the two widget bills), and the order closes",
+  "status": "PASS",
+  "evidence": "{\"rec\":201,\"bill\":201,\"sAfterRec\":20000,\"gAfterRec\":-21000,\"fees\":20000,\"grni\":-1000,\"itc\":3159,\"status\":\"closed\"}"
+ },
+ {
+  "id": "R216-15",
+  "area": "R216",
+  "title": "Roles and company isolation: a viewer can read an order but not create one or receive goods (403); another company's owner gets 404 for this order",
+  "status": "PASS",
+  "evidence": "{\"viewerCreate\":403,\"viewerReceive\":403,\"viewerRead\":200,\"otherRead\":404,\"otherReceive\":404}"
+ },
+ {
+  "id": "R216-16",
+  "area": "R216",
+  "title": "A draft invoice of 3 from a 4-unit order holds those 3: a second draft for 2 is refused, the order shows 3 on a draft, posts nothing, and cannot be cancelled while the draft exists",
+  "status": "PASS",
+  "evidence": "{\"draft\":201,\"tooMuch\":[409,\"order_doc_over\"],\"pending\":3,\"cancel\":[409,\"order_has_drafts\"]}"
+ },
+ {
+  "id": "R216-17",
+  "area": "R216",
+  "title": "Whole-company checks after every step: debits equal credits; the Inventory account equals the stock records; the order check shows no difference",
+  "status": "PASS",
+  "evidence": "{\"debits\":96319,\"credits\":96319,\"inventory\":\"ok\",\"invDiff\":0,\"orders\":\"ok\",\"grni\":0,\"gdni\":0}"
+ },
+ {
+  "id": "R216-18",
+  "area": "R216",
+  "title": "Issuing that draft later from the normal invoice screen: nothing was delivered, so the 3 ship with the invoice (stock out 3 at 15.00: 10 at 50.00 becomes 7 at 35.00); revenue 36.00; Cost of Sales 15.00; the order shows 3 delivered and 3 invoiced, none on a draft",
+  "status": "PASS",
+  "evidence": "{\"s\":200,\"rev\":-3600,\"cogs\":1500,\"stock\":\"7000|3500\",\"done\":3,\"billed\":3,\"pending\":0}"
+ },
+ {
+  "id": "R216-19",
+  "area": "R216",
+  "title": "Checks again after the late issue: debits equal credits; Inventory account equals the stock records; the order check shows no difference",
+  "status": "PASS",
+  "evidence": "{\"debits\":101419,\"credits\":101419,\"inventory\":\"ok\",\"orders\":\"ok\"}"
+ }
+]
