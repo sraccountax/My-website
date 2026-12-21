@@ -5,7 +5,7 @@ Core areas (summary.json): 779 pass, 7 info, 8 fail. Fourteen failures from the 
 
 | Check | Status in full run | Re-run alone | Cause |
 | --- | --- | --- | --- |
-| G-11, G-11b, G-14, G-15, G-17 (guided) | fail | 30-guided passes in full | Order-dependent in the full run (state left by earlier suites). |
+| G-11, G-11b, G-14, G-15, G-17 (guided) | fail | pass (23/23, also after the volume suite) | G-11: the list redraw after the void closed the Actions menu the test had opened; the other four followed from it (TEST-002). |
 | BS-07 | fail | pass | The test read the version out of HTML; it now strips tags first. |
 | B-08 (volume) | fail | pass: Match and Post shows 3,000 entries in 2.45 s | The gate ran an outdated copy (t/vol/vol-ui.mjs) that waited for the removed review queue's "matching" text. |
 | BT-05 | fail | pass | Order-dependent. |
