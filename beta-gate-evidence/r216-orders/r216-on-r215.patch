@@ -1,0 +1,1504 @@
+diff --git a/.htaccess b/.htaccess
+index 58d9e47..bcae16a 100644
+--- a/.htaccess
++++ b/.htaccess
+@@ -40,7 +40,7 @@ ErrorDocument 404 /404.html
+   # every release changes the token (here, in app.html, tegh-gate-v5990.js and tegh-preflight-v5990.js). Browsers
+   # keep such files instead of re-checking each one on every page load (see the Cache-Control rule below). Files
+   # requested with an older, fixed token keep the previous behaviour.
+-  RewriteCond %{QUERY_STRING} (^|&)v=5990-r215-audit(&|$)
++  RewriteCond %{QUERY_STRING} (^|&)v=5990-r216-orders(&|$)
+   RewriteRule ^assets/ - [E=TEGH_RELEASE_ASSET:1]
+ 
+   # Existing files/directories are served normally. Unknown paths fall through to a real 404.
+diff --git a/R216-CHANGES.md b/R216-CHANGES.md
+new file mode 100644
+index 0000000..e4489bc
+--- /dev/null
++++ b/R216-CHANGES.md
+@@ -0,0 +1,75 @@
++# R216 — sales orders and purchase orders (on R215)
++
++## What is new
++- **Sales Orders** (Receivables) and **Purchase Orders** (Payables): create, edit, confirm, deliver or receive, invoice, close, cancel and reopen. Numbers SO-00001, PO-00001; deliveries DN-00001; receipts GRN-00001.
++- **Create the invoice or vendor invoice from the order.** Choose the lines and quantities; it can be issued at once or saved as a draft. Drafts reserve their quantity, so an order cannot be invoiced twice.
++- **Quantities per line:** ordered, received or delivered, invoiced, still to receive or deliver, still to invoice, and the quantity on drafts.
++- **Order check** (`orders/check`): the Goods Received Not Invoiced and Goods Delivered Not Invoiced accounts compared with the open order lines.
++
++## How it affects the books (accrual basis)
++An order is a commitment, so creating, confirming or editing one posts nothing.
++
++| Step | Entry |
++| --- | --- |
++| Receipt on a purchase order, stocked item | Dr Inventory 1400 / Cr Goods Received Not Invoiced 2150, at the order price (home currency at the receipt date's rate). Stock enters the stock records at that cost. |
++| Receipt, service or non-stocked item | Dr the line's expense or asset account / Cr 2150 (an accrual). |
++| Vendor invoice from the order, received quantity | The bill posts as usual (AP, recoverable tax). The received part is cleared: Dr 2150 at the received value, Cr the bill line's account. Any price or exchange-rate difference goes to Purchase Price Variance 6030 for stocked items, or stays in the line's account otherwise. No second stock-in. |
++| Vendor invoice, quantity not yet received | A normal vendor invoice line. Stocked items come into stock at the invoice cost. |
++| Delivery on a sales order, stocked item | Stock out at cost under the company's method (weighted average, FIFO or LIFO): Dr Goods Delivered Not Invoiced 1410 / Cr Inventory 1400. |
++| Delivery, service or non-stocked item | Quantity only. |
++| Invoice from the order, delivered quantity | Revenue, tax and AR as usual. The delivered cost moves from 1410 to Cost of Sales 6000, so cost is recognised with the revenue. |
++| Invoice, quantity not yet delivered | Ships with the invoice (stock out and Cost of Sales as before). |
++| Reverse a receipt or delivery | Allowed while it is not invoiced; a reversing entry is posted on the chosen date. |
++| Void an invoice or vendor invoice made from an order | Its clearing entry is reversed the same way as the document (removed, or reversed on the void date). The quantities reopen on the order. Such a document cannot be restored; create a new one from the order. |
++
++Accounts 2150, 1410 and 6030 are created the first time they are needed. If a code is already used for another account, the next free code is used. On the **cash basis**, orders track quantities only.
++
++## Controls
++- Roles:
++  - Viewers and stock keepers can read orders.
++  - Stock keepers can record receipts and deliveries.
++  - Writing an order needs the invoice or vendor-invoice write permission.
++  - Reversing a receipt or delivery needs the reverse permission.
++  - Another company's order returns 404.
++- Refused actions:
++  - receiving or delivering more than the order;
++  - invoicing more than the order (drafts count);
++  - closing with received or delivered quantity that is not invoiced (this would strand 2150 or 1410);
++  - cancelling an order that has activity or an open draft;
++  - correcting an issued invoice made from an order.
++- Period locks and future-date checks apply to receipts, deliveries and reversals.
++
++## Also changed
++- **Accessibility:** the drag scrollbar (`tegh-activity-r22.js`) now carries its required scrollbar values from the start. The orders screens found this.
++- **Product page:** the Invoicing card mentions sales and purchase orders.
++
++## Database
++- Schema stays 46.
++- Six tables are created on first use: `trade_orders`, `trade_order_lines`, `trade_order_events`, `trade_order_event_lines`, `trade_order_links` and `trade_order_sequences`. No existing table is altered.
++- Rollback: restore the R215 files. The new tables can stay, since nothing else reads them. If you drop them, do it only on a database with no orders you need.
++
++## Not included (known limits)
++- No printable order PDF and no emailing of orders to customers or vendors.
++- No deposits taken against a sales order. Use a customer payment, which becomes a customer advance.
++- No back-order report.
++- No partial price changes on a sales order invoice: the invoice uses the order price. A vendor invoice from an order can carry a different price.
++- No landed costs and no tolerance on over-receipt.
++- One stock location: receipts and deliveries use the default location.
++- Purchase orders in a foreign currency use the receipt date's recorded rate. The difference to the vendor invoice rate goes to Purchase Price Variance (stocked) or the line's account, not to FX gain or loss.
++- If a draft invoice made from an order is edited so that a line changes item, that line is booked as an ordinary line and the order keeps it open.
++
++## Tests (test server only, synthetic data)
++- `86-r216`, 19/19. Hand-calculated postings: receipt, billing at a different price, billing before receipt, delivery, invoice, void on a date, refused restore, delivery reversal, a service order accrual, roles and isolation, drafts, a draft issued later from the normal invoice screen, and debits = credits with the Inventory account = stock records and the order check at 0 after every step.
++- `87-r216ui`, 8/8. A browser run of both flows; axe-core WCAG 2.1 A/AA with 0 violations in light and dark; no sideways scroll at 390 px.
++- Regression: see the full-gate results in the evidence folder.
++- Nothing was run on IONOS.
++
++## Deployment (staging first)
++1. Back up the staging database and files.
++2. Upload the package over the installation. Keep `config/` and the secrets as they are, and do not rotate app.secret.
++3. Hard-reload the browser. The asset token is 5990-r216-orders.
++4. On a test company, check each flow:
++   - Create a purchase order, receive part of it, and create the vendor invoice. Check that 2150 clears.
++   - Create a sales order, deliver it and invoice it. Check that 1410 clears.
++   - Run the order check and the inventory check.
++5. Production needs your separate authorization.
+diff --git a/api/accounting.php b/api/accounting.php
+index 431f25c..811bd4d 100644
+--- a/api/accounting.php
++++ b/api/accounting.php
+@@ -282,6 +282,7 @@ function add_journal_entry(array $user, string $companyId, string $date, string
+             ->execute([new_id('japproval'),$companyId,$entryId,$sourceType,$sourceId,$debits,$contentHash,$user['id']]);
+     }
+     // R214: a posted invoice, bill or note moves its stocked items in the same transaction.
++    if(!$requiresApproval&&function_exists('tegh_r216_on_entry'))tegh_r216_on_entry($user,$companyId,$sourceType,$sourceId,$reversalOfId); // R216: orders first, so the inventory step knows what they moved
+     if(!$requiresApproval&&function_exists('tegh_r214_inv_on_entry'))tegh_r214_inv_on_entry($user,$companyId,$sourceType,$sourceId,$reversalOfId);
+     return $entryId;
+ }
+diff --git a/api/index.php b/api/index.php
+index 34884f7..7028ada 100644
+--- a/api/index.php
++++ b/api/index.php
+@@ -233,6 +233,7 @@ require_once __DIR__ . '/report_comparison_r20.php';
+     require_once __DIR__ . '/trade_documents_r213.php'; // R213
+     require_once __DIR__ . '/financial_presentation_r214.php'; // R214
+     require_once __DIR__ . '/inventory_r214.php'; // R214
++    require_once __DIR__ . '/orders_r216.php'; // R216: sales and purchase orders
+     tegh_r211_schema_ready(); // R211: transaction-currency fields on ledger lines (added outside any transaction)
+     require_once __DIR__ . '/banking_entries_r182.php';
+     require_once __DIR__ . '/bank_unpost_r186.php';
+@@ -277,6 +278,7 @@ require_once __DIR__ . '/report_comparison_r20.php';
+     if ($route === 'companies') handle_companies();
+     if (str_starts_with($route, 'ledger-currency/')) handle_ledger_currency_r211(substr($route, 16)); // R211
+     if ($route === 'documents/trade' || str_starts_with($route, 'documents/trade/')) handle_trade_documents_r213(substr($route, 15)); // R213
++    if ($route === 'orders' || str_starts_with($route, 'orders/')) handle_orders_r216(substr($route, 6)); // R216
+     if ($route === 'inventory' || str_starts_with($route, 'inventory/')) { require_once __DIR__ . '/inventory_api_r214.php'; handle_inventory_r214(substr($route, 10)); } // R214
+     if ($route === 'workspace') handle_workspace();
+     if ($route === 'customers') handle_customers();
+diff --git a/api/inventory_r214.php b/api/inventory_r214.php
+index 3e22375..90d8960 100644
+--- a/api/inventory_r214.php
++++ b/api/inventory_r214.php
+@@ -358,9 +358,11 @@ function tegh_r214_inv_process(array $user, string $companyId, string $sourceTyp
+         $total = 0;
+         foreach ($lines->fetchAll(PDO::FETCH_ASSOC) as $l) {
+             $item = tegh_r214_inv_item_for_product($companyId, (string)$l['product_service_id']);
+-            if (!$item || (int)$l['quantity_milli'] <= 0) continue;
++            // R216: quantity already delivered on a sales order left stock with the delivery.
++            $out = (int)$l['quantity_milli'] - (function_exists('tegh_r216_covered') ? tegh_r216_covered($companyId, 'invoice', $sourceId, (string)$l['id']) : 0);
++            if (!$item || $out <= 0) continue;
+             $item['name'] = (string)$l['description'];
+-            [$mid, $cost] = tegh_r214_inv_out($user, $companyId, $item, $loc, (string)$inv['issue_date'], 'sale', (int)$l['quantity_milli'], 'invoice', $sourceId, (string)$l['id']);
++            [$mid, $cost] = tegh_r214_inv_out($user, $companyId, $item, $loc, (string)$inv['issue_date'], 'sale', $out, 'invoice', $sourceId, (string)$l['id']);
+             $ids[] = $mid;
+             $total += $cost;
+         }
+@@ -387,7 +389,12 @@ function tegh_r214_inv_process(array $user, string $companyId, string $sourceTyp
+             $item = tegh_r214_inv_item_for_product($companyId, (string)$l['product_service_id']);
+             if (!$item || (int)$l['quantity_milli'] <= 0) continue;
+             $value = (int)$l['amount_cents'] + (int)$l['cost_tax_cents'];
+-            $ids[] = tegh_r214_inv_in($user, $companyId, $item, $loc, (string)$bill['bill_date'], 'purchase', (int)$l['quantity_milli'], $value, 'bill', $sourceId, $l['id'] !== null ? (string)$l['id'] : null);
++            // R216: quantity already received on a purchase order entered stock with the receipt; only the rest comes in here.
++            $qtyIn = (int)$l['quantity_milli'];
++            $covered = $l['id'] !== null && function_exists('tegh_r216_covered') ? tegh_r216_covered($companyId, 'bill', $sourceId, (string)$l['id']) : 0;
++            if ($covered > 0) { $value -= tegh_r216_part($value, $covered, $qtyIn); $qtyIn -= $covered; }
++            if ($qtyIn <= 0) continue;
++            $ids[] = tegh_r214_inv_in($user, $companyId, $item, $loc, (string)$bill['bill_date'], 'purchase', $qtyIn, $value, 'bill', $sourceId, $l['id'] !== null ? (string)$l['id'] : null);
+             if ((string)$l['account_id'] !== (string)$s['inventory_account_id']) {
+                 $journal[] = [(string)$s['inventory_account_id'], $value, 'Inventory in · ' . $bill['number']];
+                 $journal[] = [(string)$l['account_id'], -$value, 'Moved to inventory · ' . $bill['number']];
+diff --git a/api/orders_r216.php b/api/orders_r216.php
+new file mode 100644
+index 0000000..4a17a62
+--- /dev/null
++++ b/api/orders_r216.php
+@@ -0,0 +1,944 @@
++<?php
++declare(strict_types=1);
++
++/* R216: sales orders and purchase orders, inside Receivables and Payables.
++
++   An order is a commitment, so creating, confirming or changing it posts nothing (IAS 37, ASPE 3290: no
++   liability or revenue before goods or services change hands). The books change when goods move and when
++   the invoice is issued. All of this applies to accrual-basis companies; on the cash basis orders track
++   quantities only, as invoices and vendor invoices there post when paid.
++
++   Purchase order
++     - receipt of goods or services (accrual): Dr Inventory (stocked item, at the order price in home currency at
++       the receipt date's rate) or the line's expense/asset account; Cr Goods Received Not Invoiced (2150, a
++       current liability). Stocked items enter the stock records at that cost.
++     - vendor invoice from the order: for the quantity already received, the vendor invoice line is cleared
++       against Goods Received Not Invoiced at the received value; any price or exchange-rate difference goes to
++       Purchase Price Variance (6030) for stocked items and stays in the line's account otherwise. Quantity billed
++       beyond what was received is booked as a normal vendor invoice line (stock in at the invoice cost).
++   Sales order
++     - delivery (accrual, stocked item): stock out at cost under the company's cost method; Dr Goods Delivered Not
++       Invoiced (1410, a current asset), Cr Inventory. Services and untracked products record quantity only.
++     - invoice from the order: revenue and tax as for any invoice; for the quantity already delivered the cost is
++       moved from Goods Delivered Not Invoiced to Cost of Sales, so cost is recognised with the revenue
++       (IFRS 15 / ASPE 3400 with IAS 2.34). Quantity invoiced beyond what was delivered ships with the invoice.
++   Reversals: a receipt or delivery that has not been invoiced can be reversed on a date. Voiding an invoice or
++   vendor invoice made from an order reverses its clearing entry the same way the void treats the document,
++   and the quantities become open again on the order.
++
++   Goods Received Not Invoiced and Goods Delivered Not Invoiced should be cleared by period end; the order check
++   lists every open receipt and delivery so they can be invoiced or accrued. */
++
++const TEGH_R216_STATUSES = ['draft', 'open', 'closed', 'cancelled'];
++
++function tegh_r216_schema(): bool
++{
++    static $ready = null;
++    if ($ready !== null) return $ready;
++    $c = 'ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci';
++    $defs = [
++        'trade_orders' => "CREATE TABLE IF NOT EXISTS trade_orders (
++ id VARCHAR(64) NOT NULL PRIMARY KEY,
++ company_id VARCHAR(64) NOT NULL,
++ order_kind ENUM('sales','purchase') NOT NULL,
++ number VARCHAR(40) NOT NULL,
++ party_id VARCHAR(64) NOT NULL,
++ order_date DATE NOT NULL,
++ expected_date DATE NULL,
++ status ENUM('draft','open','closed','cancelled') NOT NULL DEFAULT 'draft',
++ currency CHAR(3) NOT NULL,
++ reference VARCHAR(80) NULL,
++ memo VARCHAR(1000) NULL,
++ closed_reason VARCHAR(500) NULL,
++ created_by VARCHAR(64) NOT NULL,
++ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
++ updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
++ UNIQUE KEY trade_orders_number_uq (company_id, order_kind, number),
++ KEY trade_orders_list_idx (company_id, order_kind, status, order_date),
++ KEY trade_orders_party_idx (company_id, party_id),
++ CONSTRAINT trade_orders_company_fk FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE
++) $c",
++        'trade_order_lines' => "CREATE TABLE IF NOT EXISTS trade_order_lines (
++ id VARCHAR(64) NOT NULL PRIMARY KEY,
++ company_id VARCHAR(64) NOT NULL,
++ order_id VARCHAR(64) NOT NULL,
++ sort_order INT NOT NULL DEFAULT 0,
++ product_service_id VARCHAR(64) NULL,
++ description VARCHAR(500) NOT NULL,
++ account_id VARCHAR(64) NULL,
++ tax_code_id VARCHAR(64) NULL,
++ qty_milli BIGINT NOT NULL,
++ unit_price_cents BIGINT NOT NULL,
++ done_milli BIGINT NOT NULL DEFAULT 0,
++ done_value_cents BIGINT NOT NULL DEFAULT 0,
++ billed_milli BIGINT NOT NULL DEFAULT 0,
++ billed_value_cents BIGINT NOT NULL DEFAULT 0,
++ KEY trade_order_lines_order_idx (order_id, sort_order),
++ KEY trade_order_lines_product_idx (company_id, product_service_id),
++ CONSTRAINT trade_order_lines_order_fk FOREIGN KEY (order_id) REFERENCES trade_orders(id) ON DELETE CASCADE,
++ CONSTRAINT trade_order_lines_qty_ck CHECK (qty_milli > 0 AND unit_price_cents >= 0 AND done_milli >= 0 AND billed_milli >= 0)
++) $c",
++        'trade_order_events' => "CREATE TABLE IF NOT EXISTS trade_order_events (
++ id VARCHAR(64) NOT NULL PRIMARY KEY,
++ company_id VARCHAR(64) NOT NULL,
++ order_id VARCHAR(64) NOT NULL,
++ event_kind ENUM('receipt','delivery') NOT NULL,
++ number VARCHAR(40) NOT NULL,
++ event_date DATE NOT NULL,
++ status ENUM('posted','reversed') NOT NULL DEFAULT 'posted',
++ memo VARCHAR(500) NULL,
++ exchange_rate_micros BIGINT NOT NULL DEFAULT 1000000,
++ journal_entry_id VARCHAR(64) NULL,
++ reversal_entry_id VARCHAR(64) NULL,
++ reversal_date DATE NULL,
++ reversal_reason VARCHAR(500) NULL,
++ reversed_by VARCHAR(64) NULL,
++ created_by VARCHAR(64) NOT NULL,
++ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
++ UNIQUE KEY trade_order_events_number_uq (company_id, event_kind, number),
++ KEY trade_order_events_order_idx (order_id, event_date),
++ CONSTRAINT trade_order_events_order_fk FOREIGN KEY (order_id) REFERENCES trade_orders(id) ON DELETE CASCADE
++) $c",
++        'trade_order_event_lines' => "CREATE TABLE IF NOT EXISTS trade_order_event_lines (
++ id VARCHAR(64) NOT NULL PRIMARY KEY,
++ company_id VARCHAR(64) NOT NULL,
++ event_id VARCHAR(64) NOT NULL,
++ order_line_id VARCHAR(64) NOT NULL,
++ qty_milli BIGINT NOT NULL,
++ value_cents BIGINT NOT NULL DEFAULT 0,
++ stocked TINYINT(1) NOT NULL DEFAULT 0,
++ movement_id VARCHAR(64) NULL,
++ KEY trade_order_event_lines_event_idx (event_id),
++ KEY trade_order_event_lines_line_idx (order_line_id),
++ CONSTRAINT trade_order_event_lines_event_fk FOREIGN KEY (event_id) REFERENCES trade_order_events(id) ON DELETE CASCADE
++) $c",
++        'trade_order_links' => "CREATE TABLE IF NOT EXISTS trade_order_links (
++ id VARCHAR(64) NOT NULL PRIMARY KEY,
++ company_id VARCHAR(64) NOT NULL,
++ doc_type ENUM('invoice','bill') NOT NULL,
++ doc_id VARCHAR(64) NOT NULL,
++ doc_sort_order INT NOT NULL,
++ doc_line_id VARCHAR(64) NULL,
++ order_id VARCHAR(64) NOT NULL,
++ order_line_id VARCHAR(64) NOT NULL,
++ status ENUM('pending','active','void','dropped') NOT NULL DEFAULT 'pending',
++ covered_milli BIGINT NOT NULL DEFAULT 0,
++ direct_milli BIGINT NOT NULL DEFAULT 0,
++ cleared_value_cents BIGINT NOT NULL DEFAULT 0,
++ journal_entry_id VARCHAR(64) NULL,
++ processed_at DATETIME NULL,
++ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
++ KEY trade_order_links_doc_idx (company_id, doc_type, doc_id),
++ KEY trade_order_links_line_idx (order_line_id, status),
++ CONSTRAINT trade_order_links_order_fk FOREIGN KEY (order_id) REFERENCES trade_orders(id) ON DELETE CASCADE
++) $c",
++        'trade_order_sequences' => "CREATE TABLE IF NOT EXISTS trade_order_sequences (
++ company_id VARCHAR(64) NOT NULL,
++ seq_key VARCHAR(20) NOT NULL,
++ next_number INT NOT NULL DEFAULT 1,
++ PRIMARY KEY (company_id, seq_key),
++ CONSTRAINT trade_order_sequences_company_fk FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE
++) $c",
++    ];
++    try {
++        foreach ($defs as $table => $sql) if (!schema_table_exists($table)) db()->exec($sql);
++        $ready = true;
++        foreach (array_keys($defs) as $table) $ready = $ready && schema_table_exists($table);
++    } catch (Throwable $e) {
++        $ready = false;
++    }
++    return $ready;
++}
++
++function tegh_r216_ready(): bool
++{
++    static $exists = null;
++    if ($exists === null) { try { $exists = schema_table_exists('trade_order_links'); } catch (Throwable $e) { $exists = false; } }
++    return $exists;
++}
++
++/* ---------- small helpers ---------- */
++
++function tegh_r216_part(int $value, int $part, int $whole): int
++{
++    if ($whole <= 0 || $part >= $whole) return $value;
++    if ($part <= 0) return 0;
++    $num = $value * $part * 2;
++    $den = $whole * 2;
++    return $num >= 0 ? intdiv($num + $whole, $den) : -intdiv(-$num + $whole, $den);
++}
++
++function tegh_r216_qty_text(int $milli): string
++{
++    return rtrim(rtrim(number_format($milli / 1000, 3, '.', ''), '0'), '.');
++}
++
++function tegh_r216_qty(mixed $v, string $label = 'Quantity'): int
++{
++    if (!is_numeric($v)) fail($label . ' must be a number.', 422, 'order_quantity_invalid');
++    $q = (int)round((float)$v * 1000);
++    if ($q <= 0 || $q > 1000000000) fail($label . ' must be greater than zero and no more than 1,000,000.', 422, 'order_quantity_invalid');
++    return $q;
++}
++
++function tegh_r216_next_number(string $companyId, string $key, string $prefix): string
++{
++    db()->prepare('INSERT IGNORE INTO trade_order_sequences (company_id, seq_key, next_number) VALUES (?, ?, 1)')->execute([$companyId, $key]);
++    $q = db()->prepare('SELECT next_number FROM trade_order_sequences WHERE company_id=? AND seq_key=? FOR UPDATE');
++    $q->execute([$companyId, $key]);
++    $n = (int)$q->fetchColumn();
++    db()->prepare('UPDATE trade_order_sequences SET next_number=next_number+1 WHERE company_id=? AND seq_key=?')->execute([$companyId, $key]);
++    return $prefix . '-' . str_pad((string)$n, 5, '0', STR_PAD_LEFT);
++}
++
++/** The clearing accounts, created on first use. A code already used for another kind of account moves to the next free code. */
++function tegh_r216_account(string $companyId, string $key): string
++{
++    static $cache = [];
++    if (isset($cache[$companyId . $key])) return $cache[$companyId . $key];
++    $spec = [
++        'grni' => ['2150', 'Goods Received Not Invoiced', 'liability', '2620', 'Goods and services received from vendors that are not yet invoiced (purchase orders).'],
++        'gdni' => ['1410', 'Goods Delivered Not Invoiced', 'asset', '1120', 'Cost of goods delivered to customers that are not yet invoiced (sales orders).'],
++        'ppv' => ['6030', 'Purchase Price Variance', 'expense', '8518', 'Difference between the purchase order price received and the vendor invoice price.'],
++    ][$key];
++    [$code, $name, $type, $gifi, $desc] = $spec;
++    for ($i = 0; $i < 10; $i++) {
++        $try = (string)((int)$code + $i);
++        $q = db()->prepare('SELECT id, account_type, name FROM accounts WHERE company_id=? AND code=?');
++        $q->execute([$companyId, $try]);
++        $row = $q->fetch(PDO::FETCH_ASSOC);
++        if ($row && (string)$row['account_type'] === $type && (string)$row['name'] === $name) return $cache[$companyId . $key] = (string)$row['id'];
++        if ($row) continue;
++        $byName = db()->prepare('SELECT id FROM accounts WHERE company_id=? AND name=? AND account_type=? LIMIT 1');
++        $byName->execute([$companyId, $name, $type]);
++        if (($id = $byName->fetchColumn()) !== false) return $cache[$companyId . $key] = (string)$id;
++        $id = new_id('account');
++        db()->prepare('INSERT INTO accounts (id, company_id, code, name, description, account_type, normal_balance, is_control, gifi_code) VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?)')
++            ->execute([$id, $companyId, $try, $name, $desc, $type, in_array($type, ['asset', 'expense'], true) ? 'debit' : 'credit', $gifi]);
++        return $cache[$companyId . $key] = $id;
++    }
++    fail('Accounts ' . $code . ' to ' . ((int)$code + 9) . ' are all in use. Free one of them for ' . $name . '.', 409, 'order_account_code_taken');
++}
++
++function tegh_r216_accrual(array $company): bool
++{
++    return (string)($company['accounting_basis'] ?? 'accrual') === 'accrual';
++}
++
++/** The stocked inventory item for a product, when inventory is on; otherwise null. */
++function tegh_r216_stock_item(string $companyId, ?string $productId, bool $lock = true): ?array
++{
++    if (!$productId || !function_exists('tegh_r214_inv_enabled') || !tegh_r214_inv_enabled($companyId)) return null;
++    return tegh_r214_inv_item_for_product($companyId, $productId, $lock);
++}
++
++function tegh_r216_journal(array $user, string $companyId, string $date, string $sourceType, string $sourceId, string $memo, array $lines): ?string
++{
++    $by = [];
++    foreach ($lines as [$account, $amount, $lineMemo]) {
++        if ($amount === 0) continue;
++        $k = $account . '|' . $lineMemo;
++        $by[$k] = ($by[$k] ?? ['accountId' => $account, 'amount' => 0, 'memo' => $lineMemo]);
++        $by[$k]['amount'] += $amount;
++    }
++    $out = [];
++    foreach ($by as $l) if ($l['amount'] !== 0) $out[] = ['accountId' => $l['accountId'], 'debitCents' => $l['amount'] > 0 ? $l['amount'] : 0, 'creditCents' => $l['amount'] < 0 ? -$l['amount'] : 0, 'memo' => mb_substr($l['memo'], 0, 250)];
++    if (count($out) < 2) return null;
++    return add_journal_entry($user, $companyId, $date, $sourceType, $sourceId, mb_substr($memo, 0, 500), $out);
++}
++
++function tegh_r216_access(array $company, string $kind, string $need): void
++{
++    $role = (string)($company['role'] ?? '');
++    $doc = $kind === 'sales' ? 'invoices' : 'bills';
++    $ok = match ($need) {
++        'view' => company_role_can($role, $doc . '.view') || company_role_can($role, 'inventory.keep'),
++        'write' => company_role_can($role, $doc . '.write'),
++        'move' => company_role_can($role, $doc . '.write') || company_role_can($role, 'inventory.keep'),
++        'reverse' => company_role_can($role, $doc . '.reverse'),
++        default => false,
++    };
++    if (!$ok) fail('Your company role does not allow this on ' . ($kind === 'sales' ? 'sales orders.' : 'purchase orders.'), 403, 'permission_forbidden');
++}
++
++function tegh_r216_shows_money(array $company, string $kind): bool
++{
++    $role = (string)($company['role'] ?? '');
++    return company_role_can($role, ($kind === 'sales' ? 'invoices' : 'bills') . '.view');
++}
++
++function tegh_r216_load(string $companyId, string $orderId, bool $lock = false): array
++{
++    $q = db()->prepare('SELECT * FROM trade_orders WHERE company_id=? AND id=?' . ($lock ? ' FOR UPDATE' : ''));
++    $q->execute([$companyId, $orderId]);
++    $o = $q->fetch(PDO::FETCH_ASSOC);
++    if (!$o) fail('That order was not found in this company.', 404, 'order_not_found');
++    return $o;
++}
++
++function tegh_r216_lines(string $orderId, bool $lock = false): array
++{
++    $q = db()->prepare('SELECT * FROM trade_order_lines WHERE order_id=? ORDER BY sort_order, id' . ($lock ? ' FOR UPDATE' : ''));
++    $q->execute([$orderId]);
++    return $q->fetchAll(PDO::FETCH_ASSOC);
++}
++
++/** Quantity on draft invoices or vendor invoices from this order line that are not issued yet. */
++function tegh_r216_pending_qty(string $companyId, string $orderLineId, string $kind): int
++{
++    $docType = $kind === 'sales' ? 'invoice' : 'bill';
++    $sql = $docType === 'invoice'
++        ? "SELECT COALESCE(SUM(il.quantity_milli),0) FROM trade_order_links k JOIN invoices d ON d.id=k.doc_id AND d.company_id=k.company_id AND d.status='draft' JOIN invoice_lines il ON il.invoice_id=d.id AND il.sort_order=k.doc_sort_order WHERE k.company_id=? AND k.order_line_id=? AND k.status='pending' AND k.doc_type='invoice'"
++        : "SELECT COALESCE(SUM(bl.quantity_milli),0) FROM trade_order_links k JOIN bills d ON d.id=k.doc_id AND d.company_id=k.company_id AND d.status IN ('draft','submitted_for_approval','approved') JOIN bill_lines bl ON bl.bill_id=d.id AND bl.company_id=d.company_id AND bl.sort_order=k.doc_sort_order WHERE k.company_id=? AND k.order_line_id=? AND k.status='pending' AND k.doc_type='bill'";
++    $q = db()->prepare($sql);
++    $q->execute([$companyId, $orderLineId]);
++    return (int)$q->fetchColumn();
++}
++
++/** Open orders close themselves once every line is fully received or delivered and fully invoiced; a void reopens them. */
++function tegh_r216_refresh_status(string $companyId, string $orderId): void
++{
++    $o = tegh_r216_load($companyId, $orderId, true);
++    if (!in_array((string)$o['status'], ['open', 'closed'], true)) return;
++    if ((string)$o['status'] === 'closed' && $o['closed_reason'] !== null) return; // closed by hand stays closed
++    $complete = true;
++    foreach (tegh_r216_lines($orderId) as $l) if ((int)$l['done_milli'] < (int)$l['qty_milli'] || (int)$l['billed_milli'] < (int)$l['qty_milli']) { $complete = false; break; }
++    $want = $complete ? 'closed' : 'open';
++    if ($want !== (string)$o['status']) db()->prepare('UPDATE trade_orders SET status=? WHERE id=? AND company_id=?')->execute([$want, $orderId, $companyId]);
++}
++
++/* ---------- order payload ---------- */
++
++function tegh_r216_payload(array $company, array $o, bool $detail = true): array
++{
++    $companyId = (string)$company['id'];
++    $kind = (string)$o['order_kind'];
++    $money = tegh_r216_shows_money($company, $kind);
++    $party = db()->prepare($kind === 'sales' ? 'SELECT name FROM customers WHERE id=? AND company_id=?' : 'SELECT name FROM vendors WHERE id=? AND company_id=?');
++    $party->execute([(string)$o['party_id'], $companyId]);
++    $lines = [];
++    $total = 0;
++    foreach (tegh_r216_lines((string)$o['id']) as $l) {
++        $amount = (int)round((int)$l['qty_milli'] * (int)$l['unit_price_cents'] / 1000);
++        $total += $amount;
++        $row = ['id' => (string)$l['id'], 'productServiceId' => $l['product_service_id'], 'description' => (string)$l['description'], 'accountId' => $l['account_id'], 'taxCodeId' => $l['tax_code_id'],
++            'ordered' => (int)$l['qty_milli'] / 1000, 'done' => (int)$l['done_milli'] / 1000, 'billed' => (int)$l['billed_milli'] / 1000,
++            'toMove' => max(0, (int)$l['qty_milli'] - (int)$l['done_milli']) / 1000, 'toBill' => max(0, (int)$l['qty_milli'] - (int)$l['billed_milli']) / 1000,
++            'movedNotBilled' => max(0, (int)$l['done_milli'] - (int)$l['billed_milli']) / 1000,
++            'pendingOnDrafts' => $detail ? tegh_r216_pending_qty($companyId, (string)$l['id'], $kind) / 1000 : 0,
++            'stocked' => tegh_r216_stock_item($companyId, $l['product_service_id'], false) !== null];
++        if ($money) $row += ['unitPriceCents' => (int)$l['unit_price_cents'], 'amountCents' => $amount, 'clearingCents' => (int)$l['done_value_cents'] - (int)$l['billed_value_cents']];
++        $lines[] = $row;
++    }
++    $out = ['id' => (string)$o['id'], 'kind' => $kind, 'number' => (string)$o['number'], 'status' => (string)$o['status'], 'partyId' => (string)$o['party_id'], 'partyName' => (string)($party->fetchColumn() ?: ''),
++        'orderDate' => (string)$o['order_date'], 'expectedDate' => $o['expected_date'], 'currency' => (string)$o['currency'], 'reference' => $o['reference'], 'memo' => $o['memo'], 'closedReason' => $o['closed_reason'], 'lines' => $lines];
++    if ($money) $out['subtotalCents'] = $total;
++    if ($detail) {
++        $ev = db()->prepare('SELECT * FROM trade_order_events WHERE order_id=? AND company_id=? ORDER BY event_date, created_at, id');
++        $ev->execute([(string)$o['id'], $companyId]);
++        $out['events'] = [];
++        foreach ($ev->fetchAll(PDO::FETCH_ASSOC) as $e) {
++            $el = db()->prepare('SELECT order_line_id, qty_milli, value_cents FROM trade_order_event_lines WHERE event_id=? ORDER BY id');
++            $el->execute([(string)$e['id']]);
++            $out['events'][] = ['id' => (string)$e['id'], 'kind' => (string)$e['event_kind'], 'number' => (string)$e['number'], 'date' => (string)$e['event_date'], 'status' => (string)$e['status'], 'memo' => $e['memo'],
++                'journalEntryId' => $e['journal_entry_id'], 'reversalDate' => $e['reversal_date'], 'reversalReason' => $e['reversal_reason'],
++                'lines' => array_map(static fn(array $x): array => ['orderLineId' => (string)$x['order_line_id'], 'quantity' => (int)$x['qty_milli'] / 1000] + ($money ? ['valueCents' => (int)$x['value_cents']] : []), $el->fetchAll(PDO::FETCH_ASSOC))];
++        }
++        $dq = db()->prepare($kind === 'sales'
++            ? "SELECT DISTINCT d.id, d.number, d.status, d.issue_date doc_date, d.total_cents FROM trade_order_links k JOIN invoices d ON d.id=k.doc_id AND d.company_id=k.company_id WHERE k.company_id=? AND k.order_id=? AND k.doc_type='invoice' ORDER BY d.issue_date, d.number"
++            : "SELECT DISTINCT d.id, d.number, d.status, d.bill_date doc_date, d.total_cents FROM trade_order_links k JOIN bills d ON d.id=k.doc_id AND d.company_id=k.company_id WHERE k.company_id=? AND k.order_id=? AND k.doc_type='bill' ORDER BY d.bill_date, d.number");
++        $dq->execute([$companyId, (string)$o['id']]);
++        $out['documents'] = array_map(static fn(array $d): array => ['id' => (string)$d['id'], 'number' => (string)$d['number'], 'status' => (string)$d['status'], 'date' => (string)$d['doc_date']] + ($money ? ['totalCents' => (int)$d['total_cents']] : []), $dq->fetchAll(PDO::FETCH_ASSOC));
++    }
++    return $out;
++}
++
++/* ---------- create and edit ---------- */
++
++function tegh_r216_prepare(array $company, string $kind, array $input, ?array $existing = null): array
++{
++    $companyId = (string)$company['id'];
++    $partyId = clean_text($input['partyId'] ?? ($existing['party_id'] ?? ''), $kind === 'sales' ? 'Customer' : 'Vendor', 64);
++    $pq = db()->prepare($kind === 'sales' ? 'SELECT id, name FROM customers WHERE id=? AND company_id=? AND active=1' : 'SELECT id, name, default_currency, default_expense_account_id FROM vendors WHERE id=? AND company_id=? AND active=1');
++    $pq->execute([$partyId, $companyId]);
++    $party = $pq->fetch(PDO::FETCH_ASSOC);
++    if (!$party) fail($kind === 'sales' ? 'Choose an active customer.' : 'Choose an active vendor.', 422, 'order_party_invalid');
++    $orderDate = safe_date($input['orderDate'] ?? ($existing['order_date'] ?? ''), 'Order date');
++    $expected = trim((string)($input['expectedDate'] ?? ($existing['expected_date'] ?? '')));
++    $expected = $expected === '' ? null : safe_date($expected, $kind === 'sales' ? 'Delivery date' : 'Expected date');
++    if ($expected !== null && $expected < $orderDate) fail('The expected date cannot be before the order date.', 422, 'order_date_invalid');
++    $currency = safe_currency_code($input['currency'] ?? ($existing['currency'] ?? ($party['default_currency'] ?? null) ?? $company['currency']), 'Order currency');
++    if (!company_currency($companyId, $currency)) fail('Add that currency to the company before using it on an order.', 422, 'order_currency_invalid');
++    $raw = $input['lines'] ?? null;
++    if (!is_array($raw) || !array_is_list($raw) || count($raw) < 1 || count($raw) > 100) fail('An order needs between 1 and 100 lines.', 422, 'order_lines_invalid');
++    $productStmt = db()->prepare('SELECT id, kind, name, description, unit_price_cents, income_account_id FROM products_services WHERE id=? AND company_id=? AND active=1');
++    $lines = [];
++    foreach ($raw as $i => $line) {
++        if (!is_array($line)) fail('Each order line must be an object.', 422, 'order_lines_invalid');
++        $productId = trim((string)($line['productServiceId'] ?? ''));
++        $product = null;
++        if ($productId !== '') {
++            $productStmt->execute([$productId, $companyId]);
++            $product = $productStmt->fetch(PDO::FETCH_ASSOC);
++            if (!$product) fail('Line ' . ($i + 1) . ': choose an active product or service from this company.', 422, 'order_line_product');
++        } else $productId = null;
++        $description = trim((string)($line['description'] ?? ($product ? ($product['description'] ?: $product['name']) : '')));
++        if ($description === '' || mb_strlen($description) > 500) fail('Line ' . ($i + 1) . ' needs a description of up to 500 characters.', 422, 'order_line_description');
++        $qty = tegh_r216_qty($line['quantity'] ?? null, 'Line ' . ($i + 1) . ' quantity');
++        $unit = filter_var($line['unitPriceCents'] ?? ($product['unit_price_cents'] ?? null), FILTER_VALIDATE_INT);
++        if ($unit === false || $unit < 0 || $unit > 100000000000) fail('Line ' . ($i + 1) . ' needs a price of zero or more.', 422, 'order_line_price');
++        $accountId = trim((string)($line['accountId'] ?? ''));
++        if ($accountId !== '') {
++            $acct = company_account($companyId, $accountId);
++            $okType = $kind === 'sales' ? ['income'] : ['expense', 'asset'];
++            if (!$acct || !in_array((string)$acct['account_type'], $okType, true) || (bool)$acct['is_control']) fail('Line ' . ($i + 1) . ': choose a non-control ' . ($kind === 'sales' ? 'income' : 'expense or asset') . ' account.', 422, 'order_line_account');
++        } else $accountId = null;
++        if ($kind === 'purchase' && $accountId === null && !tegh_r216_stock_item($companyId, $productId, false)) {
++            $accountId = (string)($party['default_expense_account_id'] ?? '') ?: null;
++            if ($accountId === null) fail('Line ' . ($i + 1) . ': choose the expense or asset account this purchase goes to.', 422, 'order_line_account');
++        }
++        $taxCodeId = trim((string)($line['taxCodeId'] ?? '')) ?: null;
++        $lines[] = ['id' => trim((string)($line['id'] ?? '')) ?: null, 'productServiceId' => $productId, 'description' => $description, 'qty' => $qty, 'unit' => (int)$unit, 'accountId' => $accountId, 'taxCodeId' => $taxCodeId, 'sort' => $i];
++    }
++    return ['partyId' => $partyId, 'orderDate' => $orderDate, 'expectedDate' => $expected, 'currency' => $currency,
++        'reference' => optional_text($input['reference'] ?? ($existing['reference'] ?? null), 80), 'memo' => optional_text($input['memo'] ?? ($existing['memo'] ?? null), 1000), 'lines' => $lines];
++}
++
++function tegh_r216_save_lines(string $companyId, string $orderId, array $lines, bool $draft, string $kind): void
++{
++    $current = [];
++    foreach (tegh_r216_lines($orderId, true) as $l) $current[(string)$l['id']] = $l;
++    $keep = [];
++    foreach ($lines as $l) {
++        if ($l['id'] !== null && isset($current[$l['id']])) {
++            $c = $current[$l['id']];
++            $floor = max((int)$c['done_milli'], (int)$c['billed_milli'] + tegh_r216_pending_qty($companyId, $l['id'], $kind));
++            if ($l['qty'] < $floor) fail('"' . $l['description'] . '" already has ' . tegh_r216_qty_text($floor) . ' received, delivered or invoiced, so the quantity cannot go below that.', 409, 'order_line_below_done');
++            if (!$draft && ((int)$c['done_milli'] > 0 || (int)$c['billed_milli'] > 0) && ((string)$c['product_service_id'] !== (string)$l['productServiceId'] || (int)$c['unit_price_cents'] !== $l['unit'])) fail('"' . $c['description'] . '" has been received, delivered or invoiced; its item and price can no longer change. Add a new line instead.', 409, 'order_line_locked');
++            db()->prepare('UPDATE trade_order_lines SET sort_order=?, product_service_id=?, description=?, account_id=?, tax_code_id=?, qty_milli=?, unit_price_cents=? WHERE id=? AND order_id=?')
++                ->execute([$l['sort'], $l['productServiceId'], $l['description'], $l['accountId'], $l['taxCodeId'], $l['qty'], $l['unit'], $l['id'], $orderId]);
++            $keep[$l['id']] = true;
++        } else {
++            db()->prepare('INSERT INTO trade_order_lines (id, company_id, order_id, sort_order, product_service_id, description, account_id, tax_code_id, qty_milli, unit_price_cents) VALUES (?,?,?,?,?,?,?,?,?,?)')
++                ->execute([new_id('oline'), $companyId, $orderId, $l['sort'], $l['productServiceId'], $l['description'], $l['accountId'], $l['taxCodeId'], $l['qty'], $l['unit']]);
++        }
++    }
++    foreach ($current as $id => $c) {
++        if (isset($keep[$id])) continue;
++        $links = db()->prepare("SELECT 1 FROM trade_order_links WHERE order_line_id=? AND status IN ('pending','active') LIMIT 1");
++        $links->execute([$id]);
++        if ((int)$c['done_milli'] > 0 || (int)$c['billed_milli'] > 0 || $links->fetchColumn()) fail('"' . $c['description'] . '" has been received, delivered or invoiced, so it cannot be removed.', 409, 'order_line_locked');
++        db()->prepare('DELETE FROM trade_order_lines WHERE id=? AND order_id=?')->execute([$id, $orderId]);
++    }
++}
++
++/* ---------- receipts and deliveries ---------- */
++
++function tegh_r216_record_event(array $user, array $company, array $o, array $input): array
++{
++    $companyId = (string)$company['id'];
++    $kind = (string)$o['order_kind'];
++    $eventKind = $kind === 'sales' ? 'delivery' : 'receipt';
++    if ((string)$o['status'] !== 'open') fail('Confirm the order first; only open orders can be ' . ($kind === 'sales' ? 'delivered.' : 'received.'), 409, 'order_not_open');
++    $date = safe_date($input['date'] ?? '', $kind === 'sales' ? 'Delivery date' : 'Receipt date');
++    assert_not_future_date($date, $kind === 'sales' ? 'Delivery date' : 'Receipt date');
++    if ($date < (string)$o['order_date']) fail('The ' . $eventKind . ' date cannot be before the order date.', 422, 'order_event_date');
++    $accrual = tegh_r216_accrual($company);
++    if ($accrual) assert_period_open($companyId, $date);
++    $raw = $input['lines'] ?? null;
++    if (!is_array($raw) || !array_is_list($raw) || !$raw) fail('Enter the quantity for at least one line.', 422, 'order_event_lines');
++    $lines = [];
++    foreach (tegh_r216_lines((string)$o['id'], true) as $l) $lines[(string)$l['id']] = $l;
++    $rate = 1_000_000;
++    if ($kind === 'purchase' && (string)$o['currency'] !== (string)$company['currency']) $rate = tegh_r181_document_rate($company, (string)$o['currency'], $date, $input['exchangeRateMicros'] ?? null, company_currency($companyId, (string)$o['currency']), $input, 'receipt');
++    $eventId = new_id('oevent');
++    $number = tegh_r216_next_number($companyId, $eventKind, $eventKind === 'receipt' ? 'GRN' : 'DN');
++    db()->prepare('INSERT INTO trade_order_events (id, company_id, order_id, event_kind, number, event_date, memo, exchange_rate_micros, created_by) VALUES (?,?,?,?,?,?,?,?,?)')
++        ->execute([$eventId, $companyId, (string)$o['id'], $eventKind, $number, $date, optional_text($input['memo'] ?? null, 500), $rate, $user['id']]);
++    $settings = function_exists('tegh_r214_inv_settings') ? tegh_r214_inv_settings($companyId) : null;
++    $journal = [];
++    $moves = [];
++    $seen = [];
++    foreach ($raw as $r) {
++        $lineId = (string)($r['orderLineId'] ?? '');
++        if (!isset($lines[$lineId])) fail('A line on this ' . $eventKind . ' is not on the order.', 422, 'order_event_line');
++        if (isset($seen[$lineId])) fail('Each order line can appear once per ' . $eventKind . '.', 422, 'order_event_line');
++        $seen[$lineId] = true;
++        $l = $lines[$lineId];
++        $qty = tegh_r216_qty($r['quantity'] ?? null, '"' . $l['description'] . '" quantity');
++        $left = (int)$l['qty_milli'] - (int)$l['done_milli'];
++        if ($qty > $left) fail('"' . $l['description'] . '": ' . tegh_r216_qty_text($qty) . ' is more than the ' . tegh_r216_qty_text(max(0, $left)) . ' still to ' . ($kind === 'sales' ? 'deliver' : 'receive') . '. Change the order first.', 409, 'order_event_over');
++        $item = $accrual ? tegh_r216_stock_item($companyId, $l['product_service_id']) : null;
++        $value = 0;
++        $movement = null;
++        if ($kind === 'purchase') {
++            if ($accrual) {
++                $value = convert_to_base_cents((int)round($qty * (int)$l['unit_price_cents'] / 1000), $rate);
++                $grni = tegh_r216_account($companyId, 'grni');
++                if ($item) {
++                    $item['name'] = (string)$l['description'];
++                    $movement = tegh_r214_inv_in($user, $companyId, $item, (string)$settings['default_location_id'], $date, 'purchase', $qty, $value, 'order_receipt', $eventId, $lineId);
++                    $moves[] = $movement;
++                    $journal[] = [(string)$settings['inventory_account_id'], $value, 'Stock received · ' . $number];
++                } else {
++                    $journal[] = [(string)$l['account_id'], $value, 'Received not yet invoiced · ' . $number];
++                }
++                $journal[] = [$grni, -$value, 'Goods received not invoiced · ' . $number . ' · ' . $o['number']];
++            }
++        } elseif ($item) {
++            $item['name'] = (string)$l['description'];
++            [$movement, $value] = tegh_r214_inv_out($user, $companyId, $item, (string)$settings['default_location_id'], $date, 'sale', $qty, 'order_delivery', $eventId, $lineId);
++            $moves[] = $movement;
++            $journal[] = [tegh_r216_account($companyId, 'gdni'), $value, 'Goods delivered not invoiced · ' . $number . ' · ' . $o['number']];
++            $journal[] = [(string)$settings['inventory_account_id'], -$value, 'Stock delivered · ' . $number];
++        }
++        db()->prepare('INSERT INTO trade_order_event_lines (id, company_id, event_id, order_line_id, qty_milli, value_cents, stocked, movement_id) VALUES (?,?,?,?,?,?,?,?)')
++            ->execute([new_id('oeline'), $companyId, $eventId, $lineId, $qty, $value, $item ? 1 : 0, $movement]);
++        db()->prepare('UPDATE trade_order_lines SET done_milli=done_milli+?, done_value_cents=done_value_cents+? WHERE id=?')->execute([$qty, $value, $lineId]);
++    }
++    $entry = $journal ? tegh_r216_journal($user, $companyId, $date, $eventKind === 'receipt' ? 'order_receipt' : 'order_delivery', $eventId, ($eventKind === 'receipt' ? 'Goods received ' : 'Goods delivered ') . $number . ' · ' . $o['number'], $journal) : null;
++    if ($entry) {
++        db()->prepare('UPDATE trade_order_events SET journal_entry_id=? WHERE id=?')->execute([$entry, $eventId]);
++        if ($moves && function_exists('tegh_r214_inv_link')) tegh_r214_inv_link($moves, $entry);
++    }
++    tegh_r216_refresh_status($companyId, (string)$o['id']);
++    audit_event($user, $companyId, 'order.' . $eventKind . '_recorded', 'trade_order', (string)$o['id'], ['number' => $number, 'order' => $o['number'], 'date' => $date, 'lines' => count($raw), 'journalEntryId' => $entry]);
++    return ['eventId' => $eventId, 'number' => $number, 'journalEntryId' => $entry];
++}
++
++function tegh_r216_reverse_event(array $user, array $company, string $eventId, array $input): array
++{
++    $companyId = (string)$company['id'];
++    $q = db()->prepare('SELECT * FROM trade_order_events WHERE id=? AND company_id=? FOR UPDATE');
++    $q->execute([$eventId, $companyId]);
++    $e = $q->fetch(PDO::FETCH_ASSOC);
++    if (!$e) fail('That receipt or delivery was not found.', 404, 'order_event_not_found');
++    $o = tegh_r216_load($companyId, (string)$e['order_id'], true);
++    tegh_r216_access($company, (string)$o['order_kind'], 'reverse');
++    if ((string)$e['status'] !== 'posted') fail('This ' . $e['event_kind'] . ' is already reversed.', 409, 'order_event_reversed');
++    $reason = clean_text($input['reason'] ?? '', 'Reason', 500);
++    if (mb_strlen($reason) < 12) fail('Give a reason of at least 12 characters. It is kept with the audit record.', 422, 'order_reason_required');
++    $date = safe_date($input['date'] ?? '', 'Reversal date');
++    assert_not_future_date($date, 'Reversal date');
++    if ($date < (string)$e['event_date']) fail('The reversal date must be on or after the ' . $e['event_kind'] . ' date (' . $e['event_date'] . ').', 422, 'order_event_date');
++    $accrual = $e['journal_entry_id'] !== null || tegh_r216_accrual($company);
++    if ($e['journal_entry_id'] !== null) assert_period_open($companyId, $date);
++    $el = db()->prepare('SELECT * FROM trade_order_event_lines WHERE event_id=? ORDER BY id');
++    $el->execute([$eventId]);
++    $settings = function_exists('tegh_r214_inv_settings') ? tegh_r214_inv_settings($companyId) : null;
++    $journal = [];
++    $moves = [];
++    foreach ($el->fetchAll(PDO::FETCH_ASSOC) as $x) {
++        $lq = db()->prepare('SELECT * FROM trade_order_lines WHERE id=? FOR UPDATE');
++        $lq->execute([(string)$x['order_line_id']]);
++        $l = $lq->fetch(PDO::FETCH_ASSOC);
++        $free = (int)$l['done_milli'] - (int)$l['billed_milli'];
++        if ((int)$x['qty_milli'] > $free) fail('"' . $l['description'] . '" from this ' . $e['event_kind'] . ' is already on an invoice. Void that invoice first, or record a credit or supplier note.', 409, 'order_event_invoiced');
++        $value = (int)$x['value_cents'];
++        if ((int)$x['stocked'] === 1 && $x['movement_id'] !== null) {
++            $item = tegh_r214_inv_item($companyId, (string)db()->query('SELECT item_id FROM inventory_movements WHERE id=' . db()->quote((string)$x['movement_id']))->fetchColumn());
++            if ((string)$e['event_kind'] === 'receipt') {
++                [$mid, $cost] = tegh_r214_inv_out($user, $companyId, $item, (string)$settings['default_location_id'], $date, 'void_return', (int)$x['qty_milli'], 'order_event_reversal', $eventId, (string)$x['order_line_id'], (string)$x['movement_id'], null, 'Receipt reversed: ' . $reason, (string)$x['movement_id']);
++                $moves[] = $mid;
++                $journal[] = [tegh_r216_account($companyId, 'grni'), $value, 'Receipt reversed · ' . $e['number']];
++                $journal[] = [(string)$settings['inventory_account_id'], -$cost, 'Stock returned · ' . $e['number']];
++                if ($cost !== $value) $journal[] = [tegh_r216_account($companyId, 'ppv'), $cost - $value, 'Cost difference on reversed receipt · ' . $e['number']];
++            } else {
++                $moves[] = tegh_r214_inv_in($user, $companyId, $item, (string)$settings['default_location_id'], $date, 'void_return', (int)$x['qty_milli'], $value, 'order_event_reversal', $eventId, (string)$x['order_line_id'], (string)$x['movement_id'], null, 'Delivery reversed: ' . $reason);
++                $journal[] = [(string)$settings['inventory_account_id'], $value, 'Stock back · ' . $e['number']];
++                $journal[] = [tegh_r216_account($companyId, 'gdni'), -$value, 'Delivery reversed · ' . $e['number']];
++            }
++        } elseif ((string)$e['event_kind'] === 'receipt' && $value !== 0) {
++            $journal[] = [tegh_r216_account($companyId, 'grni'), $value, 'Receipt reversed · ' . $e['number']];
++            $journal[] = [(string)$l['account_id'], -$value, 'Receipt reversed · ' . $e['number']];
++        }
++        db()->prepare('UPDATE trade_order_lines SET done_milli=done_milli-?, done_value_cents=done_value_cents-? WHERE id=?')->execute([(int)$x['qty_milli'], $value, (string)$x['order_line_id']]);
++    }
++    $entry = $journal ? tegh_r216_journal($user, $companyId, $date, 'order_event_reversal', $eventId, 'Reversal of ' . $e['number'] . ' · ' . $o['number'] . ': ' . $reason, $journal) : null;
++    if ($entry && $moves && function_exists('tegh_r214_inv_link')) tegh_r214_inv_link($moves, $entry);
++    db()->prepare("UPDATE trade_order_events SET status='reversed', reversal_entry_id=?, reversal_date=?, reversal_reason=?, reversed_by=? WHERE id=?")->execute([$entry, $date, $reason, $user['id'], $eventId]);
++    if ((string)$o['status'] === 'closed' && $o['closed_reason'] === null) db()->prepare("UPDATE trade_orders SET status='open' WHERE id=?")->execute([(string)$o['id']]);
++    audit_event($user, $companyId, 'order.' . $e['event_kind'] . '_reversed', 'trade_order', (string)$o['id'], ['number' => $e['number'], 'date' => $date, 'reason' => $reason, 'journalEntryId' => $entry]);
++    return ['eventId' => $eventId, 'reversalEntryId' => $entry];
++}
++
++/* ---------- invoices and vendor invoices from an order ---------- */
++
++function tegh_r216_make_document(array $user, array $company, array $o, array $input): array
++{
++    $companyId = (string)$company['id'];
++    $kind = (string)$o['order_kind'];
++    if ((string)$o['status'] !== 'open') fail('Only open orders can be invoiced. Confirm the order, or reopen it.', 409, 'order_not_open');
++    $raw = $input['lines'] ?? null;
++    if (!is_array($raw) || !array_is_list($raw) || !$raw) fail('Choose at least one order line to invoice.', 422, 'order_doc_lines');
++    $lines = [];
++    foreach (tegh_r216_lines((string)$o['id'], true) as $l) $lines[(string)$l['id']] = $l;
++    $docLines = [];
++    $map = [];
++    $settings = function_exists('tegh_r214_inv_settings') ? tegh_r214_inv_settings($companyId) : null;
++    foreach ($raw as $i => $r) {
++        $lineId = (string)($r['orderLineId'] ?? '');
++        if (!isset($lines[$lineId])) fail('A line to invoice is not on the order.', 422, 'order_doc_lines');
++        if (isset($map[$lineId])) fail('Each order line can appear once per document.', 422, 'order_doc_lines');
++        $l = $lines[$lineId];
++        $qty = tegh_r216_qty($r['quantity'] ?? null, '"' . $l['description'] . '" quantity');
++        $left = (int)$l['qty_milli'] - (int)$l['billed_milli'] - tegh_r216_pending_qty($companyId, $lineId, $kind);
++        if ($qty > $left) fail('"' . $l['description'] . '": ' . tegh_r216_qty_text($qty) . ' is more than the ' . tegh_r216_qty_text(max(0, $left)) . ' still to invoice (drafts included). Change the order first.', 409, 'order_doc_over');
++        $unit = filter_var($r['unitPriceCents'] ?? $l['unit_price_cents'], FILTER_VALIDATE_INT);
++        if ($unit === false || $unit < 0) fail('"' . $l['description'] . '" needs a price of zero or more.', 422, 'order_line_price');
++        $map[$lineId] = count($docLines);
++        $doc = ['description' => (string)$l['description'], 'productServiceId' => $l['product_service_id'], 'unitPriceCents' => (int)$unit];
++        if ($l['tax_code_id']) $doc['taxCodeId'] = (string)$l['tax_code_id'];
++        if ($kind === 'sales') {
++            $doc['quantity'] = $qty / 1000;
++            if ($l['account_id']) $doc['incomeAccountId'] = (string)$l['account_id'];
++            if (array_key_exists('taxable', $r)) $doc['taxable'] = !empty($r['taxable']);
++        } else {
++            $doc['quantityMilli'] = $qty;
++            $acct = $l['account_id'] ?: ($settings && tegh_r216_stock_item($companyId, $l['product_service_id'], false) ? (string)$settings['inventory_account_id'] : null);
++            if (!$acct) fail('"' . $l['description'] . '" has no account. Edit the order line first.', 422, 'order_line_account');
++            $doc['accountId'] = $acct;
++            foreach (['applyGstHst', 'applyPst'] as $k) if (array_key_exists($k, $r)) $doc[$k] = !empty($r[$k]);
++        }
++        $docLines[] = $doc + ['orderLineId' => $lineId];
++    }
++    $issue = !empty($input['issue']);
++    $ref = 'Order ' . $o['number'] . ((string)($o['reference'] ?? '') !== '' ? ' · ' . $o['reference'] : '');
++    return db_transaction_retry(static function () use ($user, $company, $companyId, $o, $kind, $input, $docLines, $issue, $ref): array {
++        tegh_r216_load($companyId, (string)$o['id'], true);
++        $clean = array_map(static function (array $d): array { unset($d['orderLineId']); return $d; }, $docLines);
++        if ($kind === 'sales') {
++            $doc = create_invoice_record($user, $company, ['customerId' => (string)$o['party_id'], 'issueDate' => $input['issueDate'] ?? '', 'dueDate' => $input['dueDate'] ?? '', 'currency' => (string)$o['currency'], 'issue' => $issue,
++                'message' => (string)($input['message'] ?? ''), 'purchaseOrder' => mb_substr((string)($o['reference'] ?: $o['number']), 0, 80), 'lines' => $clean] + (isset($input['exchangeRateMicros']) ? ['exchangeRateMicros' => $input['exchangeRateMicros']] : []) + (isset($input['templateId']) ? ['templateId' => $input['templateId']] : []), 'order');
++            $docType = 'invoice';
++        } else {
++            $doc = create_bill_record($user, $company, ['vendorId' => (string)$o['party_id'], 'number' => $input['number'] ?? '', 'billDate' => $input['billDate'] ?? '', 'dueDate' => $input['dueDate'] ?? '', 'currency' => (string)$o['currency'], 'issue' => $issue,
++                'taxEntryMode' => $input['taxEntryMode'] ?? 'exclusive', 'memo' => mb_substr(trim($ref . ' ' . (string)($input['memo'] ?? '')), 0, 500), 'lines' => $clean] + (isset($input['exchangeRateMicros']) ? ['exchangeRateMicros' => $input['exchangeRateMicros']] : []), 'order');
++            $docType = 'bill';
++        }
++        $ins = db()->prepare('INSERT INTO trade_order_links (id, company_id, doc_type, doc_id, doc_sort_order, order_id, order_line_id) VALUES (?,?,?,?,?,?,?)');
++        foreach ($docLines as $i => $d) $ins->execute([new_id('olink'), $companyId, $docType, (string)$doc['id'], $i, (string)$o['id'], $d['orderLineId']]);
++        // Accrual documents are processed by the posting hook at commit; documents that post nothing now are processed here.
++        if (!tegh_r216_accrual($company)) tegh_r216_process_doc($user, $companyId, $docType, (string)$doc['id']);
++        audit_event($user, $companyId, 'order.' . $docType . '_created', 'trade_order', (string)$o['id'], ['order' => $o['number'], 'documentId' => (string)$doc['id'], 'documentNumber' => (string)$doc['number'], 'issued' => $issue, 'lines' => count($docLines)]);
++        return ['documentType' => $docType, 'document' => $doc];
++    });
++}
++
++/** Called by add_journal_entry before the inventory hook, so the inventory step knows the quantities the order already moved. */
++function tegh_r216_on_entry(array $user, string $companyId, string $sourceType, string $sourceId, ?string $reversalOfId): void
++{
++    if ($reversalOfId !== null || !tegh_r216_ready()) return;
++    if ($sourceType === 'invoice_correction') {
++        $q = db()->prepare("SELECT 1 FROM trade_order_links k JOIN invoice_revisions r ON r.invoice_id=k.doc_id AND r.company_id=k.company_id WHERE k.company_id=? AND k.doc_type='invoice' AND (r.id=? OR r.invoice_id=?) AND k.status IN ('pending','active') LIMIT 1");
++        try { $q->execute([$companyId, $sourceId, $sourceId]); $hit = $q->fetchColumn(); } catch (Throwable $e) { $hit = false; }
++        if ($hit) fail('This invoice was made from a sales order, so it cannot be corrected after issue. Void it with a reversing entry on a date, then invoice the order again.', 409, 'order_invoice_correction_blocked');
++        return;
++    }
++    if (!in_array($sourceType, ['invoice', 'bill'], true)) return;
++    $pdo = db();
++    $run = static function () use ($user, $companyId, $sourceType, $sourceId): void { tegh_r216_process_doc($user, $companyId, $sourceType, $sourceId); };
++    if ($pdo instanceof TeghPDO) $pdo->beforeCommit('orders:' . $sourceType . ':' . $sourceId, $run); else $run();
++}
++
++/** Quantity of a document line already moved by its order (the inventory step leaves it alone). */
++function tegh_r216_covered(string $companyId, string $docType, string $docId, ?string $docLineId): int
++{
++    if ($docLineId === null || !tegh_r216_ready()) return 0;
++    $q = db()->prepare("SELECT COALESCE(SUM(covered_milli),0) FROM trade_order_links WHERE company_id=? AND doc_type=? AND doc_id=? AND doc_line_id=? AND status='active'");
++    $q->execute([$companyId, $docType, $docId, $docLineId]);
++    return (int)$q->fetchColumn();
++}
++
++function tegh_r216_process_doc(array $user, string $companyId, string $docType, string $docId): void
++{
++    if (!tegh_r216_ready()) return;
++    $links = db()->prepare("SELECT * FROM trade_order_links WHERE company_id=? AND doc_type=? AND doc_id=? AND status='pending' ORDER BY doc_sort_order FOR UPDATE");
++    $links->execute([$companyId, $docType, $docId]);
++    $pending = $links->fetchAll(PDO::FETCH_ASSOC);
++    if (!$pending) return;
++    $h = db()->prepare($docType === 'invoice' ? "SELECT id, number, issue_date doc_date, status FROM invoices WHERE company_id=? AND id=? AND status IN ('sent','paid')" : "SELECT id, number, bill_date doc_date, status FROM bills WHERE company_id=? AND id=? AND status IN ('open','paid')");
++    $h->execute([$companyId, $docId]);
++    $doc = $h->fetch(PDO::FETCH_ASSOC);
++    if (!$doc) return; // still a draft or awaiting approval
++    $company = db()->prepare('SELECT * FROM companies WHERE id=?');
++    $company->execute([$companyId]);
++    $company = $company->fetch(PDO::FETCH_ASSOC);
++    $accrual = tegh_r216_accrual($company);
++    $settings = function_exists('tegh_r214_inv_settings') ? tegh_r214_inv_settings($companyId) : null;
++    $journal = [];
++    $done = [];
++    $orders = [];
++    foreach ($pending as $k) {
++        $dl = db()->prepare($docType === 'invoice'
++            ? 'SELECT id, product_service_id, quantity_milli, 0 value_cents, NULL account_id FROM invoice_lines WHERE invoice_id=? AND sort_order=?'
++            : 'SELECT id, product_service_id, quantity_milli, amount_cents+cost_tax_cents value_cents, account_id FROM bill_lines WHERE bill_id=? AND sort_order=? AND company_id=' . db()->quote($companyId));
++        $dl->execute([$docId, (int)$k['doc_sort_order']]);
++        $line = $dl->fetch(PDO::FETCH_ASSOC);
++        $lq = db()->prepare('SELECT * FROM trade_order_lines WHERE id=? AND company_id=? FOR UPDATE');
++        $lq->execute([(string)$k['order_line_id'], $companyId]);
++        $ol = $lq->fetch(PDO::FETCH_ASSOC);
++        if (!$line || !$ol || (string)$line['product_service_id'] !== (string)$ol['product_service_id']) {
++            // The draft was edited and this line no longer matches the order; it is booked as an ordinary line.
++            db()->prepare("UPDATE trade_order_links SET status='dropped', processed_at=UTC_TIMESTAMP() WHERE id=?")->execute([(string)$k['id']]);
++            continue;
++        }
++        $q = (int)$line['quantity_milli'];
++        $avail = max(0, (int)$ol['done_milli'] - (int)$ol['billed_milli']);
++        $c = min($q, $avail);
++        $u = $q - $c;
++        $clearing = (int)$ol['done_value_cents'] - (int)$ol['billed_value_cents'];
++        $cv = $c > 0 ? tegh_r216_part($clearing, $c, $avail) : 0;
++        if ($accrual && $c > 0) {
++            if ($docType === 'invoice') {
++                if ($cv !== 0 && $settings) {
++                    $journal[] = [(string)$settings['cogs_account_id'], $cv, 'Cost of goods sold · ' . $doc['number']];
++                    $journal[] = [tegh_r216_account($companyId, 'gdni'), -$cv, 'Delivered goods invoiced · ' . $doc['number']];
++                }
++            } else {
++                $v = (int)$line['value_cents'];
++                $vc = tegh_r216_part($v, $c, $q);
++                $stocked = tegh_r216_stock_item($companyId, $line['product_service_id'], false) !== null;
++                $journal[] = [tegh_r216_account($companyId, 'grni'), $cv, 'Received goods invoiced · ' . $doc['number']];
++                $journal[] = [(string)$line['account_id'], -$vc, 'Cleared against goods received · ' . $doc['number']];
++                if ($vc !== $cv) $journal[] = [$stocked ? tegh_r216_account($companyId, 'ppv') : (string)$line['account_id'], $vc - $cv, 'Price difference to the order · ' . $doc['number']];
++            }
++        }
++        db()->prepare('UPDATE trade_order_lines SET done_milli=done_milli+?, billed_milli=billed_milli+?, billed_value_cents=billed_value_cents+? WHERE id=?')->execute([$u, $q, $cv, (string)$ol['id']]);
++        db()->prepare("UPDATE trade_order_links SET status='active', doc_line_id=?, covered_milli=?, direct_milli=?, cleared_value_cents=?, processed_at=UTC_TIMESTAMP() WHERE id=?")->execute([(string)$line['id'], $c, $u, $cv, (string)$k['id']]);
++        $done[] = (string)$k['id'];
++        $orders[(string)$k['order_id']] = true;
++    }
++    $entry = $journal ? tegh_r216_journal($user, $companyId, (string)$doc['doc_date'], 'order_link', $docId, ($docType === 'invoice' ? 'Sales order delivery invoiced · ' : 'Purchase order receipt invoiced · ') . $doc['number'], $journal) : null;
++    if ($entry && $done) {
++        $marks = implode(',', array_fill(0, count($done), '?'));
++        db()->prepare("UPDATE trade_order_links SET journal_entry_id=? WHERE id IN ($marks)")->execute(array_merge([$entry], $done));
++    }
++    foreach (array_keys($orders) as $orderId) tegh_r216_refresh_status($companyId, $orderId);
++}
++
++/** Called by void_apply after the inventory step: the order clearing entry is reversed with the document and the quantities reopen. */
++function tegh_r216_on_void(array $user, string $companyId, string $entityType, string $entityId, string $mode, string $voidDate): void
++{
++    if (!in_array($entityType, ['invoice', 'bill'], true) || !tegh_r216_ready()) return;
++    $q = db()->prepare("SELECT * FROM trade_order_links WHERE company_id=? AND doc_type=? AND doc_id=? AND status IN ('active','pending') FOR UPDATE");
++    $q->execute([$companyId, $entityType, $entityId]);
++    $links = $q->fetchAll(PDO::FETCH_ASSOC);
++    if (!$links) return;
++    $entries = [];
++    $orders = [];
++    foreach ($links as $k) {
++        if ((string)$k['status'] === 'active') {
++            db()->prepare('UPDATE trade_order_lines SET billed_milli=GREATEST(0,billed_milli-?), done_milli=GREATEST(0,done_milli-?), billed_value_cents=billed_value_cents-? WHERE id=? AND company_id=?')
++                ->execute([(int)$k['covered_milli'] + (int)$k['direct_milli'], (int)$k['direct_milli'], (int)$k['cleared_value_cents'], (string)$k['order_line_id'], $companyId]);
++            if ($k['journal_entry_id']) $entries[(string)$k['journal_entry_id']] = true;
++        }
++        db()->prepare("UPDATE trade_order_links SET status='void' WHERE id=?")->execute([(string)$k['id']]);
++        $orders[(string)$k['order_id']] = true;
++    }
++    foreach (array_keys($entries) as $entryId) {
++        $e = db()->prepare("SELECT * FROM journal_entries WHERE id=? AND company_id=? AND status='posted'");
++        $e->execute([$entryId, $companyId]);
++        $row = $e->fetch(PDO::FETCH_ASSOC);
++        if (!$row) continue;
++        if ($mode === 'reverse_on_date') {
++            $lq = db()->prepare('SELECT account_id, debit_cents, credit_cents, memo FROM journal_lines WHERE journal_entry_id=? ORDER BY id');
++            $lq->execute([$entryId]);
++            $lines = array_map(static fn(array $l): array => ['accountId' => (string)$l['account_id'], 'debitCents' => (int)$l['credit_cents'], 'creditCents' => (int)$l['debit_cents'], 'memo' => mb_substr('Void: ' . (string)($l['memo'] ?? ''), 0, 250)], $lq->fetchAll(PDO::FETCH_ASSOC));
++            add_journal_entry($user, $companyId, $voidDate, 'order_link_void', $entityId . '-' . substr(new_id('v'), -8), 'Void of order clearing for ' . $entityType . ' on ' . $voidDate, $lines, $entryId);
++        } else {
++            assert_period_open($companyId, (string)$row['entry_date']);
++            db()->prepare("UPDATE journal_entries SET status='reversed', voided_at=UTC_TIMESTAMP(), voided_by=? WHERE id=? AND company_id=? AND status='posted'")->execute([$user['id'], $entryId, $companyId]);
++        }
++    }
++    foreach (array_keys($orders) as $orderId) {
++        $o = tegh_r216_load($companyId, $orderId, true);
++        if ((string)$o['status'] === 'closed' && $o['closed_reason'] === null) db()->prepare("UPDATE trade_orders SET status='open' WHERE id=?")->execute([$orderId]);
++    }
++}
++
++/** A voided document made from an order is not restored (the order quantities have reopened); invoice the order again. */
++function tegh_r216_restore_blocked(string $companyId, string $entityType, string $entityId): void
++{
++    if (!in_array($entityType, ['invoice', 'bill'], true) || !tegh_r216_ready()) return;
++    $q = db()->prepare("SELECT 1 FROM trade_order_links WHERE company_id=? AND doc_type=? AND doc_id=? AND status='void' LIMIT 1");
++    $q->execute([$companyId, $entityType, $entityId]);
++    if ($q->fetchColumn()) fail('This document was made from an order and its quantities went back to the order when it was voided. Create a new document from the order instead.', 409, 'order_restore_blocked');
++}
++
++/* ---------- order check ---------- */
++
++function tegh_r216_check(array $company): array
++{
++    $companyId = (string)$company['id'];
++    $out = [];
++    foreach (['grni' => 'purchase', 'gdni' => 'sales'] as $key => $kind) {
++        $q = db()->prepare("SELECT l.id, l.description, l.done_milli, l.billed_milli, l.done_value_cents-l.billed_value_cents open_value, o.number, o.id order_id FROM trade_order_lines l JOIN trade_orders o ON o.id=l.order_id WHERE o.company_id=? AND o.order_kind=? AND l.done_milli>l.billed_milli ORDER BY o.number, l.sort_order");
++        $q->execute([$companyId, $kind]);
++        $rows = $q->fetchAll(PDO::FETCH_ASSOC);
++        $sub = array_sum(array_map(static fn(array $r): int => (int)$r['open_value'], $rows));
++        $acct = db()->prepare('SELECT id FROM accounts WHERE company_id=? AND name=? LIMIT 1');
++        $acct->execute([$companyId, $key === 'grni' ? 'Goods Received Not Invoiced' : 'Goods Delivered Not Invoiced']);
++        $acctId = $acct->fetchColumn();
++        $gl = 0;
++        if ($acctId !== false) {
++            $b = db()->prepare("SELECT COALESCE(SUM(jl.debit_cents-jl.credit_cents),0) FROM journal_lines jl JOIN journal_entries je ON je.id=jl.journal_entry_id WHERE je.company_id=? AND je.status='posted' AND jl.account_id=?");
++            $b->execute([$companyId, (string)$acctId]);
++            $gl = (int)$b->fetchColumn();
++            if ($key === 'grni') $gl = -$gl;
++        }
++        $out[$key] = ['ledgerCents' => $gl, 'ordersCents' => $sub, 'differenceCents' => $gl - $sub,
++            'open' => array_map(static fn(array $r): array => ['order' => $r['number'], 'orderId' => $r['order_id'], 'description' => $r['description'], 'quantity' => ((int)$r['done_milli'] - (int)$r['billed_milli']) / 1000, 'valueCents' => (int)$r['open_value']], array_slice($rows, 0, 200))];
++    }
++    $out['status'] = $out['grni']['differenceCents'] === 0 && $out['gdni']['differenceCents'] === 0 ? 'ok' : 'difference';
++    return $out;
++}
++
++/* ---------- routes ---------- */
++
++function handle_orders_r216(string $rest): never
++{
++    $user = require_user();
++    $company = require_company($user);
++    $companyId = (string)$company['id'];
++    $rest = trim($rest, '/');
++    $parts = $rest === '' ? [] : explode('/', $rest);
++    if (!tegh_r216_schema()) fail('Orders are unavailable on this database.', 503, 'orders_unavailable');
++    if (request_method() === 'GET') {
++        if ($rest === 'check') {
++            $role = (string)($company['role'] ?? '');
++            if (!company_role_can($role, 'reports.view') && !company_role_can($role, 'bills.view')) fail('Your company role does not include this check.', 403, 'permission_forbidden');
++            json_response(tegh_r216_check($company));
++        }
++        if ($rest === 'options') {
++            $kind = (string)($_GET['kind'] ?? 'sales');
++            if (!in_array($kind, ['sales', 'purchase'], true)) fail('Choose sales or purchase orders.', 422, 'order_kind_invalid');
++            tegh_r216_access($company, $kind, 'view');
++            $party = db()->prepare($kind === 'sales' ? 'SELECT id, name FROM customers WHERE company_id=? AND active=1 ORDER BY name LIMIT 5000' : 'SELECT id, name, default_currency currency, default_expense_account_id accountId FROM vendors WHERE company_id=? AND active=1 ORDER BY name LIMIT 5000');
++            $party->execute([$companyId]);
++            $prod = db()->prepare('SELECT id, kind, code, name, description, unit_price_cents unitPriceCents FROM products_services WHERE company_id=? AND active=1 ORDER BY name LIMIT 5000');
++            $prod->execute([$companyId]);
++            $acct = db()->prepare("SELECT id, code, name, account_type type FROM accounts WHERE company_id=? AND active=1 AND is_control=0 AND account_type IN (" . ($kind === 'sales' ? "'income'" : "'expense','asset'") . ") ORDER BY code");
++            $acct->execute([$companyId]);
++            $cur = db()->prepare('SELECT currency_code FROM company_currencies WHERE company_id=? AND active=1 ORDER BY currency_code');
++            $cur->execute([$companyId]);
++            $tax = [];
++            try { $t = db()->prepare("SELECT id, code, name FROM tax_codes WHERE company_id=? AND status='active' ORDER BY code"); $t->execute([$companyId]); $tax = $t->fetchAll(PDO::FETCH_ASSOC); } catch (Throwable $e) { $tax = []; }
++            $products = array_map(static fn(array $p): array => $p + ['stocked' => tegh_r216_stock_item($companyId, (string)$p['id'], false) !== null, 'unitPriceCents' => (int)$p['unitPriceCents']], $prod->fetchAll(PDO::FETCH_ASSOC));
++            json_response(['parties' => $party->fetchAll(PDO::FETCH_ASSOC), 'products' => $products, 'accounts' => $acct->fetchAll(PDO::FETCH_ASSOC), 'currencies' => $cur->fetchAll(PDO::FETCH_COLUMN), 'homeCurrency' => (string)$company['currency'], 'taxCodes' => $tax, 'today' => canadian_today()]);
++        }
++        if (count($parts) === 1) {
++            $o = tegh_r216_load($companyId, $parts[0]);
++            tegh_r216_access($company, (string)$o['order_kind'], 'view');
++            json_response(['order' => tegh_r216_payload($company, $o)]);
++        }
++        $kind = (string)($_GET['kind'] ?? 'sales');
++        if (!in_array($kind, ['sales', 'purchase'], true)) fail('Choose sales or purchase orders.', 422, 'order_kind_invalid');
++        tegh_r216_access($company, $kind, 'view');
++        $status = (string)($_GET['status'] ?? '');
++        $sql = 'SELECT * FROM trade_orders WHERE company_id=? AND order_kind=?' . (in_array($status, TEGH_R216_STATUSES, true) ? ' AND status=?' : '') . ' ORDER BY order_date DESC, number DESC LIMIT 500';
++        $q = db()->prepare($sql);
++        $q->execute(in_array($status, TEGH_R216_STATUSES, true) ? [$companyId, $kind, $status] : [$companyId, $kind]);
++        $orders = array_map(static fn(array $o): array => tegh_r216_payload($company, $o, false), $q->fetchAll(PDO::FETCH_ASSOC));
++        json_response(['kind' => $kind, 'orders' => $orders, 'accrual' => tegh_r216_accrual($company), 'canWrite' => company_role_can((string)$company['role'], ($kind === 'sales' ? 'invoices' : 'bills') . '.write'),
++            'canMove' => company_role_can((string)$company['role'], ($kind === 'sales' ? 'invoices' : 'bills') . '.write') || company_role_can((string)$company['role'], 'inventory.keep'),
++            'canReverse' => company_role_can((string)$company['role'], ($kind === 'sales' ? 'invoices' : 'bills') . '.reverse'), 'showsMoney' => tegh_r216_shows_money($company, $kind)]);
++    }
++    require_method('POST');
++    require_csrf();
++    $input = request_json();
++    if ($rest === '') {
++        $kind = (string)($input['kind'] ?? '');
++        if (!in_array($kind, ['sales', 'purchase'], true)) fail('Choose sales or purchase order.', 422, 'order_kind_invalid');
++        tegh_r216_access($company, $kind, 'write');
++        $v = tegh_r216_prepare($company, $kind, $input);
++        $confirm = !empty($input['confirm']);
++        $id = new_id('order');
++        $number = db_transaction_retry(static function () use ($user, $companyId, $kind, $v, $confirm, $id): string {
++            $number = tegh_r216_next_number($companyId, $kind, $kind === 'sales' ? 'SO' : 'PO');
++            db()->prepare('INSERT INTO trade_orders (id, company_id, order_kind, number, party_id, order_date, expected_date, status, currency, reference, memo, created_by) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
++                ->execute([$id, $companyId, $kind, $number, $v['partyId'], $v['orderDate'], $v['expectedDate'], $confirm ? 'open' : 'draft', $v['currency'], $v['reference'], $v['memo'], $user['id']]);
++            tegh_r216_save_lines($companyId, $id, $v['lines'], true, $kind);
++            audit_event($user, $companyId, 'order.created', 'trade_order', $id, ['kind' => $kind, 'number' => $number, 'status' => $confirm ? 'open' : 'draft', 'lines' => count($v['lines'])]);
++            return $number;
++        });
++        json_response(['order' => tegh_r216_payload($company, tegh_r216_load($companyId, $id))], 201);
++    }
++    if (count($parts) === 3 && $parts[0] === 'events' && $parts[2] === 'reverse') {
++        $r = db_transaction_retry(static fn(): array => tegh_r216_reverse_event($user, $company, $parts[1], $input));
++        $e = db()->prepare('SELECT order_id FROM trade_order_events WHERE id=?');
++        $e->execute([$parts[1]]);
++        json_response($r + ['order' => tegh_r216_payload($company, tegh_r216_load($companyId, (string)$e->fetchColumn()))]);
++    }
++    if (count($parts) !== 2) fail('Unknown order action.', 404, 'not_found');
++    [$orderId, $action] = $parts;
++    $o = tegh_r216_load($companyId, $orderId);
++    $kind = (string)$o['order_kind'];
++    switch ($action) {
++        case 'update':
++            tegh_r216_access($company, $kind, 'write');
++            if (!in_array((string)$o['status'], ['draft', 'open'], true)) fail('Closed and cancelled orders cannot be changed.', 409, 'order_not_editable');
++            $v = tegh_r216_prepare($company, $kind, $input, $o);
++            $moved = db()->prepare("SELECT 1 FROM trade_order_lines WHERE order_id=? AND (done_milli>0 OR billed_milli>0) LIMIT 1");
++            $moved->execute([$orderId]);
++            if ($moved->fetchColumn() && ($v['partyId'] !== (string)$o['party_id'] || $v['currency'] !== (string)$o['currency'])) fail('Goods have moved or been invoiced on this order, so its ' . ($kind === 'sales' ? 'customer' : 'vendor') . ' and currency cannot change.', 409, 'order_header_locked');
++            db_transaction_retry(static function () use ($user, $companyId, $orderId, $o, $v): void {
++                tegh_r216_load($companyId, $orderId, true);
++                db()->prepare('UPDATE trade_orders SET party_id=?, order_date=?, expected_date=?, currency=?, reference=?, memo=? WHERE id=? AND company_id=?')->execute([$v['partyId'], $v['orderDate'], $v['expectedDate'], $v['currency'], $v['reference'], $v['memo'], $orderId, $companyId]);
++                tegh_r216_save_lines($companyId, $orderId, $v['lines'], (string)$o['status'] === 'draft', (string)$o['order_kind']);
++                tegh_r216_refresh_status($companyId, $orderId);
++                audit_event($user, $companyId, 'order.updated', 'trade_order', $orderId, ['number' => $o['number'], 'lines' => count($v['lines'])]);
++            });
++            break;
++        case 'confirm':
++            tegh_r216_access($company, $kind, 'write');
++            if ((string)$o['status'] !== 'draft') fail('Only draft orders can be confirmed.', 409, 'order_not_draft');
++            db()->prepare("UPDATE trade_orders SET status='open' WHERE id=? AND company_id=? AND status='draft'")->execute([$orderId, $companyId]);
++            audit_event($user, $companyId, 'order.confirmed', 'trade_order', $orderId, ['number' => $o['number']]);
++            break;
++        case 'cancel':
++        case 'close':
++            tegh_r216_access($company, $kind, 'write');
++            $reason = clean_text($input['reason'] ?? '', 'Reason', 500);
++            if (mb_strlen($reason) < 12) fail('Give a reason of at least 12 characters. It is kept with the audit record.', 422, 'order_reason_required');
++            db_transaction_retry(static function () use ($user, $companyId, $orderId, $action, $reason, $kind): void {
++                $o = tegh_r216_load($companyId, $orderId, true);
++                $lines = tegh_r216_lines($orderId, true);
++                $pending = db()->prepare("SELECT 1 FROM trade_order_links WHERE order_id=? AND status='pending' LIMIT 1");
++                $pending->execute([$orderId]);
++                if ($pending->fetchColumn()) fail('A draft ' . ($kind === 'sales' ? 'invoice' : 'vendor invoice') . ' from this order is still open. Issue or delete it first.', 409, 'order_has_drafts');
++                if ($action === 'cancel') {
++                    if (!in_array((string)$o['status'], ['draft', 'open'], true)) fail('This order is already ' . $o['status'] . '.', 409, 'order_not_open');
++                    foreach ($lines as $l) if ((int)$l['done_milli'] > 0 || (int)$l['billed_milli'] > 0) fail('Goods have moved or been invoiced on this order. Close it instead, so the history stays.', 409, 'order_has_activity');
++                    db()->prepare("UPDATE trade_orders SET status='cancelled', closed_reason=? WHERE id=?")->execute([$reason, $orderId]);
++                } else {
++                    if ((string)$o['status'] !== 'open') fail('Only open orders can be closed.', 409, 'order_not_open');
++                    foreach ($lines as $l) if ((int)$l['done_milli'] !== (int)$l['billed_milli']) fail('"' . $l['description'] . '" has ' . tegh_r216_qty_text(abs((int)$l['done_milli'] - (int)$l['billed_milli'])) . ($l['done_milli'] > $l['billed_milli'] ? ' received or delivered but not invoiced' : ' invoiced but not received or delivered') . '. Invoice it, or reverse the receipt or delivery, before closing.', 409, 'order_not_settled');
++                    db()->prepare("UPDATE trade_orders SET status='closed', closed_reason=? WHERE id=?")->execute([$reason, $orderId]);
++                }
++                audit_event($user, $companyId, 'order.' . ($action === 'cancel' ? 'cancelled' : 'closed'), 'trade_order', $orderId, ['number' => $o['number'], 'reason' => $reason]);
++            });
++            break;
++        case 'reopen':
++            tegh_r216_access($company, $kind, 'write');
++            if ((string)$o['status'] !== 'closed' || $o['closed_reason'] === null) fail('Only orders closed by hand can be reopened.', 409, 'order_not_closed');
++            db()->prepare("UPDATE trade_orders SET status='open', closed_reason=NULL WHERE id=? AND company_id=?")->execute([$orderId, $companyId]);
++            audit_event($user, $companyId, 'order.reopened', 'trade_order', $orderId, ['number' => $o['number']]);
++            break;
++        case 'receive':
++        case 'deliver':
++            if (($action === 'receive') !== ($kind === 'purchase')) fail($kind === 'sales' ? 'Sales orders are delivered, not received.' : 'Purchase orders are received, not delivered.', 422, 'order_action_invalid');
++            tegh_r216_access($company, $kind, 'move');
++            $r = db_transaction_retry(static fn(): array => tegh_r216_record_event($user, $company, tegh_r216_load($companyId, $orderId, true), $input));
++            json_response($r + ['order' => tegh_r216_payload($company, tegh_r216_load($companyId, $orderId))], 201);
++        case 'invoice':
++        case 'bill':
++            if (($action === 'invoice') !== ($kind === 'sales')) fail($kind === 'sales' ? 'Sales orders are invoiced to the customer.' : 'Purchase orders get a vendor invoice.', 422, 'order_action_invalid');
++            tegh_r216_access($company, $kind, 'write');
++            $r = tegh_r216_make_document($user, $company, $o, $input);
++            json_response($r + ['order' => tegh_r216_payload($company, tegh_r216_load($companyId, $orderId))], 201);
++        default:
++            fail('Unknown order action.', 404, 'not_found');
++    }
++    json_response(['order' => tegh_r216_payload($company, tegh_r216_load($companyId, $orderId))]);
++}
+diff --git a/api/voids.php b/api/voids.php
+index 056a1f7..176e359 100644
+--- a/api/voids.php
++++ b/api/voids.php
+@@ -400,6 +400,7 @@ function void_apply(array $user, array $company): never
+         // Book and the audit trail.
+         $voidedEntryIds = [];$datedReversalIds=[];
+         if(function_exists('tegh_r214_inv_on_void'))tegh_r214_inv_on_void($user,$companyId,$entityType,$entityId,$voidMode,$voidDate); // R214: stock moves back on the void date
++        if(function_exists('tegh_r216_on_void'))tegh_r216_on_void($user,$companyId,$entityType,$entityId,$voidMode,$voidDate); // R216: order clearing and quantities
+         if($voidMode==='reverse_on_date'){
+             if($openingDocument)fail('An opening document is voided with its own dated adjustment. Use the standard void.',422,'void_mode_unsupported');
+             if($live===[])fail('This document has no posted entry to reverse.',409,'void_nothing_to_reverse');
+@@ -491,6 +492,7 @@ function void_restore(array $user, array $company): never
+     $input = request_json();
+     $entityType = clean_text($input['entityType'] ?? '', 'Transaction type', 40);
+     $entityId = clean_text($input['entityId'] ?? '', 'Transaction', 64);
++    if (function_exists('tegh_r216_restore_blocked')) tegh_r216_restore_blocked((string)$company['id'], $entityType, $entityId); // R216
+     if (schema_table_exists('document_void_reversals')) { $dv = db()->prepare('SELECT void_date FROM document_void_reversals WHERE company_id=? AND document_id=? LIMIT 1'); $dv->execute([(string)$company['id'], $entityId]);
+         if ($dv->fetchColumn() !== false) fail('This document was voided with a dated reversing entry. Restoring it would rewrite that reversal; issue a new document instead.', 409, 'void_restore_dated_reversal'); } // R214
+     $permission = match($entityType){
+diff --git a/app.html b/app.html
+index be8c752..94cdd01 100644
+--- a/app.html
++++ b/app.html
+@@ -16,7 +16,7 @@
+ 
+ <!-- R139: no third-party analytics or session recording in the signed-in app (accounting data stays in Tegh). -->
+ 
+-<script src="/assets/tegh-preflight-v5990.js?v=5990-r215-audit"></script>
++<script src="/assets/tegh-preflight-v5990.js?v=5990-r216-orders"></script>
+ 
+ 
+ 
+@@ -37,9 +37,9 @@
+ 
+ 
+ 
+-<script defer="" src="/assets/tegh-motion-v5700.js?v=5990-r215-audit"></script>
+-<script defer="" src="/assets/tegh-experience-v5700.js?v=5990-r215-audit"></script>
+-<script defer="" src="/assets/tegh-gate-v5990.js?v=5990-r215-audit"></script>
++<script defer="" src="/assets/tegh-motion-v5700.js?v=5990-r216-orders"></script>
++<script defer="" src="/assets/tegh-experience-v5700.js?v=5990-r216-orders"></script>
++<script defer="" src="/assets/tegh-gate-v5990.js?v=5990-r216-orders"></script>
+ <meta content="5.9.9 / Build 5990" name="tegh-release"/><style>[data-registration-cta][hidden]{display:none!important}
+ .sr-mfa-key{display:block;font:700 20px/1.4 Consolas,Menlo,monospace;letter-spacing:3px;word-break:break-all;padding:10px 12px;margin:8px 0;border-radius:8px;background:rgba(0,0,0,.06)}
+ @media (prefers-color-scheme:dark){.sr-mfa-key{background:rgba(255,255,255,.08)}}
+@@ -55,26 +55,26 @@
+ 
+ 
+ 
+-<link rel="stylesheet" href="/assets/tegh-foundation-r22.css?v=5990-r215-audit">
+-<link rel="stylesheet" href="/assets/tegh-activity-r22.css?v=5990-r215-audit">
+-<link rel="stylesheet" href="/assets/tegh-registers-r23.css?v=5990-r215-audit">
+-<link rel="stylesheet" href="/assets/tegh-navigation-r24.css?v=5990-r215-audit">
+-<link rel="stylesheet" href="/assets/tegh-audit-r25.css?v=5990-r215-audit">
+-<link rel="stylesheet" href="/assets/tegh-r26.css?v=5990-r215-audit">
+-<link rel="stylesheet" href="/assets/tegh-r27.css?v=5990-r215-audit">
+-<link rel="stylesheet" href="/assets/tegh-reference-r29.css?v=5990-r215-audit">
+-<link rel="stylesheet" href="/assets/tegh-mobile-r30.css?v=5990-r215-audit">
+-<link rel="stylesheet" href="/assets/tegh-polish-r32.css?v=5990-r215-audit">
+-<link rel="stylesheet" href="/assets/tegh-r119.css?v=5990-r215-audit">
+-<link rel="stylesheet" href="/assets/tegh-r120.css?v=5990-r215-audit">
+-<link rel="stylesheet" href="/assets/tegh-r157.css?v=5990-r215-audit">
+-<link rel="stylesheet" href="/assets/tegh-invoice-intel-r170.css?v=5990-r215-audit">
+-<link rel="stylesheet" href="/assets/tegh-feed-r171.css?v=5990-r215-audit">
+-<link rel="stylesheet" href="/assets/tegh-dashboard-r177.css?v=5990-r215-audit">
+-<link rel="stylesheet" href="/assets/tegh-r182.css?v=5990-r215-audit">
+-<link rel="stylesheet" href="/assets/tegh-signin-r173.css?v=5990-r215-audit">
+-<link rel="stylesheet" href="/assets/tegh-dark-r193.css?v=5990-r215-audit">
+-<link rel="stylesheet" media="screen" href="/assets/tegh-theme-r203.css?v=5990-r215-audit">
++<link rel="stylesheet" href="/assets/tegh-foundation-r22.css?v=5990-r216-orders">
++<link rel="stylesheet" href="/assets/tegh-activity-r22.css?v=5990-r216-orders">
++<link rel="stylesheet" href="/assets/tegh-registers-r23.css?v=5990-r216-orders">
++<link rel="stylesheet" href="/assets/tegh-navigation-r24.css?v=5990-r216-orders">
++<link rel="stylesheet" href="/assets/tegh-audit-r25.css?v=5990-r216-orders">
++<link rel="stylesheet" href="/assets/tegh-r26.css?v=5990-r216-orders">
++<link rel="stylesheet" href="/assets/tegh-r27.css?v=5990-r216-orders">
++<link rel="stylesheet" href="/assets/tegh-reference-r29.css?v=5990-r216-orders">
++<link rel="stylesheet" href="/assets/tegh-mobile-r30.css?v=5990-r216-orders">
++<link rel="stylesheet" href="/assets/tegh-polish-r32.css?v=5990-r216-orders">
++<link rel="stylesheet" href="/assets/tegh-r119.css?v=5990-r216-orders">
++<link rel="stylesheet" href="/assets/tegh-r120.css?v=5990-r216-orders">
++<link rel="stylesheet" href="/assets/tegh-r157.css?v=5990-r216-orders">
++<link rel="stylesheet" href="/assets/tegh-invoice-intel-r170.css?v=5990-r216-orders">
++<link rel="stylesheet" href="/assets/tegh-feed-r171.css?v=5990-r216-orders">
++<link rel="stylesheet" href="/assets/tegh-dashboard-r177.css?v=5990-r216-orders">
++<link rel="stylesheet" href="/assets/tegh-r182.css?v=5990-r216-orders">
++<link rel="stylesheet" href="/assets/tegh-signin-r173.css?v=5990-r216-orders">
++<link rel="stylesheet" href="/assets/tegh-dark-r193.css?v=5990-r216-orders">
++<link rel="stylesheet" media="screen" href="/assets/tegh-theme-r203.css?v=5990-r216-orders">
+ </head>
+ <body>
+ <section aria-label="Opening Your Workspace" aria-live="polite" class="sr-session-loader" id="sr-session-loader">
+diff --git a/assets/tegh-activity-r22.js b/assets/tegh-activity-r22.js
+index 8e58bf9..df4dc6f 100644
+--- a/assets/tegh-activity-r22.js
++++ b/assets/tegh-activity-r22.js
+@@ -848,7 +848,7 @@
+     pruneDragScrollbars();
+     const rail=document.createElement('div'),thumb=document.createElement('span');
+     rail.className='r22-drag-scrollbar';rail.tabIndex=0;rail.setAttribute('role','scrollbar');rail.setAttribute('aria-orientation','vertical');
+-    rail.setAttribute('aria-valuemin','0');rail.setAttribute('aria-label',`${label} vertical scrollbar`);
++    rail.setAttribute('aria-valuemin','0');rail.setAttribute('aria-valuemax','0');rail.setAttribute('aria-valuenow','0');rail.setAttribute('aria-label',`${label} vertical scrollbar`); // R216: required scrollbar values from the start
+     thumb.className='r22-drag-scrollbar-thumb';thumb.setAttribute('aria-hidden','true');rail.append(thumb);dragScrollbarLayer().append(rail);
+     const generatedId=!node.id;if(generatedId){node.id=`r22-scroll-owner-${++scrollOwnerSequence}`;node.dataset.r22AddedScrollId='1';}
+     rail.setAttribute('aria-controls',node.id);
+diff --git a/assets/tegh-gate-v5990.js b/assets/tegh-gate-v5990.js
+index 63d2d58..0ddcc4e 100644
+--- a/assets/tegh-gate-v5990.js
++++ b/assets/tegh-gate-v5990.js
+@@ -3,7 +3,7 @@
+ 
+   const VERSION = '5.9.9';
+   const BUILD = '5990';
+-  const ASSET_REVISION = '5990-r215-audit';
++  const ASSET_REVISION = '5990-r216-orders';
+   const AUTH_CACHE_MS = 60000;
+   const POST_COMMIT_SESSION_GRACE_MS = 45000;
+   const RECOVERY_MARKER_KEY = 'tegh-session-recovery-v5990';
+diff --git a/assets/tegh-orders-r216.js b/assets/tegh-orders-r216.js
+new file mode 100644
+index 0000000..533ae84
+--- /dev/null
++++ b/assets/tegh-orders-r216.js
+@@ -0,0 +1,142 @@
++/* R216: sales orders and purchase orders (loaded on demand). The server decides every rule and posting; this page
++   collects input and shows what the order has received, delivered and invoiced. */
++(()=>{'use strict';
++  const qty=n=>{const v=Number(n||0);return Number.isInteger(v)?String(v):v.toFixed(3).replace(/0+$/,'').replace(/\.$/,'')};
++  const T={
++    sales:{title:'Sales Orders',one:'sales order',party:'Customer',move:'Deliver',moved:'Delivered',toMove:'To deliver',moveVerb:'delivery',event:'Delivery',doc:'Invoice',docs:'Customer invoices',bill:'Invoiced',toBill:'To invoice',ref:'Customer PO number',expected:'Delivery date',
++      intro:'Orders from customers. Nothing posts until goods are delivered or the order is invoiced: a delivery moves stocked items out at cost into Goods Delivered Not Invoiced, and the invoice moves that cost to Cost of Sales with the revenue.'},
++    purchase:{title:'Purchase Orders',one:'purchase order',party:'Vendor',move:'Receive',moved:'Received',toMove:'To receive',moveVerb:'receipt',event:'Receipt',doc:'Vendor invoice',docs:'Vendor invoices',bill:'Billed',toBill:'To bill',ref:'Vendor reference',expected:'Expected date',
++      intro:'Orders to vendors. Nothing posts until goods or services are received or billed: a receipt debits Inventory (stocked items) or the line\'s account and credits Goods Received Not Invoiced; the vendor invoice clears it, with any price difference shown separately.'}
++  };
++  const statusName={draft:'Draft',open:'Open',closed:'Closed',cancelled:'Cancelled'};
++  function open(A,kind='sales',focusId=''){
++    const {$,$$,api,esc,money,toast,userFacingError,showPage,todayIso}=A,t=T[kind]||T.sales;
++    const st={kind,filter:'',view:focusId?'detail':'list',id:focusId,panel:null};
++    const dateText=d=>d?(A.date?A.date(d):d):'—';
++    showPage('orders-'+kind,t.title,t.intro,async body=>{
++      const fail=e=>{body.innerHTML=`<section class="srp-card"><p class="srp-error">${esc(userFacingError(e,t.title+' could not be loaded.'))}</p></section>`};
++      const loadList=async()=>{st.list=await api('orders',{params:{kind,...(st.filter?{status:st.filter}:{})}})};
++      const loadOptions=async()=>{if(!st.options)st.options=await api('orders/options',{params:{kind}})};
++      const loadOrder=async()=>{st.order=(await api('orders/'+encodeURIComponent(st.id))).order};
++      const cur=c=>c||st.options?.homeCurrency;
++      const m=(c,ccy)=>st.list?.showsMoney===false||c===undefined?'—':money(c,ccy);
++      const post=async(route,json,done,after)=>{try{const r=await api(route,{method:'POST',json});toast(done,'','success');if(r.order){st.order=r.order;st.id=r.order.id}st.panel=null;await loadList();if(after)await after(r);render()}catch(e){toast('Not saved',userFacingError(e,'Nothing was changed.'),'error')}};
++      const badge=s=>`<span class="srp-badge r216-status" data-status="${esc(s)}">${esc(statusName[s]||s)}</span>`;
++      const sum=(o,k)=>(o.lines||[]).reduce((a,l)=>a+Number(l[k]||0),0);
++      function listView(){
++        const L=st.list,orders=L.orders||[];
++        const filters=[['','All'],['draft','Draft'],['open','Open'],['closed','Closed'],['cancelled','Cancelled']];
++        return `<section class="srp-card"><div class="r216-head"><nav class="r216-filters" aria-label="Order status">${filters.map(([k,l])=>`<button type="button" class="srp-btn ${st.filter===k?'':'secondary'}" aria-pressed="${st.filter===k}" data-o-filter="${k}">${esc(l)}</button>`).join('')}</nav>
++          ${L.canWrite?`<button type="button" class="srp-btn" data-o-new>New ${esc(t.one)}</button>`:''}</div>
++          ${L.accrual?'':`<p class="srp-muted">This company uses the cash basis, so orders track quantities only; invoices post when they are paid.</p>`}
++          ${orders.length?`<div class="srp-table-wrap"><table class="srp-table" data-o-list><caption class="r22-sr-only">${esc(t.title)}</caption><thead><tr><th scope="col">Number</th><th scope="col">Date</th><th scope="col">${esc(t.party)}</th><th scope="col">${esc(t.expected)}</th><th scope="col">Status</th><th scope="col">${esc(t.moved)}</th><th scope="col">${esc(t.bill)}</th><th scope="col" class="num">Subtotal</th></tr></thead><tbody>
++          ${orders.map(o=>`<tr data-o-row="${esc(o.id)}" tabindex="0"><td><a href="#" data-o-open="${esc(o.id)}">${esc(o.number)}</a></td><td>${esc(dateText(o.orderDate))}</td><td>${esc(o.partyName)}</td><td>${esc(dateText(o.expectedDate))}</td><td>${badge(o.status)}</td><td>${qty(sum(o,'done'))} of ${qty(sum(o,'ordered'))}</td><td>${qty(sum(o,'billed'))} of ${qty(sum(o,'ordered'))}</td><td class="num">${m(o.subtotalCents,o.currency)}</td></tr>`).join('')}
++          </tbody></table></div>`:`<p class="srp-muted">No ${esc(t.one)}s${st.filter?' with this status':''} yet.</p>`}</section>`;
++      }
++      function lineRow(l,i){
++        const O=st.options;
++        const prod=`<select name="productServiceId" aria-label="Item, line ${i+1}"><option value="">No item (description only)</option>${O.products.map(p=>`<option value="${esc(p.id)}" ${l.productServiceId===p.id?'selected':''}>${esc((p.code?p.code+' · ':'')+p.name)}${p.stocked?' (stocked)':''}</option>`).join('')}</select>`;
++        const acct=`<select name="accountId" aria-label="Account, line ${i+1}"><option value="">${kind==='sales'?'Item default':'Choose (or item: Inventory)'}</option>${O.accounts.map(a=>`<option value="${esc(a.id)}" ${l.accountId===a.id?'selected':''}>${esc(a.code+' '+a.name)}</option>`).join('')}</select>`;
++        const tax=O.taxCodes?.length?`<select name="taxCodeId" aria-label="Tax code, line ${i+1}"><option value="">Default</option>${O.taxCodes.map(c=>`<option value="${esc(c.id)}" ${l.taxCodeId===c.id?'selected':''}>${esc(c.code)}</option>`).join('')}</select>`:'';
++        return `<tr data-o-line="${esc(l.id||'')}"><td>${prod}</td><td><input name="description" maxlength="500" required value="${esc(l.description||'')}" aria-label="Description, line ${i+1}"></td>
++          <td><input name="quantity" type="number" min="0.001" step="0.001" required value="${esc(l.ordered??1)}" aria-label="Quantity, line ${i+1}"></td>
++          <td><input name="unitPrice" type="number" min="0" step="0.01" required value="${esc(((l.unitPriceCents??0)/100).toFixed(2))}" aria-label="Unit price, line ${i+1}"></td><td>${acct}</td>${O.taxCodes?.length?`<td>${tax}</td>`:''}
++          <td><button type="button" class="srp-btn danger" data-o-remove aria-label="Remove line ${i+1}">Remove</button></td></tr>`;
++      }
++      function formView(){
++        const O=st.options,o=st.editing||{lines:[{}],orderDate:O.today,currency:O.homeCurrency};
++        return `<section class="srp-card"><h2>${o.id?'Edit '+esc(o.number):'New '+esc(t.one)}</h2><form class="srp-form" data-o-form>
++          <div class="r216-grid"><label>${esc(t.party)}<select name="partyId" required><option value="">Choose…</option>${O.parties.map(p=>`<option value="${esc(p.id)}" ${o.partyId===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>
++          <label>Order date<input type="date" name="orderDate" required value="${esc(o.orderDate||O.today)}"></label>
++          <label>${esc(t.expected)} (optional)<input type="date" name="expectedDate" value="${esc(o.expectedDate||'')}"></label>
++          <label>Currency<select name="currency">${O.currencies.map(c=>`<option ${(o.currency||O.homeCurrency)===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
++          <label>${esc(t.ref)} (optional)<input name="reference" maxlength="80" value="${esc(o.reference||'')}"></label>
++          <label class="r216-wide">Memo (optional)<input name="memo" maxlength="1000" value="${esc(o.memo||'')}"></label></div>
++          <div class="srp-table-wrap"><table class="srp-table r216-lines"><thead><tr><th scope="col">Item</th><th scope="col">Description</th><th scope="col">Quantity</th><th scope="col">Unit price</th><th scope="col">${kind==='sales'?'Income account':'Account'}</th>${O.taxCodes?.length?'<th scope="col">Tax code</th>':''}<th scope="col"><span class="r22-sr-only">Remove</span></th></tr></thead>
++          <tbody data-o-lines>${(o.lines||[{}]).map(lineRow).join('')}</tbody></table></div>
++          <p><button type="button" class="srp-btn secondary" data-o-add>Add line</button></p>
++          <p class="srp-muted">Prices are before tax. Tax is worked out on the ${kind==='sales'?'invoice':'vendor invoice'} from the tax code.</p>
++          <div class="r216-actions">${o.id?`<button type="submit" class="srp-btn" data-o-save>Save changes</button>`:`<button type="submit" class="srp-btn secondary" data-o-save>Save as draft</button><button type="submit" class="srp-btn" data-o-save="confirm">Save and confirm</button>`}<button type="button" class="srp-btn secondary" data-o-back>Cancel</button></div>
++        </form></section>`;
++      }
++      function panelView(o){
++        const p=st.panel;if(!p)return '';
++        const lines=o.lines||[];
++        if(p==='move'){
++          const rows=lines.filter(l=>l.toMove>0);
++          return `<section class="srp-card r216-panel"><h3>${esc(t.move)} goods</h3><form class="srp-form" data-o-move><div class="r216-grid"><label>${esc(t.event)} date<input type="date" name="date" required value="${esc(st.options?.today||todayIso())}"></label><label class="r216-wide">Memo (optional)<input name="memo" maxlength="500"></label></div>
++            ${rows.length?`<div class="srp-table-wrap"><table class="srp-table"><thead><tr><th scope="col">Line</th><th scope="col">${esc(t.toMove)}</th><th scope="col">Quantity now</th></tr></thead><tbody>${rows.map(l=>`<tr><td>${esc(l.description)}${l.stocked?' <small>(stocked)</small>':''}</td><td>${qty(l.toMove)}</td><td><input type="number" name="q_${esc(l.id)}" min="0" step="0.001" max="${esc(l.toMove)}" value="${esc(l.toMove)}" aria-label="Quantity of ${esc(l.description)}"></td></tr>`).join('')}</tbody></table></div>`:'<p>Everything on this order has been '+esc(t.moved.toLowerCase())+'.</p>'}
++            <div class="r216-actions"><button type="submit" class="srp-btn" ${rows.length?'':'disabled'}>Record ${esc(t.moveVerb)}</button><button type="button" class="srp-btn secondary" data-o-panel-close>Cancel</button></div></form></section>`;
++        }
++        if(p==='doc'){
++          const rows=lines.filter(l=>l.toBill-l.pendingOnDrafts>0);
++          const def=l=>Math.min(l.toBill-l.pendingOnDrafts,l.movedNotBilled>0?l.movedNotBilled:(l.stocked?0:l.toBill-l.pendingOnDrafts))||0;
++          return `<section class="srp-card r216-panel"><h3>Create ${esc(t.doc.toLowerCase())}</h3><form class="srp-form" data-o-doc>
++            <div class="r216-grid">${kind==='sales'?`<label>Invoice date<input type="date" name="issueDate" required value="${esc(st.options?.today||todayIso())}"></label><label>Due date<input type="date" name="dueDate" required value="${esc(st.options?.today||todayIso())}"></label>`
++              :`<label>Vendor invoice number<input name="number" required maxlength="60"></label><label>Vendor invoice date<input type="date" name="billDate" required value="${esc(st.options?.today||todayIso())}"></label><label>Due date (optional)<input type="date" name="dueDate"></label>`}
++            <label class="srp-check r216-wide"><input type="checkbox" name="issue" checked> <span>${kind==='sales'?'Issue the invoice now (posts it)':'Post the vendor invoice now'}; leave unticked to save a draft</span></label></div>
++            ${rows.length?`<div class="srp-table-wrap"><table class="srp-table"><thead><tr><th scope="col">Line</th><th scope="col">${esc(t.moved)}, not invoiced</th><th scope="col">${esc(t.toBill)}</th><th scope="col">Quantity</th>${kind==='purchase'?'<th scope="col">Invoice unit price</th>':''}</tr></thead><tbody>
++            ${rows.map(l=>`<tr><td>${esc(l.description)}</td><td>${qty(l.movedNotBilled)}</td><td>${qty(l.toBill-l.pendingOnDrafts)}</td><td><input type="number" name="q_${esc(l.id)}" min="0" step="0.001" max="${esc(l.toBill-l.pendingOnDrafts)}" value="${esc(def(l))}" aria-label="Quantity of ${esc(l.description)}"></td>${kind==='purchase'?`<td><input type="number" name="p_${esc(l.id)}" min="0" step="0.01" value="${esc(((l.unitPriceCents||0)/100).toFixed(2))}" aria-label="Invoice price of ${esc(l.description)}"></td>`:''}</tr>`).join('')}</tbody></table></div>
++            <p class="srp-muted">${kind==='sales'?'Quantity already delivered moves its cost from Goods Delivered Not Invoiced to Cost of Sales. Stocked quantity not yet delivered ships with the invoice.':'Quantity already received clears Goods Received Not Invoiced at the received value; a different invoice price is recorded as a price difference. Quantity not yet received is booked as a normal vendor invoice line.'}</p>`:'<p>Everything on this order is invoiced or on a draft.</p>'}
++            <div class="r216-actions"><button type="submit" class="srp-btn" ${rows.length?'':'disabled'}>Create ${esc(t.doc.toLowerCase())}</button><button type="button" class="srp-btn secondary" data-o-panel-close>Cancel</button></div></form></section>`;
++        }
++        if(p==='close'||p==='cancel')return `<section class="srp-card r216-panel"><h3>${p==='close'?'Close':'Cancel'} ${esc(o.number)}</h3><form class="srp-form" data-o-end="${p}"><label>Reason (kept with the audit record)<input name="reason" required minlength="12" maxlength="500"></label>
++          <p class="srp-muted">${p==='close'?'Closing stops further '+esc(t.moveVerb)+'s and invoices for the quantity still open.':'Cancelling is only possible before anything is '+esc(t.moved.toLowerCase())+' or invoiced.'}</p><div class="r216-actions"><button type="submit" class="srp-btn danger">${p==='close'?'Close order':'Cancel order'}</button><button type="button" class="srp-btn secondary" data-o-panel-close>Back</button></div></form></section>`;
++        if(p.startsWith('rev:')){const ev=(o.events||[]).find(e=>e.id===p.slice(4));return `<section class="srp-card r216-panel"><h3>Reverse ${esc(ev?.number||'')}</h3><form class="srp-form" data-o-rev="${esc(ev?.id||'')}"><div class="r216-grid"><label>Reversal date<input type="date" name="date" required value="${esc(st.options?.today||todayIso())}"></label><label class="r216-wide">Reason (kept with the audit record)<input name="reason" required minlength="12" maxlength="500"></label></div>
++          <p class="srp-muted">A reversing entry is posted on this date; the original stays in the books for its own date.</p><div class="r216-actions"><button type="submit" class="srp-btn danger">Reverse</button><button type="button" class="srp-btn secondary" data-o-panel-close>Back</button></div></form></section>`}
++        return '';
++      }
++      function detailView(){
++        const o=st.order,L=st.list,money$=L.showsMoney!==false,open=o.status==='open';
++        const acts=[];
++        if(L.canWrite&&['draft','open'].includes(o.status))acts.push(`<button type="button" class="srp-btn secondary" data-o-edit>Edit</button>`);
++        if(L.canWrite&&o.status==='draft')acts.push(`<button type="button" class="srp-btn" data-o-confirm>Confirm order</button>`);
++        if(L.canMove&&open)acts.push(`<button type="button" class="srp-btn" data-o-panel="move">${esc(t.move)}</button>`);
++        if(L.canWrite&&open)acts.push(`<button type="button" class="srp-btn" data-o-panel="doc">Create ${esc(t.doc.toLowerCase())}</button>`);
++        if(L.canWrite&&open)acts.push(`<button type="button" class="srp-btn secondary" data-o-panel="close">Close</button>`);
++        if(L.canWrite&&['draft','open'].includes(o.status))acts.push(`<button type="button" class="srp-btn danger" data-o-panel="cancel">Cancel order</button>`);
++        if(L.canWrite&&o.status==='closed'&&o.closedReason)acts.push(`<button type="button" class="srp-btn secondary" data-o-reopen>Reopen</button>`);
++        return `<section class="srp-card"><p><button type="button" class="srp-btn secondary" data-o-back>← ${esc(t.title)}</button></p>
++          <div class="r216-head"><h2>${esc(o.number)} ${badge(o.status)}</h2><div class="r216-actions">${acts.join('')}</div></div>
++          <dl class="r216-facts"><div><dt>${esc(t.party)}</dt><dd>${esc(o.partyName)}</dd></div><div><dt>Order date</dt><dd>${esc(dateText(o.orderDate))}</dd></div><div><dt>${esc(t.expected)}</dt><dd>${esc(dateText(o.expectedDate))}</dd></div><div><dt>Currency</dt><dd>${esc(o.currency)}</dd></div>${o.reference?`<div><dt>${esc(t.ref)}</dt><dd>${esc(o.reference)}</dd></div>`:''}${money$?`<div><dt>Subtotal</dt><dd>${m(o.subtotalCents,o.currency)}</dd></div>`:''}</dl>
++          ${o.memo?`<p>${esc(o.memo)}</p>`:''}${o.closedReason?`<p class="srp-muted">${o.status==='cancelled'?'Cancelled':'Closed'}: ${esc(o.closedReason)}</p>`:''}</section>
++          ${panelView(o)}
++          <section class="srp-card"><h3>Lines</h3><div class="srp-table-wrap"><table class="srp-table" data-o-lines-view><thead><tr><th scope="col">Item</th><th scope="col" class="num">Ordered</th><th scope="col" class="num">${esc(t.moved)}</th><th scope="col" class="num">${esc(t.bill)}</th><th scope="col" class="num">${esc(t.toMove)}</th><th scope="col" class="num">${esc(t.toBill)}</th>${money$?'<th scope="col" class="num">Unit price</th><th scope="col" class="num">Amount</th>':''}</tr></thead><tbody>
++          ${o.lines.map(l=>`<tr data-o-lineview="${esc(l.id)}"><td>${esc(l.description)}${l.stocked?' <small>(stocked)</small>':''}${l.pendingOnDrafts?` <small>· ${qty(l.pendingOnDrafts)} on a draft</small>`:''}</td><td class="num">${qty(l.ordered)}</td><td class="num">${qty(l.done)}</td><td class="num">${qty(l.billed)}</td><td class="num">${qty(l.toMove)}</td><td class="num">${qty(l.toBill)}</td>${money$?`<td class="num">${m(l.unitPriceCents,o.currency)}</td><td class="num">${m(l.amountCents,o.currency)}</td>`:''}</tr>`).join('')}</tbody></table></div></section>
++          <section class="srp-card"><h3>${esc(t.event)}s</h3>${o.events.length?`<div class="srp-table-wrap"><table class="srp-table"><thead><tr><th scope="col">Number</th><th scope="col">Date</th><th scope="col">Quantity</th>${money$?'<th scope="col" class="num">Value (home)</th>':''}<th scope="col">Status</th><th scope="col"><span class="r22-sr-only">Action</span></th></tr></thead><tbody>
++            ${o.events.map(e=>`<tr data-o-event="${esc(e.id)}"><td>${esc(e.number)}</td><td>${esc(dateText(e.date))}</td><td>${e.lines.map(x=>qty(x.quantity)+' × '+esc((o.lines.find(l=>l.id===x.orderLineId)||{}).description||'')).join('<br>')}</td>${money$?`<td class="num">${money(e.lines.reduce((a,x)=>a+Number(x.valueCents||0),0))}</td>`:''}<td>${e.status==='reversed'?`Reversed ${esc(dateText(e.reversalDate))}`:'Posted'}</td><td>${e.status==='posted'&&L.canReverse?`<button type="button" class="srp-btn secondary" data-o-panel="rev:${esc(e.id)}">Reverse</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:`<p class="srp-muted">No ${esc(t.moveVerb)}s yet.</p>`}</section>
++          <section class="srp-card"><h3>${esc(t.docs)}</h3>${o.documents.length?`<ul class="r216-docs">${o.documents.map(d=>`<li><b>${esc(d.number)}</b> · ${esc(dateText(d.date))} · ${esc(({draft:'Draft',sent:'Issued',open:'Posted',paid:'Paid',void:'Void',submitted_for_approval:'Awaiting approval',approved:'Approved'})[d.status]||d.status)}${d.totalCents!==undefined?' · '+money(d.totalCents):''}</li>`).join('')}</ul>`:`<p class="srp-muted">None yet.</p>`}</section>`;
++      }
++      const render=()=>{
++        body.innerHTML=st.view==='form'?formView():st.view==='detail'&&st.order?detailView():listView();
++        const f=s=>$(s,body);
++        $$('[data-o-filter]',body).forEach(b=>b.onclick=async()=>{st.filter=b.dataset.oFilter;try{await loadList();render()}catch(e){fail(e)}});
++        $$('[data-o-open]',body).forEach(a=>a.onclick=async e=>{e.preventDefault();st.id=a.dataset.oOpen;try{await loadOptions();await loadOrder();st.view='detail';st.panel=null;render()}catch(err){fail(err)}});
++        $$('[data-o-row]',body).forEach(r=>r.onkeydown=e=>{if(e.key==='Enter'&&e.target===r)$('[data-o-open]',r)?.click()});
++        f('[data-o-new]')&&(f('[data-o-new]').onclick=async()=>{try{await loadOptions();st.editing=null;st.view='form';render()}catch(e){fail(e)}});
++        $$('[data-o-back]',body).forEach(b=>b.onclick=async()=>{if(st.view==='form'&&st.editing?.id){st.view='detail'}else{st.view='list';st.order=null}render()});
++        f('[data-o-add]')&&(f('[data-o-add]').onclick=()=>{const tb=f('[data-o-lines]');tb.insertAdjacentHTML('beforeend',lineRow({},tb.rows.length));bindLines()});
++        const bindLines=()=>{$$('[data-o-remove]',body).forEach(b=>b.onclick=()=>{const tb=f('[data-o-lines]');if(tb.rows.length>1)b.closest('tr').remove();else toast('Keep one line','An order needs at least one line.','info')});
++          $$('[data-o-lines] select[name=productServiceId]',body).forEach(s=>s.onchange=()=>{const p=st.options.products.find(x=>x.id===s.value),tr=s.closest('tr');if(!p)return;const d=$('[name=description]',tr);if(!d.value)d.value=p.description||p.name;const u=$('[name=unitPrice]',tr);if(!Number(u.value))u.value=(p.unitPriceCents/100).toFixed(2)})};
++        if(f('[data-o-form]')){bindLines();const form=f('[data-o-form]');form.onsubmit=async e=>{e.preventDefault();const confirm=e.submitter?.dataset.oSave==='confirm';const fd=new FormData(form);
++          const lines=[...$$('[data-o-lines] tr',body)].map(tr=>{const v=n=>$(`[name=${n}]`,tr)?.value||'';return {id:tr.dataset.oLine||undefined,productServiceId:v('productServiceId')||undefined,description:v('description'),quantity:Number(v('quantity')),unitPriceCents:Math.round(Number(v('unitPrice'))*100),accountId:v('accountId')||undefined,taxCodeId:v('taxCodeId')||undefined}});
++          const json={kind,partyId:fd.get('partyId'),orderDate:fd.get('orderDate'),expectedDate:fd.get('expectedDate')||'',currency:fd.get('currency'),reference:fd.get('reference')||null,memo:fd.get('memo')||null,lines,confirm};
++          const id=st.editing?.id;await post(id?'orders/'+encodeURIComponent(id)+'/update':'orders',json,id?'Order saved':(confirm?'Order confirmed':'Draft saved'),async()=>{st.view='detail';st.editing=null})}}
++        f('[data-o-edit]')&&(f('[data-o-edit]').onclick=()=>{st.editing=st.order;st.view='form';render()});
++        f('[data-o-confirm]')&&(f('[data-o-confirm]').onclick=()=>post('orders/'+encodeURIComponent(st.order.id)+'/confirm',{},'Order confirmed'));
++        f('[data-o-reopen]')&&(f('[data-o-reopen]').onclick=()=>post('orders/'+encodeURIComponent(st.order.id)+'/reopen',{},'Order reopened'));
++        $$('[data-o-panel]',body).forEach(b=>b.onclick=()=>{st.panel=b.dataset.oPanel;render();f('.r216-panel input, .r216-panel select')?.focus()});
++        $$('[data-o-panel-close]',body).forEach(b=>b.onclick=()=>{st.panel=null;render()});
++        const qtyLines=(form,prices)=>[...$$('input[name^=q_]',form)].map(i=>({orderLineId:i.name.slice(2),quantity:Number(i.value)})).filter(x=>x.quantity>0).map(x=>{if(prices){const p=$(`[name="p_${x.orderLineId}"]`,form);if(p)x.unitPriceCents=Math.round(Number(p.value)*100)}return x});
++        f('[data-o-move]')&&(f('[data-o-move]').onsubmit=e=>{e.preventDefault();const x=e.currentTarget,lines=qtyLines(x);if(!lines.length)return toast('Nothing to record','Enter a quantity on at least one line.','info');post('orders/'+encodeURIComponent(st.order.id)+'/'+(kind==='sales'?'deliver':'receive'),{date:x.date.value,memo:x.memo.value||null,lines},t.event+' recorded')});
++        f('[data-o-doc]')&&(f('[data-o-doc]').onsubmit=e=>{e.preventDefault();const x=e.currentTarget,lines=qtyLines(x,kind==='purchase');if(!lines.length)return toast('Nothing to invoice','Enter a quantity on at least one line.','info');
++          const json=kind==='sales'?{issueDate:x.issueDate.value,dueDate:x.dueDate.value,issue:x.issue.checked,lines}:{number:x.number.value,billDate:x.billDate.value,dueDate:x.dueDate.value||'',issue:x.issue.checked,lines};
++          post('orders/'+encodeURIComponent(st.order.id)+'/'+(kind==='sales'?'invoice':'bill'),json,(kind==='sales'?'Invoice ':'Vendor invoice ')+(x.issue.checked?'posted':'saved as draft'))});
++        $$('[data-o-end]',body).forEach(x=>x.onsubmit=e=>{e.preventDefault();post('orders/'+encodeURIComponent(st.order.id)+'/'+x.dataset.oEnd,{reason:x.reason.value},x.dataset.oEnd==='close'?'Order closed':'Order cancelled')});
++        $$('[data-o-rev]',body).forEach(x=>x.onsubmit=e=>{e.preventDefault();post('orders/events/'+encodeURIComponent(x.dataset.oRev)+'/reverse',{date:x.date.value,reason:x.reason.value},t.event+' reversed')});
++      };
++      try{await loadList();if(st.id){await loadOptions();await loadOrder()}render()}catch(e){fail(e)}
++    },{module:kind==='sales'?'Receivables':'Payables',route:'orders-'+kind});
++  }
++  window.TeghOrders={open};
++})();
+diff --git a/assets/tegh-portal-v5990.js b/assets/tegh-portal-v5990.js
+index a37b715..71cfeae 100644
+--- a/assets/tegh-portal-v5990.js
++++ b/assets/tegh-portal-v5990.js
+@@ -1156,11 +1156,11 @@ const TeghPortal = (() => {
+   const menus={
+     'Dashboard':[],
+     'Receivables':[
+-      ['Create Customer',()=>openCustomers('new')],['Products and Services',()=>openProducts()],['Customer Invoices',()=>openCustomerInvoice()],['Customer Credit Notes',()=>openAccountingNotes('customer','customer_credit')],['Customer Debit Notes',()=>openAccountingNotes('customer','customer_debit')],['Customer Payments',()=>openPayments('customer')],['Collection Drafts',()=>openCollectionDrafts()],['Customers',()=>openCustomers()],['Customer Invoice & Note Register',()=>openInvoices()],['Customer Ledgers',()=>openLedgers('customer')],['Receivable Ageing',()=>openAgeing('receivable')],
++      ['Create Customer',()=>openCustomers('new')],['Products and Services',()=>openProducts()],['Sales Orders',()=>openOrders('sales')],['Customer Invoices',()=>openCustomerInvoice()],['Customer Credit Notes',()=>openAccountingNotes('customer','customer_credit')],['Customer Debit Notes',()=>openAccountingNotes('customer','customer_debit')],['Customer Payments',()=>openPayments('customer')],['Collection Drafts',()=>openCollectionDrafts()],['Customers',()=>openCustomers()],['Customer Invoice & Note Register',()=>openInvoices()],['Customer Ledgers',()=>openLedgers('customer')],['Receivable Ageing',()=>openAgeing('receivable')],
+       ['Period Trial Balance',()=>openPeriodTrialBalance('receivables','Receivables')]
+     ],
+     'Payables':[
+-      ['Create Vendor',()=>openVendors('new')],['Products and Services',()=>openProducts('Payables')],['Vendor Invoices',()=>openBills('new')],['Supplier Credit Notes',()=>openAccountingNotes('vendor','vendor_credit')],['Supplier Debit Notes',()=>openAccountingNotes('vendor','vendor_debit')],['Vendor Payments',()=>openPayments('vendor')],['TDS and TCS',()=>openIndiaTds()],['Document Intake',()=>openDocumentIntake()],['Invoice Intelligence',()=>openInvoiceIntelligence()],['Vendors',()=>openVendors()],['Vendor Invoice & Note Register',()=>openBills()],['Vendor Ledgers',()=>openLedgers('vendor')],['Payable Ageing',()=>openAgeing('payable')],
++      ['Create Vendor',()=>openVendors('new')],['Products and Services',()=>openProducts('Payables')],['Purchase Orders',()=>openOrders('purchase')],['Vendor Invoices',()=>openBills('new')],['Supplier Credit Notes',()=>openAccountingNotes('vendor','vendor_credit')],['Supplier Debit Notes',()=>openAccountingNotes('vendor','vendor_debit')],['Vendor Payments',()=>openPayments('vendor')],['TDS and TCS',()=>openIndiaTds()],['Document Intake',()=>openDocumentIntake()],['Invoice Intelligence',()=>openInvoiceIntelligence()],['Vendors',()=>openVendors()],['Vendor Invoice & Note Register',()=>openBills()],['Vendor Ledgers',()=>openLedgers('vendor')],['Payable Ageing',()=>openAgeing('payable')],
+       ['Period Trial Balance',()=>openPeriodTrialBalance('payables','Payables')]
+     ],
+     'Payroll':[
+@@ -1189,8 +1189,8 @@ const TeghPortal = (() => {
+   menus['My account'].push(['Onboarding',()=>openOnboarding()],['Take the Tegh Tour',()=>openTeghTour()]);
+   const moduleSections={
+     // R119: credit and debit notes are tabs of the invoice screen, and one register lists invoices and notes.
+-    'Receivables':{Activity:['Create Customer','Products and Services','Customer Invoices','Customer Payments','Collection Drafts'],Reports:['Customers','Customer Invoice & Note Register','Customer Ledgers','Receivable Ageing','Period Trial Balance']},
+-    'Payables':{Activity:['Create Vendor','Products and Services','Vendor Invoices','Invoice Intelligence','Vendor Payments','TDS and TCS','Document Intake'],Reports:['Vendors','Vendor Invoice & Note Register','Vendor Ledgers','Payable Ageing','Period Trial Balance']},
++    'Receivables':{Activity:['Create Customer','Products and Services','Sales Orders','Customer Invoices','Customer Payments','Collection Drafts'],Reports:['Customers','Customer Invoice & Note Register','Customer Ledgers','Receivable Ageing','Period Trial Balance']},
++    'Payables':{Activity:['Create Vendor','Products and Services','Purchase Orders','Vendor Invoices','Invoice Intelligence','Vendor Payments','TDS and TCS','Document Intake'],Reports:['Vendors','Vendor Invoice & Note Register','Vendor Ledgers','Payable Ageing','Period Trial Balance']},
+     'Banking':{Activity:['Upload Statement','Match And Post Transactions','Reconcile Bank Account','Manage Bank Accounts'],Reports:['Bank Transaction Report','Bank General Ledger Report','Bank Reconciliation Report']},
+     'General ledger':{Activity:['Journal Entry'],Reports:['Day Book','General Ledger Account Report','Period Trial Balance']},
+     'Payroll':{Activity:['Payroll Set-up','Pay Runs','Salary Structures','Payroll & Tax Center','Quick Calculation','Employees','Pay Run Register','Payroll Verification','CRA Remittance'],Reports:['Payroll Registers','Payroll History']},
+@@ -1361,7 +1361,7 @@ const TeghPortal = (() => {
+   const moduleItemDescriptions={
+     'Create Customer':'Add a customer before invoicing','Customer Invoices':'Create and review customer invoices','Customer Credit Notes':'Reduce an open invoice with a linked adjustment','Customer Debit Notes':'Add a separate receivable linked to an invoice','Customer Note Register':'Review linked customer notes and GL status','Customers':'Customer directory, balances, contact details and exports','Invoices':'Issued invoice register, filters and reports','Customer Payments':'Receipts, allocations and bank matching',
+     'Products and Services':'Reusable items, prices and accounting codes','Customer Ledgers':'Customer-by-customer account activity','Receivable Ageing':'Outstanding balances by overdue period',
+-    'Create Vendor':'Add a vendor before recording invoices','Vendor Invoices':'Create and review vendor invoices','Supplier Credit Notes':'Record a supplier-issued credit against an open bill','Supplier Debit Notes':'Raise a buyer-issued debit against an open bill','Supplier Note Register':'Review linked supplier notes and GL status','Vendors':'Vendor directory, balances, contact details and exports','Vendor Invoice & Note Register':'Vendor invoices, filters and reports','Vendor Payments':'Payments, allocations and bank matching','Vendor Ledgers':'Vendor-by-vendor account activity','Payable Ageing':'Outstanding vendor invoices by overdue period',
++    'Create Vendor':'Add a vendor before recording invoices','Vendor Invoices':'Create and review vendor invoices','Purchase Orders':'Order from vendors, receive goods and bill from the order','Sales Orders':'Take customer orders, deliver goods and invoice from the order','Supplier Credit Notes':'Record a supplier-issued credit against an open bill','Supplier Debit Notes':'Raise a buyer-issued debit against an open bill','Supplier Note Register':'Review linked supplier notes and GL status','Vendors':'Vendor directory, balances, contact details and exports','Vendor Invoice & Note Register':'Vendor invoices, filters and reports','Vendor Payments':'Payments, allocations and bank matching','Vendor Ledgers':'Vendor-by-vendor account activity','Payable Ageing':'Outstanding vendor invoices by overdue period',
+     'Expense Register':'Enter, review and post business expenses with supporting records','Receipts':'Receipt capture and supporting files',
+     'Payroll & Tax Center':'Review deterministic payroll and tax readiness plus tightly bounded workflow-metadata automation','Quick Calculation':'Calculate up to 10 employees without saving a payroll record','Employees':'Employee records and payroll settings','Pay Run Register':'Prepare, calculate, verify and post payroll','Payroll Verification':'Retain official calculation checks','CRA Remittance':'Record payroll remittances paid outside Tegh and match imported bank withdrawals','Payroll History':'Review reversals and completed runs',
+     'Banking Dashboard':'Open the complete Upload → Post or Match → Reconcile workflow','Upload Statement':'Upload a bank or credit-card statement','Match And Post Transactions':'Match bank transactions to book entries or post them to the General Ledger','Manage Bank Accounts':'View existing bank and credit-card accounts or create a new account','Bank Transactions':'Import, filter, post, match, void, or delete bank-side activity','Bank Transaction Report':'Review imported bank activity and transaction status','Bank General Ledger Report':'Review all posted movements affecting a selected bank ledger','Bank Reconciliation Report':'Reconcile statement and book balances with cleared and outstanding items','Reconcile Bank Account':'Tick cleared items against the statement balance and save a reconciliation',
+@@ -1413,7 +1413,7 @@ const TeghPortal = (() => {
+     return `<section class="srp-module-chart ${compact?'compact':''}" ${module?`data-snapshot-module="${esc(module)}"`:''}><header><div><small>Current position</small><h3>${esc(chart.title)}</h3></div><span>${entries.length} categories</span></header><div>${entries.length?entries.map(item=>`<article><label><span>${esc(titleCasePhrase(item.label))}</span><b>${esc(chart.money?money(item.value,currency):String(item.value))}</b></label><i><em style="width:${Math.max(3,Math.round(Math.abs(item.value||0)*100/max))}%"></em></i></article>`).join(''):'<p class="srp-empty">Activity will appear here after records are added.</p>'}</div>${module?'<footer>Open module →</footer>':''}</section>`;
+   }
+   const menuPermissionRules={
+-    'Customer Invoices':'invoices.write','Vendor Invoices':'bills.write','Expense Vouchers':'attachments.write','Manage Bank Accounts':'banking.view','Bank Transactions':'banking.match','Match And Post Transactions':'banking.view','Reconcile Bank Account':'banking.view','Bank Transaction Report':'reports.view','Bank General Ledger Report':'reports.view','Bank Reconciliation Report':'reports.view',
++    'Customer Invoices':'invoices.write','Vendor Invoices':'bills.write','Sales Orders':'invoices.view','Purchase Orders':'bills.view','Expense Vouchers':'attachments.write','Manage Bank Accounts':'banking.view','Bank Transactions':'banking.match','Match And Post Transactions':'banking.view','Reconcile Bank Account':'banking.view','Bank Transaction Report':'reports.view','Bank General Ledger Report':'reports.view','Bank Reconciliation Report':'reports.view',
+     'Journal Entries':'journals.write','Journal Entry':'journals.write','Payroll & Tax Center':'payroll.view','Quick Calculation':'payroll.view','Employees':'payroll.view','Pay Run Register':'payroll.view','Payroll Verification':'payroll.view','CRA Remittance':'payroll.view','Payroll History':'payroll.view','Payroll Rates':'payroll.view',
+     'Onboarding':'company.view','Take the Tegh Tour':'company.view',
+     'Agent Center':'company.view','Month-End Close':'reports.view','Native Agent Settings':'company.settings','Company Setup':'company.view','Bookkeeping Mode':'company.view','Company Details':'company.settings','India Masters':'company.view','Tax Set-up':'company.view','Payroll Set-up':'payroll.view','GST Summary':'reports.view','GST Returns':'reports.view','TDS and TCS':'reports.view','India Home':'company.view','India Help':'company.view','Pay Runs':'payroll.view','Salary Structures':'payroll.view','Payroll Registers':'payroll.view','Invoice Templates':'company.settings','Sales & Purchase Defaults':'company.view','Tegh Preferences':'company.view','Tegh AI Learned Rules':'company.view','Tegh AI Improvement Lab':'company.view','QA Centre':'company.view','User Management':'users.manage','Client Viewing Links':'users.manage','Audit History':'audit.view','Backup and Restore':'company.settings','Currency Exchange Rates':'company.settings','Data Import':'company.view','Period Locking':'company.view'
+@@ -3129,9 +3129,17 @@ const TeghPortal = (() => {
+   function openInventory(tab='items'){
+     const run=()=>window.TeghInventory.open({...nativeAPARAdapter(),setPageReportOutput},tab);
+     if(window.TeghInventory)return run();
+-    if(!inventoryModulePromise)inventoryModulePromise=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='/assets/tegh-inventory-r214.js?v=5990-r215-audit';sc.async=true;sc.onload=()=>window.TeghInventory?resolve():reject(new Error('Inventory did not initialize.'));sc.onerror=()=>reject(new Error('Inventory could not be loaded.'));document.head.append(sc)}).catch(e=>{inventoryModulePromise=null;throw e});
++    if(!inventoryModulePromise)inventoryModulePromise=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='/assets/tegh-inventory-r214.js?v=5990-r216-orders';sc.async=true;sc.onload=()=>window.TeghInventory?resolve():reject(new Error('Inventory did not initialize.'));sc.onerror=()=>reject(new Error('Inventory could not be loaded.'));document.head.append(sc)}).catch(e=>{inventoryModulePromise=null;throw e});
+     inventoryModulePromise.then(run).catch(e=>toast('Inventory unavailable',userFacingError(e,'Reload and try again.'),'error'));
+   }
++  // R216: sales and purchase orders (loaded on demand).
++  let ordersModulePromise=null;
++  function openOrders(kind='sales',id=''){
++    const run=()=>window.TeghOrders.open({...nativeAPARAdapter()},kind,id);
++    if(window.TeghOrders)return run();
++    if(!ordersModulePromise)ordersModulePromise=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='/assets/tegh-orders-r216.js?v=5990-r216-orders';sc.async=true;sc.onload=()=>window.TeghOrders?resolve():reject(new Error('Orders did not initialize.'));sc.onerror=()=>reject(new Error('Orders could not be loaded.'));document.head.append(sc)}).catch(e=>{ordersModulePromise=null;throw e});
++    ordersModulePromise.then(run).catch(e=>toast('Orders unavailable',userFacingError(e,'Reload and try again.'),'error'));
++  }
+   function openInventoryReport(key){
+     const meta={'inventory-valuation':['Inventory Valuation','Quantity, cost and carrying value of each stocked item at a date, with the LIFO reserve for LIFO companies.',true],'inventory-movements':['Inventory Movement History','Every receipt, sale, return, adjustment, count variance, transfer and write-down in a period.',false],'inventory-cogs':['Cost of Goods Sold and Gross Margin','Cost of each item sold against its sales amount, by invoice and customer.',false]}[key];
+     if(!meta)return;
+@@ -9770,6 +9778,7 @@ const TeghPortal = (() => {
+     openGuidedStatements,openGuidedMapping,openConnectAccountant,
+     openTradeDocuments, // R213
+     openInventory,openInventoryReport, // R214
++    openOrders, // R216
+     quickActions:quickActionService
+   };
+ })();
+diff --git a/assets/tegh-preflight-v5990.js b/assets/tegh-preflight-v5990.js
+index 96d9f42..1f867d6 100644
+--- a/assets/tegh-preflight-v5990.js
++++ b/assets/tegh-preflight-v5990.js
+@@ -44,7 +44,7 @@
+     // R141: invitation and password-reset tokens arrive after '#'.
+     new URLSearchParams((location.hash || '').replace(/^#/, '')).forEach((value, key) => { if (['accountSetup','passwordReset'].includes(key) && !params.has(key)) params.set(key, value); });
+     const version = '5990';
+-    const assetRevision = '5990-r215-audit';
++    const assetRevision = '5990-r216-orders';
+     const signedOut = params.get('signed-out') === '1';
+     if (signedOut) {
+       document.documentElement.dataset.signedOut = '1';
+diff --git a/assets/tegh-theme-r203.css b/assets/tegh-theme-r203.css
+index 222f31b..c6efd71 100644
+--- a/assets/tegh-theme-r203.css
++++ b/assets/tegh-theme-r203.css
+@@ -3072,3 +3072,26 @@ html[data-tegh-theme="dark"] .r19-detail-summary .r19-outstanding{background:var
+ html:not([data-tegh-theme="dark"]) .r28-daybook-source[data-source="payroll"]{color:#6f4a05}
+ html[data-tegh-theme="dark"] .tf-chip.is-active{color:#1f1d1b}
+ html[data-tegh-theme="dark"] .tf-avatar{color:#f1eeea!important}
++/* R216: sales and purchase orders */
++.r216-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
++.r216-head h2{display:flex;gap:10px;align-items:center;margin:0}
++.r216-filters,.r216-actions{display:flex;flex-wrap:wrap;gap:8px}
++.r216-actions{margin-top:12px}
++.r216-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
++.r216-grid .r216-wide{grid-column:1/-1}
++.r216-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 0}
++.r216-facts dt{font-size:.8rem;color:var(--srp-muted,#5f5a54)}
++.r216-facts dd{margin:2px 0 0;font-weight:600}
++.r216-lines input,.r216-lines select{min-width:90px;width:100%}
++.r216-lines td:nth-child(2) input{min-width:180px}
++.r216-panel{border-left:4px solid var(--srp-accent,#8a4b14)}
++.r216-docs{margin:0;padding-left:18px}
++.r216-status[data-status="open"]{background:#e6f0e4;color:#1f4d1a}
++.r216-status[data-status="draft"]{background:#efebe6;color:#3d3833}
++.r216-status[data-status="closed"]{background:#e4ebf2;color:#1c3d5c}
++.r216-status[data-status="cancelled"]{background:#f6e3e1;color:#7a1f16}
++html[data-tegh-theme="dark"] .r216-status[data-status="open"]{background:#1f3a1c;color:#cfe8c9}
++html[data-tegh-theme="dark"] .r216-status[data-status="draft"]{background:#36322e;color:#ece7e1}
++html[data-tegh-theme="dark"] .r216-status[data-status="closed"]{background:#1b2f42;color:#cfe0f1}
++html[data-tegh-theme="dark"] .r216-status[data-status="cancelled"]{background:#4a1d18;color:#f6d6d1}
++html[data-tegh-theme="dark"] .r216-facts dt{color:#bdb6ae}
+diff --git a/product.html b/product.html
+index 1623f83..5f4cd45 100644
+--- a/product.html
++++ b/product.html
+@@ -2,5 +2,5 @@
+ <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2e2d2b"><meta name="color-scheme" content="light"><title>TEGH product</title><meta name="description" content="Explore verified TEGH workflows."><link rel="canonical" href="https://books.sraccountax.ca/product.html"><meta property="og:title" content="TEGH product"><meta property="og:description" content="Explore verified TEGH workflows."><meta property="og:type" content="website"><meta property="og:url" content="https://books.sraccountax.ca/product.html"><link rel="icon" href="/favicon.ico?v=r210" sizes="32x32">
+ <link rel="icon" href="/assets/tegh-mark-v5990.svg?v=r210" type="image/svg+xml">
+ <link rel="apple-touch-icon" href="/assets/tegh-icon-180-v5990.png?v=r210"><link rel="preload" href="/assets/marketing-r164/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/marketing-r164/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><script src="/assets/marketing-r164/theme.js?v=r213"></script>
+-<link rel="stylesheet" href="/assets/marketing-r164/website.css?v=r213"><script defer src="/assets/tegh-marketing-v5900.js?v=privacy-2026-10-21-beta.1"></script><script defer src="/assets/tegh-registration-v5980.js?v=5980"></script><script defer src="/assets/marketing-r164/website.js?v=r213"></script></head><body class=""><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="/" aria-label="TEGH home"><img src="/assets/tegh-mark-v5990.svg?v=r210" alt="" width="34" height="34"><span><b>TEGH</b><small>The Efficient General Ledger Hub</small></span></a><nav class="desktop-nav" aria-label="Primary navigation"><a href="/product.html">Product</a><a href="/why-tegh.html">Why TEGH</a><a href="/pricing.html">Pricing</a><a href="/faq.html">FAQ</a></nav><div class="header-actions"><a class="sign-in" href="/app.html">Sign in</a><a class="button" href="/app.html?register=1">Start free<span aria-hidden="true">→</span></a><button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"><i></i><i></i><i></i><span class="sr-only">Menu</span></button></div></header><nav class="mobile-nav" id="mobile-menu" aria-label="Mobile navigation" aria-hidden="true"><a href="/product.html">Product</a><a href="/why-tegh.html">Why TEGH</a><a href="/pricing.html">Pricing</a><a href="/faq.html">FAQ</a><a href="/app.html">Sign in</a><a class="button" href="/app.html?register=1">Start free<span aria-hidden="true">→</span></a></nav><main id="main"><section class="page-intro wrap"><span class="eyebrow">Product</span><h1>One compact workspace</h1><p class="lead">Move from overview to source transactions and client collaboration without a sprawling catalogue.</p></section><section class="section wrap" id="product-explorer"><div class="section-head"><div><span class="eyebrow">One connected workspace</span><h2>Explore the product</h2></div><p>Choose an area. Captures come from the application and contain only synthetic records.</p></div><div class="explorer" data-explorer><div class="tab-list" role="tablist" aria-label="Product areas"><button type="button" role="tab" id="explore-tab-0" aria-controls="explore-panel-0" aria-selected="true" tabindex="0">Overview</button><button type="button" role="tab" id="explore-tab-1" aria-controls="explore-panel-1" aria-selected="false" tabindex="-1">Banking</button><button type="button" role="tab" id="explore-tab-2" aria-controls="explore-panel-2" aria-selected="false" tabindex="-1">Invoicing</button><button type="button" role="tab" id="explore-tab-3" aria-controls="explore-panel-3" aria-selected="false" tabindex="-1">Bills</button><button type="button" role="tab" id="explore-tab-4" aria-controls="explore-panel-4" aria-selected="false" tabindex="-1">Reports</button><button type="button" role="tab" id="explore-tab-5" aria-controls="explore-panel-5" aria-selected="false" tabindex="-1">Payroll</button><button type="button" role="tab" id="explore-tab-6" aria-controls="explore-panel-6" aria-selected="false" tabindex="-1">Client Dashboard</button></div><section role="tabpanel" id="explore-panel-0" aria-labelledby="explore-tab-0" ><div class="explorer-copy"><span class="eyebrow">Overview</span><h3>See cash, receivables, payables and year-to-date results in one concise workspace.</h3></div><figure class="product-window"><div class="window-bar"><span>TEGH · Overview</span><button type="button" data-preview="overview">Expand<span class="sr-only"> Overview preview</span></button></div><picture><source media="(max-width: 700px)" srcset="/assets/marketing-r164/m-overview.webp?v=r213" width="390" height="844"><img src="/assets/marketing-r164/overview.webp?v=r213" alt="Overview in the TEGH application using synthetic sample data" width="1440" height="1000" loading="lazy" decoding="async"></picture><figcaption>Actual application capture with synthetic sample records. Read-only preview.</figcaption></figure></section><section role="tabpanel" id="explore-panel-1" aria-labelledby="explore-tab-1" hidden><div class="explorer-copy"><span class="eyebrow">Banking</span><h3>Import CSV, XLSX or PDF statements, review rows, match records and reconcile. Direct bank connections — coming soon.</h3><p class="status-line">Direct bank connections — coming soon</p></div><figure class="product-window"><div class="window-bar"><span>TEGH · Banking</span><button type="button" data-preview="matching">Expand<span class="sr-only"> Banking preview</span></button></div><picture><source media="(max-width: 700px)" srcset="/assets/marketing-r164/m-matching.webp?v=r213" width="390" height="844"><img src="/assets/marketing-r164/matching.webp?v=r213" alt="Banking in the TEGH application using synthetic sample data" width="1440" height="1000" loading="lazy" decoding="async"></picture><figcaption>Actual application capture with synthetic sample records. Read-only preview.</figcaption></figure></section><section role="tabpanel" id="explore-panel-2" aria-labelledby="explore-tab-2" hidden><div class="explorer-copy"><span class="eyebrow">Invoicing</span><h3>Create customer invoices and follow issued balances, receipts, credits and ageing.</h3></div><figure class="product-window"><div class="window-bar"><span>TEGH · Invoicing</span><button type="button" data-preview="invoicing">Expand<span class="sr-only"> Invoicing preview</span></button></div><picture><source media="(max-width: 700px)" srcset="/assets/marketing-r164/m-invoicing.webp?v=r213" width="390" height="844"><img src="/assets/marketing-r164/invoicing.webp?v=r213" alt="Invoicing in the TEGH application using synthetic sample data" width="1440" height="1000" loading="lazy" decoding="async"></picture><figcaption>Actual application capture with synthetic sample records. Read-only preview.</figcaption></figure></section><section role="tabpanel" id="explore-panel-3" aria-labelledby="explore-tab-3" hidden><div class="explorer-copy"><span class="eyebrow">Bills</span><h3>Record supplier bills, payments, credits and amounts still due.</h3></div><figure class="product-window"><div class="window-bar"><span>TEGH · Bills</span><button type="button" data-preview="expenses">Expand<span class="sr-only"> Bills preview</span></button></div><picture><source media="(max-width: 700px)" srcset="/assets/marketing-r164/m-expenses.webp?v=r213" width="390" height="844"><img src="/assets/marketing-r164/expenses.webp?v=r213" alt="Bills in the TEGH application using synthetic sample data" width="1440" height="1000" loading="lazy" decoding="async"></picture><figcaption>Actual application capture with synthetic sample records. Read-only preview.</figcaption></figure></section><section role="tabpanel" id="explore-panel-4" aria-labelledby="explore-tab-4" hidden><div class="explorer-copy"><span class="eyebrow">Reports</span><h3>Review financial statements and trace supporting journal and ledger records.</h3></div><figure class="product-window"><div class="window-bar"><span>TEGH · Reports</span><button type="button" data-preview="reports">Expand<span class="sr-only"> Reports preview</span></button></div><picture><source media="(max-width: 700px)" srcset="/assets/marketing-r164/m-reports.webp?v=r213" width="390" height="844"><img src="/assets/marketing-r164/reports.webp?v=r213" alt="Reports in the TEGH application using synthetic sample data" width="1440" height="1000" loading="lazy" decoding="async"></picture><figcaption>Actual application capture with synthetic sample records. Read-only preview.</figcaption></figure></section><section role="tabpanel" id="explore-panel-5" aria-labelledby="explore-tab-5" hidden><div class="explorer-copy"><span class="eyebrow">Payroll</span><h3>Payroll Support Tool (Canada, excluding Quebec): pay runs with independent tax-input review. Payroll is not offered for other countries yet.</h3></div><figure class="product-window"><div class="window-bar"><span>TEGH · Payroll</span><button type="button" data-preview="payroll">Expand<span class="sr-only"> Payroll preview</span></button></div><picture><source media="(max-width: 700px)" srcset="/assets/marketing-r164/m-payroll.webp?v=r213" width="390" height="844"><img src="/assets/marketing-r164/payroll.webp?v=r213" alt="Payroll in the TEGH application using synthetic sample data" width="1440" height="1000" loading="lazy" decoding="async"></picture><figcaption>Actual application capture with synthetic sample records. Read-only preview.</figcaption></figure></section><section role="tabpanel" id="explore-panel-6" aria-labelledby="explore-tab-6" hidden><div class="explorer-copy"><span class="eyebrow">Client Dashboard</span><h3>Recipient-verified invoices, document exchange, requests, scoped acknowledgements, messages and selected reports.</h3></div><figure class="product-window"><div class="window-bar"><span>TEGH · Client Dashboard</span><button type="button" data-preview="client-dashboard.png">Expand<span class="sr-only"> Client Dashboard preview</span></button></div><picture><source media="(max-width: 700px)" srcset="/assets/marketing-r164/m-client-dashboard.webp?v=r213" width="390" height="844"><img src="/assets/marketing-r164/client-dashboard.png?v=r213" alt="Client Dashboard in the TEGH application using synthetic sample data" width="1440" height="1000" loading="lazy" decoding="async"></picture><figcaption>Actual application capture with synthetic sample records. Read-only preview.</figcaption></figure></section></div></section><section class="section wrap"><div class="section-head"><div><span class="eyebrow">Availability is not jurisdiction support</span><h2>Use TEGH worldwide. Check the feature boundary.</h2></div></div><div class="boundary-grid"><article><h3>Access</h3><p>The web application is intended to be reachable worldwide, subject to local law, internet access and service restrictions.</p></article><article><h3>Currencies</h3><p>Choose the home currency from the world’s currencies when you create a company, then add the transaction currencies you trade in, each with its own exchange rates.</p></article><article><h3>Accounting & tax</h3><p>Choose your country when you create a company. TEGH sets up the chart of accounts, tax codes and reports for it. Check the local filing rules that apply to you.</p></article><article><h3>Payroll</h3><p>Payroll is offered where it is available for your company’s region; set-up shows what is included. TEGH does not file or remit on your behalf.</p></article></div></section></main><footer class="site-footer"><div class="wrap footer-grid"><div><a class="footer-brand" href="/">TEGH</a><p>The Efficient General Ledger Hub</p><small data-site-text="footer_note">Free during beta · no automatic paid conversion</small></div><nav aria-label="Policies"><a href="/privacy.html">Privacy</a><a href="/security.html">Security</a><a href="/cookies.html">Cookies & choices</a><a href="/terms.html" data-site-text="terms_link">Beta terms</a><a href="/dpa.html">DPA</a><a href="/subprocessors.html">Subprocessors</a></nav><nav aria-label="Help"><a href="/contact.html">Support & privacy</a><a href="mailto:enquiry@sraccountax.ca">enquiry@sraccountax.ca</a><a href="/app.html">Sign in</a></nav></div><div class="wrap footer-bottom"><span>© 2026 SR Accountax · 41 Dufay Rd, Brampton, ON L7A 4A2, Canada</span><span data-site-text="footer_legal">Policy drafts v2026-10-21-beta.1 · owner/legal review required before production publication</span></div></footer><dialog class="preview-dialog" aria-labelledby="preview-title"><header><h2 id="preview-title">Application preview</h2><button type="button" data-close-preview>Close</button></header><p>Actual TEGH capture · synthetic sample records · read-only preview.</p><div><img alt="" width="1440" height="1000"></div></dialog><script defer src="/assets/tegh-site-r174.js?v=r174"></script>
++<link rel="stylesheet" href="/assets/marketing-r164/website.css?v=r213"><script defer src="/assets/tegh-marketing-v5900.js?v=privacy-2026-10-21-beta.1"></script><script defer src="/assets/tegh-registration-v5980.js?v=5980"></script><script defer src="/assets/marketing-r164/website.js?v=r213"></script></head><body class=""><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="/" aria-label="TEGH home"><img src="/assets/tegh-mark-v5990.svg?v=r210" alt="" width="34" height="34"><span><b>TEGH</b><small>The Efficient General Ledger Hub</small></span></a><nav class="desktop-nav" aria-label="Primary navigation"><a href="/product.html">Product</a><a href="/why-tegh.html">Why TEGH</a><a href="/pricing.html">Pricing</a><a href="/faq.html">FAQ</a></nav><div class="header-actions"><a class="sign-in" href="/app.html">Sign in</a><a class="button" href="/app.html?register=1">Start free<span aria-hidden="true">→</span></a><button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"><i></i><i></i><i></i><span class="sr-only">Menu</span></button></div></header><nav class="mobile-nav" id="mobile-menu" aria-label="Mobile navigation" aria-hidden="true"><a href="/product.html">Product</a><a href="/why-tegh.html">Why TEGH</a><a href="/pricing.html">Pricing</a><a href="/faq.html">FAQ</a><a href="/app.html">Sign in</a><a class="button" href="/app.html?register=1">Start free<span aria-hidden="true">→</span></a></nav><main id="main"><section class="page-intro wrap"><span class="eyebrow">Product</span><h1>One compact workspace</h1><p class="lead">Move from overview to source transactions and client collaboration without a sprawling catalogue.</p></section><section class="section wrap" id="product-explorer"><div class="section-head"><div><span class="eyebrow">One connected workspace</span><h2>Explore the product</h2></div><p>Choose an area. Captures come from the application and contain only synthetic records.</p></div><div class="explorer" data-explorer><div class="tab-list" role="tablist" aria-label="Product areas"><button type="button" role="tab" id="explore-tab-0" aria-controls="explore-panel-0" aria-selected="true" tabindex="0">Overview</button><button type="button" role="tab" id="explore-tab-1" aria-controls="explore-panel-1" aria-selected="false" tabindex="-1">Banking</button><button type="button" role="tab" id="explore-tab-2" aria-controls="explore-panel-2" aria-selected="false" tabindex="-1">Invoicing</button><button type="button" role="tab" id="explore-tab-3" aria-controls="explore-panel-3" aria-selected="false" tabindex="-1">Bills</button><button type="button" role="tab" id="explore-tab-4" aria-controls="explore-panel-4" aria-selected="false" tabindex="-1">Reports</button><button type="button" role="tab" id="explore-tab-5" aria-controls="explore-panel-5" aria-selected="false" tabindex="-1">Payroll</button><button type="button" role="tab" id="explore-tab-6" aria-controls="explore-panel-6" aria-selected="false" tabindex="-1">Client Dashboard</button></div><section role="tabpanel" id="explore-panel-0" aria-labelledby="explore-tab-0" ><div class="explorer-copy"><span class="eyebrow">Overview</span><h3>See cash, receivables, payables and year-to-date results in one concise workspace.</h3></div><figure class="product-window"><div class="window-bar"><span>TEGH · Overview</span><button type="button" data-preview="overview">Expand<span class="sr-only"> Overview preview</span></button></div><picture><source media="(max-width: 700px)" srcset="/assets/marketing-r164/m-overview.webp?v=r213" width="390" height="844"><img src="/assets/marketing-r164/overview.webp?v=r213" alt="Overview in the TEGH application using synthetic sample data" width="1440" height="1000" loading="lazy" decoding="async"></picture><figcaption>Actual application capture with synthetic sample records. Read-only preview.</figcaption></figure></section><section role="tabpanel" id="explore-panel-1" aria-labelledby="explore-tab-1" hidden><div class="explorer-copy"><span class="eyebrow">Banking</span><h3>Import CSV, XLSX or PDF statements, review rows, match records and reconcile. Direct bank connections — coming soon.</h3><p class="status-line">Direct bank connections — coming soon</p></div><figure class="product-window"><div class="window-bar"><span>TEGH · Banking</span><button type="button" data-preview="matching">Expand<span class="sr-only"> Banking preview</span></button></div><picture><source media="(max-width: 700px)" srcset="/assets/marketing-r164/m-matching.webp?v=r213" width="390" height="844"><img src="/assets/marketing-r164/matching.webp?v=r213" alt="Banking in the TEGH application using synthetic sample data" width="1440" height="1000" loading="lazy" decoding="async"></picture><figcaption>Actual application capture with synthetic sample records. Read-only preview.</figcaption></figure></section><section role="tabpanel" id="explore-panel-2" aria-labelledby="explore-tab-2" hidden><div class="explorer-copy"><span class="eyebrow">Invoicing</span><h3>Take sales orders, deliver and invoice from them, and follow issued balances, receipts, credits and ageing. Purchase orders work the same way for vendors.</h3></div><figure class="product-window"><div class="window-bar"><span>TEGH · Invoicing</span><button type="button" data-preview="invoicing">Expand<span class="sr-only"> Invoicing preview</span></button></div><picture><source media="(max-width: 700px)" srcset="/assets/marketing-r164/m-invoicing.webp?v=r213" width="390" height="844"><img src="/assets/marketing-r164/invoicing.webp?v=r213" alt="Invoicing in the TEGH application using synthetic sample data" width="1440" height="1000" loading="lazy" decoding="async"></picture><figcaption>Actual application capture with synthetic sample records. Read-only preview.</figcaption></figure></section><section role="tabpanel" id="explore-panel-3" aria-labelledby="explore-tab-3" hidden><div class="explorer-copy"><span class="eyebrow">Bills</span><h3>Record supplier bills, payments, credits and amounts still due.</h3></div><figure class="product-window"><div class="window-bar"><span>TEGH · Bills</span><button type="button" data-preview="expenses">Expand<span class="sr-only"> Bills preview</span></button></div><picture><source media="(max-width: 700px)" srcset="/assets/marketing-r164/m-expenses.webp?v=r213" width="390" height="844"><img src="/assets/marketing-r164/expenses.webp?v=r213" alt="Bills in the TEGH application using synthetic sample data" width="1440" height="1000" loading="lazy" decoding="async"></picture><figcaption>Actual application capture with synthetic sample records. Read-only preview.</figcaption></figure></section><section role="tabpanel" id="explore-panel-4" aria-labelledby="explore-tab-4" hidden><div class="explorer-copy"><span class="eyebrow">Reports</span><h3>Review financial statements and trace supporting journal and ledger records.</h3></div><figure class="product-window"><div class="window-bar"><span>TEGH · Reports</span><button type="button" data-preview="reports">Expand<span class="sr-only"> Reports preview</span></button></div><picture><source media="(max-width: 700px)" srcset="/assets/marketing-r164/m-reports.webp?v=r213" width="390" height="844"><img src="/assets/marketing-r164/reports.webp?v=r213" alt="Reports in the TEGH application using synthetic sample data" width="1440" height="1000" loading="lazy" decoding="async"></picture><figcaption>Actual application capture with synthetic sample records. Read-only preview.</figcaption></figure></section><section role="tabpanel" id="explore-panel-5" aria-labelledby="explore-tab-5" hidden><div class="explorer-copy"><span class="eyebrow">Payroll</span><h3>Payroll Support Tool (Canada, excluding Quebec): pay runs with independent tax-input review. Payroll is not offered for other countries yet.</h3></div><figure class="product-window"><div class="window-bar"><span>TEGH · Payroll</span><button type="button" data-preview="payroll">Expand<span class="sr-only"> Payroll preview</span></button></div><picture><source media="(max-width: 700px)" srcset="/assets/marketing-r164/m-payroll.webp?v=r213" width="390" height="844"><img src="/assets/marketing-r164/payroll.webp?v=r213" alt="Payroll in the TEGH application using synthetic sample data" width="1440" height="1000" loading="lazy" decoding="async"></picture><figcaption>Actual application capture with synthetic sample records. Read-only preview.</figcaption></figure></section><section role="tabpanel" id="explore-panel-6" aria-labelledby="explore-tab-6" hidden><div class="explorer-copy"><span class="eyebrow">Client Dashboard</span><h3>Recipient-verified invoices, document exchange, requests, scoped acknowledgements, messages and selected reports.</h3></div><figure class="product-window"><div class="window-bar"><span>TEGH · Client Dashboard</span><button type="button" data-preview="client-dashboard.png">Expand<span class="sr-only"> Client Dashboard preview</span></button></div><picture><source media="(max-width: 700px)" srcset="/assets/marketing-r164/m-client-dashboard.webp?v=r213" width="390" height="844"><img src="/assets/marketing-r164/client-dashboard.png?v=r213" alt="Client Dashboard in the TEGH application using synthetic sample data" width="1440" height="1000" loading="lazy" decoding="async"></picture><figcaption>Actual application capture with synthetic sample records. Read-only preview.</figcaption></figure></section></div></section><section class="section wrap"><div class="section-head"><div><span class="eyebrow">Availability is not jurisdiction support</span><h2>Use TEGH worldwide. Check the feature boundary.</h2></div></div><div class="boundary-grid"><article><h3>Access</h3><p>The web application is intended to be reachable worldwide, subject to local law, internet access and service restrictions.</p></article><article><h3>Currencies</h3><p>Choose the home currency from the world’s currencies when you create a company, then add the transaction currencies you trade in, each with its own exchange rates.</p></article><article><h3>Accounting & tax</h3><p>Choose your country when you create a company. TEGH sets up the chart of accounts, tax codes and reports for it. Check the local filing rules that apply to you.</p></article><article><h3>Payroll</h3><p>Payroll is offered where it is available for your company’s region; set-up shows what is included. TEGH does not file or remit on your behalf.</p></article></div></section></main><footer class="site-footer"><div class="wrap footer-grid"><div><a class="footer-brand" href="/">TEGH</a><p>The Efficient General Ledger Hub</p><small data-site-text="footer_note">Free during beta · no automatic paid conversion</small></div><nav aria-label="Policies"><a href="/privacy.html">Privacy</a><a href="/security.html">Security</a><a href="/cookies.html">Cookies & choices</a><a href="/terms.html" data-site-text="terms_link">Beta terms</a><a href="/dpa.html">DPA</a><a href="/subprocessors.html">Subprocessors</a></nav><nav aria-label="Help"><a href="/contact.html">Support & privacy</a><a href="mailto:enquiry@sraccountax.ca">enquiry@sraccountax.ca</a><a href="/app.html">Sign in</a></nav></div><div class="wrap footer-bottom"><span>© 2026 SR Accountax · 41 Dufay Rd, Brampton, ON L7A 4A2, Canada</span><span data-site-text="footer_legal">Policy drafts v2026-10-21-beta.1 · owner/legal review required before production publication</span></div></footer><dialog class="preview-dialog" aria-labelledby="preview-title"><header><h2 id="preview-title">Application preview</h2><button type="button" data-close-preview>Close</button></header><p>Actual TEGH capture · synthetic sample records · read-only preview.</p><div><img alt="" width="1440" height="1000"></div></dialog><script defer src="/assets/tegh-site-r174.js?v=r174"></script>
+ </body></html>

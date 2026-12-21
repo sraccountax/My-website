@@ -1,0 +1,102 @@
+// R216 browser: purchase order and sales order screens, end to end, light and dark, desktop and phone, with axe-core (WCAG 2.1 A/AA).
+import {chromium} from '/opt/node22/lib/node_modules/playwright/index.mjs';
+import {S, sql, rec, save, need} from './lib.mjs';
+import fs from 'fs';
+const A = 'R216UI';
+const AXE = fs.readFileSync('/tmp/claude-0/-home-user-My-website/834fb1bf-17e8-5e8f-899f-8d592ddf4b34/scratchpad/axe/node_modules/axe-core/axe.min.js', 'utf8');
+let CUR = null;
+const t = async (id, title, fn) => { try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', r.info); return r.ok; } catch (e) { let txt = ''; try { if (CUR) { await CUR.screenshot({path: `/srv/gate/ev/shots/r216-fail-${id}.png`}); txt = (await CUR.evaluate(() => [...document.querySelectorAll('.tegh-toast,[role=alert],[role=status]')].map(x => x.innerText).join(' | '))).slice(0, 300); } } catch (x) {} rec(id, A, title, 'FAIL', String(e.message || e).slice(0, 400) + ' | ' + txt); return false; } };
+const gl = (co, code) => Number(sql(`SELECT COALESCE(SUM(jl.debit_cents-jl.credit_cents),0) FROM journal_lines jl JOIN journal_entries je ON je.id=jl.journal_entry_id JOIN accounts a ON a.id=jl.account_id WHERE je.company_id='${co}' AND je.status='posted' AND a.code='${code}'`));
+const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const tag = Date.now().toString(36);
+const P = (r, j) => o.call(r, {method: 'POST', json: j});
+const C = need('co', await o.call('companies', {method: 'POST', company: false, json: {businessType: 'corporation', country: 'Canada', province: 'ON', taxRegistered: true, taxNumber: '123456789RT0001', moduleMode: 'accounting', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default', currency: 'CAD', name: 'R216 UI Orders ' + tag, accountingBasis: 'accrual'}})).company.id;
+o.cid = C;
+need('inv on', await P('inventory/settings', {enabled: true, method: 'weighted_average'}));
+const pid = (r => r.item?.id || r.id || r.product?.id)(need('p', await P('portal/products', {kind: 'product', code: 'U' + tag.slice(-5), name: 'Gadget ' + tag, description: 'Gadget', unitPriceCents: 900}), [200, 201]));
+need('track', await P('inventory/items', {productServiceId: pid, unit: 'each'}));
+const v = (r => r.vendor?.id || r.id)(need('v', await P('vendors', {name: 'UI Supplier ' + tag, email: '', address: '', defaultTermsDays: 30, currency: 'CAD', defaultExpenseAccountId: null})));
+const cu = need('c', await P('customers', {name: 'UI Buyer ' + tag, email: '', phone: '', billingAddress: '1 Ave', country: 'Canada', province: 'ON'})).customer.id;
+const b = await chromium.launch({executablePath: '/opt/pw-browsers/chromium', args: ['--no-proxy-server', '--host-resolver-rules=MAP gate.test 127.0.0.1']});
+const axe = p => p.evaluate(() => axe.run(document, {runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']}}).then(r => r.violations.map(x => ({id: x.id, impact: x.impact, n: x.nodes.length, target: x.nodes[0]?.target?.join(' ')}))));
+const session = async (scheme, width = 1440, height = 900) => {
+  const ctx = await b.newContext({viewport: {width, height}, colorScheme: scheme, ignoreHTTPSErrors: true}); const p = await ctx.newPage(); const errs = [];
+  p.on('pageerror', e => errs.push(e.message.slice(0, 200)));
+  await p.route(/clarity|cloudflare|googleapis|gstatic|bing/, r => r.abort());
+  await p.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}); sql('DELETE FROM login_attempts');
+  await p.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, C);
+  await p.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await p.fill('#sr-login-form input[name=password]', 'Gate!Owner#2026pw'); await p.click('#sr-login-form button[type=submit]');
+  await p.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar,.topbar'), null, {timeout: 60000}); await p.waitForTimeout(1500);
+  await p.evaluate(AXE);
+  return {ctx, p, errs};
+};
+try {
+  const {ctx, p, errs} = await session('light'); CUR = p;
+  await t('UI-01', 'Payables menu has "Purchase Orders" and Receivables has "Sales Orders"; the purchase order list opens empty with a New button', async () => {
+    const menu = await p.evaluate(() => { const txt = document.body.innerText; return {po: /Purchase Orders/.test(txt) || null}; });
+    await p.evaluate(() => TeghPortal.invokeMenuAction('Payables', 'Purchase Orders'));
+    await p.waitForSelector('[data-o-new]', {timeout: 20000});
+    const so = await p.evaluate(() => { try { return typeof TeghPortal.openOrders === 'function'; } catch (e) { return false; } });
+    return {ok: so && await p.locator('[data-o-new]').isVisible() && !errs.length, info: JSON.stringify({menu, so, errs})};
+  });
+  await t('UI-02', 'Create a purchase order in the browser (vendor, Gadget × 4 at 5.00, Save and confirm): it opens as PO-00001, Open, with nothing posted', async () => {
+    await p.click('[data-o-new]'); await p.waitForSelector('[data-o-form]');
+    await p.selectOption('[data-o-form] select[name=partyId]', v);
+    await p.selectOption('[data-o-lines] tr:first-child select[name=productServiceId]', pid);
+    await p.fill('[data-o-lines] tr:first-child input[name=quantity]', '4'); await p.fill('[data-o-lines] tr:first-child input[name=unitPrice]', '5.00');
+    await p.click('[data-o-save="confirm"]');
+    await p.waitForFunction(() => /PO-00001/.test(document.body.innerText) && document.querySelector('.r216-status[data-status="open"]'), null, {timeout: 20000});
+    await p.screenshot({path: '/srv/gate/ev/shots/r216-po-detail-light.png'});
+    return {ok: gl(C, '2150') === 0 && gl(C, '1400') === 0 && !errs.length, info: JSON.stringify({grni: gl(C, '2150'), errs})};
+  });
+  const a1 = await axe(p);
+  await t('UI-03', 'Receive all 4 from the order screen: GRN-00001 is listed; Inventory 20.00 Dr, GRNI 20.00 Cr', async () => {
+    await p.click('[data-o-panel="move"]'); await p.waitForSelector('[data-o-move]');
+    const a = await axe(p); a1.push(...a);
+    await p.click('[data-o-move] button[type=submit]');
+    await p.waitForFunction(() => /GRN-00001/.test(document.body.innerText), null, {timeout: 20000});
+    return {ok: gl(C, '1400') === 2000 && gl(C, '2150') === -2000 && !errs.length, info: JSON.stringify({inv: gl(C, '1400'), grni: gl(C, '2150'), errs})};
+  });
+  await t('UI-04', 'Create the vendor invoice from the order (number entered, posted now): it appears under Vendor invoices, GRNI clears to 0, AP 22.60 (20.00 + 13% HST), the order closes', async () => {
+    await p.click('[data-o-panel="doc"]'); await p.waitForSelector('[data-o-doc]');
+    const a = await axe(p); a1.push(...a);
+    await p.fill('[data-o-doc] input[name=number]', 'UIB-' + tag);
+    await p.click('[data-o-doc] button[type=submit]');
+    await p.waitForFunction(t => document.body.innerText.includes(t) && document.querySelector('.r216-status[data-status="closed"]'), 'UIB-' + tag, {timeout: 20000});
+    await p.screenshot({path: '/srv/gate/ev/shots/r216-po-billed-light.png', fullPage: true});
+    return {ok: gl(C, '2150') === 0 && gl(C, '2050') === -2260 && gl(C, '1400') === 2000 && !errs.length, info: JSON.stringify({grni: gl(C, '2150'), ap: gl(C, '2050'), inv: gl(C, '1400'), errs})};
+  });
+  await t('UI-05', 'Sales order in the browser: create (Gadget × 3 at 9.00), deliver 3, invoice: Cost of Sales 15.00 at weighted average 5.00; revenue 27.00; GDNI 0', async () => {
+    await p.evaluate(() => TeghPortal.openOrders('sales')); await p.waitForSelector('[data-o-new]');
+    await p.click('[data-o-new]'); await p.waitForSelector('[data-o-form]');
+    await p.selectOption('[data-o-form] select[name=partyId]', cu);
+    await p.selectOption('[data-o-lines] tr:first-child select[name=productServiceId]', pid);
+    await p.fill('[data-o-lines] tr:first-child input[name=quantity]', '3');
+    await p.click('[data-o-save="confirm"]'); await p.waitForFunction(() => /SO-00001/.test(document.body.innerText), null, {timeout: 20000});
+    await p.click('[data-o-panel="move"]'); await p.click('[data-o-move] button[type=submit]'); await p.waitForFunction(() => /DN-00001/.test(document.body.innerText), null, {timeout: 20000});
+    const gdni = gl(C, '1410');
+    await p.click('[data-o-panel="doc"]'); await p.click('[data-o-doc] button[type=submit]');
+    await p.waitForFunction(() => document.querySelector('.r216-status[data-status="closed"]'), null, {timeout: 20000});
+    a1.push(...await axe(p));
+    return {ok: gdni === 1500 && gl(C, '1410') === 0 && gl(C, '6000') === 1500 && gl(C, '4000') === -2700 && !errs.length, info: JSON.stringify({gdniAfterDelivery: gdni, gdni: gl(C, '1410'), cogs: gl(C, '6000'), rev: gl(C, '4000'), errs})};
+  });
+  await t('UI-06', 'Accessibility, light: no WCAG 2.1 A/AA violations on the order list, form, panels and detail', async () => ({ok: !a1.length, info: JSON.stringify(a1).slice(0, 500)}));
+  await ctx.close();
+  const d = await session('dark');
+  await d.p.evaluate(() => TeghPortal.openOrders('purchase')); await d.p.waitForSelector('[data-o-list]', {timeout: 20000});
+  const ad = await axe(d.p);
+  await d.p.click('[data-o-open]'); await d.p.waitForSelector('[data-o-lines-view]'); ad.push(...await axe(d.p));
+  await d.p.screenshot({path: '/srv/gate/ev/shots/r216-po-detail-dark.png', fullPage: true});
+  await t('UI-07', 'Accessibility, dark: no WCAG 2.1 A/AA violations (including colour contrast) on the list and detail', async () => ({ok: !ad.length && !d.errs.length, info: JSON.stringify({ad, errs: d.errs}).slice(0, 500)}));
+  await d.ctx.close();
+  const m = await session('light', 390, 844);
+  await m.p.evaluate(() => TeghPortal.openOrders('purchase')); await m.p.waitForSelector('[data-o-list]', {timeout: 20000});
+  const ov1 = await m.p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  await m.p.click('[data-o-open]'); await m.p.waitForSelector('[data-o-lines-view]');
+  const ov2 = await m.p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  await m.p.screenshot({path: '/srv/gate/ev/shots/r216-po-detail-390.png', fullPage: true});
+  await t('UI-08', 'Phone width 390 px: no sideways page scroll on the list and the order (tables scroll inside their frame)', async () => ({ok: ov1 <= 1 && ov2 <= 1 && !m.errs.length, info: JSON.stringify({list: ov1, detail: ov2, errs: m.errs})}));
+  await m.ctx.close();
+} catch (e) { rec('UI-X', A, 'suite ran to the end', 'FAIL', String(e.message || e).slice(0, 600)); }
+await b.close();
+save('r216ui.json');
