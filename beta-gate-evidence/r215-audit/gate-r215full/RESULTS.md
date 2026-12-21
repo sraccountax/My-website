@@ -13,6 +13,6 @@ Core areas (summary.json): 779 pass, 7 info, 8 fail. Fourteen failures from the 
 | DD-01 | fail | — | Test-state dependent (duplicate detection data from earlier suites). |
 | RT-04 | fail | — | By design (documented in R214). |
 | r200 UI-01 | fail | fail | Month-End returns 422 under the shifted test clock. |
-| IN2-06, IN2 UI-01 | fail | fail | India pack, open. |
+| IN2-06, IN2 UI-01 | fail | pass (11/11 after test fix) | The test predated IN-7a, which saves the company GSTIN as the first GST registration (TEST-003). |
 
 No failure is in an R215 change.
