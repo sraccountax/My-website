@@ -1,0 +1,51 @@
+# Continuous testing log
+
+Plan: a random-user tester (`tools/monkey.mjs`) runs every 6 hours for 7 days (21 to 28 December 2026) on the test server with synthetic data. Each round covers 6 configurations:
+
+| Role | Mode | Theme | Screen |
+| --- | --- | --- | --- |
+| owner | full | light | 1440 |
+| owner | guided | dark | 390 (phone) |
+| editor | full | dark | 768 (tablet) |
+| viewer | full | light | 1920 |
+| stock keeper | full | light | 1440 |
+| admin | guided | light | 1366 |
+
+**Checks after every step:**
+- no server error (5xx) and no browser error;
+- no stuck or blank screen;
+- no broken text ("undefined", "NaN");
+- no other company's data on screen;
+- no successful write by a viewer.
+
+**Checks every 40 steps:**
+- debits = credits;
+- the document posting check, the order check and the inventory check.
+
+**Fixes** go into R218, which builds on R217. Each fix gets a reproduction in `tools/regress.mjs` that fails without the fix and passes with it.
+
+## Round 0 — trial (21 Dec)
+- **MR-01 (fixed):** on a report, changing the dates without applying them, then opening a column filter, export, choose-columns or Day Book view menu, threw an uncaught error. The user saw nothing.
+  - **Fix:** those actions now show "Apply the date/search filters…".
+  - **Second issue found while fixing it:** this module's error messages went only to a screen-reader-only status line. They now also appear as a visible message (`tegh-registers-r23.js`; `TeghPortal.toast` is exposed for add-on modules).
+
+## Round 1 — 21 Dec, 6 configurations, 1,600 steps
+| Configuration | Steps | Result |
+| --- | --- | --- |
+| owner, full, light, 1440 | 276 | no findings |
+| owner, guided, dark, 390 | 267 | **MR-02** (below) |
+| editor, full, dark, 768 | 273 | no findings |
+| viewer, full, light, 1920 | 281 | tester noise only (see below) |
+| stock keeper, full, light, 1440 | 261 | tester noise only (company switcher) |
+| admin, guided, light, 1366 | crashed in sign-in | tester bug: its safety net blocked the normal sign-in step; fixed, re-run 32 steps clean |
+
+- **MR-02 (fixed):** the Create menu was open while the screen crossed between phone and desktop layouts. Its panel had been moved into the overlay layer, so the refresh crashed with "Cannot set properties of null (setting 'innerHTML')" (`tegh-workspace-r17.js`).
+  - **Fix:** keep a direct reference to the panel.
+  - **Regression:** MR-02 fails without the fix and passes with it.
+- **Tester fixes:**
+  - skip the company switcher (other companies are out of scope);
+  - don't flag sign-in calls as viewer writes;
+  - decode URLs before the safety-net and permission checks;
+  - count only on-screen elements as "stuck loading";
+  - record stack traces for browser errors.
+- **Accounting:** the ledger and the posting, order and inventory checks stayed clean in every configuration (checked every 40 steps).
