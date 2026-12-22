@@ -1,0 +1,3 @@
+FAIL     MR-07      Company set-up wording: a UK company gets no Canadian GST/HST/PST names; a non-profit has  | {"uk":"1100=GST/HST Recoverable|2100=GST/HST Payable|2110=PST Payable|2320=CPP/QPP Payable|3000=Owner Capital / Share Capital|3100=Owner Draws / Shareholder Advances|3200=Retained Earnings","np":"1100
+FAIL     MR-08      A company outside Canada created without a province is not placed in Ontario; an India req | {"us":"ON|corporation","india":"ON|corporation|INR"}
+FAIL     MR-09      Japanese yen (no minor unit): an invoice of 3 x ¥3.33 (¥9.99) or a ¥0.50 payment is refuse | {"bad":[201,null],"good":201,"home":"1900","p1":[400,"request_error"],"p2":201}

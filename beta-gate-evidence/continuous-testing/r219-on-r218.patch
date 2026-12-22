@@ -1,3 +1,50 @@
+diff --git a/.htaccess b/.htaccess
+index ecbd133..cad9469 100644
+--- a/.htaccess
++++ b/.htaccess
+@@ -40,7 +40,7 @@ ErrorDocument 404 /404.html
+   # every release changes the token (here, in app.html, tegh-gate-v5990.js and tegh-preflight-v5990.js). Browsers
+   # keep such files instead of re-checking each one on every page load (see the Cache-Control rule below). Files
+   # requested with an older, fixed token keep the previous behaviour.
+-  RewriteCond %{QUERY_STRING} (^|&)v=5990-r218-continuous(&|$)
++  RewriteCond %{QUERY_STRING} (^|&)v=5990-r219-limits(&|$)
+   RewriteRule ^assets/ - [E=TEGH_RELEASE_ASSET:1]
+ 
+   # Existing files/directories are served normally. Unknown paths fall through to a real 404.
+diff --git a/R219-CHANGES.md b/R219-CHANGES.md
+new file mode 100644
+index 0000000..100ce1d
+--- /dev/null
++++ b/R219-CHANGES.md
+@@ -0,0 +1,28 @@
++# Tegh 5.9.9 — Build 5990 / Schema 46 — R219 limits-testing candidate
++
++**Date:** 22 December 2026. **Baseline:** R218 Continuous Testing. Release status: **staging acceptance required; not production approved**. No schema change, no migration, and existing records are not rewritten. Cache token `5990-r219-limits`.
++
++## What changed
++
++| ID | Area | Finding and change |
++|---|---|---|
++| LT-01 | Receivables and payables reports | A foreign-currency receipt or payment settled at an exchange loss showed as a false unapplied credit (for example AR −$50, AP −$20) in Ageing, Customer Balances and Vendor Balances. The excess is now measured against the documents' carrying value, so the exchange difference stays in the gain/loss account and the subledgers agree with the control accounts. On the 1,100-invoice test company the difference was $2,882.90 before the fix and $0.00 after. |
++| LT-02 | Ageing report | Cut-offs that are not increasing (for example 30, 10, 90) threw an uncaught error and left the screen on "Updating report…". The refusal is now shown as a toast ("Report not updated — Ageing cut-offs must be increasing positive day values."), the previous report and filter values are restored and the busy state is cleared. |
++| LT-03 | Zero-decimal currencies | A JPY invoice could total ¥9.99 and a JPY payment could be ¥0.50. Invoices, bills, credit/debit notes and payments in a currency with no minor unit must now be in whole units (422 `currency_whole_units`, with a plain message). Two-decimal currencies are unchanged. |
++| LT-04 | Chart of accounts for new companies | Every new company got Canadian names (GST/HST, PST, CPP/QPP, EI) and corporate equity whatever its country and business type. Outside Canada the tax and payroll accounts now have neutral names (Sales Tax / VAT, Payroll Tax Withholdings, Pension Contributions, Social Insurance), with no GIFI codes. Equity follows the business type: Owner's Capital/Drawings (sole proprietor), Partners' Capital/Drawings (partnership), Restricted, Internally Restricted and Unrestricted Net Assets (non-profit), Share Capital/Shareholder Advances (corporation). Account codes are unchanged. Existing companies keep their accounts. |
++| LT-05 | Company creation | A company outside Canada created without a province or state was placed in Ontario. The province now defaults to ON only for Canada. An India company created through the general route keeps its state and constitution (business type) instead of falling back to ON/corporation. |
++
++Files: `api/report_subledgers_v5980.php`, `api/companies.php`, `api/onboarding_r157.php`, `api/currencies_r181.php`, `api/accounting.php`, `api/documents_r151.php`, `api/payments.php`, `assets/tegh-portal-v5990.js`, `assets/tegh-professional-output-v5990.js`, plus the cache-token files (`app.html`, `.htaccess`, `assets/tegh-gate-v5990.js`, `assets/tegh-preflight-v5990.js`) and manifests.
++
++## Deployment
++
++Upload over R218 as usual. No migration. Purge any CDN/browser cache keyed on the old token if one is in front of the site.
++
++## Verification (isolated test server, not IONOS)
++
++- Limits tier: one company with 300 customers, 90 vendors, 1,100 invoices (up to 100 lines, 6 tax codes, 3 currencies), 39 credit notes, 27 voids, 811 receipts, 450 bills, 254 vendor payments, 120 journals and 2,500 bank lines, checked against figures computed independently: trial balance, subledgers against control accounts, tax, FX, bank and report speed (L-01..L-10). A stock company with weighted-average and FIFO items, orders, counts, transfers and write-downs (S-01..S-07). A crawl of every menu, module card, report and tab for each role, mode, layout, theme and width, plus edge values in every form.
++- Setups tier: Canadian sole proprietor (ON), partnership on cash basis (BC), corporation with a 30 June year-end (QC, GST + QST), non-profit (AB, unregistered); US corporation (USD), UK limited company (GBP), UAE sole proprietor (AED); each with foreign-currency sales and purchases, and checked for exact tax, FX, trial balance, subledgers and chart wording (SU-01..SU-06). India: proprietorship, partnership, LLP, private limited and Section 8 companies in different states, with GSTR-3B, the GST ledger and USD exports at different rates.
++- Regressions MR-05..MR-09: each fails on R218 and passes on R219.
++- Full gate result is recorded with the package evidence.
++
++Not done: acceptance on the IONOS deployment.
 diff --git a/api/accounting.php b/api/accounting.php
 index 1805080..2ed8fbb 100644
 --- a/api/accounting.php
@@ -172,10 +219,114 @@ index 50e3af9..a9cecad 100644
              continue;
          }
          $advanceKey='advance:'.$id;
+diff --git a/app.html b/app.html
+index 85c9d57..ce1ea64 100644
+--- a/app.html
++++ b/app.html
+@@ -16,7 +16,7 @@
+ 
+ <!-- R139: no third-party analytics or session recording in the signed-in app (accounting data stays in Tegh). -->
+ 
+-<script src="/assets/tegh-preflight-v5990.js?v=5990-r218-continuous"></script>
++<script src="/assets/tegh-preflight-v5990.js?v=5990-r219-limits"></script>
+ 
+ 
+ 
+@@ -37,9 +37,9 @@
+ 
+ 
+ 
+-<script defer="" src="/assets/tegh-motion-v5700.js?v=5990-r218-continuous"></script>
+-<script defer="" src="/assets/tegh-experience-v5700.js?v=5990-r218-continuous"></script>
+-<script defer="" src="/assets/tegh-gate-v5990.js?v=5990-r218-continuous"></script>
++<script defer="" src="/assets/tegh-motion-v5700.js?v=5990-r219-limits"></script>
++<script defer="" src="/assets/tegh-experience-v5700.js?v=5990-r219-limits"></script>
++<script defer="" src="/assets/tegh-gate-v5990.js?v=5990-r219-limits"></script>
+ <meta content="5.9.9 / Build 5990" name="tegh-release"/><style>[data-registration-cta][hidden]{display:none!important}
+ .sr-mfa-key{display:block;font:700 20px/1.4 Consolas,Menlo,monospace;letter-spacing:3px;word-break:break-all;padding:10px 12px;margin:8px 0;border-radius:8px;background:rgba(0,0,0,.06)}
+ @media (prefers-color-scheme:dark){.sr-mfa-key{background:rgba(255,255,255,.08)}}
+@@ -55,26 +55,26 @@
+ 
+ 
+ 
+-<link rel="stylesheet" href="/assets/tegh-foundation-r22.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-activity-r22.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-registers-r23.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-navigation-r24.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-audit-r25.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-r26.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-r27.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-reference-r29.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-mobile-r30.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-polish-r32.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-r119.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-r120.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-r157.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-invoice-intel-r170.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-feed-r171.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-dashboard-r177.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-r182.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-signin-r173.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-dark-r193.css?v=5990-r218-continuous">
+-<link rel="stylesheet" media="screen" href="/assets/tegh-theme-r203.css?v=5990-r218-continuous">
++<link rel="stylesheet" href="/assets/tegh-foundation-r22.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-activity-r22.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-registers-r23.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-navigation-r24.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-audit-r25.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-r26.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-r27.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-reference-r29.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-mobile-r30.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-polish-r32.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-r119.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-r120.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-r157.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-invoice-intel-r170.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-feed-r171.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-dashboard-r177.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-r182.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-signin-r173.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-dark-r193.css?v=5990-r219-limits">
++<link rel="stylesheet" media="screen" href="/assets/tegh-theme-r203.css?v=5990-r219-limits">
+ </head>
+ <body>
+ <section aria-label="Opening Your Workspace" aria-live="polite" class="sr-session-loader" id="sr-session-loader">
+diff --git a/assets/tegh-gate-v5990.js b/assets/tegh-gate-v5990.js
+index 4b40057..6eecad8 100644
+--- a/assets/tegh-gate-v5990.js
++++ b/assets/tegh-gate-v5990.js
+@@ -3,7 +3,7 @@
+ 
+   const VERSION = '5.9.9';
+   const BUILD = '5990';
+-  const ASSET_REVISION = '5990-r218-continuous';
++  const ASSET_REVISION = '5990-r219-limits';
+   const AUTH_CACHE_MS = 60000;
+   const POST_COMMIT_SESSION_GRACE_MS = 45000;
+   const RECOVERY_MARKER_KEY = 'tegh-session-recovery-v5990';
 diff --git a/assets/tegh-portal-v5990.js b/assets/tegh-portal-v5990.js
-index 0082503..d271f4a 100644
+index 0082503..ff0b908 100644
 --- a/assets/tegh-portal-v5990.js
 +++ b/assets/tegh-portal-v5990.js
+@@ -3142,7 +3142,7 @@ const TeghPortal = (() => {
+   function openInventory(tab='items'){
+     const run=()=>window.TeghInventory.open({...nativeAPARAdapter(),setPageReportOutput},tab);
+     if(window.TeghInventory)return run();
+-    if(!inventoryModulePromise)inventoryModulePromise=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='/assets/tegh-inventory-r214.js?v=5990-r218-continuous';sc.async=true;sc.onload=()=>window.TeghInventory?resolve():reject(new Error('Inventory did not initialize.'));sc.onerror=()=>reject(new Error('Inventory could not be loaded.'));document.head.append(sc)}).catch(e=>{inventoryModulePromise=null;throw e});
++    if(!inventoryModulePromise)inventoryModulePromise=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='/assets/tegh-inventory-r214.js?v=5990-r219-limits';sc.async=true;sc.onload=()=>window.TeghInventory?resolve():reject(new Error('Inventory did not initialize.'));sc.onerror=()=>reject(new Error('Inventory could not be loaded.'));document.head.append(sc)}).catch(e=>{inventoryModulePromise=null;throw e});
+     inventoryModulePromise.then(run).catch(e=>toast('Inventory unavailable',userFacingError(e,'Reload and try again.'),'error'));
+   }
+   // R216: sales and purchase orders (loaded on demand).
+@@ -3150,7 +3150,7 @@ const TeghPortal = (() => {
+   function openOrders(kind='sales',id=''){
+     const run=()=>window.TeghOrders.open({...nativeAPARAdapter()},kind,id);
+     if(window.TeghOrders)return run();
+-    if(!ordersModulePromise)ordersModulePromise=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='/assets/tegh-orders-r216.js?v=5990-r218-continuous';sc.async=true;sc.onload=()=>window.TeghOrders?resolve():reject(new Error('Orders did not initialize.'));sc.onerror=()=>reject(new Error('Orders could not be loaded.'));document.head.append(sc)}).catch(e=>{ordersModulePromise=null;throw e});
++    if(!ordersModulePromise)ordersModulePromise=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='/assets/tegh-orders-r216.js?v=5990-r219-limits';sc.async=true;sc.onload=()=>window.TeghOrders?resolve():reject(new Error('Orders did not initialize.'));sc.onerror=()=>reject(new Error('Orders could not be loaded.'));document.head.append(sc)}).catch(e=>{ordersModulePromise=null;throw e});
+     ordersModulePromise.then(run).catch(e=>toast('Orders unavailable',userFacingError(e,'Reload and try again.'),'error'));
+   }
+   function inventoryModuleAllowed(access){return permissionAllowed('inventory.keep',access)||permissionAllowed('inventory.account',access)}
 @@ -7445,7 +7445,8 @@ const late=(r?.payments||[]).filter(x=>x.status==='posted'&&!x.bankTransactionId
  
    function openAgeing(type,returnModule='',context={}){const title=type==='receivable'?'Receivable ageing':'Payable ageing',partyLabel=type==='receivable'?'Customer':'Vendor',reportKey=type==='receivable'?'receivable_aging':'payable_aging';let preference={...reportPeriodPreference(reportKey,'snapshot'),...context};showPage(`aging-${type}`,title,'',async body=>{
@@ -186,6 +337,19 @@ index 0082503..d271f4a 100644
    },returnModule?{module:returnModule}:{})}
  
    function openPayrollHistory(returnModule=''){if(caOnly('Payroll History'))return;showPage('payroll-history','Payroll History & Deletion','Reverse a posted run to keep it visible, or permanently delete a run with protected confirmation and automatic GL reversals.',async body=>{
+diff --git a/assets/tegh-preflight-v5990.js b/assets/tegh-preflight-v5990.js
+index 9947d05..aa6d577 100644
+--- a/assets/tegh-preflight-v5990.js
++++ b/assets/tegh-preflight-v5990.js
+@@ -44,7 +44,7 @@
+     // R141: invitation and password-reset tokens arrive after '#'.
+     new URLSearchParams((location.hash || '').replace(/^#/, '')).forEach((value, key) => { if (['accountSetup','passwordReset'].includes(key) && !params.has(key)) params.set(key, value); });
+     const version = '5990';
+-    const assetRevision = '5990-r218-continuous';
++    const assetRevision = '5990-r219-limits';
+     const signedOut = params.get('signed-out') === '1';
+     if (signedOut) {
+       document.documentElement.dataset.signedOut = '1';
 diff --git a/assets/tegh-professional-output-v5990.js b/assets/tegh-professional-output-v5990.js
 index e118a16..d397d26 100644
 --- a/assets/tegh-professional-output-v5990.js

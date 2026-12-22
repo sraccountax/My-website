@@ -16,7 +16,7 @@ for k in 0 1 2 3 4 5; do i=$(( (R * 6 + k) % 16 )); co=$L1; [ $((i % 2)) = 1 ] &
   timeout 2400 node crawl.mjs $co ${CFG[$i]} $OUT/crawl 2>/dev/null | tail -1 >> $OUT/crawl.jsonl
   mysql tegh_gate -e "DELETE FROM login_attempts" 2>/dev/null; done
 FC=("owner full 1440 900" "editor full 768 1024" "owner guided 390 844" "admin full 1366 768" "stock_keeper full 1440 900" "editor guided 1920 1080")
-for k in 0 1; do i=$(( (R * 2 + k) % 6 )); timeout 2400 node forms.mjs $(( R * 1000 + k )) ${FC[$i]} $OUT/forms 2>/dev/null | tail -1 >> $OUT/forms.jsonl; mysql tegh_gate -e "DELETE FROM login_attempts" 2>/dev/null; done
+for k in 0 1; do i=$(( (R * 2 + k) % 6 )); timeout 1200 node forms.mjs $(( R * 1000 + k )) ${FC[$i]} $OUT/forms 2>/dev/null | tail -1 >> $OUT/forms.jsonl; mysql tegh_gate -e "DELETE FROM login_attempts" 2>/dev/null; done
 PROF=(ca-sole-on ca-part-bc-cash ca-corp-qc-fy0630 ca-np-ab us-corp-usd uk-ltd-gbp ae-sole-aed)
 for k in 0 1 2; do i=$(( (R * 3 + k) % 7 )); timeout 1500 node setups.mjs ${PROF[$i]} R$R 2>>$OUT/setups.err | tail -1 >> $OUT/setups.jsonl; done
 bash india-run.sh $R $OUT > $OUT/india.txt 2>&1

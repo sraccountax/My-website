@@ -1,0 +1,6 @@
+{"seed":152243,"role":"owner","mode":"full","theme":"light","viewport":"1440x900","company":"company_84baef51c91c040073497373dd66c6de","steps":258,"minutes":7,"findings":[]}
+{"seed":256972,"role":"owner","mode":"guided","theme":"dark","viewport":"390x844","company":"company_53ce116c4e71091ed2d5de004e414a2c","steps":275,"minutes":24,"findings":[{"kind":"cross-company write attempt","detail":"PUT https://gate.test/api/index.php?route=settings&v=5990 for company_18f9098fe071cbed6aca01320a5d2afa","step":100,"shot":"/srv/gate/monkey/run-256972-owner-guided-dark-390/f1.png"}]}
+{"seed":361701,"role":"editor","mode":"full","theme":"dark","viewport":"768x1024","company":"company_bf6d40324502dc121a27cc0f3824c729","steps":268,"minutes":10,"findings":[]}
+{"seed":466430,"role":"viewer","mode":"full","theme":"light","viewport":"1920x1080","company":"company_d39a7905c20a4236b5a7c5e6071bb2fc","steps":253,"minutes":8,"findings":[]}
+{"seed":571159,"role":"stock_keeper","mode":"full","theme":"light","viewport":"1440x900","company":"company_630b859dbad80a602cbd72cb08cc03e9","steps":263,"minutes":10,"findings":[]}
+{"seed":675888,"role":"admin","mode":"guided","theme":"light","viewport":"1366x768","company":"company_847ffd420364c728911506575e1459cf","steps":268,"minutes":9,"findings":[]}

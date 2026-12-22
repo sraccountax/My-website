@@ -229,3 +229,12 @@ New in the limits tier, run every round:
   - A non-registered business pays GST on purchases as a cost.
   - Cash-basis documents are shown as "post when paid", not problems.
   - India employees need a professional-tax rule for their own state.
+
+## Round 6 and R219 verification (22 Dec, 18:01–20:10 UTC)
+
+- **Round 6:** 6 monkey configs, 1,585 steps. One finding, which was a tester error: Settings › Company accounts lists every company the owner has, each with an Edit button. Editing another owned company from there is allowed, and the safety net counted it as a write to another company. The tester now leaves that list alone (`[data-account-company]`).
+- Personas 53+23+19+8+8, all passing. Limits: books L-01..L-10 10/10; stock S-01..S-07 7/7; crawl 6 configs with 539 screens and 0 findings; forms 33 forms, 145 submits, 0 findings.
+- The round hit the 2-hour background limit during the second forms run, so its setups and India parts did not run. The forms timeout is cut to 20 minutes, and future rounds run detached.
+- **Before the fixes (R218):** MR-07, MR-08 and MR-09 all failed (Canadian names in a UK chart; ON/corporation for US and India; ¥9.99 accepted).
+- **After deploying the R219 API files:** MR-01..MR-09 9/9 pass. Setups uk-ltd-gbp, ca-np-ab, ae-sole-aed and ca-part-bc-cash pass every check, SU-06 chart wording included. India llp TN and private_limited MH pass VIN-01..07, with 6 payroll runs each (the ptState fix works). The India pack flag is restored to off.
+- **R219 package built:** cache token `5990-r219-limits`, 504 manifest entries, 18 files changed. The full gate is running.
