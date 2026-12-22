@@ -30,5 +30,30 @@ await t('MR-02', 'Create menu open while the screen crosses between phone and de
   const items = await p.evaluate(() => document.querySelectorAll('[data-r17-create-action]').length);
   return {ok: !errs.length && items > 0, info: JSON.stringify({errs: errs.slice(0, 2), items})};
 });
+await t('MR-03', 'Profit and Loss run with From after To: it says "From must not be after To." and the report area is not left marked as loading (aria-busy)', async () => {
+  errs.length = 0; await p.setViewportSize({width: 1440, height: 900});
+  await p.evaluate(() => TeghPortal.invokeMenuAction('Reports', 'Profit and Loss')); await p.waitForSelector('[data-r20-report-status]', {state: 'attached', timeout: 30000}); await p.waitForTimeout(2500);
+  const d = p.locator('input[type=date]'); await d.nth(0).fill('2026-10-01'); await d.nth(1).fill('2026-09-01');
+  await p.click('button:has-text("Run Report")'); await p.waitForTimeout(3000);
+  const r = await p.evaluate(() => ({msg: document.querySelector('[data-r20-report-status]')?.textContent || '', busy: [...document.querySelectorAll('[data-tegh-authoritative-report],.r23-table-host')].filter(h => h.getAttribute('aria-busy') === 'true').length}));
+  return {ok: !errs.length && /From must not be after To/.test(r.msg) && r.busy === 0, info: JSON.stringify({...r, errs})};
+});
+await t('MR-04', 'A receipt recorded the day after its bank deposit (dated that day): the bank line warns that the payment is already recorded instead of silently offering a second posting', async () => {
+  errs.length = 0;
+  const {S} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw'); o.cid = C;
+  const k = Date.now().toString(36), amt = 11300 + (Date.now() % 97);
+  const bank = sql(`SELECT id FROM bank_accounts WHERE company_id='${C}' AND currency='CAD' AND active=1 ORDER BY name='Business Chequing' DESC, created_at LIMIT 1`), ledger = sql(`SELECT ledger_account_id FROM bank_accounts WHERE id='${bank}'`);
+  const cu = sql(`SELECT id FROM customers WHERE company_id='${C}' LIMIT 1`), tm = (await o.call('invoice-templates')).b.templates?.[0]?.id;
+  const inv = await o.call('invoices', {method: 'POST', json: {customerId: cu, issueDate: '2026-09-20', dueDate: '2026-10-20', currency: 'CAD', templateId: tm, issue: true, lines: [{description: 'Late receipt test', quantity: 1, unitPriceCents: amt, taxable: false}]}});
+  const invId = inv.b.invoice?.id || inv.b.id;
+  const today = sql('SELECT CURRENT_DATE'), yday = sql('SELECT CURRENT_DATE - INTERVAL 1 DAY');
+  const pay = await o.call('payments', {method: 'POST', json: {type: 'customer', documentId: invId, paymentDate: today, reference: 'LATE-' + k, foreignAmountCents: amt, paymentAccountId: ledger, operationKey: 'late-' + k}});
+  const line = await o.call('bank-transactions/add', {method: 'POST', json: {bankAccountId: bank, date: yday, description: 'LATE DEPOSIT ' + k, reference: 'LATE-' + k, amountCents: amt, operationKey: 'latebank-' + k}});
+  await p.evaluate(() => TeghPortal.invokeMenuAction('Banking', 'Match And Post Transactions')); await p.waitForTimeout(3500); await p.screenshot({path: '/srv/gate/monkey/mr04.png'});
+  const row = p.locator('[data-r28-bank-row]', {hasText: 'LATE DEPOSIT ' + k}); await row.waitFor({timeout: 20000}); await row.locator('input[type=checkbox]').check({force: true});
+  const warn = await p.locator('[data-r218-late-payment]').waitFor({timeout: 10000}).then(() => true).catch(() => false);
+  const txt = warn ? (await p.locator('[data-r218-late-payment]').innerText()).replace(/\s+/g, ' ') : '';
+  return {ok: [200, 201].includes(pay.s) && [200, 201].includes(line.s) && warn && txt.includes('LATE-' + k) && !errs.length, info: JSON.stringify({inv: inv.s, pay: [pay.s, pay.b?.error], line: [line.s, line.b?.error], warn, txt: txt.slice(0, 200), errs})};
+});
 await b.close();
 save('monkey-regress.json');

@@ -1,8 +1,18 @@
 diff --git a/assets/tegh-portal-v5990.js b/assets/tegh-portal-v5990.js
-index 99ab792..c7e4f3d 100644
+index 99ab792..f02320a 100644
 --- a/assets/tegh-portal-v5990.js
 +++ b/assets/tegh-portal-v5990.js
-@@ -9780,6 +9780,7 @@ const TeghPortal = (() => {
+@@ -6598,7 +6598,8 @@ const TeghPortal = (() => {
+         if(!bulk)$$('input[name=postAs]',form).forEach(radio=>radio.onchange=()=>{const transfer=form.postAs.value==='transfer';form.dataset.r187Mode=transfer?'transfer':'account';$$('[data-r187-account-field]',form).forEach(x=>x.hidden=transfer);form.accountId.required=!transfer;const pv=$('[data-r28-post-preview]',form)?.closest('.r28-post-preview');if(pv)pv.hidden=transfer;const box=$('[data-r187-transfer]',form);box.hidden=!transfer;if(transfer){r187Transfer(form,row,host)}else{box.innerHTML='';postPreview()}});
+         // R143 (DEF-11): a receipt or vendor payment recorded by hand (Record Payment) left its bank line with no way to
+         // link it, inviting a second posting. Offer the recorded payment; linking reuses its GL entry and posts nothing new.
+-        if(!bulk){const amount=Number(row.amountCents||0);api('payments',{params:{unmatched:'1'}}).then(r=>{if(!host.isConnected||chosenBank()[0]?.id!==row.id)return;const found=(r?.payments||[]).filter(x=>x.status==='posted'&&!x.bankTransactionId&&(amount>0?x.type==='customer':x.type==='vendor')&&Number(x.amountCents)===Math.abs(amount)&&String(x.currency||currency)===String(row.currency||currency)&&String(x.date||'')<=String(row.date||'')).slice(0,3);if(!found.length)return;
++        if(!bulk){const amount=Number(row.amountCents||0);api('payments',{params:{unmatched:'1'}}).then(r=>{if(!host.isConnected||chosenBank()[0]?.id!==row.id)return;const found=(r?.payments||[]).filter(x=>x.status==='posted'&&!x.bankTransactionId&&(amount>0?x.type==='customer':x.type==='vendor')&&Number(x.amountCents)===Math.abs(amount)&&String(x.currency||currency)===String(row.currency||currency)&&String(x.date||'')<=String(row.date||'')).slice(0,3);if(!found.length){// R218: a payment recorded a little later than the bank date (for example entered the next day with that day's date) is not linkable, because a bank line cannot clear a payment dated after it. Say so, rather than leaving the line open for a second posting.
++const late=(r?.payments||[]).filter(x=>x.status==='posted'&&!x.bankTransactionId&&(amount>0?x.type==='customer':x.type==='vendor')&&Number(x.amountCents)===Math.abs(amount)&&String(x.currency||currency)===String(row.currency||currency)&&String(x.date||'')>String(row.date||'')&&(Date.parse(x.date)-Date.parse(row.date))<=31*86400000).slice(0,3);if(!late.length)return;const warn=document.createElement('section');warn.className='r143-recorded-payment r218-late-payment';warn.setAttribute('data-r218-late-payment','');warn.setAttribute('role','alert');warn.innerHTML=`<b>Recorded already?</b><p>${late.length===1?'A payment':'Payments'} for this amount ${late.length===1?'was':'were'} recorded after this bank date: ${late.map(x=>`${esc(x.partyName||'')}${x.documentNumber?` · ${esc(x.documentNumber)}`:''} · ${money(x.amountCents,x.currency||currency)} · ${bankWorkflowDate(x.date)}${x.reference?` · ${esc(x.reference)}`:''}`).join('; ')}. A bank line cannot be linked to a payment dated after it. If it is the same money, do not post this line: correct the payment so it is dated on or before ${bankWorkflowDate(row.date)} (void it and record it again with that date), then link it here.</p>`;form.before(warn);return}
+           const box=document.createElement('section');box.className='r143-recorded-payment';box.setAttribute('data-r143-recorded-payment','');box.innerHTML=`<b>Already recorded?</b><p>${found.length===1?'This bank line matches a payment you recorded':'These recorded payments match this bank line'}. Linking uses the existing entry, so nothing is posted twice.</p>${found.map(x=>`<div class="r143-recorded-row"><span>${esc(x.partyName||'')}${x.documentNumber?` · ${esc(x.documentNumber)}`:''} · ${money(x.amountCents,x.currency||currency)} · ${bankWorkflowDate(x.date)}${x.reference?` · ${esc(x.reference)}`:''}</span><button type="button" class="srp-btn" data-r143-link-payment="${esc(x.id)}">Link to this payment</button></div>`).join('')}`;form.before(box);
+           $$('[data-r143-link-payment]',box).forEach(button=>button.onclick=async()=>{if(busy||!scopeValid())return;if(!confirm('Link this bank line to the recorded payment? The payment\'s existing GL entry is used; nothing new is posted.'))return;busy=true;button.disabled=true;try{await api('bank-transactions/post',{method:'POST',json:{decisions:[{id:row.id,paymentId:button.dataset.r143LinkPayment}]}});toast('Bank line linked','The bank line now points to the recorded payment. Nothing was posted twice.','success');selectedBankIds.clear();invalidateWorkspaceState('banking-workspace');busy=false;await load()}catch(error){busy=false;button.disabled=false;toast('Not linked',userFacingError(error),'error')}})}).catch(()=>{})}
+         // R144: what this company did with similar bank lines before, with a confidence and the reason. Filling the
+@@ -9780,6 +9781,7 @@ const TeghPortal = (() => {
      openTradeDocuments, // R213
      openInventory,openInventoryReport, // R214
      openOrders, // R216
@@ -10,6 +20,19 @@ index 99ab792..c7e4f3d 100644
      quickActions:quickActionService
    };
  })();
+diff --git a/assets/tegh-professional-output-v5990.js b/assets/tegh-professional-output-v5990.js
+index 306e84a..e118a16 100644
+--- a/assets/tegh-professional-output-v5990.js
++++ b/assets/tegh-professional-output-v5990.js
+@@ -254,7 +254,7 @@
+   }
+   function setReportContext(page,context){
+     if(!page)return;const prior=reportContexts.get(page);prior?.controller?.abort();
+-    if(!context){window.TeghRegistersR23?.invalidate(page);page.dataset.teghOutputSuspended='1';reportContexts.delete(page);delete page.teghSealedReport;delete page.dataset.teghReportSurface;if(q('[data-r20-profit]',page)){const host=q('[data-tegh-authoritative-report]',page);if(host)host.innerHTML='<p role="status">Run report to display the selected filters.</p>';}const slot=q('[data-tegh-report-actions]',page);if(slot){slot.hidden=true;slot.replaceChildren()}return}
++    if(!context){window.TeghRegistersR23?.invalidate(page);page.dataset.teghOutputSuspended='1';reportContexts.delete(page);delete page.teghSealedReport;delete page.dataset.teghReportSurface;if(q('[data-r20-profit]',page)){const host=q('[data-tegh-authoritative-report]',page);if(host)host.innerHTML='<p role="status">Run report to display the selected filters.</p>';}/* R218: nothing is loading while the report waits for new filters */for(const h of page.querySelectorAll('[data-tegh-authoritative-report],.r23-table-host'))h.removeAttribute('aria-busy');const slot=q('[data-tegh-report-actions]',page);if(slot){slot.hidden=true;slot.replaceChildren()}return}
+     delete page.dataset.teghOutputSuspended;const route=outputDefinition(page,context),params=authoritativeParams(page,context,route),company=companyId();
+     if(['customer-ledger','vendor-ledger'].includes(route)&&!params.partyId&&!params.customerId&&!params.vendorId){setReportContext(page,null);return;}
+ 
 diff --git a/assets/tegh-registers-r23.js b/assets/tegh-registers-r23.js
 index a13bc9c..40025bf 100644
 --- a/assets/tegh-registers-r23.js

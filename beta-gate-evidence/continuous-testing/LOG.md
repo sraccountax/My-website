@@ -71,3 +71,23 @@ Plan: a random-user tester (`tools/monkey.mjs`) runs every 6 hours for 7 days (2
 | shop (order screens) | 8 | 7/8, then 8/8 |
 
 - **Shop screens UI-06:** the colour-contrast check ran while a toast's entrance animation was still running. Measured on its own, every toast type is high contrast in light and dark. The test now waits for animations to finish; 8/8 on two re-runs.
+
+## Round 3 — 22 Dec 06:01 UTC, 6 configurations, 1,619 steps, plus persona journeys
+**Random-user tester:** owner/full and viewer reported "stuck loading" on Profit and Loss (MR-03). The other four configurations had no findings. MR-01 and MR-02 pass.
+
+- **MR-03 (fixed, accessibility):** Profit and Loss with From after To (or an empty To), then Run Report. The report correctly said "From must not be after To.", but the report area stayed marked `aria-busy="true"` for good, so screen readers announced it as loading forever. The same happened whenever the filters changed.
+  - **Fix:** clear the busy state while the report waits for new filters (`tegh-professional-output-v5990.js`).
+  - **Regression:** MR-03 fails without the fix and passes with it.
+- **MR-04 (fixed, duplicate-posting risk; found by the bookkeeper persona):**
+  - **What happened:** a customer e-transfer cleared the bank on 1 Oct, and the receipt was recorded the next day with that day's date. Match and Post then offered nothing for the bank line. The "already recorded" link only appears when the payment is dated on or before the bank line, and the server refuses the link otherwise. So the user was free to post the same money a second time.
+  - **Fix:** the server rule stays, because a bank line cannot clear a payment dated after it and accounting behaviour is unchanged. Match and Post now shows "Recorded already?": the matching payment(s) within 31 days, and what to do (don't post the line; re-date the payment on or before the bank date, then link).
+  - **Regression:** MR-04 fails without the fix and passes with it.
+  - **Persona:** the journey now enters the payment with the date the money moved (1 Oct), as a careful bookkeeper would; 53/53.
+- **Personas this round:**
+
+| Persona | Checks | Result |
+| --- | --- | --- |
+| contractor and bookkeeper | 47 | 47/47 except W11-01/W12-01 (above), then 53/53 |
+| guided owner | 23 | 23/23 |
+| shop (orders) | 19 | 19/19 |
+| shop (order screens) | 8 | 8/8 |
