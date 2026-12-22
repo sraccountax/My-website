@@ -114,3 +114,15 @@ Plan: a random-user tester (`tools/monkey.mjs`) runs every 6 hours for 7 days (2
   - **Sidebar suite `42-r167`:** 8/8, so the submenu height budget still holds.
   - **Inventory workspace page:** renders at 1440 light and 390 dark with no sideways scroll and no errors.
   - The navigation suite now runs every round.
+
+## Round 4 — 22 Dec, 09:3x UTC (after the Inventory module change)
+
+- **Random tester:** 1,620 steps over 6 configs. No findings (0 server errors, page errors, console errors, stuck loading, leaks or viewer writes; all reconciliation checks balanced).
+- **Regressions:** MR-01..MR-04 all pass.
+- **Personas:** 53/53, 23/23, 19/19, 8/8, and the new inventory menu 8/8.
+- **R218 package built:**
+  - cache token `5990-r218-continuous`;
+  - manifests R217→R218;
+  - R218-CHANGES.md;
+  - 504 files.
+- Full gate started.
