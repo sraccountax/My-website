@@ -10,4 +10,5 @@ for cfg in "owner full light 1440 900" "owner guided dark 390 844" "editor full 
   mysql tegh_gate -e "DELETE FROM login_attempts" 2>/dev/null
 done
 (cd monkey && timeout 600 node regress.mjs 2>&1 | grep -v "^PASS") > $OUT/regress.txt
+bash /srv/gate/t/monkey/personas.sh $OUT > $OUT/personas.txt 2>&1
 echo ROUND-DONE $R

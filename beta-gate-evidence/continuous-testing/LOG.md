@@ -49,3 +49,25 @@ Plan: a random-user tester (`tools/monkey.mjs`) runs every 6 hours for 7 days (2
   - count only on-screen elements as "stuck loading";
   - record stack traces for browser errors.
 - **Accounting:** the ledger and the posting, order and inventory checks stayed clean in every configuration (checked every 40 steps).
+
+## Round 2 — 22 Dec 00:01 UTC, 6 configurations, 1,610 steps, plus persona journeys
+| Configuration | Steps | Result |
+| --- | --- | --- |
+| owner, full, light, 1440 | 267 | no findings |
+| owner, guided, dark, 390 | 263 | no findings |
+| editor, full, dark, 768 | 276 | no findings |
+| viewer, full, light, 1920 | 257 | tester noise: `command-centre/resolve` is a command search that returns `committed: false`; now allowlisted |
+| stock keeper, full, light, 1440 | 275 | no findings |
+| admin, guided, light, 1366 | 272 | no findings |
+
+- **Regressions:** MR-01 and MR-02 pass.
+- **Persona journeys** (new; each round, fresh synthetic companies, hand-worked figures):
+
+| Persona | Checks | Result |
+| --- | --- | --- |
+| contractor and bookkeeper (e2e W1–W18) | 53 | 53/53 |
+| guided owner | 23 | 23/23 |
+| shop (orders, accounting) | 19 | 19/19 |
+| shop (order screens) | 8 | 7/8, then 8/8 |
+
+- **Shop screens UI-06:** the colour-contrast check ran while a toast's entrance animation was still running. Measured on its own, every toast type is high contrast in light and dark. The test now waits for animations to finish; 8/8 on two re-runs.

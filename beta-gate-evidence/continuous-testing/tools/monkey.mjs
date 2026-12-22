@@ -56,7 +56,7 @@ const b = await chromium.launch({executablePath: '/opt/pw-browsers/chromium', ar
 const ctx = await b.newContext({viewport: {width: +W, height: +H}, colorScheme: theme, ignoreHTTPSErrors: true, acceptDownloads: true});
 const p = await ctx.newPage();
 const BLOCK = /site-admin|platform|\/admin(\/|$)|companies\/(archive|restore|deletion-request)|auth\/(change-password|mfa\/(disable|enroll)|security|logout)|backup\/restore|privacy-operations|qa-guardian|native-agent-scheduler|startup\/(migrate|schema|ai-storage|migration)/;
-const READ_OK = /agent\/learning-signal|agent\/interface-preferences|insights\/(ask|dismiss|bank-suggestions)|report-builder\/run|native-agent\/opportunistic|auth\/client-incident|preferences|onboarding|activity-feed\/(seen|read)|contextual-assistance|requested-downloads|operations\/dashboard/;
+const READ_OK = /command-centre\/resolve|agent\/learning-signal|agent\/interface-preferences|insights\/(ask|dismiss|bank-suggestions)|report-builder\/run|native-agent\/opportunistic|auth\/client-incident|preferences|onboarding|activity-feed\/(seen|read)|contextual-assistance|requested-downloads|operations\/dashboard/;
 await p.route('**/api/**', async r => {
   const req = r.request(), url = decodeURIComponent(req.url()), m = req.method();
   if (m !== 'GET' && BLOCK.test(url)) { log.push(`(blocked ${m} ${url.replace(/^.*route=/, '').slice(0, 80)})`); return r.fulfill({status: 403, contentType: 'application/json', body: '{"error":"Blocked by the test safety net.","code":"monkey_blocked"}'}); }
