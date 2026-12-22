@@ -187,3 +187,45 @@ New "limits" tier in `tools/limits/`, run every round from now on.
   - Every report runs in under 0.6 s and every list in under 0.6 s.
   - Stock S-01..S-07 pass after a checker fix.
   - The owner crawl opened 141 screens (61 menu items, 37 reports, tabs and generated reports) with no findings.
+
+## 22 Dec, 18:00–19:00 UTC: company setups, countries and currencies (user request)
+
+New in the limits tier, run every round:
+- **`setups.mjs`: 7 setups**, each about 150 invoices (up to 60 lines), 60 bills, receipts, credit notes, voids and journals, with every figure summed independently.
+  - Canada, sole proprietor, Ontario, HST, USD invoices.
+  - Canada, BC partnership on the cash basis.
+  - Canada, Quebec corporation, June year end, IFRS, GST+QST (14.975 %), EUR and JPY at a gain and a loss.
+  - Canada, Alberta non-profit, not GST-registered (GST on purchases is a cost), EUR.
+  - United States corporation, USD books, US GAAP, 8 % non-recoverable sales tax, CAD and EUR.
+  - United Kingdom company, GBP books, March year end, 20 % recoverable VAT, EUR, USD and JPY.
+  - UAE sole proprietor, AED books, 5 % VAT, USD and INR (a tiny rate).
+- **`india.mjs`, `india-fx.mjs`, `india-check.mjs`: India edition** across 5 constitution × state setups, 2 per round:
+  - proprietorship KA, partnership DL, LLP TN, private limited MH, section 8 GJ.
+  - Each with CGST/SGST/IGST at 5/12/18/28 %, credit notes, TDS, payroll, bank import, and USD export invoices received at a different rate.
+  - Checked: trial balance, parties, P&L, GSTR-3B 3.1(a), GST ledger every month, payroll registers, speed.
+- **Crawl of one setup company and one India company** each round.
+
+### Results
+
+- **Books exact to the cent on all 7 setups and both India setups so far.** That covers trial balance, party control, P&L (fiscal-year-to-date across a June or March year end with the roll into retained earnings), 12 reports with no exception, and the document check.
+  - India: KA proprietorship ₹7.45 crore and DL partnership ₹7.61 crore. GSTR-3B and the GST ledger agree, and 25 USD exports with 23 receipts gave exact exchange gains.
+- **Limits confirmed:** JPY and KWD refused as home currencies with clear reasons; a Canadian company in USD refused; KWD refused as a transaction currency; amounts up to the stated limits accepted.
+
+### Findings (R219 work copy)
+
+- **LT-03 (real): zero-decimal currencies.** A yen invoice of 3 × ¥3.33 was accepted and shown as ¥9.99, though the yen has no smaller unit.
+  - Fix: invoices, vendor invoices, notes and payments in a currency with no minor unit must be whole units (`currency_whole_units`, with a clear message).
+  - Regression: MR-09.
+- **LT-04 (real): chart of accounts wording.** Every company got the Canadian chart names.
+  - US, UK and UAE companies had GST/HST Payable and Recoverable, PST Payable and Payroll Income Tax Payable on their Balance Sheet.
+  - Non-profits got "Owner Capital / Share Capital"; partnerships had no partners' capital.
+  - Fix: the same codes, named for the country (Sales Tax / VAT, no CPP/EI names outside Canada) and the business type (Owner's Capital/Drawings, Partners' Capital/Drawings, Share Capital, Restricted/Unrestricted Net Assets). New companies only; existing accounts are unchanged.
+  - Regression: MR-07.
+- **LT-05 (real): province default.** A company outside Canada created without a province was placed in "ON". An India request handled by the general set-up (India pack off) ignored its `state` and constitution.
+  - Fix: Ontario is the default only for Canada; `state` is used; the business type follows the constitution.
+  - Regression: MR-08.
+- **Not bugs (test errors):**
+  - The Quebec code charges GST + QST into separate accounts (2100/2115, 1100/1115).
+  - A non-registered business pays GST on purchases as a cost.
+  - Cash-basis documents are shown as "post when paid", not problems.
+  - India employees need a professional-tax rule for their own state.

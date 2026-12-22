@@ -1,3 +1,162 @@
+diff --git a/api/accounting.php b/api/accounting.php
+index 1805080..2ed8fbb 100644
+--- a/api/accounting.php
++++ b/api/accounting.php
+@@ -1194,6 +1194,7 @@ foreach (array_values($sourceLines) as $index => $line) {
+ }
+ if ($codesMode) { $taxRows = array_values($taxRows); [, $pst] = tax_rows_buckets($companyId, $taxRows); $foreignPst = 0; }
+ $foreignTotal = $foreignSubtotal + $foreignTax;
++if (function_exists('tegh_r219_require_whole_units')) tegh_r219_require_whole_units($currency, array_merge([$foreignSubtotal, $foreignTax, $foreignTotal], array_column($calculatedLines, 'foreignAmountCents'), array_column($calculatedLines, 'foreignUnitPriceCents')), 'this invoice');
+ $total = $subtotal + $tax;
+ if ($foreignTotal <= 0 || $foreignTotal > 100_000_000_000 || $total > 100_000_000_000) {
+     fail('Invoice total is outside the supported range.');
+diff --git a/api/companies.php b/api/companies.php
+index 713dd37..3a78138 100644
+--- a/api/companies.php
++++ b/api/companies.php
+@@ -1,7 +1,35 @@
+ <?php
+ declare(strict_types=1);
+ 
+-function default_chart(): array
++function default_chart(string $country = 'Canada', string $businessType = 'corporation'): array
++{
++    return default_chart_names(default_chart_canada(), $country, $businessType);
++}
++
++/**
++ * R219: the same accounts and codes for every company, named for its country and business type. Canadian tax and
++ * payroll names (GST/HST, PST, QST, CPP/QPP, EI) only for Canada; equity named for a sole proprietor, partnership,
++ * corporation or non-profit. Codes never change, so everything that finds accounts by code is unaffected.
++ */
++function default_chart_names(array $rows, string $country, string $businessType): array
++{
++    $canada = in_array(strtolower(trim($country)), ['canada', 'ca', ''], true);
++    $names = [];
++    if (!$canada) $names += ['1100' => 'Sales Tax / VAT Recoverable', '1110' => 'Other Sales Tax Recoverable', '1115' => 'Second Sales Tax Recoverable',
++        '2100' => 'Sales Tax / VAT Payable', '2110' => 'Other Sales Tax Payable', '2115' => 'Second Sales Tax Payable',
++        '2310' => 'Payroll Tax Withholdings Payable', '2320' => 'Pension Contributions Payable', '2330' => 'Social Insurance Payable', '1000' => 'Business Bank Account'];
++    $names += match ($businessType) {
++        'sole_proprietor' => ['3000' => "Owner's Capital", '3100' => "Owner's Drawings"],
++        'partnership' => ['3000' => "Partners' Capital", '3100' => "Partners' Drawings"],
++        'non_profit' => ['3000' => 'Restricted Net Assets', '3100' => 'Internally Restricted Net Assets', '3200' => 'Unrestricted Net Assets'],
++        default => ['3000' => 'Share Capital', '3100' => 'Shareholder Advances'],
++    };
++    foreach ($rows as &$row) { if (isset($names[$row[0]])) $row[1] = $names[$row[0]]; if (!$canada) $row[5] = null; }
++    unset($row);
++    return $rows;
++}
++
++function default_chart_canada(): array
+ {
+     return [
+         ['1000', 'Business Chequing', 'asset', 'debit', 1, '1002'],
+@@ -101,6 +129,8 @@ function handle_companies(): never
+         $GLOBALS['tegh_session_edition'] = 'IN';
+         tegh_india_company_create($user, $input);
+     }
++    // R219: the business type an India constitution implies, read before the India-only fields are removed below.
++    $constitutionType = defined('TEGH_INDIA_CONSTITUTIONS') ? (TEGH_INDIA_CONSTITUTIONS[(string)($input['constitution'] ?? '')][1] ?? null) : null;
+     if ($wantsIndia) {
+         $input['country'] = 'India';
+         foreach (['pan', 'gstin', 'constitution', 'tan', 'cin'] as $inField) unset($input[$inField]);
+@@ -108,14 +138,18 @@ function handle_companies(): never
+     }
+     $name = clean_text($input['name'] ?? '', 'Company name', 160);
+     $legalName = clean_text($input['legalName'] ?? $name, 'Legal name', 200);
+-    $businessType = (string)($input['businessType'] ?? 'corporation');
++    // R219: an India request handled by the general set-up keeps the business type its constitution implies.
++    $businessType = (string)($input['businessType'] ?? ($constitutionType ?? 'corporation'));
+     if (!in_array($businessType, ['sole_proprietor', 'corporation', 'partnership', 'non_profit'], true)) {
+         fail('Business type is invalid.');
+     }
+     // R141: country and province/state. Canada needs one of its 13 provinces and
+     // territories; elsewhere the state/province code is optional.
+     tegh_regions_ready();
+-    $location = tegh_location($input['country'] ?? 'Canada', $input['province'] ?? 'ON', true, 'Province or state');
++    // R219: Ontario is the default only for a Canadian company; elsewhere the state sent (India sends `state`) or none.
++    $countryIn = $input['country'] ?? 'Canada';
++    $provinceIn = $input['province'] ?? ($input['state'] ?? ((function_exists('tegh_country_code') && tegh_country_code(trim((string)$countryIn) === '' ? 'Canada' : (string)$countryIn) !== 'CA') ? '' : 'ON'));
++    $location = tegh_location($countryIn, $provinceIn, true, 'Province or state');
+     $province = (string)($location['province'] ?? '');
+     $country = $location['country'];
+     $isCanada = $location['countryCode'] === 'CA';
+@@ -225,7 +259,7 @@ function handle_companies(): never
+         $accountStmt = db()->prepare("INSERT INTO accounts (id, company_id, code, name, account_type, normal_balance, is_control, gifi_code) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+         $chartRows = [];
+         if ($coaMode === 'default') {
+-            $chartRows = default_chart();
++            $chartRows = default_chart((string)$country, (string)$businessType);
+             if ($moduleMode === 'payroll') {
+                 $payrollCodes = ['1000','2000','2300','2310','2320','2330','2340','2350','3000','7000','7010','7020','9999'];
+                 $chartRows = array_values(array_filter($chartRows, static fn(array $row): bool => in_array($row[0], $payrollCodes, true)));
+diff --git a/api/currencies_r181.php b/api/currencies_r181.php
+index 95999aa..74b6e66 100644
+--- a/api/currencies_r181.php
++++ b/api/currencies_r181.php
+@@ -59,6 +59,17 @@ function tegh_r181_currency(string $code): ?array
+ }
+ 
+ /** Why a currency cannot be a company's base currency in R181, or null when it can. */
++/**
++ * R219: a currency with no minor unit (JPY, KRW, VND …) cannot carry fractions on a document or payment. Amounts are
++ * stored in hundredths for every currency, so each one must be a multiple of 100 here.
++ */
++function tegh_r219_require_whole_units(string $currency, array $amounts, string $what = 'This document'): void
++{
++    $c = function_exists('tegh_r181_currency') ? tegh_r181_currency(strtoupper($currency)) : null;
++    if (!$c || (int)$c['minorUnits'] !== 0) return;
++    foreach ($amounts as $a) if ((int)$a % 100 !== 0) fail($c['name'] . ' has no smaller unit than one ' . $c['code'] . ', so ' . $what . ' cannot include a fraction of one. Use prices, quantities and tax that give whole ' . $c['code'] . ' amounts.', 422, 'currency_whole_units');
++}
++
+ function tegh_r181_base_currency_problem(string $code): ?string
+ {
+     $c = tegh_r181_currency($code);
+diff --git a/api/documents_r151.php b/api/documents_r151.php
+index 71d99e0..f5d6e22 100644
+--- a/api/documents_r151.php
++++ b/api/documents_r151.php
+@@ -283,6 +283,7 @@ function r151_bill_input_values(array $company, array $input): array
+     // The header keeps the largest line's account and the first line's item so
+     // registers, approvals and older reports have a representative value.
+     $main = $v['lines'][0];
++    if (function_exists('tegh_r219_require_whole_units')) tegh_r219_require_whole_units($currency, [$v['foreignSubtotal'], $v['foreignTotal'], $v['foreignTotal'] - $v['foreignSubtotal']], 'this vendor invoice');
+     foreach ($v['lines'] as $l) if ($l['amountCents'] > $main['amountCents']) $main = $l;
+     $first = $v['lines'][0];
+     return [
+@@ -521,6 +522,7 @@ function r151_note_prepare_unlinked(array $company, array $input): array
+     }
+     $v = r151_compute_lines($company, $prepared, 'exclusive', $rate, $customer ? 'sales' : 'purchase');
+     if ($v['foreignSubtotal'] <= 0) fail('The note subtotal must be positive.', 422, 'note_amount_invalid');
++    if (function_exists('tegh_r219_require_whole_units')) tegh_r219_require_whole_units((string)$currency, [$v['foreignSubtotal'], $v['foreignTotal']], 'this note');
+     if ($v['subtotal'] <= 0) fail('The note subtotal rounds to zero in the company currency.', 422, 'note_amount_too_small');
+     if ($v['total'] > company_materiality_threshold_cents($companyId)) fail('This material note requires a separate approval workflow before posting.', 409, 'material_note_review_required');
+     return ['kind' => $kind, 'spec' => $spec, 'customer' => $customer, 'party' => $party, 'partyId' => $partyId, 'reference' => $reference, 'date' => $date, 'currency' => $currency, 'rate' => $rate,
+diff --git a/api/onboarding_r157.php b/api/onboarding_r157.php
+index 1d1c721..ac277b5 100644
+--- a/api/onboarding_r157.php
++++ b/api/onboarding_r157.php
+@@ -176,7 +176,7 @@ function handle_onboarding(string $action): never
+             $q = db()->prepare("SELECT code FROM accounts WHERE company_id=? AND code<>'9999'");
+             $q->execute([$companyId]);
+             if ($q->fetchColumn() !== false) fail('This company already has accounts. Add the accounts you need on the Chart of Accounts screen, or import them.', 409, 'chart_not_empty');
+-            $rows = default_chart();
++            $rows = default_chart((string)($company['country'] ?? 'Canada'), (string)($company['business_type'] ?? 'corporation'));
+             if (($company['module_mode'] ?? '') === 'payroll') {
+                 $payrollCodes = ['1000','2000','2300','2310','2320','2330','2340','2350','3000','7000','7010','7020','9999'];
+                 $rows = array_values(array_filter($rows, static fn(array $row): bool => in_array($row[0], $payrollCodes, true)));
+diff --git a/api/payments.php b/api/payments.php
+index 787a7a1..599fcf2 100644
+--- a/api/payments.php
++++ b/api/payments.php
+@@ -416,6 +416,7 @@ function post_party_payment(array $user, array $company, array $input): never
+         $currencyRow = company_currency($companyId,$currency);
+         if (!$currencyRow) fail('The payment currency is not active for this company.');
+         $rate = tegh_r181_document_rate($company, $currency, $paymentDate, $input['exchangeRateMicros'] ?? null, $currencyRow, $input, 'payment');
++        if (function_exists('tegh_r219_require_whole_units')) tegh_r219_require_whole_units($currency, [$foreignAmount], 'this payment');
+         $actualAmount = convert_to_base_cents($foreignAmount,$rate);
+         $carryingReduction = $unapplied ? $actualAmount : ($foreignAmount === (int)$document['foreign_balance_cents']
+             ? (int)$document['balance_cents']
 diff --git a/api/report_subledgers_v5980.php b/api/report_subledgers_v5980.php
 index 50e3af9..a9cecad 100644
 --- a/api/report_subledgers_v5980.php

@@ -64,6 +64,37 @@ await t('MR-06', 'Payable Ageing with cut-offs that are not increasing (30, 10, 
   const st = await p.evaluate(() => ({toast: [...document.querySelectorAll('.srp-toast')].map(x => x.innerText.replace(/\s+/g, ' ')).join(' | '), busy: [...document.querySelectorAll('[aria-busy="true"]')].filter(e => e.getBoundingClientRect().width > 0).length, updating: /Updating report/.test(document.querySelector('.stage')?.innerText || '')}));
   st.toast = toastNow; return {ok: !errs.length && /Report not updated/.test(st.toast) && /increasing/.test(st.toast) && !st.busy && !st.updating, info: JSON.stringify({errs, ...st, toast: st.toast.slice(0, 200)})};
 });
+await t('MR-07', 'Company set-up wording: a UK company gets no Canadian GST/HST/PST names; a non-profit has net assets (not owner or share capital); a partnership has partners\' capital; a sole proprietor has owner\'s capital', async () => {
+  const {S, need} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw'); const tag = Date.now().toString(36); const got = {};
+  for (const [k, c] of [['uk', {country: 'United Kingdom', province: '', currency: 'GBP', businessType: 'corporation', taxNumber: 'GB123456789'}], ['np', {country: 'Canada', province: 'AB', currency: 'CAD', businessType: 'non_profit'}], ['pa', {country: 'Canada', province: 'BC', currency: 'CAD', businessType: 'partnership'}], ['sp', {country: 'Canada', province: 'ON', currency: 'CAD', businessType: 'sole_proprietor'}]]) {
+    const r = need('co', await o.call('companies', {method: 'POST', company: false, json: {name: 'MR07 ' + k + ' ' + tag, taxRegistered: true, taxNumber: '123456789RT0001', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default', ...c}}));
+    got[k] = sql(`SELECT GROUP_CONCAT(CONCAT(code,'=',name) ORDER BY code SEPARATOR '|') FROM accounts WHERE company_id='${r.company.id}' AND (code LIKE '3%' OR code IN ('1100','2100','2110','2320'))`);
+  }
+  const ok = !/GST|HST|PST|CPP/.test(got.uk) && /Sales Tax \/ VAT Payable/.test(got.uk) && /Net Assets/.test(got.np) && !/Owner|Share Capital/.test(got.np) && /Partners/.test(got.pa) && /Owner's Capital/.test(got.sp) && /GST\/HST Payable/.test(got.sp);
+  return {ok, info: JSON.stringify(got).slice(0, 700)};
+});
+await t('MR-08', 'A company outside Canada created without a province is not placed in Ontario; an India request handled by the general set-up keeps its state and the business type of its constitution', async () => {
+  const {S, need} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw'); const tag = Date.now().toString(36);
+  const a = need('us', await o.call('companies', {method: 'POST', company: false, json: {name: 'MR08 us ' + tag, country: 'United States', currency: 'USD', businessType: 'corporation', taxRegistered: false, accountingBasis: 'accrual', moduleMode: 'accounting', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default'}}));
+  const rel = sql(`SELECT value_json FROM site_settings WHERE setting_group='release'`); const indiaOn = /"indiaEdition":"(owner|everyone)"/.test(rel);
+  const b = indiaOn ? null : need('in', await o.call('companies', {method: 'POST', company: false, json: {name: 'MR08 in ' + tag, country: 'India', state: 'KA', constitution: 'proprietorship', currency: 'INR', taxRegistered: false, accountingBasis: 'accrual', moduleMode: 'accounting', fiscalYearEnd: '03-31', booksStartDate: '2026-04-01', chartTemplate: 'default'}}));
+  const pa = sql(`SELECT CONCAT(IFNULL(province,'(none)'),'|',business_type) FROM companies WHERE id='${a.company.id}'`), pb = b ? sql(`SELECT CONCAT(IFNULL(province,'(none)'),'|',business_type,'|',currency) FROM companies WHERE id='${b.company.id}'`) : 'India pack on: India set-up used';
+  return {ok: !pa.startsWith('ON|') && (!b || pb === 'KA|sole_proprietor|INR'), info: JSON.stringify({us: pa, india: pb})};
+});
+await t('MR-09', 'Japanese yen (no minor unit): an invoice of 3 x ¥3.33 (¥9.99) or a ¥0.50 payment is refused with a clear message; whole-yen invoices and payments are accepted and convert exactly', async () => {
+  const {S, need} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw'); const tag = Date.now().toString(36);
+  const co = need('co', await o.call('companies', {method: 'POST', company: false, json: {name: 'MR09 ' + tag, province: 'ON', businessType: 'corporation', taxRegistered: true, taxNumber: '123456789RT0001', currency: 'CAD', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default'}})); o.cid = co.company.id;
+  const zero = sql(`SELECT id FROM tax_codes WHERE company_id='${o.cid}' AND code='ZERO'`), fx = {exchangeRateTyped: true, exchangeRateConfirmed: true};
+  need('jpy', await o.call('currencies', {method: 'POST', json: {currency: 'JPY', rateToBaseMicros: 9500, rateDate: '2026-01-01'}}));
+  need('bank', await o.call('bank-accounts', {method: 'POST', json: {name: 'JPY', currency: 'JPY', accountType: 'bank', type: 'bank', ledgerCode: '1030', ledgerName: 'JPY'}}));
+  const cu = need('c', await o.call('customers', {method: 'POST', json: {name: 'Tokyo', email: '', phone: '', billingAddress: '1', province: 'ON', currency: 'JPY'}})).customer.id;
+  const inv = (q, p) => o.call('invoices', {method: 'POST', json: {customerId: cu, issueDate: '2026-09-01', dueDate: '2026-10-01', currency: 'JPY', issue: true, exchangeRateMicros: 9500, ...fx, lines: [{description: 'Export', quantity: q, unitPriceCents: p, taxable: false, taxCodeId: zero}]}});
+  const bad = await inv(3, 333), good = await inv(2, 100000);
+  const gid = good.b?.invoice?.id; const home = gid ? sql(`SELECT total_cents FROM invoices WHERE id='${gid}'`) : '';
+  const pay = amt => o.call('payments', {method: 'POST', json: {type: 'customer', documentId: gid, paymentDate: '2026-09-10', reference: 'JPY ' + amt, foreignAmountCents: amt, exchangeRateMicros: 9500, ...fx, paymentAccountId: sql(`SELECT id FROM accounts WHERE company_id='${o.cid}' AND code='1030'`), operationKey: ('mr09-' + tag + amt).padEnd(24, 'x')}});
+  const p1 = await pay(50), p2 = await pay(100000);
+  return {ok: bad.s === 422 && bad.b?.code === 'currency_whole_units' && good.s === 201 && home === '1900' && p1.s === 422 && p1.b?.code === 'currency_whole_units' && [200, 201].includes(p2.s), info: JSON.stringify({bad: [bad.s, bad.b?.error], good: good.s, home, p1: [p1.s, p1.b?.code], p2: p2.s})};
+});
 await t('MR-05', 'Foreign-currency receipt at an exchange loss (EUR invoice at 1.50, paid at 1.45) and a foreign vendor payment at a lower rate: the AR and AP reports show no false "unapplied credit" and reconcile to the control accounts', async () => {
   const {S, need} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
   const tag = Date.now().toString(36); const co = need('co', await o.call('companies', {method: 'POST', company: false, json: {name: 'MR05 ' + tag, province: 'ON', businessType: 'corporation', taxRegistered: true, taxNumber: '123456789RT0001', currency: 'CAD', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default'}})); o.cid = co.company?.id || co.id;
