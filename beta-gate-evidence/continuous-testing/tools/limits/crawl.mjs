@@ -75,6 +75,16 @@ async function sideItems() {
     const loc = p.locator(`aside.sidebar nav .srp-nav-parent[data-srp-label="${par}"]`);
     await openDrawer();
     if (await loc.getAttribute('aria-expanded') !== 'true') await loc.click({timeout: 5000}).catch(() => {}); await p.waitForTimeout(400);
+    const inline = await p.evaluate(par => { const el = document.querySelector(`aside.sidebar nav .srp-nav-parent[data-srp-label="${par}"]`); return (el?.nextElementSibling?.getBoundingClientRect().height || 0) > 0; }, par);
+    if (!inline) {
+      // Phone: the module opens its own page of cards (Activity and Reports tabs) instead of a submenu.
+      await p.waitForTimeout(900); const cards = [];
+      const grab = async tab => { for (const c of await p.evaluate(() => [...document.querySelectorAll('.stage [data-module-action-id]')].filter(e => e.getBoundingClientRect().width > 0).map(e => (e.querySelector('strong,h3,b:not(:first-child)')?.textContent || e.textContent).trim().replace(/\s+/g, ' ').replace(/^\d+/, '').slice(0, 50)))) if (!cards.some(x => x[1] === c)) cards.push([tab, c]); };
+      await grab(null);
+      for (const tb of await p.evaluate(() => [...document.querySelectorAll('.stage [role=tab]')].filter(x => x.getBoundingClientRect().width > 0 && x.getAttribute('aria-selected') !== 'true').map(x => x.textContent.trim()))) { await p.locator('.stage [role=tab]').filter({hasText: tb}).first().click().catch(() => {}); await p.waitForTimeout(600); await grab(tb); }
+      out.push([par, null]); for (const [tab, c] of cards) out.push([par, {card: c, tab}]);
+      continue;
+    }
     const items = await p.evaluate(par => { const el = document.querySelector(`aside.sidebar nav .srp-nav-parent[data-srp-label="${par}"]`); const sub = el?.nextElementSibling; return sub ? [...sub.querySelectorAll('button')].filter(x => !x.hidden && getComputedStyle(x).display !== 'none').map(x => x.textContent.trim().replace(/\s+/g, ' ')) : []; }, par);
     if (!items.length) out.push([par, null]); else for (const it of items) out.push([par, it]);
   }
@@ -84,6 +94,7 @@ async function clickSide(par, it) {
   await openDrawer();
   const loc = p.locator(`aside.sidebar nav .srp-nav-parent[data-srp-label="${par}"]`);
   if (it === null) { await loc.click({timeout: 5000}); return; }
+  if (typeof it === 'object') { await loc.click({timeout: 5000}); await p.waitForTimeout(900); if (it.tab) { await p.locator('.stage [role=tab]').filter({hasText: it.tab}).first().click({timeout: 4000}); await p.waitForTimeout(500); } const card = p.locator('.stage [data-module-action-id]').filter({hasText: it.card}).filter({visible: true}).first(); await card.scrollIntoViewIfNeeded({timeout: 3000}).catch(() => {}); await card.click({timeout: 5000}); return; }
   if (await loc.getAttribute('aria-expanded') !== 'true') { await loc.click({timeout: 5000}); await p.waitForTimeout(300); }
   const btn = loc.locator('xpath=following-sibling::*[1]').locator('button').filter({hasText: it}).first();
   await btn.scrollIntoViewIfNeeded({timeout: 3000}).catch(() => {}); await btn.click({timeout: 5000});
@@ -91,7 +102,8 @@ async function clickSide(par, it) {
 async function topModules() { return p.evaluate(() => [...document.querySelectorAll('.tegh-top-menubar > * button, .tegh-top-menubar button')].filter(x => x.getBoundingClientRect().width > 0).map(x => x.textContent.trim().replace(/\s+/g, ' ')).filter((v, i, a) => v && a.indexOf(v) === i)); }
 async function openTop(mod) {
   await closeOverlays();
-  const btn = p.locator('.tegh-top-menubar button').filter({hasText: mod}).first();
+  const rx = s => new RegExp('^\\s*' + s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*$');
+  const btn = p.locator('.tegh-top-menubar button').filter({hasText: rx(mod)}).filter({visible: true}).first();
   if (await btn.count() && await btn.isVisible()) { await btn.click({timeout: 5000}); }
   else { await p.locator('.tegh-top-menubar button', {hasText: 'More'}).first().click({timeout: 5000}); await p.waitForTimeout(400); await p.locator('button,[role=menuitem]').filter({hasText: new RegExp('^\\s*' + mod.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))}).filter({visible: true}).first().click({timeout: 5000}); }
   await p.waitForTimeout(500);
@@ -110,7 +122,7 @@ if (layout === 'side' || gotLayout !== 'top') {
   if (layout === 'top' && gotLayout !== 'top') note('top bar layout not applied', 'start', `page layout ${gotLayout}`);
   const items = await sideItems(); fs.writeFileSync(`${OUT}/${tagRun}-menu.json`, JSON.stringify(items));
   for (const [par, it] of items) {
-    cur = `${par} › ${it ?? '(module page)'}`; errs.length = 0;
+    cur = `${par} › ${it === null ? '(module page)' : typeof it === 'object' ? (it.tab ? it.tab + ' › ' : '') + it.card : it}`; errs.length = 0;
     try { const t0 = Date.now(); await clickSide(par, it); const s = await settle(t0); await inspect(cur, s.ms, s.stuck); count++; await extras(cur); }
     catch (e) { note('menu item could not be opened', cur, String(e.message).split('\n')[0].slice(0, 200)); }
     await closeOverlays();
