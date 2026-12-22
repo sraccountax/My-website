@@ -55,5 +55,32 @@ await t('MR-04', 'A receipt recorded the day after its bank deposit (dated that 
   const txt = warn ? (await p.locator('[data-r218-late-payment]').innerText()).replace(/\s+/g, ' ') : '';
   return {ok: [200, 201].includes(pay.s) && [200, 201].includes(line.s) && warn && txt.includes('LATE-' + k) && !errs.length, info: JSON.stringify({inv: inv.s, pay: [pay.s, pay.b?.error], line: [line.s, line.b?.error], warn, txt: txt.slice(0, 200), errs})};
 });
+await t('MR-06', 'Payable Ageing with cut-offs that are not increasing (30, 10, 90): the refusal is shown ("Report not updated" with the reason), no uncaught browser error, and the report is not left "Updating…"', async () => {
+  errs.length = 0;
+  await p.evaluate(() => TeghPortal.invokeMenuAction('Payables', 'Payable Ageing')); await p.waitForSelector('#srp-aging-filter', {timeout: 30000}); await p.waitForTimeout(800);
+  await p.evaluate(() => { const f = document.querySelector('#srp-aging-filter'); f.c2.value = '10'; f.requestSubmit(); }); await p.waitForTimeout(2500);
+  const toastNow = await p.evaluate(() => [...document.querySelectorAll('.srp-toast')].map(x => x.innerText.replace(/\s+/g, ' ')).join(' | '));
+  for (let i = 0; i < 30 && await p.evaluate(() => [...document.querySelectorAll('[aria-busy="true"]')].some(e => e.getBoundingClientRect().width > 0)); i++) await p.waitForTimeout(500);
+  const st = await p.evaluate(() => ({toast: [...document.querySelectorAll('.srp-toast')].map(x => x.innerText.replace(/\s+/g, ' ')).join(' | '), busy: [...document.querySelectorAll('[aria-busy="true"]')].filter(e => e.getBoundingClientRect().width > 0).length, updating: /Updating report/.test(document.querySelector('.stage')?.innerText || '')}));
+  st.toast = toastNow; return {ok: !errs.length && /Report not updated/.test(st.toast) && /increasing/.test(st.toast) && !st.busy && !st.updating, info: JSON.stringify({errs, ...st, toast: st.toast.slice(0, 200)})};
+});
+await t('MR-05', 'Foreign-currency receipt at an exchange loss (EUR invoice at 1.50, paid at 1.45) and a foreign vendor payment at a lower rate: the AR and AP reports show no false "unapplied credit" and reconcile to the control accounts', async () => {
+  const {S, need} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+  const tag = Date.now().toString(36); const co = need('co', await o.call('companies', {method: 'POST', company: false, json: {name: 'MR05 ' + tag, province: 'ON', businessType: 'corporation', taxRegistered: true, taxNumber: '123456789RT0001', currency: 'CAD', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default'}})); o.cid = co.company?.id || co.id;
+  const acct = c => sql(`SELECT id FROM accounts WHERE company_id='${o.cid}' AND code='${c}'`), zero = sql(`SELECT id FROM tax_codes WHERE company_id='${o.cid}' AND code='ZERO'`);
+  need('eur', await o.call('currencies', {method: 'POST', json: {currency: 'EUR', rateToBaseMicros: 1500000, rateDate: '2026-01-01'}}));
+  need('bank', await o.call('bank-accounts', {method: 'POST', json: {name: 'EUR', currency: 'EUR', accountType: 'bank', type: 'bank', ledgerCode: '1020', ledgerName: 'EUR'}}));
+  const fx = {exchangeRateTyped: true, exchangeRateConfirmed: true};
+  const cu = need('c', await o.call('customers', {method: 'POST', json: {name: 'EU buyer', email: '', phone: '', billingAddress: '1', province: 'ON', currency: 'EUR'}})).customer.id;
+  const ve = need('v', await o.call('vendors', {method: 'POST', json: {name: 'EU seller', email: '', address: '', defaultTermsDays: 30, currency: 'EUR', province: 'ON'}})); const vid = ve.vendor?.id || ve.id;
+  const inv = need('inv', await o.call('invoices', {method: 'POST', json: {customerId: cu, issueDate: '2026-09-01', dueDate: '2026-10-01', currency: 'EUR', issue: true, exchangeRateMicros: 1500000, ...fx, lines: [{description: 'Export', quantity: 1, unitPriceCents: 100000, taxable: false, taxCodeId: zero}]}})).invoice;
+  const bill = need('bill', await o.call('bills', {method: 'POST', json: {vendorId: vid, number: 'EU-' + tag, billDate: '2026-09-01', dueDate: '2026-10-01', currency: 'EUR', exchangeRateMicros: 1500000, ...fx, taxEntryMode: 'exclusive', issue: true, lines: [{description: 'Import', quantity: 1, unitPriceCents: 40000, accountId: acct('6400'), taxCodeId: zero}]}}));
+  const bid = (bill.bill || bill).id;
+  const p1 = await o.call('payments', {method: 'POST', json: {type: 'customer', documentId: inv.id, paymentDate: '2026-09-20', reference: 'EUR in', foreignAmountCents: 100000, exchangeRateMicros: 1450000, ...fx, paymentAccountId: acct('1020'), operationKey: ('mr05c-' + tag).padEnd(24, 'x')}});
+  const p2 = await o.call('payments', {method: 'POST', json: {type: 'vendor', documentId: bid, paymentDate: '2026-09-20', reference: 'EUR out', foreignAmountCents: 40000, exchangeRateMicros: 1450000, ...fx, paymentAccountId: acct('1020'), operationKey: ('mr05v-' + tag).padEnd(24, 'x')}});
+  const out = {}; for (const r of ['ar-ageing', 'customer-balances', 'ap-ageing', 'vendor-balances']) { const x = await o.call(`professional-output/v5990/${r}&asOf=2026-09-30`); const j = JSON.stringify(x.b); out[r] = [x.s, (j.match(/"code":"subledger_[a-z_]+"/g) || []).length, (j.match(/Amount beyond the document/g) || []).length, x.b?.output?.totals?.balanceCents ?? null]; }
+  const ok = [200, 201].includes(p1.s) && [200, 201].includes(p2.s) && Object.values(out).every(([s, ex, xs, bal]) => s === 200 && !ex && !xs && (bal === 0 || bal === null));
+  return {ok, info: JSON.stringify({pay: [p1.s, p2.s, p1.b?.error, p2.b?.error], out})};
+});
 await b.close();
 save('monkey-regress.json');

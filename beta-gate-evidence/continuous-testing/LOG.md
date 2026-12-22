@@ -137,3 +137,53 @@ Plan: a random-user tester (`tools/monkey.mjs`) runs every 6 hours for 7 days (2
 - **Random tester:** 1,612 steps over 6 configs, no findings.
 - **Regressions:** MR-01..04 pass.
 - **Personas:** 53/23/19/8/8, all pass.
+
+## 22 Dec, 16:00–17:30 UTC: a harder test tier (user request: "more complex tests and complex data")
+
+New "limits" tier in `tools/limits/`, run every round from now on.
+
+- **`seed.mjs`: large company with complex data.** The expected figures are summed independently by the test, never read from the app.
+  - Volume: 300 customers, 90 vendors, 1,100 invoices (up to 100 lines), 39 credit notes, 27 later-dated voids, 811 receipts, 450 bills (up to 30 lines), 254 vendor payments, 120 journals (some with 100 lines), and a 2,500-line bank statement.
+  - Tax and currency: 6 tax codes (HST 13/14/15 %, GST, zero-rated, exempt) and 3 currencies (USD, EUR) with exchange gains and losses.
+  - Hard amounts: $9,000,000 lines, 1-cent lines and fractional quantities.
+  - Hard names: right-to-left, CJK, emoji, HTML-looking, zero-width, quoted, 160-character.
+- **`check.mjs`: the books against those figures.**
+  - Trial Balance per account, and party balances against the control accounts.
+  - P&L net and the Balance Sheet.
+  - The app's own reconciliations.
+  - All 20 report definitions and the main lists, each timed.
+- **`stock.mjs`: a stock business.**
+  - 60 FIFO items, 40 purchase orders (up to 25 lines) received in parts and billed at changed prices.
+  - 40 sales orders delivered in parts and invoiced, 4 voided later; 30 counter sales.
+  - Counts, transfers, adjustments and write-downs.
+  - Checked against the order, inventory and document reconciliations, valuation = account 1400, and no negative stock.
+- **`crawl.mjs`: every menu item.**
+  - Opens each sidebar or top-bar item, every report in the Reports catalogue, each report's Generate button and every tab.
+  - 16 role × mode × layout × theme × size configs, 6 per round.
+  - Flags server or browser errors, stuck loading, blank screens, broken text (undefined/NaN/[object Object]/Invalid Date), sideways scroll, HTML in names rendered as markup, script in data running, and screens slower than 8 s.
+  - Negative control: planted faults (NaN text, rendered markup, script flag) were all caught.
+- **`forms.mjs`: every create/edit form reached from the menus.**
+  - Filled through the browser with 9 edge-value profiles: empty, spaces, 600 characters, unicode, quotes, script, negative, 0.001, letters in numbers.
+  - Each submit must end in a saved record, a field error, a message or a dialog: never silence, a server error or a browser error.
+
+### Findings (R219 work copy, `r219-on-r218.patch`)
+
+- **LT-01 (accounting reports, real).** A foreign-currency receipt or payment settled at a rate that clears the document for less than its carrying value showed the exchange difference as a false "unapplied credit".
+  - Case: an EUR invoice at 1.50 paid at 1.45 (receivables), or an EUR bill at 1.50 paid at 1.45 (payables).
+  - Effect: the AR/AP ageing, party balances and party trial balances reported "does not reconcile to the GL control" by the sum of the exchange losses. The full-size company was off by $2,882.90.
+  - The ledger itself was right.
+  - Fix in `api/report_subledgers_v5980.php`: excess is measured against the documents' carrying value.
+  - MR-05 fails on R218 (false -$50.00 AR and -$20.00 AP credits) and passes on R219. All 20 reports are now clean on the full-size company.
+- **LT-02 (UI, real).** Payable/Receivable Ageing with cut-offs that are not increasing (30, 10, 90) threw an uncaught browser error, showed no message, and left the report on "Updating report…".
+  - Fix: the refusal is shown ("Report not updated" with the reason), the last accepted cut-offs are put back, and the report returns.
+  - Also: the shared "Complete report unavailable" state no longer leaves the report marked busy.
+  - MR-06 fails on R218 and passes on R219.
+- **Not bugs:**
+  - In tax-code mode the API ignores the older `applyGstHst` flag and uses the line's tax code (a test error).
+  - "Complete Reconciliation" is disabled until the difference is zero, with the reason shown.
+  - Dialogs (Confirm action, New account/customer) close with Escape.
+- **Full-size results with the fix:**
+  - Books L-01..L-10 all pass: $140,361,733.90 debits = credits, and every account equals the independent figure.
+  - Every report runs in under 0.6 s and every list in under 0.6 s.
+  - Stock S-01..S-07 pass after a checker fix.
+  - The owner crawl opened 141 screens (61 menu items, 37 reports, tabs and generated reports) with no findings.
