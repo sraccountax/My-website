@@ -8,10 +8,11 @@ bash e2e/run-e2e.sh > $OUT/persona-e2e.txt 2>&1
 timeout 1500 node 30-guided.mjs 2>&1 | grep -v "^PASS" > $OUT/persona-guided.txt
 timeout 900 node 86-r216.mjs 2>&1 | grep -v "^PASS" > $OUT/persona-shop.txt
 timeout 900 node 87-r216ui.mjs 2>&1 | grep -v "^PASS" >> $OUT/persona-shop.txt
+timeout 900 node 90-r218-inventory-nav.mjs 2>&1 | grep -v "^PASS" > $OUT/persona-nav.txt
 python3 - "$OUT" <<'P'
 import json,sys,os
 out=sys.argv[1];res={}
-for k,f in [('contractor+bookkeeper','e2e.json'),('guided owner','guided.json'),('shop','r216.json'),('shop UI','r216ui.json')]:
+for k,f in [('contractor+bookkeeper','e2e.json'),('guided owner','guided.json'),('shop','r216.json'),('shop UI','r216ui.json'),('inventory menu','r218nav.json')]:
     p='/srv/gate/ev/'+f
     if not os.path.exists(p): res[k]={'missing':True};continue
     d=json.load(open(p));res[k]={'checks':len(d),'fail':[r['id'] for r in d if r['status']=='FAIL']}

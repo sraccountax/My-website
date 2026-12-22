@@ -91,3 +91,26 @@ Plan: a random-user tester (`tools/monkey.mjs`) runs every 6 hours for 7 days (2
 | guided owner | 23 | 23/23 |
 | shop (orders) | 19 | 19/19 |
 | shop (order screens) | 8 | 8/8 |
+
+## Change requested by the owner (22 Dec): Inventory as its own module
+- **Placement:** Inventory is now a module in the sidebar and the top bar, after Payables, in Full and Guided mode. It was previously one item under Advanced Accounting, which no longer lists it.
+  - **Icon:** a box.
+  - **Top bar:** at 1440 px it sits in the "More" menu with the other modules that don't fit; at 1920 px it shows directly.
+  - **Workspace page:** its own page with descriptions.
+- **Activity:**
+  - Stocked Items, Stock Counts, Stock Transfers, Stock Adjustments, Inventory Write-downs;
+  - Purchase Orders, Sales Orders;
+  - Inventory Settings.
+- **Reports:** Inventory Valuation, Stock Movement History, Cost of Goods Sold and Gross Margin, Stock Movements Log, Product Activity.
+- **Who sees what:**
+  - Owner and admin: all 13 items.
+  - Editor: stock items, counts, transfers, orders and Product Activity.
+  - Stock keeper: stock items, counts, transfers and orders.
+  - Viewer: no Inventory module (viewers have no inventory access).
+  - Guided mode uses plain labels ("Count Stock", "Stock Value", …).
+- **Bug found and fixed on the way (since R214):** two functions shared the name `openInventoryReport`, and the Product Activity one silently replaced the other. So "Inventory Valuation", "Inventory Movement History" and "Cost of Goods Sold and Gross Margin" in the Reports catalogue opened Product Activity. Product Activity now has its own function; each report opens its own page (NAV-02).
+- **Checks:**
+  - **New suite `90-r218-inventory-nav`, 8/8:** owner list and every item opening the right page; admin, editor, stock keeper and viewer visibility; Guided mode; top bar through More.
+  - **Sidebar suite `42-r167`:** 8/8, so the submenu height budget still holds.
+  - **Inventory workspace page:** renders at 1440 light and 390 dark with no sideways scroll and no errors.
+  - The navigation suite now runs every round.

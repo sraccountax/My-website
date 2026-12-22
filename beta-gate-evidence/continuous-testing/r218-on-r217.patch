@@ -1,8 +1,212 @@
+diff --git a/assets/tegh-inventory-r214.js b/assets/tegh-inventory-r214.js
+index e25565c..4a5a33a 100644
+--- a/assets/tegh-inventory-r214.js
++++ b/assets/tegh-inventory-r214.js
+@@ -66,7 +66,7 @@
+         f('[data-inv-check]')&&(f('[data-inv-check]').onclick=async()=>{const out=f('[data-inv-check-result]');try{const r=await api('inventory/check');out.textContent=r.status==='ok'?`Stock records and the Inventory account agree (${money(r.stockValueCents)}).`:`Difference of ${money(r.ledgerDifferenceCents||0)} between the Inventory account and the stock records${r.items?.length?' and '+r.items.length+' item(s) to review':''}.`}catch(e){out.textContent=userFacingError(e,'The check did not run.')}});
+       };
+       if(await load())render();
+-    },{module:'Advanced accounting',route:'inventory'});
++    },{module:'Inventory',route:'inventory'});
+   }
+   window.TeghInventory={open};
+ })();
 diff --git a/assets/tegh-portal-v5990.js b/assets/tegh-portal-v5990.js
-index 99ab792..f02320a 100644
+index 99ab792..f77bdc6 100644
 --- a/assets/tegh-portal-v5990.js
 +++ b/assets/tegh-portal-v5990.js
-@@ -6598,7 +6598,8 @@ const TeghPortal = (() => {
+@@ -1173,8 +1173,13 @@ const TeghPortal = (() => {
+     'General ledger':[
+       ['Journal Entry',()=>openManualJournals()],['Day Book',()=>openDayBook()],['General Ledger Account Report',()=>openGlAccountLedger('','General ledger')],['Period Trial Balance',()=>openPeriodTrialBalance('general-ledger','General ledger')]
+     ],
++    // R218: Inventory is its own module (it was one item under Advanced accounting).
++    'Inventory':[
++      ['Stocked Items',()=>openInventory('items')],['Stock Counts',()=>openInventory('counts')],['Stock Transfers',()=>openInventory('transfers')],['Stock Adjustments',()=>openInventory('adjust')],['Inventory Write-downs',()=>openInventory('writedown')],['Purchase Orders',()=>openOrders('purchase')],['Sales Orders',()=>openOrders('sales')],['Inventory Settings',()=>openInventory('settings')],
++      ['Inventory Valuation',()=>openInventoryReport('inventory-valuation')],['Stock Movement History',()=>openInventoryReport('inventory-movements')],['Cost of Goods Sold and Gross Margin',()=>openInventoryReport('inventory-cogs')],['Stock Movements Log',()=>openInventory('movements')],['Product Activity',()=>openProductActivityReport()]
++    ],
+     'Advanced accounting':[
+-      ['Budgets',()=>openAdvancedWorkspace('budgets')],['Fixed Assets',()=>openAdvancedWorkspace('assets')],['Inventory',()=>openInventory()],['Recurring Transactions',()=>openAdvancedWorkspace('recurring')],['Analytics',()=>openAdvancedWorkspace('analytics')],['Collections',()=>openAdvancedWorkspace('collections')]
++      ['Budgets',()=>openAdvancedWorkspace('budgets')],['Fixed Assets',()=>openAdvancedWorkspace('assets')],['Recurring Transactions',()=>openAdvancedWorkspace('recurring')],['Analytics',()=>openAdvancedWorkspace('analytics')],['Collections',()=>openAdvancedWorkspace('collections')]
+     ],
+     'Reports':[
+       ['Report Builder',()=>openReportBuilder()],['Financial Analyst',()=>openFinancialAnalyst()],['Cash Forecast',()=>openFlexibleCashForecast()],['Profit and Loss',()=>openFinancialReport('profit-loss')],['Balance Sheet',()=>openFinancialReport('balance-sheet')],['Trial Balance',()=>openPeriodTrialBalance('general-ledger','Reports')],['Cash Flow',()=>openCashFlow()],['General Ledger Account Report',()=>openGlAccountLedger('','Reports')],['General Ledger Detail',()=>openWorkspaceReport('general-ledger')],['Receivable Ageing',()=>openAgeing('receivable','Reports')],['Payable Ageing',()=>openAgeing('payable','Reports')],['GIFI Report',()=>openGifiReport()],['GST Summary',()=>openGstSummary()],['GST Returns',()=>openGstReturns()],['Customer Invoice & Note Register',()=>openInvoices({returnModule:'Reports',route:'report-invoice-register'})],['Vendor Invoice & Note Register',()=>openBills('','',{returnModule:'Reports',route:'report-bill-register'})],['Expense Register',()=>openWorkspaceReport('expense-register')],['Pay Run Register',()=>openPayrollManager('runs')]
+@@ -1194,6 +1199,7 @@ const TeghPortal = (() => {
+     'Banking':{Activity:['Upload Statement','Match And Post Transactions','Reconcile Bank Account','Manage Bank Accounts'],Reports:['Bank Transaction Report','Bank General Ledger Report','Bank Reconciliation Report']},
+     'General ledger':{Activity:['Journal Entry'],Reports:['Day Book','General Ledger Account Report','Period Trial Balance']},
+     'Payroll':{Activity:['Payroll Set-up','Pay Runs','Salary Structures','Payroll & Tax Center','Quick Calculation','Employees','Pay Run Register','Payroll Verification','CRA Remittance'],Reports:['Payroll Registers','Payroll History']},
++    'Inventory':{Activity:['Stocked Items','Stock Counts','Stock Transfers','Stock Adjustments','Inventory Write-downs','Purchase Orders','Sales Orders','Inventory Settings'],Reports:['Inventory Valuation','Stock Movement History','Cost of Goods Sold and Gross Margin','Stock Movements Log','Product Activity']},
+     'Advanced accounting':{Activity:['Budgets','Fixed Assets','Recurring Transactions'],Reports:['Analytics','Collections']}
+   };
+   const settingsGroups=[
+@@ -1239,10 +1245,10 @@ const TeghPortal = (() => {
+   // buttons - see `standalone` further down). Redirecting just the two
+   // visible-text render sites through this map avoids a much riskier rename
+   // of all ~20 internal references to the 'My account' string.
+-  const fullModuleDisplayNames={'Dashboard':'Dashboard','Banking':'Banking','Receivables':'Receivables','Payables':'Payables','General ledger':'General Ledger','Payroll':'Payroll Support','Reports':'Reports','Advanced accounting':'Advanced Accounting','My account':'Settings'};
+-  const guidedModuleDisplayNames={'Dashboard':'Home','Receivables':'Money In','Payables':'Money Out','Banking':'Banking','Reports':'Reports','My account':'Settings'};
+-  const fullNavigationOrder=['Dashboard','Banking','Receivables','Payables','General ledger','Payroll','Reports','Advanced accounting'];
+-  const guidedNavigationOrder=['Dashboard','Receivables','Payables','Banking','Reports'];
++  const fullModuleDisplayNames={'Dashboard':'Dashboard','Banking':'Banking','Receivables':'Receivables','Payables':'Payables','Inventory':'Inventory','General ledger':'General Ledger','Payroll':'Payroll Support','Reports':'Reports','Advanced accounting':'Advanced Accounting','My account':'Settings'};
++  const guidedModuleDisplayNames={'Dashboard':'Home','Receivables':'Money In','Payables':'Money Out','Inventory':'Inventory','Banking':'Banking','Reports':'Reports','My account':'Settings'};
++  const fullNavigationOrder=['Dashboard','Banking','Receivables','Payables','Inventory','General ledger','Payroll','Reports','Advanced accounting'];
++  const guidedNavigationOrder=['Dashboard','Receivables','Payables','Inventory','Banking','Reports'];
+   const moduleDisplayName=label=>(experienceMode()==='owner'?guidedModuleDisplayNames[label]:fullModuleDisplayNames[label])||fullModuleDisplayNames[label]||label;
+   const menuActionId=(module,name)=>`${slug(module)}:${slug(name)}`;
+   const menuActionRegistry=new Map();
+@@ -1260,6 +1266,7 @@ const TeghPortal = (() => {
+   const moduleInfo={
+     'Receivables':{icon:'AR',title:'Receivables',desc:'Create invoices, collect receipts, and manage customer balances.'},
+     'Payables':{icon:'AP',title:'Payables',desc:'Track vendor invoices, payments, ledgers, and ageing.'},
++    'Inventory':{icon:'IN',title:'Inventory',desc:'Stocked items, counts, transfers, adjustments and write-downs, orders, and stock valuation reports.'},
+     'Payroll':{icon:'PL',title:'Payroll Support',desc:'Payroll calculations and accounting records: employees, pay runs, review, posting and history.'},
+     'Banking':{icon:'▤',title:'Banking Workspace',desc:'Upload statements, match or post transactions, manage transfers, and review banking reports.'},
+     'General ledger':{icon:'GL',title:'General ledger',desc:'Create journals and expenses, then review the Day Book, trial balance, and GIFI report.'},
+@@ -1268,8 +1275,8 @@ const TeghPortal = (() => {
+     'My account':{icon:'⚙',title:'Company & workspace settings',desc:'Manage company setup, accounting setup, users, automation, data controls, and audit history.'}
+   };
+   const standalone=[];
+-  const navCodes={'Dashboard':'home','Receivables':'receivables','Payables':'payables','Payroll':'payroll','Banking':'banking','General ledger':'ledger','Advanced accounting':'advanced','Reports':'reports','My account':'settings'};
+-  const guidedNavCodes={'Dashboard':'home','Receivables':'receivables','Payables':'payables','Banking':'banking','Reports':'reports','My account':'settings'};
++  const navCodes={'Dashboard':'home','Receivables':'receivables','Payables':'payables','Inventory':'inventory','Payroll':'payroll','Banking':'banking','General ledger':'ledger','Advanced accounting':'advanced','Reports':'reports','My account':'settings'};
++  const guidedNavCodes={'Dashboard':'home','Receivables':'receivables','Payables':'payables','Inventory':'inventory','Banking':'banking','Reports':'reports','My account':'settings'};
+   function navigationIconMarkup(label){
+     const icon=(experienceMode()==='owner'?(guidedNavCodes[label]||navCodes[label]):navCodes[label])||'circle';
+     const attrs='viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
+@@ -1278,6 +1285,7 @@ const TeghPortal = (() => {
+       banking:'<path d="M3 9h18"></path><path d="M5 9v8m4-8v8m6-8v8m4-8v8"></path><path d="M2 21h20M12 3 2.5 7h19L12 3Z"></path>',
+       receivables:'<path d="M5 5h9a4 4 0 0 1 4 4v10"></path><path d="m14 15 4 4 4-4"></path><path d="M4 9h7"></path>',
+       payables:'<path d="M19 19h-9a4 4 0 0 1-4-4V5"></path><path d="m10 9-4-4-4 4"></path><path d="M13 15h7"></path>',
++      inventory:'<path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"></path><path d="m3 8 9 5 9-5"></path><path d="M12 13v8"></path>',
+       ledger:'<path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4Z"></path><path d="M7 4v16M10 8h6M10 12h6M10 16h4"></path>',
+       payroll:'<circle cx="9" cy="8" r="3"></circle><path d="M3.5 19a5.5 5.5 0 0 1 11 0"></path><path d="M17 7v8m-2-2h4"></path>',
+       reports:'<path d="M4 20V10m6 10V4m6 16v-7m4 7H2"></path>',
+@@ -1334,7 +1342,7 @@ const TeghPortal = (() => {
+     if(button.dataset.srpLabel)return button.dataset.srpLabel;
+     const text=(button.textContent||'').replace(/\s+/g,' ').trim().toLowerCase();
+     if(/^overview$/.test(text)||text.includes('book pulse')||text.includes('all modules'))return'Dashboard';
+-    const aliases={'Advanced accounting':['advanced accounting','advanced'],'My account':['settings','my account']};
++    const aliases={'Inventory':['inventory','stock'],'Advanced accounting':['advanced accounting','advanced'],'My account':['settings','my account']};
+     return Object.keys(menus).find(label=>(aliases[label]||[label]).some(name=>text.includes(String(name).toLowerCase())))||'';
+   }
+   // R131: on phones the sidebar is a drawer. Submenus never open there; a module
+@@ -1361,7 +1369,7 @@ const TeghPortal = (() => {
+   const moduleItemDescriptions={
+     'Create Customer':'Add a customer before invoicing','Customer Invoices':'Create and review customer invoices','Customer Credit Notes':'Reduce an open invoice with a linked adjustment','Customer Debit Notes':'Add a separate receivable linked to an invoice','Customer Note Register':'Review linked customer notes and GL status','Customers':'Customer directory, balances, contact details and exports','Invoices':'Issued invoice register, filters and reports','Customer Payments':'Receipts, allocations and bank matching',
+     'Products and Services':'Reusable items, prices and accounting codes','Customer Ledgers':'Customer-by-customer account activity','Receivable Ageing':'Outstanding balances by overdue period',
+-    'Create Vendor':'Add a vendor before recording invoices','Vendor Invoices':'Create and review vendor invoices','Purchase Orders':'Order from vendors, receive goods and bill from the order','Sales Orders':'Take customer orders, deliver goods and invoice from the order','Supplier Credit Notes':'Record a supplier-issued credit against an open bill','Supplier Debit Notes':'Raise a buyer-issued debit against an open bill','Supplier Note Register':'Review linked supplier notes and GL status','Vendors':'Vendor directory, balances, contact details and exports','Vendor Invoice & Note Register':'Vendor invoices, filters and reports','Vendor Payments':'Payments, allocations and bank matching','Vendor Ledgers':'Vendor-by-vendor account activity','Payable Ageing':'Outstanding vendor invoices by overdue period',
++    'Create Vendor':'Add a vendor before recording invoices','Vendor Invoices':'Create and review vendor invoices','Purchase Orders':'Order from vendors, receive goods and bill from the order','Sales Orders':'Take customer orders, deliver goods and invoice from the order','Stocked Items':'Items you stock, quantities on hand by location and reorder levels','Stock Counts':'Record a count; differences post at cost','Stock Transfers':'Move stock between locations','Stock Adjustments':'Damaged, lost, found or own-use stock, posted at cost','Inventory Write-downs':'Reduce stock to net realisable value','Inventory Settings':'Turn inventory on, choose the cost method and run the inventory check','Inventory Valuation':'Quantity, cost and carrying value at a date','Stock Movement History':'Every stock movement in a period','Cost of Goods Sold and Gross Margin':'Cost and margin of each item sold','Stock Movements Log':'The movement log with costs and journal links','Product Activity':'Sales and purchase invoice activity by product','Supplier Credit Notes':'Record a supplier-issued credit against an open bill','Supplier Debit Notes':'Raise a buyer-issued debit against an open bill','Supplier Note Register':'Review linked supplier notes and GL status','Vendors':'Vendor directory, balances, contact details and exports','Vendor Invoice & Note Register':'Vendor invoices, filters and reports','Vendor Payments':'Payments, allocations and bank matching','Vendor Ledgers':'Vendor-by-vendor account activity','Payable Ageing':'Outstanding vendor invoices by overdue period',
+     'Expense Register':'Enter, review and post business expenses with supporting records','Receipts':'Receipt capture and supporting files',
+     'Payroll & Tax Center':'Review deterministic payroll and tax readiness plus tightly bounded workflow-metadata automation','Quick Calculation':'Calculate up to 10 employees without saving a payroll record','Employees':'Employee records and payroll settings','Pay Run Register':'Prepare, calculate, verify and post payroll','Payroll Verification':'Retain official calculation checks','CRA Remittance':'Record payroll remittances paid outside Tegh and match imported bank withdrawals','Payroll History':'Review reversals and completed runs',
+     'Banking Dashboard':'Open the complete Upload → Post or Match → Reconcile workflow','Upload Statement':'Upload a bank or credit-card statement','Match And Post Transactions':'Match bank transactions to book entries or post them to the General Ledger','Manage Bank Accounts':'View existing bank and credit-card accounts or create a new account','Bank Transactions':'Import, filter, post, match, void, or delete bank-side activity','Bank Transaction Report':'Review imported bank activity and transaction status','Bank General Ledger Report':'Review all posted movements affecting a selected bank ledger','Bank Reconciliation Report':'Reconcile statement and book balances with cleared and outstanding items','Reconcile Bank Account':'Tick cleared items against the statement balance and save a reconciliation',
+@@ -1380,6 +1388,7 @@ const TeghPortal = (() => {
+     'Payroll':[(w.payroll?.employees||w.employees||[]).length,'employees',(w.payroll?.runs||w.payrollRuns||[]).length,'pay runs'],
+     'Banking':[(w.bankAccounts||[]).length,'accounts',(w.bankTransactions||[]).filter(x=>x.status==='pending').length,'pending'],
+     'General ledger':[(w.accounts||[]).length,'accounts',new Set((w.ledgerLines||[]).map(x=>x.journalEntryId||x.entryId).filter(Boolean)).size,'posted entries'],
++    'Inventory':['—','stocked items','—','locations'],
+     'Advanced accounting':['—','controls','—','analytics'],
+     'Reports':['21','reports','8','report groups'],
+     'My account':['Active','access','1','secure profile']};return map[label]||['—','','—','']}
+@@ -1413,7 +1422,8 @@ const TeghPortal = (() => {
+     return `<section class="srp-module-chart ${compact?'compact':''}" ${module?`data-snapshot-module="${esc(module)}"`:''}><header><div><small>Current position</small><h3>${esc(chart.title)}</h3></div><span>${entries.length} categories</span></header><div>${entries.length?entries.map(item=>`<article><label><span>${esc(titleCasePhrase(item.label))}</span><b>${esc(chart.money?money(item.value,currency):String(item.value))}</b></label><i><em style="width:${Math.max(3,Math.round(Math.abs(item.value||0)*100/max))}%"></em></i></article>`).join(''):'<p class="srp-empty">Activity will appear here after records are added.</p>'}</div>${module?'<footer>Open module →</footer>':''}</section>`;
+   }
+   const menuPermissionRules={
+-    'Customer Invoices':'invoices.write','Vendor Invoices':'bills.write','Sales Orders':'invoices.view','Purchase Orders':'bills.view','Expense Vouchers':'attachments.write','Manage Bank Accounts':'banking.view','Bank Transactions':'banking.match','Match And Post Transactions':'banking.view','Reconcile Bank Account':'banking.view','Bank Transaction Report':'reports.view','Bank General Ledger Report':'reports.view','Bank Reconciliation Report':'reports.view',
++    'Customer Invoices':'invoices.write','Vendor Invoices':'bills.write','Sales Orders':'invoices.view','Purchase Orders':'bills.view',
++    'Stocked Items':'inventory.keep','Stock Counts':'inventory.keep','Stock Transfers':'inventory.keep','Stock Adjustments':'inventory.account','Inventory Write-downs':'inventory.account','Inventory Settings':'inventory.account','Inventory Valuation':'inventory.account','Stock Movement History':'inventory.account','Cost of Goods Sold and Gross Margin':'inventory.account','Stock Movements Log':'inventory.account','Product Activity':'reports.view','Expense Vouchers':'attachments.write','Manage Bank Accounts':'banking.view','Bank Transactions':'banking.match','Match And Post Transactions':'banking.view','Reconcile Bank Account':'banking.view','Bank Transaction Report':'reports.view','Bank General Ledger Report':'reports.view','Bank Reconciliation Report':'reports.view',
+     'Journal Entries':'journals.write','Journal Entry':'journals.write','Payroll & Tax Center':'payroll.view','Quick Calculation':'payroll.view','Employees':'payroll.view','Pay Run Register':'payroll.view','Payroll Verification':'payroll.view','CRA Remittance':'payroll.view','Payroll History':'payroll.view','Payroll Rates':'payroll.view',
+     'Onboarding':'company.view','Take the Tegh Tour':'company.view',
+     'Agent Center':'company.view','Month-End Close':'reports.view','Native Agent Settings':'company.settings','Company Setup':'company.view','Bookkeeping Mode':'company.view','Company Details':'company.settings','India Masters':'company.view','Tax Set-up':'company.view','Payroll Set-up':'payroll.view','GST Summary':'reports.view','GST Returns':'reports.view','TDS and TCS':'reports.view','India Home':'company.view','India Help':'company.view','Pay Runs':'payroll.view','Salary Structures':'payroll.view','Payroll Registers':'payroll.view','Invoice Templates':'company.settings','Sales & Purchase Defaults':'company.view','Tegh Preferences':'company.view','Tegh AI Learned Rules':'company.view','Tegh AI Improvement Lab':'company.view','QA Centre':'company.view','User Management':'users.manage','Client Viewing Links':'users.manage','Audit History':'audit.view','Backup and Restore':'company.settings','Currency Exchange Rates':'company.settings','Data Import':'company.view','Period Locking':'company.view'
+@@ -1431,6 +1441,7 @@ const TeghPortal = (() => {
+     if((name==='GST Summary'||name==='GST Returns')&&!indiaEdition())return false; // IN-3, IN-4
+     if(module==='Payroll'&&!permissionAllowed('payroll.view',access))return false;
+     if(module==='Advanced accounting'&&access?.role==='viewer')return false;
++    if(module==='Inventory'&&!inventoryModuleAllowed(access))return false; // R218
+     if(name==='Report Builder')return reportBuilderAllowed()&&experienceMode()!=='owner';
+     if(name==='Registration & Invitations'||name==='Site & Release Settings'||name==='Client Dashboard Demo')return authCache?.user?.platformRole==='platform_owner';
+     if(name==='Platform Administration'||name==='QA Centre'||name==='Feature Control'||name==='System Incident Audit'||name==='Payroll Rates'||name==='Tegh AI Improvement Lab')return authCache?.user?.platformRole==='platform_owner';
+@@ -1475,6 +1486,7 @@ const TeghPortal = (() => {
+     'Banking':{Activity:['Banking activity','Upload statements, match or post transactions, and manage bank accounts from one workflow.'],Reports:['Banking reports','Review financial-account ledgers and transaction reporting without leaving Banking.']},
+     'General ledger':{Activity:['General ledger activity','Create journal entries and expense vouchers without leaving the General Ledger workflow.'],Reports:['General ledger reports','Day Book, General Ledger Account Report, Period Trial Balance, and GIFI reporting are grouped under Reports. Chart of Accounts and Opening Balances are under Settings → Accounting.']},
+     'Payroll':{Activity:['Payroll activity','Use Quick Calculation for no-record estimates, or maintain employees, prepare pay runs, review payroll calculations and record remittances paid outside Tegh without leaving Payroll Support.'],Reports:['Payroll reports','Review completed and reversed payroll history from the same module.']},
++    'Inventory':{Activity:['Inventory activity','Keep stocked items, count and move stock, receive and deliver orders, and post adjustments and write-downs.'],Reports:['Inventory reports','Valuation at a date, every stock movement, cost of goods sold and gross margin, and product activity.']},
+     'Advanced accounting':{Activity:['Advanced accounting activity','Plan budgets, manage fixed assets, and maintain recurring accounting workflows from one workspace.'],Reports:['Advanced accounting analysis','Open analytics and collections from the same module without returning to the dashboard.']}
+   };
+   function moduleDashboard(label,section='Activity'){
+@@ -2268,7 +2280,7 @@ const TeghPortal = (() => {
+       'nav.reports':()=>openReportsDashboard(),'report.profit_loss':()=>openFinancialReport('profit-loss',context),'report.balance_sheet':()=>openFinancialReport('balance-sheet',context),
+       'report.cash_flow':()=>openCashFlow(context),'report.ar_aging':()=>openAgeing('receivable','Reports',context),'report.ap_aging':()=>openAgeing('payable','Reports',context),
+       'report.trial_balance':()=>openPeriodTrialBalance('general-ledger','Reports'),'report.account_ledger':()=>openGlAccountLedger('','Reports'),
+-      'report.general_ledger_detail':()=>openWorkspaceReport('general-ledger'),'report.inventory':()=>openInventoryReport(),
++      'report.general_ledger_detail':()=>openWorkspaceReport('general-ledger'),'report.inventory':()=>openProductActivityReport(),
+       'report.customer_balances':()=>openWorkspaceReport('customer-balances'),'report.vendor_balances':()=>openWorkspaceReport('vendor-balances'),
+       'report.expense_register':()=>openWorkspaceReport('expense-register'),'report.bank_reconciliation_summary':()=>openWorkspaceReport('bank-reconciliation'),
+       'report.bank_transactions':()=>openWorkspaceReport('bank-transactions'),'report.bank_general_ledger':()=>openBankGeneralLedgerReport(),'report.tax_summary':()=>openWorkspaceReport('tax-summary'),
+@@ -2569,7 +2581,7 @@ const TeghPortal = (() => {
+     {group:'Financial Statements',name:'Cash Flow',desc:'Operating, investing and financing cash movements.',action:()=>openCashFlow()},
+     {group:'General Ledger and Audit',name:'General Ledger Account Report',desc:'Choose one General Ledger account and review its opening balance, debits, credits, running balance and source entries.',action:()=>openGlAccountLedger('','Reports')},
+     {group:'General Ledger and Audit',name:'General Ledger Detail',desc:'Posted account activity with entry references.',action:()=>openWorkspaceReport('general-ledger')},
+-    {group:'Accounting',name:'Product Activity',desc:'Sales and purchase invoice activity by product. Not stock on hand or inventory value.',action:()=>openInventoryReport()},
++    {group:'Accounting',name:'Product Activity',desc:'Sales and purchase invoice activity by product. Not stock on hand or inventory value.',action:()=>openProductActivityReport()},
+     {group:'General Ledger and Audit',name:'Day Book',desc:'Chronological source vouchers and their posted GL lines.',action:()=>openDayBook('posted',{returnModule:'Reports'})},
+     {group:'General Ledger and Audit',name:'Audit History',desc:'Accounting changes, posting, voiding, reconciliation, user access and integrity checks.',action:()=>openAuditHistory('Reports')},
+     {group:'Receivables',name:'Receivable Ageing',desc:'Open invoices grouped by overdue period.',action:()=>openAgeing('receivable','Reports')},
+@@ -3141,6 +3153,7 @@ const TeghPortal = (() => {
+     if(!ordersModulePromise)ordersModulePromise=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='/assets/tegh-orders-r216.js?v=5990-r217-audit';sc.async=true;sc.onload=()=>window.TeghOrders?resolve():reject(new Error('Orders did not initialize.'));sc.onerror=()=>reject(new Error('Orders could not be loaded.'));document.head.append(sc)}).catch(e=>{ordersModulePromise=null;throw e});
+     ordersModulePromise.then(run).catch(e=>toast('Orders unavailable',userFacingError(e,'Reload and try again.'),'error'));
+   }
++  function inventoryModuleAllowed(access){return permissionAllowed('inventory.keep',access)||permissionAllowed('inventory.account',access)}
+   function openInventoryReport(key){
+     const meta={'inventory-valuation':['Inventory Valuation','Quantity, cost and carrying value of each stocked item at a date, with the LIFO reserve for LIFO companies.',true],'inventory-movements':['Inventory Movement History','Every receipt, sale, return, adjustment, count variance, transfer and write-down in a period.',false],'inventory-cogs':['Cost of Goods Sold and Gross Margin','Cost of each item sold against its sales amount, by invoice and customer.',false]}[key];
+     if(!meta)return;
+@@ -3305,7 +3318,7 @@ const TeghPortal = (() => {
+     const sections=moduleSections[module];if(sections){Object.entries(sections).forEach(([group,names])=>names.forEach(name=>{const row=(menus[module]||[]).find(item=>item[0]===name);if(row)add(group,name,()=>invokeMenuAction(module,name))}));return groups}
+     (menus[module]||[]).forEach(([name,action])=>add('Options',name,action));return groups;
+   }
+-  function topNavigationModuleMark(module){return ({Dashboard:'OV',Banking:'BK',Receivables:'AR',Payables:'AP','General ledger':'GL',Payroll:'PY',Reports:'RP','Advanced accounting':'AA','My account':'ST'})[module]||String(module||'T').slice(0,2).toUpperCase()}
++  function topNavigationModuleMark(module){return ({Dashboard:'OV',Banking:'BK',Receivables:'AR',Payables:'AP',Inventory:'IN','General ledger':'GL',Payroll:'PY',Reports:'RP','Advanced accounting':'AA','My account':'ST'})[module]||String(module||'T').slice(0,2).toUpperCase()}
+   function topNavigationMenuMarkup(module,{overflow=false}={}){const groups=topNavigationGroups(module),tasks=groups.filter(group=>group.name!=='Workspace'),label=moduleDisplayName(module),settings=module==='My account';let workspace=groups.find(group=>group.name==='Workspace')?.items?.[0];if(!workspace){workspace={id:`${slug(module)}:workspace:open`};topNavigationActions.set(workspace.id,()=>moduleDashboard(module))}return `<section class="${overflow?'tegh-top-overflow-options':'tegh-top-module-menu'} ${settings?'tegh-settings-category-menu':''}" ${overflow?'data-top-overflow-options':''} role="menu" aria-label="${esc(label)} options" hidden><header class="tegh-nav-menu-head">${overflow?'<button type="button" class="tegh-nav-menu-back" role="menuitem" data-top-overflow-back aria-label="Back to all modules">←</button>':''}<span class="tegh-nav-menu-mark" aria-hidden="true">${esc(topNavigationModuleMark(module))}</span><span><small>${esc(label)}</small><b>${esc(label)}</b></span><button type="button" class="tegh-nav-open-workspace" role="menuitem" tabindex="-1" data-top-action="${esc(workspace.id)}"><span>${settings?'Settings home':'Open workspace'}</span><em aria-hidden="true">→</em></button></header>${tasks.map(group=>`<div role="group" aria-label="${esc(group.name)}"><small>${esc(group.name)}</small>${group.items.map(item=>`<button type="button" role="menuitem" tabindex="-1" data-top-action="${esc(item.id)}"><span>${esc(topMenuLabel(item.name))}</span><em aria-hidden="true">→</em></button>`).join('')}</div>`).join('')}</section>`}
+   function positionTopNavigationMenu(menu){
+     if(!menu||menu.hidden)return;
+@@ -3454,7 +3467,7 @@ const TeghPortal = (() => {
+     if(!nav._teghResizeObserver&&typeof ResizeObserver==='function'){let frame=0;nav._teghResizeObserver=new ResizeObserver(()=>{if(frame)return;frame=requestAnimationFrame(()=>{frame=0;fit()})});nav._teghResizeObserver.observe(nav)}
+   }
+   function buildTopPrimaryNavigation(app){
+-    const mode=experienceMode()==='owner'?'guided':'full',base=mode==='guided'?guidedNavigationOrder:fullNavigationOrder,order=[...base.filter(label=>label!=='My account'),'My account'],access=companyAccess(authCache),allowed=order.filter(label=>!(label==='Payroll'&&!permissionAllowed('payroll.view',access))&&!(label==='Advanced accounting'&&access?.role==='viewer')),signature=JSON.stringify([mode,allowed,String(access?.role||''),experienceModeUser(),companyId(),access?.permissions||{}]);
++    const mode=experienceMode()==='owner'?'guided':'full',base=mode==='guided'?guidedNavigationOrder:fullNavigationOrder,order=[...base.filter(label=>label!=='My account'),'My account'],access=companyAccess(authCache),allowed=order.filter(label=>!(label==='Payroll'&&!permissionAllowed('payroll.view',access))&&!(label==='Advanced accounting'&&access?.role==='viewer')&&!(label==='Inventory'&&!inventoryModuleAllowed(access))),signature=JSON.stringify([mode,allowed,String(access?.role||''),experienceModeUser(),companyId(),access?.permissions||{}]);
+     let nav=$('.tegh-top-primary',app);if(nav?.dataset.signature===signature){mountTopNavigation(nav);observeTopNavigationFit(nav,allowed);return nav}
+     if(!nav){nav=document.createElement('nav');nav.className='tegh-top-primary';nav.setAttribute('aria-label','Primary navigation');mountTopNavigation(nav)}nav.dataset.signature=signature;delete nav.dataset.overflowSignature;topNavigationActions.clear();
+     const caret='<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 6 4 4 4-4"/></svg>',moduleMarkup=module=>{return module==='Dashboard'?`<button type="button" role="menuitem" data-top-module="Dashboard" aria-current="${activeModule==='Dashboard'?'page':'false'}"><span>${esc(moduleDisplayName(module))}</span></button>`:`<div class="tegh-top-module"><button type="button" role="menuitem" data-top-module="${esc(module)}" aria-haspopup="menu" aria-expanded="false"><span>${esc(moduleDisplayName(module))}</span>${caret}</button>${topNavigationMenuMarkup(module)}</div>`};
+@@ -4643,7 +4656,7 @@ const TeghPortal = (() => {
+     const navigationAlreadyCurrent=nav.dataset.srpRenderSignature===navSignature&&order.every(label=>renderedLabels.has(label));
+     if(navigationAlreadyCurrent){installAgentCenterUtility();installSettingsUtility();installSideUtilityControls();installSidebarSearch();installSidebarNavigator(nav);decorateKeyboardShortcuts(nav);fixLabelsAndVisibility(nav);return}
+     nav.dataset.srpRenderSignature=navSignature;
+-    const aliases={'Advanced accounting':['advanced accounting','advanced'],'My account':['settings','my account'],'Dashboard':['overview','dashboard','home','book pulse']};
++    const aliases={'Inventory':['inventory','stock'],'Advanced accounting':['advanced accounting','advanced'],'My account':['settings','my account'],'Dashboard':['overview','dashboard','home','book pulse']};
+     const existing=[...nav.querySelectorAll(':scope > button')];
+     const byLabel=new Map();
+     existing.forEach(button=>{const label=navigationLabelFromButton(button)||button.dataset.srpLabel;if(label&&!byLabel.has(label))byLabel.set(label,button)});
+@@ -4702,6 +4715,12 @@ const TeghPortal = (() => {
+         const parent=ensureParent(label);nav.append(parent);
+         if(label==='Dashboard'){makeDirect(parent,()=>openGuidedBookkeeping());return}
+         if(label==='Reports'){makeDirect(parent,()=>openReportsDashboard());return}
++        if(label==='Inventory'){const access=companyAccess(authCache);if(!inventoryModuleAllowed(access)){parent.hidden=true;return}
++          // R218: Guided Inventory uses the same items as Full mode, in plain words, filtered by role.
++          const plain={'Stocked Items':['Stock Items','See what you stock, how many you have and where.'],'Stock Counts':['Count Stock','Record a stock count; differences are posted at cost.'],'Stock Transfers':['Move Stock','Move stock between locations.'],'Stock Adjustments':['Adjust Stock','Record damaged, lost or found stock.'],'Inventory Write-downs':['Write Down Stock','Reduce stock to what it can be sold for.'],'Purchase Orders':['Purchase Orders','Order from suppliers and receive the goods.'],'Sales Orders':['Sales Orders','Take customer orders and deliver the goods.'],'Inventory Settings':['Inventory Settings','Turn inventory on and choose how stock is costed.'],'Inventory Valuation':['Stock Value','What your stock is worth on a date.'],'Stock Movement History':['Stock Movements','Every receipt, sale, return and adjustment in a period.'],'Cost of Goods Sold and Gross Margin':['Cost of Sales and Margin','What the goods you sold cost and the margin you made.'],'Stock Movements Log':['Stock Ledger','The stock movement log with costs.'],'Product Activity':['Product Activity','Sales and purchases of each product.']};
++          const actions=Object.fromEntries((menus.Inventory||[]).map(([n,f])=>[n,f]));const items=[];
++          Object.entries(moduleSections.Inventory||{}).forEach(([section,names])=>{const ok=names.filter(n=>menuItemAllowed('Inventory',n,access)&&actions[n]);if(!ok.length)return;items.push({heading:section});ok.forEach(n=>items.push({label:plain[n]?.[0]||n,sourceName:n,description:plain[n]?.[1]||'',action:actions[n]}))});
++          parent.classList.remove('srp-nav-direct');addSubmenu(parent,label,items);return}
+         parent.classList.remove('srp-nav-direct');addSubmenu(parent,label,guidedItems[label]||[]);
+       });
+     }else{
+@@ -4714,6 +4733,7 @@ const TeghPortal = (() => {
+         const access=companyAccess(authCache);
+         if(label==='Payroll'&&!permissionAllowed('payroll.view',access)){parent.hidden=true;return}
+         if(label==='Advanced accounting'&&access?.role==='viewer'){parent.hidden=true;return}
++        if(label==='Inventory'&&!inventoryModuleAllowed(access)){parent.hidden=true;return}
+         const items=[];const sections=moduleSections[label]||{};
+         Object.entries(sections).forEach(([section,names])=>{const allowed=names.filter(name=>menuItemAllowed(label,name,access));if(!allowed.length)return;items.push({heading:section});allowed.forEach(name=>items.push({label:label==='My account'?settingsDisplayName(name):menuItemDisplayName(name,label),sourceName:name,group:section,actionId:menuActionId(label,name),action:()=>{window.TeghWorkflowGroups?.setPreferredGroup?.(label,section);invokeMenuAction(label,menuActionId(label,name))}}))});
+         if(!Object.keys(sections).length)(menus[label]||[]).filter(([name])=>menuItemAllowed(label,name,access)).forEach(([name])=>items.push({label:label==='My account'?settingsDisplayName(name):menuItemDisplayName(name,label),sourceName:name,actionId:menuActionId(label,name),action:()=>invokeMenuAction(label,menuActionId(label,name))}));
+@@ -6598,7 +6618,8 @@ const TeghPortal = (() => {
          if(!bulk)$$('input[name=postAs]',form).forEach(radio=>radio.onchange=()=>{const transfer=form.postAs.value==='transfer';form.dataset.r187Mode=transfer?'transfer':'account';$$('[data-r187-account-field]',form).forEach(x=>x.hidden=transfer);form.accountId.required=!transfer;const pv=$('[data-r28-post-preview]',form)?.closest('.r28-post-preview');if(pv)pv.hidden=transfer;const box=$('[data-r187-transfer]',form);box.hidden=!transfer;if(transfer){r187Transfer(form,row,host)}else{box.innerHTML='';postPreview()}});
          // R143 (DEF-11): a receipt or vendor payment recorded by hand (Record Payment) left its bank line with no way to
          // link it, inviting a second posting. Offer the recorded payment; linking reuses its GL entry and posts nothing new.
@@ -12,9 +216,41 @@ index 99ab792..f02320a 100644
            const box=document.createElement('section');box.className='r143-recorded-payment';box.setAttribute('data-r143-recorded-payment','');box.innerHTML=`<b>Already recorded?</b><p>${found.length===1?'This bank line matches a payment you recorded':'These recorded payments match this bank line'}. Linking uses the existing entry, so nothing is posted twice.</p>${found.map(x=>`<div class="r143-recorded-row"><span>${esc(x.partyName||'')}${x.documentNumber?` · ${esc(x.documentNumber)}`:''} · ${money(x.amountCents,x.currency||currency)} · ${bankWorkflowDate(x.date)}${x.reference?` · ${esc(x.reference)}`:''}</span><button type="button" class="srp-btn" data-r143-link-payment="${esc(x.id)}">Link to this payment</button></div>`).join('')}`;form.before(box);
            $$('[data-r143-link-payment]',box).forEach(button=>button.onclick=async()=>{if(busy||!scopeValid())return;if(!confirm('Link this bank line to the recorded payment? The payment\'s existing GL entry is used; nothing new is posted.'))return;busy=true;button.disabled=true;try{await api('bank-transactions/post',{method:'POST',json:{decisions:[{id:row.id,paymentId:button.dataset.r143LinkPayment}]}});toast('Bank line linked','The bank line now points to the recorded payment. Nothing was posted twice.','success');selectedBankIds.clear();invalidateWorkspaceState('banking-workspace');busy=false;await load()}catch(error){busy=false;button.disabled=false;toast('Not linked',userFacingError(error),'error')}})}).catch(()=>{})}
          // R144: what this company did with similar bank lines before, with a confidence and the reason. Filling the
-@@ -9780,6 +9781,7 @@ const TeghPortal = (() => {
+@@ -7293,7 +7314,9 @@ const TeghPortal = (() => {
+     };render();
+   },{module:returnModule,back:()=>moduleDashboard(returnModule),route:'products'})}
+ 
+-  function openInventoryReport(){
++  // R218: renamed; it had the same name as openInventoryReport(key) above and silently replaced it, so the
++  // Inventory Valuation, Movement History and COGS reports opened Product Activity instead.
++  function openProductActivityReport(){
+     showPage('report-inventory','Product Activity','Sales and purchase invoice activity for each product. Not stock on hand or inventory value.',async body=>{
+       const [result,w]=await Promise.all([api('portal/products'),workspace()]),currency=w.organization?.currency||baseCur(),products=(result.items||[]).filter(item=>item.kind==='product');
+       const rows=products.map(item=>[item.code||'—',item.name,item.description||'',money(item.unitPriceCents||0,currency),(Number(item.salesQuantityMilli||0)/1000).toLocaleString('en-CA',{maximumFractionDigits:3}),String(item.salesLineCount||0),money(item.salesValueCents||0,currency),(Number(item.purchaseQuantityMilli||0)/1000).toLocaleString('en-CA',{maximumFractionDigits:3}),String(item.vendorInvoiceCount||0),money(item.purchaseValueCents||0,currency),item.incomeAccount||'—',item.taxable?'Taxable':'Non-taxable',item.active?'Active':'Archived']);
+@@ -8582,7 +8605,7 @@ const TeghPortal = (() => {
+       return items;
+     }
+     add('Dashboard','Navigation',()=>openDashboard(),'Overview and financial position');
+-    ['Banking','Receivables','Payables','General ledger','Payroll','Reports','Advanced accounting','My account'].forEach(module=>add(moduleDisplayName(module),'Module',()=>moduleDashboard(module),moduleInfo[module]?.desc||''));
++    ['Banking','Receivables','Payables','Inventory','General ledger','Payroll','Reports','Advanced accounting','My account'].forEach(module=>add(moduleDisplayName(module),'Module',()=>moduleDashboard(module),moduleInfo[module]?.desc||''));
+     Object.entries(menus).forEach(([module,rows])=>rows.forEach(([name,action])=>{if(menuItemAllowed(module,name))add(titleCasePhrase(name),moduleDisplayName(module),action,moduleItemDescription(name))}));
+     return items;
+   }
+@@ -9645,7 +9668,7 @@ const TeghPortal = (() => {
+         'expense-register':()=>openExpenseVouchers(),'expense-vouchers':()=>openExpenseVouchers(),'report-invoice-register':()=>openInvoices({returnModule:'Reports',route:'report-invoice-register'}),'report-document-register':()=>openTradeDocuments(),'report-bill-register':()=>openBills('','',{returnModule:'Reports',route:'report-bill-register'}),'bank-review':()=>openBankReconciliation('','','','post'),'bank-transactions':()=>openImportedTransactions(),'financial-accounts':()=>openFinancialAccounts(),'bank-reconciliation':()=>openBankReconciliation(),'bank-reconciliation-complete':()=>openBankReconciliationCompletion(),'bank-imports':()=>openCurrentStatementImporter(),'bank-transfers':()=>openBankTransfers(),'gl-journal-entry':()=>openManualJournals(),
+         'opening-balances':()=>openOpeningBalances(),'data-import':()=>openDataImport(),'day-book':()=>openDayBook(),'trial-balance-general-ledger':()=>openPeriodTrialBalance('general-ledger','General ledger'),'trial-balance-receivables':()=>openPeriodTrialBalance('receivables','Receivables'),'trial-balance-payables':()=>openPeriodTrialBalance('payables','Payables'),
+         'payroll-quick-calculator':()=>openPayrollQuickCalculator(),'payroll-employees':()=>openPayrollManager('employees'),'payroll-runs':()=>openPayrollManager('runs'),'payroll-run-edit':()=>openPayrollManager('runs'),'payroll-history':()=>openPayrollHistory(),'payroll-verification':()=>openPayrollVerification(),'payroll-remittance':()=>openPayrollRemittance(),
+-        'bookkeeping-workspace':()=>openBookkeepingWorkspace(),'guided-bookkeeping':()=>openGuidedBookkeeping(),'guided-review':()=>openGuidedTransactionQueue(),'guided-month-end':()=>openGuidedMonthEnd(),'guided-statements':()=>openGuidedStatements(),'guided-financial-statements':()=>openGuidedFinancialStatements(),'agent-center':()=>openAgentCenter(),'payroll-tax-center':()=>openPayrollTaxCenter(),'document-intake':()=>openDocumentIntake(),'collection-drafts':()=>openCollectionDrafts(),'month-end-close':()=>openMonthEndClose(),'native-agent-settings':()=>openNativeAgentSettings(),'reports-centre':()=>openReportsDashboard(),'financial-analyst':()=>openFinancialAnalyst(),'financial-trial-balance':()=>openPeriodTrialBalance('general-ledger','Reports'),'cash-flow':()=>openCashFlow(),'cash-forecast':()=>openFlexibleCashForecast(),'report-gl-account-ledger':()=>openGlAccountLedger('','Reports'),'report-inventory':()=>openInventoryReport(),'account-access':()=>openAccount(),'bookkeeping-mode-settings':()=>openBookkeepingModeSettings(),'requested-downloads':()=>openRequestedDownloads(),'workspace-preferences':()=>openWorkspacePreferences(),'tegh-preferences':()=>openTeghPreferences(),'tegh-connections':()=>openTeghConnections(),'tegh-ai-licences':()=>openTeghAiLicences(),'tegh-learned-rules':()=>openTeghLearnedRules(),'tegh-improvement-lab':()=>openTeghImprovementLab(),'sales-purchase-defaults':()=>openSalesPurchaseDefaults(),'company-setup':()=>openCompanySetup(),'insights':()=>openInsights(),'company-details':()=>openCompanyDetails(),'india-masters':()=>openIndiaMasters(),'gst-summary':()=>openGstSummary(),'gst-returns':()=>openGstReturns(),'india-payroll':()=>openIndiaPayroll(),'india-tds':()=>openIndiaTds(),'india-home':()=>openIndiaHome(),'india-help':()=>openIndiaHelp(),'sales-tax-rates':()=>openSalesTaxRates(),'tax-codes':()=>openTaxCodes(),'invoice-templates':()=>openInvoiceTemplates(),'company-create':()=>openCreateCompany(),'company-delete':()=>openAccount(),backup:()=>openBackup(),users:()=>openUsers(),rates:()=>openRates(),currencies:()=>openCurrencies(),'period-locking':()=>openPeriodLocks(),support:()=>openSupport(),faq:()=>openFaq(),'tutorial-hub':()=>openTutorialHub(),'audit-history':()=>openAuditHistory(),
++        'bookkeeping-workspace':()=>openBookkeepingWorkspace(),'guided-bookkeeping':()=>openGuidedBookkeeping(),'guided-review':()=>openGuidedTransactionQueue(),'guided-month-end':()=>openGuidedMonthEnd(),'guided-statements':()=>openGuidedStatements(),'guided-financial-statements':()=>openGuidedFinancialStatements(),'agent-center':()=>openAgentCenter(),'payroll-tax-center':()=>openPayrollTaxCenter(),'document-intake':()=>openDocumentIntake(),'collection-drafts':()=>openCollectionDrafts(),'month-end-close':()=>openMonthEndClose(),'native-agent-settings':()=>openNativeAgentSettings(),'reports-centre':()=>openReportsDashboard(),'financial-analyst':()=>openFinancialAnalyst(),'financial-trial-balance':()=>openPeriodTrialBalance('general-ledger','Reports'),'cash-flow':()=>openCashFlow(),'cash-forecast':()=>openFlexibleCashForecast(),'report-gl-account-ledger':()=>openGlAccountLedger('','Reports'),'report-inventory':()=>openProductActivityReport(),'account-access':()=>openAccount(),'bookkeeping-mode-settings':()=>openBookkeepingModeSettings(),'requested-downloads':()=>openRequestedDownloads(),'workspace-preferences':()=>openWorkspacePreferences(),'tegh-preferences':()=>openTeghPreferences(),'tegh-connections':()=>openTeghConnections(),'tegh-ai-licences':()=>openTeghAiLicences(),'tegh-learned-rules':()=>openTeghLearnedRules(),'tegh-improvement-lab':()=>openTeghImprovementLab(),'sales-purchase-defaults':()=>openSalesPurchaseDefaults(),'company-setup':()=>openCompanySetup(),'insights':()=>openInsights(),'company-details':()=>openCompanyDetails(),'india-masters':()=>openIndiaMasters(),'gst-summary':()=>openGstSummary(),'gst-returns':()=>openGstReturns(),'india-payroll':()=>openIndiaPayroll(),'india-tds':()=>openIndiaTds(),'india-home':()=>openIndiaHome(),'india-help':()=>openIndiaHelp(),'sales-tax-rates':()=>openSalesTaxRates(),'tax-codes':()=>openTaxCodes(),'invoice-templates':()=>openInvoiceTemplates(),'company-create':()=>openCreateCompany(),'company-delete':()=>openAccount(),backup:()=>openBackup(),users:()=>openUsers(),rates:()=>openRates(),currencies:()=>openCurrencies(),'period-locking':()=>openPeriodLocks(),support:()=>openSupport(),faq:()=>openFaq(),'tutorial-hub':()=>openTutorialHub(),'audit-history':()=>openAuditHistory(),
+         'advanced-budgets':()=>openAdvancedWorkspace('budgets'),'advanced-assets':()=>openAdvancedWorkspace('assets'),'advanced-analytics':()=>openAdvancedWorkspace('analytics'),'advanced-collections':()=>openAdvancedWorkspace('collections'),'recurring-transactions':()=>openAdvancedWorkspace('recurring','My account','','Recurring Transactions'),
+         'release-administration':()=>openReleaseAdministration(),'site-release-settings':()=>openSiteReleaseSettings(),'client-dashboard-demo':()=>openClientDashboardDemo(),'platform-administration':()=>openPlatformAdmin(),'qa-guardian':()=>openQaGuardian(),'system-incidents':()=>openSystemIncidents(),'modules-access':()=>openModulesAccess(),'platform-feature-control':()=>openPlatformFeatureControl()
+       };
+@@ -9778,8 +9801,9 @@ const TeghPortal = (() => {
+     openJournalEntry,openInterbankJournal,openReportsDashboard,openBankReconciliationCompletion,openBankReconciliationReport,openDocumentEditor,openDocumentView,openGifiReport,openDayBook,openIndiaMasters,openGstSummary,openGstReturns,openIndiaPayroll,openIndiaGstSetup,openIndiaTaxSetup,openIndiaPayrollSetup,openIndiaTds,openIndiaHome,openIndiaHelp,openCompanyDetails,openCompanySetup,openCustomers,
+     openGuidedStatements,openGuidedMapping,openConnectAccountant,
      openTradeDocuments, // R213
-     openInventory,openInventoryReport, // R214
+-    openInventory,openInventoryReport, // R214
++    openInventory,openInventoryReport,openProductActivityReport, // R214 (R218: Product Activity has its own name)
      openOrders, // R216
 +    toast, // R218: visible messages for add-on modules
      quickActions:quickActionService
