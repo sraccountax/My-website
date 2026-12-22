@@ -238,3 +238,4 @@ New in the limits tier, run every round:
 - **Before the fixes (R218):** MR-07, MR-08 and MR-09 all failed (Canadian names in a UK chart; ON/corporation for US and India; ¥9.99 accepted).
 - **After deploying the R219 API files:** MR-01..MR-09 9/9 pass. Setups uk-ltd-gbp, ca-np-ab, ae-sole-aed and ca-part-bc-cash pass every check, SU-06 chart wording included. India llp TN and private_limited MH pass VIN-01..07, with 6 payroll runs each (the ptState fix works). The India pack flag is restored to off.
 - **R219 package built:** cache token `5990-r219-limits`, 504 manifest entries, 18 files changed. The full gate is running.
+- **R219 full gate (21:34):** PASS 1,355, INFO 13, FAIL 5. The 5 failures are the same known pre-existing ones as R216–R218 (r145:DI-SCAN, r166:DD-01, r172:RT-04, r183:BT-05, r200:UI-01). Package SHA-256 bf1a5a0efcf7b20c7790545be167f6eabcfd13a35cbd4e97d231435b7119f5bb. Delivered.
