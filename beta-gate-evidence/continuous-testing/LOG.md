@@ -130,3 +130,10 @@ Plan: a random-user tester (`tools/monkey.mjs`) runs every 6 hours for 7 days (2
   - The 5 failures are the same as R216 and R217 (DI-SCAN, DD-01, RT-04, BT-05, r200 UI-01), so none are new.
   - FILE-MANIFEST 503/503 OK.
 - **Package:** Tegh-5_9_9-Build-5990-Schema-46-R218-Continuous-Testing.zip, SHA-256 174371de…8b99, in downloads/.
+
+## Round 5 — 22 Dec, 12:01 UTC (on the R218 package)
+
+- Services were down after a container restart and were restarted.
+- **Random tester:** 1,612 steps over 6 configs, no findings.
+- **Regressions:** MR-01..04 pass.
+- **Personas:** 53/23/19/8/8, all pass.
