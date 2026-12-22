@@ -126,3 +126,7 @@ Plan: a random-user tester (`tools/monkey.mjs`) runs every 6 hours for 7 days (2
   - R218-CHANGES.md;
   - 504 files.
 - Full gate started.
+- **Full gate r218:** 1,355 pass, 13 info, 5 fail.
+  - The 5 failures are the same as R216 and R217 (DI-SCAN, DD-01, RT-04, BT-05, r200 UI-01), so none are new.
+  - FILE-MANIFEST 503/503 OK.
+- **Package:** Tegh-5_9_9-Build-5990-Schema-46-R218-Continuous-Testing.zip, SHA-256 174371de…8b99, in downloads/.

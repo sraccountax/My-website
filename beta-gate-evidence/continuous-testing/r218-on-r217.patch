@@ -1,3 +1,102 @@
+diff --git a/.htaccess b/.htaccess
+index 4765b29..ecbd133 100644
+--- a/.htaccess
++++ b/.htaccess
+@@ -40,7 +40,7 @@ ErrorDocument 404 /404.html
+   # every release changes the token (here, in app.html, tegh-gate-v5990.js and tegh-preflight-v5990.js). Browsers
+   # keep such files instead of re-checking each one on every page load (see the Cache-Control rule below). Files
+   # requested with an older, fixed token keep the previous behaviour.
+-  RewriteCond %{QUERY_STRING} (^|&)v=5990-r217-audit(&|$)
++  RewriteCond %{QUERY_STRING} (^|&)v=5990-r218-continuous(&|$)
+   RewriteRule ^assets/ - [E=TEGH_RELEASE_ASSET:1]
+ 
+   # Existing files/directories are served normally. Unknown paths fall through to a real 404.
+diff --git a/app.html b/app.html
+index bd02bad..85c9d57 100644
+--- a/app.html
++++ b/app.html
+@@ -16,7 +16,7 @@
+ 
+ <!-- R139: no third-party analytics or session recording in the signed-in app (accounting data stays in Tegh). -->
+ 
+-<script src="/assets/tegh-preflight-v5990.js?v=5990-r217-audit"></script>
++<script src="/assets/tegh-preflight-v5990.js?v=5990-r218-continuous"></script>
+ 
+ 
+ 
+@@ -37,9 +37,9 @@
+ 
+ 
+ 
+-<script defer="" src="/assets/tegh-motion-v5700.js?v=5990-r217-audit"></script>
+-<script defer="" src="/assets/tegh-experience-v5700.js?v=5990-r217-audit"></script>
+-<script defer="" src="/assets/tegh-gate-v5990.js?v=5990-r217-audit"></script>
++<script defer="" src="/assets/tegh-motion-v5700.js?v=5990-r218-continuous"></script>
++<script defer="" src="/assets/tegh-experience-v5700.js?v=5990-r218-continuous"></script>
++<script defer="" src="/assets/tegh-gate-v5990.js?v=5990-r218-continuous"></script>
+ <meta content="5.9.9 / Build 5990" name="tegh-release"/><style>[data-registration-cta][hidden]{display:none!important}
+ .sr-mfa-key{display:block;font:700 20px/1.4 Consolas,Menlo,monospace;letter-spacing:3px;word-break:break-all;padding:10px 12px;margin:8px 0;border-radius:8px;background:rgba(0,0,0,.06)}
+ @media (prefers-color-scheme:dark){.sr-mfa-key{background:rgba(255,255,255,.08)}}
+@@ -55,26 +55,26 @@
+ 
+ 
+ 
+-<link rel="stylesheet" href="/assets/tegh-foundation-r22.css?v=5990-r217-audit">
+-<link rel="stylesheet" href="/assets/tegh-activity-r22.css?v=5990-r217-audit">
+-<link rel="stylesheet" href="/assets/tegh-registers-r23.css?v=5990-r217-audit">
+-<link rel="stylesheet" href="/assets/tegh-navigation-r24.css?v=5990-r217-audit">
+-<link rel="stylesheet" href="/assets/tegh-audit-r25.css?v=5990-r217-audit">
+-<link rel="stylesheet" href="/assets/tegh-r26.css?v=5990-r217-audit">
+-<link rel="stylesheet" href="/assets/tegh-r27.css?v=5990-r217-audit">
+-<link rel="stylesheet" href="/assets/tegh-reference-r29.css?v=5990-r217-audit">
+-<link rel="stylesheet" href="/assets/tegh-mobile-r30.css?v=5990-r217-audit">
+-<link rel="stylesheet" href="/assets/tegh-polish-r32.css?v=5990-r217-audit">
+-<link rel="stylesheet" href="/assets/tegh-r119.css?v=5990-r217-audit">
+-<link rel="stylesheet" href="/assets/tegh-r120.css?v=5990-r217-audit">
+-<link rel="stylesheet" href="/assets/tegh-r157.css?v=5990-r217-audit">
+-<link rel="stylesheet" href="/assets/tegh-invoice-intel-r170.css?v=5990-r217-audit">
+-<link rel="stylesheet" href="/assets/tegh-feed-r171.css?v=5990-r217-audit">
+-<link rel="stylesheet" href="/assets/tegh-dashboard-r177.css?v=5990-r217-audit">
+-<link rel="stylesheet" href="/assets/tegh-r182.css?v=5990-r217-audit">
+-<link rel="stylesheet" href="/assets/tegh-signin-r173.css?v=5990-r217-audit">
+-<link rel="stylesheet" href="/assets/tegh-dark-r193.css?v=5990-r217-audit">
+-<link rel="stylesheet" media="screen" href="/assets/tegh-theme-r203.css?v=5990-r217-audit">
++<link rel="stylesheet" href="/assets/tegh-foundation-r22.css?v=5990-r218-continuous">
++<link rel="stylesheet" href="/assets/tegh-activity-r22.css?v=5990-r218-continuous">
++<link rel="stylesheet" href="/assets/tegh-registers-r23.css?v=5990-r218-continuous">
++<link rel="stylesheet" href="/assets/tegh-navigation-r24.css?v=5990-r218-continuous">
++<link rel="stylesheet" href="/assets/tegh-audit-r25.css?v=5990-r218-continuous">
++<link rel="stylesheet" href="/assets/tegh-r26.css?v=5990-r218-continuous">
++<link rel="stylesheet" href="/assets/tegh-r27.css?v=5990-r218-continuous">
++<link rel="stylesheet" href="/assets/tegh-reference-r29.css?v=5990-r218-continuous">
++<link rel="stylesheet" href="/assets/tegh-mobile-r30.css?v=5990-r218-continuous">
++<link rel="stylesheet" href="/assets/tegh-polish-r32.css?v=5990-r218-continuous">
++<link rel="stylesheet" href="/assets/tegh-r119.css?v=5990-r218-continuous">
++<link rel="stylesheet" href="/assets/tegh-r120.css?v=5990-r218-continuous">
++<link rel="stylesheet" href="/assets/tegh-r157.css?v=5990-r218-continuous">
++<link rel="stylesheet" href="/assets/tegh-invoice-intel-r170.css?v=5990-r218-continuous">
++<link rel="stylesheet" href="/assets/tegh-feed-r171.css?v=5990-r218-continuous">
++<link rel="stylesheet" href="/assets/tegh-dashboard-r177.css?v=5990-r218-continuous">
++<link rel="stylesheet" href="/assets/tegh-r182.css?v=5990-r218-continuous">
++<link rel="stylesheet" href="/assets/tegh-signin-r173.css?v=5990-r218-continuous">
++<link rel="stylesheet" href="/assets/tegh-dark-r193.css?v=5990-r218-continuous">
++<link rel="stylesheet" media="screen" href="/assets/tegh-theme-r203.css?v=5990-r218-continuous">
+ </head>
+ <body>
+ <section aria-label="Opening Your Workspace" aria-live="polite" class="sr-session-loader" id="sr-session-loader">
+diff --git a/assets/tegh-gate-v5990.js b/assets/tegh-gate-v5990.js
+index 07b682c..4b40057 100644
+--- a/assets/tegh-gate-v5990.js
++++ b/assets/tegh-gate-v5990.js
+@@ -3,7 +3,7 @@
+ 
+   const VERSION = '5.9.9';
+   const BUILD = '5990';
+-  const ASSET_REVISION = '5990-r217-audit';
++  const ASSET_REVISION = '5990-r218-continuous';
+   const AUTH_CACHE_MS = 60000;
+   const POST_COMMIT_SESSION_GRACE_MS = 45000;
+   const RECOVERY_MARKER_KEY = 'tegh-session-recovery-v5990';
 diff --git a/assets/tegh-inventory-r214.js b/assets/tegh-inventory-r214.js
 index e25565c..4a5a33a 100644
 --- a/assets/tegh-inventory-r214.js
@@ -12,7 +111,7 @@ index e25565c..4a5a33a 100644
    window.TeghInventory={open};
  })();
 diff --git a/assets/tegh-portal-v5990.js b/assets/tegh-portal-v5990.js
-index 99ab792..f77bdc6 100644
+index 99ab792..0082503 100644
 --- a/assets/tegh-portal-v5990.js
 +++ b/assets/tegh-portal-v5990.js
 @@ -1173,8 +1173,13 @@ const TeghPortal = (() => {
@@ -150,8 +249,21 @@ index 99ab792..f77bdc6 100644
      {group:'General Ledger and Audit',name:'Day Book',desc:'Chronological source vouchers and their posted GL lines.',action:()=>openDayBook('posted',{returnModule:'Reports'})},
      {group:'General Ledger and Audit',name:'Audit History',desc:'Accounting changes, posting, voiding, reconciliation, user access and integrity checks.',action:()=>openAuditHistory('Reports')},
      {group:'Receivables',name:'Receivable Ageing',desc:'Open invoices grouped by overdue period.',action:()=>openAgeing('receivable','Reports')},
-@@ -3141,6 +3153,7 @@ const TeghPortal = (() => {
-     if(!ordersModulePromise)ordersModulePromise=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='/assets/tegh-orders-r216.js?v=5990-r217-audit';sc.async=true;sc.onload=()=>window.TeghOrders?resolve():reject(new Error('Orders did not initialize.'));sc.onerror=()=>reject(new Error('Orders could not be loaded.'));document.head.append(sc)}).catch(e=>{ordersModulePromise=null;throw e});
+@@ -3130,7 +3142,7 @@ const TeghPortal = (() => {
+   function openInventory(tab='items'){
+     const run=()=>window.TeghInventory.open({...nativeAPARAdapter(),setPageReportOutput},tab);
+     if(window.TeghInventory)return run();
+-    if(!inventoryModulePromise)inventoryModulePromise=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='/assets/tegh-inventory-r214.js?v=5990-r217-audit';sc.async=true;sc.onload=()=>window.TeghInventory?resolve():reject(new Error('Inventory did not initialize.'));sc.onerror=()=>reject(new Error('Inventory could not be loaded.'));document.head.append(sc)}).catch(e=>{inventoryModulePromise=null;throw e});
++    if(!inventoryModulePromise)inventoryModulePromise=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='/assets/tegh-inventory-r214.js?v=5990-r218-continuous';sc.async=true;sc.onload=()=>window.TeghInventory?resolve():reject(new Error('Inventory did not initialize.'));sc.onerror=()=>reject(new Error('Inventory could not be loaded.'));document.head.append(sc)}).catch(e=>{inventoryModulePromise=null;throw e});
+     inventoryModulePromise.then(run).catch(e=>toast('Inventory unavailable',userFacingError(e,'Reload and try again.'),'error'));
+   }
+   // R216: sales and purchase orders (loaded on demand).
+@@ -3138,9 +3150,10 @@ const TeghPortal = (() => {
+   function openOrders(kind='sales',id=''){
+     const run=()=>window.TeghOrders.open({...nativeAPARAdapter()},kind,id);
+     if(window.TeghOrders)return run();
+-    if(!ordersModulePromise)ordersModulePromise=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='/assets/tegh-orders-r216.js?v=5990-r217-audit';sc.async=true;sc.onload=()=>window.TeghOrders?resolve():reject(new Error('Orders did not initialize.'));sc.onerror=()=>reject(new Error('Orders could not be loaded.'));document.head.append(sc)}).catch(e=>{ordersModulePromise=null;throw e});
++    if(!ordersModulePromise)ordersModulePromise=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='/assets/tegh-orders-r216.js?v=5990-r218-continuous';sc.async=true;sc.onload=()=>window.TeghOrders?resolve():reject(new Error('Orders did not initialize.'));sc.onerror=()=>reject(new Error('Orders could not be loaded.'));document.head.append(sc)}).catch(e=>{ordersModulePromise=null;throw e});
      ordersModulePromise.then(run).catch(e=>toast('Orders unavailable',userFacingError(e,'Reload and try again.'),'error'));
    }
 +  function inventoryModuleAllowed(access){return permissionAllowed('inventory.keep',access)||permissionAllowed('inventory.account',access)}
@@ -256,6 +368,19 @@ index 99ab792..f77bdc6 100644
      quickActions:quickActionService
    };
  })();
+diff --git a/assets/tegh-preflight-v5990.js b/assets/tegh-preflight-v5990.js
+index e71be4b..9947d05 100644
+--- a/assets/tegh-preflight-v5990.js
++++ b/assets/tegh-preflight-v5990.js
+@@ -44,7 +44,7 @@
+     // R141: invitation and password-reset tokens arrive after '#'.
+     new URLSearchParams((location.hash || '').replace(/^#/, '')).forEach((value, key) => { if (['accountSetup','passwordReset'].includes(key) && !params.has(key)) params.set(key, value); });
+     const version = '5990';
+-    const assetRevision = '5990-r217-audit';
++    const assetRevision = '5990-r218-continuous';
+     const signedOut = params.get('signed-out') === '1';
+     if (signedOut) {
+       document.documentElement.dataset.signedOut = '1';
 diff --git a/assets/tegh-professional-output-v5990.js b/assets/tegh-professional-output-v5990.js
 index 306e84a..e118a16 100644
 --- a/assets/tegh-professional-output-v5990.js
