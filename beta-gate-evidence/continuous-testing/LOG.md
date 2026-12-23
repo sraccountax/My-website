@@ -285,3 +285,22 @@ The user asked for every gap to be covered in every round. Added to `limits/run.
   - Fix (R220 work copy, deployed to the test server): the levy and payroll-rate seeding runs only for Canadian and India-pack companies, in both the new-company and the full-install paths.
   - Regression: MR-11 failed on R219 (500) and passes now: AU NSW and VIC are created with no levy rows and payroll is refused, while ON still gets the EHT levy.
 - **Not possible as tests:** payroll for the US, UK, EU, Australia and other countries. The app offers Canadian payroll (outside Quebec) and India payroll only, and refuses the rest by design; SU-07 checks that refusal. Supporting payroll in other countries would be a new feature.
+
+## R220: one payroll for every country (23 Dec, 05:00–05:20 UTC; deployed to the test server only)
+
+User request: payroll everywhere is earnings → gross pay, deductions → net pay, and employer contributions that don't change net pay. Pay structures can be repeated, the user picks the pay period, and one pay run posts for every employee together. The same structure applies in Canada and India too, so it is one design to maintain.
+
+- **API** (`api/world_payroll_r220.php`, route `world-payroll/`). Tables `world_pay_components`, `world_pay_employees` (structure_json) and `world_pay_runs` (lines_json) are created on first use, belong to a company and are included in backup and restore.
+  - **Components:** earnings with an expense account; deductions with a liability account; employer contributions with both an expense and a liability account.
+  - **Employees:** each has a pay structure of component amounts per pay period.
+  - **Pay runs:** a run starts from the pay structures or repeats the last run, is edited as a draft, then posts one balanced journal for all employees. Paying it clears net pay from a bank account. A posted or paid run can be reversed; a draft can be deleted.
+  - **Refused:** deductions above gross, posting twice, editing a posted run, another company's run, read-only users, and closed periods (through `add_journal_entry`).
+  - **Default accounts** are found by code, then by name, so Canadian, India and worldwide charts all work.
+- **Screens** (`openWorldPayroll`): Pay runs (with payslips and printing), Employees and pay, Pay components, and Register (year-to-date by employee).
+  - The Payroll menu is the same for every country: Payroll Set-up, Salary Structures, Pay Runs and Payroll Registers.
+  - The old Canadian screens (CRA calculation, verification, remittance) and India screens are no longer in the menu. Earlier pay runs from them are kept and can still be viewed and reversed through links on the Pay runs page; nothing was deleted or changed.
+  - The Canadian "Payroll Support Tool" notice is replaced by a neutral note: the user enters the amounts, including statutory deductions.
+- **Tests, now in every round:**
+  - `coverage/payroll.mjs`: Canada, UK, UAE, Germany and the round's India company. Seven components and five employees each; an August run with one change; post; pay; September repeating the last run; reversal. The GL change in each account equals figures summed here, plus refusals, isolation, read-only role, closed period, and backup → restore. First run: 39/39.
+  - `coverage/payroll-ui.mjs`: the screens used like a person, in 2 of 6 country and screen-size combinations per round. First runs: UK 1440 5/5, Canada 1440 5/5, India 390 5/5.
+- **Still to do before packaging:** update the gate suites that check the old Canadian payroll menu or wording (intended change), then build R220 and run the full gate.

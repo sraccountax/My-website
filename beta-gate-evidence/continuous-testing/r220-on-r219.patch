@@ -1,3 +1,44 @@
+diff --git a/api/backup.php b/api/backup.php
+index 34139c7..53d1efc 100644
+--- a/api/backup.php
++++ b/api/backup.php
+@@ -149,6 +149,8 @@ function backup_record_queries(): array
+     // IN-1/IN-2: India edition masters (first-use tables; absent on Canadian-only installations).
+     foreach(['companyIndiaProfile'=>['company_india_profile','company_id'],'indiaEntityProfiles'=>['india_entity_profiles','entity_type,entity_id,effective_from,id'],'indiaMasterRecords'=>['india_master_records','record_type,effective_from,id'],'indiaGstCodes'=>['india_gst_codes','created_at,tax_code_id'],'indiaDocumentGst'=>['india_document_gst','document_type,document_id'],'indiaGstReturns'=>['india_gst_returns','period,return_type'],'indiaGstr2bImports'=>['india_gstr2b_imports','created_at,id'],'indiaGstr2bLines'=>['india_gstr2b_lines','import_id,id'],'indiaSalaryStructures'=>['india_salary_structures','employee_id,effective_from'],'indiaPayRuns'=>['india_pay_runs','period,created_at,id'],'indiaPayRunLines'=>['india_pay_run_lines','run_id,id'],'indiaTdsEntries'=>['india_tds_entries','created_at,id'],'indiaPartyAddresses'=>['india_party_addresses','entity_type,entity_id']] as $key=>[$table,$order])
+         if(schema_table_exists($table))$queries[$key]='SELECT * FROM '.$table.' WHERE company_id = ? ORDER BY '.$order;
++    // R220: one payroll for every country.
++    foreach(['worldPayComponents'=>'world_pay_components','worldPayEmployees'=>'world_pay_employees','worldPayRuns'=>'world_pay_runs'] as $key=>$table)if(schema_table_exists($table))$queries[$key]='SELECT * FROM '.$table.' WHERE company_id = ? ORDER BY created_at,id';
+     if(schema_table_exists('accounting_notes'))$queries['accountingNotes']='SELECT * FROM accounting_notes WHERE company_id = ? ORDER BY created_at,id';
+     if(schema_table_exists('accounting_note_settlements'))$queries['accountingNoteSettlements']='SELECT * FROM accounting_note_settlements WHERE company_id = ? ORDER BY settlement_date,id';
+     if(schema_table_exists('company_invoice_tax_presets'))$queries['companyInvoiceTaxPresets']='SELECT * FROM company_invoice_tax_presets WHERE company_id = ? ORDER BY province,effective_from,id';
+@@ -304,6 +306,7 @@ function backup_restore_map(): array
+     foreach(['indiaGstCodes'=>'india_gst_codes','indiaDocumentGst'=>'india_document_gst'] as $key=>$table)if(schema_table_exists($table))$map[$key]=$table;
+     // IN-4 to IN-6: return periods, GSTR-2B imports (lines after their import), salary structures, pay runs (lines after their run), TDS/TCS entries.
+     foreach(['indiaGstReturns'=>'india_gst_returns','indiaGstr2bImports'=>'india_gstr2b_imports','indiaGstr2bLines'=>'india_gstr2b_lines','indiaSalaryStructures'=>'india_salary_structures','indiaPayRuns'=>'india_pay_runs','indiaPayRunLines'=>'india_pay_run_lines','indiaTdsEntries'=>'india_tds_entries','indiaPartyAddresses'=>'india_party_addresses'] as $key=>$table)if(schema_table_exists($table))$map[$key]=$table;
++    foreach(['worldPayComponents'=>'world_pay_components','worldPayEmployees'=>'world_pay_employees','worldPayRuns'=>'world_pay_runs'] as $key=>$table)if(schema_table_exists($table))$map[$key]=$table; // R220
+     if(schema_table_exists('document_tax_lines'))$map['documentTaxLines']='document_tax_lines';
+     if(schema_table_exists('invoice_revisions'))$map['invoiceRevisions']='invoice_revisions';
+     if(schema_table_exists('report_builder_reports'))$map['reportBuilderReports']='report_builder_reports';
+@@ -504,6 +507,7 @@ function backup_verify_archive(ZipArchive $zip): array
+     if(array_intersect(['companyIndiaProfile','indiaEntityProfiles','indiaMasterRecords'],array_keys($payload['records']))){require_once __DIR__.'/india_masters_in2.php';in2_schema_ready();}
+     if(array_intersect(['indiaGstCodes','indiaDocumentGst'],array_keys($payload['records']))){require_once __DIR__.'/india_gst_in3.php';in3_schema_ready();}
+     if(array_intersect(['indiaGstReturns','indiaGstr2bImports','indiaGstr2bLines'],array_keys($payload['records']))){require_once __DIR__.'/india_gst_in3.php';require_once __DIR__.'/india_gst_returns_in4.php';in4_schema_ready();}
++    if(array_intersect(['worldPayComponents','worldPayEmployees','worldPayRuns'],array_keys($payload['records']))){require_once __DIR__.'/world_payroll_r220.php';tegh_wp_schema_ready();}
+     if(array_intersect(['indiaSalaryStructures','indiaPayRuns','indiaPayRunLines'],array_keys($payload['records']))){require_once __DIR__.'/india_payroll_in5.php';in5_schema_ready();}
+     if(array_intersect(['indiaTdsEntries'],array_keys($payload['records']))){require_once __DIR__.'/india_tds_in6.php';in6_schema_ready();}
+     if(array_intersect(['indiaPartyAddresses'],array_keys($payload['records']))&&function_exists('tegh_india_party_schema_ready'))tegh_india_party_schema_ready();
+diff --git a/api/index.php b/api/index.php
+index 7028ada..a30f0d0 100644
+--- a/api/index.php
++++ b/api/index.php
+@@ -300,6 +300,7 @@ require_once __DIR__ . '/report_comparison_r20.php';
+     if ($route === 'india/company') { $u = require_user(); $c = require_company($u); if (!function_exists('tegh_company_edition') || tegh_company_edition($c) !== 'IN') fail('Not found.', 404, 'india_only'); if (request_method() === 'GET') json_response(tegh_india_company_details($c)); require_method('POST'); require_csrf(); json_response(tegh_india_company_update($u, $c, request_json())); } // IN-7a
+     if (str_starts_with($route, 'india/gst/')) handle_india_gst(substr($route, strlen('india/gst/'))); // IN-3
+     if (str_starts_with($route, 'india/tds/')) { require_once __DIR__ . '/india_tds_in6.php'; handle_india_tds(substr($route, strlen('india/tds/'))); } // IN-6
++    if (str_starts_with($route, 'world-payroll/')) { require_once __DIR__ . '/world_payroll_r220.php'; handle_world_payroll(substr($route, strlen('world-payroll/'))); } // R220: one payroll for every country
+     if (str_starts_with($route, 'india/payroll/')) { require_once __DIR__ . '/india_payroll_in5.php'; handle_india_payroll(substr($route, strlen('india/payroll/'))); } // IN-5
+     if (str_starts_with($route, 'india/setup/')) { require_once __DIR__ . '/india_setup_r196.php'; handle_india_setup(substr($route, strlen('india/setup/'))); } // R196: short GST and payroll set-up
+     if (str_starts_with($route, 'india/masters/')) { require_once __DIR__ . '/india_masters_in2.php'; handle_india_masters(substr($route, strlen('india/masters/'))); } // IN-2
 diff --git a/api/inventory_api_r214.php b/api/inventory_api_r214.php
 index 4aecf1d..87ccaa8 100644
 --- a/api/inventory_api_r214.php
@@ -39,3 +80,587 @@ index b8e1b74..c4f9854 100644
          $province = (string)$company['province'];
          $applicability = $province === 'ON' ? 'jurisdiction_default' : 'not_applicable';
          $profileInsert->execute([$companyId, $province, $applicability, $companyId, $companyId, $companyId]);
+diff --git a/api/world_payroll_r220.php b/api/world_payroll_r220.php
+new file mode 100644
+index 0000000..eb35fb6
+--- /dev/null
++++ b/api/world_payroll_r220.php
+@@ -0,0 +1,388 @@
++<?php
++declare(strict_types=1);
++
++/*
++ * R220: one simple payroll for every company and country (Canada and India included).
++ * Earnings make up gross pay, deductions take it to net pay, and employer contributions are a cost that does not
++ * change net pay. Each employee has a pay structure (component amounts per pay period). A pay run copies the
++ * structures (or repeats the last run), can be edited while it is a draft, and posts one journal for all employees:
++ *   Dr earnings expense + employer contribution expense
++ *   Cr deduction payables + employer contribution payables + net pay payable
++ * Paying the run clears net pay payable from a bank account; a posted or paid run can be reversed. The user enters the
++ * amounts (statutory rates are the user's responsibility); Tegh does the arithmetic, the posting and the records.
++ */
++
++const TEGH_WP_KINDS = ['earning', 'deduction', 'employer'];
++const TEGH_WP_FREQUENCIES = ['weekly', 'biweekly', 'semimonthly', 'monthly'];
++
++function tegh_wp_schema_ready(): void
++{
++    static $ready = false;
++    if ($ready) return;
++    if (schema_table_exists('world_pay_components') && schema_table_exists('world_pay_employees') && schema_table_exists('world_pay_runs')) { $ready = true; return; }
++    if (db()->inTransaction()) fail('Payroll is being prepared. Try again.', 409, 'world_payroll_schema_busy');
++    db()->exec("CREATE TABLE IF NOT EXISTS world_pay_components (
++        id VARCHAR(64) NOT NULL PRIMARY KEY, company_id VARCHAR(64) NOT NULL, kind ENUM('earning','deduction','employer') NOT NULL,
++        name VARCHAR(120) NOT NULL, expense_account_id VARCHAR(64) NULL, payable_account_id VARCHAR(64) NULL,
++        active TINYINT(1) NOT NULL DEFAULT 1, sort_order INT NOT NULL DEFAULT 0, created_by VARCHAR(64) NOT NULL,
++        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
++        UNIQUE KEY world_pay_components_name_uq (company_id, kind, name), KEY world_pay_components_company_idx (company_id, active),
++        CONSTRAINT fk_world_pay_components_company FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE
++    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
++    db()->exec("CREATE TABLE IF NOT EXISTS world_pay_employees (
++        id VARCHAR(64) NOT NULL PRIMARY KEY, company_id VARCHAR(64) NOT NULL, employee_number VARCHAR(40) NOT NULL, name VARCHAR(160) NOT NULL,
++        active TINYINT(1) NOT NULL DEFAULT 1, structure_json LONGTEXT NOT NULL, created_by VARCHAR(64) NOT NULL,
++        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
++        UNIQUE KEY world_pay_employees_number_uq (company_id, employee_number), KEY world_pay_employees_company_idx (company_id, active),
++        CONSTRAINT fk_world_pay_employees_company FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE
++    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
++    db()->exec("CREATE TABLE IF NOT EXISTS world_pay_runs (
++        id VARCHAR(64) NOT NULL PRIMARY KEY, company_id VARCHAR(64) NOT NULL, run_number VARCHAR(20) NOT NULL,
++        period_start DATE NOT NULL, period_end DATE NOT NULL, pay_date DATE NOT NULL, frequency VARCHAR(20) NOT NULL,
++        status ENUM('draft','posted','paid','reversed') NOT NULL DEFAULT 'draft', lines_json LONGTEXT NOT NULL,
++        gross_cents BIGINT NOT NULL DEFAULT 0, deductions_cents BIGINT NOT NULL DEFAULT 0, employer_cents BIGINT NOT NULL DEFAULT 0, net_cents BIGINT NOT NULL DEFAULT 0,
++        journal_entry_id VARCHAR(64) NULL, payment_journal_entry_id VARCHAR(64) NULL, payment_date DATE NULL,
++        reversal_json LONGTEXT NULL, created_by VARCHAR(64) NOT NULL, posted_by VARCHAR(64) NULL,
++        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
++        UNIQUE KEY world_pay_runs_number_uq (company_id, run_number), KEY world_pay_runs_company_idx (company_id, period_end),
++        CONSTRAINT fk_world_pay_runs_company FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE,
++        CONSTRAINT world_pay_runs_values_ck CHECK (gross_cents >= 0 AND deductions_cents >= 0 AND employer_cents >= 0 AND net_cents >= 0)
++    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
++    $ready = true;
++}
++
++/** One payroll for every company and country (R220). Earlier Canadian and India pay runs stay readable and reversible. */
++function tegh_wp_available(array $company): bool
++{
++    return true;
++}
++
++/** Default accounts by role: by code first, then by name, so Canadian, India and worldwide charts all resolve. */
++function tegh_wp_default_account(string $companyId, string $role): ?string
++{
++    $spec = ['earningExpense' => [['7000', '6000'], 'expense', 'salar|wage'], 'employerExpense' => [['7010'], 'expense', 'employer.*(contribution|payroll)|salar|wage'],
++        'netPay' => [['2300'], 'liability', 'net pay|salar(y|ies) payable|wages payable'], 'deductionPayable' => [['2310'], 'liability', 'withholding|deduction|income tax payable'],
++        'employerPayable' => [['2320'], 'liability', 'employer contribution|pension|social']][$role] ?? null;
++    if (!$spec) return null;
++    foreach ($spec[0] as $code) { $s = db()->prepare('SELECT id FROM accounts WHERE company_id=? AND code=? AND account_type=? AND active=1 LIMIT 1'); $s->execute([$companyId, $code, $spec[1]]); $id = $s->fetchColumn(); if ($id !== false) return (string)$id; }
++    $s = db()->prepare('SELECT id FROM accounts WHERE company_id=? AND account_type=? AND active=1 AND LOWER(name) REGEXP ? ORDER BY code LIMIT 1'); $s->execute([$companyId, $spec[1], $spec[2]]); $id = $s->fetchColumn();
++    return $id === false ? null : (string)$id;
++}
++
++/** Earlier pay runs from the former Canadian and India payroll screens (kept as history). */
++function tegh_wp_legacy(string $companyId): array
++{
++    $out = ['canada' => 0, 'india' => 0];
++    if (schema_table_exists('payroll_runs')) { $s = db()->prepare('SELECT COUNT(*) FROM payroll_runs WHERE company_id=?'); $s->execute([$companyId]); $out['canada'] = (int)$s->fetchColumn(); }
++    if (schema_table_exists('india_pay_runs')) { $s = db()->prepare('SELECT COUNT(*) FROM india_pay_runs WHERE company_id=?'); $s->execute([$companyId]); $out['india'] = (int)$s->fetchColumn(); }
++    return $out;
++}
++
++function tegh_wp_account(string $companyId, ?string $id, string $label, array $types): ?string
++{
++    $id = trim((string)$id);
++    if ($id === '') return null;
++    $s = db()->prepare('SELECT id, account_type FROM accounts WHERE company_id=? AND id=? AND active=1');
++    $s->execute([$companyId, $id]);
++    $row = $s->fetch(PDO::FETCH_ASSOC);
++    if (!$row) fail($label . ' is not an active account of this company.', 422, 'world_payroll_account_invalid');
++    if (!in_array((string)$row['account_type'], $types, true)) fail($label . ' must be ' . implode(' or ', $types) . ' account.', 422, 'world_payroll_account_type');
++    return (string)$row['id'];
++}
++
++function tegh_wp_account_by_code(string $companyId, string $code): ?string
++{
++    $s = db()->prepare('SELECT id FROM accounts WHERE company_id=? AND code=? AND active=1 LIMIT 1');
++    $s->execute([$companyId, $code]);
++    $id = $s->fetchColumn();
++    return $id === false ? null : (string)$id;
++}
++
++function tegh_wp_components(string $companyId, bool $activeOnly = false): array
++{
++    $s = db()->prepare('SELECT * FROM world_pay_components WHERE company_id=?' . ($activeOnly ? ' AND active=1' : '') . " ORDER BY FIELD(kind,'earning','deduction','employer'), sort_order, name");
++    $s->execute([$companyId]);
++    $out = [];
++    foreach ($s->fetchAll(PDO::FETCH_ASSOC) as $r) $out[(string)$r['id']] = ['id' => (string)$r['id'], 'kind' => (string)$r['kind'], 'name' => (string)$r['name'], 'expenseAccountId' => $r['expense_account_id'], 'payableAccountId' => $r['payable_account_id'], 'active' => (bool)$r['active']];
++    return $out;
++}
++
++function tegh_wp_employees(string $companyId): array
++{
++    $s = db()->prepare('SELECT * FROM world_pay_employees WHERE company_id=? ORDER BY active DESC, employee_number');
++    $s->execute([$companyId]);
++    $out = [];
++    foreach ($s->fetchAll(PDO::FETCH_ASSOC) as $r) $out[(string)$r['id']] = ['id' => (string)$r['id'], 'employeeNumber' => (string)$r['employee_number'], 'name' => (string)$r['name'], 'active' => (bool)$r['active'], 'structure' => json_decode((string)$r['structure_json'], true) ?: []];
++    return $out;
++}
++
++/** Validates component lines [{componentId, amountCents}] against the company's components; zero lines are dropped. */
++function tegh_wp_clean_lines(mixed $lines, array $components, string $who): array
++{
++    if (!is_array($lines)) fail('Pay lines must be a list.', 422, 'world_payroll_lines_invalid');
++    if (count($lines) > 60) fail('An employee can have at most 60 pay lines.', 422, 'world_payroll_lines_too_many');
++    $out = []; $seen = [];
++    foreach ($lines as $l) {
++        $cid = (string)($l['componentId'] ?? '');
++        if (!isset($components[$cid])) fail($who . ': choose a pay component from the list.', 422, 'world_payroll_component_invalid');
++        if (isset($seen[$cid])) fail($who . ': each component can appear once.', 422, 'world_payroll_component_duplicate');
++        $amount = $l['amountCents'] ?? 0;
++        if (!is_int($amount) && !(is_string($amount) && preg_match('/^\d+$/', $amount))) fail($who . ': amounts must be whole cents of zero or more.', 422, 'world_payroll_amount_invalid');
++        $amount = (int)$amount;
++        if ($amount < 0 || $amount > 100_000_000_000) fail($who . ': amounts must be zero or more and within the supported range.', 422, 'world_payroll_amount_invalid');
++        $seen[$cid] = true;
++        if ($amount > 0) $out[] = ['componentId' => $cid, 'amountCents' => $amount];
++    }
++    return $out;
++}
++
++/** Totals of one employee's lines: gross (earnings), deductions, employer contributions, net. */
++function tegh_wp_totals(array $lines, array $components): array
++{
++    $t = ['gross' => 0, 'deductions' => 0, 'employer' => 0];
++    foreach ($lines as $l) {
++        $kind = $components[$l['componentId']]['kind'] ?? null;
++        if ($kind === 'earning') $t['gross'] += (int)$l['amountCents'];
++        elseif ($kind === 'deduction') $t['deductions'] += (int)$l['amountCents'];
++        elseif ($kind === 'employer') $t['employer'] += (int)$l['amountCents'];
++    }
++    $t['net'] = $t['gross'] - $t['deductions'];
++    return $t;
++}
++
++function tegh_wp_run(string $companyId, string $runId, bool $lock = false): array
++{
++    $s = db()->prepare('SELECT * FROM world_pay_runs WHERE company_id=? AND id=?' . ($lock ? ' FOR UPDATE' : ''));
++    $s->execute([$companyId, $runId]);
++    $r = $s->fetch(PDO::FETCH_ASSOC);
++    if (!$r) fail('Pay run not found.', 404, 'world_payroll_run_not_found');
++    return $r;
++}
++
++function tegh_wp_run_out(array $r, array $components): array
++{
++    $lines = json_decode((string)$r['lines_json'], true) ?: [];
++    foreach ($lines as &$e) $e['totals'] = tegh_wp_totals($e['lines'] ?? [], $components);
++    unset($e);
++    return ['id' => (string)$r['id'], 'number' => (string)$r['run_number'], 'periodStart' => (string)$r['period_start'], 'periodEnd' => (string)$r['period_end'], 'payDate' => (string)$r['pay_date'], 'frequency' => (string)$r['frequency'], 'status' => (string)$r['status'],
++        'grossCents' => (int)$r['gross_cents'], 'deductionsCents' => (int)$r['deductions_cents'], 'employerCents' => (int)$r['employer_cents'], 'netCents' => (int)$r['net_cents'],
++        'journalEntryId' => $r['journal_entry_id'], 'paymentJournalEntryId' => $r['payment_journal_entry_id'], 'paymentDate' => $r['payment_date'], 'reversal' => $r['reversal_json'] ? json_decode((string)$r['reversal_json'], true) : null, 'employees' => $lines];
++}
++
++/** Recomputes the stored run totals and refuses a negative net pay for any employee. */
++function tegh_wp_store_lines(string $companyId, string $runId, array $employees, array $components): array
++{
++    $sum = ['gross' => 0, 'deductions' => 0, 'employer' => 0, 'net' => 0];
++    foreach ($employees as $e) {
++        $t = tegh_wp_totals($e['lines'], $components);
++        if ($t['net'] < 0) fail($e['name'] . ': deductions (' . number_format($t['deductions'] / 100, 2) . ') are more than gross pay (' . number_format($t['gross'] / 100, 2) . ').', 422, 'world_payroll_net_negative');
++        foreach ($sum as $k => $_) $sum[$k] += $t[$k];
++    }
++    db()->prepare('UPDATE world_pay_runs SET lines_json=?, gross_cents=?, deductions_cents=?, employer_cents=?, net_cents=? WHERE company_id=? AND id=?')
++        ->execute([json_encode(array_values($employees), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $sum['gross'], $sum['deductions'], $sum['employer'], $sum['net'], $companyId, $runId]);
++    return $sum;
++}
++
++function tegh_wp_workspace(array $company): array
++{
++    $companyId = (string)$company['id'];
++    $components = tegh_wp_components($companyId);
++    $runs = db()->prepare('SELECT * FROM world_pay_runs WHERE company_id=? ORDER BY period_end DESC, created_at DESC LIMIT 60');
++    $runs->execute([$companyId]);
++    $defaults = [];
++    foreach (['earningExpense', 'employerExpense', 'netPay', 'deductionPayable', 'employerPayable'] as $k) $defaults[$k] = tegh_wp_default_account($companyId, $k);
++    return ['available' => true, 'currency' => (string)$company['currency'], 'components' => array_values($components), 'employees' => array_values(tegh_wp_employees($companyId)),
++        'runs' => array_map(fn($r) => tegh_wp_run_out($r, $components), $runs->fetchAll(PDO::FETCH_ASSOC)), 'defaults' => $defaults, 'earlierPayroll' => tegh_wp_legacy($companyId), 'bankAccounts' => (function () use ($companyId) { $b = db()->prepare('SELECT id, name, currency FROM bank_accounts WHERE company_id=? AND active=1 ORDER BY name'); $b->execute([$companyId]); return $b->fetchAll(PDO::FETCH_ASSOC); })(), 'frequencies' => TEGH_WP_FREQUENCIES];
++}
++
++function handle_world_payroll(string $action): never
++{
++    $user = require_user(); $company = require_company($user);
++    require_company_permission($company, 'payroll.view');
++    tegh_wp_schema_ready();
++    $companyId = (string)$company['id'];
++    $method = request_method();
++    if ($action === 'workspace' && $method === 'GET') json_response(['payroll' => tegh_wp_workspace($company)]);
++    if ($method === 'GET') fail('Payroll route not found.', 404, 'route_not_found');
++    require_csrf(); require_company_role($company, 'owner', 'admin', 'bookkeeper');
++    $input = request_json();
++
++    if ($action === 'components') {
++        $id = trim((string)($input['id'] ?? ''));
++        $kind = (string)($input['kind'] ?? '');
++        if (!in_array($kind, TEGH_WP_KINDS, true)) fail('Choose earning, deduction or employer contribution.', 422, 'world_payroll_kind_invalid');
++        $name = clean_text($input['name'] ?? '', 'Component name', 120);
++        if (mb_strlen($name) < 2) fail('Give the component a name.', 422, 'world_payroll_name_required');
++        $expense = $kind === 'deduction' ? null : (tegh_wp_account($companyId, $input['expenseAccountId'] ?? null, 'Expense account', ['expense']) ?? tegh_wp_default_account($companyId, $kind === 'earning' ? 'earningExpense' : 'employerExpense'));
++        $payable = $kind === 'earning' ? null : (tegh_wp_account($companyId, $input['payableAccountId'] ?? null, 'Payable account', ['liability']) ?? tegh_wp_default_account($companyId, $kind === 'deduction' ? 'deductionPayable' : 'employerPayable'));
++        if ($kind !== 'deduction' && !$expense) fail('Choose the expense account for this component.', 422, 'world_payroll_account_required');
++        if ($kind !== 'earning' && !$payable) fail('Choose the liability account this amount is owed to.', 422, 'world_payroll_account_required');
++        $active = !array_key_exists('active', $input) || (bool)$input['active'];
++        try {
++            if ($id !== '') {
++                $cur = db()->prepare('SELECT kind FROM world_pay_components WHERE company_id=? AND id=?'); $cur->execute([$companyId, $id]); $was = $cur->fetchColumn();
++                if ($was === false) fail('Pay component not found.', 404, 'world_payroll_component_not_found');
++                if ((string)$was !== $kind) fail('A component keeps its type. Add a new component instead.', 422, 'world_payroll_kind_locked');
++                db()->prepare('UPDATE world_pay_components SET name=?, expense_account_id=?, payable_account_id=?, active=? WHERE company_id=? AND id=?')->execute([$name, $expense, $payable, $active ? 1 : 0, $companyId, $id]);
++            } else {
++                $id = new_id('wpcomp');
++                db()->prepare('INSERT INTO world_pay_components (id, company_id, kind, name, expense_account_id, payable_account_id, active, sort_order, created_by) VALUES (?,?,?,?,?,?,?,?,?)')->execute([$id, $companyId, $kind, $name, $expense, $payable, $active ? 1 : 0, (int)($input['sortOrder'] ?? 0), $user['id']]);
++            }
++        } catch (PDOException $e) { if ((string)$e->getCode() === '23000') fail('There is already ' . ['earning' => 'an earning', 'deduction' => 'a deduction', 'employer' => 'an employer contribution'][$kind] . ' called ' . $name . '.', 409, 'world_payroll_component_exists'); throw $e; }
++        json_response(['component' => ['id' => $id], 'payroll' => tegh_wp_workspace($company)], 201);
++    }
++
++    if ($action === 'employees') {
++        $id = trim((string)($input['id'] ?? ''));
++        $name = clean_text($input['name'] ?? '', 'Employee name', 160);
++        if (mb_strlen($name) < 2) fail('Enter the employee name.', 422, 'world_payroll_name_required');
++        $number = clean_text($input['employeeNumber'] ?? '', 'Employee number', 40);
++        if ($number === '') fail('Enter an employee number.', 422, 'world_payroll_number_required');
++        $structure = tegh_wp_clean_lines($input['structure'] ?? [], tegh_wp_components($companyId, true), $name);
++        $t = tegh_wp_totals($structure, tegh_wp_components($companyId));
++        if ($t['net'] < 0) fail($name . ': deductions are more than gross pay.', 422, 'world_payroll_net_negative');
++        $active = !array_key_exists('active', $input) || (bool)$input['active'];
++        $json = json_encode($structure, JSON_UNESCAPED_SLASHES);
++        try {
++            if ($id !== '') {
++                $u = db()->prepare('UPDATE world_pay_employees SET name=?, employee_number=?, structure_json=?, active=? WHERE company_id=? AND id=?'); $u->execute([$name, $number, $json, $active ? 1 : 0, $companyId, $id]);
++                $c = db()->prepare('SELECT COUNT(*) FROM world_pay_employees WHERE company_id=? AND id=?'); $c->execute([$companyId, $id]); if (!(int)$c->fetchColumn()) fail('Employee not found.', 404, 'world_payroll_employee_not_found');
++            } else {
++                $id = new_id('wpemp');
++                db()->prepare('INSERT INTO world_pay_employees (id, company_id, employee_number, name, active, structure_json, created_by) VALUES (?,?,?,?,?,?,?)')->execute([$id, $companyId, $number, $name, $active ? 1 : 0, $json, $user['id']]);
++            }
++        } catch (PDOException $e) { if ((string)$e->getCode() === '23000') fail('Another employee already has number ' . $number . '.', 409, 'world_payroll_number_exists'); throw $e; }
++        json_response(['employee' => ['id' => $id], 'payroll' => tegh_wp_workspace($company)], 201);
++    }
++
++    if ($action === 'runs') {
++        $components = tegh_wp_components($companyId);
++        if (!empty($input['runId'])) {
++            // Edit a draft: replace each employee's lines.
++            $runId = clean_text($input['runId'], 'Pay run', 64);
++            $out = db_transaction_retry(static function () use ($companyId, $runId, $input, $components): array {
++                $r = tegh_wp_run($companyId, $runId, true);
++                if ((string)$r['status'] !== 'draft') fail('Only a draft pay run can be changed. Reverse it first.', 409, 'world_payroll_run_not_draft');
++                $current = json_decode((string)$r['lines_json'], true) ?: [];
++                $byId = []; foreach ($current as $e) $byId[$e['employeeId']] = $e;
++                foreach ((array)($input['employees'] ?? []) as $e) {
++                    $eid = (string)($e['employeeId'] ?? '');
++                    if (!isset($byId[$eid])) fail('That employee is not in this pay run.', 422, 'world_payroll_employee_not_in_run');
++                    if (!empty($e['remove'])) { unset($byId[$eid]); continue; }
++                    $byId[$eid]['lines'] = tegh_wp_clean_lines($e['lines'] ?? [], $components, $byId[$eid]['name']);
++                }
++                if (!$byId) fail('A pay run needs at least one employee.', 422, 'world_payroll_run_empty');
++                return tegh_wp_store_lines($companyId, $runId, array_values($byId), $components);
++            });
++            json_response(['run' => ['id' => $runId], 'totals' => $out, 'payroll' => tegh_wp_workspace($company)]);
++        }
++        $start = safe_date($input['periodStart'] ?? '', 'Period start'); $end = safe_date($input['periodEnd'] ?? '', 'Period end'); $pay = safe_date($input['payDate'] ?? '', 'Pay date');
++        if ($start > $end || $end > $pay) fail('Dates must follow period start, then period end, then pay date.', 422, 'world_payroll_dates_order');
++        $frequency = (string)($input['frequency'] ?? 'monthly');
++        if (!in_array($frequency, TEGH_WP_FREQUENCIES, true)) fail('Choose weekly, every two weeks, twice a month or monthly.', 422, 'world_payroll_frequency_invalid');
++        $from = (string)($input['copyFrom'] ?? 'structure');
++        $employees = tegh_wp_employees($companyId);
++        $wanted = isset($input['employeeIds']) && is_array($input['employeeIds']) ? array_map('strval', $input['employeeIds']) : array_keys(array_filter($employees, fn($e) => $e['active']));
++        $rows = [];
++        if ($from === 'last') {
++            $last = db()->prepare("SELECT lines_json FROM world_pay_runs WHERE company_id=? AND status IN ('posted','paid','draft') ORDER BY period_end DESC, created_at DESC LIMIT 1");
++            $last->execute([$companyId]); $prev = $last->fetchColumn();
++            if ($prev === false) fail('There is no earlier pay run to repeat. Start from the pay structures.', 409, 'world_payroll_no_previous_run');
++            foreach (json_decode((string)$prev, true) ?: [] as $e) if (isset($employees[$e['employeeId']]) && $employees[$e['employeeId']]['active']) $rows[] = ['employeeId' => $e['employeeId'], 'employeeNumber' => $employees[$e['employeeId']]['employeeNumber'], 'name' => $employees[$e['employeeId']]['name'], 'lines' => array_values(array_filter($e['lines'] ?? [], fn($l) => isset($components[$l['componentId']])))];
++        } else {
++            foreach ($wanted as $eid) {
++                if (!isset($employees[$eid])) fail('Choose employees of this company.', 422, 'world_payroll_employee_invalid');
++                if (!$employees[$eid]['active']) continue;
++                $rows[] = ['employeeId' => $eid, 'employeeNumber' => $employees[$eid]['employeeNumber'], 'name' => $employees[$eid]['name'], 'lines' => array_values(array_filter($employees[$eid]['structure'], fn($l) => isset($components[$l['componentId']]) && $components[$l['componentId']]['active']))];
++            }
++        }
++        if (!$rows) fail('Add employees and their pay structure first.', 422, 'world_payroll_run_empty');
++        $runId = db_transaction_retry(static function () use ($companyId, $start, $end, $pay, $frequency, $rows, $components, $user): string {
++            $n = db()->prepare('SELECT COUNT(*) FROM world_pay_runs WHERE company_id=? FOR UPDATE'); $n->execute([$companyId]);
++            $id = new_id('wprun'); $number = 'PAY-' . str_pad((string)((int)$n->fetchColumn() + 1), 4, '0', STR_PAD_LEFT);
++            db()->prepare('INSERT INTO world_pay_runs (id, company_id, run_number, period_start, period_end, pay_date, frequency, status, lines_json, created_by) VALUES (?,?,?,?,?,?,?,?,?,?)')->execute([$id, $companyId, $number, $start, $end, $pay, $frequency, 'draft', '[]', $user['id']]);
++            tegh_wp_store_lines($companyId, $id, $rows, $components);
++            return $id;
++        });
++        json_response(['run' => ['id' => $runId], 'payroll' => tegh_wp_workspace($company)], 201);
++    }
++
++    $runId = clean_text($input['runId'] ?? '', 'Pay run', 64);
++    if ($action === 'runs/post') {
++        $components = tegh_wp_components($companyId);
++        $result = db_transaction_retry(static function () use ($user, $companyId, $runId, $components): array {
++            $r = tegh_wp_run($companyId, $runId, true);
++            if ((string)$r['status'] !== 'draft') fail('This pay run is already posted.', 409, 'world_payroll_run_not_draft');
++            $employees = json_decode((string)$r['lines_json'], true) ?: [];
++            if (!$employees) fail('A pay run needs at least one employee.', 422, 'world_payroll_run_empty');
++            $sum = tegh_wp_store_lines($companyId, $runId, $employees, $components);
++            if ($sum['gross'] <= 0) fail('The pay run has no earnings to post.', 422, 'world_payroll_run_no_earnings');
++            $netAccount = tegh_wp_default_account($companyId, 'netPay');
++            if (!$netAccount) fail('Add a liability account for net pay owed to employees (for example 2300 Net Pay Payable).', 409, 'world_payroll_net_account_missing');
++            $debits = []; $credits = [];
++            foreach ($employees as $e) foreach ($e['lines'] as $l) {
++                $c = $components[$l['componentId']]; $a = (int)$l['amountCents'];
++                if ($c['kind'] === 'earning') $debits[$c['expenseAccountId']] = ($debits[$c['expenseAccountId']] ?? 0) + $a;
++                elseif ($c['kind'] === 'deduction') $credits[$c['payableAccountId']] = ($credits[$c['payableAccountId']] ?? 0) + $a;
++                else { $debits[$c['expenseAccountId']] = ($debits[$c['expenseAccountId']] ?? 0) + $a; $credits[$c['payableAccountId']] = ($credits[$c['payableAccountId']] ?? 0) + $a; }
++            }
++            if ($sum['net'] > 0) $credits[$netAccount] = ($credits[$netAccount] ?? 0) + $sum['net'];
++            $lines = [];
++            foreach ($debits as $acc => $a) if ($a > 0) $lines[] = ['accountId' => $acc, 'debitCents' => $a, 'creditCents' => 0, 'memo' => 'Payroll ' . $r['run_number']];
++            foreach ($credits as $acc => $a) if ($a > 0) $lines[] = ['accountId' => $acc, 'debitCents' => 0, 'creditCents' => $a, 'memo' => 'Payroll ' . $r['run_number']];
++            $entry = add_journal_entry($user, $companyId, (string)$r['pay_date'], 'world_pay_run', $runId, 'Payroll ' . $r['run_number'] . ' · ' . $r['period_start'] . ' to ' . $r['period_end'] . ' · ' . count($employees) . ' employees', $lines);
++            db()->prepare("UPDATE world_pay_runs SET status='posted', journal_entry_id=?, posted_by=? WHERE company_id=? AND id=?")->execute([$entry, $user['id'], $companyId, $runId]);
++            return ['journalEntryId' => $entry] + $sum;
++        });
++        json_response(['posted' => $result, 'payroll' => tegh_wp_workspace($company)]);
++    }
++
++    if ($action === 'runs/pay') {
++        $date = safe_date($input['paymentDate'] ?? '', 'Payment date');
++        $bankId = clean_text($input['bankAccountId'] ?? '', 'Bank account', 64);
++        $result = db_transaction_retry(static function () use ($user, $companyId, $runId, $date, $bankId): array {
++            $r = tegh_wp_run($companyId, $runId, true);
++            if ((string)$r['status'] !== 'posted') fail('Post the pay run before recording the payment.', 409, 'world_payroll_run_not_posted');
++            if ($date < (string)$r['pay_date']) fail('The payment date cannot be before the pay date.', 422, 'world_payroll_payment_date');
++            $b = db()->prepare('SELECT ledger_account_id FROM bank_accounts WHERE company_id=? AND id=? AND active=1'); $b->execute([$companyId, $bankId]); $ledger = $b->fetchColumn();
++            if (!$ledger) fail('Choose an active bank account of this company.', 422, 'world_payroll_bank_invalid');
++            $net = (int)$r['net_cents'];
++            $entry = $net > 0 ? add_journal_entry($user, $companyId, $date, 'world_pay_run_payment', $runId, 'Net pay paid · ' . $r['run_number'], [
++                ['accountId' => tegh_wp_default_account($companyId, 'netPay'), 'debitCents' => $net, 'creditCents' => 0, 'memo' => 'Net pay ' . $r['run_number']],
++                ['accountId' => (string)$ledger, 'debitCents' => 0, 'creditCents' => $net, 'memo' => 'Net pay ' . $r['run_number']]]) : null;
++            db()->prepare("UPDATE world_pay_runs SET status='paid', payment_journal_entry_id=?, payment_date=? WHERE company_id=? AND id=?")->execute([$entry, $date, $companyId, $runId]);
++            return ['paymentJournalEntryId' => $entry, 'netCents' => $net];
++        });
++        json_response(['paid' => $result, 'payroll' => tegh_wp_workspace($company)]);
++    }
++
++    if ($action === 'runs/reverse') {
++        $date = safe_date($input['reversalDate'] ?? '', 'Reversal date');
++        $reason = clean_text($input['reason'] ?? 'Reversed', 'Reason', 300);
++        $result = db_transaction_retry(static function () use ($user, $companyId, $runId, $date, $reason): array {
++            $r = tegh_wp_run($companyId, $runId, true);
++            if (!in_array((string)$r['status'], ['posted', 'paid'], true)) fail('Only a posted or paid pay run can be reversed.', 409, 'world_payroll_run_not_posted');
++            if ($date < (string)$r['pay_date'] || ($r['payment_date'] && $date < (string)$r['payment_date'])) fail('The reversal date cannot be before the pay or payment date.', 422, 'world_payroll_reversal_date');
++            $ids = [];
++            foreach (array_filter([(string)$r['payment_journal_entry_id'], (string)$r['journal_entry_id']]) as $entryId) {
++                $l = db()->prepare('SELECT jl.account_id, jl.debit_cents, jl.credit_cents FROM journal_lines jl JOIN journal_entries je ON je.id=jl.journal_entry_id WHERE je.company_id=? AND je.id=?');
++                $l->execute([$companyId, $entryId]);
++                $lines = array_map(fn($x) => ['accountId' => (string)$x['account_id'], 'debitCents' => (int)$x['credit_cents'], 'creditCents' => (int)$x['debit_cents'], 'memo' => 'Reversal · ' . $r['run_number']], $l->fetchAll(PDO::FETCH_ASSOC));
++                if (count($lines) >= 2) $ids[] = add_journal_entry($user, $companyId, $date, 'world_pay_run_reversal', $runId, 'Reversal of payroll ' . $r['run_number'] . ' · ' . $reason, $lines, $entryId);
++            }
++            db()->prepare("UPDATE world_pay_runs SET status='reversed', reversal_json=? WHERE company_id=? AND id=?")->execute([json_encode(['date' => $date, 'reason' => $reason, 'journalEntryIds' => $ids, 'by' => $user['id']], JSON_UNESCAPED_UNICODE), $companyId, $runId]);
++            return ['reversalJournalEntryIds' => $ids];
++        });
++        json_response(['reversed' => $result, 'payroll' => tegh_wp_workspace($company)]);
++    }
++
++    if ($action === 'runs/delete') {
++        db_transaction_retry(static function () use ($companyId, $runId): void {
++            $r = tegh_wp_run($companyId, $runId, true);
++            if ((string)$r['status'] !== 'draft') fail('Only a draft pay run can be deleted. Reverse a posted run instead.', 409, 'world_payroll_run_not_draft');
++            db()->prepare('DELETE FROM world_pay_runs WHERE company_id=? AND id=?')->execute([$companyId, $runId]);
++        });
++        json_response(['deleted' => true, 'payroll' => tegh_wp_workspace($company)]);
++    }
++    fail('Payroll route not found.', 404, 'route_not_found');
++}
+diff --git a/assets/tegh-portal-v5990.js b/assets/tegh-portal-v5990.js
+index ff0b908..b17f139 100644
+--- a/assets/tegh-portal-v5990.js
++++ b/assets/tegh-portal-v5990.js
+@@ -1066,7 +1066,7 @@ const TeghPortal = (() => {
+     if(!page){
+       page=document.createElement('main');page.className='srp-page';page.dataset.srpPage=id;page.dataset.srpTitle=String(title||'');page.dataset.srpModule=moduleName||'';page.dataset.teghRoute=route;page.dataset.teghRouteCache=options.cache===false?'off':'auto';page.dataset.teghScope=clientScopeKey();page.dataset.teghDataGeneration=String(clientDataGeneration);
+       page.innerHTML=`<header class="srp-page-head"><div><h1>${esc(title)}</h1><p>${esc(description)}</p></div><div class="tegh-page-head-actions"><div data-tegh-report-actions hidden></div>${backAction?`<button class="srp-back" type="button">Back to ${esc(backLabel)}</button>`:''}</div></header><div class="srp-page-body"><div class="srp-card" data-route-loading role="status" aria-live="polite" aria-label="Loading ${esc(title)}"><div class="srp-kpi-skeleton" aria-hidden="true"></div><div class="srp-table-skeleton" aria-hidden="true"></div></div></div>`;
+-      if((moduleName==='Payroll'||id==='module-payroll')&&!indiaEdition()){$('.srp-page-head',page).insertAdjacentHTML('afterend',payrollSupportNoticeMarkup());fillPayrollRateTables(page)}
++      if(moduleName==='Payroll'||id==='module-payroll'){$('.srp-page-head',page).insertAdjacentHTML('afterend','<aside class="payroll-support-notice" data-payroll-support-notice role="note" aria-label="Payroll"><b>Payroll</b><span>Add the earnings, deductions and employer contributions you pay, give each employee a pay structure, then run payroll for everyone in one step. You enter the amounts, including tax and statutory deductions at the rates that apply to you; Tegh does the totals, payslips and the General Ledger posting.</span></aside>')} // R220
+       if(isConsolidated())$('.srp-page-head',page).insertAdjacentHTML('afterend','<div class="srp-consolidated-banner"><b>Consolidated view</b><span>Balances and matching records are merged across the selected companies. This view is read-only; exports include the consolidated results.</span></div>');
+     }
+     page.dataset.teghRenderState='loading';page.setAttribute('aria-busy','true');
+@@ -1164,7 +1164,7 @@ const TeghPortal = (() => {
+       ['Period Trial Balance',()=>openPeriodTrialBalance('payables','Payables')]
+     ],
+     'Payroll':[
+-      ['Payroll Set-up',()=>openIndiaPayrollSetup()],['Pay Runs',()=>openIndiaPayroll('runs')],['Salary Structures',()=>openIndiaPayroll('structures')],['Payroll Registers',()=>openIndiaPayroll('registers')],
++      ['Payroll Set-up',()=>openWorldPayroll('setup')],['Pay Runs',()=>openWorldPayroll('runs')],['Salary Structures',()=>openWorldPayroll('employees')],['Payroll Registers',()=>openWorldPayroll('register')],
+       ['Payroll & Tax Center',()=>openPayrollTaxCenter()],['Quick Calculation',()=>openPayrollQuickCalculator()],['Employees',()=>openPayrollManager('employees')],['Pay Run Register',()=>openPayrollManager('runs')],['Payroll Verification',()=>openPayrollVerification()],['CRA Remittance',()=>openPayrollRemittance()],['Payroll History',()=>openPayrollHistory()]
+     ],
+     'Banking':[
+@@ -1198,7 +1198,7 @@ const TeghPortal = (() => {
+     'Payables':{Activity:['Create Vendor','Products and Services','Purchase Orders','Vendor Invoices','Invoice Intelligence','Vendor Payments','TDS and TCS','Document Intake'],Reports:['Vendors','Vendor Invoice & Note Register','Vendor Ledgers','Payable Ageing','Period Trial Balance']},
+     'Banking':{Activity:['Upload Statement','Match And Post Transactions','Reconcile Bank Account','Manage Bank Accounts'],Reports:['Bank Transaction Report','Bank General Ledger Report','Bank Reconciliation Report']},
+     'General ledger':{Activity:['Journal Entry'],Reports:['Day Book','General Ledger Account Report','Period Trial Balance']},
+-    'Payroll':{Activity:['Payroll Set-up','Pay Runs','Salary Structures','Payroll & Tax Center','Quick Calculation','Employees','Pay Run Register','Payroll Verification','CRA Remittance'],Reports:['Payroll Registers','Payroll History']},
++    'Payroll':{Activity:['Payroll Set-up','Salary Structures','Pay Runs'],Reports:['Payroll Registers']},
+     'Inventory':{Activity:['Stocked Items','Stock Counts','Stock Transfers','Stock Adjustments','Inventory Write-downs','Purchase Orders','Sales Orders','Inventory Settings'],Reports:['Inventory Valuation','Stock Movement History','Cost of Goods Sold and Gross Margin','Stock Movements Log','Product Activity']},
+     'Advanced accounting':{Activity:['Budgets','Fixed Assets','Recurring Transactions'],Reports:['Analytics','Collections']}
+   };
+@@ -1436,7 +1436,7 @@ const TeghPortal = (() => {
+   const INDIA_HIDDEN_ITEMS=new Set(['GIFI Report','Tax Code Report','GST/HST/PST Summary','CRA Remittance','Payroll Rates','Payroll & Tax Center','Quick Calculation','Employees','Pay Run Register','Payroll Verification','Payroll History','Sales & Purchase Defaults','Bookkeeping Mode']);
+   function menuItemAllowed(module,name,access=companyAccess(authCache)){
+     if(indiaEdition()&&(INDIA_HIDDEN_ITEMS.has(name)||(module==='Payroll'&&!INDIA_PAYROLL_ITEMS.has(name))))return false;
+-    if(INDIA_PAYROLL_ITEMS.has(name)&&!indiaEdition())return false; // IN-5: India payroll items only in India companies
++    if(module==='Payroll'&&!INDIA_PAYROLL_ITEMS.has(name))return false; // R220: one payroll for every country (set-up, pay structures, pay runs, register)
+     if((name==='Tax Set-up'||name==='India Masters'||name==='India Home'||name==='India Help'||name==='TDS and TCS')&&!indiaEdition())return false; // IN-2, IN-6
+     if((name==='GST Summary'||name==='GST Returns')&&!indiaEdition())return false; // IN-3, IN-4
+     if(module==='Payroll'&&!permissionAllowed('payroll.view',access))return false;
+@@ -2061,7 +2061,7 @@ const TeghPortal = (() => {
+     const map={
+       'guided-bookkeeping':()=>openGuidedBookkeeping(),'company-details':()=>openCompanyDetails(),'india-masters':()=>openIndiaMasters(),'gst-summary':()=>openGstSummary(),'gst-returns':()=>openGstReturns(),'india-payroll':()=>openIndiaPayroll(),'india-tds':()=>openIndiaTds(),'india-home':()=>openIndiaHome(),'india-help':()=>openIndiaHelp(),'company-create':()=>openCreateCompany(),'opening-balances':()=>openOpeningBalances(),'chart-of-accounts':()=>openChartOfAccounts(),
+       customers:()=>openCustomers(),vendors:()=>openVendors(),products:()=>openProducts('Receivables'),'customer-invoice':()=>openCustomerInvoice(),'vendor-invoice':()=>openBills('new'),'expense-voucher':()=>openExpenseVouchers(),
+-      'bank-import':()=>openBankImports(),'bank-review':()=>openBankReview(),'bank-reconcile':()=>openBankReconciliation(),payroll:()=>moduleDashboard('Payroll'),'payroll-quick':()=>openPayrollQuickCalculator(),
++      'bank-import':()=>openBankImports(),'bank-review':()=>openBankReview(),'bank-reconcile':()=>openBankReconciliation(),payroll:()=>moduleDashboard('Payroll'),'payroll-quick':()=>openWorldPayroll('runs'),
+       'day-book':()=>openDayBook('posted'),reports:()=>openReportsDashboard()
+     };
+     map[action]?.();
+@@ -2287,8 +2287,8 @@ const TeghPortal = (() => {
+       'report.pay_run_register':()=>openPayrollManager('runs'),'report.currency_exposure':()=>openWorkspaceReport('currency-exposure'),
+       'report.budget_actual':()=>openAdvancedWorkspace('budgets','Reports'),'report.fixed_assets':()=>openAdvancedWorkspace('assets','Reports'),
+       'analysis.cash_forecast':()=>openFlexibleCashForecast(context),'analysis.budget_variance':()=>openFinancialAnalyst({...context,tab:'budget'}),'analysis.financial_scenario':()=>openFinancialAnalyst({...context,tab:'scenarios'}),
+-      'nav.payroll':()=>moduleDashboard('Payroll'),'nav.payroll_calculator':()=>openPayrollQuickCalculator(),
+-      'nav.payroll_employees':()=>openPayrollManager('employees'),'nav.payroll_runs':()=>openPayrollManager('runs'),'payroll.run.start':()=>openPayrollManager('runs'),'payroll.register.open':()=>openPayrollManager('runs'),'payroll.verification.open':()=>openPayrollVerification(),
++      'nav.payroll':()=>moduleDashboard('Payroll'),'nav.payroll_calculator':()=>openWorldPayroll('runs'),
++      'nav.payroll_employees':()=>openWorldPayroll('employees'),'nav.payroll_runs':()=>openWorldPayroll('runs'),'payroll.run.start':()=>openWorldPayroll('runs'),'payroll.register.open':()=>openWorldPayroll('register'),'payroll.verification.open':()=>openPayrollVerification(),
+       'nav.payroll_verification':()=>openPayrollVerification(),'nav.payroll_remittance':()=>openPayrollRemittance(),'nav.payroll_history':()=>openPayrollHistory(),
+       'nav.settings':()=>moduleDashboard('My account'),'nav.company_setup':()=>openCompanySetup(),'nav.company_details':()=>openCompanyDetails(),
+       'nav.tax_settings':()=>openCompanyDetails(),'nav.invoice_templates':()=>openInvoiceTemplates(),'nav.users':()=>openUsers(),
+@@ -2312,7 +2312,7 @@ const TeghPortal = (() => {
+       'invoice.create':()=>openCustomerInvoice(context),'bill.create':()=>openBills('new','',context),
+       'payment.customer':()=>openPayments('customer',context),'payment.vendor':()=>openPayments('vendor',context),
+       'journal.prepare':()=>openManualJournals(),'journal.post':()=>openManualJournals(),
+-      'bank.reconcile':()=>openBankReconciliation(),'payroll.calculate':()=>openPayrollManager('runs'),'payroll.finalize':()=>openPayrollManager('runs')
++      'bank.reconcile':()=>openBankReconciliation(),'payroll.calculate':()=>openWorldPayroll('runs'),'payroll.finalize':()=>openWorldPayroll('runs')
+       ,'native_agent.run_all':()=>openAgentCenter({autoRun:'all'}),'native_agent.run_bookkeeping':()=>openAgentCenter({autoRun:'bookkeeping'}),'native_agent.run_reconciliation':()=>openAgentCenter({autoRun:'reconciliation'}),'native_agent.run_month_end_close':()=>openMonthEndClose({autoRun:true}),'native_agent.run_accounts_payable':()=>openAgentCenter({autoRun:'accounts_payable'}),'native_agent.run_accounts_receivable':()=>openAgentCenter({autoRun:'accounts_receivable'}),'native_agent.run_financial_analyst':()=>openFinancialAnalyst({autoRun:true}),'native_agent.run_payroll_tax':()=>openPayrollTaxCenter({autoRun:true}),'native_agent.finding_snooze':()=>openPayrollTaxCenter({tab:'autonomy'}),'native_agent.finding_assign':()=>openPayrollTaxCenter({tab:'autonomy'}),'native_agent.finding_task':()=>openPayrollTaxCenter({tab:'autonomy'}),'native_agent.scan_refresh':()=>openPayrollTaxCenter({tab:'autonomy'}),'native_agent.finding_resolved_dismiss':()=>openPayrollTaxCenter({tab:'autonomy'}),'collections.prepare':()=>openCollectionDrafts(context)
+     };
+     const handler=handlers[id];if(!handler)return false;await handler();return true;
+@@ -4059,6 +4059,111 @@ const TeghPortal = (() => {
+     await draw();
+   },{module:'Payroll'})}
+   // IN-5: India payroll (salary structures, pay runs, payslips, registers). India only.
++  /* R220: one simple payroll for every country. Earnings make gross pay, deductions take it to net pay, employer
++     contributions are a cost that does not change net pay. Each employee has a pay structure; a pay run copies the
++     structures (or repeats the last run), can be edited while it is a draft, and posts one journal for everyone. */
++  function openWorldPayroll(startTab='runs'){showPage('world-payroll','Payroll','Earnings make up gross pay, deductions take it to net pay, and employer contributions are a cost that does not change net pay. Set the pay structure once, then run payroll for everyone each period.',async body=>{
++    const st={tab:startTab,runId:'',employeeId:''};let ctx=null,accounts=[];
++    const cur=()=>ctx?.currency||baseCur(),m=c=>money(Number(c||0),cur());
++    const cents=v=>{const t=String(v??'').trim().replace(/,/g,'');if(t==='')return 0;if(!/^\d+(\.\d{0,2})?$/.test(t))throw Error('Enter amounts as numbers of zero or more, with up to two decimals.');return Math.round(Number(t)*100)},units=c=>(Number(c||0)/100).toFixed(2);
++    const KIND={earning:'Earnings',deduction:'Deductions',employer:'Employer contributions'},ONE={earning:'Earning',deduction:'Deduction',employer:'Employer contribution'};
++    const FREQ={weekly:'Weekly',biweekly:'Every two weeks',semimonthly:'Twice a month',monthly:'Monthly'},STATUS={draft:'Draft',posted:'Posted',paid:'Paid',reversed:'Reversed'};
++    const TABS=[['runs','Pay runs'],['employees','Employees and pay'],['setup','Pay components'],['register','Register']];
++    const comp=id=>ctx.components.find(c=>c.id===id),acctName=id=>{const a=accounts.find(x=>x.id===id);return a?`${a.code} ${a.name}`:'—'};
++    const totals=lines=>{const t={gross:0,deductions:0,employer:0};for(const l of lines||[]){const k=comp(l.componentId)?.kind;if(k==='earning')t.gross+=l.amountCents;else if(k==='deduction')t.deductions+=l.amountCents;else if(k==='employer')t.employer+=l.amountCents}t.net=t.gross-t.deductions;return t};
++    const acctOptions=(type,sel)=>accounts.filter(a=>a.accountType===type||a.account_type===type||a.type===type).map(a=>`<option value="${esc(a.id)}"${a.id===sel?' selected':''}>${esc(a.code+' '+a.name)}</option>`).join('');
++    const load=async()=>{const r=await api('world-payroll/workspace',{noCache:true});ctx=r.payroll;if(!accounts.length){try{const w=await workspace();accounts=(w.accounts||[]).filter(a=>a.active!==false)}catch{accounts=[]}}return ctx};
++    const save=async(route,json,done)=>{try{const r=await api('world-payroll/'+route,{method:'POST',json});ctx=r.payroll||ctx;toast('Saved',done,'success');return r}catch(error){toast('Not saved',userFacingError(error,'The payroll change was not saved.'),'error');return null}};
++    const payslipHtml=(run,e)=>{const t=totals(e.lines),rows=k=>e.lines.filter(l=>comp(l.componentId)?.kind===k);const tbl=k=>`<h4>${esc(KIND[k])}</h4><table class="srp-table"><tbody>${rows(k).length?rows(k).map(l=>`<tr><td>${esc(comp(l.componentId)?.name||'')}</td><td class="num">${esc(m(l.amountCents))}</td></tr>`).join(''):'<tr><td colspan="2">None</td></tr>'}</tbody></table>`;
++      return `<article class="srp-card wp-payslip" data-wp-payslip="${esc(e.employeeId)}"><header><h3>Payslip · ${esc(date(run.periodStart))} – ${esc(date(run.periodEnd))}</h3><p>${esc(e.name)} (${esc(e.employeeNumber||'')}) · Pay date ${esc(date(run.payDate))} · ${esc(run.number)}</p></header><div class="wp-payslip-grid">${tbl('earning')}${tbl('deduction')}${tbl('employer')}</div><p class="wp-payslip-net">Gross ${esc(m(t.gross))} · Deductions ${esc(m(t.deductions))} · <b>Net pay ${esc(m(t.net))}</b> · Employer contributions (not deducted) ${esc(m(t.employer))}</p><div class="srp-actions"><button class="srp-btn secondary" type="button" data-wp-print>Print payslip</button></div></article>`};
++    const printHtml=html=>{const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;width:0;height:0;border:0;right:0;bottom:0';document.body.append(f);f.contentDocument.write(`<!doctype html><html><head><meta charset="utf-8"><title>Payslip</title><style>body{font:11pt Arial,sans-serif;margin:24px;color:#222}table{width:100%;border-collapse:collapse;margin-bottom:12px}td{padding:4px 6px;border-bottom:1px solid #ddd}.num{text-align:right}.srp-actions{display:none}</style></head><body>${html}</body></html>`);f.contentDocument.close();setTimeout(()=>{try{f.contentWindow.print()}catch{}setTimeout(()=>f.remove(),2000)},200)};
++    const earlier=()=>{const e=ctx.earlierPayroll||{};const b=[];if(e.canada)b.push(`<button class="srp-btn secondary" type="button" data-wp-earlier="canada">Earlier Canadian pay runs (${e.canada})</button>`);if(e.india)b.push(`<button class="srp-btn secondary" type="button" data-wp-earlier="india">Earlier India pay runs (${e.india})</button>`);return b.length?`<div class="srp-note wp-earlier"><p>Pay runs recorded before this payroll are kept as history and can still be viewed or reversed.</p><div class="srp-actions">${b.join('')}</div></div>`:''};
++    const draw=async()=>{
++      body.innerHTML=`<section class="srp-card wp-payroll"><nav class="srp-tabs" role="tablist">${TABS.map(([k,l])=>`<button type="button" role="tab" class="srp-tab${st.tab===k?' active':''}" aria-selected="${st.tab===k}" data-wp-tab="${k}">${esc(l)}</button>`).join('')}</nav><div data-wp-out><p class="srp-note">Loading…</p></div></section>`;
++      $$('[data-wp-tab]',body).forEach(b=>b.onclick=()=>{st.tab=b.dataset.wpTab;st.runId='';draw()});
++      const out=$('[data-wp-out]',body);
++      try{await load()}catch(error){out.innerHTML=`<p class="srp-note" role="alert">${esc(userFacingError(error,'Payroll could not be loaded.'))}</p>`;return}
++      if(st.tab==='setup')return drawSetup(out);
++      if(st.tab==='employees')return drawEmployees(out);
++      if(st.tab==='register')return drawRegister(out);
++      return drawRuns(out);
++    };
++    // ---------- pay components ----------
++    const drawSetup=out=>{
++      const group=k=>{const list=ctx.components.filter(c=>c.kind===k);return `<h3>${esc(KIND[k])}</h3><div class="srp-table-wrap"><table class="srp-table" data-wp-components="${k}"><thead><tr><th>Name</th>${k!=='deduction'?'<th>Expense account</th>':''}${k!=='earning'?'<th>Owed to (liability)</th>':''}<th>Status</th><th></th></tr></thead><tbody>${list.length?list.map(c=>`<tr><td>${esc(c.name)}</td>${k!=='deduction'?`<td>${esc(acctName(c.expenseAccountId))}</td>`:''}${k!=='earning'?`<td>${esc(acctName(c.payableAccountId))}</td>`:''}<td>${c.active?'Active':'Inactive'}</td><td><button class="srp-btn secondary" type="button" data-wp-toggle="${esc(c.id)}">${c.active?'Deactivate':'Activate'}</button></td></tr>`).join(''):`<tr><td colspan="5">No ${esc(KIND[k].toLowerCase())} yet.</td></tr>`}</tbody></table></div>`};
++      out.innerHTML=`${group('earning')}${group('deduction')}${group('employer')}
++        <form class="srp-form wp-component-form" data-wp-component-form><h3>Add a pay component</h3><div class="srp-form-grid">
++          <label>Type<select name="kind" required><option value="earning">Earning (adds to gross pay)</option><option value="deduction">Deduction (taken from gross pay)</option><option value="employer">Employer contribution (cost, not deducted)</option></select></label>
++          <label>Name<input name="name" required maxlength="120" placeholder="e.g. Basic salary, Housing allowance, Income tax, Employer pension"></label>
++          <label data-wp-expense>Expense account<select name="expenseAccountId">${acctOptions('expense',ctx.defaults.earningExpense)}</select></label>
++          <label data-wp-payable hidden>Owed to (liability account)<select name="payableAccountId">${acctOptions('liability',ctx.defaults.deductionPayable)}</select></label>
++        </div><div class="srp-actions"><button class="srp-btn" type="submit">Add component</button></div></form>`;
++      const f=$('[data-wp-component-form]',out),sync=()=>{const k=f.kind.value;$('[data-wp-expense]',f).hidden=k==='deduction';$('[data-wp-payable]',f).hidden=k==='earning';f.expenseAccountId.value=(k==='employer'?ctx.defaults.employerExpense:ctx.defaults.earningExpense)||f.expenseAccountId.value;f.payableAccountId.value=(k==='employer'?ctx.defaults.employerPayable:ctx.defaults.deductionPayable)||f.payableAccountId.value};
++      f.kind.onchange=sync;sync();
++      f.onsubmit=async e=>{e.preventDefault();const k=f.kind.value;const r=await save('components',{kind:k,name:f.name.value,expenseAccountId:k==='deduction'?null:f.expenseAccountId.value,payableAccountId:k==='earning'?null:f.payableAccountId.value},`${ONE[k]} "${f.name.value}" added.`);if(r)draw()};
++      $$('[data-wp-toggle]',out).forEach(b=>b.onclick=async()=>{const c=comp(b.dataset.wpToggle);const r=await save('components',{id:c.id,kind:c.kind,name:c.name,expenseAccountId:c.expenseAccountId,payableAccountId:c.payableAccountId,active:!c.active},`${c.name} ${c.active?'deactivated':'activated'}.`);if(r)draw()});
++    };
++    // ---------- employees and their pay structure ----------
++    const structureGrid=(lines,editable,prefix)=>{const val=id=>lines.find(l=>l.componentId===id)?.amountCents||0;const active=ctx.components.filter(c=>c.active||val(c.id));
++      return ['earning','deduction','employer'].map(k=>{const list=active.filter(c=>c.kind===k);return list.length?`<fieldset class="wp-structure"><legend>${esc(KIND[k])}</legend>${list.map(c=>`<label>${esc(c.name)}<input inputmode="decimal" ${editable?'':'disabled'} data-${prefix}-amount="${esc(c.id)}" value="${val(c.id)?esc(units(val(c.id))):''}" placeholder="0.00"></label>`).join('')}</fieldset>`:''}).join('')};
++    const readGrid=(root,prefix)=>$$(`[data-${prefix}-amount]`,root).map(i=>({componentId:i.getAttribute(`data-${prefix}-amount`),amountCents:cents(i.value)})).filter(l=>l.amountCents>0);
++    const totalsLine=t=>`Gross ${m(t.gross)} · Deductions ${m(t.deductions)} · Net pay ${m(t.net)} · Employer contributions ${m(t.employer)}`;
++    const drawEmployees=out=>{
++      if(!ctx.components.length){out.innerHTML=`<p class="srp-note" role="status">Add your pay components first (for example Basic salary, Allowance, Income tax, Employer pension).</p><div class="srp-actions"><button class="srp-btn" type="button" data-wp-go="setup">Open pay components</button></div>`;$('[data-wp-go]',out).onclick=()=>{st.tab='setup';draw()};return}
++      const emp=ctx.employees.find(e=>e.id===st.employeeId)||null;
++      out.innerHTML=`<div class="srp-table-wrap"><table class="srp-table" data-wp-employees><thead><tr><th>No.</th><th>Employee</th><th class="num">Gross</th><th class="num">Net pay</th><th class="num">Employer contributions</th><th>Status</th><th></th></tr></thead><tbody>${ctx.employees.length?ctx.employees.map(e=>{const t=totals(e.structure);return `<tr><td>${esc(e.employeeNumber)}</td><td>${esc(e.name)}</td><td class="num">${esc(m(t.gross))}</td><td class="num">${esc(m(t.net))}</td><td class="num">${esc(m(t.employer))}</td><td>${e.active?'Active':'Inactive'}</td><td><button class="srp-btn secondary" type="button" data-wp-edit="${esc(e.id)}">Edit pay</button></td></tr>`}).join(''):'<tr><td colspan="7">No employees yet.</td></tr>'}</tbody></table></div>
++        <form class="srp-form" data-wp-employee-form><h3>${emp?'Edit '+esc(emp.name):'Add an employee'}</h3><div class="srp-form-grid"><label>Employee number<input name="employeeNumber" required maxlength="40" value="${esc(emp?.employeeNumber||'')}"></label><label>Name<input name="name" required maxlength="160" value="${esc(emp?.name||'')}"></label><label class="srp-check"><input type="checkbox" name="active" ${!emp||emp.active?'checked':''}> Active</label></div>
++        <p class="srp-note">Pay structure for one pay period. Pay runs start from these amounts; you can change them in a draft run.</p>${structureGrid(emp?.structure||[],true,'wpe')}<p class="srp-note" data-wp-emp-totals role="status"></p>
++        <div class="srp-actions"><button class="srp-btn" type="submit">${emp?'Save employee':'Add employee'}</button>${emp?'<button class="srp-btn secondary" type="button" data-wp-new>New employee</button>':''}</div></form>`;
++      const f=$('[data-wp-employee-form]',out),tl=$('[data-wp-emp-totals]',f),refresh=()=>{try{tl.textContent=totalsLine(totals(readGrid(f,'wpe')))}catch(e){tl.textContent=e.message}};
++      f.addEventListener('input',refresh);refresh();
++      $$('[data-wp-edit]',out).forEach(b=>b.onclick=()=>{st.employeeId=b.dataset.wpEdit;drawEmployees(out)});
++      $('[data-wp-new]',out)&&($('[data-wp-new]',out).onclick=()=>{st.employeeId='';drawEmployees(out)});
++      f.onsubmit=async e=>{e.preventDefault();let structure;try{structure=readGrid(f,'wpe')}catch(error){toast('Not saved',error.message,'error');return}const r=await save('employees',{id:emp?.id||undefined,employeeNumber:f.employeeNumber.value,name:f.name.value,active:f.active.checked,structure},`${f.name.value} saved.`);if(r){st.employeeId=r.employee?.id||'';drawEmployees(out)}};
++    };
++    // ---------- pay runs ----------
++    const drawRuns=out=>{
++      const run=ctx.runs.find(r=>r.id===st.runId);if(run)return drawRun(out,run);
++      const last=ctx.runs.find(r=>r.status!=='reversed'),t=todayIso(),y=t.slice(0,7);
++      const next=last?(()=>{const d=new Date(last.periodEnd+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+1);const s=d.toISOString().slice(0,10);const e=new Date(d);if(last.frequency==='monthly'){e.setUTCMonth(e.getUTCMonth()+1);e.setUTCDate(0)}else e.setUTCDate(e.getUTCDate()+({weekly:6,biweekly:13,semimonthly:14}[last.frequency]||13));return [s,e.toISOString().slice(0,10)]})():[y+'-01',new Date(Date.UTC(+y.slice(0,4),+y.slice(5,7),0)).toISOString().slice(0,10)];
++      out.innerHTML=`${earlier()}<form class="srp-form" data-wp-run-form><h3>New pay run</h3><div class="srp-form-grid">
++          <label>Pay period from<input type="date" name="periodStart" required value="${esc(next[0])}"></label><label>to<input type="date" name="periodEnd" required value="${esc(next[1])}"></label><label>Pay date<input type="date" name="payDate" required value="${esc(next[1])}"></label>
++          <label>How often<select name="frequency">${Object.entries(FREQ).map(([k,l])=>`<option value="${k}"${(last?.frequency||'monthly')===k?' selected':''}>${esc(l)}</option>`).join('')}</select></label>
++          <label>Start from<select name="copyFrom"><option value="structure">Each employee's pay structure</option>${last?`<option value="last" selected>Repeat the last pay run (${esc(last.number)})</option>`:''}</select></label></div>
++          <p class="srp-note">${ctx.employees.filter(e=>e.active).length} active employees will be included. You can change amounts before posting.</p><div class="srp-actions"><button class="srp-btn" type="submit">Create pay run</button></div></form>
++        <h3>Pay runs</h3><div class="srp-table-wrap"><table class="srp-table" data-wp-runs><thead><tr><th>Run</th><th>Period</th><th>Pay date</th><th class="num">Employees</th><th class="num">Gross</th><th class="num">Net pay</th><th class="num">Employer contributions</th><th>Status</th><th></th></tr></thead><tbody>${ctx.runs.length?ctx.runs.map(r=>`<tr><td>${esc(r.number)}</td><td>${esc(date(r.periodStart))} – ${esc(date(r.periodEnd))}</td><td>${esc(date(r.payDate))}</td><td class="num">${r.employees.length}</td><td class="num">${esc(m(r.grossCents))}</td><td class="num">${esc(m(r.netCents))}</td><td class="num">${esc(m(r.employerCents))}</td><td>${esc(STATUS[r.status]||r.status)}</td><td><button class="srp-btn secondary" type="button" data-wp-open="${esc(r.id)}">Open</button></td></tr>`).join(''):'<tr><td colspan="9">No pay runs yet.</td></tr>'}</tbody></table></div>`;
++      $$('[data-wp-earlier]',out).forEach(b=>b.onclick=()=>b.dataset.wpEarlier==='india'?openIndiaPayroll('registers'):openPayrollHistory());
++      $$('[data-wp-open]',out).forEach(b=>b.onclick=()=>{st.runId=b.dataset.wpOpen;drawRuns(out)});
++      const f=$('[data-wp-run-form]',out);f.onsubmit=async e=>{e.preventDefault();const r=await save('runs',{periodStart:f.periodStart.value,periodEnd:f.periodEnd.value,payDate:f.payDate.value,frequency:f.frequency.value,copyFrom:f.copyFrom.value},'Draft pay run created. Check the amounts, then post it.');if(r){st.runId=r.run.id;drawRuns(out)}};
++    };
++    const drawRun=(out,run)=>{
++      const draft=run.status==='draft';
++      out.innerHTML=`<div class="srp-actions"><button class="srp-btn secondary" type="button" data-wp-back>All pay runs</button></div><h3 data-wp-run-status="${esc(run.status)}">${esc(run.number)} · ${esc(date(run.periodStart))} – ${esc(date(run.periodEnd))} · ${esc(STATUS[run.status]||run.status)}</h3>
++        <p class="srp-note" role="status">Gross ${esc(m(run.grossCents))} · Deductions ${esc(m(run.deductionsCents))} · <b>Net pay ${esc(m(run.netCents))}</b> · Employer contributions ${esc(m(run.employerCents))}${run.paymentDate?` · Paid ${esc(date(run.paymentDate))}`:''}${run.reversal?` · Reversed ${esc(date(run.reversal.date))}: ${esc(run.reversal.reason||'')}`:''}</p>
++        ${run.employees.map(e=>{const t=totals(e.lines);return `<details class="srp-card wp-run-employee" data-wp-run-employee="${esc(e.employeeId)}"${draft?' open':''}><summary>${esc(e.name)} (${esc(e.employeeNumber||'')}) · Net pay ${esc(m(t.net))}</summary>${structureGrid(e.lines,draft,'wpr')}<p class="srp-note">${esc(totalsLine(t))}</p>${draft?'':payslipHtml(run,e)}</details>`}).join('')}
++        <div class="srp-actions">${draft?'<button class="srp-btn secondary" type="button" data-wp-save-run>Save changes</button><button class="srp-btn" type="button" data-wp-post>Post pay run</button><button class="srp-btn danger" type="button" data-wp-delete>Delete draft</button>':''}</div>
++        ${run.status==='posted'?`<form class="srp-form" data-wp-pay-form><h3>Record the net pay payment</h3><div class="srp-form-grid"><label>Paid from<select name="bankAccountId" required>${(ctx.bankAccounts||[]).map(b=>`<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('')}</select></label><label>Payment date<input type="date" name="paymentDate" required value="${esc(run.payDate)}"></label></div><div class="srp-actions"><button class="srp-btn" type="submit">Record payment of ${esc(m(run.netCents))}</button></div></form>`:''}
++        ${['posted','paid'].includes(run.status)?`<form class="srp-form" data-wp-reverse-form><h3>Reverse this pay run</h3><div class="srp-form-grid"><label>Reversal date<input type="date" name="reversalDate" required value="${esc(run.paymentDate||run.payDate)}"></label><label>Reason<input name="reason" required maxlength="300" placeholder="e.g. Wrong pay period"></label></div><div class="srp-actions"><button class="srp-btn danger" type="submit">Reverse pay run</button></div></form>`:''}`;
++      $('[data-wp-back]',out).onclick=()=>{st.runId='';drawRuns(out)};
++      $$('[data-wp-print]',out).forEach(b=>b.onclick=()=>printHtml(b.closest('[data-wp-payslip]').outerHTML));
++      const collect=()=>run.employees.map(e=>({employeeId:e.employeeId,lines:readGrid($(`[data-wp-run-employee="${CSS.escape(e.employeeId)}"]`,out),'wpr')}));
++      const saveRun=async()=>{let employees;try{employees=collect()}catch(error){toast('Not saved',error.message,'error');return false}return !!await save('runs',{runId:run.id,employees},'Pay run updated.')};
++      $('[data-wp-save-run]',out)&&($('[data-wp-save-run]',out).onclick=async()=>{if(await saveRun())draw()});
++      $('[data-wp-post]',out)&&($('[data-wp-post]',out).onclick=async()=>{if(!await saveRun())return;const r=await save('runs/post',{runId:run.id},`${run.number} posted to the General Ledger for ${run.employees.length} employees.`);if(r)draw()});
++      $('[data-wp-delete]',out)&&($('[data-wp-delete]',out).onclick=async()=>{const r=await save('runs/delete',{runId:run.id},'Draft pay run deleted.');if(r){st.runId='';draw()}});
++      const pf=$('[data-wp-pay-form]',out);pf&&(pf.onsubmit=async e=>{e.preventDefault();const r=await save('runs/pay',{runId:run.id,bankAccountId:pf.bankAccountId.value,paymentDate:pf.paymentDate.value},'Net pay payment recorded.');if(r)draw()});
++      const rf=$('[data-wp-reverse-form]',out);rf&&(rf.onsubmit=async e=>{e.preventDefault();const r=await save('runs/reverse',{runId:run.id,reversalDate:rf.reversalDate.value,reason:rf.reason.value},`${run.number} reversed.`);if(r)draw()});
++    };
++    // ---------- register ----------
++    const drawRegister=out=>{
++      const year=String(todayIso()).slice(0,4),live=ctx.runs.filter(r=>['posted','paid'].includes(r.status)&&String(r.payDate).startsWith(year));const per={};
++      for(const r of live)for(const e of r.employees){const t=totals(e.lines),p=per[e.employeeId]||(per[e.employeeId]={name:e.name,number:e.employeeNumber,gross:0,deductions:0,net:0,employer:0,runs:0});p.gross+=t.gross;p.deductions+=t.deductions;p.net+=t.net;p.employer+=t.employer;p.runs++}
++      const rows=Object.values(per),sum=k=>rows.reduce((a,x)=>a+x[k],0);
++      out.innerHTML=`${earlier()}<h3>Year to date ${esc(year)} · posted and paid runs</h3><div class="srp-table-wrap"><table class="srp-table" data-wp-register><thead><tr><th>No.</th><th>Employee</th><th class="num">Pay runs</th><th class="num">Gross</th><th class="num">Deductions</th><th class="num">Net pay</th><th class="num">Employer contributions</th></tr></thead><tbody>${rows.length?rows.map(x=>`<tr><td>${esc(x.number||'')}</td><td>${esc(x.name)}</td><td class="num">${x.runs}</td><td class="num">${esc(m(x.gross))}</td><td class="num">${esc(m(x.deductions))}</td><td class="num">${esc(m(x.net))}</td><td class="num">${esc(m(x.employer))}</td></tr>`).join('')+`<tr><th colspan="3">Total</th><th class="num">${esc(m(sum('gross')))}</th><th class="num">${esc(m(sum('deductions')))}</th><th class="num">${esc(m(sum('net')))}</th><th class="num">${esc(m(sum('employer')))}</th></tr>`:'<tr><td colspan="7">No posted pay runs this year.</td></tr>'}</tbody></table></div>`;
++      $$('[data-wp-earlier]',out).forEach(b=>b.onclick=()=>b.dataset.wpEarlier==='india'?openIndiaPayroll('registers'):openPayrollHistory());
++    };
++    await draw();
++  })}
+   function openIndiaPayroll(startTab='runs'){if(!indiaEdition()){toast('Not available','This payroll is available only in India companies.','error');return}showPage('india-payroll','Payroll','Monthly pay runs, payslips and registers. Employees and deductions are set up in Payroll Set-up; India Masters has every advanced option.',async body=>{
+     const st={tab:startTab,period:todayIso().slice(0,7),runId:'',employeeId:''},m=c=>money(Number(c||0),'INR'),paise=v=>{const t=String(v??'').trim();if(t==='')return 0;const n=Number(t);if(!Number.isFinite(n)||n<0)throw Error('Enter a positive amount.');return Math.round(n*100)},rupees=c=>(Number(c||0)/100).toFixed(2);
+     const KIND={earning:'Earning',deduction:'Deduction',employer_contribution:'Employer contribution',reimbursement:'Reimbursement'},CALC={fixed:'Fixed monthly amount',percent:'Percent of another component',rule:'From a statutory rule',entered:'Entered each pay run'};
+@@ -9668,7 +9773,7 @@ const late=(r?.payments||[]).filter(x=>x.status==='posted'&&!x.bankTransactionId
+         vendors:()=>openVendors(),bills:()=>openBills(),'vendor-notes':()=>openAccountingNotes('vendor'),'vendor-payments':()=>openPayments('vendor'),'ledger-vendor':()=>openLedgers('vendor'),'aging-payable':()=>openAgeing('payable'),
+         'expense-register':()=>openExpenseVouchers(),'expense-vouchers':()=>openExpenseVouchers(),'report-invoice-register':()=>openInvoices({returnModule:'Reports',route:'report-invoice-register'}),'report-document-register':()=>openTradeDocuments(),'report-bill-register':()=>openBills('','',{returnModule:'Reports',route:'report-bill-register'}),'bank-review':()=>openBankReconciliation('','','','post'),'bank-transactions':()=>openImportedTransactions(),'financial-accounts':()=>openFinancialAccounts(),'bank-reconciliation':()=>openBankReconciliation(),'bank-reconciliation-complete':()=>openBankReconciliationCompletion(),'bank-imports':()=>openCurrentStatementImporter(),'bank-transfers':()=>openBankTransfers(),'gl-journal-entry':()=>openManualJournals(),
+         'opening-balances':()=>openOpeningBalances(),'data-import':()=>openDataImport(),'day-book':()=>openDayBook(),'trial-balance-general-ledger':()=>openPeriodTrialBalance('general-ledger','General ledger'),'trial-balance-receivables':()=>openPeriodTrialBalance('receivables','Receivables'),'trial-balance-payables':()=>openPeriodTrialBalance('payables','Payables'),
+-        'payroll-quick-calculator':()=>openPayrollQuickCalculator(),'payroll-employees':()=>openPayrollManager('employees'),'payroll-runs':()=>openPayrollManager('runs'),'payroll-run-edit':()=>openPayrollManager('runs'),'payroll-history':()=>openPayrollHistory(),'payroll-verification':()=>openPayrollVerification(),'payroll-remittance':()=>openPayrollRemittance(),
++        'payroll-quick-calculator':()=>openWorldPayroll('runs'),'payroll-employees':()=>openWorldPayroll('employees'),'payroll-runs':()=>openWorldPayroll('runs'),'payroll-run-edit':()=>openWorldPayroll('runs'),'payroll-history':()=>openPayrollHistory(),'payroll-verification':()=>openPayrollVerification(),'payroll-remittance':()=>openPayrollRemittance(),
+         'bookkeeping-workspace':()=>openBookkeepingWorkspace(),'guided-bookkeeping':()=>openGuidedBookkeeping(),'guided-review':()=>openGuidedTransactionQueue(),'guided-month-end':()=>openGuidedMonthEnd(),'guided-statements':()=>openGuidedStatements(),'guided-financial-statements':()=>openGuidedFinancialStatements(),'agent-center':()=>openAgentCenter(),'payroll-tax-center':()=>openPayrollTaxCenter(),'document-intake':()=>openDocumentIntake(),'collection-drafts':()=>openCollectionDrafts(),'month-end-close':()=>openMonthEndClose(),'native-agent-settings':()=>openNativeAgentSettings(),'reports-centre':()=>openReportsDashboard(),'financial-analyst':()=>openFinancialAnalyst(),'financial-trial-balance':()=>openPeriodTrialBalance('general-ledger','Reports'),'cash-flow':()=>openCashFlow(),'cash-forecast':()=>openFlexibleCashForecast(),'report-gl-account-ledger':()=>openGlAccountLedger('','Reports'),'report-inventory':()=>openProductActivityReport(),'account-access':()=>openAccount(),'bookkeeping-mode-settings':()=>openBookkeepingModeSettings(),'requested-downloads':()=>openRequestedDownloads(),'workspace-preferences':()=>openWorkspacePreferences(),'tegh-preferences':()=>openTeghPreferences(),'tegh-connections':()=>openTeghConnections(),'tegh-ai-licences':()=>openTeghAiLicences(),'tegh-learned-rules':()=>openTeghLearnedRules(),'tegh-improvement-lab':()=>openTeghImprovementLab(),'sales-purchase-defaults':()=>openSalesPurchaseDefaults(),'company-setup':()=>openCompanySetup(),'insights':()=>openInsights(),'company-details':()=>openCompanyDetails(),'india-masters':()=>openIndiaMasters(),'gst-summary':()=>openGstSummary(),'gst-returns':()=>openGstReturns(),'india-payroll':()=>openIndiaPayroll(),'india-tds':()=>openIndiaTds(),'india-home':()=>openIndiaHome(),'india-help':()=>openIndiaHelp(),'sales-tax-rates':()=>openSalesTaxRates(),'tax-codes':()=>openTaxCodes(),'invoice-templates':()=>openInvoiceTemplates(),'company-create':()=>openCreateCompany(),'company-delete':()=>openAccount(),backup:()=>openBackup(),users:()=>openUsers(),rates:()=>openRates(),currencies:()=>openCurrencies(),'period-locking':()=>openPeriodLocks(),support:()=>openSupport(),faq:()=>openFaq(),'tutorial-hub':()=>openTutorialHub(),'audit-history':()=>openAuditHistory(),
+         'advanced-budgets':()=>openAdvancedWorkspace('budgets'),'advanced-assets':()=>openAdvancedWorkspace('assets'),'advanced-analytics':()=>openAdvancedWorkspace('analytics'),'advanced-collections':()=>openAdvancedWorkspace('collections'),'recurring-transactions':()=>openAdvancedWorkspace('recurring','My account','','Recurring Transactions'),
+         'release-administration':()=>openReleaseAdministration(),'site-release-settings':()=>openSiteReleaseSettings(),'client-dashboard-demo':()=>openClientDashboardDemo(),'platform-administration':()=>openPlatformAdmin(),'qa-guardian':()=>openQaGuardian(),'system-incidents':()=>openSystemIncidents(),'modules-access':()=>openModulesAccess(),'platform-feature-control':()=>openPlatformFeatureControl()

@@ -31,4 +31,12 @@ SU=$(tail -1 $OUT/setups.jsonl | python3 -c "import json,sys;print(json.load(sys
 mysql tegh_gate -e "DELETE FROM login_attempts" 2>/dev/null
 timeout 900 node ../coverage/themes.mjs $L1 2>>$OUT/coverage.err | tail -1 > $OUT/themes.json
 timeout 1200 node ../coverage/business.mjs R$R 2>>$OUT/coverage.err | tail -1 > $OUT/business.json
+# One payroll for every country (R220): API with hand-calculated figures for Canada, UK, UAE, Germany and the round's India
+# company; and the screens used like a person in a rotating country and screen size.
+IN=$(tail -1 $OUT/india.jsonl 2>/dev/null | python3 -c "import json,sys;print(json.loads(sys.stdin.read()).get('company',''))" 2>/dev/null)
+PREVI=$(node india-mode.mjs owner)
+timeout 1200 node ../coverage/payroll.mjs R$R $IN 2>>$OUT/coverage.err | tail -1 > $OUT/payroll.json
+PU=("United Kingdom|GBP||1440|900" "Canada|CAD|ON|390|844" "India|INR|KA|768|1024" "United Arab Emirates|AED||1920|1080" "Germany|EUR||390|844" "Australia|AUD|NSW|1366|768")
+for k in 0 1; do IFS='|' read c cu pr w h <<< "${PU[$(( (R * 2 + k) % 6 ))]}"; timeout 600 node ../coverage/payroll-ui.mjs "$c" $cu "$pr" $w $h 2>>$OUT/coverage.err | tail -1 >> $OUT/payroll-ui.jsonl; done
+node india-mode.mjs $PREVI > /dev/null
 echo LIMITS-DONE $R
