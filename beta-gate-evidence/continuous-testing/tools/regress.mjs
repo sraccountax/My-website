@@ -21,6 +21,23 @@ await t('MR-01', 'Report with edited but unapplied dates: the column "⌄" filte
   const toast = await p.evaluate(() => [...document.querySelectorAll('.srp-toast')].map(x => x.innerText).join(' | '));
   return {ok: !errs.length && /Apply the date\/search filters/.test(st) && /Apply the date\/search filters/.test(toast), info: JSON.stringify({errs, status: st.slice(0, 120), toast: toast.slice(0, 160)})};
 });
+await t('MR-14', 'Create Customer and Create Vendor: choosing Custom terms and then switching back to a standard term still saves (the hidden custom-days box no longer blocks the form)', async () => {
+  errs.length = 0; const out = {};
+  for (const [mod, item, table, col] of [['Receivables', 'Create Customer', 'customers', 'name'], ['Payables', 'Create Vendor', 'vendors', 'name']]) {
+    const name = 'MR14 ' + item.split(' ')[1] + ' ' + Date.now().toString(36);
+    await p.evaluate(([m, i]) => TeghPortal.invokeMenuAction(m, i), [mod, item]); await p.waitForSelector('.stage form [name="paymentTerms"]', {timeout: 30000}); await p.waitForTimeout(800);
+    const f = p.locator('.stage form:has([name="paymentTerms"])').first();
+    await f.locator('[name="name"]').fill(name);
+    const prov = f.locator('select[name="province"]'); if (await prov.count()) { const v = await prov.locator('option').evaluateAll(o => o.map(x => x.value).find(Boolean)); if (v) await prov.selectOption(v); }
+    await f.locator('[name="paymentTerms"]').selectOption('custom'); await p.waitForTimeout(300);
+    const std = await f.locator('[name="paymentTerms"] option').evaluateAll(o => o.map(x => x.value).find(v => v && v !== 'custom'));
+    await f.locator('[name="paymentTerms"]').selectOption(std); await p.waitForTimeout(300);
+    await f.locator('button[type=submit]').first().click(); await p.waitForTimeout(3500);
+    out[table+'_why'] = await p.evaluate(() => { const fm=[...document.querySelectorAll('.stage form')].find(x=>x.querySelector('[name=paymentTerms]')); return fm ? [...fm.elements].filter(e=>e.willValidate&&!e.checkValidity()).map(e=>e.name+':'+e.validationMessage).join('; ') + ' | toast: ' + [...document.querySelectorAll('.srp-toast')].map(x=>x.innerText).join(' / ').slice(0,200) : 'form gone'; });
+    out[table] = Number(sql(`SELECT COUNT(*) FROM ${table} WHERE ${col}='${name}'`));
+  }
+  return {ok: out.customers === 1 && out.vendors === 1, info: JSON.stringify({out, errs})};
+});
 await t('MR-02', 'Create menu open while the screen crosses between phone and desktop layouts: the menu re-renders without "Cannot set properties of null" errors', async () => {
   errs.length = 0;
   await p.setViewportSize({width: 390, height: 844}); await p.waitForTimeout(1200);

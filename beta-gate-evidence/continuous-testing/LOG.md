@@ -403,3 +403,18 @@ User request: check that every label is properly aligned, the page is used prope
 - **Noted for later:**
   - the Fixed Assets and Recurring forms at 768 px could not be clicked by the forms tester (to check);
   - Bank Accounts and Match and Post have large empty cards with little data.
+
+## Round 10 (23 Dec, 12:00–14:15 UTC, on R220 WIP with the round 9 fixes)
+
+- The first start at 11:59 failed straight away because the container had restarted and the test server was down. Services were restarted and the round was started again. The failed output was moved aside to round-10-failed-start.
+- **Accounting checks:**
+  - monkey 6 configs; personas 53+23+19+8+8;
+  - regressions 13/13; books 10/10, stock 7/7;
+  - setups 14/14; India 2/2;
+  - themes 23/23, business 17/17, payroll 39/39, payroll screens 2/2.
+- **Accountant review:** AR-01..AR-10 all pass for L1, the UAE company and the India company. The round 9 fixes held: no GIFI or Ind AS outside their countries, phone titles wrap, fields line up.
+- **Real finding, fixed and deployed:**
+  - **F-03:** on Create Customer and Create Vendor, choosing "Custom" payment terms made the days box required. Switching back to a standard term hid the box but left it required.
+  - After that the Save button did nothing, with no message; the browser logged "An invalid form control with name='customTermsDays' is not focusable".
+  - The box is now required only while it is shown, and is disabled when hidden.
+  - **MR-14** (browser): failed on the old code (both forms blocked by customTermsDays) and passes with the fix. Regressions 14/14.
