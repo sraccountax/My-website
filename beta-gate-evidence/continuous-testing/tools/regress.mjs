@@ -111,6 +111,17 @@ await t('MR-10', 'Inventory: a negative net realisable value in a write-down, or
   const okWd = await P('inventory/writedowns', {itemId, nrvPerUnitCents: 600, date: '2026-09-02', reason: 'Market price fell below cost after a recall'});
   return {ok: negAdj.s === 422 && negWd.s === 422 && before === '10000|10000' && after === before && okWd.s === 201 && val() === '10000|6000', info: JSON.stringify({negAdj: [negAdj.s, negAdj.b?.error], negWd: [negWd.s, negWd.b?.error], before, after, okWd: okWd.s, final: val()})};
 });
+await t('MR-11', 'Companies outside Canada with 3-letter states (Australia NSW, VIC) are created without a server error, get no Canadian employer-levy rows, and payroll is refused with its plain message; a Canadian ON company still gets the Ontario EHT levy', async () => {
+  const {S} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw'); const tag = Date.now().toString(36); const out = {};
+  for (const [k, country, prov, cur] of [['au1', 'Australia', 'NSW', 'AUD'], ['au2', 'Australia', 'VIC', 'AUD'], ['ca', 'Canada', 'ON', 'CAD']]) {
+    const r = await o.call('companies', {method: 'POST', company: false, json: {name: `MR11 ${k} ${tag}`, country, province: prov, businessType: 'corporation', taxRegistered: false, taxNumber: '', currency: cur, accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '06-30', booksStartDate: '2026-01-01', chartTemplate: 'default', reportingFramework: 'ifrs'}});
+    const id = r.b?.company?.id || r.b?.id; let levy = '', pay = null;
+    if (id) { levy = sql(`SELECT COUNT(*) FROM employer_levy_profiles WHERE company_id='${id}'`); o.cid = id; const p = await o.call('payroll/setup', {method: 'POST', json: {payrollAccountNumber: '123456789RP0001', remitterType: 'regular', defaultFrequency: 'biweekly'}}); pay = [p.s, p.b?.code]; }
+    out[k] = [r.s, levy, pay];
+  }
+  const ok = ['au1', 'au2'].every(k => out[k][0] === 201 && out[k][1] === '0' && [422, 409].includes(out[k][2]?.[0]) && ['payroll_canada_only', 'payroll_requires_cad'].includes(out[k][2]?.[1])) && out.ca[0] === 201 && out.ca[1] === '1';
+  return {ok, info: JSON.stringify(out)};
+});
 await t('MR-05', 'Foreign-currency receipt at an exchange loss (EUR invoice at 1.50, paid at 1.45) and a foreign vendor payment at a lower rate: the AR and AP reports show no false "unapplied credit" and reconcile to the control accounts', async () => {
   const {S, need} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
   const tag = Date.now().toString(36); const co = need('co', await o.call('companies', {method: 'POST', company: false, json: {name: 'MR05 ' + tag, province: 'ON', businessType: 'corporation', taxRegistered: true, taxNumber: '123456789RT0001', currency: 'CAD', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default'}})); o.cid = co.company?.id || co.id;

@@ -10,3 +10,32 @@ index 4aecf1d..87ccaa8 100644
          $reason = clean_text($input['reason'] ?? '', 'Reason', 500);
          if (mb_strlen($reason) < 12) fail('Explain how the net realisable value was estimated (at least 12 characters).', 422, 'inventory_writedown_reason_required');
          $result = db_transaction_retry(static function () use ($user, $companyId, $itemId, $nrvUnit, $reason, $d, $s): array {
+diff --git a/api/migrations.php b/api/migrations.php
+index b8e1b74..c4f9854 100644
+--- a/api/migrations.php
++++ b/api/migrations.php
+@@ -588,12 +588,12 @@ function ensure_v6_seed_data(?string $onlyCompanyId = null): void
+             }
+             db()->exec('UPDATE accounting_controls SET closed_through_date = NULL WHERE closed_through_date IS NOT NULL');
+         }
+-        $companies = db()->query('SELECT id, province, business_type FROM companies'.(function_exists('tegh_canadian_companies_where')?tegh_canadian_companies_where():''))->fetchAll();
++        $companies = db()->query('SELECT id, province, business_type, country FROM companies'.(function_exists('tegh_canadian_companies_where')?tegh_canadian_companies_where():''))->fetchAll();
+     } else {
+         // New-company path: do not rescan/reseed every tenant while the company
+         // creation transaction is open. The default chart already contains the
+         // v6 control accounts, so only this company's levy/rate rows are needed.
+-        $companyStmt = db()->prepare('SELECT id, province, business_type FROM companies WHERE id = ? LIMIT 1');
++        $companyStmt = db()->prepare('SELECT id, province, business_type, country FROM companies WHERE id = ? LIMIT 1');
+         $companyStmt->execute([$onlyCompanyId]);
+         $companies = $companyStmt->fetchAll();
+     }
+@@ -619,6 +619,9 @@ function ensure_v6_seed_data(?string $onlyCompanyId = null): void
+         WHERE cm.company_id = ? AND cm.role = \'owner\' ORDER BY cm.created_at LIMIT 1');
+     foreach ($companies as $company) {
+         $companyId = (string)$company['id'];
++        // R220: Canadian employer levies and payroll rates apply only to Canadian (and India-pack) companies; payroll is refused elsewhere.
++        $countryCode = function_exists('tegh_country_code') ? (tegh_country_code((string)($company['country'] ?? 'Canada')) ?? 'CA') : 'CA';
++        if (!in_array($countryCode, ['CA', 'IN'], true)) continue;
+         $province = (string)$company['province'];
+         $applicability = $province === 'ON' ? 'jurisdiction_default' : 'not_applicable';
+         $profileInsert->execute([$companyId, $province, $applicability, $companyId, $companyId, $companyId]);

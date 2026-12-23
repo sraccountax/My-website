@@ -253,3 +253,35 @@ New in the limits tier, run every round:
 - **LT-06 (real): a negative net realisable value in a write-down gave a 500.** `safe_cents` accepts negative amounts, so the stock value went below zero and the database check `inventory_items_values_ck` refused it. The user saw "The server could not complete this request".
   - Fix (R220 work copy, deployed to the test server): refuse with 422 `inventory_writedown_nrv_negative` and a plain message. A negative unit cost on a stock-in adjustment was already refused.
   - Regression: MR-10 failed on R219 (500) and passes with the fix. The stock value is unchanged after the refusal, and a valid write-down still posts.
+
+## Coverage tier added (23 Dec, 04:05–04:45 UTC), run in every round from round 8
+
+The user asked for every gap to be covered in every round. Added to `limits/run.sh`:
+
+- **Countries and tax** (`setups.mjs`, all 14 profiles every round, about 20 s each):
+  - Canada: ON sole proprietor, BC partnership on cash basis, QC corporation with GST+QST and a 30 June year-end, AB non-profit.
+  - US: NY corporation, TX partnership on cash basis with 6.25% sales tax.
+  - UK (VAT 20/0); Germany (USt 19/7/0, IFRS); France partnership on cash basis (TVA 20/10/5.5).
+  - Australia (GST 10%, NSW, 30 June); New Zealand (GST 15%); Singapore (GST 9% / zero-rated); South Africa non-profit (VAT 15%); UAE (VAT 5%).
+  - Home currencies: CAD, USD, GBP, EUR, AUD, NZD, SGD, ZAR, AED. Transaction currencies include USD, EUR, GBP, JPY, NZD, AUD, MXN and INR.
+  - New check SU-07: payroll can be enabled for Canadian CAD companies and is refused with a plain reason elsewhere.
+- **Themes and colour** (`coverage/themes.mjs`, on the large company):
+  - Light, Dark and System, each under a light and a dark device; 3 screens each.
+  - Checks the root theme, the real background brightness and text contrast of at least 3:1.
+  - System follows a live device change; the choice survives a reload; no browser errors.
+  - The invoice accent colour is applied to a new invoice and its PDF, while an invoice issued earlier keeps its snapshot.
+- **Business features** (`coverage/business.mjs`, hand-calculated expected figures):
+  - Costing: FIFO 160.00, weighted average 185.00, LIFO (US GAAP) 210.00 with a 50.00 reserve; LIFO refused under IFRS; stock out by adjustment.
+  - Canadian payroll: ON/BC/AB/NS employees on salary and hourly with overtime, and a QC employee refused. CPP and EI are recomputed independently. The GL equals the run, and a reversal brings every account to zero.
+  - Fixed asset: straight-line depreciation posted for 9 months.
+  - Recurring journal run 3 times, with the right dates.
+  - Budget saved and read back.
+  - Year-end: 2025 profit is kept out of 2026 Profit and Loss; after a period close, a journal in the closed period is refused.
+  - Backup → restore into a new company: same trial balance, assets, pay runs, employees and journals.
+- **First results:** setups 14/14 profiles pass; themes 23/23; business 17/17.
+  - Tester errors fixed along the way: CSS `color(srgb …)` parsing; the expected figures for cash-basis VAT/sales tax; the bill tax entry mode.
+- **LT-07 (real): companies in Australia and other countries with 3-letter states could not be created (500).**
+  - Company creation seeded Canadian employer-levy rows for every country, and a state like "NSW" overflowed the two-character `jurisdiction` column.
+  - Fix (R220 work copy, deployed to the test server): the levy and payroll-rate seeding runs only for Canadian and India-pack companies, in both the new-company and the full-install paths.
+  - Regression: MR-11 failed on R219 (500) and passes now: AU NSW and VIC are created with no levy rows and payroll is refused, while ON still gets the EHT levy.
+- **Not possible as tests:** payroll for the US, UK, EU, Australia and other countries. The app offers Canadian payroll (outside Quebec) and India payroll only, and refuses the rest by design; SU-07 checks that refusal. Supporting payroll in other countries would be a new feature.
