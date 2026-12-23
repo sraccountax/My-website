@@ -304,3 +304,22 @@ User request: payroll everywhere is earnings → gross pay, deductions → net p
   - `coverage/payroll.mjs`: Canada, UK, UAE, Germany and the round's India company. Seven components and five employees each; an August run with one change; post; pay; September repeating the last run; reversal. The GL change in each account equals figures summed here, plus refusals, isolation, read-only role, closed period, and backup → restore. First run: 39/39.
   - `coverage/payroll-ui.mjs`: the screens used like a person, in 2 of 6 country and screen-size combinations per round. First runs: UK 1440 5/5, Canada 1440 5/5, India 390 5/5.
 - **Still to do before packaging:** update the gate suites that check the old Canadian payroll menu or wording (intended change), then build R220 and run the full gate.
+
+## Accountant's review added (23 Dec, 05:25–05:40 UTC)
+
+User request: test as a genuine real-world accountant who keeps the books and also watches for anything unusual, including UI and wording.
+
+- **`coverage/accountant.mjs`** runs every round on the large Canadian company, one non-Canadian setup company and the India company.
+  - It opens the screens an accountant checks each month (invoice register, customer ledgers, ageing, vendor invoices, bank matching and reconciliation, journal entry, day book, trial balance, pay runs and register, stock, fixed assets, and the main reports) and keeps a screenshot of each.
+  - Wording checks: placeholder or broken values; internal codes; doubled words; Canadian terms outside Canada; India terms outside India; home-currency symbol; dates written "… To …"; leftover "Payroll Support"/CRA wording; browser errors.
+  - Book checks: the trial balance balances. Unusual balances are listed for the accountant: expense in credit, revenue in debit, an overdrawn bank, suspense not cleared, customers in credit, future-dated journals.
+  - The scheduled check-in now includes a human-style review of the screenshots in every triage.
+- **First review (German GmbH):**
+  - Wording fixed (R220 work copy, deployed):
+    - **W-01:** the LIFO notice and refusal named "IFRS (IAS 2), ASPE (Section 3031) or Ind AS 2" for every company; it now names the company's own standard.
+    - **W-02:** the sidebar, dashboard and back buttons said "Payroll Support" (the old Canadian tool's name); now "Payroll".
+    - **W-03:** the payroll notice appeared above the Pay Runs page title; it now shows only on the Payroll dashboard.
+    - **W-04:** the payslip and run headings said "Sep 1, 2026 To Sep 30, 2026"; now a dash.
+  - Noted for a layout fix: on the Trial Balance at 1440 px the floating Actions button covers the "Closing" column heading; on the new pay run form the "To" date box is narrow and out of line.
+  - Figures reviewed: trial balance balanced; receivables €2,246,869.72 in the ageing = control account; VAT on its own accounts; FX gain/loss account in credit (a net gain, normal).
+  - Tester noise fixed: neighbouring table cells read as doubled words; currency shown as the "EUR" code rather than "€"; an invoice column name.

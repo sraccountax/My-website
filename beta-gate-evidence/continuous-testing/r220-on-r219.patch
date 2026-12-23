@@ -40,10 +40,42 @@ index 7028ada..a30f0d0 100644
      if (str_starts_with($route, 'india/setup/')) { require_once __DIR__ . '/india_setup_r196.php'; handle_india_setup(substr($route, strlen('india/setup/'))); } // R196: short GST and payroll set-up
      if (str_starts_with($route, 'india/masters/')) { require_once __DIR__ . '/india_masters_in2.php'; handle_india_masters(substr($route, strlen('india/masters/'))); } // IN-2
 diff --git a/api/inventory_api_r214.php b/api/inventory_api_r214.php
-index 4aecf1d..87ccaa8 100644
+index 4aecf1d..38394fc 100644
 --- a/api/inventory_api_r214.php
 +++ b/api/inventory_api_r214.php
-@@ -312,6 +312,7 @@ function handle_inventory_r214(string $rest): never
+@@ -3,6 +3,13 @@ declare(strict_types=1);
+ 
+ /* R214: inventory API. See inventory_r214.php for the accounting rules. */
+ 
++/** R220: name the standard that applies to this company (an accountant in Germany need not read about ASPE or Ind AS). */
++function tegh_r220_lifo_standard(string $framework, array $company): string
++{
++    if (function_exists('in3_is_india') && in3_is_india($company)) return 'Ind AS 2';
++    return ['ifrs' => 'IFRS (IAS 2)', 'aspe' => 'ASPE (Section 3031)'][$framework] ?? 'IFRS (IAS 2), ASPE (Section 3031) or Ind AS 2';
++}
++
+ function tegh_r214_inv_qty(mixed $v, string $label = 'Quantity', bool $allowZero = false): int
+ {
+     if (!is_numeric($v)) fail('Enter a number for ' . strtolower($label) . '.', 422, 'inventory_quantity_invalid');
+@@ -54,7 +61,7 @@ function tegh_r214_inv_workspace(array $company, string $access): array
+         'method' => $s['cost_method'] ?? null,
+         'framework' => $framework,
+         'lifoAllowed' => $framework === 'us_gaap',
+-        'lifoReason' => $framework === 'us_gaap' ? 'LIFO is allowed under US GAAP (ASC 330). A company that uses LIFO for US tax must also use it in its financial statements.' : 'LIFO is not allowed under IFRS (IAS 2), ASPE (Section 3031) or Ind AS 2. It is offered only to companies reporting under US GAAP.',
++        'lifoReason' => $framework === 'us_gaap' ? 'LIFO is allowed under US GAAP (ASC 330). A company that uses LIFO for US tax must also use it in its financial statements.' : 'LIFO is not allowed under ' . tegh_r220_lifo_standard($framework, $company) . '. It is offered only to companies reporting under US GAAP.',
+         'accountingBasis' => (string)$company['accounting_basis'],
+         'reasons' => TEGH_R214_INV_REASONS,
+         'locations' => [], 'items' => [], 'products' => [], 'counts' => [], 'movements' => [],
+@@ -135,7 +142,7 @@ function handle_inventory_r214(string $rest): never
+             audit_event($user, $companyId, 'company.reporting_framework_changed', 'company', $companyId, ['from' => $framework, 'to' => 'us_gaap', 'via' => 'inventory settings']);
+             $framework = 'us_gaap';
+         }
+-        if ($method === 'lifo' && $framework !== 'us_gaap') fail('LIFO is not allowed under IFRS (IAS 2), ASPE (Section 3031) or Ind AS 2. It is available only to a company reporting under US GAAP. Set the reporting framework to US GAAP first if that is how this company reports.', 422, 'inventory_lifo_not_permitted');
++        if ($method === 'lifo' && $framework !== 'us_gaap') fail('LIFO is not allowed under ' . tegh_r220_lifo_standard($framework, $company) . '. It is available only to a company reporting under US GAAP. Set the reporting framework to US GAAP first if that is how this company reports.', 422, 'inventory_lifo_not_permitted');
+         if ($enable && (string)$company['accounting_basis'] !== 'accrual') fail('Inventory needs the accrual basis, so cost of goods sold is matched with each sale.', 422, 'inventory_requires_accrual');
+         $current = tegh_r214_inv_settings($companyId, true);
+         $stock = db()->prepare('SELECT COALESCE(SUM(qty_milli),0), COALESCE(SUM(value_cents),0) FROM inventory_items WHERE company_id=?');
+@@ -312,6 +319,7 @@ function handle_inventory_r214(string $rest): never
          $d = $date();
          $itemId = clean_text($input['itemId'] ?? '', 'Item', 64);
          $nrvUnit = safe_cents($input['nrvPerUnitCents'] ?? -1, 'Net realisable value per unit', true);
@@ -475,15 +507,40 @@ index 0000000..eb35fb6
 +    fail('Payroll route not found.', 404, 'route_not_found');
 +}
 diff --git a/assets/tegh-portal-v5990.js b/assets/tegh-portal-v5990.js
-index ff0b908..b17f139 100644
+index ff0b908..60f9509 100644
 --- a/assets/tegh-portal-v5990.js
 +++ b/assets/tegh-portal-v5990.js
-@@ -1066,7 +1066,7 @@ const TeghPortal = (() => {
+@@ -492,7 +492,7 @@ const TeghPortal = (() => {
+     'aging-receivable':{screen:'receivable_ageing',title:'Receivable Ageing',recordType:'receivable',actions:['Change as-of date','Change ageing buckets','Save company default']},
+     'module-payables':{screen:'payables_dashboard',title:'Payables Dashboard',recordType:'payables',actions:['Vendors','Vendor Invoice & Note Register','Supplier Credit Notes','Supplier Debit Notes','Vendor Payments','Vendor Ledgers','Payable Ageing','Period Trial Balance']},
+     'vendor-notes':{screen:'vendor_notes',title:'Supplier Credit and Debit Notes',recordType:'accounting_note',actions:['Choose original bill','Save draft','Post note','Review linked journal','Void note']},
+-    'module-payroll':{screen:'payroll_dashboard',title:'Payroll Support',recordType:'payroll',actions:['Employees','Pay Runs','Payroll Verification','Payroll History']},
++    'module-payroll':{screen:'payroll_dashboard',title:'Payroll',recordType:'payroll',actions:['Employees','Pay Runs','Payroll Verification','Payroll History']},
+     'module-banking':{screen:'banking_workspace',title:'Banking Workspace',recordType:'banking',actions:['Upload Statement','Match And Post Transactions','Manage Bank Accounts','Bank Transaction Report','Bank General Ledger Report','Bank Reconciliation Report']},
+     'module-general-ledger':{screen:'gl_dashboard',title:'General Ledger Dashboard',recordType:'general_ledger',actions:['Journal Entry','Day Book','Period Trial Balance']},
+     'module-reports':{screen:'reports_centre',title:'Reports Centre',recordType:'report',actions:['Financial Statements','Subledger Reports','Banking Reports','Payroll Reports']},
+@@ -556,7 +556,7 @@ const TeghPortal = (() => {
+     invoice:{screen:'customer_invoice_entry',title:'Create Customer Invoice',recordType:'invoice',actions:['Choose customer','Add products and services','Save invoice','Post invoice']},
+     payables:{screen:'payables_dashboard',title:'Payables',recordType:'payables',actions:['Create vendor','Record vendor invoice','Review payables']},
+     expenses:{screen:'expense_register',title:'Expenses',recordType:'expense',actions:['Record expense','Review expenses']},
+-    payroll:{screen:'payroll_workspace',title:'Payroll Support',recordType:'payroll_run',actions:['Review employees','Create pay run','Review payroll history']},
++    payroll:{screen:'payroll_workspace',title:'Payroll',recordType:'payroll_run',actions:['Review employees','Create pay run','Review payroll history']},
+     banking:{screen:'financial_accounts',title:'Manage Bank Accounts',recordType:'bank_account',actions:['Add Bank Account','Review Accounts']},
+     import:{screen:'statement_import',title:'Bank Statement Import',recordType:'bank_statement',actions:['Choose statement','Preview import','Import statement']},
+     review:{screen:'bank_transaction_review',title:'Bank Review',recordType:'bank_transaction',actions:['Review transaction','Assign or match','Post reviewed transaction']},
+@@ -1060,13 +1060,13 @@ const TeghPortal = (() => {
+     if(!stage||!content){toast('Page unavailable','The main workspace is not ready.','error');return}
+     const moduleName=options.module||pageModule(id),isMain=id==='dashboard',isModule=id.startsWith('module-')||['reports-centre','advanced-accounting'].includes(id),route=options.route||id;
+     const backAction=options.back===null?null:(options.back||(isMain?null:(isModule||moduleName==='Audit history'?openDashboard:(moduleName?()=>moduleDashboard(moduleName):openDashboard))));
+-    const backLabel=options.backLabel||(moduleName==='Dashboard'?'Dashboard':isModule?'Main Dashboard':moduleName==='Payroll'?'Payroll Support Dashboard':`${titleCasePhrase(moduleName||'Main')} Dashboard`);
++    const backLabel=options.backLabel||(moduleName==='Dashboard'?'Dashboard':isModule?'Main Dashboard':moduleName==='Payroll'?'Payroll Dashboard':`${titleCasePhrase(moduleName||'Main')} Dashboard`);
+     content.hidden=true;
+     let page=options.cache===false?null:takeCustomPage(route),restored=!!page;
      if(!page){
        page=document.createElement('main');page.className='srp-page';page.dataset.srpPage=id;page.dataset.srpTitle=String(title||'');page.dataset.srpModule=moduleName||'';page.dataset.teghRoute=route;page.dataset.teghRouteCache=options.cache===false?'off':'auto';page.dataset.teghScope=clientScopeKey();page.dataset.teghDataGeneration=String(clientDataGeneration);
        page.innerHTML=`<header class="srp-page-head"><div><h1>${esc(title)}</h1><p>${esc(description)}</p></div><div class="tegh-page-head-actions"><div data-tegh-report-actions hidden></div>${backAction?`<button class="srp-back" type="button">Back to ${esc(backLabel)}</button>`:''}</div></header><div class="srp-page-body"><div class="srp-card" data-route-loading role="status" aria-live="polite" aria-label="Loading ${esc(title)}"><div class="srp-kpi-skeleton" aria-hidden="true"></div><div class="srp-table-skeleton" aria-hidden="true"></div></div></div>`;
 -      if((moduleName==='Payroll'||id==='module-payroll')&&!indiaEdition()){$('.srp-page-head',page).insertAdjacentHTML('afterend',payrollSupportNoticeMarkup());fillPayrollRateTables(page)}
-+      if(moduleName==='Payroll'||id==='module-payroll'){$('.srp-page-head',page).insertAdjacentHTML('afterend','<aside class="payroll-support-notice" data-payroll-support-notice role="note" aria-label="Payroll"><b>Payroll</b><span>Add the earnings, deductions and employer contributions you pay, give each employee a pay structure, then run payroll for everyone in one step. You enter the amounts, including tax and statutory deductions at the rates that apply to you; Tegh does the totals, payslips and the General Ledger posting.</span></aside>')} // R220
++      if(id==='module-payroll'){$('.srp-page-head',page).insertAdjacentHTML('afterend','<aside class="payroll-support-notice" data-payroll-support-notice role="note" aria-label="Payroll"><b>Payroll</b><span>Add the earnings, deductions and employer contributions you pay, give each employee a pay structure, then run payroll for everyone in one step. You enter the amounts, including tax and statutory deductions at the rates that apply to you; Tegh does the totals, payslips and the General Ledger posting.</span></aside>')} // R220
        if(isConsolidated())$('.srp-page-head',page).insertAdjacentHTML('afterend','<div class="srp-consolidated-banner"><b>Consolidated view</b><span>Balances and matching records are merged across the selected companies. This view is read-only; exports include the consolidated results.</span></div>');
      }
      page.dataset.teghRenderState='loading';page.setAttribute('aria-busy','true');
@@ -505,6 +562,24 @@ index ff0b908..b17f139 100644
      'Inventory':{Activity:['Stocked Items','Stock Counts','Stock Transfers','Stock Adjustments','Inventory Write-downs','Purchase Orders','Sales Orders','Inventory Settings'],Reports:['Inventory Valuation','Stock Movement History','Cost of Goods Sold and Gross Margin','Stock Movements Log','Product Activity']},
      'Advanced accounting':{Activity:['Budgets','Fixed Assets','Recurring Transactions'],Reports:['Analytics','Collections']}
    };
+@@ -1245,7 +1245,7 @@ const TeghPortal = (() => {
+   // buttons - see `standalone` further down). Redirecting just the two
+   // visible-text render sites through this map avoids a much riskier rename
+   // of all ~20 internal references to the 'My account' string.
+-  const fullModuleDisplayNames={'Dashboard':'Dashboard','Banking':'Banking','Receivables':'Receivables','Payables':'Payables','Inventory':'Inventory','General ledger':'General Ledger','Payroll':'Payroll Support','Reports':'Reports','Advanced accounting':'Advanced Accounting','My account':'Settings'};
++  const fullModuleDisplayNames={'Dashboard':'Dashboard','Banking':'Banking','Receivables':'Receivables','Payables':'Payables','Inventory':'Inventory','General ledger':'General Ledger','Payroll':'Payroll','Reports':'Reports','Advanced accounting':'Advanced Accounting','My account':'Settings'};
+   const guidedModuleDisplayNames={'Dashboard':'Home','Receivables':'Money In','Payables':'Money Out','Inventory':'Inventory','Banking':'Banking','Reports':'Reports','My account':'Settings'};
+   const fullNavigationOrder=['Dashboard','Banking','Receivables','Payables','Inventory','General ledger','Payroll','Reports','Advanced accounting'];
+   const guidedNavigationOrder=['Dashboard','Receivables','Payables','Inventory','Banking','Reports'];
+@@ -1267,7 +1267,7 @@ const TeghPortal = (() => {
+     'Receivables':{icon:'AR',title:'Receivables',desc:'Create invoices, collect receipts, and manage customer balances.'},
+     'Payables':{icon:'AP',title:'Payables',desc:'Track vendor invoices, payments, ledgers, and ageing.'},
+     'Inventory':{icon:'IN',title:'Inventory',desc:'Stocked items, counts, transfers, adjustments and write-downs, orders, and stock valuation reports.'},
+-    'Payroll':{icon:'PL',title:'Payroll Support',desc:'Payroll calculations and accounting records: employees, pay runs, review, posting and history.'},
++    'Payroll':{icon:'PL',title:'Payroll',desc:'Payroll calculations and accounting records: employees, pay runs, review, posting and history.'},
+     'Banking':{icon:'▤',title:'Banking Workspace',desc:'Upload statements, match or post transactions, manage transfers, and review banking reports.'},
+     'General ledger':{icon:'GL',title:'General ledger',desc:'Create journals and expenses, then review the Day Book, trial balance, and GIFI report.'},
+     'Advanced accounting':{icon:'AA',title:'Advanced accounting',desc:'Manage budgets, fixed assets, analytics, and collections.'},
 @@ -1436,7 +1436,7 @@ const TeghPortal = (() => {
    const INDIA_HIDDEN_ITEMS=new Set(['GIFI Report','Tax Code Report','GST/HST/PST Summary','CRA Remittance','Payroll Rates','Payroll & Tax Center','Quick Calculation','Employees','Pay Run Register','Payroll Verification','Payroll History','Sales & Purchase Defaults','Bookkeeping Mode']);
    function menuItemAllowed(module,name,access=companyAccess(authCache)){
@@ -655,6 +730,24 @@ index ff0b908..b17f139 100644
    function openIndiaPayroll(startTab='runs'){if(!indiaEdition()){toast('Not available','This payroll is available only in India companies.','error');return}showPage('india-payroll','Payroll','Monthly pay runs, payslips and registers. Employees and deductions are set up in Payroll Set-up; India Masters has every advanced option.',async body=>{
      const st={tab:startTab,period:todayIso().slice(0,7),runId:'',employeeId:''},m=c=>money(Number(c||0),'INR'),paise=v=>{const t=String(v??'').trim();if(t==='')return 0;const n=Number(t);if(!Number.isFinite(n)||n<0)throw Error('Enter a positive amount.');return Math.round(n*100)},rupees=c=>(Number(c||0)/100).toFixed(2);
      const KIND={earning:'Earning',deduction:'Deduction',employer_contribution:'Employer contribution',reimbursement:'Reimbursement'},CALC={fixed:'Fixed monthly amount',percent:'Percent of another component',rule:'From a statutory rule',entered:'Entered each pay run'};
+@@ -4818,7 +4923,7 @@ const TeghPortal = (() => {
+     content.hidden=false;
+     let bar=$('.srp-core-backbar',content);
+     if(!bar){bar=document.createElement('div');bar.className='srp-core-backbar';content.prepend(bar)}
+-    const targetLabel=`Back to ${targetModule==='Payroll'?'Payroll Support':titleCasePhrase(targetModule)} Dashboard`;
++    const targetLabel=`Back to ${titleCasePhrase(targetModule)} Dashboard`;
+     let backButton=$('button',bar);
+     if(!backButton||backButton.textContent!==targetLabel){bar.innerHTML=`<button class="srp-back" type="button">${esc(targetLabel)}</button>`;backButton=$('button',bar)}
+     backButton.dataset.srpCoreTarget=targetModule;
+@@ -9529,7 +9634,7 @@ const late=(r?.payments||[]).filter(x=>x.status==='posted'&&!x.bankTransactionId
+             const next=guidance.nextAction;if(next?.actionId||next?.actionKey)result.insertAdjacentHTML('beforeend',`<button type="button" class="srp-btn secondary" data-guidance-action="${esc(next.actionId||next.actionKey)}" data-guidance-next>${esc(next.label||'Open workflow')}</button>`);
+             $$('[data-guidance-action]',result).forEach(button=>button.onclick=async()=>{button.disabled=true;try{const continuation=button.hasAttribute('data-guidance-next')?next:steps[Number(button.dataset.guidanceStep)],opened=await invokeGuidanceNavigation(button.dataset.guidanceAction,{...parameters,...continuation?.parameters});if(opened)options.onNavigate?.();else button.disabled=false}catch(error){button.disabled=false;toast('Workflow did not open',userFacingError(error),'error')}});focusResult();
+           }catch(error){if(live()&&token===requestNumber)result.innerHTML=`<p role="alert">Analysis unavailable: ${esc(userFacingError(error))}</p>`}};
+-        const renderCards=()=>{const groupNames={Banking:'Banking',Receivables:'Money in (customers)',Payables:'Money out (suppliers)',Payroll:'Payroll Support',Reports:'Reports',Documents:'Documents','Month-End':'Month-end',Setup:'Settings and setup',Today:'Other'},visible=actions.filter(action=>!assistHiddenAction(action,'')),order=['Receivables','Payables','Banking','Reports','Payroll','Month-End','Documents','Setup','Today'];
++        const renderCards=()=>{const groupNames={Banking:'Banking',Receivables:'Money in (customers)',Payables:'Money out (suppliers)',Payroll:'Payroll',Reports:'Reports',Documents:'Documents','Month-End':'Month-end',Setup:'Settings and setup',Today:'Other'},visible=actions.filter(action=>!assistHiddenAction(action,'')),order=['Receivables','Payables','Banking','Reports','Payroll','Month-End','Documents','Setup','Today'];
+           $('[data-command-list]',body).innerHTML=order.map(name=>{const items=visible.filter(action=>(action.command_category||'Today')===name);if(!items.length)return '';return `<details class="tegh-assist-group"><summary>${esc(groupNames[name]||name)} <small>${items.length}</small></summary><ul>${items.map(action=>`<li><button type="button" class="tegh-assist-item" data-command-id="${esc(action.action_id)}"><b>${esc(action.plain_label)}</b><span>${esc(assistActionHint(action))}</span></button>${action.quick_action_eligible?`<button type="button" class="tegh-assist-pin" data-command-pin="${esc(action.action_id)}" aria-pressed="${pinned.has(action.action_id)}" aria-label="${pinned.has(action.action_id)?'Remove from':'Add to'} Quick Actions" title="${pinned.has(action.action_id)?'Remove from':'Add to'} Quick Actions">${pinned.has(action.action_id)?'★':'☆'}</button>`:''}</li>`).join('')}</ul></details>`}).join('');
+           $$('[data-command-id]',body).forEach(button=>button.onclick=()=>{const action=actions.find(item=>item.action_id===button.dataset.commandId),form=$('[data-command-free-text]',body);if(!action)return;form.elements.namedItem('query').value=action.plain_label;form.requestSubmit();$('.tegh-command-workspace',body)?.scrollIntoView({block:'start',behavior:'smooth'})});
+           $$('[data-command-pin]',body).forEach(button=>button.onclick=async()=>{const id=button.dataset.commandPin;if(pinned.has(id))pinned.delete(id);else if(pinned.size<7)pinned.add(id);else{toast('Seven Quick Actions already chosen','Remove one first.','error');return}try{await api('agent/interface-preferences',{method:'PUT',json:{quickActionMode:mode,actionIds:[...pinned]}});renderCards()}catch(error){toast('Quick Actions not saved',userFacingError(error),'error')}})};
 @@ -9668,7 +9773,7 @@ const late=(r?.payments||[]).filter(x=>x.status==='posted'&&!x.bankTransactionId
          vendors:()=>openVendors(),bills:()=>openBills(),'vendor-notes':()=>openAccountingNotes('vendor'),'vendor-payments':()=>openPayments('vendor'),'ledger-vendor':()=>openLedgers('vendor'),'aging-payable':()=>openAgeing('payable'),
          'expense-register':()=>openExpenseVouchers(),'expense-vouchers':()=>openExpenseVouchers(),'report-invoice-register':()=>openInvoices({returnModule:'Reports',route:'report-invoice-register'}),'report-document-register':()=>openTradeDocuments(),'report-bill-register':()=>openBills('','',{returnModule:'Reports',route:'report-bill-register'}),'bank-review':()=>openBankReconciliation('','','','post'),'bank-transactions':()=>openImportedTransactions(),'financial-accounts':()=>openFinancialAccounts(),'bank-reconciliation':()=>openBankReconciliation(),'bank-reconciliation-complete':()=>openBankReconciliationCompletion(),'bank-imports':()=>openCurrentStatementImporter(),'bank-transfers':()=>openBankTransfers(),'gl-journal-entry':()=>openManualJournals(),

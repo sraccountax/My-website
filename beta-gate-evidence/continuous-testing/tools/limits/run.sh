@@ -39,4 +39,10 @@ timeout 1200 node ../coverage/payroll.mjs R$R $IN 2>>$OUT/coverage.err | tail -1
 PU=("United Kingdom|GBP||1440|900" "Canada|CAD|ON|390|844" "India|INR|KA|768|1024" "United Arab Emirates|AED||1920|1080" "Germany|EUR||390|844" "Australia|AUD|NSW|1366|768")
 for k in 0 1; do IFS='|' read c cu pr w h <<< "${PU[$(( (R * 2 + k) % 6 ))]}"; timeout 600 node ../coverage/payroll-ui.mjs "$c" $cu "$pr" $w $h 2>>$OUT/coverage.err | tail -1 >> $OUT/payroll-ui.jsonl; done
 node india-mode.mjs $PREVI > /dev/null
+# Accountant's review (every round): key screens and reports of the large Canadian company, this round's last
+# non-Canadian setup company and the India company, with screenshots kept for a human-style review in triage.
+SUX=$(grep -h '"company"' $OUT/setups.jsonl 2>/dev/null | python3 -c "import json,sys;r=[json.loads(l) for l in sys.stdin if l.strip()];x=[d['company'] for d in r if not d.get('profile','').startswith('ca-')];print(x[$R % len(x)] if x else '')" 2>/dev/null)
+PREVA=$(node india-mode.mjs owner)
+for c in $L1 $SUX $IN; do [ -n "$c" ] && timeout 900 node ../coverage/accountant.mjs $c $OUT/accountant/$c 2>>$OUT/coverage.err | tail -1 >> $OUT/accountant.jsonl; done
+node india-mode.mjs $PREVA > /dev/null
 echo LIMITS-DONE $R
