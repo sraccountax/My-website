@@ -77,6 +77,7 @@ try {
   await tb.p.screenshot({path: '/srv/gate/ev/shots/r218-inventory-topbar.png'});
   await t('NAV-04', 'Owner, top bar layout: Inventory is in the top menu bar and opens its Activity and Reports items', async () => ({ok: top.layout === 'top' && (top.labels.some(l => /^Inventory/.test(l)) || topItems.length > 0) && ALL.filter(n => topItems.some(x => x.includes(n))).length >= 10 && !tb.errs.length, info: JSON.stringify({put: put.s, layout: top.layout, labels: top.labels.slice(0, 12), topItems: topItems.slice(0, 16), errs: tb.errs})}));
   await tb.ctx.close(); await setLayout('side');
+  rec('NAV-X', A, 'suite ran to the end', 'PASS', 'completed');
 } catch (e) { rec('NAV-X', A, 'suite ran to the end', 'FAIL', String(e.message || e).slice(0, 500)); }
 await b.close();
 save('r218nav.json');
