@@ -111,6 +111,15 @@ await t('MR-10', 'Inventory: a negative net realisable value in a write-down, or
   const okWd = await P('inventory/writedowns', {itemId, nrvPerUnitCents: 600, date: '2026-09-02', reason: 'Market price fell below cost after a recall'});
   return {ok: negAdj.s === 422 && negWd.s === 422 && before === '10000|10000' && after === before && okWd.s === 201 && val() === '10000|6000', info: JSON.stringify({negAdj: [negAdj.s, negAdj.b?.error], negWd: [negWd.s, negWd.b?.error], before, after, okWd: okWd.s, final: val()})};
 });
+await t('MR-13', 'LIFO wording names only the standards that apply: a UAE company with no framework chosen is told IFRS (IAS 2), a Canadian one IFRS or ASPE, and neither mentions Ind AS', async () => {
+  const {S} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw'); const tag = Date.now().toString(36); const out = {};
+  for (const [k, country, prov, cur] of [['ae', 'United Arab Emirates', '', 'AED'], ['ca', 'Canada', 'ON', 'CAD']]) {
+    const r = await o.call('companies', {method: 'POST', company: false, json: {name: `MR13 ${k} ${tag}`, country, province: prov, businessType: 'corporation', taxRegistered: false, taxNumber: '', currency: cur, accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default'}});
+    o.cid = r.b?.company?.id || r.b?.id; const w = await o.call('inventory'); out[k] = [r.s, w.s, String(w.b?.lifoReason || '')];
+  }
+  const ae = out.ae[2], ca = out.ca[2];
+  return {ok: /IFRS \(IAS 2\)/.test(ae) && !/Ind AS|ASPE/.test(ae) && /IFRS \(IAS 2\) or ASPE/.test(ca) && !/Ind AS/.test(ca), info: JSON.stringify(out)};
+});
 await t('MR-11', 'Companies outside Canada with 3-letter states (Australia NSW, VIC) are created without a server error, get no Canadian employer-levy rows, and payroll is refused with its plain message; a Canadian ON company still gets the Ontario EHT levy', async () => {
   const {S} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw'); const tag = Date.now().toString(36); const out = {};
   for (const [k, country, prov, cur] of [['au1', 'Australia', 'NSW', 'AUD'], ['au2', 'Australia', 'VIC', 'AUD'], ['ca', 'Canada', 'ON', 'CAD']]) {

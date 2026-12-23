@@ -377,3 +377,29 @@ User request: check that every label is properly aligned, the page is used prope
   - the transfer form defaults From and To to the same location;
   - "Difference €0.00" shown in red on an empty journal.
 - **Round 9** started at 08:07 at the user's request (fixes L-02, L-03, W-05 and W-06 wait for the end of round 9).
+
+## Round 9 (23 Dec, 08:07–10:55 UTC, on R220 WIP)
+
+- **Accounting checks:**
+  - monkey 6 configs, 1,591 steps, no findings; personas 53+23+19+8+8;
+  - regressions 12/12; books 10/10, stock 7/7;
+  - setups 14/14; India private limited and section 8 both pass;
+  - themes 23/23, business 17/17, payroll 39/39;
+  - payroll screens 2/2 combos pass; forms 2 configs with 277 submissions.
+- **Deployed after the round** (from the work copy): L-02, L-03, W-05, W-06 and the new fixes below. Regressions 13/13 after the deploy (new MR-13).
+- **Real findings, fixed in the R220 work copy and deployed:**
+  - **W-07:** a UAE company had the GIFI Report on its Reports page.
+    - Opening that report or the Chart of Accounts wrote Canadian GIFI codes to its accounts.
+    - GIFI Report, GIFI Mapping and CRA Remittance are now shown only for Canadian companies. Outside Canada they say what GIFI is and point to the Balance Sheet and Profit and Loss.
+    - The standard GIFI codes are filled in only for Canadian companies.
+  - **W-08 (AR-05):** the LIFO refusal for a company with no reporting framework chosen named "IFRS (IAS 2), ASPE (Section 3031) or Ind AS 2". It now says IFRS (IAS 2) outside Canada and IFRS or ASPE in Canada; India keeps Ind AS 2. MR-13 checks this.
+  - **L-04:** on phones, long page titles were cut off with "…" ("Cost of Goods Sold and Gross Marg…"). They now wrap to two lines.
+  - **L-05:** form fields in one row did not line up.
+    - On Create Customer and Create Vendor, State, Province or Region sat 25 px lower than Postal Code and Country, because its "(optional code)" hint wrapped under the label.
+    - On the India vendor invoice, Supplier's State and Currency sat 12 px lower than Place of Supply, because that field's hint stretched the row.
+    - The label is now "State or Region", with "Optional · e.g. NY, MH, ENG" in the box.
+    - Labels now keep their box at the top of the row.
+- **Tester noise fixed:** AR-01 flagged the seeded hostile name "{{template}} ${injection} Ltd", which is shown escaped as intended.
+- **Noted for later:**
+  - the Fixed Assets and Recurring forms at 768 px could not be clicked by the forms tester (to check);
+  - Bank Accounts and Match and Post have large empty cards with little data.

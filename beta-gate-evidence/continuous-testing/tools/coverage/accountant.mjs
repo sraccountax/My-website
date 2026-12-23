@@ -46,7 +46,7 @@ await b.close();
 // ---------- wording and display checks ----------
 const all = texts.map(t => `[${t.label}] ` + t.text).join('\n');
 const find = (re, n = 6) => { const out = []; for (const t of texts) { const m = t.text.match(re); if (m) out.push(`${t.label}: "${t.text.slice(Math.max(0, m.index - 40), m.index + m[0].length + 30).replace(/\s+/g, ' ')}"`); if (out.length >= n) break; } return out; };
-const leaks = find(/\b(undefined|NaN|\[object Object\]|Invalid Date)\b|\$\{|(?<![\w.])-0\.00\b|-\$0\.00|\bnull\b(?! and void)/);
+const leaks = find(/\b(undefined|NaN|\[object Object\]|Invalid Date)\b|\$\{(?!injection\})|(?<![\w.])-0\.00\b|-\$0\.00|\bnull\b(?! and void)/);
 rec('AR-01', 'No placeholder or broken values on screen (undefined, NaN, [object Object], Invalid Date, ${…}, -0.00, null)', !leaks.length, leaks.join(' || ') || 'none');
 const codes = find(/(?<![\w./@-])[a-z]+_[a-z_]+(?![\w./@-])/);
 rec('AR-02', 'No internal codes shown to the user (snake_case words such as not_posted, cash_basis)', !codes.length, codes.join(' || ') || 'none');
