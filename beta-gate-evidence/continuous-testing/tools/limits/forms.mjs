@@ -75,6 +75,8 @@ async function feedback() {
   });
 }
 // Menu items that open forms (whatever this role and mode show).
+const PHONE = p.viewportSize().width < 1000, VW = p.viewportSize(); // phone: reach each screen through the desktop sidebar, then test its form at phone width (phone navigation itself is covered by crawl.mjs)
+if (PHONE) { await p.setViewportSize({width: 1440, height: 900}); await p.waitForTimeout(800); }
 const items = await p.evaluate(() => [...document.querySelectorAll('aside.sidebar nav .srp-nav-parent')].filter(x => !x.hidden).map(x => x.dataset.srpLabel));
 const want = /create|new|entry|products|payments|bank accounts|counts|transfers|adjust|write-down|settings|budgets|fixed assets|recurring|employees|quick calculation|orders|invoices|upload statement|add|record|enter|pay|sell|buy|count|move/i;
 const targets = [];
@@ -85,7 +87,8 @@ for (const par of items) {
   const subs = await p.evaluate(par => { const el = document.querySelector(`aside.sidebar nav .srp-nav-parent[data-srp-label="${par}"]`); return el?.nextElementSibling ? [...el.nextElementSibling.querySelectorAll('button')].filter(x => !x.hidden).map(x => x.textContent.trim().replace(/\s+/g, ' ')) : []; }, par);
   for (const s of subs) if (want.test(s)) targets.push([par, s]);
 }
-const open = async (par, s) => { const m = p.locator('.r19-mobile-menu'); if (await m.count() && await m.first().isVisible()) await m.first().click().catch(() => {}); const loc = p.locator(`aside.sidebar nav .srp-nav-parent[data-srp-label="${par}"]`); if (await loc.getAttribute('aria-expanded') !== 'true') { await loc.click({timeout: 4000}); await p.waitForTimeout(250); } await loc.locator('xpath=following-sibling::*[1]').locator('button').filter({hasText: s}).first().click({timeout: 5000}); await p.waitForTimeout(1800); };
+const open = async (par, s) => { if (PHONE) { await p.setViewportSize({width: 1440, height: 900}); await p.waitForTimeout(500); } await open0(par, s); if (PHONE) { await p.setViewportSize(VW); await p.waitForTimeout(900); } };
+const open0 = async (par, s) => { const m = p.locator('.r19-mobile-menu'); if (await m.count() && await m.first().isVisible()) await m.first().click().catch(() => {}); const loc = p.locator(`aside.sidebar nav .srp-nav-parent[data-srp-label="${par}"]`); if (await loc.getAttribute('aria-expanded') !== 'true') { await loc.click({timeout: 4000}); await p.waitForTimeout(250); } await loc.locator('xpath=following-sibling::*[1]').locator('button').filter({hasText: s}).first().click({timeout: 5000}); await p.waitForTimeout(1800); };
 let submits = 0;
 async function recover() { await p.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}).catch(() => {}); await p.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar,.topbar'), null, {timeout: 60000}).catch(() => {}); await p.waitForTimeout(1500); }
 for (const [par, s] of targets) {

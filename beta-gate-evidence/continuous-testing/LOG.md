@@ -239,3 +239,17 @@ New in the limits tier, run every round:
 - **After deploying the R219 API files:** MR-01..MR-09 9/9 pass. Setups uk-ltd-gbp, ca-np-ab, ae-sole-aed and ca-part-bc-cash pass every check, SU-06 chart wording included. India llp TN and private_limited MH pass VIN-01..07, with 6 payroll runs each (the ptState fix works). The India pack flag is restored to off.
 - **R219 package built:** cache token `5990-r219-limits`, 504 manifest entries, 18 files changed. The full gate is running.
 - **R219 full gate (21:34):** PASS 1,355, INFO 13, FAIL 5. The 5 failures are the same known pre-existing ones as R216–R218 (r145:DI-SCAN, r166:DD-01, r172:RT-04, r183:BT-05, r200:UI-01). Package SHA-256 bf1a5a0efcf7b20c7790545be167f6eabcfd13a35cbd4e97d231435b7119f5bb. Delivered.
+
+## Round 7 (23 Dec, 00:01–02:14 UTC, on R219)
+
+- **Interrupted once:** a container restart stopped the round after 5 of the 6 monkey configs. `round.sh` now resumes after the configs already done.
+- **Results:** monkey 6 configs with 1,624 steps and 0 findings; regressions 9/9; personas 53+23+19+8+8; stock S-01..S-07 7/7.
+- **Crawl:** 5 configs with 549 screens. The one finding was tester noise: the India company was asked for Guided mode, but India companies use Full Accounting by design. That crawl now runs in Full.
+- **Forms:** 2 runs.
+  - 60 click timeouts at phone width were tester noise. The tester followed desktop sidebar paths, so it now navigates at desktop width and tests each form at phone width. A re-run gave 12 forms, 55 submits and 0 findings.
+  - **LT-06 (real)** came from the other run; see below.
+- **Setups:** ca-sole-on, ca-part-bc-cash and ca-corp-qc-fy0630 all pass. India section 8 (GJ) and proprietorship (KA) pass VIN-01..07.
+- **Books:** L-01..L-10 returned 403 because the R219 full gate (22 Dec) started from a fresh database and removed the large company. This was not an app bug. `run.sh` now re-seeds it when it is missing, and after a re-seed on R219 the checks are 10/10.
+- **LT-06 (real): a negative net realisable value in a write-down gave a 500.** `safe_cents` accepts negative amounts, so the stock value went below zero and the database check `inventory_items_values_ck` refused it. The user saw "The server could not complete this request".
+  - Fix (R220 work copy, deployed to the test server): refuse with 422 `inventory_writedown_nrv_negative` and a plain message. A negative unit cost on a stock-in adjustment was already refused.
+  - Regression: MR-10 failed on R219 (500) and passes with the fix. The stock value is unchanged after the refusal, and a valid write-down still posts.

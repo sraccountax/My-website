@@ -5,6 +5,8 @@
 cd /srv/gate/t && . ./clock.env && export NODE_EXTRA_CA_CERTS=/srv/gate/pki/ca.crt NODE_OPTIONS="--import /srv/gate/t/mfa-preload.mjs"
 R=$1; OUT=$2/limits; mkdir -p $OUT; cd limits
 L1=$(python3 -c "import json;print(json.load(open('expected-L1.json'))['id'])")
+# A full gate starts from a fresh database, so re-create the large company when it is gone.
+if [ -z "$(mysql -N tegh_gate -e "SELECT id FROM companies WHERE id='$L1'" 2>/dev/null)" ]; then timeout 1800 node seed.mjs L1 > $OUT/seed-L1.log 2>&1; echo "re-seeded L1" >> $OUT/notes.txt; L1=$(python3 -c "import json;print(json.load(open('expected-L1.json'))['id'])"); fi
 timeout 900 node check.mjs L1 2>/dev/null | tail -1 > $OUT/books.json
 timeout 1800 node stock.mjs R$R 2>/dev/null | tail -1 > $OUT/stock.json
 SC=$(python3 -c "import json;print(json.load(open('$OUT/stock.json'))['company'])" 2>/dev/null)
@@ -22,5 +24,5 @@ for k in 0 1 2; do i=$(( (R * 3 + k) % 7 )); timeout 1500 node setups.mjs ${PROF
 bash india-run.sh $R $OUT > $OUT/india.txt 2>&1
 SU=$(tail -1 $OUT/setups.jsonl | python3 -c "import json,sys;print(json.load(sys.stdin)['company'])" 2>/dev/null); IN=$(tail -1 $OUT/india.jsonl | python3 -c "import json,sys;print(json.load(sys.stdin).get('company',''))" 2>/dev/null)
 [ -n "$SU" ] && timeout 2400 node crawl.mjs $SU owner full side light 1440 900 $OUT/crawl 2>/dev/null | tail -1 >> $OUT/crawl.jsonl
-[ -n "$IN" ] && PREV=$(node india-mode.mjs owner) && timeout 2400 node crawl.mjs $IN owner guided side dark 390 844 $OUT/crawl 2>/dev/null | tail -1 >> $OUT/crawl.jsonl; [ -n "$IN" ] && node india-mode.mjs $PREV >/dev/null
+[ -n "$IN" ] && PREV=$(node india-mode.mjs owner) && timeout 2400 node crawl.mjs $IN owner full side dark 390 844 $OUT/crawl 2>/dev/null | tail -1 >> $OUT/crawl.jsonl; [ -n "$IN" ] && node india-mode.mjs $PREV >/dev/null
 echo LIMITS-DONE $R

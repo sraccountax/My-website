@@ -95,6 +95,22 @@ await t('MR-09', 'Japanese yen (no minor unit): an invoice of 3 x ¥3.33 (¥9.99
   const p1 = await pay(50), p2 = await pay(100000);
   return {ok: bad.s === 422 && bad.b?.code === 'currency_whole_units' && good.s === 201 && home === '1900' && p1.s === 422 && p1.b?.code === 'currency_whole_units' && [200, 201].includes(p2.s), info: JSON.stringify({bad: [bad.s, bad.b?.error], good: good.s, home, p1: [p1.s, p1.b?.code], p2: p2.s})};
 });
+await t('MR-10', 'Inventory: a negative net realisable value in a write-down, or a negative unit cost on a stock-in adjustment, is refused with a clear message (not a server error); stock value is unchanged; a valid write-down still posts', async () => {
+  const {S, need} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw'); const tag = Date.now().toString(36);
+  const co10 = need('co', await o.call('companies', {method: 'POST', company: false, json: {name: 'MR10 ' + tag, province: 'ON', businessType: 'corporation', taxRegistered: true, taxNumber: '123456789RT0001', currency: 'CAD', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '2026-12-31', booksStartDate: '2026-01-01', testMode: true}})); o.cid = co10.company?.id || co10.id;
+  const P = (r, j) => o.call(r, {method: 'POST', json: j});
+  need('inv on', await P('inventory/settings', {enabled: true, method: 'weighted_average'}));
+  const pid = need('p', await P('portal/products', {kind: 'product', code: 'MR10' + tag.slice(-4), name: 'MR10 widget ' + tag, description: '', unitPriceCents: 2000})); const pidv = pid.item?.id || pid.id || pid.product?.id;
+  const it = need('item', await P('inventory/items', {productServiceId: pidv, unit: 'each'})); const itemId = it.item?.id || sql(`SELECT id FROM inventory_items WHERE company_id='${o.cid}' LIMIT 1`);
+  const base = {itemId, direction: 'in', reasonCode: 'opening', quantity: 10, date: '2026-09-01', memo: 'MR10'};
+  need('stock in', await P('inventory/adjustments', {...base, unitCostCents: 1000}));
+  const val = () => sql(`SELECT CONCAT(qty_milli,'|',value_cents) FROM inventory_items WHERE id='${itemId}'`), before = val();
+  const negAdj = await P('inventory/adjustments', {...base, unitCostCents: -500});
+  const negWd = await P('inventory/writedowns', {itemId, nrvPerUnitCents: -100, date: '2026-09-02', reason: 'Market price fell below cost after a recall'});
+  const after = val();
+  const okWd = await P('inventory/writedowns', {itemId, nrvPerUnitCents: 600, date: '2026-09-02', reason: 'Market price fell below cost after a recall'});
+  return {ok: negAdj.s === 422 && negWd.s === 422 && before === '10000|10000' && after === before && okWd.s === 201 && val() === '10000|6000', info: JSON.stringify({negAdj: [negAdj.s, negAdj.b?.error], negWd: [negWd.s, negWd.b?.error], before, after, okWd: okWd.s, final: val()})};
+});
 await t('MR-05', 'Foreign-currency receipt at an exchange loss (EUR invoice at 1.50, paid at 1.45) and a foreign vendor payment at a lower rate: the AR and AP reports show no false "unapplied credit" and reconcile to the control accounts', async () => {
   const {S, need} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
   const tag = Date.now().toString(36); const co = need('co', await o.call('companies', {method: 'POST', company: false, json: {name: 'MR05 ' + tag, province: 'ON', businessType: 'corporation', taxRegistered: true, taxNumber: '123456789RT0001', currency: 'CAD', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default'}})); o.cid = co.company?.id || co.id;
