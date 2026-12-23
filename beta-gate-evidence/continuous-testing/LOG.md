@@ -481,7 +481,7 @@ Findings and fixes (all reproduced in the browser on gate.test, each with a chec
 
 Checks after the fixes: regressions 17/17 and inventory menu 10/10 (27 passed, 0 failed).
 
-## Round 13 (23 Dec, 21:16–00:1x UTC, on R220 WIP with the round 12 fixes)
+## Round 13 (23 Dec, 21:16–23:38 UTC, on R220 WIP with the round 12 fixes)
 
 The first start at 21:14 found the test server down after a container restart (every stage failed to connect, kept as round-13-noserver). The server was restarted and the round run again.
 
