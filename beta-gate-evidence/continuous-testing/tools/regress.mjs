@@ -122,6 +122,11 @@ await t('MR-11', 'Companies outside Canada with 3-letter states (Australia NSW, 
   const ok = ['au1', 'au2'].every(k => out[k][0] === 201 && out[k][1] === '0' && [422, 409].includes(out[k][2]?.[0]) && ['payroll_canada_only', 'payroll_requires_cad'].includes(out[k][2]?.[1])) && out.ca[0] === 201 && out.ca[1] === '1';
   return {ok, info: JSON.stringify(out)};
 });
+await t('MR-12', 'Every input pattern in the app is a valid regular expression as browsers now compile it (v flag), so fields such as State/province outside Canada are really checked', async () => {
+  const fs = await import('fs'); const src = fs.readFileSync('/srv/gate/www/assets/tegh-portal-v5990.js', 'utf8'); const re = /pattern="((?:[^"\\]|\\.)*)"/g; let m; const bad = []; let n = 0;
+  while ((m = re.exec(src))) { if (m[1].includes('${')) continue; n++; let html; try { html = eval('`' + m[1] + '`'); } catch (e) { continue; } try { new RegExp('^(?:' + html + ')$', 'v'); } catch (e) { bad.push(html); } }
+  return {ok: n > 3 && !bad.length, info: JSON.stringify({patterns: n, invalid: bad})};
+});
 await t('MR-05', 'Foreign-currency receipt at an exchange loss (EUR invoice at 1.50, paid at 1.45) and a foreign vendor payment at a lower rate: the AR and AP reports show no false "unapplied credit" and reconcile to the control accounts', async () => {
   const {S, need} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
   const tag = Date.now().toString(36); const co = need('co', await o.call('companies', {method: 'POST', company: false, json: {name: 'MR05 ' + tag, province: 'ON', businessType: 'corporation', taxRegistered: true, taxNumber: '123456789RT0001', currency: 'CAD', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default'}})); o.cid = co.company?.id || co.id;

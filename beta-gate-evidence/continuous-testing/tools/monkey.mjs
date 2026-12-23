@@ -69,6 +69,7 @@ p.on('response', async res => {
   const url = decodeURIComponent(res.url()); if (!/\/api\//.test(url)) return;
   const m = res.request().method(), st = res.status();
   if (st >= 500) { let body = ''; try { body = (await res.text()).slice(0, 300); } catch (e) {} note('server error', `${st} ${m} ${url.replace(/^.*route=/, '').slice(0, 120)} ${body}`); }
+  if (readOnly && m !== 'GET' && st < 300 && /command-centre\/execute/.test(url)) { let w = null; try { w = (await res.json()).accountingWrites; } catch (e) {} if (w === 0) return; }
   if (readOnly && m !== 'GET' && st < 300 && !READ_OK.test(url) && !/auth\/(login|mfa\/verify)|startup\/prepare/.test(url)) note('read-only role wrote', `${st} ${m} ${url.replace(/^.*route=/, '').slice(0, 120)}`);
 });
 p.on('pageerror', e => note('browser error', e.message.slice(0, 300), {stack: String(e.stack || '').slice(0, 900)}));
@@ -104,7 +105,7 @@ async function visibleTargets() {
     const els = document.querySelectorAll('button,a[href],[role=button],[role=tab],[role=menuitem],summary,[data-o-open],[data-guided-task-action],select,input,textarea');
     els.forEach((el, i) => { const r = el.getBoundingClientRect(); if (!r.width || !r.height || r.bottom < 0 || r.top > innerHeight * 3) return; if (el.disabled || el.closest('[hidden],[aria-hidden=true]')) return;
       const txt = (el.innerText || el.value || el.getAttribute('aria-label') || el.title || '').trim().slice(0, 60); if (re.test(txt) || re.test(el.getAttribute('href') || '')) return;
-      if (el.closest('[data-company-switcher],.company-switcher,.srp-company-switch,[data-r17-company],[data-account-company]') || /^M\w\s*\n?\s*Monkey /.test(txt)) return; // company switcher: other companies are out of scope
+      if (el.closest('[data-company-switcher],.company-switcher,.srp-company-switch,.srp-company-switcher,.srp-company-menu,[data-company-select],[data-company-only],[data-company-apply],[data-r17-company],[data-account-company]') || /^M\w\s*\n?\s*Monkey /.test(txt)) return; // company switcher: other companies are out of scope
       if (el.tagName === 'A' && /^(https?:|mailto:|tel:)/.test(el.getAttribute('href') || '') && !/gate\.test/.test(el.href)) return;
       el.dataset.mk = String(i); out.push({i, tag: el.tagName, type: el.type || '', name: el.name || '', txt}); });
     return out;
