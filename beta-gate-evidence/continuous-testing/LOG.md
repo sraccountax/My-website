@@ -480,3 +480,16 @@ Findings and fixes (all reproduced in the browser on gate.test, each with a chec
 - Not changed, by design: Bank General Ledger currency field width; Match and Post empty state when there are no bank transactions yet.
 
 Checks after the fixes: regressions 17/17 and inventory menu 10/10 (27 passed, 0 failed).
+
+## Round 13 (23 Dec, 21:16–00:1x UTC, on R220 WIP with the round 12 fixes)
+
+The first start at 21:14 found the test server down after a container restart (every stage failed to connect, kept as round-13-noserver). The server was restarted and the round run again.
+
+All suites passed: random-user runs 6/6 with no findings, regressions 17/17, books 10, stock 7, setups 14, India 2, themes 23, business 17, payroll 39, payroll screens (India, UAE), accountant review (Canada, Germany, India). The round 12 window-background fix is confirmed in the forms screenshots.
+
+- Inventory menu showed NAV-X "failed": a stale record from an earlier aborted run, kept because result files merge by check id. The suite now records NAV-X as passed when it completes; rerun 11/11.
+- L-21 Receivable Ageing on a large company: while the report was still generating, the strip repeating the report subtitle showed (the L-15 rule waited for the report card's fill class). The rule no longer waits. Not reproducible on the small regression company (its report loads too fast); seen in the crawl screenshot only.
+- L-22 Create Vendor (and Customer) at 1440 and 1920: "Default Expense or Asset Account" wrapped, so its box sat 20 px lower than Payment Terms and Default Currency, and Status sat alone on a row. Payment & accounting is now two across with boxes aligned at the bottom of each row. MR-18 fails on the old CSS ([20,0] at 1920) and passes after.
+- Not changed: module cards with one or two items (General ledger and Payroll at 768), Bank General Ledger currency width, Match and Post empty state. Forms tester stuck in the new-account window again (tester limit).
+
+Checks after the fixes: regressions 18/18, inventory menu 11/11.

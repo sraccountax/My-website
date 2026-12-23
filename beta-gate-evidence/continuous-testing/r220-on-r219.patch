@@ -1,3 +1,90 @@
+diff --git a/R220-CHANGES.md b/R220-CHANGES.md
+new file mode 100644
+index 0000000..ee38893
+--- /dev/null
++++ b/R220-CHANGES.md
+@@ -0,0 +1,81 @@
++# Tegh 5.9.9 — Build 5990 / Schema 46 — R220 world-payroll and continuous-testing candidate
++
++**Date:** 24 December 2026. **Baseline:** R219 Limits Testing. Release status: **staging acceptance required; not production approved**. Schema stays 46. Cache token `5990-r220-payroll`.
++
++## Payroll: one simple payroll for every country
++
++User request: payroll everywhere is earnings (gross pay), then deductions (net pay), plus employer contributions that do not change net pay. Pay structures repeat, the user picks the pay period, and one pay run posts for every employee. Canada and India use the same structure.
++
++- New API `api/world_payroll_r220.php`, route `world-payroll/`:
++  - **Pay components:** earnings (expense account), deductions (liability account), employer contributions (expense and liability account).
++  - **Employees and pay:** each employee has a pay structure, which is an amount per component per pay period.
++  - **Pay runs** (weekly, biweekly, semi-monthly, monthly):
++    - a run starts from the pay structures or repeats the last run, and can be edited while it is a draft;
++    - it posts one balanced journal for all employees: Dr earnings and employer-contribution expense; Cr deduction payables, employer-contribution payables and net pay payable;
++    - paying the run clears net pay payable from a bank account;
++    - a posted or paid run can be reversed, and a draft can be deleted.
++  - **Refused:** deductions above gross pay, posting twice, editing a posted run, another company's run, read-only users, and closed periods.
++- Screens: Payroll Set-up, Salary Structures, Pay Runs (with payslips and printing) and Payroll Registers (year to date by employee). The menu is the same in every country.
++- The user enters the amounts, including any statutory deductions; Tegh does the arithmetic, the posting and the records.
++- **Earlier Canadian and India pay runs are kept, unchanged.** They can still be viewed and reversed from links on the Pay Runs page. The old Canadian calculation, verification and remittance screens are no longer in the menu.
++- Data: three tables, `world_pay_components`, `world_pay_employees` and `world_pay_runs`. Each belongs to a company (foreign key with ON DELETE CASCADE) and is included in backup, verify and restore.
++  - The tables are created the first time a company uses payroll, the same way as the India tables. The database user therefore needs CREATE privilege, as it already does for the India pack.
++  - No existing table is altered and no existing record is rewritten.
++
++## Fixes from limits, setups and continuous testing
++
++| ID | Area | Finding and change |
++|---|---|---|
++| LT-06 | Inventory write-down | A negative net realisable value gave a server error (500). It is now refused with a plain message (422 `inventory_writedown_nrv_negative`). |
++| LT-07 | Company creation | Companies in countries with 3-letter states (for example Australia, NSW) could not be created (500). Canadian levy and payroll-rate rows are now seeded only for Canadian and India-pack companies. |
++| R-01 | Roles | A stock keeper saw Banking, Receivables, Payables, General ledger and Reports in the sidebar, although the server refuses everything except counting and moving stock. Modules a role cannot view are now hidden. |
++| F-01 | Forms | Four input patterns, including State/province outside Canada, were invalid under the browser's `v` flag and were ignored. Fixed. |
++| F-02 | Navigation | A cancelled page transition left an unhandled error. It is now handled. |
++| F-03 | Customers and vendors | Choosing "Custom" payment terms and then switching back left a hidden required field that blocked saving. Fixed. |
++| F-04 | Stock transfers | From and To started on the same location. To now starts on another location, and a transfer to the same location is refused. |
++| W-01, W-08 | LIFO wording | The LIFO notice and refusal named every standard. They now name the company's own framework (IFRS outside Canada, IFRS or ASPE in Canada, Ind AS 2 in India). |
++| W-02, W-11 | Payroll wording | Leftover "Payroll Support" and "(no SIN)" wording is now "Payroll". The Employees "Yes" option is available in every country. |
++| W-03 | Payroll | The payroll note appeared above the Pay Runs title. It now appears only on the Payroll dashboard. |
++| W-04 | Payslips | Periods said "Sep 1, 2026 To Sep 30, 2026". They now use a dash. |
++| W-05 | Headings | Small words were capitalised ("Cost Of Goods Sold And Gross Margin"). They now stay lowercase. |
++| W-06 | Inventory off | Inventory reports offered "Retry report". They now point to Inventory › Inventory Settings. |
++| W-07 | Reports | A UAE company had the GIFI report. GIFI and CRA items now show only for Canadian companies. |
++| W-09 | Report headings | A company with one currency saw "Debit (Home)". "(Home)" is now shown only when the company has another active currency. |
++| W-10 | Journal entry | An empty new journal showed "Difference $0.00" in red. It now says "Enter debit and credit lines". |
++| L-01, L-02 | Ledgers | Ledgers were wider than the page, and the Bank General Ledger at 1366 px had its amounts off screen. Money headings now wrap and the ledgers fit. |
++| L-03, L-05, L-09 | Forms | Labels were mixed above and beside fields, rows did not line up, and Phone sat alone on a row. Labels are now above their fields, fields share equal widths, and Name, Contact, Email and Phone are laid out two by two. |
++| L-04 | Phones | Long page titles were cut off with "…". They now wrap. |
++| L-06, L-07 | Forms | Status sat in its own grey box, lower than Payment Terms, and Upload Statement labels were mixed. Both now line up with the other fields. |
++| L-08 | Bank General Ledger | A second Download menu floated at the bottom of the page. The page now has one. |
++| L-10 | Internal notes | The panel heading and the label repeated the panel name. The field is now labelled "Note". |
++| L-11 | Inventory off | The message showed as a card inside a card and still offered Download. The message is now the card's content and Download is hidden. |
++| L-12 | Sidebar | Opening Cost of Goods Sold from Inventory also highlighted Reports. Only the module used is highlighted now. |
++| L-13 | Match and Post | The bank balance overlapped "0 selected". Fixed. |
++| L-14 | Report filters | A customer or vendor picker stretched across the page. It now stops at 420 px. |
++| L-15 | Ageing reports | A strip repeated the report's own subtitle. It is now hidden. |
++| L-16, L-19 | Empty lists, Bank Accounts | Short lists stretched their frame to the bottom of the screen. They now fit their content. |
++| L-17 | Company feed | On tall screens the docked feed left a gap of about 280 px. It now fills its column. |
++| L-18 | Module pages | Viewers and stock keepers saw an empty "No options are available for your access level" card. Empty sections are now left out. |
++| L-20 | Windows | The grey background behind windows stopped short of the right and bottom edges. It now covers the whole screen. |
++
++Files:
++- **API:** `api/world_payroll_r220.php` (new), `api/index.php`, `api/backup.php`, `api/migrations.php`, `api/inventory_api_r214.php`, `api/inventory_reports_r214.php`, `api/report_output_v5980.php`.
++- **Browser:** `assets/tegh-portal-v5990.js`, `assets/tegh-inventory-r214.js`, `assets/tegh-professional-output-v5990.js`, `assets/tegh-workflow-v5700.js`, `assets/tegh-registers-r23.js`, `assets/tegh-registers-r23.css`, `assets/tegh-activity-r22.css`.
++- **Cache-token files and manifests.**
++
++## Deployment
++
++Upload over R219 as usual. No migration step: the payroll tables are created on first use. Purge any CDN or browser cache keyed on the old token.
++
++## Verification (isolated test server, not IONOS)
++
++- Continuous testing rounds 8 to 13 on the R220 code, each about 2.5 hours. Each round covered:
++  - random-user runs in six role, mode, theme and screen-size configurations, and five role walkthroughs;
++  - the limits company (1,100 invoices, three currencies) and the stock company;
++  - 14 company setups in 10 countries and 2 India setups;
++  - themes, business features, payroll in five countries (39 checks) and the payroll screens;
++  - a menu crawl with layout checks, form edge values, and an accountant's review of three companies.
++- Regressions MR-10 to MR-17 and the inventory-menu checks: each fails on the code before its fix and passes after.
++- The full gate result is recorded with the package evidence.
++
++Not done: acceptance on the IONOS deployment.
 diff --git a/api/backup.php b/api/backup.php
 index 34139c7..53d1efc 100644
 --- a/api/backup.php
@@ -566,10 +653,10 @@ index 0000000..eb35fb6
 +    fail('Payroll route not found.', 404, 'route_not_found');
 +}
 diff --git a/assets/tegh-activity-r22.css b/assets/tegh-activity-r22.css
-index 37e390b..f76fb8e 100644
+index 37e390b..92023db 100644
 --- a/assets/tegh-activity-r22.css
 +++ b/assets/tegh-activity-r22.css
-@@ -877,3 +877,43 @@ form[data-tegh-form-layout="compact"] .tegh-form-section>legend{padding:0 0 8px;
+@@ -877,3 +877,45 @@ form[data-tegh-form-layout="compact"] .tegh-form-section>legend{padding:0 0 8px;
  [data-srp-page="cash-flow"] .r23-scroll{min-height:240px}
  @media(max-height:760px){[data-srp-page="cash-flow"] .r22-workspace{overflow-y:auto}[data-srp-page="cash-flow"] .tegh-authoritative-report{flex:0 0 auto;min-height:400px}}
  .srp-report-period-caption{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
@@ -603,16 +690,18 @@ index 37e390b..f76fb8e 100644
 +/* R220 L-14: report filters - a customer or vendor picker no longer stretches across the page and pushes Apply to a second line */
 +html[data-tegh-shell] .srp-page-head form.r26-inline-filter>label:has(>select){flex:0 1 auto!important;max-width:min(420px,100%)!important}
 +/* R220 L-15: the scope line above a report repeated the report card's own subtitle */
-+html[data-tegh-shell] .r22-workspace>.r22-guidance:has(>.r22-recorded-scope:only-child):has(+ .srp-card.r22-fill-path){display:none!important}
++html[data-tegh-shell] .r22-workspace>.r22-guidance:has(>.r22-recorded-scope:only-child):has(~ .srp-card){display:none!important} /* R220 L-21: also while the report is still loading (before its card is marked as the fill path) */
 +/* R220 L-16: a list or report with nothing in it yet keeps its card to the size of its message instead of stretching to the bottom of the screen */
 +html[data-tegh-shell] .r22-fill-path:has(tbody>tr:only-child>td[colspan]),html[data-tegh-shell] .r22-fill-path:has(tbody>tr:only-child>td[colspan]) :is(.r23-scroll,.r23-table-host,.srp-table-wrap,.tegh-authoritative-report){flex:0 0 auto!important;min-height:0!important;height:auto!important;max-height:none!important}
 +html[data-tegh-shell] .r28-recon-history-card:has(tbody>tr:only-child>td[colspan]),html[data-tegh-shell] .r28-recon-history-card:has(tbody>tr:only-child>td[colspan]) :is(.r23-scroll,.r23-table-host,.srp-table-wrap){flex:0 0 auto!important;min-height:0!important;height:auto!important;max-height:none!important}
 +/* R220 L-17: the docked Company feed fills its column from below the top bar instead of leaving an empty gap above it on tall screens */
 +html.tf-docked .tf-root.is-docked .tf-panel{height:calc(100vh - 84px)!important;max-height:none!important}
-+/* R220 L-18: a short bank-account list does not stretch its frame to the bottom of the page */
++/* R220 L-19: a short bank-account list does not stretch its frame to the bottom of the page */
 +.r22-workspace>.srp-card.r28-bank-directory.r22-fill-path{flex:0 1 auto;min-height:0}
-+/* R220 L-19: a full-screen dialog background is not capped by the generic [role=dialog] size limit, so it covers the whole screen */
++/* R220 L-20: a full-screen dialog background is not capped by the generic [role=dialog] size limit, so it covers the whole screen */
 +[role="dialog"][class*="scrim"]{max-width:none;max-height:none}
++/* R220 L-22: "Payment & accounting" on Create Customer and Create Vendor sits in a narrow column; three fields across wrapped the account label so its box sat lower and Status was left alone on a row. Two across lines them up. */
++@media (min-width:641px){html[data-tegh-shell] .srp-page fieldset.tegh-form-section:has(>label [name=paymentTerms]){grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:end!important}}
 diff --git a/assets/tegh-inventory-r214.js b/assets/tegh-inventory-r214.js
 index 4a5a33a..31cf8e4 100644
 --- a/assets/tegh-inventory-r214.js

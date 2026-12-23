@@ -202,5 +202,18 @@ await t('MR-17', 'Layout an accountant noticed: the Bank Accounts frame ends aft
   const ok = out.bank && out.bank.slack < 60 && out.opened && out.scrim && out.scrim[0] === out.scrim[2] && out.scrim[1] === out.scrim[3] && !errs.length;
   return {ok, info: JSON.stringify({...out, errs})};
 });
+await t('MR-18', 'Layout an accountant noticed: on Create Vendor the Payment & accounting boxes line up in each row at 1440 and 1920 wide (a wrapped "Default Expense or Asset Account" label no longer pushes its box lower), and Receivable Ageing does not show a strip repeating the report subtitle while the report is still loading', async () => {
+  errs.length = 0; const out = {};
+  for (const w of [1440, 1920]) {
+    await p.setViewportSize({width: w, height: 1000}); await p.waitForTimeout(500);
+    await p.evaluate(() => TeghPortal.invokeMenuAction('Payables', 'Create Vendor')); await p.waitForSelector('.stage form [name="paymentTerms"]', {timeout: 30000}); await p.waitForTimeout(1200);
+    out['v' + w] = await p.evaluate(() => { const f = [...document.querySelectorAll('.stage fieldset')].find(x => x.querySelector(':scope>label [name=paymentTerms]')); const boxes = [...f.querySelectorAll('select,input')].filter(e => e.getBoundingClientRect().width > 0).map(e => e.getBoundingClientRect()); const rows = {}; for (const r of boxes) { const k = Math.round(r.bottom / 30); (rows[k] = rows[k] || []).push(Math.round(r.top)); } return Object.values(rows).map(t => Math.max(...t) - Math.min(...t)); });
+  }
+  await p.setViewportSize({width: 1440, height: 900}); await p.waitForTimeout(500);
+  await p.evaluate(() => TeghPortal.invokeMenuAction('Receivables', 'Receivable Ageing')); out.scopeSeen = 0;
+  for (let i = 0; i < 25; i++) { await p.waitForTimeout(200); const v = await p.evaluate(() => [...document.querySelectorAll('.r22-guidance')].some(g => g.querySelector('.r22-recorded-scope') && g.getBoundingClientRect().height > 0)); if (v) out.scopeSeen++; }
+  const ok = ['v1440', 'v1920'].every(k => out[k].length && out[k].every(d => d <= 4)) && out.scopeSeen === 0 && !errs.length;
+  return {ok, info: JSON.stringify({...out, errs})};
+});
 await b.close();
 save('monkey-regress.json');
