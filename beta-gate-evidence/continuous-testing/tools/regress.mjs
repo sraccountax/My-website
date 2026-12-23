@@ -171,5 +171,23 @@ await t('MR-05', 'Foreign-currency receipt at an exchange loss (EUR invoice at 1
   const ok = [200, 201].includes(p1.s) && [200, 201].includes(p2.s) && Object.values(out).every(([s, ex, xs, bal]) => s === 200 && !ex && !xs && (bal === 0 || bal === null));
   return {ok, info: JSON.stringify({pay: [p1.s, p2.s, p1.b?.error, p2.b?.error], out})};
 });
+await t('MR-15', 'Column headings say "(Home)" only when a company has other currencies: a CAD-only company\'s General Ledger shows "Debit", the same company after adding EUR shows "Debit (Home)"', async () => {
+  const {S, need} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw'); const tag = Date.now().toString(36);
+  o.cid = need('co', await o.call('companies', {method: 'POST', company: false, json: {name: 'MR15 ' + tag, province: 'ON', businessType: 'corporation', taxRegistered: false, taxNumber: '', currency: 'CAD', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default'}})).company.id;
+  const labels = async () => { const r = await o.call('professional-output/v5990/general-ledger&start=2026-01-01&end=2026-09-30'); return [r.s, (r.b?.output?.columns || r.b?.model?.columns || []).map(c => c.label).filter(l => /Debit|Credit|Balance/.test(l))]; };
+  const one = await labels(); need('eur', await o.call('currencies', {method: 'POST', json: {currency: 'EUR', rateToBaseMicros: 1500000, rateDate: '2026-01-01'}})); const two = await labels();
+  const ok = one[0] === 200 && one[1].length > 0 && !one[1].some(l => /\(Home\)/.test(l)) && two[0] === 200 && two[1].some(l => /\(Home\)/.test(l));
+  return {ok, info: JSON.stringify({cadOnly: one, withEur: two})};
+});
+await t('MR-16', 'Screens that looked wrong to an accountant: an empty new journal is not shown in red as "Difference", and the Bank General Ledger has no second Download menu left at the bottom of the page (the stock keeper menu is checked by 90-r218-inventory-nav)', async () => {
+  errs.length = 0; const out = {};
+  await p.evaluate(() => TeghPortal.invokeMenuAction('General ledger', 'Journal Entry')); await p.waitForTimeout(3000);
+  out.journal = await p.evaluate(() => { const b = document.querySelector('.srp-journal-balance'); return b ? {red: !!b.querySelector('.difference'), text: b.innerText.replace(/\s+/g, ' ').trim()} : null; });
+  await p.evaluate(() => TeghPortal.invokeMenuAction('Banking', 'Bank General Ledger Report')); await p.waitForTimeout(2500);
+  const gen = p.locator('.stage button').filter({hasText: /Generate Report/}).first(); if (await gen.count()) { await gen.click(); await p.waitForTimeout(4000); }
+  out.downloads = await p.evaluate(() => [...document.querySelectorAll('summary,button')].filter(x => /^Download/.test(x.textContent.trim()) && x.getBoundingClientRect().width).length); out.slots = await p.evaluate(() => document.querySelectorAll('.srp-page [data-tegh-report-actions]').length); out.title = await p.evaluate(() => document.querySelector('.srp-page h1')?.textContent);
+  const ok = out.journal && !out.journal.red && /Enter debit and credit/.test(out.journal.text) && out.downloads <= 1 && out.slots <= 1 && /Bank General Ledger/.test(out.title || '') && !errs.length;
+  return {ok, info: JSON.stringify({...out, errs})};
+});
 await b.close();
 save('monkey-regress.json');

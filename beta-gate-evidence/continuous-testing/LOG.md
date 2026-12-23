@@ -439,3 +439,31 @@ User request: check that every label is properly aligned, the page is used prope
 - **Still noted:**
   - empty-state cards on Match and Post, Bank Accounts, Receivable Ageing, AR Trial Balance and Bank Reconciliation when there is no data;
   - in Internal notes, "Notes" and "Internal Notes" repeat the panel name.
+
+## Pending fixes before round 12 (23 Dec, evening)
+
+At the user's request, every item still noted from rounds 8–11 was fixed or checked before the next round. From now on the schedule does not end while a found error or bug is still open.
+
+- **L-08:** on the Bank General Ledger a second Download menu was left floating at the bottom of the page. The page now keeps a single Download menu (MR-16).
+- **W-09:** a company that keeps its books in one currency saw "Debit (Home)", "Credit (Home)" and "Running Balance (Home)". Report headings now drop "(Home)" unless the company has another active currency (MR-15: CAD-only shows "Debit"; after adding EUR it shows "Debit (Home)").
+- **F-04:** Stock Transfers started with the same location in From and To. To now starts on another location and moves away if From is changed to match. A transfer to the same location is refused with "From and To must be different locations".
+- **W-10:** an empty new journal showed "Difference $0.00" in red. It now says "Enter debit and credit lines" until amounts are entered (MR-16).
+- **L-09:** on Create Customer and Create Vendor, Phone sat alone on a row. Name, Contact, Email and Phone are now two by two.
+- **L-10:** in the Internal notes panel, the "Notes" heading and the "Internal Notes" label repeated the panel name. The heading is gone and the field is labelled "Note".
+- **L-11:** with inventory off, the inventory reports showed their message as a card inside a card, still offered Download, and the text touched the border. The message is now the card's content and Download is hidden.
+- **L-12:** opening Inventory › Cost of Goods Sold highlighted Reports in the sidebar as well. The module of the menu used is now the highlighted one.
+- **W-11:** leftover "Payroll Support" wording:
+  - the Pay Run Register group in the Reports list;
+  - the workflow header, an onboarding tile, a help text and a guide button.
+  - Company set-up no longer disables "Will you use Tegh payroll for employees? Yes" outside Canada ("Payroll Support is for Canada only"); payroll works for every country.
+- **Empty and unused space (crawl findings):**
+  - **L-13:** Match and Post: the bank balance and "0 selected" overlapped.
+  - **L-14:** report filters: a customer or vendor picker stretched across the page and pushed Apply to a second line; it now stops at 420 px.
+  - **L-15:** Receivable Ageing and similar reports had a strip above the report repeating the report card's own subtitle; it is hidden.
+  - **L-16:** lists and reports with nothing in them yet (Products, Bank Reconciliation) stretched their card to the bottom of the screen around one line; they now fit the message (Products 144 px, Bank Reconciliation 260 px instead of about 860 px).
+  - **L-17:** on tall screens the docked Company feed left an empty gap of about 280 px above it; it now fills its column.
+- **Checked, not an app bug:** at 768 px the Fixed Assets and Recurring forms open from "Add Asset Schedule" and "Create Schedule", and their save buttons can be clicked with nothing covering them. The forms tester never pressed those buttons.
+- **Judged by design:**
+  - report titles use the Georgia "printed statement" face on purpose;
+  - the Bank General Ledger currency selector is a short code.
+- **Checks:** regressions 16/16 (MR-15 and MR-16 new); 90-r218-inventory-nav 8/8. MR-15 and MR-16 were not run against the old code.

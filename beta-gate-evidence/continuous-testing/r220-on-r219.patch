@@ -137,6 +137,40 @@ index b8e1b74..c4f9854 100644
          $province = (string)$company['province'];
          $applicability = $province === 'ON' ? 'jurisdiction_default' : 'not_applicable';
          $profileInsert->execute([$companyId, $province, $applicability, $companyId, $companyId, $companyId]);
+diff --git a/api/report_output_v5980.php b/api/report_output_v5980.php
+index af961e6..67e7366 100644
+--- a/api/report_output_v5980.php
++++ b/api/report_output_v5980.php
+@@ -61,6 +61,20 @@ function tegh_report_definitions_5980(): array
+         if($key==='document-register')$definitions[$key]['permissions']=['reports.view','invoices.view','bills.view']; // R213: both sides
+     }return $definitions;
+ }
++// R220 W-09: "(Home)" tells home-currency amounts apart from transaction-currency amounts. A company that keeps its
++// books in one currency only has nothing to tell apart, so its column headings drop the suffix ("Debit", not "Debit (Home)").
++function tegh_r220_single_currency(array $company): bool
++{
++    static $cache=[];$id=(string)($company['id']??'');if($id==='')return false;
++    if(!array_key_exists($id,$cache)){$q=db()->prepare('SELECT COUNT(*) FROM company_currencies WHERE company_id=? AND active=1 AND currency_code<>?');$q->execute([$id,(string)($company['currency']??'')]);$cache[$id]=((int)$q->fetchColumn())===0;}
++    return $cache[$id];
++}
++function tegh_r220_home_labels(array $company,array $model): array
++{
++    if(empty($model['columns'])||!is_array($model['columns'])||!tegh_r220_single_currency($company))return $model;
++    foreach($model['columns'] as &$c){if(is_array($c)&&isset($c['label'])&&is_string($c['label']))$c['label']=str_replace(' (Home)','',$c['label']);}unset($c);
++    return $model;
++}
+ function tegh_report_columns_5980(array $spec): array
+ {
+     $columns=[];foreach($spec as $item){[$key,$label]=$item;$columns[]=['key'=>$key,'label'=>$label,'type'=>$item[2]??'text','width'=>$item[3]??18];}return $columns;
+@@ -180,7 +194,7 @@ function tegh_report_output_5980(array $user,array $company,string $key,array $i
+     if(function_exists('tegh_r211_ensure_filled'))tegh_r211_ensure_filled((string)$company['id']); // R212: currency fields filled before the snapshot
+     $previous=$GLOBALS['tegh_report_building_5980']??false;$GLOBALS['tegh_report_building_5980']=true;
+     try{$pdo->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');$pdo->beginTransaction();
+-        $model=tegh_report_load_5980($user,$company,$d,$p);tegh_report_check_rows_5980($model['rows']??[]);$pdo->commit();
++        $model=tegh_report_load_5980($user,$company,$d,$p);$model=tegh_r220_home_labels($company,$model);tegh_report_check_rows_5980($model['rows']??[]);$pdo->commit();
+     }catch(Throwable $e){if($pdo->inTransaction())$pdo->rollBack();throw $e;}finally{$GLOBALS['tegh_report_building_5980']=$previous;}
+     // Recheck authorization outside the snapshot before issuing the immutable output.
+     $fresh=require_company($user);if((string)$fresh['id']!==(string)$company['id'])fail('The company changed while generating the report.',409,'report_scope_changed',false);
 diff --git a/api/world_payroll_r220.php b/api/world_payroll_r220.php
 new file mode 100644
 index 0000000..eb35fb6
@@ -532,10 +566,10 @@ index 0000000..eb35fb6
 +    fail('Payroll route not found.', 404, 'route_not_found');
 +}
 diff --git a/assets/tegh-activity-r22.css b/assets/tegh-activity-r22.css
-index 37e390b..b8a90a7 100644
+index 37e390b..decadc9 100644
 --- a/assets/tegh-activity-r22.css
 +++ b/assets/tegh-activity-r22.css
-@@ -877,3 +877,16 @@ form[data-tegh-form-layout="compact"] .tegh-form-section>legend{padding:0 0 8px;
+@@ -877,3 +877,39 @@ form[data-tegh-form-layout="compact"] .tegh-form-section>legend{padding:0 0 8px;
  [data-srp-page="cash-flow"] .r23-scroll{min-height:240px}
  @media(max-height:760px){[data-srp-page="cash-flow"] .r22-workspace{overflow-y:auto}[data-srp-page="cash-flow"] .tegh-authoritative-report{flex:0 0 auto;min-height:400px}}
  .srp-report-period-caption{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
@@ -552,8 +586,31 @@ index 37e390b..b8a90a7 100644
 +html[data-tegh-shell] .srp-page .tegh-form-section>.r29-status-card>h3{display:none!important}
 +/* R220 L-07: Upload Statement filters - every label sits above its field (Bank account sat beside its select while Fiscal year sat above) */
 +html[data-tegh-shell] .r163-filters>label,html[data-tegh-shell] .srp-page .r163-filters>label.r26-inline-field{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;align-content:start!important;align-items:start!important;gap:4px!important}
++/* R220 L-09: customer and vendor details have four fields; lay them out two by two so Phone is not left alone on a row */
++@media (min-width:641px){html[data-tegh-shell] .srp-page fieldset.tegh-form-section:has(>label [name=phone]):not(:has(>label:nth-of-type(5))){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
++/* R220 L-10: inside the "Internal notes" panel the inner "Notes" heading repeated the panel name */
++html[data-tegh-shell] .r29-form-disclosure>fieldset>legend{display:none!important}
++/* R220 L-11: a report that cannot run yet (inventory off) shows its message as the card's content */
++html[data-tegh-shell] .r220-setup-state{padding:4px 2px;display:grid;gap:4px}
++html[data-tegh-shell] .r220-setup-state>b{font-size:1rem}
++html[data-tegh-shell] .r220-setup-state>p{margin:0;color:var(--muted,#5f5a52)}
++html[data-tegh-shell] .tegh-authoritative-report:has(>.r220-setup-state){border:0!important;padding:0!important;background:none!important;box-shadow:none!important}
++html[data-tegh-shell] .srp-page:has(.r220-setup-state) [data-tegh-report-actions]{display:none!important}
++/* R220 L-13: Match and Post - the bank balance and "0 selected" no longer overlap in the Bank Transactions header */
++html[data-tegh-shell] .srp-page header:has(>.r127-bank-balance){flex-wrap:wrap!important;row-gap:6px!important;column-gap:16px!important;align-items:center!important}
++html[data-tegh-shell] .srp-page header:has(>.r127-bank-balance)>.r127-bank-balance{min-width:max-content!important;flex:0 0 auto!important}
++html[data-tegh-shell] .srp-page header:has(>.r127-bank-balance)>b{white-space:nowrap!important;margin-left:auto!important}
++/* R220 L-14: report filters - a customer or vendor picker no longer stretches across the page and pushes Apply to a second line */
++html[data-tegh-shell] .srp-page-head form.r26-inline-filter>label:has(>select){flex:0 1 auto!important;max-width:min(420px,100%)!important}
++/* R220 L-15: the scope line above a report repeated the report card's own subtitle */
++html[data-tegh-shell] .r22-workspace>.r22-guidance:has(>.r22-recorded-scope:only-child):has(+ .srp-card.r22-fill-path){display:none!important}
++/* R220 L-16: a list or report with nothing in it yet keeps its card to the size of its message instead of stretching to the bottom of the screen */
++html[data-tegh-shell] .r22-fill-path:has(tbody>tr:only-child>td[colspan]),html[data-tegh-shell] .r22-fill-path:has(tbody>tr:only-child>td[colspan]) :is(.r23-scroll,.r23-table-host,.srp-table-wrap,.tegh-authoritative-report){flex:0 0 auto!important;min-height:0!important;height:auto!important;max-height:none!important}
++html[data-tegh-shell] .r28-recon-history-card:has(tbody>tr:only-child>td[colspan]),html[data-tegh-shell] .r28-recon-history-card:has(tbody>tr:only-child>td[colspan]) :is(.r23-scroll,.r23-table-host,.srp-table-wrap){flex:0 0 auto!important;min-height:0!important;height:auto!important;max-height:none!important}
++/* R220 L-17: the docked Company feed fills its column from below the top bar instead of leaving an empty gap above it on tall screens */
++html.tf-docked .tf-root.is-docked .tf-panel{height:calc(100vh - 84px)!important;max-height:none!important}
 diff --git a/assets/tegh-inventory-r214.js b/assets/tegh-inventory-r214.js
-index 4a5a33a..1ccf201 100644
+index 4a5a33a..31cf8e4 100644
 --- a/assets/tegh-inventory-r214.js
 +++ b/assets/tegh-inventory-r214.js
 @@ -20,36 +20,36 @@
@@ -604,10 +661,29 @@ index 4a5a33a..1ccf201 100644
          else if(state.tab==='movements')main=`<section class="srp-card"><h2>Recent movements</h2><p><button type="button" class="srp-btn secondary" data-inv-check>Check against the ledger</button> <span data-inv-check-result></span></p><div class="srp-table-wrap"><table class="srp-table"><thead><tr><th>Date</th><th>Movement</th><th>Item</th><th>Location</th><th class="num">Quantity</th><th class="num">Cost</th><th>Reason</th></tr></thead><tbody>${(w.movements||[]).map(m=>`<tr><td>${esc(m.date)}</td><td>${esc(m.kind.replace(/_/g,' '))}</td><td>${esc(m.item)}</td><td>${esc(m.location)}</td><td class="num">${qty(m.quantity)}</td><td class="num">${esc(money(m.valueCents||0))}</td><td>${esc(m.reason||m.memo||'')}</td></tr>`).join('')||'<tr><td colspan="7">No movements yet.</td></tr>'}</tbody></table></div><p class="srp-muted">Full history, valuation and margin reports are under Reports → Inventory.</p></section>`;
          body.innerHTML=tabBar+main;
          $$('[data-inv-tab]',body).forEach(b=>b.onclick=()=>{state.tab=b.dataset.invTab;render()});
+@@ -60,7 +60,8 @@
+         f('[data-inv-loc]')&&(f('[data-inv-loc]').onsubmit=e=>{e.preventDefault();post('locations',{name:val(e.currentTarget,'name')},'Location added')});
+         f('[data-inv-count]')&&(f('[data-inv-count]').onsubmit=e=>{e.preventDefault();const x=e.currentTarget,lines=items.filter(i=>i.tracked&&x.elements['c_'+i.id]&&x.elements['c_'+i.id].value!=='').map(i=>({itemId:i.id,counted:Number(x.elements['c_'+i.id].value)}));if(!lines.length){toast('Nothing counted','Enter at least one counted quantity.','error');return}post('counts',{locationId:val(x,'locationId'),date:val(x,'date'),lines},'Count submitted')});
+         $$('[data-inv-post-count]',body).forEach(b=>b.onclick=()=>post('counts/post',{countId:b.dataset.invPostCount},'Count variances posted'));
+-        f('[data-inv-transfer]')&&(f('[data-inv-transfer]').onsubmit=e=>{e.preventDefault();const x=e.currentTarget;post('transfers',{itemId:val(x,'itemId'),fromLocationId:val(x,'fromLocationId'),toLocationId:val(x,'toLocationId'),quantity:Number(val(x,'quantity')),date:val(x,'date')},'Stock transferred')});
++        {const tf=f('[data-inv-transfer]');if(tf){const fr=tf.querySelector('[name=fromLocationId]'),to=tf.querySelector('[name=toLocationId]');const pick=()=>{if(fr&&to&&to.value===fr.value){const o=[...to.options].find(o=>o.value!==fr.value);if(o)to.value=o.value}};pick();fr&&fr.addEventListener('change',pick)}} // R220 F-04: To starts on a different location from From
++        f('[data-inv-transfer]')&&(f('[data-inv-transfer]').onsubmit=e=>{e.preventDefault();const x=e.currentTarget;if(val(x,'fromLocationId')===val(x,'toLocationId')){toast('Choose two locations','From and To must be different locations.','error');return}post('transfers',{itemId:val(x,'itemId'),fromLocationId:val(x,'fromLocationId'),toLocationId:val(x,'toLocationId'),quantity:Number(val(x,'quantity')),date:val(x,'date')},'Stock transferred')});
+         f('[data-inv-adjust]')&&(f('[data-inv-adjust]').onsubmit=e=>{e.preventDefault();const x=e.currentTarget,dir=val(x,'direction');post('adjustments',{itemId:val(x,'itemId'),locationId:val(x,'locationId'),direction:dir,quantity:Number(val(x,'quantity')),...(dir==='in'?{unitCostCents:Math.round(Number(val(x,'unitCost')||0)*100)}:{}),reasonCode:val(x,'reasonCode'),date:val(x,'date'),memo:val(x,'memo')},'Adjustment posted')});
+         f('[data-inv-writedown]')&&(f('[data-inv-writedown]').onsubmit=e=>{e.preventDefault();const x=e.currentTarget;post('writedowns',{itemId:val(x,'itemId'),nrvPerUnitCents:Math.round(Number(val(x,'nrv'))*100),date:val(x,'date'),reason:val(x,'reason')},'Write-down posted')});
+         f('[data-inv-check]')&&(f('[data-inv-check]').onclick=async()=>{const out=f('[data-inv-check-result]');try{const r=await api('inventory/check');out.textContent=r.status==='ok'?`Stock records and the Inventory account agree (${money(r.stockValueCents)}).`:`Difference of ${money(r.ledgerDifferenceCents||0)} between the Inventory account and the stock records${r.items?.length?' and '+r.items.length+' item(s) to review':''}.`}catch(e){out.textContent=userFacingError(e,'The check did not run.')}});
 diff --git a/assets/tegh-portal-v5990.js b/assets/tegh-portal-v5990.js
-index ff0b908..1c95c86 100644
+index ff0b908..8c717df 100644
 --- a/assets/tegh-portal-v5990.js
 +++ b/assets/tegh-portal-v5990.js
+@@ -147,7 +147,7 @@ const TeghPortal = (() => {
+     if(key==='banks')return card('manual','banks','Add bank and card accounts','Name each account, its currency and its GL account. Statements are imported into these accounts.','Open Bank Accounts');
+     if(key==='imports'){
+       const tile=(type,label,count,hint)=>`<button type="button" class="r157-import-tile" data-onb-import="${type}"><b>${label}</b><small>${hint}</small>${count!==undefined?`<span>${Number(count||0)}</span>`:''}</button>`;
+-      return `<div class="r157-import-grid">${tile('customers','Customers',d.customers,'Names, emails, terms')}${tile('vendors','Vendors',d.vendors,'Suppliers and default accounts')}${tile('products_services','Products & services',d.products,'Items, prices, income accounts')}${tile('customer_invoices','Unpaid customer invoices',undefined,'Open invoices at your start date')}${tile('vendor_invoices','Unpaid vendor invoices',undefined,'Open bills at your start date')}${tile('opening_balances','Opening balances',undefined,'Trial balance at your start date')}${tile('employees','Employees',undefined,'For Payroll Support (no SIN)')}</div>`;
++      return `<div class="r157-import-grid">${tile('customers','Customers',d.customers,'Names, emails, terms')}${tile('vendors','Vendors',d.vendors,'Suppliers and default accounts')}${tile('products_services','Products & services',d.products,'Items, prices, income accounts')}${tile('customer_invoices','Unpaid customer invoices',undefined,'Open invoices at your start date')}${tile('vendor_invoices','Unpaid vendor invoices',undefined,'Open bills at your start date')}${tile('opening_balances','Opening balances',undefined,'Trial balance at your start date')}${tile('employees','Employees',undefined,'For payroll')}</div>`;
+     }
+     if(key==='team')return card('users','team','Invite your team','Give your bookkeeper or accountant their own login with the right role.','Open User Management')
+       +card('templates','template','Choose your invoice look','Logo colour, layout, payment instructions and footer.','Open Invoice Templates');
 @@ -492,7 +492,7 @@ const TeghPortal = (() => {
      'aging-receivable':{screen:'receivable_ageing',title:'Receivable Ageing',recordType:'receivable',actions:['Change as-of date','Change ageing buckets','Save company default']},
      'module-payables':{screen:'payables_dashboard',title:'Payables Dashboard',recordType:'payables',actions:['Vendors','Vendor Invoice & Note Register','Supplier Credit Notes','Supplier Debit Notes','Vendor Payments','Vendor Ledgers','Payable Ageing','Period Trial Balance']},
@@ -634,7 +710,19 @@ index ff0b908..1c95c86 100644
        if(!/[A-Za-z]/.test(core)||/^[A-Z0-9/&.-]{2,}$/.test(core))return word;
        return parts[1]+core.charAt(0).toUpperCase()+core.slice(1).toLowerCase()+parts[3];
      }).join('');
-@@ -1060,18 +1061,18 @@ const TeghPortal = (() => {
+@@ -814,9 +815,10 @@ const TeghPortal = (() => {
+     sidebar.classList.remove('open');
+     $$('.scrim,.sidebar-scrim,.mobile-scrim').forEach(node=>node.classList.remove('show','open'));
+   }
++  let navMenuPick=null;
+   function setActiveNavigation(label){
+     const aliases={'Home':'Dashboard','Money In':'Receivables','Money Out':'Payables','Settings':'My account','General Ledger':'General ledger','Advanced Accounting':'Advanced accounting'};
+-    const canonical=aliases[String(label||'').trim()]||label;
++    const pick=navMenuPick;navMenuPick=null;const canonical=(pick&&Date.now()-pick.at<4000&&pick.menu)||aliases[String(label||'').trim()]||label; // R220 L-12: a page opened from a submenu highlights that submenu's module (Inventory > Cost of Goods Sold is not shown under Reports)
+     $$('.sidebar nav button,.sidebar .side-foot button').forEach(button=>{button.classList.remove('active');button.removeAttribute('aria-current')});
+     const target=$$('.sidebar [data-srp-label],.sidebar [data-srp-action],.sidebar .srp-nav-parent').find(button=>button.dataset.srpLabel===canonical||button.dataset.srpAction===canonical);
+     target?.classList.add('active');target?.setAttribute('aria-current','page');
+@@ -1060,18 +1062,18 @@ const TeghPortal = (() => {
      if(!stage||!content){toast('Page unavailable','The main workspace is not ready.','error');return}
      const moduleName=options.module||pageModule(id),isMain=id==='dashboard',isModule=id.startsWith('module-')||['reports-centre','advanced-accounting'].includes(id),route=options.route||id;
      const backAction=options.back===null?null:(options.back||(isMain?null:(isModule||moduleName==='Audit history'?openDashboard:(moduleName?()=>moduleDashboard(moduleName):openDashboard))));
@@ -656,7 +744,7 @@ index ff0b908..1c95c86 100644
      document.documentElement.dataset.srpCanonicalReady='1';syncHistoryRoute(route);setActiveNavigation(isMain?'Dashboard':moduleName);closeMobileSidebar();
      if(backAction)$('.srp-back',page).onclick=backAction;
      installPersistentUtilityActions();
-@@ -1164,7 +1165,7 @@ const TeghPortal = (() => {
+@@ -1164,7 +1166,7 @@ const TeghPortal = (() => {
        ['Period Trial Balance',()=>openPeriodTrialBalance('payables','Payables')]
      ],
      'Payroll':[
@@ -665,7 +753,7 @@ index ff0b908..1c95c86 100644
        ['Payroll & Tax Center',()=>openPayrollTaxCenter()],['Quick Calculation',()=>openPayrollQuickCalculator()],['Employees',()=>openPayrollManager('employees')],['Pay Run Register',()=>openPayrollManager('runs')],['Payroll Verification',()=>openPayrollVerification()],['CRA Remittance',()=>openPayrollRemittance()],['Payroll History',()=>openPayrollHistory()]
      ],
      'Banking':[
-@@ -1198,7 +1199,7 @@ const TeghPortal = (() => {
+@@ -1198,7 +1200,7 @@ const TeghPortal = (() => {
      'Payables':{Activity:['Create Vendor','Products and Services','Purchase Orders','Vendor Invoices','Invoice Intelligence','Vendor Payments','TDS and TCS','Document Intake'],Reports:['Vendors','Vendor Invoice & Note Register','Vendor Ledgers','Payable Ageing','Period Trial Balance']},
      'Banking':{Activity:['Upload Statement','Match And Post Transactions','Reconcile Bank Account','Manage Bank Accounts'],Reports:['Bank Transaction Report','Bank General Ledger Report','Bank Reconciliation Report']},
      'General ledger':{Activity:['Journal Entry'],Reports:['Day Book','General Ledger Account Report','Period Trial Balance']},
@@ -674,7 +762,7 @@ index ff0b908..1c95c86 100644
      'Inventory':{Activity:['Stocked Items','Stock Counts','Stock Transfers','Stock Adjustments','Inventory Write-downs','Purchase Orders','Sales Orders','Inventory Settings'],Reports:['Inventory Valuation','Stock Movement History','Cost of Goods Sold and Gross Margin','Stock Movements Log','Product Activity']},
      'Advanced accounting':{Activity:['Budgets','Fixed Assets','Recurring Transactions'],Reports:['Analytics','Collections']}
    };
-@@ -1245,7 +1246,7 @@ const TeghPortal = (() => {
+@@ -1245,7 +1247,7 @@ const TeghPortal = (() => {
    // buttons - see `standalone` further down). Redirecting just the two
    // visible-text render sites through this map avoids a much riskier rename
    // of all ~20 internal references to the 'My account' string.
@@ -683,7 +771,7 @@ index ff0b908..1c95c86 100644
    const guidedModuleDisplayNames={'Dashboard':'Home','Receivables':'Money In','Payables':'Money Out','Inventory':'Inventory','Banking':'Banking','Reports':'Reports','My account':'Settings'};
    const fullNavigationOrder=['Dashboard','Banking','Receivables','Payables','Inventory','General ledger','Payroll','Reports','Advanced accounting'];
    const guidedNavigationOrder=['Dashboard','Receivables','Payables','Inventory','Banking','Reports'];
-@@ -1267,7 +1268,7 @@ const TeghPortal = (() => {
+@@ -1267,7 +1269,7 @@ const TeghPortal = (() => {
      'Receivables':{icon:'AR',title:'Receivables',desc:'Create invoices, collect receipts, and manage customer balances.'},
      'Payables':{icon:'AP',title:'Payables',desc:'Track vendor invoices, payments, ledgers, and ageing.'},
      'Inventory':{icon:'IN',title:'Inventory',desc:'Stocked items, counts, transfers, adjustments and write-downs, orders, and stock valuation reports.'},
@@ -692,7 +780,7 @@ index ff0b908..1c95c86 100644
      'Banking':{icon:'▤',title:'Banking Workspace',desc:'Upload statements, match or post transactions, manage transfers, and review banking reports.'},
      'General ledger':{icon:'GL',title:'General ledger',desc:'Create journals and expenses, then review the Day Book, trial balance, and GIFI report.'},
      'Advanced accounting':{icon:'AA',title:'Advanced accounting',desc:'Manage budgets, fixed assets, analytics, and collections.'},
-@@ -1434,13 +1435,16 @@ const TeghPortal = (() => {
+@@ -1434,13 +1436,16 @@ const TeghPortal = (() => {
    // IN-1: Canadian items that the India edition does not show (Indian tax, payroll and reports come in later releases).
    const INDIA_PAYROLL_ITEMS=new Set(['Payroll Set-up','Pay Runs','Salary Structures','Payroll Registers']);
    const INDIA_HIDDEN_ITEMS=new Set(['GIFI Report','Tax Code Report','GST/HST/PST Summary','CRA Remittance','Payroll Rates','Payroll & Tax Center','Quick Calculation','Employees','Pay Run Register','Payroll Verification','Payroll History','Sales & Purchase Defaults','Bookkeeping Mode']);
@@ -710,7 +798,25 @@ index ff0b908..1c95c86 100644
      if(module==='Inventory'&&!inventoryModuleAllowed(access))return false; // R218
      if(name==='Report Builder')return reportBuilderAllowed()&&experienceMode()!=='owner';
      if(name==='Registration & Invitations'||name==='Site & Release Settings'||name==='Client Dashboard Demo')return authCache?.user?.platformRole==='platform_owner';
-@@ -2061,7 +2065,7 @@ const TeghPortal = (() => {
+@@ -1485,7 +1490,7 @@ const TeghPortal = (() => {
+     'Payables':{Activity:['Vendor activity','Create vendors, record vendor invoices, and make vendor payments here. Recurring schedules are identified inside the vendor invoice register.'],Reports:['Payables reports','Vendors, invoice registers, ledgers, ageing, and period trial balances are grouped under Reports.']},
+     'Banking':{Activity:['Banking activity','Upload statements, match or post transactions, and manage bank accounts from one workflow.'],Reports:['Banking reports','Review financial-account ledgers and transaction reporting without leaving Banking.']},
+     'General ledger':{Activity:['General ledger activity','Create journal entries and expense vouchers without leaving the General Ledger workflow.'],Reports:['General ledger reports','Day Book, General Ledger Account Report, Period Trial Balance, and GIFI reporting are grouped under Reports. Chart of Accounts and Opening Balances are under Settings → Accounting.']},
+-    'Payroll':{Activity:['Payroll activity','Use Quick Calculation for no-record estimates, or maintain employees, prepare pay runs, review payroll calculations and record remittances paid outside Tegh without leaving Payroll Support.'],Reports:['Payroll reports','Review completed and reversed payroll history from the same module.']},
++    'Payroll':{Activity:['Payroll activity','Use Quick Calculation for no-record estimates, or maintain employees, prepare pay runs, review payroll calculations and record remittances paid outside Tegh without leaving Payroll.'],Reports:['Payroll reports','Review completed and reversed payroll history from the same module.']},
+     'Inventory':{Activity:['Inventory activity','Keep stocked items, count and move stock, receive and deliver orders, and post adjustments and write-downs.'],Reports:['Inventory reports','Valuation at a date, every stock movement, cost of goods sold and gross margin, and product activity.']},
+     'Advanced accounting':{Activity:['Advanced accounting activity','Plan budgets, manage fixed assets, and maintain recurring accounting workflows from one workspace.'],Reports:['Advanced accounting analysis','Open analytics and collections from the same module without returning to the dashboard.']}
+   };
+@@ -1835,7 +1840,7 @@ const TeghPortal = (() => {
+   }
+   function openGuidedCompanySetupModal(){
+     const modal=guidedModalShell('tegh-guided-company-scrim','Add Another Company','Answer a few business questions. Tegh will create the accounting structure for you.');
+-    const today=todayIso(),year=today.slice(0,4);modal.body.innerHTML=`<form class="tegh-guided-company-form"><label><b>What is the business called?</b><input name="name" required maxlength="160" autocomplete="organization"></label><label><b>What is its legal name?</b><input name="legalName" maxlength="200" placeholder="Same as business name if left blank"></label><label><b>What type of business is it?</b><select name="businessType"><option value="corporation">Corporation</option><option value="sole_proprietor">Sole proprietor</option><option value="partnership">Partnership</option><option value="non_profit">Non-profit</option></select></label><div class="r141-location"><b>Where is the business located?</b>${locationFieldsHtml({country:'Canada',province:'ON'})}</div>${r181Allowed()?`<label><b>Which currency are the books kept in?</b><select name="currency" data-r181-base required><option value="CAD">CAD · Canadian Dollar</option></select><small data-r181-base-note></small></label>`:''}<label><b>When should Tegh start the books?</b><input name="booksStartDate" type="date" value="${year}-01-01" required></label><label><b>Which time zone is the business in?</b><select name="timezone">${timezoneOptionsHtml('')}</select></label><label><b>What is the business year-end?</b><input name="fiscalYearEndDate" type="date" value="${year}-12-31" required></label><label class="check"><input name="taxRegistered" type="checkbox"><span>Registered for GST/HST</span></label><label data-tax-number hidden><b>What is the GST/HST number?</b><input name="taxNumber" maxlength="40"></label><label><b>Will you use Tegh payroll for employees?</b><select name="employees"><option value="no">No / not now</option><option value="yes">Yes</option></select></label><div class="srp-actions"><button class="srp-btn" type="submit">Create Company</button><button class="srp-btn secondary" type="button" data-cancel>Cancel</button></div></form>`;const form=$('form',modal.body),taxNumber=$('[data-tax-number]',form),taxToggle=form.taxRegistered;taxToggle.onchange=()=>{taxNumber.hidden=!taxToggle.checked;form.taxNumber.required=taxToggle.checked};wireLocationFields(form,()=>{r181FillBase(form,form.country.value,countryIsCanada(form.country.value));const canada=countryIsCanada(form.country.value);if(form.employees){form.employees.value=canada?form.employees.value:'no';[...form.employees.options].forEach(o=>{if(o.value==='yes'){o.disabled=!canada;o.textContent=canada?'Yes':'Yes (Payroll Support is for Canada only)'}})}});$('[data-cancel]',form).onclick=modal.close;form.onsubmit=async e=>{e.preventDefault();if(!form.reportValidity())return;const button=$('button[type="submit"]',form);button.disabled=true;const f=Object.fromEntries(new FormData(form));try{const result=await api('companies',{method:'POST',json:{name:f.name,legalName:f.legalName||f.name,businessType:f.businessType,country:f.country||'Canada',province:f.province||'',currency:f.currency||'CAD',accountingBasis:'accrual',moduleMode:f.employees==='yes'?'both':'accounting',payrollPostingMode:'draft',fiscalYearEndDate:f.fiscalYearEndDate,booksStartDate:f.booksStartDate,taxRegistered:taxToggle.checked,taxNumber:taxToggle.checked?f.taxNumber:null,coaMode:'manual',timezone:f.timezone||'',onboarding:true}});const id=result.company?.id;if(!id)throw Error('Tegh created the company but did not return its workspace reference.');localStorage.setItem('sr-accountax-company',id);localStorage.setItem('sr-accountax-companies',JSON.stringify([id]));toast('Company Created',`${f.name} is ready for Guided Bookkeeping.`,'success');modal.close();authCache=null;setTimeout(()=>location.assign('/app.html'),500)}catch(error){toast('Company Not Created',error.message,'error');button.disabled=false}};
++    const today=todayIso(),year=today.slice(0,4);modal.body.innerHTML=`<form class="tegh-guided-company-form"><label><b>What is the business called?</b><input name="name" required maxlength="160" autocomplete="organization"></label><label><b>What is its legal name?</b><input name="legalName" maxlength="200" placeholder="Same as business name if left blank"></label><label><b>What type of business is it?</b><select name="businessType"><option value="corporation">Corporation</option><option value="sole_proprietor">Sole proprietor</option><option value="partnership">Partnership</option><option value="non_profit">Non-profit</option></select></label><div class="r141-location"><b>Where is the business located?</b>${locationFieldsHtml({country:'Canada',province:'ON'})}</div>${r181Allowed()?`<label><b>Which currency are the books kept in?</b><select name="currency" data-r181-base required><option value="CAD">CAD · Canadian Dollar</option></select><small data-r181-base-note></small></label>`:''}<label><b>When should Tegh start the books?</b><input name="booksStartDate" type="date" value="${year}-01-01" required></label><label><b>Which time zone is the business in?</b><select name="timezone">${timezoneOptionsHtml('')}</select></label><label><b>What is the business year-end?</b><input name="fiscalYearEndDate" type="date" value="${year}-12-31" required></label><label class="check"><input name="taxRegistered" type="checkbox"><span>Registered for GST/HST</span></label><label data-tax-number hidden><b>What is the GST/HST number?</b><input name="taxNumber" maxlength="40"></label><label><b>Will you use Tegh payroll for employees?</b><select name="employees"><option value="no">No / not now</option><option value="yes">Yes</option></select></label><div class="srp-actions"><button class="srp-btn" type="submit">Create Company</button><button class="srp-btn secondary" type="button" data-cancel>Cancel</button></div></form>`;const form=$('form',modal.body),taxNumber=$('[data-tax-number]',form),taxToggle=form.taxRegistered;taxToggle.onchange=()=>{taxNumber.hidden=!taxToggle.checked;form.taxNumber.required=taxToggle.checked};wireLocationFields(form,()=>{r181FillBase(form,form.country.value,countryIsCanada(form.country.value));const canada=countryIsCanada(form.country.value);if(form.employees){[...form.employees.options].forEach(o=>{if(o.value==='yes'){o.disabled=false;o.textContent='Yes'}}) /* R220 W-11: payroll works for every country */}});$('[data-cancel]',form).onclick=modal.close;form.onsubmit=async e=>{e.preventDefault();if(!form.reportValidity())return;const button=$('button[type="submit"]',form);button.disabled=true;const f=Object.fromEntries(new FormData(form));try{const result=await api('companies',{method:'POST',json:{name:f.name,legalName:f.legalName||f.name,businessType:f.businessType,country:f.country||'Canada',province:f.province||'',currency:f.currency||'CAD',accountingBasis:'accrual',moduleMode:f.employees==='yes'?'both':'accounting',payrollPostingMode:'draft',fiscalYearEndDate:f.fiscalYearEndDate,booksStartDate:f.booksStartDate,taxRegistered:taxToggle.checked,taxNumber:taxToggle.checked?f.taxNumber:null,coaMode:'manual',timezone:f.timezone||'',onboarding:true}});const id=result.company?.id;if(!id)throw Error('Tegh created the company but did not return its workspace reference.');localStorage.setItem('sr-accountax-company',id);localStorage.setItem('sr-accountax-companies',JSON.stringify([id]));toast('Company Created',`${f.name} is ready for Guided Bookkeeping.`,'success');modal.close();authCache=null;setTimeout(()=>location.assign('/app.html'),500)}catch(error){toast('Company Not Created',error.message,'error');button.disabled=false}};
+   }
+   function openGuidedMonthEnd(){
+     if(experienceMode()==='owner'){
+@@ -2061,7 +2066,7 @@ const TeghPortal = (() => {
      const map={
        'guided-bookkeeping':()=>openGuidedBookkeeping(),'company-details':()=>openCompanyDetails(),'india-masters':()=>openIndiaMasters(),'gst-summary':()=>openGstSummary(),'gst-returns':()=>openGstReturns(),'india-payroll':()=>openIndiaPayroll(),'india-tds':()=>openIndiaTds(),'india-home':()=>openIndiaHome(),'india-help':()=>openIndiaHelp(),'company-create':()=>openCreateCompany(),'opening-balances':()=>openOpeningBalances(),'chart-of-accounts':()=>openChartOfAccounts(),
        customers:()=>openCustomers(),vendors:()=>openVendors(),products:()=>openProducts('Receivables'),'customer-invoice':()=>openCustomerInvoice(),'vendor-invoice':()=>openBills('new'),'expense-voucher':()=>openExpenseVouchers(),
@@ -719,7 +825,7 @@ index ff0b908..1c95c86 100644
        'day-book':()=>openDayBook('posted'),reports:()=>openReportsDashboard()
      };
      map[action]?.();
-@@ -2287,8 +2291,8 @@ const TeghPortal = (() => {
+@@ -2287,8 +2292,8 @@ const TeghPortal = (() => {
        'report.pay_run_register':()=>openPayrollManager('runs'),'report.currency_exposure':()=>openWorkspaceReport('currency-exposure'),
        'report.budget_actual':()=>openAdvancedWorkspace('budgets','Reports'),'report.fixed_assets':()=>openAdvancedWorkspace('assets','Reports'),
        'analysis.cash_forecast':()=>openFlexibleCashForecast(context),'analysis.budget_variance':()=>openFinancialAnalyst({...context,tab:'budget'}),'analysis.financial_scenario':()=>openFinancialAnalyst({...context,tab:'scenarios'}),
@@ -730,7 +836,7 @@ index ff0b908..1c95c86 100644
        'nav.payroll_verification':()=>openPayrollVerification(),'nav.payroll_remittance':()=>openPayrollRemittance(),'nav.payroll_history':()=>openPayrollHistory(),
        'nav.settings':()=>moduleDashboard('My account'),'nav.company_setup':()=>openCompanySetup(),'nav.company_details':()=>openCompanyDetails(),
        'nav.tax_settings':()=>openCompanyDetails(),'nav.invoice_templates':()=>openInvoiceTemplates(),'nav.users':()=>openUsers(),
-@@ -2312,7 +2316,7 @@ const TeghPortal = (() => {
+@@ -2312,7 +2317,7 @@ const TeghPortal = (() => {
        'invoice.create':()=>openCustomerInvoice(context),'bill.create':()=>openBills('new','',context),
        'payment.customer':()=>openPayments('customer',context),'payment.vendor':()=>openPayments('vendor',context),
        'journal.prepare':()=>openManualJournals(),'journal.post':()=>openManualJournals(),
@@ -739,16 +845,25 @@ index ff0b908..1c95c86 100644
        ,'native_agent.run_all':()=>openAgentCenter({autoRun:'all'}),'native_agent.run_bookkeeping':()=>openAgentCenter({autoRun:'bookkeeping'}),'native_agent.run_reconciliation':()=>openAgentCenter({autoRun:'reconciliation'}),'native_agent.run_month_end_close':()=>openMonthEndClose({autoRun:true}),'native_agent.run_accounts_payable':()=>openAgentCenter({autoRun:'accounts_payable'}),'native_agent.run_accounts_receivable':()=>openAgentCenter({autoRun:'accounts_receivable'}),'native_agent.run_financial_analyst':()=>openFinancialAnalyst({autoRun:true}),'native_agent.run_payroll_tax':()=>openPayrollTaxCenter({autoRun:true}),'native_agent.finding_snooze':()=>openPayrollTaxCenter({tab:'autonomy'}),'native_agent.finding_assign':()=>openPayrollTaxCenter({tab:'autonomy'}),'native_agent.finding_task':()=>openPayrollTaxCenter({tab:'autonomy'}),'native_agent.scan_refresh':()=>openPayrollTaxCenter({tab:'autonomy'}),'native_agent.finding_resolved_dismiss':()=>openPayrollTaxCenter({tab:'autonomy'}),'collections.prepare':()=>openCollectionDrafts(context)
      };
      const handler=handlers[id];if(!handler)return false;await handler();return true;
-@@ -2658,7 +2662,7 @@ const TeghPortal = (() => {
+@@ -2604,7 +2609,7 @@ const TeghPortal = (() => {
+     {group:'TDS and TCS',name:'TDS and TCS Register',india:true,permission:'reports.view',desc:'TDS deducted on vendor invoices and TCS collected on customer invoices, by section and quarter with each PAN, checked against TDS Payable and TCS Payable. Working data for Forms 26Q and 27EQ; nothing is filed.',action:()=>openIndiaTds('register')},
+     {group:'GST Reports',name:'GST Returns',india:true,permission:'reports.view',desc:'GSTR-1 and GSTR-3B working figures, sales and purchase registers, the GST ledger check, return periods (prepared, filed with ARN) and GSTR-2B reconciliation. Nothing is filed.',action:()=>openGstReturns()},
+     {group:'GST Reports',name:'GST Summary',india:true,permission:'reports.view',desc:'Output GST on issued customer invoices, input tax credit on posted vendor invoices and the net position by head, with every document. Computed from the books; nothing is filed.',action:()=>openGstSummary()},
+-    {group:'Payroll Support',name:'Pay Run Register',desc:'Pay runs, GL posting state, gross pay, deductions and net pay.',permission:'payroll.view',action:()=>openPayrollManager('runs')},
++    {group:'Payroll',name:'Pay Run Register',desc:'Pay runs, GL posting state, gross pay, deductions and net pay.',permission:'payroll.view',action:()=>openPayrollManager('runs')},
+     {group:'Management',name:'Currency Exposure',desc:'Active currencies and exchange rates used by the company.',action:()=>openWorkspaceReport('currency-exposure')},
+     {group:'Management',name:'Budget versus Actual',desc:'Planned and actual results by account.',action:()=>openAdvancedTab('Budgets','Reports')},
+     {group:'Management',name:'Fixed Asset Register',desc:'Asset cost, depreciation schedule and book value.',action:()=>openAdvancedTab('Assets','Reports')}
+@@ -2658,7 +2663,7 @@ const TeghPortal = (() => {
      const access=companyAccess(authCache),permissions=Array.isArray(access?.permissions)?access.permissions:[];
      return permissions.includes('*')||permissions.includes(item.permission);
    }
 -  function visibleReportCatalog(){return reportCatalog.filter(item=>reportPermissionAllowed(item)&&!(item.india&&!indiaEdition())&&!(indiaEdition()&&(INDIA_HIDDEN_ITEMS.has(item.name)||item.group==='Payroll Support'||item.group==='Tax Reports')))}
-+  function visibleReportCatalog(){return reportCatalog.filter(item=>reportPermissionAllowed(item)&&!(item.name==='GIFI Report'&&!canadaCompany())&&!(item.india&&!indiaEdition())&&!(indiaEdition()&&(INDIA_HIDDEN_ITEMS.has(item.name)||item.group==='Payroll Support'||item.group==='Tax Reports')))}
++  function visibleReportCatalog(){return reportCatalog.filter(item=>reportPermissionAllowed(item)&&!(item.name==='GIFI Report'&&!canadaCompany())&&!(item.india&&!indiaEdition())&&!(indiaEdition()&&(INDIA_HIDDEN_ITEMS.has(item.name)||item.group==='Payroll'||item.group==='Tax Reports')))}
    function openGuidedCashPosition(){showPage('guided-cash-position','Cash Position','Where your cash stands across the financial accounts in Tegh.',async body=>{
      const w=await workspace(),currency=w.organization?.currency||companyAccess(authCache)?.currency||baseCur(),accounts=(w.bankAccounts||[]).filter(item=>item.active!==false),summary=w.summary||{};
      body.innerHTML=`<section class="tegh-guided-report-detail srp-card"><header><div><span class="srp-sites-eyebrow">Guided report</span><h2>Cash Position</h2><p>This uses the same bank-account and posted-book balances used throughout Tegh.</p></div><strong>${esc(money(summary.bankBalanceCents||0,currency))}</strong></header><div class="tegh-guided-cash-list">${accounts.length?accounts.map(account=>`<article><span><b>${esc(account.name||'Financial account')}</b><small>${esc(account.accountType||account.type||'Financial account')}</small></span><strong>${esc(money(account.bookBalanceCents||0,currency))}</strong></article>`).join(''):'<p class="srp-empty">No financial accounts are available yet.</p>'}</div><div class="srp-actions"><button type="button" class="srp-btn secondary" data-open-banking>Open Banking</button><button type="button" class="srp-btn secondary" data-open-reconciliation>Reconciliation Summary</button></div></section>`;
-@@ -4059,6 +4063,111 @@ const TeghPortal = (() => {
+@@ -4059,6 +4064,111 @@ const TeghPortal = (() => {
      await draw();
    },{module:'Payroll'})}
    // IN-5: India payroll (salary structures, pay runs, payslips, registers). India only.
@@ -860,7 +975,7 @@ index ff0b908..1c95c86 100644
    function openIndiaPayroll(startTab='runs'){if(!indiaEdition()){toast('Not available','This payroll is available only in India companies.','error');return}showPage('india-payroll','Payroll','Monthly pay runs, payslips and registers. Employees and deductions are set up in Payroll Set-up; India Masters has every advanced option.',async body=>{
      const st={tab:startTab,period:todayIso().slice(0,7),runId:'',employeeId:''},m=c=>money(Number(c||0),'INR'),paise=v=>{const t=String(v??'').trim();if(t==='')return 0;const n=Number(t);if(!Number.isFinite(n)||n<0)throw Error('Enter a positive amount.');return Math.round(n*100)},rupees=c=>(Number(c||0)/100).toFixed(2);
      const KIND={earning:'Earning',deduction:'Deduction',employer_contribution:'Employer contribution',reimbursement:'Reimbursement'},CALC={fixed:'Fixed monthly amount',percent:'Percent of another component',rule:'From a statutory rule',entered:'Entered each pay run'};
-@@ -4198,6 +4307,10 @@ const TeghPortal = (() => {
+@@ -4198,6 +4308,10 @@ const TeghPortal = (() => {
    try{new MutationObserver(list=>{if(!indiaEdition())return;for(const m of list){if(m.type==='characterData')inRewrite(m.target);else for(const n of m.addedNodes)inRewrite(n)}}).observe(document.documentElement,{childList:true,subtree:true,characterData:true})}catch{}
    // R192: screens built for Canadian rules (CRA payroll, provincial tax codes, GIFI) are not opened in an India company,
    // whichever way they are reached (search, links, Tegh Assist); the page says where the India equivalent is.
@@ -871,7 +986,16 @@ index ff0b908..1c95c86 100644
    function caOnly(title){if(!indiaEdition())return false;showPage('canada-only',title,'This screen applies to Canadian companies.',body=>{body.innerHTML=`<section class="srp-card"><h2>${esc(title)} is for Canadian companies</h2><p>In an India company, GST codes and statutory rules are kept in India Masters, payroll is in Payroll › Pay Runs, and the set-up checklist is in India Home.</p><div class="srp-actions"><button type="button" class="srp-btn" data-ca-only="masters">Open India Masters</button><button type="button" class="srp-btn secondary" data-ca-only="payroll">Open India payroll</button><button type="button" class="srp-btn secondary" data-ca-only="home">Open India Home</button></div></section>`;$$('[data-ca-only]',body).forEach(b=>b.onclick=()=>({masters:()=>openIndiaMasters(),payroll:()=>openIndiaPayroll(),home:()=>openIndiaHome()}[b.dataset.caOnly]()))});return true}
    // R192: the Actions menu is fixed to the screen beside its button. When the table or page scrolls (on a phone the
    // Match and Post table scrolls sideways inside its frame) the menu follows the button, and closes only once the
-@@ -4818,7 +4931,7 @@ const TeghPortal = (() => {
+@@ -4674,7 +4788,7 @@ const TeghPortal = (() => {
+       const sub=document.createElement('div');sub.className='srp-subnav';sub.id=`srp-subnav-${slug(label)}-${mode}`;sub.setAttribute('aria-hidden','true');parent.setAttribute('aria-controls',sub.id);parent.setAttribute('aria-expanded','false');
+       items.forEach(item=>{
+         if(item.heading){const h=document.createElement('small');h.className='srp-subnav-heading';h.textContent=item.heading;sub.append(h);return}
+-        const button=document.createElement('button');button.type='button';button.textContent=item.label;button.dataset.srpMenu=label;button.dataset.srpActionId=item.actionId||'';button.dataset.srpNavItem='1';if(item.group)button.dataset.srpGroup=item.group;button.title=item.description||moduleItemDescription(item.sourceName||item.label);button.setAttribute('aria-label',`${item.label} — ${button.title}`);button.onclick=e=>{e.preventDefault();e.stopPropagation();$$('.srp-subnav button.active').forEach(x=>x.classList.remove('active'));button.classList.add('active');item.action();closeMobileSidebar()};sub.append(button)
++        const button=document.createElement('button');button.type='button';button.textContent=item.label;button.dataset.srpMenu=label;button.dataset.srpActionId=item.actionId||'';button.dataset.srpNavItem='1';if(item.group)button.dataset.srpGroup=item.group;button.title=item.description||moduleItemDescription(item.sourceName||item.label);button.setAttribute('aria-label',`${item.label} — ${button.title}`);button.onclick=e=>{e.preventDefault();e.stopPropagation();$$('.srp-subnav button.active').forEach(x=>x.classList.remove('active'));button.classList.add('active');navMenuPick={menu:label,at:Date.now()};item.action();closeMobileSidebar()};sub.append(button)
+       });
+       parent.insertAdjacentElement('afterend',sub);
+       setNavRowHandler(parent,e=>{
+@@ -4818,7 +4932,7 @@ const TeghPortal = (() => {
      content.hidden=false;
      let bar=$('.srp-core-backbar',content);
      if(!bar){bar=document.createElement('div');bar.className='srp-core-backbar';content.prepend(bar)}
@@ -880,7 +1004,7 @@ index ff0b908..1c95c86 100644
      let backButton=$('button',bar);
      if(!backButton||backButton.textContent!==targetLabel){bar.innerHTML=`<button class="srp-back" type="button">${esc(targetLabel)}</button>`;backButton=$('button',bar)}
      backButton.dataset.srpCoreTarget=targetModule;
-@@ -4917,6 +5030,7 @@ const TeghPortal = (() => {
+@@ -4917,6 +5031,7 @@ const TeghPortal = (() => {
        const access=companyAccess(a);select('[data-srp-menu]').forEach(button=>{if(!menuItemAllowed(button.dataset.srpMenu,(button.textContent||'').trim(),access))button.remove()});
        if(!permissionAllowed('payroll.view',access)){const parent=select('.srp-nav-parent').find(x=>x.dataset.srpLabel==='Payroll');parent?.nextElementSibling?.classList.contains('srp-subnav')&&parent.nextElementSibling.remove();parent?.remove()}
        if(access?.role==='viewer'){const parent=select('.srp-nav-parent').find(x=>x.dataset.srpLabel==='Advanced accounting');parent?.nextElementSibling?.classList.contains('srp-subnav')&&parent.nextElementSibling.remove();parent?.remove()}
@@ -888,7 +1012,7 @@ index ff0b908..1c95c86 100644
      }catch{}
    }
  
-@@ -4961,7 +5075,7 @@ const TeghPortal = (() => {
+@@ -4961,7 +5076,7 @@ const TeghPortal = (() => {
    });
    const gifiNames=Object.freeze({'1001':'Cash','1002':'Deposits in Canadian banks – Canadian currency','1062':'Trade accounts receivable','1066':'Taxes receivable','1484':'Prepaid expenses','1740':'Machinery, equipment, furniture and fixtures','1741':'Accumulated amortization','2620':'Amounts payable and accrued liabilities','2621':'Trade payables','2624':'Wages payable','2627':'Employee deductions payable','2628':'Withholding taxes payable','2680':'Taxes payable','2700':'Short-term debt','2707':'Credit card loans','3500':'Common shares','3600':'Retained earnings/deficit','3700':'Dividends declared','8000':'Trade sales of goods and services','8230':'Other revenue','8231':'Foreign exchange gains/losses','8518':'Cost of sales','8521':'Advertising','8523':'Meals and entertainment','8622':"Employer's portion of employee benefits",'8670':'Amortization of tangible assets','8690':'Insurance','8710':'Interest and bank charges','8762':'Business taxes','8811':'Office stationery and supplies','8860':'Professional fees','9060':'Salaries and wages','9150':'Computer-related expenses','9200':'Travel expenses','9225':'Telephone and telecommunications','9270':'Other expenses','9281':'Vehicle expenses','8299':'Total revenue','9368':'Total expenses','9369':'Net non-farming income','2599':'Total assets','3499':'Total liabilities','3620':'Total shareholder equity','3640':'Total liabilities and shareholder equity'});
    async function ensureStandardGifiMappings(accounts){
@@ -897,7 +1021,16 @@ index ff0b908..1c95c86 100644
      // R172: only accounts known to have no GIFI code get a standard one, and the server fills blanks only.
      const rows=(accounts||[]).filter(account=>account.gifiCode!==undefined&&!String(account.gifiCode||'').trim()&&standardGifiByGlCode[String(account.code||'').trim().toUpperCase()]).map(account=>({accountId:account.id,gifiCode:standardGifiByGlCode[String(account.code||'').trim().toUpperCase()]}));
      if(!rows.length)return 0;
-@@ -5227,7 +5341,7 @@ const TeghPortal = (() => {
+@@ -5218,7 +5333,7 @@ const TeghPortal = (() => {
+           <label>Customer Status<select name="status"><option value="active" ${editing?.status!=='on_hold'&&editing?.status!=='inactive'?'selected':''}>Active</option><option value="on_hold" ${editing?.status==='on_hold'?'selected':''}>On Hold</option><option value="inactive" ${editing?.status==='inactive'?'selected':''}>Inactive</option></select></label>
+           <label data-hold-remarks ${editing?.status==='on_hold'?'':'hidden'}>Hold Remarks<textarea name="holdRemarks" rows="2" maxlength="1000">${esc(editing?.holdRemarks||'')}</textarea></label>
+           ${editing?.status==='on_hold'?`<label>Release Remarks<textarea name="releaseRemarks" rows="2" maxlength="1000" placeholder="Optional note when releasing hold"></textarea></label>`:''}
+-          <label class="full">Internal Notes<textarea name="notes" rows="3" maxlength="2000" placeholder="Internal only; does not print on invoices.">${esc(editing?.notes||'')}</textarea></label>
++          <label class="full">Note<textarea name="notes" rows="3" maxlength="2000" placeholder="Internal only; does not print on invoices.">${esc(editing?.notes||'')}</textarea></label>
+           <div class="full srp-actions"><button class="srp-btn" type="submit">Save Customer</button><button class="srp-btn secondary" type="button" data-cancel>Cancel</button></div></form>`:''}
+         <div class="srp-table-wrap"><table class="srp-table"><thead><tr><th>Customer</th><th>Contact</th><th>Terms</th><th class="srp-money">Opening Balance</th><th>Status</th><th>Notes</th><th>Actions</th></tr></thead><tbody>${customers.length?customers.map(c=>`<tr data-customer-row data-search="${esc([c.name,c.contactName,c.email,c.phone,c.billingAddress,c.paymentTerms,c.notes,c.status].join(' ').toLowerCase())}"><td><b>${esc(c.name)}</b><br><small>${esc(c.email||c.phone||'—')}</small></td><td>${esc(c.contactName||'—')}<br><small>${esc(c.billingAddress||'')}</small></td><td>${esc(c.paymentTerms||`Net ${Number(c.defaultTermsDays??30)}`)}</td><td class="srp-money">${money(c.openingBalanceCents||0,w.organization?.currency||baseCur())}${c.openingVoucherNumber?`<br><small>${esc(c.openingVoucherNumber)}</small>`:''}</td><td><span class="srp-status ${c.status==='on_hold'?'attention':c.status==='inactive'?'void':'posted'}">${esc(customerStatusLabel(c.status))}</span>${c.status==='on_hold'&&c.holdRemarks?`<br><small>${esc(c.holdRemarks)}</small>`:''}</td><td>${esc(c.notes||'—')}</td><td><button class="srp-btn secondary" data-edit="${esc(c.id)}">Edit</button> ${c.status==='on_hold'?`<button class="srp-btn secondary" data-release="${esc(c.id)}">Release Hold</button>`:c.status!=='inactive'?`<button class="srp-btn secondary" data-hold="${esc(c.id)}">Put On Hold</button>`:''} <button class="srp-btn danger" data-delete="${esc(c.id)}">${c.locked||c.openingBalanceCents?'Archive':'Delete'}</button></td></tr>`).join(''):'<tr><td colspan="7" class="srp-empty">No customers yet. Add the first customer to create invoices.</td></tr>'}</tbody></table></div><p class="srp-dashboard-empty" data-customer-empty hidden>No customers match your search.</p></section>`;
+       $('[data-new-customer]',body).onclick=()=>openCustomers('new');$('[data-new-invoice]',body).onclick=()=>openCustomerInvoice();$('[data-import-customers]',body).onclick=()=>openDataImport('customers');$$('[data-edit]',body).forEach(button=>button.onclick=()=>openCustomers(button.dataset.edit));
+@@ -5227,7 +5342,7 @@ const TeghPortal = (() => {
        const updateStatus=async(c,status)=>{let remarks='';if(status==='on_hold'){remarks=prompt(`Hold remarks for ${c.name}:`,'')||'';if(!remarks.trim())return toast('Hold Not Applied','Hold Remarks are required.','error')}else remarks=prompt(`Release remarks for ${c.name} (optional):`,'')||'';const data={customerId:c.id,name:c.name,contactName:c.contactName||'',email:c.email||'',phone:c.phone||'',addressLine1:c.addressLine1||'',addressLine2:c.addressLine2||'',city:c.city||'',province:c.province||'',postalCode:c.postalCode||'',country:c.country||'Canada',defaultTermsDays:Number(c.defaultTermsDays??30),notes:c.notes||'',status,holdRemarks:status==='on_hold'?remarks:(c.holdRemarks||''),releaseRemarks:status==='active'?remarks:''};let committed=false;try{await api('customers',{method:'PUT',json:data});committed=true}catch(error){toast('Customer Status Not Changed',userFacingError(error),'error');return}toast(status==='on_hold'?'Customer On Hold':'Customer Hold Released',status==='on_hold'?'New invoices cannot be posted until the hold is released.':'Invoice posting is available again.','success');if(committed)await refreshAfterCommittedMutation(()=>openCustomers(),'customers')};
        $$('[data-hold]',body).forEach(button=>button.onclick=()=>{const c=customers.find(x=>x.id===button.dataset.hold);if(c)updateStatus(c,'on_hold')});$$('[data-release]',body).forEach(button=>button.onclick=()=>{const c=customers.find(x=>x.id===button.dataset.release);if(c)updateStatus(c,'active')});
        $$('[data-delete]',body).forEach(button=>button.onclick=async()=>{const customer=customers.find(x=>x.id===button.dataset.delete);if(!confirm(`Remove ${customer?.name||'this customer'}? Used customers and customers with opening balances will be archived to preserve history.`))return;let committed=false;try{await api('customers',{method:'DELETE',json:{customerId:button.dataset.delete}});committed=true}catch(error){toast('Customer Not Removed',userFacingError(error),'error');return}toast('Customer Removed','The customer directory was updated.','success');if(committed)await refreshAfterCommittedMutation(()=>openCustomers(),'customers')});
@@ -906,7 +1039,7 @@ index ff0b908..1c95c86 100644
        wireLocationFields(form);form.onsubmit=async event=>{event.preventDefault();if(!form.reportValidity())return;const button=$('button[type="submit"]',form);button.disabled=true;try{const data=Object.fromEntries(new FormData(form));if(locked){data.province=editing.province||'';data.country=editing.country||'Canada'}data.defaultTermsDays=data.paymentTerms==='custom'?Number(data.customTermsDays||0):Number(data.paymentTerms||30);if(!editing?.id){data.openingBalanceCents=centsFromInput(data.openingBalance||0);delete data.openingBalance}else{data.openingBalanceCents=0;delete data.openingBalanceDate}if(editing?.id)data.customerId=editing.id;let result;try{result=await api('customers',{method:editing?.id?'PUT':'POST',json:data})}catch(error){toast('Customer Not Saved',userFacingError(error),'error');button.disabled=false;return}form.dataset.srpDirty='0';invalidateWorkspaceState('customers');if(editing?.id){toast('Customer Saved',`${data.name} was updated.`,'success');return refreshAfterCommittedMutation(()=>openCustomers(editing.id),'customers')}const created=result.customer;body.innerHTML=`<section class="srp-card srp-success-card"><small>Receivables</small><h2>Customer Created</h2><p><b>${esc(data.name)}</b> is ready to use.</p><div class="srp-actions"><button class="srp-btn" data-create-invoice>Create Invoice</button><button class="srp-btn secondary" data-create-another>Create Another Customer</button><button class="srp-btn secondary" data-view>View Customer</button><button class="srp-btn secondary" data-list>Customer List</button><button class="srp-btn secondary" data-back>Back to Receivables</button></div></section>`;$('[data-create-invoice]',body).onclick=()=>openCustomerInvoice({customerId:created.id});$('[data-create-another]',body).onclick=()=>openCustomers('new');$('[data-view]',body).onclick=()=>openCustomers(created.id);$('[data-list]',body).onclick=()=>openCustomers();$('[data-back]',body).onclick=()=>moduleDashboard('Receivables')}catch(error){toast('Customer Not Saved',error.message,'error');button.disabled=false}};
      },{module:'Receivables',route:editId?`customers:${editId}`:'customers'});
    }
-@@ -5308,7 +5422,7 @@ const TeghPortal = (() => {
+@@ -5308,7 +5423,7 @@ const TeghPortal = (() => {
          <form class="srp-form" data-code-form novalidate><label>Tax code<input name="code" value="${esc(f.code||'')}" maxlength="20" required placeholder="e.g. QC or GST-ONLY"></label><label>Name<input name="name" value="${esc(f.name||'')}" maxlength="120" required placeholder="e.g. Quebec GST + QST"></label>${(()=>{const reg=String(f.region||'').toUpperCase(),isProv=provinces.includes(reg),cc=f.regionCountry!==undefined?f.regionCountry:(reg?(isProv?'CA':reg.split('-')[0]):''),state=f.regionState!==undefined?f.regionState:(reg&&!isProv&&reg.includes('-')?reg.split('-').slice(1).join('-'):''),countryName=cc?(TEGH_COUNTRIES.find(([c])=>c===cc)||[cc,cc])[1]:'';
            return `<label>Customers in this country get this code<select name="regionCountry" data-region-country><option value="" ${cc?'':'selected'}>None — choose it by hand on each line</option>${TEGH_COUNTRIES.map(([c,n])=>`<option value="${c}" ${c===cc?'selected':''}>${esc(n)}</option>`).join('')}</select><small>For example Canada with a province, United States with NY, or India with MH. A country without a state applies to every customer there who has no more specific code.</small></label>`+
            (cc==='CA'?`<label>Province or territory<select name="region"><option value="">Choose a province…</option>${provinces.map(x=>`<option value="${x}" ${reg===x?'selected':''} ${takenBy[x]?'disabled':''}>${x}${takenBy[x]?` — already used by ${esc(takenBy[x])}`:''}</option>`).join('')}</select><small>Each province can have only one tax code.</small></label>`
@@ -915,7 +1048,7 @@ index ff0b908..1c95c86 100644
          <div class="full r137-comps">${comps.map(compRow).join('')}</div><div class="full srp-actions"><button type="button" class="srp-btn secondary" data-add-comp ${comps.length>=6?'disabled':''}>Add another tax</button></div>
          <div class="full" data-code-example>${example(comps)}</div>
          <div class="full srp-actions"><button type="submit" class="srp-btn">Save tax code</button>${editing||draft?'<button type="button" class="srp-btn secondary" data-cancel-code>Cancel</button>':''}</div></form></section>`:'';
-@@ -5386,7 +5500,7 @@ const TeghPortal = (() => {
+@@ -5386,7 +5501,7 @@ const TeghPortal = (() => {
      if(/^(india|in)$/i.test(String(country||'').trim())&&authCache?.indiaReference?.states?.length)return `State or union territory<select name="province" ${required?'required':''} ${disabled?'disabled':''}><option value="">Choose state or union territory</option>${authCache.indiaReference.states.map(st=>`<option value="${esc(st.code)}" ${st.code===String(province||'').toUpperCase()?'selected':''}>${esc(st.name)}</option>`).join('')}</select>`;
      if(countryIsCanada(country))return `Province or Territory<select name="province" ${required?'required':''} ${disabled?'disabled':''}><option value="">Select province or territory</option>${CA_PROVINCE_CODES.map(c=>`<option value="${c}" ${c===String(province||'').toUpperCase()?'selected':''}>${c}</option>`).join('')}</select>`;
      const value=CA_PROVINCE_CODES.includes(String(province||'').toUpperCase())?'':String(province||'');
@@ -924,7 +1057,12 @@ index ff0b908..1c95c86 100644
    }
    // R153: company address, contact and short name (used on customer invoices and to label report lines when several companies are viewed together).
    // R157: time zones offered for a company: Canada first, then common others. The browser's own zone is suggested for a new company.
-@@ -6043,7 +6157,7 @@ const TeghPortal = (() => {
+@@ -6039,11 +6154,11 @@ const TeghPortal = (() => {
+           <label>Payment Terms<select name="paymentTerms">${paymentTermsOptions(terms.value)}</select></label><label data-custom-terms ${terms.value==='custom'?'':'hidden'}>Custom Terms (Days)<input name="customTermsDays" type="number" min="0" max="3650" value="${esc(terms.custom)}"></label>
+           <label>Default Currency<select name="currency">${currencyOptions(w,editing?.currency||w.organization?.currency||baseCur())}</select></label><label>Default Expense or Asset Account<select name="defaultExpenseAccountId"><option value="">Choose at Vendor Invoice Entry</option>${vendorAccountOptions(w,editing?.defaultExpenseAccountId||'')}</select></label>
+           ${editing?.id?(editing.openingVoucherNumber||Number(editing.openingBalanceCents||0)!==0?`<label>Opening Balance<input value="${esc(money(editing.openingBalanceCents||0,w.organization?.currency||baseCur()))}" readonly></label><label>Opening Balance Date<input value="${esc(editing.openingBalanceDate||'—')}" readonly></label>`:openingBalancePostMarkup('vendor',editing)):`<label>Opening Balance<input name="openingBalance" inputmode="decimal" placeholder="0.00"></label><label>Opening Balance Date<input name="openingBalanceDate" type="date"></label>`}
+-          <label>Status<select name="status"><option value="active" ${editing?.status!=='inactive'?'selected':''}>Active</option><option value="inactive" ${editing?.status==='inactive'?'selected':''}>Inactive</option></select></label><label class="full">Internal Notes<textarea name="notes" rows="3" maxlength="2000">${esc(editing?.notes||'')}</textarea></label>
++          <label>Status<select name="status"><option value="active" ${editing?.status!=='inactive'?'selected':''}>Active</option><option value="inactive" ${editing?.status==='inactive'?'selected':''}>Inactive</option></select></label><label class="full">Note<textarea name="notes" rows="3" maxlength="2000">${esc(editing?.notes||'')}</textarea></label>
            <div class="full srp-actions"><button class="srp-btn" type="submit">Save Vendor</button><button class="srp-btn secondary" type="button" data-cancel>Cancel</button></div></form>`:''}
          <div class="srp-table-wrap"><table class="srp-table"><thead><tr><th>Vendor</th><th>Contact</th><th>Terms</th><th>Currency</th><th class="srp-money">Opening Balance</th><th>Status</th><th>Notes</th><th>Actions</th></tr></thead><tbody>${vendors.length?vendors.map(v=>{const account=(w.accounts||[]).find(a=>a.id===v.defaultExpenseAccountId);return `<tr data-vendor-row data-search="${esc([v.name,v.contactName,v.email,v.phone,v.address,v.paymentTerms,v.notes].join(' ').toLowerCase())}"><td><b>${esc(v.name)}</b><br><small>${esc(account?`${account.code} · ${account.name}`:'Account chosen at entry')}</small></td><td>${esc(v.contactName||'—')}<br><small>${esc(v.email||v.phone||'')}</small></td><td>${esc(v.paymentTerms||`Net ${Number(v.defaultTermsDays??30)}`)}</td><td>${esc(v.currency||w.organization?.currency||baseCur())}</td><td class="srp-money">${money(v.openingBalanceCents||0,w.organization?.currency||baseCur())}${v.openingVoucherNumber?`<br><small>${esc(v.openingVoucherNumber)}</small>`:''}</td><td><span class="srp-status ${v.status==='inactive'?'void':'posted'}">${v.status==='inactive'?'Inactive':'Active'}</span></td><td>${esc(v.notes||'—')}</td><td><button class="srp-btn secondary" data-edit="${esc(v.id)}">Edit</button> <button class="srp-btn danger" data-delete="${esc(v.id)}">${v.locked||v.openingBalanceCents?'Archive':'Delete'}</button></td></tr>`}).join(''):'<tr><td colspan="8" class="srp-empty">No vendors yet. Add the first vendor to enter vendor invoices.</td></tr>'}</tbody></table></div><p class="srp-dashboard-empty" data-vendor-empty hidden>No vendors match your search.</p></section>`;
        $('[data-new-vendor]',body).onclick=()=>openVendors('new');$('[data-new-bill]',body).onclick=()=>openBills('new');$('[data-import-vendors]',body).onclick=()=>openDataImport('vendors');$$('[data-edit]',body).forEach(button=>button.onclick=()=>openVendors(button.dataset.edit));$('[data-vendor-search]',body).oninput=event=>{const q=event.target.value.trim().toLowerCase();let shown=0;$$('[data-vendor-row]',body).forEach(row=>{row.hidden=!!q&&!row.dataset.search.includes(q);if(!row.hidden)shown++});$('[data-vendor-empty]',body).hidden=shown>0};$('[data-export-csv]',body).onclick=()=>downloadCsv('tegh-vendors.csv',headers,rows);$('[data-export-xls]',body).onclick=()=>downloadExcel('tegh-vendors.xls','Tegh Vendor Directory',headers,rows);$('[data-export-pdf]',body).onclick=()=>downloadPdf('tegh-vendors.pdf','Tegh Vendor Directory',headers,rows);
@@ -933,7 +1071,7 @@ index ff0b908..1c95c86 100644
        wireLocationFields(form);form.onsubmit=async event=>{event.preventDefault();if(!form.reportValidity())return;const button=$('button[type="submit"]',form);button.disabled=true;try{const data=Object.fromEntries(new FormData(form));data.defaultTermsDays=data.paymentTerms==='custom'?Number(data.customTermsDays||0):Number(data.paymentTerms||30);if(!editing?.id){data.openingBalanceCents=centsFromInput(data.openingBalance||0);delete data.openingBalance}else{data.openingBalanceCents=0;delete data.openingBalanceDate}if(editing?.id)data.vendorId=editing.id;let result;try{result=await api('vendors',{method:editing?.id?'PUT':'POST',json:data})}catch(error){toast('Vendor Not Saved',userFacingError(error),'error');button.disabled=false;return}form.dataset.srpDirty='0';invalidateWorkspaceState('vendors');if(editing?.id){toast('Vendor Saved',`${data.name} was updated.`,'success');return refreshAfterCommittedMutation(()=>openVendors(editing.id),'vendors')}const created=result.vendor;body.innerHTML=`<section class="srp-card srp-success-card"><small>Payables</small><h2>Vendor Created</h2><p><b>${esc(data.name)}</b> is ready to use.</p><div class="srp-actions"><button class="srp-btn" data-create-bill>Create Vendor Invoice</button><button class="srp-btn secondary" data-create-another>Create Another Vendor</button><button class="srp-btn secondary" data-view>View Vendor</button><button class="srp-btn secondary" data-list>Vendor List</button><button class="srp-btn secondary" data-back>Back to Payables</button></div></section>`;$('[data-create-bill]',body).onclick=()=>openBills('new','',{vendorId:created.id});$('[data-create-another]',body).onclick=()=>openVendors('new');$('[data-view]',body).onclick=()=>openVendors(created.id);$('[data-list]',body).onclick=()=>openVendors();$('[data-back]',body).onclick=()=>moduleDashboard('Payables')}catch(error){toast('Vendor Not Saved',error.message,'error');button.disabled=false}};
      },{module:'Payables',route:editId?`vendors:${editId}`:'vendors'});
    }
-@@ -6321,7 +6435,7 @@ const TeghPortal = (() => {
+@@ -6321,7 +6436,7 @@ const TeghPortal = (() => {
        const target=$('[data-bank-editor]',body),previous=$('[data-bank-account-form]',target);if(previous&&!confirmDiscard(previous))return;target.hidden=false;
        const subtypes=indiaEdition()?[['current','Current account'],['savings','Savings account'],['fixed_deposit','Fixed deposit'],['cash_credit','Cash credit'],['overdraft','Overdraft'],['credit_card','Credit card'],['other_bank','Other deposit account'],['other_credit','Other borrowing']]:[['chequing','Chequing'],['savings','Savings'],['credit_card','Credit card'],['line_of_credit','Line of credit'],['overdraft','Overdraft'],['other_bank','Other deposit account'],['other_credit','Other borrowing']]; // IN-7a: Indian account kinds
        const currencies=[...new Set([currency,...(w.companyCurrencies||[]).map(x=>x.code),account?.currency].filter(Boolean))];
@@ -942,7 +1080,7 @@ index ff0b908..1c95c86 100644
        const form=$('[data-bank-account-form]',target);bindDirtyForm(form);
        const family=()=>['chequing','savings','other_bank','current','fixed_deposit'].includes(form.accountSubtype.value)?'bank':'credit_card';
        const sync=initial=>{const isBank=family()==='bank',kind=isBank?'asset':'liability',current=initial?account?.ledgerAccountId:form.ledgerAccountId.value;
-@@ -6813,7 +6927,7 @@ const late=(r?.payments||[]).filter(x=>x.status==='posted'&&!x.bankTransactionId
+@@ -6813,7 +6928,7 @@ const late=(r?.payments||[]).filter(x=>x.status==='posted'&&!x.bankTransactionId
            const listed=accounts.filter(a=>ids.has(String(a.id))),types=[...new Set(listed.map(a=>String(a.type||a.accountType||'')).filter(Boolean))];
            const allowed=(types.length?types:['asset','liability','equity','income','expense']).filter(t=>['asset','liability','equity','income','expense'].includes(t));
            const count=t=>listed.filter(a=>String(a.type||a.accountType)===t).length,preferred=[...allowed].sort((a,b)=>count(b)-count(a))[0]||'expense';
@@ -951,7 +1089,25 @@ index ff0b908..1c95c86 100644
          }
          scrim.innerHTML=`<section class="srp-modal r187-quick-add"><header class="r182-modal-head"><div><small>${esc(company.name||'')}</small><h2 id="r187-qa-title">${kind==='customer'?'New customer':kind==='vendor'?'New vendor':'New General Ledger account'}</h2><p>${kind==='account'?'The account is added to your chart of accounts and selected here.':'Add the name now; fill in the address, terms and the rest later in '+(kind==='customer'?'Customers':'Vendors')+'.'}</p></div><button type="button" class="r182-close" data-r187-qa-close aria-label="Close">&times;</button></header>
            <form class="srp-form" data-r187-qa-form novalidate>${typesHtml}<label class="full">${kind==='account'?'Account name':'Name'}<input name="name" required maxlength="160" autocomplete="off"></label>${kind==='account'?'':`<label class="full">Email (optional)<input name="email" type="email" maxlength="160"></label>`}
-@@ -7139,7 +7253,7 @@ const late=(r?.payments||[]).filter(x=>x.status==='posted'&&!x.bankTransactionId
+@@ -6929,7 +7044,7 @@ const late=(r?.payments||[]).filter(x=>x.status==='posted'&&!x.bankTransactionId
+       $$('[data-journal-day]',body).forEach(btn=>{const j=manualJournals.find(x=>x.sourceId===btn.dataset.journalDay);btn.onclick=()=>openDayBookEntry('manual_journal',j.sourceId,j.entryDate)});$$('[data-void-journal]',body).forEach(button=>button.onclick=()=>openVoidTransaction('journal',button.dataset.voidJournal,()=>openManualJournals()));
+       $$('[data-restore-journal]',body).forEach(button=>button.onclick=()=>restoreVoided('journal',button.dataset.restoreJournal,()=>openManualJournals()));
+       const linesHost=$('[data-lines]',body),rows=[...initialLines];const collect=()=>$$('[data-line]',linesHost).map(row=>({accountId:$('[data-account]',row).value,memo:$('[data-memo]',row).value.trim(),debitCents:centsFromInput($('[data-debit]',row).value||0),creditCents:centsFromInput($('[data-credit]',row).value||0)}));
+-      function update(){const lines=collect();rows.splice(0,rows.length,...lines);const d=lines.reduce((s,x)=>s+x.debitCents,0),c=lines.reduce((s,x)=>s+x.creditCents,0);$('[data-balance]',body).innerHTML=`<span>Debits <b>${money(d,currency)}</b></span><span>Credits <b>${money(c,currency)}</b></span><span class="${d===c&&d>0?'balanced':'difference'}">${d===c&&d>0?'Balanced':`Difference ${money(d-c,currency)}`}</span>`}
++      function update(){const lines=collect();rows.splice(0,rows.length,...lines);const d=lines.reduce((s,x)=>s+x.debitCents,0),c=lines.reduce((s,x)=>s+x.creditCents,0);$('[data-balance]',body).innerHTML=`<span>Debits <b>${money(d,currency)}</b></span><span>Credits <b>${money(c,currency)}</b></span>${d===0&&c===0?'<span class="srp-muted">Enter debit and credit lines</span>':`<span class="${d===c?'balanced':'difference'}">${d===c?'Balanced':`Difference ${money(d-c,currency)}`}</span>`}`} // R220 W-10: an empty journal is not shown as out of balance
+       function render(){linesHost.innerHTML=`<div class="srp-journal-grid srp-journal-head"><b>Account</b><b>Line Memo</b><b>Debit</b><b>Credit</b><b></b></div>${rows.map((line,i)=>`<div class="srp-journal-grid" data-line="${i}"><select data-account aria-label="Account" required><option value="">Select Account</option>${accountOptions(line.accountId)}</select><input data-memo aria-label="Line memo" value="${esc(line.memo||'')}" maxlength="500"><input data-debit aria-label="Debit amount" type="number" min="0" step="0.01" value="${line.debitCents?(line.debitCents/100).toFixed(2):''}"><input data-credit aria-label="Credit amount" type="number" min="0" step="0.01" value="${line.creditCents?(line.creditCents/100).toFixed(2):''}"><button type="button" data-remove="${i}" aria-label="Remove journal line ${i+1}">×</button></div>`).join('')}`;$$('[data-remove]',linesHost).forEach(b=>b.onclick=()=>{if(rows.length>2){update();rows.splice(Number(b.dataset.remove),1);render()}});$$('input,select',linesHost).forEach(i=>i.oninput=update);$$('select[data-account]',linesHost).forEach(select=>wireCreateAccountOption(select,'expense'));update()}
+       render();const form=$('[data-journal-form]',body),actions=$('.srp-actions',form),recurring=document.createElement('fieldset');recurring.className='full srp-recurring-choice';recurring.innerHTML=`<legend>Recurring Schedule</legend><label class="srp-check"><input type="checkbox" data-recurring-journal> Make this a recurring manual journal</label><div class="srp-recurring-options" data-recurring-journal-options hidden><label>Frequency<select data-recurring-frequency><option value="monthly">Monthly</option><option value="quarterly">Quarterly</option><option value="yearly">Yearly</option></select></label><label>Next Run Date<input data-recurring-next type="date" value="${esc(addDaysIso(todayIso(),30))}"></label><label>Schedule Name<input data-recurring-name maxlength="160" placeholder="e.g. Monthly accrual"></label></div>`;actions.insertAdjacentElement('beforebegin',recurring);$('[data-recurring-journal]',recurring).onchange=e=>$('[data-recurring-journal-options]',recurring).hidden=!e.target.checked;bindDirtyForm(form);$('[data-add-line]',form).onclick=()=>{update();rows.push({accountId:'',debitCents:0,creditCents:0,memo:''});render()};$('[data-cancel]',form).onclick=()=>moduleDashboard('General ledger');
+       $$('[data-edit-draft]',body).forEach(b=>b.onclick=()=>openManualJournals(drafts.find(x=>x.sourceId===b.dataset.editDraft),'manual'));$$('[data-delete-draft]',body).forEach(b=>b.onclick=async()=>{if(!confirm('Delete this journal draft?'))return;await api('portal/voucher-drafts',{method:'DELETE',json:{sourceType:'manual_journal',sourceId:b.dataset.deleteDraft}});openManualJournals()});
+@@ -6938,7 +7053,7 @@ const late=(r?.payments||[]).filter(x=>x.status==='posted'&&!x.bankTransactionId
+   }
+ 
+   function payrollModeCopy(mode){
+-    if(mode==='none')return {title:'Payroll Records Only',detail:'Completed pay runs remain in Payroll Support for year-end reference and do not create GL entries.',action:'Record Pay Run Only (No GL)'};
++    if(mode==='none')return {title:'Payroll Records Only',detail:'Completed pay runs remain in Payroll for year-end reference and do not create GL entries.',action:'Record Pay Run Only (No GL)'};
+     if(mode==='automatic')return {title:'Automatic GL Posting',detail:'Completing a pay run records one bulk GL entry for every employee in the run.',action:'Record and Post Entire Pay Run'};
+     return {title:'Verified Before GL Posting',detail:'Completing a pay run verifies it and makes Post to GL available as a separate controlled accounting action.',action:'Verify Pay Run'};
+   }
+@@ -7139,7 +7254,7 @@ const late=(r?.payments||[]).filter(x=>x.status==='posted'&&!x.bankTransactionId
      }
      return rows;
    }
@@ -960,7 +1116,7 @@ index ff0b908..1c95c86 100644
      let w=await workspace();
      try{const applied=await ensureStandardGifiMappings(w.accounts||[]);if(applied)toast('Standard GIFI Mapping Applied',`${applied} unmapped standard account${applied===1?' was':'s were'} linked to a suggested GIFI code. Review the mapping before filing.`,'success')}catch(error){toast('Automatic GIFI Mapping Not Completed',error.message,'error')}
      const render=()=>{
-@@ -7154,7 +7268,7 @@ const late=(r?.payments||[]).filter(x=>x.status==='posted'&&!x.bankTransactionId
+@@ -7154,7 +7269,7 @@ const late=(r?.payments||[]).filter(x=>x.status==='posted'&&!x.bankTransactionId
      };render();
    },{module:'My account'})}
  
@@ -969,7 +1125,16 @@ index ff0b908..1c95c86 100644
      const company=companyAccess(await auth())||{},fiscalEnd=String(company.fiscalYearEnd||'12-31');let range=standardPeriod('fiscal-ytd',fiscalEnd),report=null,reportGeneration=0;
      const load=async()=>{const generation=++reportGeneration,requestedRange={...range},reportCompany=companyId();setPageReportOutput(body,null);body.innerHTML='<section class="srp-card"><div class="srp-empty">Preparing GIFI report…</div></section>';try{const w=await workspace();await ensureStandardGifiMappings(w.accounts||[]);const result=await api('operations/tax-report',{params:{profile:'gifi',start:requestedRange.start,end:requestedRange.end}});if(generation!==reportGeneration||reportCompany!==companyId()||!body.isConnected)return;report=result.report||{};range=requestedRange;render()}catch(error){if(generation!==reportGeneration||reportCompany!==companyId()||!body.isConnected)return;body.innerHTML=`<section class="srp-card"><div class="srp-alert"><b>GIFI report could not be loaded.</b><br>${esc(userFacingError(error))}</div><button class="srp-btn secondary" data-gifi-retry>Retry</button></section>`;$('[data-gifi-retry]',body).onclick=load}};
      const render=()=>{const groups=report?.groups||[],unmapped=report?.unmappedAccounts||[],balance=groups.filter(group=>(group.accounts||[]).some(a=>['asset','liability','equity'].includes(a.accountType))),income=groups.filter(group=>(group.accounts||[]).some(a=>['income','expense'].includes(a.accountType)));const assets=balance.filter(g=>(g.accounts||[]).some(a=>a.accountType==='asset')).reduce((n,g)=>n+Number(g.amountCents||0),0),liabilities=balance.filter(g=>(g.accounts||[]).some(a=>a.accountType==='liability')).reduce((n,g)=>n+Number(g.amountCents||0),0),equity=balance.filter(g=>(g.accounts||[]).some(a=>a.accountType==='equity')).reduce((n,g)=>n+Number(g.amountCents||0),0),revenue=income.filter(g=>(g.accounts||[]).some(a=>a.accountType==='income')).reduce((n,g)=>n+Number(g.amountCents||0),0),expenses=income.filter(g=>(g.accounts||[]).some(a=>a.accountType==='expense')).reduce((n,g)=>n+Number(g.amountCents||0),0);
-@@ -9529,7 +9643,7 @@ const late=(r?.payments||[]).filter(x=>x.status==='posted'&&!x.bankTransactionId
+@@ -8389,7 +8504,7 @@ const late=(r?.payments||[]).filter(x=>x.status==='posted'&&!x.bankTransactionId
+     {eyebrow:'Step 4',title:'Enter Day-to-Day Bookkeeping',text:'Create customer invoices, vendor invoices and expense vouchers. Save drafts until entries are ready to post.',icon:'04',action:'customer-invoice',actionLabel:'Create Customer Invoice'},
+     {eyebrow:'Step 5',title:'Import and Review the Bank',text:'Import bank statements, match receipts and payments, categorize remaining lines and post reviewed transactions.',icon:'05',action:'bank-import',actionLabel:'Import Bank Statement'},
+     {eyebrow:'Step 6',title:'Reconcile the Bank',text:'Complete bank reconciliation after book-side transactions have been posted and matched.',icon:'06',action:'bank-reconcile',actionLabel:'Open Bank Reconciliation'},
+-    {eyebrow:'Step 7',title:'Set Up Payroll If Needed',text:'Add employees, calculate and review pay runs, and record remittances paid outside Tegh. Quick Calculation remains available for temporary calculations.',icon:'07',action:'payroll',actionLabel:'Open Payroll Support'},
++    {eyebrow:'Step 7',title:'Set Up Payroll If Needed',text:'Add employees, calculate and review pay runs, and record remittances paid outside Tegh. Quick Calculation remains available for temporary calculations.',icon:'07',action:'payroll',actionLabel:'Open Payroll'},
+     {eyebrow:'Step 8',title:'Review the Books and Reports',text:'Use Posted Day Book, Trial Balance, financial statements, tax reports and GIFI before period-end.',icon:'08',action:'reports',actionLabel:'Open Reports'}
+   ];
+   function tutorialStorageKey(){return `tegh-tutorial-complete-${authCache?.user?.id||authCache?.user?.email||'account'}`}
+@@ -9529,7 +9644,7 @@ const late=(r?.payments||[]).filter(x=>x.status==='posted'&&!x.bankTransactionId
              const next=guidance.nextAction;if(next?.actionId||next?.actionKey)result.insertAdjacentHTML('beforeend',`<button type="button" class="srp-btn secondary" data-guidance-action="${esc(next.actionId||next.actionKey)}" data-guidance-next>${esc(next.label||'Open workflow')}</button>`);
              $$('[data-guidance-action]',result).forEach(button=>button.onclick=async()=>{button.disabled=true;try{const continuation=button.hasAttribute('data-guidance-next')?next:steps[Number(button.dataset.guidanceStep)],opened=await invokeGuidanceNavigation(button.dataset.guidanceAction,{...parameters,...continuation?.parameters});if(opened)options.onNavigate?.();else button.disabled=false}catch(error){button.disabled=false;toast('Workflow did not open',userFacingError(error),'error')}});focusResult();
            }catch(error){if(live()&&token===requestNumber)result.innerHTML=`<p role="alert">Analysis unavailable: ${esc(userFacingError(error))}</p>`}};
@@ -978,7 +1143,7 @@ index ff0b908..1c95c86 100644
            $('[data-command-list]',body).innerHTML=order.map(name=>{const items=visible.filter(action=>(action.command_category||'Today')===name);if(!items.length)return '';return `<details class="tegh-assist-group"><summary>${esc(groupNames[name]||name)} <small>${items.length}</small></summary><ul>${items.map(action=>`<li><button type="button" class="tegh-assist-item" data-command-id="${esc(action.action_id)}"><b>${esc(action.plain_label)}</b><span>${esc(assistActionHint(action))}</span></button>${action.quick_action_eligible?`<button type="button" class="tegh-assist-pin" data-command-pin="${esc(action.action_id)}" aria-pressed="${pinned.has(action.action_id)}" aria-label="${pinned.has(action.action_id)?'Remove from':'Add to'} Quick Actions" title="${pinned.has(action.action_id)?'Remove from':'Add to'} Quick Actions">${pinned.has(action.action_id)?'★':'☆'}</button>`:''}</li>`).join('')}</ul></details>`}).join('');
            $$('[data-command-id]',body).forEach(button=>button.onclick=()=>{const action=actions.find(item=>item.action_id===button.dataset.commandId),form=$('[data-command-free-text]',body);if(!action)return;form.elements.namedItem('query').value=action.plain_label;form.requestSubmit();$('.tegh-command-workspace',body)?.scrollIntoView({block:'start',behavior:'smooth'})});
            $$('[data-command-pin]',body).forEach(button=>button.onclick=async()=>{const id=button.dataset.commandPin;if(pinned.has(id))pinned.delete(id);else if(pinned.size<7)pinned.add(id);else{toast('Seven Quick Actions already chosen','Remove one first.','error');return}try{await api('agent/interface-preferences',{method:'PUT',json:{quickActionMode:mode,actionIds:[...pinned]}});renderCards()}catch(error){toast('Quick Actions not saved',userFacingError(error),'error')}})};
-@@ -9668,7 +9782,7 @@ const late=(r?.payments||[]).filter(x=>x.status==='posted'&&!x.bankTransactionId
+@@ -9668,7 +9783,7 @@ const late=(r?.payments||[]).filter(x=>x.status==='posted'&&!x.bankTransactionId
          vendors:()=>openVendors(),bills:()=>openBills(),'vendor-notes':()=>openAccountingNotes('vendor'),'vendor-payments':()=>openPayments('vendor'),'ledger-vendor':()=>openLedgers('vendor'),'aging-payable':()=>openAgeing('payable'),
          'expense-register':()=>openExpenseVouchers(),'expense-vouchers':()=>openExpenseVouchers(),'report-invoice-register':()=>openInvoices({returnModule:'Reports',route:'report-invoice-register'}),'report-document-register':()=>openTradeDocuments(),'report-bill-register':()=>openBills('','',{returnModule:'Reports',route:'report-bill-register'}),'bank-review':()=>openBankReconciliation('','','','post'),'bank-transactions':()=>openImportedTransactions(),'financial-accounts':()=>openFinancialAccounts(),'bank-reconciliation':()=>openBankReconciliation(),'bank-reconciliation-complete':()=>openBankReconciliationCompletion(),'bank-imports':()=>openCurrentStatementImporter(),'bank-transfers':()=>openBankTransfers(),'gl-journal-entry':()=>openManualJournals(),
          'opening-balances':()=>openOpeningBalances(),'data-import':()=>openDataImport(),'day-book':()=>openDayBook(),'trial-balance-general-ledger':()=>openPeriodTrialBalance('general-ledger','General ledger'),'trial-balance-receivables':()=>openPeriodTrialBalance('receivables','Receivables'),'trial-balance-payables':()=>openPeriodTrialBalance('payables','Payables'),
@@ -988,15 +1153,24 @@ index ff0b908..1c95c86 100644
          'advanced-budgets':()=>openAdvancedWorkspace('budgets'),'advanced-assets':()=>openAdvancedWorkspace('assets'),'advanced-analytics':()=>openAdvancedWorkspace('analytics'),'advanced-collections':()=>openAdvancedWorkspace('collections'),'recurring-transactions':()=>openAdvancedWorkspace('recurring','My account','','Recurring Transactions'),
          'release-administration':()=>openReleaseAdministration(),'site-release-settings':()=>openSiteReleaseSettings(),'client-dashboard-demo':()=>openClientDashboardDemo(),'platform-administration':()=>openPlatformAdmin(),'qa-guardian':()=>openQaGuardian(),'system-incidents':()=>openSystemIncidents(),'modules-access':()=>openModulesAccess(),'platform-feature-control':()=>openPlatformFeatureControl()
 diff --git a/assets/tegh-professional-output-v5990.js b/assets/tegh-professional-output-v5990.js
-index d397d26..88f047c 100644
+index d397d26..4971d41 100644
 --- a/assets/tegh-professional-output-v5990.js
 +++ b/assets/tegh-professional-output-v5990.js
+@@ -209,7 +209,7 @@
+     return params;
+   }
+   function markReportLayout(page,context){page.dataset.teghReportSurface=context?.model?'ready':'loading';if(context?.model?.groupBy)page.dataset.teghGroupedReport='1';else delete page.dataset.teghGroupedReport}
+-  function ensureReportSlot(page){let slot=q('[data-tegh-report-actions]',page);if(!slot){slot=document.createElement('div');slot.dataset.teghReportActions='';(q('.srp-page-head',page)||page).append(slot)}return slot}
++  function ensureReportSlot(page){const all=[...page.querySelectorAll('[data-tegh-report-actions]')];let slot=all.find(x=>x.closest('.srp-page-head'))||all[0]||null;all.forEach(x=>{if(x!==slot)x.remove()});/* R220 L-08: one Download menu per page (a second copy was left floating at the bottom of the Bank General Ledger) */if(!slot){slot=document.createElement('div');slot.dataset.teghReportActions='';(q('.srp-page-head',page)||page).append(slot)}return slot}
+   // R153: multi-company reports. Short names come from the company list (Company Details › Short Name).
+   function selectedCompanyIds(){try{const ids=JSON.parse(localStorage.getItem('sr-accountax-companies')||'[]');return Array.isArray(ids)?ids.map(String).filter(Boolean):[]}catch{return[]}}
+   function companyLabel(id){const labels=window.TeghPortal?.companyLabels?.()||{},entry=labels[id]||{};return {short:entry.short||entry.name||'Company',name:entry.name||entry.short||'Company'}}
 @@ -316,7 +316,7 @@
    function reportHost(page){const body=q('.srp-page-body',page)||page;let host=q('[data-tegh-authoritative-report]',body);if(host)return host;host=document.createElement('section');host.dataset.teghAuthoritativeReport='';host.className='tegh-authoritative-report';
      const old=q('.srp-table-wrap,.sra-table-wrap',body);if(old)old.before(host);else body.append(host);return host;
    }
 -  function showOutputError(page,c,error){window.TeghRegistersR23?.invalidate(page);c.error=error;page.dataset.teghReportSurface='error';const host=reportHost(page);/* R219: an error is not loading */for(const h of page.querySelectorAll('[data-tegh-authoritative-report],.r23-table-host'))h.removeAttribute('aria-busy');host.innerHTML=`<div class="srp-notice danger" role="alert"><b>Complete report unavailable</b><p>${esc(error.message)}</p><button type="button" class="srp-btn secondary" data-tegh-report-retry>Retry report</button></div>`;q('[data-tegh-report-retry]',host).onclick=()=>setReportContext(page,{route:c.route,params:c.params,preserveInteractive:c.preserveInteractive});renderOutputToolbar(page,c);
-+  function showOutputError(page,c,error){window.TeghRegistersR23?.invalidate(page);c.error=error;page.dataset.teghReportSurface='error';const host=reportHost(page);/* R219: an error is not loading */for(const h of page.querySelectorAll('[data-tegh-authoritative-report],.r23-table-host'))h.removeAttribute('aria-busy');const setupState=['inventory_not_enabled'].includes(error?.code);/* R220: a setup state is not fixed by retrying */host.innerHTML=setupState?`<div class="srp-notice" role="status"><b>Report not available yet</b><p>${esc(error.message)}</p></div>`:`<div class="srp-notice danger" role="alert"><b>Complete report unavailable</b><p>${esc(error.message)}</p><button type="button" class="srp-btn secondary" data-tegh-report-retry>Retry report</button></div>`;if(!setupState)q('[data-tegh-report-retry]',host).onclick=()=>setReportContext(page,{route:c.route,params:c.params,preserveInteractive:c.preserveInteractive});renderOutputToolbar(page,c);
++  function showOutputError(page,c,error){window.TeghRegistersR23?.invalidate(page);c.error=error;page.dataset.teghReportSurface='error';const host=reportHost(page);/* R219: an error is not loading */for(const h of page.querySelectorAll('[data-tegh-authoritative-report],.r23-table-host'))h.removeAttribute('aria-busy');const setupState=['inventory_not_enabled'].includes(error?.code);/* R220: a setup state is not fixed by retrying */if(setupState){const slot=page.querySelector('[data-tegh-report-actions]');if(slot){slot.hidden=true;slot.replaceChildren()}}/* R220 L-11: nothing to download; the message is the card's content, not a card inside the card */host.innerHTML=setupState?`<div class="r220-setup-state" role="status"><b>Report not available yet</b><p>${esc(error.message)}</p></div>`:`<div class="srp-notice danger" role="alert"><b>Complete report unavailable</b><p>${esc(error.message)}</p><button type="button" class="srp-btn secondary" data-tegh-report-retry>Retry report</button></div>`;if(!setupState)q('[data-tegh-report-retry]',host).onclick=()=>setReportContext(page,{route:c.route,params:c.params,preserveInteractive:c.preserveInteractive});renderOutputToolbar(page,c);
      // R193: a report over the complete-row limit on a large company (for example the Day Book's default "All time", or
      // the fiscal year to date) offers its latest month instead, so the page is not left on an error. The period fields
      // change to that month and the complete report for it is requested; nothing is truncated.
@@ -1053,3 +1227,16 @@ index 40025bf..b45c3db 100644
      const savedVisible=Array.isArray(pref?.columns)?pref.columns.filter((k,i,a)=>validKeys.has(k)&&a.indexOf(k)===i):null;
      const oldBankDefault=['date','bankAccount','description','moneyOutCents','moneyInCents','status'];
      const interimBankDefault=['date','bankAccount','description','reference','moneyOutCents','moneyInCents','status'];
+diff --git a/assets/tegh-workflow-v5700.js b/assets/tegh-workflow-v5700.js
+index a71f188..2ef055e 100644
+--- a/assets/tegh-workflow-v5700.js
++++ b/assets/tegh-workflow-v5700.js
+@@ -288,7 +288,7 @@
+     const items=workspace[group] || [], active=activeItem(items,route,root,group);
+     const bar=document.createElement('section');bar.className='tegh-context-bar';bar.dataset.teghContextBuild=BUILD;
+     const top=document.createElement('div');top.className='tegh-context-top';
+-    const title=document.createElement('div');title.innerHTML=`<small>${module === 'Payroll' ? 'Payroll Support' : module}</small><strong>${group === 'Activity' ? 'Workflow' : 'Reports'}</strong>`;top.append(title);
++    const title=document.createElement('div');title.innerHTML=`<small>${module}</small><strong>${group === 'Activity' ? 'Workflow' : 'Reports'}</strong>`;top.append(title);
+     const switcher=document.createElement('nav');switcher.className='tegh-context-switch';switcher.setAttribute('aria-label',`${module} section`);
+     ['Activity','Reports'].forEach(name=>{
+       const button=document.createElement('button');button.type='button';button.textContent=name;button.classList.toggle('active',name===group);
