@@ -9,10 +9,10 @@
 //    with debit balances; future-dated postings.
 // Usage: node accountant.mjs <companyId> <outdir> [W H]  -> JSON {company, checks, fail, notes, all}
 import {chromium} from '/opt/node22/lib/node_modules/playwright/index.mjs';
-import {sql} from '../lib.mjs'; import fs from 'fs';
+import {sql} from '../lib.mjs'; import fs from 'fs'; import {layoutReview} from './layout.mjs';
 const [C, OUT = '/srv/gate/limits/accountant', W = '1440', H = '900'] = process.argv.slice(2);
 fs.mkdirSync(OUT, {recursive: true});
-const res = [], notes = []; const rec = (id, title, ok, ev) => res.push({id, title, ok: !!ok, ev: String(ev).slice(0, 900)});
+const res = [], notes = []; const rec = (id, title, ok, ev) => res.push({id, title, ok: !!ok, ev: String(ev).slice(0, 6000)});
 const co = sql(`SELECT CONCAT(name,'|',country,'|',currency,'|',COALESCE(edition,'')) FROM companies WHERE id='${C}'`).split('|');
 const [NAME, COUNTRY, CUR, EDITION] = co; const CANADA = COUNTRY === 'Canada', INDIA = EDITION === 'IN' || COUNTRY === 'India';
 const b = await chromium.launch({executablePath: '/opt/pw-browsers/chromium', args: ['--no-proxy-server', '--host-resolver-rules=MAP gate.test 127.0.0.1']});
@@ -31,7 +31,8 @@ const SCREENS = [['Receivables', /^Invoices?\b|Invoice Register/], ['Receivables
   ['Inventory', /Stocked Items|Inventory Valuation/], ['Advanced accounting', /Fixed Assets|Assets/]];
 const REPORTS = ['Trial Balance', 'Profit and Loss', 'Balance Sheet', 'General Ledger', 'Cash Flow'];
 const texts = [];
-const grab = async label => { await p.waitForTimeout(1800); const t = await p.evaluate(() => (document.querySelector('.stage') || document.body).innerText || ''); const file = `${OUT}/${label.replace(/[^\w]+/g, '-').slice(0, 60)}.png`; await p.screenshot({path: file, fullPage: false}).catch(() => {}); texts.push({label, text: t, file}); };
+const layout = [];
+const grab = async label => { await p.waitForTimeout(1800); const L = await p.evaluate(layoutReview).catch(() => ({issues: []})); for (const i of L.issues) layout.push(`${label} · ${i.kind}: ${i.detail}`); const t = await p.evaluate(() => (document.querySelector('.stage') || document.body).innerText || ''); const file = `${OUT}/${label.replace(/[^\w]+/g, '-').slice(0, 60)}.png`; await p.screenshot({path: file, fullPage: false}).catch(() => {}); texts.push({label, text: t, file}); };
 for (const [mod, re] of SCREENS) {
   const par = p.locator(`aside.sidebar nav .srp-nav-parent[data-srp-label="${mod}"]`); if (!await par.count()) continue;
   if (await par.getAttribute('aria-expanded').catch(() => null) !== 'true') { await par.click({timeout: 4000}).catch(() => {}); await p.waitForTimeout(300); }
@@ -62,6 +63,9 @@ const midCaps = find(/\d{4}\s(To|And|Of|For|From|With)\s[A-Z0-9]/);
 rec('AR-07', 'Dates and phrases read naturally ("1 Sep 2026 to 30 Sep 2026", not "… To …")', !midCaps.length, midCaps.join(' || ') || 'none');
 const stale = find(/Payroll Support|Payroll Support Tool|CRA Remittance/);
 rec('AR-09', 'One payroll for every country: no leftover "Payroll Support" or CRA wording', !stale.length, stale.join(' || ') || 'none');
+const layoutReal = layout.filter(x => !x.includes('empty (no data yet)'));
+if (layout.length > layoutReal.length) notes.push('Empty states (no data yet): ' + layout.filter(x => x.includes('empty (no data yet)')).join(' | ').slice(0, 500));
+rec('AR-10', 'Layout: labels and fields aligned, nothing cut off or covered, no large empty areas, page width used', !layoutReal.length, layoutReal.slice(0, 40).join(' || ') || 'none');
 rec('AR-08', 'No browser errors on the review screens', !errs.length, errs.join(' | ') || 'none');
 // ---------- book sanity, as an accountant reviewing the ledger ----------
 const q = s => sql(s);

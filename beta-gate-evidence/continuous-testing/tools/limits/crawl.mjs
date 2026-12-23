@@ -5,7 +5,7 @@
 // Read-only: it opens screens and does not submit forms. A network safety net blocks writes other than preferences.
 // Usage: node crawl.mjs <companyId> <role> <mode full|guided> <layout side|top> <theme> <W> <H> <outdir>
 import {chromium} from '/opt/node22/lib/node_modules/playwright/index.mjs';
-import {S, sql} from '../lib.mjs'; import fs from 'fs';
+import {S, sql} from '../lib.mjs'; import fs from 'fs'; import {layoutReview} from '../coverage/layout.mjs';
 const [C, role = 'owner', mode = 'full', layout = 'side', theme = 'light', W = '1440', H = '900', OUT = '/srv/gate/limits/crawl'] = process.argv.slice(2);
 const tagRun = `${role}-${mode}-${layout}-${theme}-${W}`; fs.mkdirSync(OUT, {recursive: true});
 const findings = [], visited = []; const seen = new Set();
@@ -56,6 +56,7 @@ async function inspect(where, ms, stuck) {
   }).catch(e => ({err: String(e.message)}));
   visited.push({where, ms, stuck, title: r.title, len: r.len});
   const shot = async k => { const f = `${OUT}/${tagRun}-${visited.length}-${k}.png`.replace(/\s+/g, '_'); await p.screenshot({path: f}).catch(() => {}); return f; };
+  if (!stuck) { const L = await p.evaluate(layoutReview).catch(() => ({issues: []})); for (const i of L.issues) note('layout: ' + i.kind, where, i.detail, {shot: await shot('layout')}); }
   if (stuck) note('stuck loading', where, `still busy after ${ms} ms`, {shot: await shot('stuck')});
   else if (ms > 8000) note('slow screen', where, `${ms} ms`);
   if (r.len !== undefined && r.len < 30) note('blank screen', where, `only ${r.len} characters`, {shot: await shot('blank')});

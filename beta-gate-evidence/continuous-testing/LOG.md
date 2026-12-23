@@ -323,3 +323,26 @@ User request: test as a genuine real-world accountant who keeps the books and al
   - Noted for a layout fix: on the Trial Balance at 1440 px the floating Actions button covers the "Closing" column heading; on the new pay run form the "To" date box is narrow and out of line.
   - Figures reviewed: trial balance balanced; receivables €2,246,869.72 in the ageing = control account; VAT on its own accounts; FX gain/loss account in credit (a net gain, normal).
   - Tester noise fixed: neighbouring table cells read as doubled words; currency shown as the "EUR" code rather than "€"; an invoice column name.
+
+## Layout review added (23 Dec, 06:05–06:20 UTC; round 8 running)
+
+User request: check that every label is properly aligned, the page is used properly and there are no empty places.
+
+- **`coverage/layout.mjs`** runs on every screen the crawler opens and on the accountant's review screens. It reports:
+  - fields in one form row that start at different heights, or one field much narrower than its neighbours (date fields excepted);
+  - headings, labels, buttons and figures cut off (deliberate "…" truncation and screen-reader text excepted);
+  - text covered by another element;
+  - large cards whose content fills less than 30% of them;
+  - pages using little of the width while tables scroll sideways.
+- Empty areas on screens with no data yet are listed as notes, not failures, and are reviewed from the screenshots.
+- **L-01 (real): ledgers wider than the page.**
+  - At 1440 px the Trial Balance was 1,372 px wide in a 1,164 px space, so it scrolled sideways. The frozen Actions column covered "Closing Debit", and "Closing Credit" was off screen.
+  - The same affected the invoice register and both ageings ("Days Overdue").
+  - Cause: money columns were sized to fit their whole heading on one line ("Opening Credit" = 153 px).
+  - Fix (R220 work copy, `tegh-registers-r23.js/.css`): money columns are sized by the longest word, and their headings wrap ("Opening / Credit"). The Trial Balance is now 1,142 px and every column is visible.
+  - To be deployed after round 8 (no app changes mid-round).
+- **Noted, judged acceptable:**
+  - date fields narrower than memo fields;
+  - Day Book memos cut off with "…" by design;
+  - Match and Post's right-hand panel and the Fixed Assets page are mostly empty when there is no data yet.
+- **Noted for a fix:** the journal form shows "Difference €0.00" in red before anything is entered.

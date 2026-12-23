@@ -757,3 +757,27 @@ index ff0b908..60f9509 100644
          'bookkeeping-workspace':()=>openBookkeepingWorkspace(),'guided-bookkeeping':()=>openGuidedBookkeeping(),'guided-review':()=>openGuidedTransactionQueue(),'guided-month-end':()=>openGuidedMonthEnd(),'guided-statements':()=>openGuidedStatements(),'guided-financial-statements':()=>openGuidedFinancialStatements(),'agent-center':()=>openAgentCenter(),'payroll-tax-center':()=>openPayrollTaxCenter(),'document-intake':()=>openDocumentIntake(),'collection-drafts':()=>openCollectionDrafts(),'month-end-close':()=>openMonthEndClose(),'native-agent-settings':()=>openNativeAgentSettings(),'reports-centre':()=>openReportsDashboard(),'financial-analyst':()=>openFinancialAnalyst(),'financial-trial-balance':()=>openPeriodTrialBalance('general-ledger','Reports'),'cash-flow':()=>openCashFlow(),'cash-forecast':()=>openFlexibleCashForecast(),'report-gl-account-ledger':()=>openGlAccountLedger('','Reports'),'report-inventory':()=>openProductActivityReport(),'account-access':()=>openAccount(),'bookkeeping-mode-settings':()=>openBookkeepingModeSettings(),'requested-downloads':()=>openRequestedDownloads(),'workspace-preferences':()=>openWorkspacePreferences(),'tegh-preferences':()=>openTeghPreferences(),'tegh-connections':()=>openTeghConnections(),'tegh-ai-licences':()=>openTeghAiLicences(),'tegh-learned-rules':()=>openTeghLearnedRules(),'tegh-improvement-lab':()=>openTeghImprovementLab(),'sales-purchase-defaults':()=>openSalesPurchaseDefaults(),'company-setup':()=>openCompanySetup(),'insights':()=>openInsights(),'company-details':()=>openCompanyDetails(),'india-masters':()=>openIndiaMasters(),'gst-summary':()=>openGstSummary(),'gst-returns':()=>openGstReturns(),'india-payroll':()=>openIndiaPayroll(),'india-tds':()=>openIndiaTds(),'india-home':()=>openIndiaHome(),'india-help':()=>openIndiaHelp(),'sales-tax-rates':()=>openSalesTaxRates(),'tax-codes':()=>openTaxCodes(),'invoice-templates':()=>openInvoiceTemplates(),'company-create':()=>openCreateCompany(),'company-delete':()=>openAccount(),backup:()=>openBackup(),users:()=>openUsers(),rates:()=>openRates(),currencies:()=>openCurrencies(),'period-locking':()=>openPeriodLocks(),support:()=>openSupport(),faq:()=>openFaq(),'tutorial-hub':()=>openTutorialHub(),'audit-history':()=>openAuditHistory(),
          'advanced-budgets':()=>openAdvancedWorkspace('budgets'),'advanced-assets':()=>openAdvancedWorkspace('assets'),'advanced-analytics':()=>openAdvancedWorkspace('analytics'),'advanced-collections':()=>openAdvancedWorkspace('collections'),'recurring-transactions':()=>openAdvancedWorkspace('recurring','My account','','Recurring Transactions'),
          'release-administration':()=>openReleaseAdministration(),'site-release-settings':()=>openSiteReleaseSettings(),'client-dashboard-demo':()=>openClientDashboardDemo(),'platform-administration':()=>openPlatformAdmin(),'qa-guardian':()=>openQaGuardian(),'system-incidents':()=>openSystemIncidents(),'modules-access':()=>openModulesAccess(),'platform-feature-control':()=>openPlatformFeatureControl()
+diff --git a/assets/tegh-registers-r23.css b/assets/tegh-registers-r23.css
+index 8e40394..74f7207 100644
+--- a/assets/tegh-registers-r23.css
++++ b/assets/tegh-registers-r23.css
+@@ -189,3 +189,6 @@ html[data-tegh-activity-shell="r22"] .sidebar .nav-copy,html[data-tegh-activity-
+ .r23-record-details > div { min-width:0; }
+ .r23-record-details dt { font-size:12px;color:#526b63; }
+ .r23-record-details dd { margin:0; }
++
++/* R220: money headings may wrap to two lines (Opening / Debit) so ledgers fit the page without sideways scrolling. */
++html[data-tegh-shell] .r23-table thead th.r23-num .r23-column-sort{white-space:normal;text-align:right;line-height:1.2}
+diff --git a/assets/tegh-registers-r23.js b/assets/tegh-registers-r23.js
+index 40025bf..b41f123 100644
+--- a/assets/tegh-registers-r23.js
++++ b/assets/tegh-registers-r23.js
+@@ -111,7 +111,7 @@
+      narrow window, phone) the table scrolls sideways, and when the window is
+      wider (zoomed out, large monitor) the columns stretch and more rows fit. */
+   function layout(s,columns){const width=responsiveWidth(s.host),mobile=width<700;
+-    const headerWidth=c=>Math.max(88,Math.ceil(String(c.label||'').length*7.2)+52);
++    const headerWidth=c=>{const label=String(c.label||''),len=c.type==='money'?Math.max(...label.split(/\s+/).map(w=>w.length)):label.length;return Math.max(88,Math.ceil(len*7.2)+52)}; // R220: money headings wrap to two lines, so the figures, not the heading, set the column width
+     const desired=c=>Math.max(headerWidth(c),c.type==='money'?moneyWidth(s,c):/date/i.test(c.type)?112:textWidth(s,c));
+     const widths=new Map();let used=0;for(const c of columns){const w=desired(c);widths.set(c.key,w);used+=w;}
+     return {mobile,shown:columns,spill:[],widths,total:used+40+114};
