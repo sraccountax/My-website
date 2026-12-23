@@ -49,11 +49,15 @@ try {
   // Roles.
   const roleCase = async (role, expect) => {
     sql(`INSERT INTO company_members (company_id,user_id,role,status) SELECT '${C}',id,'${role}','active' FROM users WHERE email='editor@gate.test' ON DUPLICATE KEY UPDATE role='${role}',status='active'`);
-    const x = await session('editor@gate.test', 'Gate!Member#2026pw'); const r = await sideItems(x.p); await x.ctx.close();
-    return {r, got: norm(r.items)};
+    const x = await session('editor@gate.test', 'Gate!Member#2026pw'); const r = await sideItems(x.p);
+    const mod = {stock_keeper: 'Inventory', viewer: 'General ledger'}[role]; let page = null;
+    if (mod) { await x.p.locator(`aside.sidebar nav .srp-nav-parent[data-srp-label="${mod}"]`).first().click(); await x.p.waitForTimeout(3000); page = await x.p.evaluate(() => ({sections: [...document.querySelectorAll('[data-module-section-card]')].map(s => s.dataset.moduleSectionCard + ':' + s.querySelectorAll('.srp-sites-module-menu-grid > *:not(.srp-sites-empty)').length), empty: /No options are available/.test(document.querySelector('.stage')?.innerText || '')})); }
+    await x.ctx.close();
+    return {r, got: norm(r.items), page};
   };
   for (const [role, expect] of [['admin', ALL], ['editor', ['Stocked Items', 'Stock Counts', 'Stock Transfers', 'Purchase Orders', 'Sales Orders', 'Product Activity']], ['stock_keeper', ['Stocked Items', 'Stock Counts', 'Stock Transfers', 'Purchase Orders', 'Sales Orders']], ['viewer', null]]) {
-    const {r, got} = await roleCase(role, expect);
+    const {r, got, page} = await roleCase(role, expect);
+    if (page) await t('NAV-P-' + role, `${role}: the ${role === 'viewer' ? 'General ledger' : 'Inventory'} module page shows only sections the role can use, with no empty "No options are available" card (R220 L-18)`, async () => ({ok: !page.empty && page.sections.length > 0 && page.sections.every(x => !x.endsWith(':0')), info: JSON.stringify(page)}));
     await t('NAV-R-' + role, expect ? `${role}: Inventory shows exactly the items the role may use (${expect.length})${role === 'stock_keeper' ? ', and no module the role cannot open (R220 R-01)' : ''}` : 'viewer: no Inventory module (viewers have no inventory access)', async () => ({ok: expect ? r.parents.includes('Inventory') && expect.every(n => got.some(g => g.includes(n))) && got.length === expect.length && (role !== 'stock_keeper' || JSON.stringify(r.parents) === JSON.stringify(['Dashboard', 'Inventory'])) : !r.parents.includes('Inventory'), info: JSON.stringify({parents: r.parents, items: got})}));
   }
   // Guided mode and top bar.

@@ -566,10 +566,10 @@ index 0000000..eb35fb6
 +    fail('Payroll route not found.', 404, 'route_not_found');
 +}
 diff --git a/assets/tegh-activity-r22.css b/assets/tegh-activity-r22.css
-index 37e390b..decadc9 100644
+index 37e390b..f76fb8e 100644
 --- a/assets/tegh-activity-r22.css
 +++ b/assets/tegh-activity-r22.css
-@@ -877,3 +877,39 @@ form[data-tegh-form-layout="compact"] .tegh-form-section>legend{padding:0 0 8px;
+@@ -877,3 +877,43 @@ form[data-tegh-form-layout="compact"] .tegh-form-section>legend{padding:0 0 8px;
  [data-srp-page="cash-flow"] .r23-scroll{min-height:240px}
  @media(max-height:760px){[data-srp-page="cash-flow"] .r22-workspace{overflow-y:auto}[data-srp-page="cash-flow"] .tegh-authoritative-report{flex:0 0 auto;min-height:400px}}
  .srp-report-period-caption{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
@@ -609,6 +609,10 @@ index 37e390b..decadc9 100644
 +html[data-tegh-shell] .r28-recon-history-card:has(tbody>tr:only-child>td[colspan]),html[data-tegh-shell] .r28-recon-history-card:has(tbody>tr:only-child>td[colspan]) :is(.r23-scroll,.r23-table-host,.srp-table-wrap){flex:0 0 auto!important;min-height:0!important;height:auto!important;max-height:none!important}
 +/* R220 L-17: the docked Company feed fills its column from below the top bar instead of leaving an empty gap above it on tall screens */
 +html.tf-docked .tf-root.is-docked .tf-panel{height:calc(100vh - 84px)!important;max-height:none!important}
++/* R220 L-18: a short bank-account list does not stretch its frame to the bottom of the page */
++.r22-workspace>.srp-card.r28-bank-directory.r22-fill-path{flex:0 1 auto;min-height:0}
++/* R220 L-19: a full-screen dialog background is not capped by the generic [role=dialog] size limit, so it covers the whole screen */
++[role="dialog"][class*="scrim"]{max-width:none;max-height:none}
 diff --git a/assets/tegh-inventory-r214.js b/assets/tegh-inventory-r214.js
 index 4a5a33a..31cf8e4 100644
 --- a/assets/tegh-inventory-r214.js
@@ -672,7 +676,7 @@ index 4a5a33a..31cf8e4 100644
          f('[data-inv-writedown]')&&(f('[data-inv-writedown]').onsubmit=e=>{e.preventDefault();const x=e.currentTarget;post('writedowns',{itemId:val(x,'itemId'),nrvPerUnitCents:Math.round(Number(val(x,'nrv'))*100),date:val(x,'date'),reason:val(x,'reason')},'Write-down posted')});
          f('[data-inv-check]')&&(f('[data-inv-check]').onclick=async()=>{const out=f('[data-inv-check-result]');try{const r=await api('inventory/check');out.textContent=r.status==='ok'?`Stock records and the Inventory account agree (${money(r.stockValueCents)}).`:`Difference of ${money(r.ledgerDifferenceCents||0)} between the Inventory account and the stock records${r.items?.length?' and '+r.items.length+' item(s) to review':''}.`}catch(e){out.textContent=userFacingError(e,'The check did not run.')}});
 diff --git a/assets/tegh-portal-v5990.js b/assets/tegh-portal-v5990.js
-index ff0b908..8c717df 100644
+index ff0b908..3b3235a 100644
 --- a/assets/tegh-portal-v5990.js
 +++ b/assets/tegh-portal-v5990.js
 @@ -147,7 +147,7 @@ const TeghPortal = (() => {
@@ -807,6 +811,15 @@ index ff0b908..8c717df 100644
      'Inventory':{Activity:['Inventory activity','Keep stocked items, count and move stock, receive and deliver orders, and post adjustments and write-downs.'],Reports:['Inventory reports','Valuation at a date, every stock movement, cost of goods sold and gross margin, and product activity.']},
      'Advanced accounting':{Activity:['Advanced accounting activity','Plan budgets, manage fixed assets, and maintain recurring accounting workflows from one workspace.'],Reports:['Advanced accounting analysis','Open analytics and collections from the same module without returning to the dashboard.']}
    };
+@@ -1498,7 +1503,7 @@ const TeghPortal = (() => {
+         renderSettingsDashboard(body,access);return;
+       }
+       if(sections){
+-        const groups=['Activity','Reports'].map(group=>({group,names:(sections[group]||[]).filter(name=>itemMap.has(name))}));
++        const allGroups=['Activity','Reports'].map(group=>({group,names:(sections[group]||[]).filter(name=>itemMap.has(name))})),filled=allGroups.filter(g=>g.names.length),groups=filled.length?filled:allGroups.slice(0,1);
+         body.innerHTML=`<div class="srp-sites-module-sections r32-module-overview">${groups.map(({group,names})=>`<section class="srp-sites-module-section-card srp-card" data-module-section-card="${group}"><header class="srp-sites-module-section-head"><div><span class="srp-sites-eyebrow">${group==='Activity'?'Workflows':'Analysis'}</span><h2>${group}</h2></div><span class="srp-sites-section-count">${names.length}</span></header><nav class="srp-sites-module-menu-grid" aria-label="${esc(label)} ${group.toLowerCase()}">${names.map((name,index)=>dashboardMenuCardMarkup(label,name,String(index+1))).join('')||'<p class="srp-sites-empty">No options are available for your access level.</p>'}</nav></section>`).join('')}</div>`;
+         $$('[data-module-action-id]',body).forEach(button=>button.onclick=()=>invokeMenuAction(label,button.dataset.moduleActionId));
+         return;
 @@ -1835,7 +1840,7 @@ const TeghPortal = (() => {
    }
    function openGuidedCompanySetupModal(){

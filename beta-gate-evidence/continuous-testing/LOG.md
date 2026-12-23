@@ -467,3 +467,16 @@ At the user's request, every item still noted from rounds 8–11 was fixed or ch
   - report titles use the Georgia "printed statement" face on purpose;
   - the Bank General Ledger currency selector is a short code.
 - **Checks:** regressions 16/16 (MR-15 and MR-16 new); 90-r218-inventory-nav 8/8. MR-15 and MR-16 were not run against the old code.
+
+## Round 12 (23 Dec, 18:23–20:46 UTC, on R220 WIP with all pending fixes)
+
+All suites passed: random-user runs 6/6 with no findings, personas 111/111, regressions 16/16, books 10, stock 7, setups 14 (Canada, US, UK, Germany, France, Australia, New Zealand, Singapore, South Africa, UAE), India 2, themes 23, business 17, payroll 39, payroll screens, accountant review of Canada, UK and India.
+
+Findings and fixes (all reproduced in the browser on gate.test, each with a check that fails on the old code and passes on the fix):
+- L-18 Module pages showed an empty card "No options are available for your access level" (viewer: General ledger Activity; stock keeper: Inventory Reports). Empty sections are now left out; the message shows only if the role can open nothing in the module. Check NAV-P-viewer and NAV-P-stock_keeper (90-r218-inventory-nav).
+- L-18 Bank Accounts: with two accounts the frame stretched to the bottom of the page (313 px of blank space). The frame now ends after the last account. Check MR-17.
+- L-19 The grey background behind windows such as "New General Ledger account" stopped 24 px short of the right edge and 72 px short of the bottom, because a general dialog size limit also applied to the full-screen background. Full-screen backgrounds are now exempt. Check MR-17.
+- Forms tester stuck in Fixed Assets: the tester did not complete the new-account window it had opened. Not an app bug.
+- Not changed, by design: Bank General Ledger currency field width; Match and Post empty state when there are no bank transactions yet.
+
+Checks after the fixes: regressions 17/17 and inventory menu 10/10 (27 passed, 0 failed).
