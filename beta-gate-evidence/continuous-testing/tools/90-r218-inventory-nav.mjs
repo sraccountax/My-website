@@ -54,7 +54,7 @@ try {
   };
   for (const [role, expect] of [['admin', ALL], ['editor', ['Stocked Items', 'Stock Counts', 'Stock Transfers', 'Purchase Orders', 'Sales Orders', 'Product Activity']], ['stock_keeper', ['Stocked Items', 'Stock Counts', 'Stock Transfers', 'Purchase Orders', 'Sales Orders']], ['viewer', null]]) {
     const {r, got} = await roleCase(role, expect);
-    await t('NAV-R-' + role, expect ? `${role}: Inventory shows exactly the items the role may use (${expect.length})` : 'viewer: no Inventory module (viewers have no inventory access)', async () => ({ok: expect ? r.parents.includes('Inventory') && expect.every(n => got.some(g => g.includes(n))) && got.length === expect.length : !r.parents.includes('Inventory'), info: JSON.stringify({parents: r.parents, items: got})}));
+    await t('NAV-R-' + role, expect ? `${role}: Inventory shows exactly the items the role may use (${expect.length})${role === 'stock_keeper' ? ', and no module the role cannot open (R220 R-01)' : ''}` : 'viewer: no Inventory module (viewers have no inventory access)', async () => ({ok: expect ? r.parents.includes('Inventory') && expect.every(n => got.some(g => g.includes(n))) && got.length === expect.length && (role !== 'stock_keeper' || JSON.stringify(r.parents) === JSON.stringify(['Dashboard', 'Inventory'])) : !r.parents.includes('Inventory'), info: JSON.stringify({parents: r.parents, items: got})}));
   }
   // Guided mode and top bar.
   const g = await session('owner@gate.test', 'Gate!Owner#2026pw', {guided: true}); const gs = await sideItems(g.p);

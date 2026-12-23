@@ -418,3 +418,24 @@ User request: check that every label is properly aligned, the page is used prope
   - After that the Save button did nothing, with no message; the browser logged "An invalid form control with name='customTermsDays' is not focusable".
   - The box is now required only while it is shown, and is disabled when hidden.
   - **MR-14** (browser): failed on the old code (both forms blocked by customTermsDays) and passes with the fix. Regressions 14/14.
+
+## Round 11 (23 Dec, 15:28–17:34 UTC, on R220 WIP with the round 10 fix)
+
+- **Accounting checks, all pass:**
+  - monkey 6 configs with no findings; personas 53+23+19+8+8; regressions 14/14;
+  - books 10/10, stock 7/7, setups 14/14, India 2/2;
+  - themes 23/23, business 17/17, payroll 39/39, payroll screens 2/2.
+- **Accountant review:** AR-01..AR-10 all pass for L1 (Canada), a US partnership and an India company.
+- **Real findings, fixed and deployed:**
+  - **R-01:** a stock keeper may only count and move stock; the server refuses everything else (403).
+    - The menu still showed Banking, Receivables, Payables, General Ledger, Reports and Advanced Accounting, with Create Vendor, Upload Statement, Budgets and so on. Every one opened an empty page or a refusal.
+    - The forms tester hit this as 85 "form could not be used" findings; round 8 had the same 85.
+    - Modules a role cannot view are now left out of the menu. A stock keeper sees Dashboard and Inventory. Owner, admin, editor and viewer menus are unchanged.
+    - Suite 90-r218-inventory-nav now also checks the stock keeper's module list. It fails on the old code and passes with the fix (8/8).
+  - **L-06:** on Create Customer and Create Vendor, Status sat in a grey box with its own "Status" heading. Its dropdown was 38 px lower than Payment Terms beside it. It is now a plain field in the same row.
+  - **L-07:** on Upload Statement (Guided), "Fiscal Year" sat above its dropdown but "Bank Account" sat beside its own. Both labels are now above their fields.
+- **Tester noise fixed:** the layout check put Opening Balance Date and Internal Notes, from two stacked collapsible panels, in one "row" (9 px). Rows are now grouped within one section.
+- **Judged by design:** the Bank General Ledger currency selector (CAD) is narrower than the date fields. It is a short code in a compact toolbar.
+- **Still noted:**
+  - empty-state cards on Match and Post, Bank Accounts, Receivable Ageing, AR Trial Balance and Bank Reconciliation when there is no data;
+  - in Internal notes, "Notes" and "Internal Notes" repeat the panel name.

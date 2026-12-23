@@ -21,7 +21,7 @@ export const layoutReview = () => {
   for (const form of stage.querySelectorAll('form, .srp-form-grid, [data-form-grid]')) {
     const fields = [...form.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select, textarea')].map(e => [e, vis(e)]).filter(([, r]) => r && r.width > 40);
     const rows = [];
-    for (const [e, r] of fields) { const row = rows.find(x => Math.abs(x.mid - (r.top + r.height / 2)) < r.height * 0.9); if (row) row.items.push([e, r]); else rows.push({mid: r.top + r.height / 2, items: [[e, r]]}); }
+    for (const [e, r] of fields) { const box = e.closest('details,fieldset,section'); const row = rows.find(x => x.box === box && Math.abs(x.mid - (r.top + r.height / 2)) < r.height * 0.9); if (row) row.items.push([e, r]); else rows.push({box, mid: r.top + r.height / 2, items: [[e, r]]}); } // fields in different sections (e.g. two stacked collapsible panels) are not one row
     for (const row of rows) {
       if (row.items.length < 2) continue;
       const tops = row.items.map(([, r]) => r.top), spread = Math.max(...tops) - Math.min(...tops);
