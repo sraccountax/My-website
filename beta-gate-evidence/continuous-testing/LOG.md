@@ -346,3 +346,34 @@ User request: check that every label is properly aligned, the page is used prope
   - Day Book memos cut off with "…" by design;
   - Match and Post's right-hand panel and the Fixed Assets page are mostly empty when there is no data yet.
 - **Noted for a fix:** the journal form shows "Difference €0.00" in red before anything is entered.
+
+## Round 8 (23 Dec, 06:01–08:06 UTC, on R220 WIP payroll) and layout triage
+
+- **Accounting checks:**
+  - monkey 6 configs, 1,590 steps; regressions 11/11; personas 53+23+19+8+8;
+  - books 10/10, stock 7/7;
+  - setups 14/14 profiles (SU-01..07 all pass);
+  - India partnership DL and LLP TN: VIN-01..07;
+  - themes 23/23, business 17/17;
+  - payroll 39/39, payroll screens DE 5/5 and AU 5/5.
+- **Real findings, fixed in the R220 work copy:**
+  - **F-01:** four input patterns, including State/province outside Canada, were invalid under the v flag, so the browser ignored them. Fixed; MR-12 failed before and passes after (deployed before round 9).
+  - **F-02:** a cancelled view transition left an unhandled rejection. Handled (deployed before round 9).
+  - **L-01** (deployed before round 9): ledgers sized money columns by their one-line heading; headings now wrap. The Trial Balance fits at 1440.
+  - **L-02:** the Bank General Ledger at 1366 had its amounts off screen.
+    - Single-currency ledgers now leave out the five foreign-currency columns by default (Choose columns still offers them; saved choices are kept).
+    - When a table would overflow, long text columns give way down to 200 px and wrap.
+    - Result: the Bank GL is 1,059 px in 1,070 px, with Debit, Credit and Running Balance visible.
+  - **L-03:** the inventory forms put short labels ("From", "To") beside their boxes and others above, and used half the card. The seven inventory forms now use the form grid: labels above, equal widths, full card width (5 across at 1440, 3 at 768), actions on their own row.
+  - **W-05:** `headingCasePhrase` capitalised every word ("Cost Of Goods Sold And Gross Margin", "Match And Post Transactions"). Small words now stay lowercase except after a colon or dash.
+  - **W-06:** with inventory off, inventory reports offered "Retry report". They now show a note pointing to Inventory › Inventory Settings, and both server messages say the same.
+- **Tester noise fixed:**
+  - a viewer's read-only Command Centre question (the server says accountingWrites 0);
+  - the phone company switcher (different CSS class);
+  - layout false positives: card-style tables on narrow screens, frozen Actions columns, fixed bottom bars, screen-reader headings, date fields.
+- **Noted for later:**
+  - a second "Download" button floats at the bottom left of the Bank General Ledger;
+  - "(Home)" on amount headings in single-currency ledgers;
+  - the transfer form defaults From and To to the same location;
+  - "Difference €0.00" shown in red on an empty journal.
+- **Round 9** started at 08:07 at the user's request (fixes L-02, L-03, W-05 and W-06 wait for the end of round 9).

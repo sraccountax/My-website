@@ -13,6 +13,8 @@
 export const layoutReview = () => {
   const stage = document.querySelector('.stage') || document.body, vw = innerWidth, vh = innerHeight;
   const vis = e => { const r = e.getBoundingClientRect(); if (!r.width || !r.height || r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw) return null; const cs = getComputedStyle(e); if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity === 0) return null; return r; };
+  const designedHidden = e => { for (let x = e; x && x !== document.body; x = x.parentElement) { const cs = getComputedStyle(x); if ((cs.clip && cs.clip !== 'auto') || (cs.clipPath && cs.clipPath !== 'none') || /sr-only|visually-hidden/.test(x.className || '') || x.tagName === 'CAPTION') return true; const r = x.getBoundingClientRect(); if (r.width <= 2 || r.height <= 2) return true; } return false; };
+  const fixedOverlay = el => { for (let x = el; x && x !== document.body; x = x.parentElement) { const cs = getComputedStyle(x); if (cs.position === 'fixed') return true; if (/r23-actions-head|r23-row-actions/.test(x.className || '')) return true; } return false; };
   const txt = e => (e.innerText || e.value || e.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 40);
   const issues = []; const add = (kind, detail) => { if (issues.length < 25 && !issues.some(i => i.kind === kind && i.detail === detail)) issues.push({kind, detail}); };
   // Misaligned or squeezed fields: group inputs by visual row inside each form.
@@ -31,17 +33,17 @@ export const layoutReview = () => {
   }
   // Clipped text in headings, labels, buttons and cells.
   for (const e of stage.querySelectorAll('th, td, label, button, h1, h2, h3, h4, .srp-kpi b, [data-kpi] b')) {
-    const r = vis(e); if (!r || !e.textContent.trim()) continue;
+    const r = vis(e); if (!r || !e.textContent.trim() || designedHidden(e)) continue;
     const cs = getComputedStyle(e); if (e.closest('.r23-sr-only,.sr-only,.visually-hidden,caption') || cs.clip !== 'auto' && cs.clip !== '' || (e.tagName === 'TD' && cs.textOverflow === 'ellipsis') || e.querySelector('[style*=ellipsis]')) continue; // deliberate truncation and screen-reader text
     if (e.scrollWidth > e.clientWidth + 2 && cs.overflowX !== 'visible' && !e.querySelector('input,select,textarea')) add('clipped', `${e.tagName} "${txt(e)}" is cut off (${e.scrollWidth} px of text in ${e.clientWidth} px)`);
   }
   // Covered text: something else sits on top of the middle of a heading or figure.
   for (const e of stage.querySelectorAll('th, h1, h2, h3, .srp-kpi b, td.num')) {
-    const r = vis(e); if (!r || !e.textContent.trim() || r.width < 20 || e.closest('.r23-sr-only,.sr-only,.visually-hidden,caption')) continue;
+    const r = vis(e); if (!r || !e.textContent.trim() || r.width < 20 || designedHidden(e)) continue;
     const x = r.left + Math.min(r.width - 4, Math.max(4, r.width / 2)), y = r.top + r.height / 2; if (x < 0 || x > vw || y < 0 || y > vh) continue;
     const top = document.elementFromPoint(x, y); if (!top || e.contains(top) || top.contains(e)) continue;
     if (top.closest('th,td') === e.closest('th,td') && e.closest('th,td')) continue;
-    if (top.closest('.srp-modal,[role=dialog],dialog,.toast,[role=status]')) continue;
+    if (top.closest('.srp-modal,[role=dialog],dialog,.toast,[role=status]') || fixedOverlay(top) || (e.closest('table') && top.closest('table') === e.closest('table'))) continue; // dialogs, fixed bars, frozen columns, card-style tables
     add('covered', `${e.tagName} "${txt(e)}" is covered by ${top.tagName.toLowerCase()} "${txt(top)}"`);
   }
   // Large cards with little content; blank columns beside form fields.
