@@ -112,7 +112,7 @@ try {
         const fy = opts.find(x => /^Financial year to date \(\d\d-\d\d-\d{4} to \d\d-\d\d-\d{4}\)$/.test(x));
         const bad = [tbText, pay, expText, reg].join('\n').match(/\bfiscal year\b|GST\/HST|\bPST\b|\bCRA\b|T4127|gst Hst/gi) || [];
         return {ok: !!fy && opts.some(x => /^Previous financial year/.test(x)) && !opts.some(x => /fiscal/i.test(x)) && !/Payroll Support Tool/.test(pay) && !payApi.some(x => /^409 payroll/.test(x))
-          && /is for Canadian companies/i.test(tax) && /is for Canadian companies/i.test(gifi) && heads.includes('GST') && !heads.includes('PST') && !bad.length && !errs.length,
+          && /is for Canadian companies/i.test(tax) && /is for Canadian companies/i.test(gifi) && !/Is for Canadian Companies/.test(tax + gifi) && heads.includes('GST') && !heads.includes('PST') && !bad.length && !errs.length,
           info: JSON.stringify({fy, payApi, tax: tax.slice(0, 80), heads, bad: bad.slice(0, 6), errs})};
       } finally { await ctx.close(); }
     });
