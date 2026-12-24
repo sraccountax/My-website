@@ -1,9 +1,9 @@
 diff --git a/R220-CHANGES.md b/R220-CHANGES.md
 new file mode 100644
-index 0000000..ee38893
+index 0000000..649f09c
 --- /dev/null
 +++ b/R220-CHANGES.md
-@@ -0,0 +1,81 @@
+@@ -0,0 +1,83 @@
 +# Tegh 5.9.9 — Build 5990 / Schema 46 — R220 world-payroll and continuous-testing candidate
 +
 +**Date:** 24 December 2026. **Baseline:** R219 Limits Testing. Release status: **staging acceptance required; not production approved**. Schema stays 46. Cache token `5990-r220-payroll`.
@@ -63,6 +63,8 @@ index 0000000..ee38893
 +| L-17 | Company feed | On tall screens the docked feed left a gap of about 280 px. It now fills its column. |
 +| L-18 | Module pages | Viewers and stock keepers saw an empty "No options are available for your access level" card. Empty sections are now left out. |
 +| L-20 | Windows | The grey background behind windows stopped short of the right and bottom edges. It now covers the whole screen. |
++| L-21 | Reports | While a report loaded, its scope line showed alone in an empty strip. The strip is now hidden until the report appears. |
++| L-22 | Create Vendor | On wide screens the Payment & accounting fields sat at different heights. They now line up in two columns. |
 +
 +Files:
 +- **API:** `api/world_payroll_r220.php` (new), `api/index.php`, `api/backup.php`, `api/migrations.php`, `api/inventory_api_r214.php`, `api/inventory_reports_r214.php`, `api/report_output_v5980.php`.
@@ -81,7 +83,7 @@ index 0000000..ee38893
 +  - 14 company setups in 10 countries and 2 India setups;
 +  - themes, business features, payroll in five countries (39 checks) and the payroll screens;
 +  - a menu crawl with layout checks, form edge values, and an accountant's review of three companies.
-+- Regressions MR-10 to MR-17 and the inventory-menu checks: each fails on the code before its fix and passes after.
++- Regressions MR-10 to MR-18 and the inventory-menu checks: each fails on the code before its fix and passes after.
 +- The full gate result is recorded with the package evidence.
 +
 +Not done: acceptance on the IONOS deployment.

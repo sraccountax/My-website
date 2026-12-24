@@ -493,3 +493,14 @@ All suites passed: random-user runs 6/6 with no findings, regressions 17/17, boo
 - Not changed: module cards with one or two items (General ledger and Payroll at 768), Bank General Ledger currency width, Match and Post empty state. Forms tester stuck in the new-account window again (tester limit).
 
 Checks after the fixes: regressions 18/18, inventory menu 11/11.
+
+## R220 package and full gate (24 Dec, 23:49–01:05 UTC)
+
+- Package: Tegh-5_9_9-Build-5990-Schema-46-R220-World-Payroll.zip, sha256 6fcefb6e7572c08e18b4982531c490680c715e7485552bdc6dca443200ebf8d1. The gate ran on the build before the change notes listed L-21/L-22; the two builds differ only in R220-CHANGES.md and the four manifests (checked file by file).
+- Full gate from a fresh database on the isolated test server: every suite passes except the 5 known pre-existing failures (r145 DI-SCAN, r166 DD-01, r172 RT-04, r183 BT-05, r200 UI-01). Tail: 786 PASS, 7 INFO, 1 FAIL (the same DI-SCAN), 45/45 path checks, 0 UI screens with issues.
+- Three older checks failed on intended R220 changes and were updated, then rerun on the gate deployment:
+  - r186 UI-05 expected the title "Match And Post Transactions"; W-05 makes it "Match and Post Transactions". 21/21 PASS.
+  - in5 UI-02 expected no Pay Runs, Salary Structures or Payroll Registers for a Canadian company; R220 gives every country that menu. It now checks the menu is there and the old India page is still refused. 10/10 PASS.
+  - r192 UI-02 opened the retired Payroll & Tax Center and looked for "Payroll Support Tool"; it now opens the Payroll dashboard and looks for the R220 note (W-02, W-03). 7/7 PASS.
+- Found during the rerun, for round 14: an India company opening Tax Codes sees the heading "Tax Codes Is for Canadian Companies" (title casing applied to a sentence). Cosmetic; open.
+- Not done: acceptance on the IONOS deployment.

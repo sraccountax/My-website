@@ -1,0 +1,234 @@
+=== resume 23:49
+=== 01-install
+=== 02-setup
+{
+  BC: 'company_3ee3e858ff5afea505bd376be12787fd',
+  QC: 'company_b07c75e5eac835827e63d0f6177cbfe9',
+  ON: 'company_51bba576036a96811e2b80cc3073893b',
+  X: 'company_cd832f18cb02094b5aafc86ed9214a02'
+}
+=== 02b-invite
+=== 03-acct
+expense 6000 equity 3000 bank gl 1000
+=== 04-tax
+INFO     CB-02      Cash basis: invoice issue posting recorded for review | {}
+=== 05-fx
+=== 06-sec
+INFO     XS-01      XSS payload customer stored as text (rendering checked in UI run) | 201
+=== 06b
+=== 07-cv
+=== 08-pay
+INFO     PY-01      Employee with SIN fields submitted: refused or SIN discarded | 422 sin_not_accepted Tegh does not store Social Insurance Numbers (SINs). Remove the SIN and use the Employee ID instead.
+INFO     PY-07      Payroll rate tables: year/version reported for owner verification | "effectiveFrom":"2026-01-01" "effectiveTo":"2026-06-30" "effectiveFrom":"2026-07-01" "effectiveTo":"2026-12-31"
+=== 09-backup
+=== 09b
+=== 10-ops
+INFO     LG-03      PHP error log: warnings recorded (see evidence) | PHP Warning:  POST Content-Length of 11534510 bytes exceeds the limit of 8388608 bytes in Unknown on line 0'
+INFO     SP-02      Public contact page offers a working contact path (form posts to /api/marketing) | mailto:enquiry@sraccountax.ca,mailto:enquiry@sraccountax.ca
+=== 13-r141
+=== 14-r142
+=== 15-r144
+=== 16-r145
+INFO     DI-CMP     Field accuracy across the six documents, R145 reader vs the R144 reader (for information) | R145 47/47 fields; R144 31/47 fields
+FAIL     DI-SCAN    Scanned PDFs are read by OCR in this browser (the bundled PDF reader no longer needs Map.g | got ["ocr",false] want ["ocr",true]
+=== 18-r149
+=== 19-r151
+=== 20-r151ui
+=== 21-r152
+=== 22-r153
+=== 23-r154
+=== 24-beta
+=== 25-r157
+=== 26-r158
+node:internal/modules/esm/resolve:275
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/srv/gate/t/26-r158.mjs' imported from /srv/gate/t/
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:989:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+    at onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at node:internal/modules/run_main:179:35 {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///srv/gate/t/26-r158.mjs'
+}
+
+Node.js v22.23.5
+=== 27-r159
+node:internal/modules/esm/resolve:275
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/srv/gate/t/27-r159.mjs' imported from /srv/gate/t/
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:989:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+    at onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at node:internal/modules/run_main:179:35 {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///srv/gate/t/27-r159.mjs'
+}
+
+Node.js v22.23.5
+=== 28-r160
+=== 29-r161
+=== 30-guided
+=== 31-r163
+=== 32-r163-sec
+
+10/10 R163 security checks passed
+=== 33-sec
+
+13/13 auth/client-view/payroll security checks passed
+=== 34-mfa
+=== 35-session
+=== 36-monitor
+=== 37-audit
+=== 38-files
+victims {
+  stmt: [
+    'company_ef5e108a81640c06cbd19c85bdb6036f',
+    'import_7a3eef5859884e3d022db6a2b5ef394e'
+  ],
+  att: [
+    'company_99ded0b9bd3a48d72247fe2b6b42dc66',
+    'invoice_42d96bf091111d8b2d22c2f2b2abb093',
+    'invatt_743ae8c70dccba8abb322c75114a3186'
+  ],
+  nd: [
+    'company_c651c0f2d9c2e367bcc2963b27be588d',
+    'nadoc_3996504acb33b1810885817028fde08d'
+  ],
+  inv: [
+    'company_4197c2d06dbeb6298db3bb2e709a7d50',
+    'invoice_0578df4acccfb0981ac62b769b077f2a'
+  ]
+}
+=== 39-restore
+=== 40-r165
+=== 41-r166
+FAIL     DD-01      Top bar menu (Banking) is painted in one place | locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.tegh-top-menubar button').filter({ hasText: 'Banking' }).first()[22m
+[2m    - locator resolved to <button type="butto
+=== 42-r167
+=== 43-r168
+=== 44-r169
+=== 45-r170
+INFO     II-ACC1    Measured header-field accuracy across the fixtures (number, dates, totals, tax, currency) | 141/147 (95.9%)
+INFO     II-ACC2    Measured line-item accuracy (amount and description found) | 73/75 (97.3%)
+INFO     II-ACC3    Measured supplier-matching accuracy (known suppliers) | 21/21 (100%)
+INFO     II-ACC4    Per file | F01.pdf pdf_text: all right | F01b.pdf no job | F02.pdf pdf_text: all right | F03.pdf pdf_text: all right | F04.pdf ocr: all right | F05.pdf ocr: all right | F06.pdf ocr: invoiceNumber=""≠"PJ-3306"; i
+INFO     II-ACC5    Processing time per file, upload to result (seconds; includes waiting in the queue) | F11.pdf pdf_text 13s, F03.pdf pdf_text 4s, F02.pdf pdf_text 10s, F18.pdf pdf_text 59s, F20.pdf ocr 50s, F01.pdf pdf_text 3s, F08.pdf pdf_text 30s, F13.pdf pdf_text 43s, F22.pdf pdf_text 59s, F05.pdf o
+INFO     II-ACC6    Exception rate: review classes after reading | {"blocked":3,"review":15,"ready":6}
+      Northgate Paper & Office Ltd. · NG-20418$549.08 · blockedLakeshore Courier Inc. · LC-88255$179.11 · review requiredLakeshore Courier Inc. · LC-88240$179
+=== 46-r171
+=== 47-r172
+FAIL     RT-04      GIFI codes a person chose are kept when the GIFI report opens; blank standard accounts sti | 1500 → 1774 (chosen 1774); 6810 → ; audit entries from two openings 0; "updated 0" entries 0
+=== 48-r174
+=== 49-r175
+=== 50-r176
+=== 51-r177
+=== 52-r178
+=== 53-r179
+=== 54-r180
+=== 55-r181
+=== 56-r182
+=== 57-r183
+FAIL     BT-05      Match and Post: date order by default; header click sorts (amount up, down) and back to da | {"dates":["Sep 3, 2026","Sep 5, 2026","Sep 10, 2026","Sep 15, 2026","Sep 20, 2026"],"up":[-800,-120,-15,250,1500],"down":[1500,250,-15,-120,-800],"back":["Sep 3, 2026","Sep 5, 2026","Sep 10, 2026","Se
+=== 58-r184
+=== 59-r185
+=== 60-r186
+FAIL     UI-05      The old Review Transactions page is retired: the dashboard To Do link and every review lin | {"todoShown":true,"todoTitle":"Match and Post Transactions","plainTitle":"Match and Post Transactions","oldRows":0,"focusTitle":"Match and Post Transactions","focused":true,"errs":[]}
+=== 61-r187
+=== 62-in1
+=== 63-in2
+=== 64-r189
+=== 65-in3
+=== 66-in4
+=== 67-in5
+FAIL     UI-02      Canadian company: the India payroll items are not in the menus and the page is refused; th | {"nav":"ACTIVE BOOKR151 Cash Basis Inc my0sdqgp|DashboardDB|BankingBK|Upload Statement|Match and Post|Reconcile Account|Bank Accounts|Transactions Report|Bank General Ledger|Bank Reconciliation|Receiv
+=== 68-in6
+=== 69-in7
+=== 70-r192
+FAIL     UI-02      Canadian company in the browser is unchanged: "Fiscal year to date", the Payroll Support n | {"opts":["Fiscal year to date (2026-01-01 to 2026-12-23)","Previous fiscal year (2025-01-01 to 2025-12-31)"],"notice":false,"tax":"Tax Codes\nSettings → Accounting → Company Setup · Tax Code R","heads
+=== 71-r193
+=== 72-r194
+=== 73-r195
+=== 74-r196
+=== 75-r197
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.selectOption: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#sr-login-form [name=edition]')[22m
+
+    at /srv/gate/t/75-r197.mjs:204:11 {
+  log: [ "  - waiting for locator('#sr-login-form [name=edition]')" ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.5
+=== 76-r198
+=== 77-r199
+=== 78-r200
+FAIL     UI-01      No menu item and no group sections for a person with two companies: Settings, Company Deta | {"noApi":true,"noMenu":true,"seen":{"companyDetails":{"host":0,"ic":false},"invoiceRegister":{"host":0,"ic":false},"monthEnd":{"host":0,"ic":false}},"errs":["api 422 native-agent%2Fmonth-end-attestati
+=== 80-r210
+=== 81-r211
+=== 82-r212
+=== 83-r213
+=== 84-r214
+file:///srv/gate/t/lib.mjs:60
+export function need(label,r,codes=[200,201]){if(!codes.includes(r.s)){throw new Error(label+' '+r.s+' '+JSON.stringify(r.b).slice(0,500))}return r.b}
+                                                                             ^
+
+Error: bill 422 {"error":"Choose whether the line amounts are before or including tax.","code":"bill_tax_entry_mode_invalid"}
+    at need (file:///srv/gate/t/lib.mjs:60:78)
+    at bill (file:///srv/gate/t/84-r214.mjs:81:43)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async setup (file:///srv/gate/t/84-r214.mjs:82:5)
+    at async file:///srv/gate/t/84-r214.mjs:87:50
+
+Node.js v22.23.5
+=== 85-r215
+=== 86-r216
+=== 87-r216ui
+=== 88-r217
+=== 90-r203-api
+<anonymous_script>:43
+    Object.entries(config.headers).forEach(([key,aliases])=>{column[key]=importColumn(normalized, aliases)});
+                                                                    ^
+
+ReferenceError: importColumn is not defined
+    at eval (eval at <anonymous> (file:///srv/gate/t/r203/client.mjs:8:69), <anonymous>:43:69)
+    at Array.forEach (<anonymous>)
+    at dataImportRows (eval at <anonymous> (file:///srv/gate/t/r203/client.mjs:8:69), <anonymous>:43:36)
+    at rowsFromCsv (file:///srv/gate/t/r203/client.mjs:9:39)
+    at file:///srv/gate/t/90-r203-api.mjs:17:15
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+Node.js v22.23.5
+=== 91-r203-ui
+201 company_33c17e75987a3e6707ede44393041d0b
+=== w1
+=== w2
+=== w3
+=== w4
+=== w5
+=== w6
+=== w7
+=== w8
+=== w9
