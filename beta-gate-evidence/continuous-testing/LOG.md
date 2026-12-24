@@ -502,5 +502,5 @@ Checks after the fixes: regressions 18/18, inventory menu 11/11.
   - r186 UI-05 expected the title "Match And Post Transactions"; W-05 makes it "Match and Post Transactions". 21/21 PASS.
   - in5 UI-02 expected no Pay Runs, Salary Structures or Payroll Registers for a Canadian company; R220 gives every country that menu. It now checks the menu is there and the old India page is still refused. 10/10 PASS.
   - r192 UI-02 opened the retired Payroll & Tax Center and looked for "Payroll Support Tool"; it now opens the Payroll dashboard and looks for the R220 note (W-02, W-03). 7/7 PASS.
-- Found during the rerun, for round 14: an India company opening Tax Codes sees the heading "Tax Codes Is for Canadian Companies" (title casing applied to a sentence). Cosmetic; open.
+- Found during the rerun: an India company opening Tax Codes saw the heading "Tax Codes Is for Canadian Companies" (title casing applied to a sentence). Fixed after the package as L-23 (R221 work: the two Canada-only headings keep sentence case); r192 UI-01 now fails on that casing and passes on the fix (7/7).
 - Not done: acceptance on the IONOS deployment.
