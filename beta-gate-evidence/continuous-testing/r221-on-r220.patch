@@ -86,10 +86,10 @@ index 21e3813..923b9f8 100644
 +    json_response(tegh_r221_scope_workspace(tegh_workspace_summary_data($company), $company)); // R221 F-05
  }
 diff --git a/assets/tegh-activity-r22.css b/assets/tegh-activity-r22.css
-index 92023db..f25a2b0 100644
+index 92023db..35b2860 100644
 --- a/assets/tegh-activity-r22.css
 +++ b/assets/tegh-activity-r22.css
-@@ -919,3 +919,12 @@ html.tf-docked .tf-root.is-docked .tf-panel{height:calc(100vh - 84px)!important;
+@@ -919,3 +919,20 @@ html.tf-docked .tf-root.is-docked .tf-panel{height:calc(100vh - 84px)!important;
  [role="dialog"][class*="scrim"]{max-width:none;max-height:none}
  /* R220 L-22: "Payment & accounting" on Create Customer and Create Vendor sits in a narrow column; three fields across wrapped the account label so its box sat lower and Status was left alone on a row. Two across lines them up. */
  @media (min-width:641px){html[data-tegh-shell] .srp-page fieldset.tegh-form-section:has(>label [name=paymentTerms]){grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:end!important}}
@@ -102,8 +102,16 @@ index 92023db..f25a2b0 100644
 +.r221-stock-home .r221-stock-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:12px}
 +.r221-stock-home .r221-stock-list button{display:grid;gap:3px;align-content:start;text-align:left;padding:12px 14px;border:1px solid var(--tegh-border,#d9e3e5);border-radius:10px;background:var(--tegh-surface,#fff);color:inherit;cursor:pointer}
 +.r221-stock-home .r221-stock-list button small{color:var(--tegh-muted,#62767e);font-weight:500}
++/* R221 L-28: a form holding a heading and a nested field group (world payroll pay run, employee, payment, reversal) was laid out as three cells:
++   the heading took one column and every field stacked in the second, leaving the left third empty. The heading now spans the row and
++   the nested group's fields take the form's own columns. */
++html[data-tegh-activity-shell="r22"] .r22-form-grid > :is(h3,h4) {grid-column:1/-1;margin:0;}
++html[data-tegh-activity-shell="r22"] .r22-form-grid > .srp-form-grid {display:contents;}
++html[data-tegh-activity-shell="r22"] .r22-form-grid > .srp-form-grid > label {display:flex;flex-direction:column;gap:4px;font-size:.875rem;line-height:1.3;min-width:0;}
++html[data-tegh-activity-shell="r22"] .r22-form-grid > .srp-form-grid > label:has(textarea) {grid-column:1/-1;}
++html[data-tegh-activity-shell="r22"] .r22-form-grid > .srp-form-grid + .srp-note {grid-column:1/-1;}
 diff --git a/assets/tegh-feed-r171.js b/assets/tegh-feed-r171.js
-index 04a243e..62a48c8 100644
+index 04a243e..0538a12 100644
 --- a/assets/tegh-feed-r171.js
 +++ b/assets/tegh-feed-r171.js
 @@ -142,7 +142,7 @@
@@ -111,7 +119,7 @@ index 04a243e..62a48c8 100644
      const open = root.dataset.open === '1';
      root.classList.toggle('is-phone', phone);
 -    root.hidden = !onHome();
-+    root.hidden = !onHome() || (!!state.company && state.forbiddenCompany === state.company);
++    root.hidden = !onHome() || barred();
      const docked = !root.hidden && open && !phone && fits();
      root.classList.toggle('is-docked', docked);
      root.classList.toggle('is-floating', !root.hidden && open && !phone && !docked);
@@ -124,6 +132,39 @@ index 04a243e..62a48c8 100644
        state.error = error?.message || 'The feed could not be loaded.';
      } finally {
        loading = false; render(); markSeen();
+@@ -224,9 +226,13 @@
+     timer = setInterval(() => { if (root && !root.hidden && document.visibilityState === 'visible') load('newer'); }, POLL_MS);
+   }
+ 
++  // R221 L-29: a role without audit.view (stock keeper) never sees the feed. Decided from the role first, so the feed button
++  // does not appear while the first request is on its way; a refusal from the server also hides it.
++  function barred() { return ctx?.canSeeFeed?.() === false || (!!state.company && state.forbiddenCompany === state.company); }
++
+   function sync() {
+     if (!root) return;
+-    const show = onHome();
++    const show = onHome() && !barred();
+     const company = companyFromHash() || ctx?.companyId?.() || '';
+     root.hidden = !show;
+     if (!show) { root.dataset.userOpened = ''; document.documentElement.classList.remove('tf-sheet-open', 'tf-docked'); if (pill) pill.hidden = true; return; }
+@@ -281,7 +287,7 @@
+     // The portal redraws pages without always changing the address; watch the page stack as well.
+     const stage = document.querySelector('.stage') || document.body;
+     new MutationObserver(() => {
+-      const hidden = !onHome();
++      const hidden = !onHome() || barred();
+       if (hidden !== root.hidden) { sync(); return; }
+       if (!hidden && pill && !pill.isConnected) render();
+     }).observe(stage, {childList: true, subtree: true});
+@@ -289,7 +295,7 @@
+   }
+ 
+   window.TeghCompanyFeed = {
+-    // ctx: {api, openRecord(type,id), companyId(), companyName(), canSeePayroll()}
++    // ctx: {api, openRecord(type,id), companyId(), companyName(), canSeePayroll(), canSeeFeed()}
+     mount(context) {
+       ctx = context;
+       if (!root) { build(); schedule(); }
 diff --git a/assets/tegh-forecast-v5300.js b/assets/tegh-forecast-v5300.js
 index 27dd28e..799f401 100644
 --- a/assets/tegh-forecast-v5300.js
@@ -140,10 +181,30 @@ index 27dd28e..799f401 100644
    }
  
    function forecastChart(forecast) {
+diff --git a/assets/tegh-polish-r32.css b/assets/tegh-polish-r32.css
+index a413e75..d7341c5 100644
+--- a/assets/tegh-polish-r32.css
++++ b/assets/tegh-polish-r32.css
+@@ -326,3 +326,6 @@ html[data-tegh-theme="dark"] .srp-page[data-srp-page="payroll-remittance"] [data
+ .r186-unpost .r186-effects-wrap{margin:0 22px}
+ .r186-unpost .r186-effects{margin:.4rem 0 1rem;padding-left:1.15rem;line-height:1.45}
+ .r186-unpost .r186-effects li{margin:.2rem 0}
++
++/* R221 L-27: the section count badge was 8px in a colour close to the background; make it readable in every theme. */
++html[data-tegh-shell] .r32-module-overview .srp-sites-section-count[data-r221-count]{padding:4px 10px!important;border:1px solid var(--tegh-line)!important;background:transparent!important;color:var(--tegh-muted)!important;font:600 11px/1.2 Arial,sans-serif!important;text-transform:none!important;letter-spacing:0!important;white-space:nowrap}
 diff --git a/assets/tegh-portal-v5990.js b/assets/tegh-portal-v5990.js
-index 3b3235a..9add652 100644
+index 3b3235a..1612d1a 100644
 --- a/assets/tegh-portal-v5990.js
 +++ b/assets/tegh-portal-v5990.js
+@@ -1504,7 +1504,7 @@ const TeghPortal = (() => {
+       }
+       if(sections){
+         const allGroups=['Activity','Reports'].map(group=>({group,names:(sections[group]||[]).filter(name=>itemMap.has(name))})),filled=allGroups.filter(g=>g.names.length),groups=filled.length?filled:allGroups.slice(0,1);
+-        body.innerHTML=`<div class="srp-sites-module-sections r32-module-overview">${groups.map(({group,names})=>`<section class="srp-sites-module-section-card srp-card" data-module-section-card="${group}"><header class="srp-sites-module-section-head"><div><span class="srp-sites-eyebrow">${group==='Activity'?'Workflows':'Analysis'}</span><h2>${group}</h2></div><span class="srp-sites-section-count">${names.length}</span></header><nav class="srp-sites-module-menu-grid" aria-label="${esc(label)} ${group.toLowerCase()}">${names.map((name,index)=>dashboardMenuCardMarkup(label,name,String(index+1))).join('')||'<p class="srp-sites-empty">No options are available for your access level.</p>'}</nav></section>`).join('')}</div>`;
++        body.innerHTML=`<div class="srp-sites-module-sections r32-module-overview">${groups.map(({group,names})=>`<section class="srp-sites-module-section-card srp-card" data-module-section-card="${group}"><header class="srp-sites-module-section-head"><div><span class="srp-sites-eyebrow">${group==='Activity'?'Workflows':'Analysis'}</span><h2>${group}</h2></div><span class="srp-sites-section-count" data-r221-count>${names.length} ${names.length===1?'option':'options'}</span></header><nav class="srp-sites-module-menu-grid" aria-label="${esc(label)} ${group.toLowerCase()}">${names.map((name,index)=>dashboardMenuCardMarkup(label,name,String(index+1))).join('')||'<p class="srp-sites-empty">No options are available for your access level.</p>'}</nav></section>`).join('')}</div>`;
+         $$('[data-module-action-id]',body).forEach(button=>button.onclick=()=>invokeMenuAction(label,button.dataset.moduleActionId));
+         return;
+       }
 @@ -2482,6 +2482,18 @@ const TeghPortal = (() => {
      $('[data-r19-bills]',body).onclick=()=>openBills();
      $('[data-r19-close]',body).onclick=()=>openMonthEndClose();
@@ -163,6 +224,15 @@ index 3b3235a..9add652 100644
      if(isConsolidated()){
        $('[data-dashboard-cash-chart]',body).textContent='Select one company to view its forecast.';
        $('[data-dashboard-profit-chart]',body).textContent='Select one company to view its financial insights.';
+@@ -4132,7 +4144,7 @@ const TeghPortal = (() => {
+       const last=ctx.runs.find(r=>r.status!=='reversed'),t=todayIso(),y=t.slice(0,7);
+       const next=last?(()=>{const d=new Date(last.periodEnd+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+1);const s=d.toISOString().slice(0,10);const e=new Date(d);if(last.frequency==='monthly'){e.setUTCMonth(e.getUTCMonth()+1);e.setUTCDate(0)}else e.setUTCDate(e.getUTCDate()+({weekly:6,biweekly:13,semimonthly:14}[last.frequency]||13));return [s,e.toISOString().slice(0,10)]})():[y+'-01',new Date(Date.UTC(+y.slice(0,4),+y.slice(5,7),0)).toISOString().slice(0,10)];
+       out.innerHTML=`${earlier()}<form class="srp-form" data-wp-run-form><h3>New pay run</h3><div class="srp-form-grid">
+-          <label>Pay period from<input type="date" name="periodStart" required value="${esc(next[0])}"></label><label>to<input type="date" name="periodEnd" required value="${esc(next[1])}"></label><label>Pay date<input type="date" name="payDate" required value="${esc(next[1])}"></label>
++          <label>Pay period from<input type="date" name="periodStart" required value="${esc(next[0])}"></label><label>Pay period to<input type="date" name="periodEnd" required value="${esc(next[1])}"></label><label>Pay date<input type="date" name="payDate" required value="${esc(next[1])}"></label>
+           <label>How often<select name="frequency">${Object.entries(FREQ).map(([k,l])=>`<option value="${k}"${(last?.frequency||'monthly')===k?' selected':''}>${esc(l)}</option>`).join('')}</select></label>
+           <label>Start from<select name="copyFrom"><option value="structure">Each employee's pay structure</option>${last?`<option value="last" selected>Repeat the last pay run (${esc(last.number)})</option>`:''}</select></label></div>
+           <p class="srp-note">${ctx.employees.filter(e=>e.active).length} active employees will be included. You can change amounts before posting.</p><div class="srp-actions"><button class="srp-btn" type="submit">Create pay run</button></div></form>
 @@ -4311,8 +4323,8 @@ const TeghPortal = (() => {
    // R220 W-07: GIFI and CRA remittance records are Canadian (CRA T2 / source deductions). Outside Canada they are hidden,
    // and the standard GIFI codes are not written to the accounts of a company in another country.
@@ -205,6 +275,14 @@ index 3b3235a..9add652 100644
        setNavRowHandler(parent,e=>{
          e.preventDefault();e.stopImmediatePropagation();
          if(mobileNavigation()){collapseOther(null);moduleDashboard(label);closeMobileSidebar();return}
+@@ -9125,6 +9141,7 @@ const late=(r?.payments||[]).filter(x=>x.status==='posted'&&!x.bankTransactionId
+     window.TeghLoadFeature?.('feed').then(()=>window.TeghCompanyFeed?.mount({api,companyId,
+       companyName:()=>companyAccess(authCache)?.name||'',
+       canSeePayroll:()=>['owner','admin','editor'].includes(String(companyAccess(authCache)?.role||'')),
++      canSeeFeed:()=>{const a=companyAccess(authCache);return !a?.permissions?.length||permissionAllowed('audit.view',a)},
+       openRecord:(type,id)=>type==='invoice_intel_job'?openInvoiceIntelligence({jobId:id}):openSourceRecord(type,id)})).catch(()=>{});
+   }
+   async function openDocumentIntake(options={}){
 diff --git a/assets/tegh-professional-output-v5990.js b/assets/tegh-professional-output-v5990.js
 index 4971d41..3f87867 100644
 --- a/assets/tegh-professional-output-v5990.js

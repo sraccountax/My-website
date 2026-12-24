@@ -535,3 +535,16 @@ Checks after the fixes: regressions 18/18, inventory menu 11/11.
   - forms tester as stock keeper: 0 findings;
   - 06-sec XS-01 gives 409 only because that suite's customer already exists from the earlier run (expects a fresh database). It will be confirmed in the next full gate.
 - A first version of the router guard ran before the session helpers were loaded and returned 500 on the guarded routes for every role. It was caught by the regressions and moved before any commit.
+
+## Round 15 (24 Dec, 04:12–07:05 UTC, R220 + R221 work so far)
+
+- Pass: monkey 6/6 with no findings; personas 53, 23, 19, 8, 11; books 10, stock 7, business 17, payroll 39, setups 14, India 2, payroll screens and the accountant review with no findings; forms tester 0 findings.
+- Failures in the round, both tester faults:
+  - themes AC-02: the accent check picked its own draft from an earlier run as "an issued invoice". A draft follows the live template, so the colour change on it is correct. The check now picks issued invoices only.
+  - regressions MR-19: the random tester had saved an icon-only sidebar for the test user; submenus open only in the full sidebar. MR-19 now expands the sidebar first. 20/20 twice after the change.
+- Fixed (R221 work, deployed to the test server):
+  - L-27 Module overview pages (General Ledger, Inventory, ...): the option count beside each section heading was 8px at contrast 1.09 and showed as a stray dot. It now reads "3 options" at 11px, contrast 7.9. MR-21 fails on R220, passes on the fix.
+  - L-28 Payroll › Pay Runs (seen in the accountant's screenshots): "to" was squeezed inline beside a short date box, all fields stacked in the middle third and the left third was empty. The label is now "Pay period to"; in a form with a heading and a nested field group the heading spans the row and the fields use the form's columns (also the employee, payment and reversal forms). MR-22 fails on R220, passes on the fix.
+  - L-29 Company feed, stock keeper: the feed button could still appear (MR-20 failed 2 of 3 runs on the earlier fix) because it showed while its first request was on the way, and the page watcher un-hid it. The feed is now hidden from the start for a role without audit.view, and a server refusal also hides it. MR-20 now watches the button from login; 3/3 pass.
+- After the fixes: regressions 22/22; r186, in5, r192, r216ui, inventory menu, r203-ui and the feed suite (46-r171, all 29) pass.
+- Accountant's sample: AU company (June year end) trial balance ties (opening and closing AUD 6,817,269.45 each side, period nil for December); pay run screen fixed as above.

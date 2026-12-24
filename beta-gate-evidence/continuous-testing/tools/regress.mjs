@@ -2,7 +2,7 @@
 import {chromium} from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import {sql, rec, save, S} from '../lib.mjs';
 const A = 'MONKEY-REG';
-const t = async (id, title, fn) => { try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', r.info); } catch (e) { rec(id, A, title, 'FAIL', String(e.message || e).slice(0, 500)); } };
+const t = async (id, title, fn) => { if (process.env.ONLY && !process.env.ONLY.split(',').includes(id)) return; try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', r.info); } catch (e) { rec(id, A, title, 'FAIL', String(e.message || e).slice(0, 500)); } };
 const C = sql(`SELECT id FROM companies WHERE name LIKE 'Monkey %' ORDER BY created_at DESC LIMIT 1`);
 const b = await chromium.launch({executablePath: '/opt/pw-browsers/chromium', args: ['--no-proxy-server', '--host-resolver-rules=MAP gate.test 127.0.0.1']});
 const ctx = await b.newContext({viewport: {width: 1440, height: 900}, ignoreHTTPSErrors: true}); const p = await ctx.newPage(); const errs = [];
@@ -226,6 +226,8 @@ await t('MR-19', 'Stock keeper: the dashboard shows no refusal error (charts it 
     await q.fill('#sr-login-form input[name=email]', 'editor@gate.test'); await q.fill('#sr-login-form input[name=password]', 'Gate!Member#2026pw'); await q.click('#sr-login-form button[type=submit]');
     await q.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar'), null, {timeout: 60000}); await q.waitForTimeout(2500);
     out.dashErr = await q.evaluate(() => /could not load|does not permit/i.test(document.querySelector('.stage')?.innerText || ''));
+    // The random tester may have saved a minimized (icon-only) sidebar for this user; submenus only open in the full sidebar.
+    if (await q.evaluate(() => document.body.classList.contains('sr-sidebar-collapsed'))) { await q.click('.sidebar .sr-sidebar-toggle[data-tegh-required-sidebar]'); await q.waitForTimeout(1200); }
     const inv = q.locator('aside.sidebar nav .srp-nav-parent[data-srp-label="Inventory"]');
     const state = () => q.evaluate(() => { const l = document.querySelector('aside.sidebar nav .srp-nav-parent[data-srp-label="Inventory"]'); const s = l?.nextElementSibling; return !!s && l.getAttribute('aria-expanded') === 'true' && getComputedStyle(s).display !== 'none'; });
     out.open = [];
@@ -257,15 +259,53 @@ await t('MR-20', 'Stock keeper sees no company money figures: the workspace and 
     await q.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}); sql('DELETE FROM login_attempts');
     await q.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, C);
     await q.fill('#sr-login-form input[name=email]', 'editor@gate.test'); await q.fill('#sr-login-form input[name=password]', 'Gate!Member#2026pw'); await q.click('#sr-login-form button[type=submit]');
-    await q.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar'), null, {timeout: 60000}); await q.waitForTimeout(5000);
+    // Watch for the Company feed button from the moment the app starts, not only once at the end: it used to appear while its first request was on the way.
+    await q.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar'), null, {timeout: 60000});
+    out.feedSeen = 0; for (let i = 0; i < 24; i++) { if (await q.evaluate(() => [...document.querySelectorAll('button')].some(x => /Company feed/i.test(x.getAttribute('aria-label') || x.textContent || '') && x.getClientRects().length) || !!document.querySelector('.tf-root:not([hidden])'))) out.feedSeen++; await q.waitForTimeout(250); }
+    await q.waitForTimeout(1000);
     out.ui = await q.evaluate(() => ({cards: document.querySelectorAll('.stage [data-dashboard-kpi]').length, stock: !!document.querySelector('.stage [data-r221-stock-home]'),
       feed: [...document.querySelectorAll('button')].some(x => /Company feed/i.test(x.getAttribute('aria-label') || x.textContent || '') && x.getClientRects().length),
       money: /Money in the bank|Profit this year|Customers owe you/.test(document.querySelector('.stage')?.innerText || '')}));
   } finally { await c2.close(); sql(`UPDATE company_members m JOIN users u ON u.id=m.user_id SET m.role='${before || 'viewer'}' WHERE u.email='editor@gate.test' AND m.company_id='${C}'`); }
   const ok = out.scope.every(x => x === 'restricted') && !out.figures.length && !out.lists.length
     && Object.values(out.refused).every(x => x === 403) && Object.values(out.ownerOk).every(x => x === 200)
-    && out.ui.cards === 0 && out.ui.stock && !out.ui.feed && !out.ui.money && !e2.length;
+    && out.ui.cards === 0 && out.ui.stock && !out.ui.feed && !out.feedSeen && !out.ui.money && !e2.length;
   return {ok, info: JSON.stringify({...out, errs: e2})};
+});
+await t('MR-21', 'Module overview pages (e.g. General Ledger): the option count beside each section heading is readable (it was 8px in a colour close to the card, so it showed as a stray dot) and says how many options there are', async () => {
+  const c2 = await b.newContext({viewport: {width: 1440, height: 900}, ignoreHTTPSErrors: true, colorScheme: 'dark'}); const q = await c2.newPage(); const e2 = []; let out = {};
+  try {
+    q.on('pageerror', e => e2.push(e.message.slice(0, 200))); await q.route(/clarity|cloudflare|googleapis|gstatic|bing|turnstile/, r => r.abort());
+    await q.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}); sql('DELETE FROM login_attempts');
+    await q.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, C);
+    await q.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await q.fill('#sr-login-form input[name=password]', 'Gate!Owner#2026pw'); await q.click('#sr-login-form button[type=submit]');
+    await q.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar'), null, {timeout: 60000}); await q.waitForTimeout(2500);
+    await q.locator('aside.sidebar nav .srp-nav-parent[data-srp-label="General ledger"]').click({timeout: 5000}); await q.waitForTimeout(1500);
+    await q.waitForSelector('.r32-module-overview .srp-sites-section-count', {timeout: 15000});
+    out = await q.evaluate(() => {
+      const lum = c => { const m = c.match(/[\d.]+/g).map(Number); const [r, g, b2] = m.slice(0, 3).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b2; };
+      const bgOf = el => { for (let x = el; x; x = x.parentElement) { const c = getComputedStyle(x).backgroundColor; const a = c.match(/[\d.]+/g)?.map(Number); if (a && (a.length < 4 || a[3] > .5)) return c; } return 'rgb(255,255,255)'; };
+      return [...document.querySelectorAll('.r32-module-overview .srp-sites-section-count')].map(el => { const cs = getComputedStyle(el); const l1 = lum(cs.color), l2 = lum(bgOf(el)); return {text: el.textContent.trim(), px: parseFloat(cs.fontSize), contrast: +((Math.max(l1, l2) + .05) / (Math.min(l1, l2) + .05)).toFixed(2)}; });
+    });
+  } finally { await c2.close(); }
+  return {ok: out.length > 0 && out.every(x => x.px >= 11 && x.contrast >= 4.5 && /^\d+ options?$/.test(x.text)) && !e2.length, info: JSON.stringify({out, errs: e2})};
+});
+await t('MR-22', 'Payroll › Pay Runs: the New pay run form uses the page width (period from, to and pay date side by side, starting under the heading) and every field has its own label ("to" was squeezed inline beside a short date box, and the left third was empty)', async () => {
+  const PC = sql(`SELECT c.id FROM companies c JOIN company_members m ON m.company_id=c.id JOIN users u ON u.id=m.user_id WHERE u.email='owner@gate.test' AND m.role='owner' AND c.name LIKE 'Setup %' ORDER BY c.created_at DESC LIMIT 1`) || C;
+  const c2 = await b.newContext({viewport: {width: 1440, height: 900}, ignoreHTTPSErrors: true}); const q = await c2.newPage(); const e2 = []; let out = {};
+  try {
+    q.on('pageerror', e => e2.push(e.message.slice(0, 200))); await q.route(/clarity|cloudflare|googleapis|gstatic|bing|turnstile/, r => r.abort());
+    await q.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}); sql('DELETE FROM login_attempts');
+    await q.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, PC);
+    await q.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await q.fill('#sr-login-form input[name=password]', 'Gate!Owner#2026pw'); await q.click('#sr-login-form button[type=submit]');
+    await q.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar'), null, {timeout: 60000}); await q.waitForTimeout(2500);
+    await q.evaluate(() => TeghPortal.invokeMenuAction('Payroll', 'Pay Runs')); await q.waitForSelector('[data-wp-run-form] input[name=periodEnd]', {timeout: 20000}); await q.waitForTimeout(1200);
+    out = await q.evaluate(() => { const f = document.querySelector('[data-wp-run-form]'), h = f.querySelector('h3').getBoundingClientRect();
+      const box = n => { const i = f.querySelector(`[name=${n}]`), l = i.closest('label'); const r = l.getBoundingClientRect(); return {x: Math.round(r.x), y: Math.round(r.y), label: (l.childNodes[0]?.textContent || '').trim()}; };
+      return {headX: Math.round(h.x), from: box('periodStart'), to: box('periodEnd'), pay: box('payDate')}; });
+  } finally { await c2.close(); }
+  const ok = out.from && Math.abs(out.from.x - out.headX) <= 4 && out.from.y === out.to.y && out.to.y === out.pay.y && out.to.x > out.from.x && /^pay period to/i.test(out.to.label) && !e2.length;
+  return {ok, info: JSON.stringify({...out, company: PC, errs: e2})};
 });
 await b.close();
 save('monkey-regress.json');

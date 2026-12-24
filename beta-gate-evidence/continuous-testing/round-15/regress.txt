@@ -1,0 +1,3 @@
+FAIL     MR-19      Stock keeper: the dashboard shows no refusal error (charts it may not read are left out);  | locator.click: Timeout 5000ms exceeded.
+Call log:
+[2m  - waiting for locator('aside.sidebar nav .srp-nav-parent[data-srp-label="Inventory"]').locator('xpath=following-sibling::*[1]').locator('button'
