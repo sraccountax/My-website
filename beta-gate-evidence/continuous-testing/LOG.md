@@ -504,3 +504,14 @@ Checks after the fixes: regressions 18/18, inventory menu 11/11.
   - r192 UI-02 opened the retired Payroll & Tax Center and looked for "Payroll Support Tool"; it now opens the Payroll dashboard and looks for the R220 note (W-02, W-03). 7/7 PASS.
 - Found during the rerun: an India company opening Tax Codes saw the heading "Tax Codes Is for Canadian Companies" (title casing applied to a sentence). Fixed after the package as L-23 (R221 work: the two Canada-only headings keep sentence case); r192 UI-01 now fails on that casing and passes on the fix (7/7).
 - Not done: acceptance on the IONOS deployment.
+
+## Round 14 (24 Dec, 00:56–02:13 UTC, R220 package code)
+
+- All suites pass: monkey 6/6 with no findings, personas (53, 23, 19, 8, 11 checks), books 10, stock 7, setups 14, India 2, themes 23, business 17, payroll 39, payroll screens, accountant review of three companies.
+- Fixed after the round (R221 work, deployed to the test server):
+  - L-24 Sidebar, limited roles: R220 R-01 removes module rows a role may not see; the navigation then counted as out of date and was rebuilt on every screen update, closing an open submenu. A stock keeper clicking Inventory saw the submenu open and close again. Rows removed for the role no longer count, and a rebuild keeps open submenus open.
+  - L-25 Inventory workspace: the workspace (items, counts, transfers) and the old Product Activity page share the key "inventory", so the Product Activity report was attached under the count and transfer forms. A stock keeper (no report access) saw "Complete report unavailable" inside the Stock Count form. It is no longer attached there; Product Activity keeps its own page.
+  - L-26 Dashboard, stock keeper: "Posted income and expenses could not load – your company role does not permit this action". Charts and widgets the role may not read are now left out.
+  - MR-19 covers all three: fails on the R220 code (submenu click timeout), passes on the fix. Regressions 19/19; r214 5/5, r216ui 8/8, inventory menu 11/11 after the fix. Forms tester as stock keeper: 0 findings (was 20).
+- Noise or by design: Bank General Ledger currency box width, Match and Post empty, Recurring list beside its create form.
+- Question for the owner: a stock keeper's dashboard shows bank, receivable, payable, profit and GST/HST totals (the workspace summary is readable by every member). Not changed; it is an access decision.

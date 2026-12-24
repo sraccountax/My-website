@@ -1,0 +1,76 @@
+diff --git a/assets/tegh-forecast-v5300.js b/assets/tegh-forecast-v5300.js
+index 27dd28e..799f401 100644
+--- a/assets/tegh-forecast-v5300.js
++++ b/assets/tegh-forecast-v5300.js
+@@ -172,7 +172,10 @@
+       page.dataset.tegh5300Dashboard='ready';
+       void preferenceRequest.then(prefs=>{if(!current()||!prefs)return;const saved=prefs.dashboardWidgets?.[originMode]?.widgetIds;if(!Array.isArray(saved))return;state.widgetIds=saved.filter(id=>WIDGETS.includes(id));renderDashboard(host,state.data,state.widgetIds,state)});
+     }
+-    catch(error){if(!current())return;host.innerHTML=errorMarkup(error,'Dashboard widgets');const primary=$('[data-dashboard-profit-chart]',page);if(primary){primary.innerHTML=errorMarkup(error,'Posted income and expenses');primary.dataset.ready='error';$('[data-tegh5300-retry]',primary)?.addEventListener('click',()=>{host.remove();enhanceDashboard(page)})}$('[data-tegh5300-retry]',host)?.addEventListener('click',()=>{host.remove();enhanceDashboard(page)});page.dataset.tegh5300Dashboard='error';const customize=$('[data-dashboard-customize]',page);if(customize){customize.disabled=false;customize.title='Reload dashboard options';customize.onclick=()=>{host.remove();enhanceDashboard(page)}}}
++    catch(error){if(!current())return;
++      // R221 L-26: a role without report access (for example a stock keeper) gets no charts or widgets instead of a refusal error.
++      if(['role_forbidden','permission_forbidden'].includes(error?.code)){host.remove();$('.r17-dashboard-charts',page)?.remove();page.dataset.tegh5300Dashboard='not-permitted';return}
++      host.innerHTML=errorMarkup(error,'Dashboard widgets');const primary=$('[data-dashboard-profit-chart]',page);if(primary){primary.innerHTML=errorMarkup(error,'Posted income and expenses');primary.dataset.ready='error';$('[data-tegh5300-retry]',primary)?.addEventListener('click',()=>{host.remove();enhanceDashboard(page)})}$('[data-tegh5300-retry]',host)?.addEventListener('click',()=>{host.remove();enhanceDashboard(page)});page.dataset.tegh5300Dashboard='error';const customize=$('[data-dashboard-customize]',page);if(customize){customize.disabled=false;customize.title='Reload dashboard options';customize.onclick=()=>{host.remove();enhanceDashboard(page)}}}
+   }
+ 
+   function forecastChart(forecast) {
+diff --git a/assets/tegh-portal-v5990.js b/assets/tegh-portal-v5990.js
+index 3b3235a..61e1828 100644
+--- a/assets/tegh-portal-v5990.js
++++ b/assets/tegh-portal-v5990.js
+@@ -4311,8 +4311,8 @@ const TeghPortal = (() => {
+   // R220 W-07: GIFI and CRA remittance records are Canadian (CRA T2 / source deductions). Outside Canada they are hidden,
+   // and the standard GIFI codes are not written to the accounts of a company in another country.
+   function canadaCompany(){const c=companyAccess(authCache);return !c||countryIsCanada(c.country||'Canada')}
+-  function gifiCanadaOnly(title){if(indiaEdition()||canadaCompany())return false;showPage('canada-only',title,'This screen applies to Canadian companies.',body=>{body.innerHTML=`<section class="srp-card"><h2>${esc(title)} is for Canadian companies</h2><p>GIFI codes are the Canada Revenue Agency's General Index of Financial Information, used for the T2 corporation return. Your financial statements are in Reports › Balance Sheet and Reports › Profit and Loss.</p><div class="srp-actions"><button type="button" class="srp-btn" data-gifi-alt="bs">Open Balance Sheet</button><button type="button" class="srp-btn secondary" data-gifi-alt="pl">Open Profit and Loss</button></div></section>`;$$('[data-gifi-alt]',body).forEach(b=>b.onclick=()=>openFinancialReport(b.dataset.gifiAlt==='bs'?'balance-sheet':'profit-loss'))});return true}
+-  function caOnly(title){if(!indiaEdition())return false;showPage('canada-only',title,'This screen applies to Canadian companies.',body=>{body.innerHTML=`<section class="srp-card"><h2>${esc(title)} is for Canadian companies</h2><p>In an India company, GST codes and statutory rules are kept in India Masters, payroll is in Payroll › Pay Runs, and the set-up checklist is in India Home.</p><div class="srp-actions"><button type="button" class="srp-btn" data-ca-only="masters">Open India Masters</button><button type="button" class="srp-btn secondary" data-ca-only="payroll">Open India payroll</button><button type="button" class="srp-btn secondary" data-ca-only="home">Open India Home</button></div></section>`;$$('[data-ca-only]',body).forEach(b=>b.onclick=()=>({masters:()=>openIndiaMasters(),payroll:()=>openIndiaPayroll(),home:()=>openIndiaHome()}[b.dataset.caOnly]()))});return true}
++  function gifiCanadaOnly(title){if(indiaEdition()||canadaCompany())return false;showPage('canada-only',title,'This screen applies to Canadian companies.',body=>{body.innerHTML=`<section class="srp-card"><h2 data-preserve-case>${esc(title)} is for Canadian companies</h2><p>GIFI codes are the Canada Revenue Agency's General Index of Financial Information, used for the T2 corporation return. Your financial statements are in Reports › Balance Sheet and Reports › Profit and Loss.</p><div class="srp-actions"><button type="button" class="srp-btn" data-gifi-alt="bs">Open Balance Sheet</button><button type="button" class="srp-btn secondary" data-gifi-alt="pl">Open Profit and Loss</button></div></section>`;$$('[data-gifi-alt]',body).forEach(b=>b.onclick=()=>openFinancialReport(b.dataset.gifiAlt==='bs'?'balance-sheet':'profit-loss'))});return true}
++  function caOnly(title){if(!indiaEdition())return false;showPage('canada-only',title,'This screen applies to Canadian companies.',body=>{body.innerHTML=`<section class="srp-card"><h2 data-preserve-case>${esc(title)} is for Canadian companies</h2><p>In an India company, GST codes and statutory rules are kept in India Masters, payroll is in Payroll › Pay Runs, and the set-up checklist is in India Home.</p><div class="srp-actions"><button type="button" class="srp-btn" data-ca-only="masters">Open India Masters</button><button type="button" class="srp-btn secondary" data-ca-only="payroll">Open India payroll</button><button type="button" class="srp-btn secondary" data-ca-only="home">Open India Home</button></div></section>`;$$('[data-ca-only]',body).forEach(b=>b.onclick=()=>({masters:()=>openIndiaMasters(),payroll:()=>openIndiaPayroll(),home:()=>openIndiaHome()}[b.dataset.caOnly]()))});return true}
+   // R192: the Actions menu is fixed to the screen beside its button. When the table or page scrolls (on a phone the
+   // Match and Post table scrolls sideways inside its frame) the menu follows the button, and closes only once the
+   // button is out of view. Returns false when the button cannot be seen.
+@@ -4767,7 +4767,10 @@ const TeghPortal = (() => {
+     const navSignature=JSON.stringify([mode,indiaEdition()?'IN':'CA',companyId()||'',String(accessSnapshot.role||''),...(Array.isArray(accessSnapshot.permissions)?[...accessSnapshot.permissions].sort():[])]);
+     const renderedParents=[...nav.querySelectorAll(':scope > button.srp-nav-parent[data-srp-nav="1"]')];
+     const renderedLabels=new Set(renderedParents.map(button=>button.dataset.srpLabel).filter(Boolean));
+-    const navigationAlreadyCurrent=nav.dataset.srpRenderSignature===navSignature&&order.every(label=>renderedLabels.has(label));
++    // R221 L-24: rows a role may not see are removed after rendering (R220 R-01); they do not make the navigation stale.
++    // Before, a stock keeper's or viewer's sidebar was rebuilt on every screen update and an open submenu closed again.
++    const navRowPruned=label=>(label==='Payroll'&&!permissionAllowed('payroll.view',accessSnapshot))||(label==='Advanced accounting'&&accessSnapshot.role==='viewer')||(!!accessSnapshot.role&&!!MODULE_VIEW_PERMISSION[label]&&!permissionAllowed(MODULE_VIEW_PERMISSION[label],accessSnapshot));
++    const navigationAlreadyCurrent=nav.dataset.srpRenderSignature===navSignature&&order.every(label=>renderedLabels.has(label)||navRowPruned(label));
+     if(navigationAlreadyCurrent){installAgentCenterUtility();installSettingsUtility();installSideUtilityControls();installSidebarSearch();installSidebarNavigator(nav);decorateKeyboardShortcuts(nav);fixLabelsAndVisibility(nav);return}
+     nav.dataset.srpRenderSignature=navSignature;
+     const aliases={'Inventory':['inventory','stock'],'Advanced accounting':['advanced accounting','advanced'],'My account':['settings','my account'],'Dashboard':['overview','dashboard','home','book pulse']};
+@@ -4779,7 +4782,8 @@ const TeghPortal = (() => {
+       if(!parent){parent=document.createElement('button');parent.type='button';parent.append(Object.assign(document.createElement('span'),{className:'nav-code'}));nav.append(parent);byLabel.set(label,parent)}
+       navLabel(parent,label);parent.dataset.srpNav='1';parent.classList.add('srp-nav-parent');parent.hidden=false;const accesskey=topNavigationAccessKeys.get(label);if(accesskey)parent.setAttribute('accesskey',accesskey);return parent;
+     };
+-    // Remove stale submenus first; this is the single navigation renderer.
++    // Remove stale submenus first; this is the single navigation renderer. Open submenus stay open after a rebuild (L-24).
++    const reopen=new Set(renderedParents.filter(button=>button.getAttribute('aria-expanded')==='true').map(button=>button.dataset.srpLabel));
+     nav.querySelectorAll(':scope > .srp-subnav').forEach(node=>node.remove());
+     existing.forEach(button=>{const label=navigationLabelFromButton(button)||button.dataset.srpLabel;button.hidden=!!label&&!order.includes(label)});
+ 
+@@ -4790,7 +4794,7 @@ const TeghPortal = (() => {
+         if(item.heading){const h=document.createElement('small');h.className='srp-subnav-heading';h.textContent=item.heading;sub.append(h);return}
+         const button=document.createElement('button');button.type='button';button.textContent=item.label;button.dataset.srpMenu=label;button.dataset.srpActionId=item.actionId||'';button.dataset.srpNavItem='1';if(item.group)button.dataset.srpGroup=item.group;button.title=item.description||moduleItemDescription(item.sourceName||item.label);button.setAttribute('aria-label',`${item.label} — ${button.title}`);button.onclick=e=>{e.preventDefault();e.stopPropagation();$$('.srp-subnav button.active').forEach(x=>x.classList.remove('active'));button.classList.add('active');navMenuPick={menu:label,at:Date.now()};item.action();closeMobileSidebar()};sub.append(button)
+       });
+-      parent.insertAdjacentElement('afterend',sub);
++      parent.insertAdjacentElement('afterend',sub);if(reopen.has(label))setMenuState(parent,true);
+       setNavRowHandler(parent,e=>{
+         e.preventDefault();e.stopImmediatePropagation();
+         if(mobileNavigation()){collapseOther(null);moduleDashboard(label);closeMobileSidebar();return}
+diff --git a/assets/tegh-professional-output-v5990.js b/assets/tegh-professional-output-v5990.js
+index 4971d41..3f87867 100644
+--- a/assets/tegh-professional-output-v5990.js
++++ b/assets/tegh-professional-output-v5990.js
+@@ -173,6 +173,9 @@
+   const duplicateReportControlSelector='[data-export],[data-csv],[data-print],[data-export-csv],[data-export-xls],[data-export-pdf],[data-gl-ledger-csv],[data-gl-ledger-print],[data-quick-pdf],[data-inventory-csv],[data-inventory-print],[data-forecast-csv],[data-fa-forecast-csv],[data-export-visible],[data-export-all]';
+   const deepFreeze=value=>{if(value&&typeof value==='object'&&!Object.isFrozen(value)){Object.freeze(value);Object.values(value).forEach(deepFreeze)}return value};
+   function outputDefinition(page,context={}){
++    // R221 L-25: "inventory" is the R214 stock workspace (items, counts, transfers), not the Product Activity report (page "report-inventory").
++    // Before, the report was attached under the count and transfer forms, and a stock keeper (no reports.view) saw "Complete report unavailable".
++    if(page?.dataset?.srpPage==='inventory')return '';
+     let route=reportRoutes[page?.dataset?.srpPage]||context.route||'';
+     if(route.startsWith('report-'))route=route.slice(7);
+     route=({'audit-trail':'audit-history','bank-reconciliation':'reconciliation-summary','ar-aging':'ar-ageing','ap-aging':'ap-ageing','aging-receivable':'ar-ageing','aging-payable':'ap-ageing','ledger-customer':'customer-ledger','ledger-vendor':'vendor-ledger','inventory-activity':'inventory','payroll-history':'payroll-runs','payroll-remittance':'payroll-remittances','gifi':'tax-mapping'})[route]||route;

@@ -215,5 +215,26 @@ await t('MR-18', 'Layout an accountant noticed: on Create Vendor the Payment & a
   const ok = ['v1440', 'v1920'].every(k => out[k].length && out[k].every(d => d <= 4)) && out.scopeSeen === 0 && !errs.length;
   return {ok, info: JSON.stringify({...out, errs})};
 });
+await t('MR-19', 'Stock keeper: the dashboard shows no refusal error (charts it may not read are left out); clicking Inventory in the sidebar keeps its submenu open (it was rebuilt and closed again on every screen update), and Stock Counts shows the count form without a "Complete report unavailable" box (the Product Activity report was attached to the stock workspace)', async () => {
+  const before = sql(`SELECT m.role FROM company_members m JOIN users u ON u.id=m.user_id WHERE u.email='editor@gate.test' AND m.company_id='${C}'`);
+  sql(`INSERT INTO company_members (company_id,user_id,role,status) SELECT '${C}',id,'stock_keeper','active' FROM users WHERE email='editor@gate.test' ON DUPLICATE KEY UPDATE role='stock_keeper',status='active'`);
+  const c2 = await b.newContext({viewport: {width: 1440, height: 900}, ignoreHTTPSErrors: true}); const q = await c2.newPage(); const e2 = []; const out = {};
+  try {
+    q.on('pageerror', e => e2.push(e.message.slice(0, 200))); await q.route(/clarity|cloudflare|googleapis|gstatic|bing|turnstile/, r => r.abort());
+    await q.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}); sql('DELETE FROM login_attempts');
+    await q.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, C);
+    await q.fill('#sr-login-form input[name=email]', 'editor@gate.test'); await q.fill('#sr-login-form input[name=password]', 'Gate!Member#2026pw'); await q.click('#sr-login-form button[type=submit]');
+    await q.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar'), null, {timeout: 60000}); await q.waitForTimeout(2500);
+    out.dashErr = await q.evaluate(() => /could not load|does not permit/i.test(document.querySelector('.stage')?.innerText || ''));
+    const inv = q.locator('aside.sidebar nav .srp-nav-parent[data-srp-label="Inventory"]');
+    const state = () => q.evaluate(() => { const l = document.querySelector('aside.sidebar nav .srp-nav-parent[data-srp-label="Inventory"]'); const s = l?.nextElementSibling; return !!s && l.getAttribute('aria-expanded') === 'true' && getComputedStyle(s).display !== 'none'; });
+    out.open = [];
+    for (let i = 0; i < 2; i++) { if (await inv.getAttribute('aria-expanded') !== 'true') await inv.click(); await q.waitForTimeout(1500); out.open.push(await state()); await q.evaluate(() => TeghPortal.invokeMenuAction('Dashboard', 'Dashboard')).catch(() => {}); await q.waitForTimeout(1500); }
+    if (await inv.getAttribute('aria-expanded') !== 'true') await inv.click(); await q.waitForTimeout(600);
+    await inv.locator('xpath=following-sibling::*[1]').locator('button').filter({hasText: 'Stock Counts'}).first().click({timeout: 5000}); await q.waitForTimeout(3500);
+    out.count = await q.evaluate(() => { const st = document.querySelector('.stage')?.innerText || ''; return {heading: /Stock count/i.test(st), unavailable: /Complete report unavailable/.test(st)}; });
+  } finally { await c2.close(); sql(`UPDATE company_members m JOIN users u ON u.id=m.user_id SET m.role='${before || 'viewer'}' WHERE u.email='editor@gate.test' AND m.company_id='${C}'`); }
+  return {ok: out.dashErr === false && out.open.length === 2 && out.open.every(Boolean) && out.count?.heading && !out.count.unavailable && !e2.length, info: JSON.stringify({...out, errs: e2})};
+});
 await b.close();
 save('monkey-regress.json');
