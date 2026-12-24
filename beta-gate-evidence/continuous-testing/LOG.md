@@ -555,3 +555,10 @@ Checks after the fixes: regressions 18/18, inventory menu 11/11.
 - Crawl: only the known by-design items (Match and Post empty without data, Bank General Ledger currency box width, Recurring list beside its form).
 - Forms tester: one "could not be used" in Fixed Assets (also in rounds 12, 13 and 15). The tester had chosen the "add a new account" option in an account list, which opens the New General Ledger account window, and never finished it. Not an app bug. The tester now skips "add new" options; a rerun of the same seed (16001, admin, 1366) gave 0 findings in 150 submits.
 - R221 package built from R220 plus the R221 work (token 5990-r221-scope); full gate started at 10:37 UTC on a fresh database.
+
+## R221 package (2026-12-24)
+
+- Package: Tegh-5_9_9-Build-5990-Schema-46-R221-Stock-Scope.zip, sha256 a420ffbdd2963af7344ddae63c47163f4ea6474c6f7ca03c4d6cc34dff7265e2 (downloads/).
+- Contents: F-05 (stock keepers get no company money figures), L-23..L-29.
+- Full gate r221 on the exact ZIP from a fresh database (10:36-11:51 UTC): all 507 manifest entries OK; only the 5 known pre-existing failures (DI-SCAN, DD-01, RT-04, BT-05, UI-01); no older check needed changing. Evidence: gate-r221/.
+- Test server only. Not checked on IONOS.
