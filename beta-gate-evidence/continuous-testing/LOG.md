@@ -594,3 +594,9 @@ The owner found faults that 18 rounds had not: a white flash after sign-in; Add 
 **Also checked:** payroll API suite 32/32 (with one test moved to July because August is now correctly refused as already paid); payroll screens for Germany (desktop) and India (phone) 5/5 each; suites in1, in5, r196 (alone), r214, r216, r216ui, r218nav, r186, r171, r203-ui, r192 pass; 75-r197 and 84-r214 stop early on older unrelated test assumptions (edition dropdown removed in R210; bill tax mode), as before.
 
 Test server only; not checked on IONOS.
+
+## R222 package (2026-12-25, 04:30 IST)
+
+- Full gate on the R222 zip (02:24–03:45 IST): 784 PASS, 7 INFO. Beyond the 5 known pre-existing failures (DI-SCAN, DD-01, RT-04, BT-05, UI-01) two failed: BM-01 and W13-03. Both looked for the old totals labels ("TOTAL", "closing Debit"); R222 names register totals like their columns ("Total (Base)", "Closing Debit"). The app is right; the two tests were updated (tools/24-beta.mjs, tools/e2e-w6.mjs) and pass on rerun: beta 18/18, end-to-end 53/53 on a fresh company (gate-r222/e2e-rerun.json).
+- Script stops in 75-r197, 84-r214 and 90-r203-api are the same as in the R221 gate (old test assumptions, not R222).
+- Package: downloads/Tegh-5_9_9-Build-5990-Schema-46-R222-Premium-Payroll.zip, sha256 5179952a4b3e283361e89a4a6da42e3a9a001875f5393922326c24790668f476, 508 manifest entries, 22 changed. Test server only; not deployed to IONOS.
