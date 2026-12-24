@@ -575,3 +575,22 @@ Checks after the fixes: regressions 18/18, inventory menu 11/11.
   - Regression MR-23 (ageing at 1440: no sideways scroll beyond 12 px, amount column inside the table box, no heading cut off). Old code: FAIL (scroll 1,585 px in 1,164, amount right edge 1,707 vs box 1,422). New code: PASS (1,173 in 1,164, amount ends at 1,295).
   - Also checked: regressions 23/23; suites r165, r166 (only known DD-01), r168, r183, r185 pass; 1920 and 390 screenshots in round-17/.
 - Test server only; not checked on IONOS.
+
+## Owner's report after round 18, and R222 (2026-12-25 IST)
+
+The owner found faults that 18 rounds had not: a white flash after sign-in; Add employee kept the saved employee on screen; Payroll Set-up did not show pay basis, frequency and rate; pay components had no category, no taxable flag, no percentages and no effective-dated history; pay run amounts could not be clearly overridden; Payroll and Inventory pages kept tab strips repeating the menu; a monthly run for 1-15 Dec was accepted; Inventory had no way to add a product; tabs looked like browser buttons. Round 18 was stopped so the fixes could be made (it had only just resumed after a container restart).
+
+**Why the tests missed them.** The tests checked that each screen opened, that figures were right and that forms accepted edge values. They did not use the screens as a sequence of tasks (add one, then add another), did not check business rules that refuse wrong input (period vs frequency), did not compare a page's tabs with the menu, did not look at the sign-in frames, and did not check wording against the company's country.
+
+**Fixes (R222).** See r222/R222-CHANGES.md. Payroll API rebuilt around pay basis, frequency, rate, categories, percentages, effective-dated versions (world_pay_history + audit trail), period/frequency rule, no overlapping runs, overrides in a draft run. Payroll screens: one page per menu item; Payroll Set-up = employees; Salary Structures = pay components; Pay Runs = grid with overrides. Sign-in cross-fade. Inventory without tabs, add product or service. One tab style; checkbox size.
+
+**New premium tests (every round from now):**
+- journeys/payroll-journey.mjs (20 checks) and journeys/create-again.mjs (customer, vendor, product);
+- coverage/premium.mjs in the crawler on every screen: tab strips repeating the menu, unstyled tabs/buttons, oversized checkboxes, another country's terms, placeholder card descriptions;
+- regressions MR-24..MR-32, each failing on R221 and passing on R222 (verified by swapping the R221 files back on the test server and restoring them).
+
+**Found by the premium checks and fixed:** GST/HST, PST, GIFI and ASPE wording on UK and India companies (dashboard brief and to-do, Reports list, Recurring, Expense Register columns and totals, Product Activity, Report Builder); placeholder card descriptions; Products and Services lost its New item button after the first save.
+
+**Also checked:** payroll API suite 32/32 (with one test moved to July because August is now correctly refused as already paid); payroll screens for Germany (desktop) and India (phone) 5/5 each; suites in1, in5, r196 (alone), r214, r216, r216ui, r218nav, r186, r171, r203-ui, r192 pass; 75-r197 and 84-r214 stop early on older unrelated test assumptions (edition dropdown removed in R210; bill tax mode), as before.
+
+Test server only; not checked on IONOS.

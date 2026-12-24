@@ -302,9 +302,10 @@ await t('MR-22', 'Payroll › Pay Runs: the New pay run form uses the page width
     await q.evaluate(() => TeghPortal.invokeMenuAction('Payroll', 'Pay Runs')); await q.waitForSelector('[data-wp-run-form] input[name=periodEnd]', {timeout: 20000}); await q.waitForTimeout(1200);
     out = await q.evaluate(() => { const f = document.querySelector('[data-wp-run-form]'), h = f.querySelector('h3').getBoundingClientRect();
       const box = n => { const i = f.querySelector(`[name=${n}]`), l = i.closest('label'); const r = l.getBoundingClientRect(); return {x: Math.round(r.x), y: Math.round(r.y), label: (l.childNodes[0]?.textContent || '').trim()}; };
-      return {headX: Math.round(h.x), from: box('periodStart'), to: box('periodEnd'), pay: box('payDate')}; });
+      return {headX: Math.round(h.x), freq: box('frequency'), from: box('periodStart'), to: box('periodEnd'), pay: box('payDate')}; });
   } finally { await c2.close(); }
-  const ok = out.from && Math.abs(out.from.x - out.headX) <= 4 && out.from.y === out.to.y && out.to.y === out.pay.y && out.to.x > out.from.x && /^pay period to/i.test(out.to.label) && !e2.length;
+  // R222: "How often" comes first (the period follows from it), then period from and to on the same row.
+  const ok = out.from && Math.abs(out.freq.x - out.headX) <= 4 && out.freq.y === out.from.y && out.from.y === out.to.y && out.to.x > out.from.x && /^pay period to/i.test(out.to.label) && /^pay period from/i.test(out.from.label) && !e2.length;
   return {ok, info: JSON.stringify({...out, company: PC, errs: e2})};
 });
 await t('MR-23', 'Receivables › Receivable Ageing at 1440×900 on a company with foreign-currency invoices: every column, including the outstanding amount, fits on the page without sideways scrolling, and the headings wrap rather than being cut off (the amount column started past the right edge)', async () => {
@@ -324,6 +325,114 @@ await t('MR-23', 'Receivables › Receivable Ageing at 1440×900 on a company wi
   } finally { await c2.close(); }
   const ok = out.amountRight !== null && out.scrollW <= out.clientW + 12 && out.amountRight <= out.boxRight && !out.cut.length && !e2.length;
   return {ok, info: JSON.stringify({...out, company: AC, errs: e2})};
+});
+// ---- R222: the faults a person reported after round 18 (each fails on R221 and passes after the fix) ----
+const PA = new S(); await PA.login('owner@gate.test', 'Gate!Owner#2026pw');
+const pco = await PA.call('companies', {method: 'POST', company: false, json: {name: 'MR Payroll ' + Date.now().toString(36), country: 'Canada', province: 'ON', businessType: 'corporation', taxRegistered: false, taxNumber: '', currency: 'CAD', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default'}});
+PA.cid = pco.b?.company?.id || pco.b?.id;
+const PP = (r, j) => PA.call('world-payroll/' + r, {method: 'POST', json: j});
+await t('MR-24', 'Sign-in: after Sign in the sign-in page stays visible under the opening cover while the cover fades in (it flashed to a white screen and then snapped to the workspace)', async () => {
+  const c2 = await b.newContext({viewport: {width: 1440, height: 900}, ignoreHTTPSErrors: true}); const q = await c2.newPage(); let out = {};
+  try {
+    await q.route(/clarity|cloudflare|googleapis|gstatic|bing|turnstile/, r => r.abort());
+    await q.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}); sql('DELETE FROM login_attempts');
+    await q.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, C);
+    await q.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await q.fill('#sr-login-form input[name=password]', 'Gate!Owner#2026pw');
+    await q.evaluate(() => { window.__frames = []; const tick = () => { const h = document.documentElement, g = document.querySelector('.sr-gate'), l = document.getElementById('sr-session-loader'); window.__frames.push({pending: h.classList.contains('sr-gate-session-pending'), gate: g ? getComputedStyle(g).display : '', loader: l ? getComputedStyle(l).display : '', op: l ? +getComputedStyle(l).opacity : 0}); if (window.__frames.length < 400) requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+    await q.click('#sr-login-form button[type=submit]'); await q.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar'), null, {timeout: 60000}); await q.waitForTimeout(800);
+    const f = await q.evaluate(() => window.__frames);
+    const pend = f.filter(x => x.pending && x.loader !== 'none');
+    out = {frames: f.length, pending: pend.length, gateHiddenWhileCoverFaint: pend.filter(x => x.gate === 'none' && x.op < 0.6).length, firstOp: pend[0]?.op, jumps: f.filter((x, i) => i && x.loader !== 'none' && f[i - 1].loader === 'none' && x.op > 0.9 && f[i - 1].gate !== 'none').length};
+  } finally { await c2.close(); }
+  return {ok: out.pending > 0 && out.gateHiddenWhileCoverFaint === 0 && out.firstOp < 0.5 && out.jumps === 0, info: JSON.stringify(out)};
+});
+await t('MR-25', 'Payroll: a monthly pay run for 1-15 Dec is refused (the period must match the frequency; it was created)', async () => {
+  await PP('employees', {employeeNumber: 'M-1', name: 'Mona Test', payBasis: 'salary', payFrequency: 'monthly', rateCents: 6000000, structure: []});
+  const r = await PP('runs', {periodStart: '2026-12-01', periodEnd: '2026-12-15', payDate: '2026-12-15', frequency: 'monthly'});
+  const ok2 = await PP('runs', {periodStart: '2026-11-01', periodEnd: '2026-11-30', payDate: '2026-11-30', frequency: 'monthly'});
+  return {ok: r.s === 422 && r.b?.code === 'world_payroll_period_frequency' && ok2.s === 201, info: JSON.stringify([r.s, r.b?.code, r.b?.error, ok2.s])};
+});
+await t('MR-26', 'Payroll: pay components have a category, an expense reimbursement is not taxable, and a component can be a percentage of another (all were ignored)', async () => {
+  const reg = (await PA.call('world-payroll/workspace')).b.payroll.components.find(c => c.category === 'regular');
+  const a = await PP('components', {kind: 'earning', category: 'allowance', name: 'Car allowance', method: 'percent', percent: 5, base: reg?.id});
+  const r = await PP('components', {kind: 'earning', category: 'reimbursement', name: 'Mileage', taxable: true, method: 'fixed', amountCents: 5000});
+  const ws = (await PA.call('world-payroll/workspace')).b.payroll; const car = ws.components.find(c => c.name === 'Car allowance'), mil = ws.components.find(c => c.name === 'Mileage');
+  return {ok: !!reg && a.s === 201 && car?.method === 'percent' && car?.percent === 5 && car?.base === reg.id && mil?.category === 'reimbursement' && mil?.taxable === false, info: JSON.stringify({reg: reg?.name, car, mil: mil && {category: mil.category, taxable: mil.taxable}})};
+});
+await t('MR-27', 'Payroll: a pay change has an effective date and keeps the earlier version in the history and the audit trail (it overwrote the record)', async () => {
+  const ws = (await PA.call('world-payroll/workspace')).b.payroll; const e = ws.employees.find(x => x.name === 'Mona Test');
+  const r = await PP('employees', {id: e.id, employeeNumber: e.employeeNumber, name: e.name, payBasis: 'salary', payFrequency: 'monthly', rateCents: 6600000, structure: e.structure, effectiveFrom: '2026-12-01', reason: 'Raise', requireEffectiveDate: true});
+  const e2 = (await PA.call('world-payroll/workspace')).b.payroll.employees.find(x => x.id === e.id);
+  const aud = sql(`SELECT COUNT(*) FROM audit_log WHERE company_id='${PA.cid}' AND action='payroll.employee.changed'`);
+  return {ok: r.s === 201 && e2?.history?.length === 2 && e2.history[0].effectiveFrom === '2026-12-01' && e2.history[1].data.rateCents === 6000000 && Number(aud) === 1, info: JSON.stringify({s: r.s, history: e2?.history?.map(h => [h.effectiveFrom, h.data?.rateCents]), aud})};
+});
+await t('MR-28', 'Payroll: in a draft pay run regular pay can be overridden and a percentage based on it follows (amounts could only be typed as fixed figures)', async () => {
+  const run = (await PA.call('world-payroll/workspace')).b.payroll.runs.find(r => r.periodStart === '2026-11-01');
+  const ws = (await PA.call('world-payroll/workspace')).b.payroll; const reg = ws.components.find(c => c.category === 'regular'), car = ws.components.find(c => c.name === 'Car allowance');
+  const e = run.employees[0]; const lines = e.lines.map(l => l.componentId === reg.id ? {...l, amountCents: 400000, overridden: true} : l);
+  if (!lines.some(l => l.componentId === car.id)) lines.push({componentId: car.id, amountCents: 0});
+  await PP('runs', {runId: run.id, employees: [{employeeId: e.employeeId, lines}]});
+  const r2 = (await PA.call('world-payroll/workspace')).b.payroll.runs.find(r => r.id === run.id); const l2 = r2.employees[0].lines;
+  const regL = l2.find(l => l.componentId === reg.id), carL = l2.find(l => l.componentId === car.id);
+  return {ok: regL?.amountCents === 400000 && regL?.overridden === true && carL?.amountCents === 20000, info: JSON.stringify({reg: regL, car: carL})};
+});
+await t('MR-29', 'Payroll Set-up: after Add employee saves, the form closes and Add employee opens a blank New employee form (it stayed on the saved employee with Save / New employee)', async () => {
+  const c2 = await b.newContext({viewport: {width: 1440, height: 900}, ignoreHTTPSErrors: true}); const q = await c2.newPage(); let out = {};
+  try {
+    await q.route(/clarity|cloudflare|googleapis|gstatic|bing|turnstile/, r => r.abort());
+    await q.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}); sql('DELETE FROM login_attempts');
+    await q.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, PA.cid);
+    await q.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await q.fill('#sr-login-form input[name=password]', 'Gate!Owner#2026pw'); await q.click('#sr-login-form button[type=submit]');
+    await q.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar'), null, {timeout: 60000}); await q.waitForTimeout(2000);
+    await q.evaluate(() => TeghPortal.invokeMenuAction('Payroll', 'Payroll Set-up')); await q.waitForTimeout(2500);
+    const addBtn = q.locator('[data-wp-add-employee], [data-wp-employee-form] button[type=submit]').first();
+    if (await q.locator('[data-wp-add-employee]').count()) await q.click('[data-wp-add-employee]'); await q.waitForTimeout(500);
+    const f = q.locator('[data-wp-employee-form]'); await f.locator('input[name=employeeNumber]').fill('M-9'); await f.locator('input[name=name]').fill('Nora New');
+    if (await f.locator('input[name=rate]').count()) await f.locator('input[name=rate]').fill('50000');
+    await f.locator('button[type=submit]').click(); await q.waitForTimeout(2000);
+    const afterSave = await q.evaluate(() => { const g = document.querySelector('[data-wp-employee-form]'); return g ? {open: true, name: g.querySelector('[name=name]')?.value, title: g.querySelector('h3')?.textContent} : {open: false}; });
+    if (await q.locator('[data-wp-add-employee]').count()) await q.click('[data-wp-add-employee]'); else await q.locator('[data-wp-new]').click().catch(() => {}); await q.waitForTimeout(500);
+    const again = await q.evaluate(() => { const g = document.querySelector('[data-wp-employee-form]'); return g ? {name: g.querySelector('[name=name]')?.value, title: g.querySelector('h3')?.textContent} : null; });
+    out = {afterSave, again}; void addBtn;
+  } finally { await c2.close(); }
+  return {ok: !out.afterSave.open && out.again && out.again.name === '' && /new employee/i.test(out.again.title), info: JSON.stringify(out)};
+});
+await t('MR-30', 'Payroll and Inventory pages have no tab strip repeating the sidebar menu, and Inventory › Stocked Items can add a product or service', async () => {
+  const out = {};
+  for (const [m, i] of [['Payroll', 'Pay Runs'], ['Payroll', 'Payroll Set-up'], ['Inventory', 'Stocked Items']]) {
+    await p.evaluate(([m, i]) => TeghPortal.invokeMenuAction(m, i), [m, i]); await p.waitForTimeout(2800);
+    out[i] = await p.evaluate(() => [...document.querySelectorAll('.stage [role=tablist]')].filter(t => t.getBoundingClientRect().width > 0).map(t => t.textContent.trim().slice(0, 60)));
+  }
+  out.addProduct = await p.locator('.stage [data-inv-new]').count();
+  return {ok: !out['Pay Runs'].length && !out['Payroll Set-up'].length && !out['Stocked Items'].length && out.addProduct === 1, info: JSON.stringify(out)};
+});
+await t('MR-31', 'A United Kingdom company shows no Canadian tax or reporting terms: the dashboard brief, Expense Register, Report Builder, Product Activity, Recurring and the Reports list (GST/HST, PST, GIFI and ASPE were shown)', async () => {
+  const {premiumReview} = await import('../coverage/premium.mjs');
+  const UK = sql(`SELECT c.id FROM companies c JOIN company_members m ON m.company_id=c.id JOIN users u ON u.id=m.user_id LEFT JOIN invoices i ON i.company_id=c.id WHERE u.email='owner@gate.test' AND c.country='United Kingdom' GROUP BY c.id ORDER BY COUNT(i.id) DESC, c.created_at DESC LIMIT 1`);
+  const c2 = await b.newContext({viewport: {width: 1440, height: 900}, ignoreHTTPSErrors: true}); const q = await c2.newPage(); const out = {};
+  try {
+    await q.route(/clarity|cloudflare|googleapis|gstatic|bing|turnstile/, r => r.abort());
+    await q.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}); sql('DELETE FROM login_attempts');
+    await q.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, UK);
+    await q.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await q.fill('#sr-login-form input[name=password]', 'Gate!Owner#2026pw'); await q.click('#sr-login-form button[type=submit]');
+    await q.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar'), null, {timeout: 60000}); await q.waitForTimeout(4000);
+    out.Dashboard = (await q.evaluate(premiumReview, {country: 'United Kingdom'})).issues.filter(i => i.kind === 'wrong country wording').map(i => i.detail.slice(0, 90));
+    for (const [m, i] of [['Reports', 'Expense Register'], ['Reports', 'Report Builder'], ['Inventory', 'Product Activity'], ['Advanced accounting', 'Recurring']]) {
+      await q.evaluate(([m, i]) => TeghPortal.invokeMenuAction(m, i), [m, i]); await q.waitForTimeout(4500);
+      out[i] = (await q.evaluate(premiumReview, {country: 'United Kingdom'})).issues.filter(x => x.kind === 'wrong country wording').map(x => x.detail.slice(0, 90));
+    }
+    out.reportsMenu = await q.evaluate(() => [...document.querySelectorAll('aside.sidebar button,aside.sidebar a')].map(b => b.textContent.trim()).filter(t => /GST\/HST|GIFI/.test(t)));
+  } finally { await c2.close(); }
+  return {ok: !!UK && Object.entries(out).every(([, v]) => !v.length), info: JSON.stringify({UK, ...out})};
+});
+await t('MR-32', 'Products and Services: after saving an item, New item is still on the page and opens a blank form (the button disappeared after the first save)', async () => {
+  await p.evaluate(() => TeghPortal.invokeMenuAction('Receivables', 'Products and Services')); await p.waitForTimeout(3000);
+  await p.locator('[data-r22-new-item]').first().click(); await p.waitForTimeout(500);
+  const f = p.locator('#srp-product-form'); await f.locator('[name=name]').fill('MR32 ' + Date.now().toString(36)); await f.locator('[name=unitPrice]').fill('7'); await f.locator('button[type=submit]').click(); await p.waitForTimeout(2500);
+  const vis = await p.locator('[data-r22-new-item]').first().isVisible().catch(() => false);
+  if (vis) { await p.locator('[data-r22-new-item]').first().click(); await p.waitForTimeout(500); }
+  const name = vis ? await f.locator('[name=name]').inputValue() : null;
+  return {ok: vis && name === '', info: JSON.stringify({vis, name})};
 });
 await b.close();
 save('monkey-regress.json');
