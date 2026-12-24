@@ -548,3 +548,10 @@ Checks after the fixes: regressions 18/18, inventory menu 11/11.
   - L-29 Company feed, stock keeper: the feed button could still appear (MR-20 failed 2 of 3 runs on the earlier fix) because it showed while its first request was on the way, and the page watcher un-hid it. The feed is now hidden from the start for a role without audit.view, and a server refusal also hides it. MR-20 now watches the button from login; 3/3 pass.
 - After the fixes: regressions 22/22; r186, in5, r192, r216ui, inventory menu, r203-ui and the feed suite (46-r171, all 29) pass.
 - Accountant's sample: AU company (June year end) trial balance ties (opening and closing AUD 6,817,269.45 each side, period nil for December); pay run screen fixed as above.
+
+## Round 16 (24 Dec, 07:38–10:20 UTC, R221 work incl. L-27..L-29)
+
+- All pass: regressions 22/22; monkey 6/6 with no findings; personas 53, 23, 19, 8, 11; books 10, stock 7, business 17, payroll 39, themes 23 (AC-02 passes with the corrected check), setups, India, payroll screens and accountant review with no findings.
+- Crawl: only the known by-design items (Match and Post empty without data, Bank General Ledger currency box width, Recurring list beside its form).
+- Forms tester: one "could not be used" in Fixed Assets (also in rounds 12, 13 and 15). The tester had chosen the "add a new account" option in an account list, which opens the New General Ledger account window, and never finished it. Not an app bug. The tester now skips "add new" options; a rerun of the same seed (16001, admin, 1366) gave 0 findings in 150 submits.
+- R221 package built from R220 plus the R221 work (token 5990-r221-scope); full gate started at 10:37 UTC on a fresh database.
