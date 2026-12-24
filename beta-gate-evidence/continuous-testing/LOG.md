@@ -562,3 +562,16 @@ Checks after the fixes: regressions 18/18, inventory menu 11/11.
 - Contents: F-05 (stock keepers get no company money figures), L-23..L-29.
 - Full gate r221 on the exact ZIP from a fresh database (10:36-11:51 UTC): all 507 manifest entries OK; only the 5 known pre-existing failures (DI-SCAN, DD-01, RT-04, BT-05, UI-01); no older check needed changing. Evidence: gate-r221/.
 - Test server only. Not checked on IONOS.
+
+## Round 17 (2026-12-24, 17:22-20:44 IST; interrupted by a container restart at ~17:32 IST, resumed 18:51 IST)
+
+- Random-user runs 6/6 (owner full/guided, editor, viewer, stock keeper, admin guided): 0 findings.
+- Regressions 22/22; personas 53, 23, 19, 8, 11; books 10, stock 7, business 17, payroll 39, themes 23 checks, no failures.
+- Setups (14), India (2), payroll screens (Germany, Australia), forms (45 submits): 0 findings.
+- Crawl: only the known by-design items (Match and Post empty without data, Bank General Ledger currency box width).
+- Accountant review: Singapore trial balance ties (SGD 6,452,480.21 each side); India pay runs read correctly (gross ₹25,600.00, net ₹20,862.50, employer ₹3,088.50; reversed run shown as Reversed).
+- **L-30 (real, layout).** Receivable Ageing at 1440×900 on a company with foreign-currency invoices: the table was 1,563 px in a 1,164 px space, so the outstanding amount column started past the right edge and an accountant had to scroll sideways to see any balance. Cause: every non-money heading was sized to fit on one line ("Transaction Currency", "Document / Reference" took 196 px each).
+  - Fix (assets/tegh-registers-r23.js, .css): headings wrap between words and are sized by their longest word, measured in the heading font, plus the heading chrome; a desktop table that would still scroll becomes compact (less heading padding, smaller drag handle) and text columns wrap down to their heading width before any amount leaves the page. Phone layout unchanged (scrolls sideways as before).
+  - Regression MR-23 (ageing at 1440: no sideways scroll beyond 12 px, amount column inside the table box, no heading cut off). Old code: FAIL (scroll 1,585 px in 1,164, amount right edge 1,707 vs box 1,422). New code: PASS (1,173 in 1,164, amount ends at 1,295).
+  - Also checked: regressions 23/23; suites r165, r166 (only known DD-01), r168, r183, r185 pass; 1920 and 390 screenshots in round-17/.
+- Test server only; not checked on IONOS.

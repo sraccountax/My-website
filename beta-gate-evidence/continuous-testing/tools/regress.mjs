@@ -307,5 +307,23 @@ await t('MR-22', 'Payroll › Pay Runs: the New pay run form uses the page width
   const ok = out.from && Math.abs(out.from.x - out.headX) <= 4 && out.from.y === out.to.y && out.to.y === out.pay.y && out.to.x > out.from.x && /^pay period to/i.test(out.to.label) && !e2.length;
   return {ok, info: JSON.stringify({...out, company: PC, errs: e2})};
 });
+await t('MR-23', 'Receivables › Receivable Ageing at 1440×900 on a company with foreign-currency invoices: every column, including the outstanding amount, fits on the page without sideways scrolling, and the headings wrap rather than being cut off (the amount column started past the right edge)', async () => {
+  const AC = sql(`SELECT c.id FROM companies c JOIN company_members m ON m.company_id=c.id JOIN users u ON u.id=m.user_id JOIN invoices i ON i.company_id=c.id WHERE u.email='owner@gate.test' AND i.currency<>c.currency GROUP BY c.id ORDER BY COUNT(*) DESC LIMIT 1`) || C;
+  const c2 = await b.newContext({viewport: {width: 1440, height: 900}, ignoreHTTPSErrors: true}); const q = await c2.newPage(); const e2 = []; let out = {};
+  try {
+    q.on('pageerror', e => e2.push(e.message.slice(0, 200))); await q.route(/clarity|cloudflare|googleapis|gstatic|bing|turnstile/, r => r.abort());
+    await q.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}); sql('DELETE FROM login_attempts');
+    await q.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, AC);
+    await q.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await q.fill('#sr-login-form input[name=password]', 'Gate!Owner#2026pw'); await q.click('#sr-login-form button[type=submit]');
+    await q.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar'), null, {timeout: 60000}); await q.waitForTimeout(2500);
+    await q.evaluate(() => TeghPortal.invokeMenuAction('Receivables', 'Receivable Ageing')); await q.waitForSelector('table.r23-table tbody tr', {timeout: 30000}); await q.waitForTimeout(2500);
+    out = await q.evaluate(() => { const t = document.querySelector('table.r23-table'), sc = t.closest('.r23-scroll'), box = sc.getBoundingClientRect();
+      const ths = [...t.querySelectorAll('thead th')]; const money = ths.filter(th => th.classList.contains('r23-num') && /outstanding|balance|amount/i.test(th.textContent)); const last = money[money.length - 1];
+      const cut = ths.map(th => th.querySelector('.r23-column-sort')).filter(Boolean).filter(s => s.scrollWidth > s.clientWidth + 1).map(s => s.textContent.trim());
+      return {scrollW: sc.scrollWidth, clientW: sc.clientWidth, amountRight: last ? Math.round(last.getBoundingClientRect().right) : null, boxRight: Math.round(box.right), cut}; });
+  } finally { await c2.close(); }
+  const ok = out.amountRight !== null && out.scrollW <= out.clientW + 12 && out.amountRight <= out.boxRight && !out.cut.length && !e2.length;
+  return {ok, info: JSON.stringify({...out, company: AC, errs: e2})};
+});
 await b.close();
 save('monkey-regress.json');
