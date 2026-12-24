@@ -1,3 +1,129 @@
+diff --git a/api/accounting.php b/api/accounting.php
+index 2ed8fbb..831a6fa 100644
+--- a/api/accounting.php
++++ b/api/accounting.php
+@@ -844,7 +844,7 @@ function handle_workspace(): never
+     try { db()->exec('SET SESSION max_statement_time = 30'); } catch (Throwable $ignored) {}
+     $user = require_user();
+     $company = require_company($user);
+-    json_response(workspace_data($user, $company));
++    json_response(tegh_r221_scope_workspace(workspace_data($user, $company), $company)); // R221 F-05
+ }
+ 
+ /** @return array<string,mixed> */
+diff --git a/api/bootstrap.php b/api/bootstrap.php
+index 7dfd28c..1a44e4a 100644
+--- a/api/bootstrap.php
++++ b/api/bootstrap.php
+@@ -1052,6 +1052,46 @@ function company_role_permissions(string $role): array
+     return $catalog[$role] ?? [];
+ }
+ 
++// R221 F-05: routes that return ledger, report, payment or bank figures are refused, before their handlers run, for a
++// role without report access (the stock keeper). Several of them checked only company.view. Roles that hold
++// reports.view (owner, admin, editor, viewer, support) are not affected.
++function tegh_r221_financial_route_guard(string $route): void
++{
++    $prefixes=['accounting-notes','advanced','operations/tax-report','payments','portal/aging','portal/financial-report','portal/trial-balance',
++        'portal/day-book','portal/gl-account-ledger','portal/audit-history','financial-analysis','insights','journals','reports','bank-accounts','bank-transactions','ledger'];
++    $hit=false;foreach($prefixes as $prefix)if($route===$prefix||str_starts_with($route,$prefix.'/')){$hit=true;break;}
++    if(!$hit)return;
++    $companyId=trim((string)($_SERVER['HTTP_X_COMPANY_ID']??$_GET['companyId']??''));
++    if($companyId==='')return;
++    $company=require_company(require_user());
++    if(!company_role_can((string)($company['role']??''),'reports.view'))fail('Your company role does not permit this action.',403,'permission_forbidden');
++}
++
++// R221 F-05: a role without report access (the stock keeper: quantities only) gets no financial figures from the
++// workspace or the home-screen summary. Lists the role may not view are emptied, totals are left out, and
++// financialScope tells the browser to leave the money cards off the screen. Roles with reports.view are unchanged.
++function tegh_r221_scope_workspace(array $data, array $company): array
++{
++    $role=(string)($company['role']??'');
++    if(company_role_can($role,'reports.view'))return $data;
++    $lists=['invoices'=>'invoices.view','bills'=>'bills.view','expenses'=>'bills.view','bankAccounts'=>'banking.view','bankTransactions'=>'banking.view',
++        'importBatches'=>'banking.view','reconciliations'=>'banking.view','ledgerLines'=>'journals.view','manualJournals'=>'journals.view',
++        'accounts'=>'journals.view','auditEvents'=>'audit.view','cashFlow'=>'reports.view'];
++    foreach($lists as $key=>$permission)if(array_key_exists($key,$data)&&!company_role_can($role,$permission))$data[$key]=[];
++    foreach(['customers'=>'customers.view','vendors'=>'vendors.view'] as $key=>$permission){
++        if(!isset($data[$key])||!is_array($data[$key])||company_role_can($role,$permission))continue;
++        $data[$key]=array_values(array_map(static fn($row)=>is_array($row)?['id'=>$row['id']??null,'name'=>$row['name']??'']:$row,$data[$key]));
++    }
++    // Same shape, no figures: the core screens read these objects, so numbers become 0 and lists become empty.
++    $blank=static function($value)use(&$blank){if(is_array($value)){if(array_is_list($value))return [];foreach($value as $k=>$v)$value[$k]=$blank($v);return $value;}return is_int($value)||is_float($value)?0:$value;};
++    foreach(['summary','receivableAging','payableAging','bankTransactionsMeta','openingBalanceStatus','workflowEvidence','performance'] as $key)if(isset($data[$key])&&is_array($data[$key]))$data[$key]=$blank($data[$key]);
++    if(array_key_exists('lastCompletedReconciliation',$data))$data['lastCompletedReconciliation']=null;
++    if(isset($data['productsServices'])&&is_array($data['productsServices'])&&!company_role_can($role,'invoices.view')&&!company_role_can($role,'bills.view'))
++        $data['productsServices']=array_values(array_map(static function($row){if(!is_array($row))return $row;foreach(['salesValueCents','purchaseValueCents','salesLineCount','purchaseLineCount','salesQuantityMilli','purchaseQuantityMilli'] as $k)unset($row[$k]);return $row;},$data['productsServices']));
++    $data['financialScope']='restricted';
++    return $data;
++}
++
+ function company_role_can(string $role,string $permission): bool
+ {
+     $permissions=company_role_permissions($role);
+diff --git a/api/index.php b/api/index.php
+index a30f0d0..1ebf678 100644
+--- a/api/index.php
++++ b/api/index.php
+@@ -169,6 +169,7 @@ try {
+     // The authenticated home screen has a deliberately small dependency and
+     // query surface. Dispatch it before loading unrelated accounting, Payroll,
+     // OCR, AI, export, and administration handlers.
++    tegh_r221_financial_route_guard($route); // R221 F-05: after the session and schema helpers are loaded
+     if ($route === 'workspace/summary') {
+         require_once __DIR__ . '/workspace_summary_v5610.php';
+         handle_tegh_workspace_summary();
+diff --git a/api/workspace_summary_v5610.php b/api/workspace_summary_v5610.php
+index 21e3813..923b9f8 100644
+--- a/api/workspace_summary_v5610.php
++++ b/api/workspace_summary_v5610.php
+@@ -154,5 +154,5 @@ function tegh_workspace_summary_data(array $company): array
+ function handle_tegh_workspace_summary(): never
+ {
+     require_method('GET');$user=require_user();$company=require_company($user);
+-    json_response(tegh_workspace_summary_data($company));
++    json_response(tegh_r221_scope_workspace(tegh_workspace_summary_data($company), $company)); // R221 F-05
+ }
+diff --git a/assets/tegh-activity-r22.css b/assets/tegh-activity-r22.css
+index 92023db..f25a2b0 100644
+--- a/assets/tegh-activity-r22.css
++++ b/assets/tegh-activity-r22.css
+@@ -919,3 +919,12 @@ html.tf-docked .tf-root.is-docked .tf-panel{height:calc(100vh - 84px)!important;
+ [role="dialog"][class*="scrim"]{max-width:none;max-height:none}
+ /* R220 L-22: "Payment & accounting" on Create Customer and Create Vendor sits in a narrow column; three fields across wrapped the account label so its box sat lower and Status was left alone on a row. Two across lines them up. */
+ @media (min-width:641px){html[data-tegh-shell] .srp-page fieldset.tegh-form-section:has(>label [name=paymentTerms]){grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:end!important}}
++/* R221 F-05: stock keeper dashboard (no money figures): the panels stack at full width and the Inventory card lists the stock screens. */
++html[data-tegh-shell] .r17-dashboard[data-dashboard-view="restricted"] .r22-workspace>.r221-stock-home{grid-column:1!important;grid-row:1!important;align-self:stretch}
++html[data-tegh-shell] .r17-dashboard[data-dashboard-view="restricted"] .r22-workspace>.srp-sites-action-panel{grid-column:2!important;grid-row:1!important;align-self:stretch;min-height:0!important}
++html[data-tegh-shell] .r17-dashboard[data-dashboard-view="restricted"] .r22-workspace{align-content:start}
++html[data-tegh-shell] .r17-dashboard[data-dashboard-view="restricted"] .r22-workspace>.r19-attention{grid-column:1/-1!important;grid-row:2!important;align-self:start;height:auto!important;min-height:0!important;flex:0 0 auto!important}
++@media (max-width:900px){html[data-tegh-shell] .r17-dashboard[data-dashboard-view="restricted"] .r22-workspace>*{grid-column:1/-1!important;grid-row:auto!important}}
++.r221-stock-home .r221-stock-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:12px}
++.r221-stock-home .r221-stock-list button{display:grid;gap:3px;align-content:start;text-align:left;padding:12px 14px;border:1px solid var(--tegh-border,#d9e3e5);border-radius:10px;background:var(--tegh-surface,#fff);color:inherit;cursor:pointer}
++.r221-stock-home .r221-stock-list button small{color:var(--tegh-muted,#62767e);font-weight:500}
+diff --git a/assets/tegh-feed-r171.js b/assets/tegh-feed-r171.js
+index 04a243e..62a48c8 100644
+--- a/assets/tegh-feed-r171.js
++++ b/assets/tegh-feed-r171.js
+@@ -142,7 +142,7 @@
+     if (phone && root.dataset.userOpened !== '1') root.dataset.open = '0';
+     const open = root.dataset.open === '1';
+     root.classList.toggle('is-phone', phone);
+-    root.hidden = !onHome();
++    root.hidden = !onHome() || (!!state.company && state.forbiddenCompany === state.company);
+     const docked = !root.hidden && open && !phone && fits();
+     root.classList.toggle('is-docked', docked);
+     root.classList.toggle('is-floating', !root.hidden && open && !phone && !docked);
+@@ -199,6 +199,8 @@
+         if (mode === 'reset' && !lastSeen() && state.latest) savePref({[lastSeenKey()]: state.latest});
+       }
+     } catch (error) {
++      // R221 F-05: a role that may not read the audit history (stock keeper) gets no feed at all, not a refusal message.
++      if (['permission_forbidden', 'role_forbidden'].includes(error?.code)) state.forbiddenCompany = state.company;
+       state.error = error?.message || 'The feed could not be loaded.';
+     } finally {
+       loading = false; render(); markSeen();
 diff --git a/assets/tegh-forecast-v5300.js b/assets/tegh-forecast-v5300.js
 index 27dd28e..799f401 100644
 --- a/assets/tegh-forecast-v5300.js
@@ -15,10 +141,29 @@ index 27dd28e..799f401 100644
  
    function forecastChart(forecast) {
 diff --git a/assets/tegh-portal-v5990.js b/assets/tegh-portal-v5990.js
-index 3b3235a..61e1828 100644
+index 3b3235a..9add652 100644
 --- a/assets/tegh-portal-v5990.js
 +++ b/assets/tegh-portal-v5990.js
-@@ -4311,8 +4311,8 @@ const TeghPortal = (() => {
+@@ -2482,6 +2482,18 @@ const TeghPortal = (() => {
+     $('[data-r19-bills]',body).onclick=()=>openBills();
+     $('[data-r19-close]',body).onclick=()=>openMonthEndClose();
+     const forecastWeeks=Number(teghPreferences().dashboardForecastWeeks||4);$('[data-sites-forecast]',body).onclick=()=>openFlexibleCashForecast({weeks:forecastWeeks});
++    // R221 F-05: a role without report access (stock keeper) gets no money figures from the server; the dashboard shows
++    // stock work instead of bank, receivable, payable, profit and tax cards, charts and the month-end checklist.
++    if(w.financialScope==='restricted'){
++      body.dataset.dashboardView='restricted';
++      ['.srp-sites-stat-grid','.r17-dashboard-charts','[data-dashboard-slot="widgets"]','[data-r19-close]','[data-dashboard-brief]','.r17-dashboard-brief'].forEach(sel=>$$(sel,body).forEach(node=>node.remove()));
++      $('.srp-page-head p',page).textContent=`Stock work for ${w.organization?.name||'your company'}.`;
++      const allowed=(menus.Inventory||[]).map(([name])=>name).filter(name=>menuItemAllowed('Inventory',name,companyAccess(authCache))).slice(0,6);
++      if(allowed.length){const card=document.createElement('section');card.className='srp-sites-panel r221-stock-home';card.dataset.r221StockHome='';
++        card.innerHTML=`<header><div><h2>Inventory</h2><small>Your role works with stock quantities. Money figures are not shown.</small></div></header><div class="r221-stock-list" role="list">${allowed.map(name=>`<button type="button" role="listitem" data-r221-stock="${esc(name)}"><b>${esc(menuItemDisplayName(name,'Inventory'))}</b><small>${esc(moduleItemDescription(name))}</small></button>`).join('')}</div>`;
++        body.prepend(card);$$('[data-r221-stock]',card).forEach(button=>button.onclick=()=>invokeMenuAction('Inventory',button.dataset.r221Stock))}
++      return;
++    }
+     if(isConsolidated()){
+       $('[data-dashboard-cash-chart]',body).textContent='Select one company to view its forecast.';
+       $('[data-dashboard-profit-chart]',body).textContent='Select one company to view its financial insights.';
+@@ -4311,8 +4323,8 @@ const TeghPortal = (() => {
    // R220 W-07: GIFI and CRA remittance records are Canadian (CRA T2 / source deductions). Outside Canada they are hidden,
    // and the standard GIFI codes are not written to the accounts of a company in another country.
    function canadaCompany(){const c=companyAccess(authCache);return !c||countryIsCanada(c.country||'Canada')}
@@ -29,7 +174,7 @@ index 3b3235a..61e1828 100644
    // R192: the Actions menu is fixed to the screen beside its button. When the table or page scrolls (on a phone the
    // Match and Post table scrolls sideways inside its frame) the menu follows the button, and closes only once the
    // button is out of view. Returns false when the button cannot be seen.
-@@ -4767,7 +4767,10 @@ const TeghPortal = (() => {
+@@ -4767,7 +4779,10 @@ const TeghPortal = (() => {
      const navSignature=JSON.stringify([mode,indiaEdition()?'IN':'CA',companyId()||'',String(accessSnapshot.role||''),...(Array.isArray(accessSnapshot.permissions)?[...accessSnapshot.permissions].sort():[])]);
      const renderedParents=[...nav.querySelectorAll(':scope > button.srp-nav-parent[data-srp-nav="1"]')];
      const renderedLabels=new Set(renderedParents.map(button=>button.dataset.srpLabel).filter(Boolean));
@@ -41,7 +186,7 @@ index 3b3235a..61e1828 100644
      if(navigationAlreadyCurrent){installAgentCenterUtility();installSettingsUtility();installSideUtilityControls();installSidebarSearch();installSidebarNavigator(nav);decorateKeyboardShortcuts(nav);fixLabelsAndVisibility(nav);return}
      nav.dataset.srpRenderSignature=navSignature;
      const aliases={'Inventory':['inventory','stock'],'Advanced accounting':['advanced accounting','advanced'],'My account':['settings','my account'],'Dashboard':['overview','dashboard','home','book pulse']};
-@@ -4779,7 +4782,8 @@ const TeghPortal = (() => {
+@@ -4779,7 +4794,8 @@ const TeghPortal = (() => {
        if(!parent){parent=document.createElement('button');parent.type='button';parent.append(Object.assign(document.createElement('span'),{className:'nav-code'}));nav.append(parent);byLabel.set(label,parent)}
        navLabel(parent,label);parent.dataset.srpNav='1';parent.classList.add('srp-nav-parent');parent.hidden=false;const accesskey=topNavigationAccessKeys.get(label);if(accesskey)parent.setAttribute('accesskey',accesskey);return parent;
      };
@@ -51,7 +196,7 @@ index 3b3235a..61e1828 100644
      nav.querySelectorAll(':scope > .srp-subnav').forEach(node=>node.remove());
      existing.forEach(button=>{const label=navigationLabelFromButton(button)||button.dataset.srpLabel;button.hidden=!!label&&!order.includes(label)});
  
-@@ -4790,7 +4794,7 @@ const TeghPortal = (() => {
+@@ -4790,7 +4806,7 @@ const TeghPortal = (() => {
          if(item.heading){const h=document.createElement('small');h.className='srp-subnav-heading';h.textContent=item.heading;sub.append(h);return}
          const button=document.createElement('button');button.type='button';button.textContent=item.label;button.dataset.srpMenu=label;button.dataset.srpActionId=item.actionId||'';button.dataset.srpNavItem='1';if(item.group)button.dataset.srpGroup=item.group;button.title=item.description||moduleItemDescription(item.sourceName||item.label);button.setAttribute('aria-label',`${item.label} — ${button.title}`);button.onclick=e=>{e.preventDefault();e.stopPropagation();$$('.srp-subnav button.active').forEach(x=>x.classList.remove('active'));button.classList.add('active');navMenuPick={menu:label,at:Date.now()};item.action();closeMobileSidebar()};sub.append(button)
        });

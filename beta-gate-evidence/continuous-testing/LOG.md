@@ -515,3 +515,23 @@ Checks after the fixes: regressions 18/18, inventory menu 11/11.
   - MR-19 covers all three: fails on the R220 code (submenu click timeout), passes on the fix. Regressions 19/19; r214 5/5, r216ui 8/8, inventory menu 11/11 after the fix. Forms tester as stock keeper: 0 findings (was 20).
 - Noise or by design: Bank General Ledger currency box width, Match and Post empty, Recurring list beside its create form.
 - Question for the owner: a stock keeper's dashboard shows bank, receivable, payable, profit and GST/HST totals (the workspace summary is readable by every member). Not changed; it is an access decision.
+
+## F-05 Stock keeper and company money figures (24 Dec, owner decision: hide them)
+
+- Found while answering the owner's question. A stock keeper (permissions company.view and inventory.keep) could read:
+  - every invoice, bill, expense, account, bank account and audit line in the workspace;
+  - bank balance, receivable, payable, profit and tax totals, and cash flow in the home summary;
+  - over the API, the trial balance, financial statements, receivable ageing, tax report, payments, journal lines, cash flow and accounting notes, because those routes checked only company.view.
+- Fixed on the server (R221 work):
+  - workspace and workspace/summary: for a role without reports.view, the lists the role may not view are emptied, totals keep their shape with every figure set to 0, customers and vendors are reduced to name, and financialScope = "restricted";
+  - a guard in the router refuses the ledger, report, payment, bank and journal routes (403) for a role without reports.view, before their handlers run;
+  - roles with reports.view (owner, admin, editor, viewer, support) are unchanged.
+- In the browser: the stock keeper's dashboard shows an Inventory card (their stock screens) with Shortcuts and To Do, without money cards, charts or the month-end checklist. The company feed (audit history, which the server already refused) is hidden.
+- Left visible: tax code rates, the alert threshold in the assistant policy, and product catalogue prices. These are settings, not company totals.
+- Checked:
+  - API sweep of all 348 app routes as a stock keeper on the limits company: no company figures left;
+  - MR-20 fails on the R220 code (every route 200) and passes on the fix; regressions 20/20;
+  - r214 5/5, r216 19/19, r216ui 8/8, inventory menu 11/11, 33-sec and 32-r163-sec pass;
+  - forms tester as stock keeper: 0 findings;
+  - 06-sec XS-01 gives 409 only because that suite's customer already exists from the earlier run (expects a fresh database). It will be confirmed in the next full gate.
+- A first version of the router guard ran before the session helpers were loaded and returned 500 on the guarded routes for every role. It was caught by the regressions and moved before any commit.

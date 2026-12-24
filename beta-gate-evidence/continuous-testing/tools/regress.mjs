@@ -1,6 +1,6 @@
 // Reproductions of bugs found by the random-user tester, kept so each fix stays fixed.
 import {chromium} from '/opt/node22/lib/node_modules/playwright/index.mjs';
-import {sql, rec, save} from '../lib.mjs';
+import {sql, rec, save, S} from '../lib.mjs';
 const A = 'MONKEY-REG';
 const t = async (id, title, fn) => { try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', r.info); } catch (e) { rec(id, A, title, 'FAIL', String(e.message || e).slice(0, 500)); } };
 const C = sql(`SELECT id FROM companies WHERE name LIKE 'Monkey %' ORDER BY created_at DESC LIMIT 1`);
@@ -235,6 +235,37 @@ await t('MR-19', 'Stock keeper: the dashboard shows no refusal error (charts it 
     out.count = await q.evaluate(() => { const st = document.querySelector('.stage')?.innerText || ''; return {heading: /Stock count/i.test(st), unavailable: /Complete report unavailable/.test(st)}; });
   } finally { await c2.close(); sql(`UPDATE company_members m JOIN users u ON u.id=m.user_id SET m.role='${before || 'viewer'}' WHERE u.email='editor@gate.test' AND m.company_id='${C}'`); }
   return {ok: out.dashErr === false && out.open.length === 2 && out.open.every(Boolean) && out.count?.heading && !out.count.unavailable && !e2.length, info: JSON.stringify({...out, errs: e2})};
+});
+await t('MR-20', 'Stock keeper sees no company money figures: the workspace and home summary carry no totals, bank lines, invoices, bills or journal lines; trial balance, financial statements, ageing, tax report, payments, journals and accounting notes are refused (the owner still gets them); the dashboard has no money cards and no company feed', async () => {
+  const before = sql(`SELECT m.role FROM company_members m JOIN users u ON u.id=m.user_id WHERE u.email='editor@gate.test' AND m.company_id='${C}'`);
+  sql(`INSERT INTO company_members (company_id,user_id,role,status) SELECT '${C}',id,'stock_keeper','active' FROM users WHERE email='editor@gate.test' ON DUPLICATE KEY UPDATE role='stock_keeper',status='active'`);
+  const out = {refused: {}, ownerOk: {}};
+  const c2 = await b.newContext({viewport: {width: 1440, height: 900}, ignoreHTTPSErrors: true}); const q = await c2.newPage(); const e2 = [];
+  try {
+    sql('DELETE FROM login_attempts');
+    const k = new S(); await k.login('editor@gate.test', 'Gate!Member#2026pw'); k.cid = C;
+    const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw'); o.cid = C;
+    const w = (await k.call('workspace')).b || {}, ws = (await k.call('workspace/summary')).b || {};
+    const figures = (x, acc = []) => { if (Array.isArray(x)) x.forEach(v => figures(v, acc)); else if (x && typeof x === 'object') Object.entries(x).forEach(([key, v]) => { if (/cents/i.test(key) && key !== 'unitPriceCents' && typeof v === 'number' && v !== 0) acc.push(key); else figures(v, acc); }); return acc; };
+    out.scope = [w.financialScope, ws.financialScope];
+    out.figures = [...figures(w), ...figures(ws)].slice(0, 6);
+    out.lists = ['invoices', 'bills', 'expenses', 'bankAccounts', 'bankTransactions', 'ledgerLines', 'manualJournals', 'accounts'].filter(key => (w[key] || []).length);
+    for (const r of ['portal/trial-balance', 'portal/financial-report', 'portal/aging', 'operations/tax-report', 'payments', 'advanced', 'accounting-notes']) {
+      out.refused[r] = (await k.call(r)).s; out.ownerOk[r] = (await o.call(r)).s;
+    }
+    q.on('pageerror', e => e2.push(e.message.slice(0, 200))); await q.route(/clarity|cloudflare|googleapis|gstatic|bing|turnstile/, r => r.abort());
+    await q.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}); sql('DELETE FROM login_attempts');
+    await q.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, C);
+    await q.fill('#sr-login-form input[name=email]', 'editor@gate.test'); await q.fill('#sr-login-form input[name=password]', 'Gate!Member#2026pw'); await q.click('#sr-login-form button[type=submit]');
+    await q.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar'), null, {timeout: 60000}); await q.waitForTimeout(5000);
+    out.ui = await q.evaluate(() => ({cards: document.querySelectorAll('.stage [data-dashboard-kpi]').length, stock: !!document.querySelector('.stage [data-r221-stock-home]'),
+      feed: [...document.querySelectorAll('button')].some(x => /Company feed/i.test(x.getAttribute('aria-label') || x.textContent || '') && x.getClientRects().length),
+      money: /Money in the bank|Profit this year|Customers owe you/.test(document.querySelector('.stage')?.innerText || '')}));
+  } finally { await c2.close(); sql(`UPDATE company_members m JOIN users u ON u.id=m.user_id SET m.role='${before || 'viewer'}' WHERE u.email='editor@gate.test' AND m.company_id='${C}'`); }
+  const ok = out.scope.every(x => x === 'restricted') && !out.figures.length && !out.lists.length
+    && Object.values(out.refused).every(x => x === 403) && Object.values(out.ownerOk).every(x => x === 200)
+    && out.ui.cards === 0 && out.ui.stock && !out.ui.feed && !out.ui.money && !e2.length;
+  return {ok, info: JSON.stringify({...out, errs: e2})};
 });
 await b.close();
 save('monkey-regress.json');
