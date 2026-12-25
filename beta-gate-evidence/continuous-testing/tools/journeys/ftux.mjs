@@ -80,6 +80,35 @@ try {
     const info = await p.evaluate(() => { const st = document.querySelector('.stage'); const v = e => e.getBoundingClientRect().width > 0; return {title: [...st.querySelectorAll('h1,h2')].filter(v).map(h => h.innerText.trim()).slice(0, 3), actions: [...st.querySelectorAll('button,a[href]')].filter(v).map(b => b.innerText.trim().replace(/\s+/g, ' ')).filter(Boolean).slice(0, 20), text: st.innerText.replace(/\s+/g, ' ').slice(0, 400)}; });
     return {ok: !busy, info: `${busy ? 'STILL LOADING after 30 s; ' : `loaded in ${Math.round((Date.now() - t0) / 100) / 10}s; `}${JSON.stringify(info).slice(0, 900)}`};
   });
+  // 7. The six onboarding steps, the way a new owner would do them
+  const stepCard = () => p.evaluate(() => { const st = document.querySelector('.stage'); const v = e => e.getBoundingClientRect().width > 0; return {step: (st.innerText.match(/STEP \d OF \d/i) || [''])[0], heading: [...st.querySelectorAll('h2,h3')].filter(v).map(h => h.innerText.trim()).slice(0, 6), links: [...st.querySelectorAll('button,a')].filter(v).map(b => b.innerText.trim().replace(/\s+/g, ' ')).filter(t => t && t.length < 50).slice(0, 25)}; });
+  await step('07-chart', 'Onboarding step 2: use Tegh\'s standard chart and mark the step complete', async () => {
+    const before = await stepCard();
+    const tpl = p.locator('button,a').filter({hasText: /Apply the template/i}).filter({visible: true}).first(); await click(tpl); await p.waitForTimeout(2500);
+    const conf = p.locator('dialog[open] button, [role=dialog] button').filter({hasText: /^(Apply|Continue|Confirm|Yes|Use)/}).filter({visible: true}).first(); if (await conf.count()) { await click(conf); await p.waitForTimeout(2500); }
+    const mid = await stepCard();
+    const mark = p.locator('button').filter({hasText: /Mark Step 2 Complete/i}).filter({visible: true}).first(); if (await mark.count()) { await click(mark); await p.waitForTimeout(2000); }
+    const cid = sql(`SELECT c.id FROM companies c JOIN company_members m ON m.company_id=c.id JOIN users u ON u.id=m.user_id WHERE u.email='${EMAIL}' LIMIT 1`);
+    const n = sql(`SELECT COUNT(*) FROM accounts WHERE company_id='${cid}'`), st = sql(`SELECT JSON_UNQUOTE(JSON_EXTRACT(steps_json,'$.chart.status')) FROM company_onboarding WHERE company_id='${cid}'`);
+    return {ok: Number(n) > 30 && st === 'complete', info: `accounts ${n}; chart step ${st}; after template: ${JSON.stringify(mid.heading)}; now: ${JSON.stringify((await stepCard()).heading)}`};
+  });
+  for (const [k, label] of [[3, 'Sales tax codes'], [4, 'Bank and card accounts'], [5, 'Bring in your data'], [6, 'Team and invoices']]) {
+    await step(`0${k + 5}-step${k}`, `Onboarding step ${k} (${label}): what it offers, then mark it complete`, async () => {
+      const card = await stepCard();
+      if (k === 3) { const add = p.locator('button,a').filter({hasText: /Add the starter codes/i}).filter({visible: true}).first(); if (await add.count()) { await click(add); await p.waitForTimeout(2500); const conf = p.locator('dialog[open] button, [role=dialog] button').filter({hasText: /^(Add|Apply|Continue|Confirm|Yes)/}).filter({visible: true}).first(); if (await conf.count()) { await click(conf); await p.waitForTimeout(2500); } } }
+      const mark = p.locator('button').filter({hasText: new RegExp(`Mark Step ${k} Complete`, 'i')}).filter({visible: true}).first();
+      if (!await mark.count()) return {ok: false, info: `no "Mark Step ${k} Complete" on ${JSON.stringify(card)}`};
+      await click(mark); await p.waitForTimeout(2200);
+      const msg = await p.evaluate(() => [...document.querySelectorAll('.srp-toast,[role=alert],[role=status],.srp-alert')].filter(e => e.getBoundingClientRect().width > 0).map(e => e.innerText.trim()).filter(Boolean).slice(0, 2).join(' | '));
+      const cid = sql(`SELECT c.id FROM companies c JOIN company_members m ON m.company_id=c.id JOIN users u ON u.id=m.user_id WHERE u.email='${EMAIL}' LIMIT 1`);
+      const key = ['', '', '', 'tax', 'banks', 'imports', 'team'][k]; const st = sql(`SELECT JSON_UNQUOTE(JSON_EXTRACT(steps_json,'$.${key}.status')) FROM company_onboarding WHERE company_id='${cid}'`);
+      return {ok: st === 'complete', info: `offers ${JSON.stringify(card.links.filter(t => !/Mark Step|Back|Next Step|Private beta|⌄/.test(t)).slice(0, 8))}; step ${st}${msg ? '; said: ' + msg.slice(0, 200) : ''}`};
+    });
+  }
+  await step('12-mode', 'After set-up, the owner who chose Guided is in Guided mode (as the set-up screen promised)', async () => {
+    const m = await p.evaluate(() => ({mode: document.documentElement.dataset.bookkeepingMode || '', nav: [...document.querySelectorAll('aside.sidebar nav .srp-nav-parent, aside.sidebar nav > button, aside.sidebar nav a')].map(x => (x.dataset.srpLabel || x.innerText || '').trim()).filter(Boolean).slice(0, 12)}));
+    return {ok: m.mode === 'guided', info: `mode ${m.mode || '(none)'}; sidebar: ${m.nav.join(', ')}`};
+  });
 } finally {
   fs.writeFileSync(process.env.FTUX_OUT || '/srv/gate/ev/journey-ftux.json', JSON.stringify({email: EMAIL, steps, inviteRequests: posts}, null, 1)); if (process.env.FTUX_DEBUG) console.log(posts.join('\n')); save('journey-ftux-checks.json'); await b.close();
 }

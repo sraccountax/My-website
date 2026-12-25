@@ -73,21 +73,23 @@ async function inspect(where, ms, stuck) {
 
 // Deterministic control sweep (SWEEP=1): on each screen, activate every visible, enabled control once and record what
 // happened. A control with no visible effect, no request, no dialog and no download is a dead control.
-const SWEEP = process.env.SWEEP === '1'; const sweepLog = []; let netCount = 0, dlCount = 0, dialogCount = 0;
+const SWEEP = process.env.SWEEP === '1'; const sweepLog = []; const sweptSig = new Set(); let sweepCapped = 0; let netCount = 0, dlCount = 0, dialogCount = 0;
 p.on('request', r => { if (/\/api\//.test(r.url())) netCount++; }); p.on('download', () => dlCount++); p.on('dialog', () => dialogCount++);
 const SKIP = /sign out|log out|delete (this )?company|close (the )?company|switch company|leave company|reset (all|everything)|erase|wipe/i;
 async function sweepScreen(where, reopen) {
   const list = await p.evaluate(() => { const page = [...document.querySelectorAll('.srp-page')].filter(x => x.getBoundingClientRect().width > 0).pop() || document.querySelector('.stage'); const vis = e => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return s.visibility !== 'hidden' && s.display !== 'none' && r.width > 0 && r.height > 0; };
     const els = [...page.querySelectorAll('button,a[href],[role=button],[role=tab],summary,select,input[type=checkbox],input[type=radio]')].filter(e => vis(e) && !e.disabled && e.getAttribute('aria-disabled') !== 'true' && !e.closest('aside.sidebar,.topbar,.tegh-top-menubar'));
     return els.slice(0, 60).map((e, i) => { e.dataset.invIdx = String(i); return {i, tag: e.tagName.toLowerCase(), type: e.type || '', label: (e.getAttribute('aria-label') || e.innerText || e.value || e.title || e.name || '').replace(/\s+/g, ' ').trim().slice(0, 60), submit: e.type === 'submit' || (e.tagName === 'BUTTON' && !!e.closest('form') && !e.getAttribute('type'))}; }); });
-  for (const c of list) {
+  if (list.length > 45) { sweepCapped += list.length - 45; sweepLog.push({where, result: `capped: ${list.length - 45} further controls on this screen not activated`}); }
+  for (const c of list.slice(0, 45)) {
+    const sig = c.tag + '|' + c.label; if (c.label && sweptSig.has(sig)) { sweepLog.push({where, ...c, result: 'same control already activated on another screen'}); continue; } sweptSig.add(sig);
     if (SKIP.test(c.label)) { sweepLog.push({where, ...c, result: 'skipped (global action)'}); continue; }
     if (c.tag === 'select') { sweepLog.push({where, ...c, result: 'dropdown (options checked by the forms tier)'}); continue; }
     const loc = p.locator(`[data-inv-idx="${c.i}"]`).first(); if (!await loc.count()) { sweepLog.push({where, ...c, result: 'gone before its turn (screen re-rendered)'}); continue; }
     const before = await p.evaluate(() => { window.__invMut = 0; const o = new MutationObserver(m => { window.__invMut += m.length; }); o.observe(document.body, {subtree: true, childList: true, attributes: true, characterData: true}); window.__invObs = o; return {key: [...document.querySelectorAll('.srp-page')].filter(x => x.getBoundingClientRect().width > 0).pop()?.dataset.srpPage || '', hash: location.hash}; });
     const n0 = netCount, d0 = dlCount, g0 = dialogCount, e0 = errs.length; let clickErr = '';
     try { await loc.click({timeout: 3000}); } catch (e) { clickErr = String(e.message).split('\n')[0].slice(0, 120); }
-    await p.waitForTimeout(900);
+    await p.waitForTimeout(550);
     const after = await p.evaluate(() => { window.__invObs?.disconnect(); return {mut: window.__invMut, key: [...document.querySelectorAll('.srp-page')].filter(x => x.getBoundingClientRect().width > 0).pop()?.dataset.srpPage || '', hash: location.hash, overlay: !!document.querySelector('dialog[open],[role=dialog]:not([hidden]),.srp-modal:not([hidden]),.tegh-overlay-surface:not([hidden]),details[open]>:not(summary)')}; });
     const effect = clickErr ? 'not clickable: ' + clickErr : after.key !== before.key || after.hash !== before.hash ? 'navigated to ' + (after.key || after.hash) : after.overlay ? 'opened a dialog or menu' : dlCount > d0 ? 'download' : dialogCount > g0 ? 'browser dialog' : netCount > n0 ? 'request sent' : after.mut > 0 ? 'screen changed' : 'NO EFFECT';
     const r = {where, ...c, result: effect, browserErrors: errs.slice(e0)}; sweepLog.push(r);

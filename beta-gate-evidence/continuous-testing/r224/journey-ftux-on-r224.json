@@ -1,5 +1,5 @@
 {
- "email": "ftux-my2oo2su@gate.test",
+ "email": "ftux-my2pesfc@gate.test",
  "steps": [
   {
    "id": "01-invite",
@@ -7,7 +7,7 @@
    "contrast": [],
    "ok": true,
    "clicks": 0,
-   "seconds": 1.4,
+   "seconds": 1.1,
    "info": "code received",
    "seen": {
     "heading": [],
@@ -23,7 +23,7 @@
    "contrast": [],
    "ok": true,
    "clicks": 4,
-   "seconds": 4.1,
+   "seconds": 6,
    "info": "signed in; first-company set-up shown",
    "seen": {
     "heading": [
@@ -78,9 +78,9 @@
    "id": "05-owner-questions",
    "title": "Answer the first-company questions (name, type, province, start date, sales tax) and create the company",
    "contrast": [],
-   "ok": true,
+   "ok": false,
    "clicks": 2,
-   "seconds": 5.4,
+   "seconds": 6.1,
    "info": "fields: name*, legalName, businessType, province, booksStartDate*, fiscalYearEndDate*, timezone, taxRegistered, employees; company created",
    "seen": {
     "heading": [
@@ -90,7 +90,9 @@
     ],
     "toasts": []
    },
-   "browserErrors": [],
+   "browserErrors": [
+    "Transition was aborted because of invalid state. ViewTransition opt-in disabled"
+   ],
    "serverErrors": [],
    "shot": "/srv/gate/ev/shots/ftux/05-05-owner-questions.png"
   },
@@ -100,8 +102,8 @@
    "contrast": [],
    "ok": true,
    "clicks": 0,
-   "seconds": 0.7,
-   "info": "loaded in 0s; {\"title\":[\"Set Up Your Company\",\"Let’s set up your books\",\"Chart of Accounts\"],\"actions\":[\"MF Maple Fresh Bakery Ltd my2oo2su ⌄\",\"Private beta · sample data only\",\"Your company Complete\",\"2 Chart of accounts To do\",\"3 Sales tax codes To do\",\"4 Bank and card accounts To do\",\"5 Bring in your data To do\",\"6 Team and invoices To do\",\"Import your chart A CSV or Excel file from your previous system. You can bring opening balances with it. Open the importer →\",\"Use Tegh’s standard chart About 44 accounts for a Canadian business: bank, receivables, payables, GST/HST, equity, income and expenses. Edit them any time. Apply the template →\",\"Create accounts yourself Add each account with its code, type and GIFI line on the Chart of Accounts screen. Open Chart of Accounts →\",\"Mark Step 2 Complete\",\"Back\",\"Next Step →\"],\"text\":\"MF Maple Fresh Bakery Ltd my2oo2su ⌄ Private beta · sample data only Creat",
+   "seconds": 0.8,
+   "info": "loaded in 0s; {\"title\":[\"Set Up Your Company\",\"Let’s set up your books\",\"Chart of Accounts\"],\"actions\":[\"MF Maple Fresh Bakery Ltd my2pesfc ⌄\",\"Private beta · sample data only\",\"Your company Complete\",\"2 Chart of accounts To do\",\"3 Sales tax codes To do\",\"4 Bank and card accounts To do\",\"5 Bring in your data To do\",\"6 Team and invoices To do\",\"Import your chart A CSV or Excel file from your previous system. You can bring opening balances with it. Open the importer →\",\"Use Tegh’s standard chart About 44 accounts for a Canadian business: bank, receivables, payables, GST/HST, equity, income and expenses. Edit them any time. Apply the template →\",\"Create accounts yourself Add each account with its code, type and GIFI line on the Chart of Accounts screen. Open Chart of Accounts →\",\"Mark Step 2 Complete\",\"Back\",\"Next Step →\"],\"text\":\"MF Maple Fresh Bakery Ltd my2pesfc ⌄ Private beta · sample data only Creat",
    "seen": {
     "heading": [
      "Set Up Your Company",
@@ -113,12 +115,140 @@
    "browserErrors": [],
    "serverErrors": [],
    "shot": "/srv/gate/ev/shots/ftux/06-06-setup-page.png"
+  },
+  {
+   "id": "07-chart",
+   "title": "Onboarding step 2: use Tegh's standard chart and mark the step complete",
+   "contrast": [],
+   "ok": true,
+   "clicks": 2,
+   "seconds": 5.6,
+   "info": "accounts 45; chart step complete; after template: [\"Chart of Accounts\"]; now: [\"Sales Tax Codes\"]",
+   "seen": {
+    "heading": [
+     "Set Up Your Company",
+     "Let’s set up your books",
+     "Sales Tax Codes"
+    ],
+    "toasts": [
+     "Standard chart added\n44 accounts and the Business Chequing and Credit Card accounts were added. Review them on the Chart"
+    ]
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/shots/ftux/07-07-chart.png"
+  },
+  {
+   "id": "08-step3",
+   "title": "Onboarding step 3 (Sales tax codes): what it offers, then mark it complete",
+   "contrast": [],
+   "ok": true,
+   "clicks": 2,
+   "seconds": 5.7,
+   "info": "offers [\"Your company Complete\",\"Chart of accounts Complete\",\"3 Sales tax codes To do\",\"4 Bank and card accounts To do\",\"5 Bring in your data To do\",\"6 Team and invoices To do\"]; step complete; said: Canadian tax codes added\n16 codes were added. Review the rates and GL accounts on the Tax Codes screen.",
+   "seen": {
+    "heading": [
+     "Set Up Your Company",
+     "Let’s set up your books",
+     "Bank and Card Accounts"
+    ],
+    "toasts": [
+     "Canadian tax codes added\n16 codes were added. Review the rates and GL accounts on the Tax Codes screen."
+    ]
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/shots/ftux/08-08-step3.png"
+  },
+  {
+   "id": "09-step4",
+   "title": "Onboarding step 4 (Bank and card accounts): what it offers, then mark it complete",
+   "contrast": [],
+   "ok": true,
+   "clicks": 1,
+   "seconds": 3.1,
+   "info": "offers [\"Your company Complete\",\"Chart of accounts Complete\",\"Sales tax codes Complete\",\"4 Bank and card accounts To do\",\"5 Bring in your data To do\",\"6 Team and invoices To do\"]; step complete",
+   "seen": {
+    "heading": [
+     "Set Up Your Company",
+     "Let’s set up your books",
+     "Bring in Your Data"
+    ],
+    "toasts": []
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/shots/ftux/09-09-step4.png"
+  },
+  {
+   "id": "010-step5",
+   "title": "Onboarding step 5 (Bring in your data): what it offers, then mark it complete",
+   "contrast": [],
+   "ok": true,
+   "clicks": 1,
+   "seconds": 3.1,
+   "info": "offers [\"Your company Complete\",\"Chart of accounts Complete\",\"Sales tax codes Complete\",\"Bank and card accounts Complete\",\"5 Bring in your data To do\",\"6 Team and invoices To do\",\"Customers NAMES, EMAILS, TERMS 0\",\"Vendors SUPPLIERS AND DEFAULT ACCOUNTS 0\"]; step complete",
+   "seen": {
+    "heading": [
+     "Set Up Your Company",
+     "Let’s set up your books",
+     "Team and Invoices"
+    ],
+    "toasts": []
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/shots/ftux/10-010-step5.png"
+  },
+  {
+   "id": "011-step6",
+   "title": "Onboarding step 6 (Team and invoices): what it offers, then mark it complete",
+   "contrast": [],
+   "ok": true,
+   "clicks": 1,
+   "seconds": 3.1,
+   "info": "offers [\"Your company Complete\",\"Chart of accounts Complete\",\"Sales tax codes Complete\",\"Bank and card accounts Complete\",\"Bring in your data Complete\",\"6 Team and invoices To do\"]; step complete; said: Setup complete\nEvery part of Tegh is now unlocked for this company.",
+   "seen": {
+    "heading": [
+     "Set Up Your Company",
+     "Your books are ready",
+     "Tegh Is Unlocked"
+    ],
+    "toasts": [
+     "Setup complete\nEvery part of Tegh is now unlocked for this company."
+    ]
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/shots/ftux/11-011-step6.png"
+  },
+  {
+   "id": "12-mode",
+   "title": "After set-up, the owner who chose Guided is in Guided mode (as the set-up screen promised)",
+   "contrast": [],
+   "ok": false,
+   "clicks": 0,
+   "seconds": 0.8,
+   "info": "mode full-accounting; sidebar: Dashboard, Banking, Receivables, Payables, Inventory, General ledger, Payroll, Reports, Advanced accounting",
+   "seen": {
+    "heading": [
+     "Set Up Your Company",
+     "Your books are ready",
+     "Tegh Is Unlocked"
+    ],
+    "toasts": [
+     "Setup complete\nEvery part of Tegh is now unlocked for this company."
+    ]
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/shots/ftux/12-12-mode.png"
   }
  ],
  "inviteRequests": [
-  "platform%2Finvite-details&v=5990 {\"email\":\"ftux-my2oo2su@gate.test\",\"code\":\"R2FHPSAQNX\"}",
-  "  -> 200 {\"invitation\":{\"email\":\"ftux-my2oo2su@gate.test\",\"scope\":\"workspace\",\"existingUser\":false,\"suggestedName\":\"Ftux My2oo2su\",\"assignments\":[],\"termsVersion\":\"2026-10-21-beta.1\",\"privacyVersion\":\"2026-10-21-beta.1\"}}",
-  "platform%2Finvite-accept&v=5990 {\"email\":\"ftux-my2oo2su@gate.test\",\"code\":\"R2FHPSAQNX\",\"displayName\":\"Priya Fresh\",\"password\":\"*\",\"confirmPassword\":\"*\",\"acceptTerms\":true,\"termsVersion\":\"2026-10-21-beta.1\",\"privacyVersion\":\"2026-10-21-beta.1\"}",
-  "  -> 200 {\"accepted\":true,\"auth\":{\"user\":{\"id\":\"user_f43a9173f33e28c59b77c2dcbe3ed034\",\"email\":\"ftux-my2oo2su@gate.test\",\"displayName\":\"Priya Fresh\",\"platformRole\":\"member\",\"accountPlan\":\"standard\"},\"csrfToken\":\"-2HrR4Ez3H-SA9CbnZMuZJL2yWP_q0yPBYnmcCNFn10\",\"sessionExpiresAt\":\"2026-10-02T07:35:17+00:00\",\"comp"
+  "platform%2Finvite-details&v=5990 {\"email\":\"ftux-my2pesfc@gate.test\",\"code\":\"MFCPFHVPVR\"}",
+  "  -> 200 {\"invitation\":{\"email\":\"ftux-my2pesfc@gate.test\",\"scope\":\"workspace\",\"existingUser\":false,\"suggestedName\":\"Ftux My2pesfc\",\"assignments\":[],\"termsVersion\":\"2026-10-21-beta.1\",\"privacyVersion\":\"2026-10-21-beta.1\"}}",
+  "platform%2Finvite-accept&v=5990 {\"email\":\"ftux-my2pesfc@gate.test\",\"code\":\"MFCPFHVPVR\",\"displayName\":\"Priya Fresh\",\"password\":\"*\",\"confirmPassword\":\"*\",\"acceptTerms\":true,\"termsVersion\":\"2026-10-21-beta.1\",\"privacyVersion\":\"2026-10-21-beta.1\"}",
+  "  -> 200 {\"accepted\":true,\"auth\":{\"user\":{\"id\":\"user_32b376306fcdae2f35467b24797b63e1\",\"email\":\"ftux-my2pesfc@gate.test\",\"displayName\":\"Priya Fresh\",\"platformRole\":\"member\",\"accountPlan\":\"standard\"},\"csrfToken\":\"VuaESMFbGY9Pcfh8zws70sSTAo0ZvUD5NrWyU7zATrk\",\"sessionExpiresAt\":\"2026-10-02T07:56:04+00:00\",\"comp"
  ]
 }

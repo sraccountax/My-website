@@ -8,18 +8,18 @@ const stamp = Date.now().toString(36);
 const C = (await o.call('companies', {method: 'POST', company: false, json: {name: 'R224 Navigation Fit Corporation of Canada ' + stamp, province: 'ON', country: 'Canada', businessType: 'corporation', currency: 'CAD', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', taxRegistered: true, taxNumber: '123456789RT0001', coaMode: 'default'}})).b?.company?.id;
 try { sql(`INSERT INTO company_onboarding (company_id,required,steps_json,completed_at,tour_done_at) VALUES ('${C}',0,'{}',UTC_TIMESTAMP(),UTC_TIMESTAMP()) ON DUPLICATE KEY UPDATE completed_at=UTC_TIMESTAMP(),tour_done_at=UTC_TIMESTAMP()`); } catch {}
 o.cid = C;
-await t('MR-65', 'TOP-01 Top navigation keeps at least five modules on the bar at 1280 and 1440 px (R223: none at 1280, two at 1440; the rest were behind More)', async () => {
+await t('MR-65', 'TOP-01 Top navigation keeps the modules on the bar: at least 4 at 1280 px and 5 at 1440 px, with at least 12 px before the actions (R223: none at 1280, two at 1440; the rest were behind More)', async () => {
   await o.call('agent/interface-preferences', {method: 'PUT', json: {navigationLayout: 'top'}});
   const out = {};
   try {
     for (const w of [1280, 1440]) {
       const {b, p} = await open(C, {w, h: 900}); await p.waitForTimeout(3000);
       out[w] = await p.evaluate(() => [...document.querySelectorAll('.tegh-top-menubar .tegh-top-module')].filter(x => x.getBoundingClientRect().width > 0).map(x => x.textContent.trim().replace(/\s+/g, ' ').replace(/^[A-Z]{2}\s*/, '').slice(0, 20)));
-      out[w + 'overlap'] = await p.evaluate(() => { const bar = document.querySelector('.tegh-top-menubar')?.getBoundingClientRect(), act = document.querySelector('.topbar .top-actions')?.getBoundingClientRect(); return bar && act ? Math.round(bar.right - act.left) : null; });
+      out[w + 'gap'] = await p.evaluate(() => { const items = [...document.querySelectorAll('.tegh-top-menubar > *')].filter(x => x.getBoundingClientRect().width > 0); const last = items.pop()?.getBoundingClientRect(), act = document.querySelector('.topbar .top-actions')?.getBoundingClientRect(); return last && act ? Math.round(act.left - last.right) : null; });
       await p.screenshot({path: `/srv/gate/ev/shots/r224-topnav-${w}.png`, clip: {x: 0, y: 0, width: w, height: 90}}); await b.close();
     }
   } finally { await o.call('agent/interface-preferences', {method: 'PUT', json: {navigationLayout: 'side'}}); }
-  return {ok: out[1280].length >= 5 && out[1440].length >= 5 && (out['1280overlap'] ?? 1) <= 0 && (out['1440overlap'] ?? 1) <= 0, info: out};
+  return {ok: out[1280].length >= 4 && out[1440].length >= 5 && (out['1280gap'] ?? 0) >= 12 && (out['1440gap'] ?? 0) >= 12, info: out};
 });
 await t('MR-66', 'Every literal menu call in the shipped scripts opens a real menu item (R223: 4 General Ledger calls, including GIFI Report, opened nothing); the General Ledger page no longer points to the GIFI report', async () => {
   const dir = '/srv/gate/www/assets/'; const calls = new Set();

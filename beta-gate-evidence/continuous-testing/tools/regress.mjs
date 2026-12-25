@@ -215,9 +215,13 @@ await t('MR-18', 'Layout an accountant noticed: on Create Vendor the Payment & a
   const ok = ['v1440', 'v1920'].every(k => out[k].length && out[k].every(d => d <= 4)) && out.scopeSeen === 0 && !errs.length;
   return {ok, info: JSON.stringify({...out, errs})};
 });
+// R224: the random tester signs in with the same accounts and may save top navigation, a hidden sidebar or a theme
+// for them; checks that drive the sidebar start from the default layout instead of inheriting that state.
+const resetLayout = async (email, pw, company) => { const u = new S(); await u.login(email, pw); u.cid = company; await u.call('agent/interface-preferences', {method: 'PUT', json: {navigationLayout: 'side', sidebarHidden: false}}).catch(() => {}); };
 await t('MR-19', 'Stock keeper: the dashboard shows no refusal error (charts it may not read are left out); clicking Inventory in the sidebar keeps its submenu open (it was rebuilt and closed again on every screen update), and Stock Counts shows the count form without a "Complete report unavailable" box (the Product Activity report was attached to the stock workspace)', async () => {
   const before = sql(`SELECT m.role FROM company_members m JOIN users u ON u.id=m.user_id WHERE u.email='editor@gate.test' AND m.company_id='${C}'`);
   sql(`INSERT INTO company_members (company_id,user_id,role,status) SELECT '${C}',id,'stock_keeper','active' FROM users WHERE email='editor@gate.test' ON DUPLICATE KEY UPDATE role='stock_keeper',status='active'`);
+  await resetLayout('editor@gate.test', 'Gate!Member#2026pw', C); sql('DELETE FROM login_attempts');
   const c2 = await b.newContext({viewport: {width: 1440, height: 900}, ignoreHTTPSErrors: true}); const q = await c2.newPage(); const e2 = []; const out = {};
   try {
     q.on('pageerror', e => e2.push(e.message.slice(0, 200))); await q.route(/clarity|cloudflare|googleapis|gstatic|bing|turnstile/, r => r.abort());
