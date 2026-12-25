@@ -327,7 +327,7 @@ index da828f2..a8eb58f 100644
            <form class="srp-form" data-inv-count><div class="srp-form-grid"><label>Location<select name="locationId">${locOpts}</select></label><label>Count date<input name="date" type="date" value="${esc(todayIso())}" required></label>
            <div class="srp-table-wrap"><table class="srp-table"><thead><tr><th>Item</th><th class="num">Counted</th></tr></thead><tbody>${items.filter(i=>i.tracked).map(i=>`<tr><td>${esc(i.name)}</td><td class="num"><input name="c_${esc(i.id)}" type="number" min="0" step="0.001" inputmode="decimal" aria-label="Counted ${esc(i.name)}"></td></tr>`).join('')}</tbody></table></div></div><div class="srp-actions"><button class="srp-btn">Submit count</button></div></form>
 diff --git a/assets/tegh-portal-v5990.js b/assets/tegh-portal-v5990.js
-index 24a15bc..42ba666 100644
+index 24a15bc..ffb0d37 100644
 --- a/assets/tegh-portal-v5990.js
 +++ b/assets/tegh-portal-v5990.js
 @@ -139,7 +139,7 @@ const TeghPortal = (() => {
@@ -348,6 +348,15 @@ index 24a15bc..42ba666 100644
      'Advanced accounting':{icon:'AA',title:'Advanced accounting',desc:'Manage budgets, fixed assets, analytics, and collections.'},
      'Reports':{icon:'⌁',title:'Financial reports',desc:'Review, compare, and export current financial results.'},
      'My account':{icon:'⚙',title:'Company & workspace settings',desc:'Manage company setup, accounting setup, users, automation, data controls, and audit history.'}
+@@ -1456,7 +1456,7 @@ const TeghPortal = (() => {
+     return permissionAllowed(menuPermissionRules[name],access);
+   }
+   const moduleOptionMarkup=(label,name)=>`<button data-module-action-id="${esc(menuActionId(label,name))}"><span>${esc(name==='CRA Remittance'?'Remittance Records':titleCasePhrase(name))}</span><small>${esc(moduleItemDescription(name))}</small><b>→</b></button>`;
+-  const dashboardMenuCardMarkup=(label,name,badge='')=>`<button type="button" class="srp-sites-menu-card" data-module-action-id="${esc(menuActionId(label,name))}">${badge?`<span class="srp-sites-menu-badge">${esc(badge)}</span>`:''}<span class="srp-sites-menu-copy"><b>${esc(titleCasePhrase(name))}</b><small>${esc(moduleItemDescription(name))}</small></span><em>Open →</em></button>`;
++  const dashboardMenuCardMarkup=(label,name,badge='')=>`<button type="button" class="srp-sites-menu-card" data-module-action-id="${esc(menuActionId(label,name))}">${badge?`<span class="srp-sites-menu-badge">${esc(badge)}</span>`:''}<span class="srp-sites-menu-copy"><b>${esc(name==='Period Trial Balance'&&(label==='Receivables'||label==='Payables')?menuItemDisplayName(name,label):titleCasePhrase(name))}</b><small>${esc(name==='Period Trial Balance'&&label==='Receivables'?'Each customer\'s opening balance, period activity and closing balance':name==='Period Trial Balance'&&label==='Payables'?'Each vendor\'s opening balance, period activity and closing balance':moduleItemDescription(name))}</small></span><em>Open →</em></button>`;/* R224 V-29: the module card uses the sidebar name and says what this trial balance lists */
+   const settingsOptionMarkup=(label,name,indexText,groupName)=>`<button type="button" class="srp-settings-menu-card tegh-settings-row" data-settings-item data-settings-search-text="${esc((name+' '+settingsDisplayName(name)+' '+moduleItemDescription(name)+' '+groupName).toLowerCase())}" data-module-action-id="${esc(menuActionId(label,name))}"><span class="srp-settings-index tegh-settings-row-number">${esc(indexText)}</span><span class="srp-settings-copy tegh-settings-row-copy"><b>${esc(settingsDisplayName(name))}</b><small>${esc(moduleItemDescription(name))}</small></span><em class="tegh-settings-row-action">Open →</em></button>`;
+   function settingsCategoryIcon(categoryId){
+     const paths={company:'<path d="M4 21h16M6 21V5l6-3 6 3v16M9 9h1m4 0h1M9 13h1m4 0h1M10 21v-4h4v4"/>','accounting-banking':'<path d="M4 5h16M6 5v14m12-14v14M4 19h16M9 9h6m-6 4h6"/>','sales-purchases':'<path d="M3 7h18M6 3v8m12-8v8M5 12h14v9H5z"/>','users-access':'<path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M9.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M17 8h4m-2-2v4"/>','tegh-agent':'<path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1M9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0"/>','data-reports-audit':'<path d="M5 4h14v16H5zM8 8h8m-8 4h5m-5 4h8"/>','platform-owner':'<path d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7zM9 12l2 2 4-4"/>'};
 @@ -2992,7 +2992,7 @@ const TeghPortal = (() => {
      const a=await auth(),company=companyAccess(a)||{},fiscalEnd=String(company.fiscalYearEnd||'12-31');
      let preset=localStorage.getItem('tegh-report-period-day-book')||'all-time',range=standardPeriod(preset==='custom'?'all-time':preset,fiscalEnd),start=options.start||range.start,end=options.end||range.end,module=options.module||'',status=String(initialStatus||'posted').toLowerCase(),sourceType=options.sourceType||'',sourceId=options.sourceId||'',journalId=options.journalId||'',focusId=options.focusId||'';
@@ -489,10 +498,10 @@ index f083a8e..34fc1d0 100644
      const oldBankDefault=['date','bankAccount','description','moneyOutCents','moneyInCents','status'];
      const interimBankDefault=['date','bankAccount','description','reference','moneyOutCents','moneyInCents','status'];
 diff --git a/assets/tegh-theme-r203.css b/assets/tegh-theme-r203.css
-index 742ae7c..36f56c6 100644
+index 742ae7c..0447e9e 100644
 --- a/assets/tegh-theme-r203.css
 +++ b/assets/tegh-theme-r203.css
-@@ -3138,3 +3138,125 @@ html[data-tegh-design] body .wp-payroll [data-wp-period-problem]{grid-column:1/-
+@@ -3138,3 +3138,127 @@ html[data-tegh-design] body .wp-payroll [data-wp-period-problem]{grid-column:1/-
  html[data-tegh-design] body .wp-payroll [data-wp-run-who]{grid-column:1/-1}
  html[data-tegh-design] body .wp-payroll .wp-run-grid thead th{white-space:normal!important;word-break:normal;overflow-wrap:break-word;min-width:0!important;max-width:110px}
  html[data-tegh-design] body .wp-payroll .wp-run-grid thead th:first-child{max-width:none}
@@ -618,6 +627,8 @@ index 742ae7c..36f56c6 100644
 +/* R224 V-03: the Match and Post prompt sat in the top third of a tall empty panel; it is centred in the panel's height. */
 +html[data-tegh-shell] [data-r28-right-panel]:has(> .r28-workspace-empty){display:flex;flex-direction:column}
 +html[data-tegh-shell] [data-r28-right-panel] > .r28-workspace-empty{flex:1 1 auto}
++/* R224 V-28: the "Open →" cue on module workspace and settings cards was 9 px; readable size, still secondary. */
++html[data-tegh-shell] :is(.srp-sites-module-menu-grid>button,.srp-settings-menu-grid>button,.srp-sites-report-group button) em{font-size:12px !important;letter-spacing:0;white-space:nowrap}
 diff --git a/assets/tegh-workflow-v5700.js b/assets/tegh-workflow-v5700.js
 index 2ef055e..47b75f7 100644
 --- a/assets/tegh-workflow-v5700.js

@@ -116,6 +116,18 @@ await t('MR-72', 'V-17/V-22 Day Book downloads the report once (R223: twice, 4 M
   if (other) { ow.cid = other; out.otherCompany = (await ow.call('customers')).s; } else out.otherCompany = 'none available';
   return {ok: out.dayBook.length === 1 && out.ledgerCalls.includes('customers') && !out.ledgerCalls.includes('workspace') && out.ledgerRows > 0 && out.heading === out.partyName && /^Action/.test(out.actionOnScreen.label) && out.actionOnScreen.right <= out.actionOnScreen.viewport && out.sameOrder && (out.keeperKeys === 'id,name' || /not checked/.test(out.keeperKeys)) && (out.otherCompany === 403 || out.otherCompany === 'none available'), info: out};
 });
+await t('MR-73', 'V-28/V-29 Module workspace cards: the "Open →" cue is at least 12 px (R223: 9 px); the Receivables and Payables trial balance card uses the sidebar name (AR / AP Trial Balance) and says it lists customers / vendors (R223: "Period Trial Balance", "Balances of every account")', async () => {
+  const {b, p} = await open(C, {w: 1440, h: 900}); const out = {};
+  try {
+    await p.waitForTimeout(2500);
+    for (const m of ['Receivables', 'Payables']) {
+      await p.evaluate(m => TeghPortal.openModule?.(m), m); await p.waitForTimeout(2500);
+      out[m] = await p.evaluate(() => { const cards = [...document.querySelectorAll('.srp-sites-menu-card')].filter(c => c.getBoundingClientRect().width > 0); const tb = cards.find(c => /Trial Balance/.test(c.textContent)); const em = cards[0]?.querySelector('em'); return {tb: tb ? [tb.querySelector('b')?.textContent.trim(), tb.querySelector('small')?.textContent.trim()] : null, cue: em ? parseFloat(getComputedStyle(em).fontSize) : 0}; });
+    }
+  } finally { await b.close(); }
+  const ok = out.Receivables.cue >= 12 && out.Payables.cue >= 12 && out.Receivables.tb?.[0] === 'AR Trial Balance' && /customer/i.test(out.Receivables.tb?.[1] || '') && out.Payables.tb?.[0] === 'AP Trial Balance' && /vendor/i.test(out.Payables.tb?.[1] || '');
+  return {ok, info: out};
+});
 await t('MR-67', 'Owner request: the standard chart has general payroll names in every country (2320 Pension / Provident Fund Payable, 2330 Employee Insurance Payable; no CPP/QPP or EI), and a Guided owner gets that chart at once with its onboarding step done, but no tax codes', async () => {
   const mk = async (country, extra = {}) => (await o.call('companies', {method: 'POST', company: false, json: {name: `R224 Chart ${country} ${stamp}${extra.guidedChart ? ' G' : ''}`, province: country === 'Canada' ? 'ON' : '', country, businessType: 'corporation', currency: country === 'Canada' ? 'CAD' : 'GBP', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', taxRegistered: country === 'Canada', taxNumber: country === 'Canada' ? '123456789RT0001' : null, coaMode: 'default', ...extra}})).b?.company?.id;
   const names = id => sql(`SELECT GROUP_CONCAT(CONCAT(code,'=',name) ORDER BY code SEPARATOR '; ') FROM accounts WHERE company_id='${id}' AND code IN ('2320','2330')`);
