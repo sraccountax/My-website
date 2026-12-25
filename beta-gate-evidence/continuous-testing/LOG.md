@@ -688,7 +688,7 @@ The round stays BLOCKED until these are done.
 
 Process note (round 20, 20:45 IST): two app files were deployed while the inventory crawl was running, against the standing rule. The crawl was stopped, its partial results moved to run-20b-stopped (not used for coverage), and the full 14-configuration crawl restarted after the fixes.
 
-### Round 20 inventory (crawl run-20b, 20:42–23:45 IST)
+### Round 20 inventory (crawl run-20b, 20:42–22:30 IST)
 
 - All 14 configurations executed (14/14): 5 roles, Guided and Full, side and top navigation, light and dark, 390/768/1440/1920 px, Canada/India/UK.
 - 124 distinct screens, 12,938 controls, 109 tables, 74 forms. The owner baseline swept 2,082 controls.
