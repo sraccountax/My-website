@@ -19,3 +19,12 @@ Each item: screen · what a premium product would show · what Tegh shows · cla
 | V-04 | (update) | Bank and GL ledgers now show the source reference (EFT 2, CHQ 1003; 897 of 1,019 lines) and never the entry number again; 0.6 s for 1,019 lines | | FIXED |
 | V-05 | (update) | Shaded rows' pinned actions cell now takes the row colour | | FIXED |
 | V-01, V-02 | (update) | Panel button spaced; Match and Post row menu is a ⋯ icon on the description line (R186 placement kept) | | FIXED |
+| V-12 | Collection Drafts, Document Intake | Summary tile labels broke mid-word ("AUTOMATI / C SENDS") | Text wrapping, systemic | FIXED (tiles wider, labels break between words) |
+| V-13 | Customer Invoice & Note Register (16 columns) | At 1440 px the pinned Actions column covers the end of Total Amount, so totals look cut ("31,977.3") | Default column set too wide | OPEN: proposal, default columns that fit at 1440, the rest one click away in Columns |
+| V-14 | Payables › Invoice Intelligence | A "Check the document / Choose the vendor" message is left over the page when it opens | Stray message | OPEN |
+| V-15 | Registers (Vendor Invoice & Note Register) | A 120-character vendor name with no spaces ran across the Date and Due Date columns | Overflow, systemic | FIXED (text cells wrap inside their column) |
+| V-16 | Inventory › Stocked Items (inventory off) | The page says inventory is off but still offers add-product, tracking and location forms | Confusing state | OPEN |
+| V-17 | General Ledger › Day Book (All time) | Still "Generating Current Report" when captured | Loading / speed | OPEN (time it) |
+| V-18 | Banking › Manage Bank Accounts | Each account repeats "Institution Not Available · Account Number Not Available" and "Not Available" four times | Wording, density | OPEN |
+| V-11 | (update) | Document line selects show "— Custom line —", "Auto · ON 13%", "4000 · Service Revenue" | | FIXED |
+| T-02 | Crawler | The crawler blocked report "Show" requests that are reads, so inventory reports showed "Not saved" | Test fault | FIX in crawler |
