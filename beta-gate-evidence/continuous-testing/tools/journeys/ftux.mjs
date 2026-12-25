@@ -111,6 +111,54 @@ try {
     const m = await p.evaluate(() => ({ls: Object.keys(localStorage).filter(k => /experience|sr-accountax-company$/.test(k)).map(k => k + '=' + localStorage.getItem(k)), mode: document.documentElement.dataset.bookkeepingMode || '', nav: [...document.querySelectorAll('aside.sidebar nav .srp-nav-parent, aside.sidebar nav > button, aside.sidebar nav a')].map(x => (x.dataset.srpLabel || x.innerText || '').trim()).filter(Boolean).slice(0, 12)}));
     return {ok: m.mode === 'guided', info: `mode ${m.mode || '(none)'}; storage: ${m.ls.join(' ; ')}; sidebar: ${m.nav.join(', ')}`};
   });
+  // R224: the first real bookkeeping, through the sidebar the way a new owner finds it: a customer, an invoice that posts
+  // with sales tax, a bank statement brought in, and the first statement showing the sale. Every amount is checked in the books.
+  const CID = await p.evaluate(() => localStorage.getItem('sr-accountax-company') || '');
+  const side = async (parent, item) => {
+    const par = p.locator('aside.sidebar nav button').filter({hasText: new RegExp('^\\s*' + parent)}).filter({visible: true}).first();
+    if (await par.getAttribute('aria-expanded') !== 'true') { await click(par); await p.waitForTimeout(500); }
+    await click(p.locator('aside.sidebar .srp-subnav.is-open button').filter({hasText: new RegExp('^\\s*' + item + '\\s*$')}).filter({visible: true}).first()); await p.waitForTimeout(2800);
+  };
+  const confirmDialog = async () => { for (let i = 0; i < 8; i++) { const d = p.locator('[role=dialog] button:visible,[role=alertdialog] button:visible').filter({hasText: /^(Continue|Confirm|Post|Issue|Yes|Import|OK)/}); if (await d.count()) { await click(d.first()); await p.waitForTimeout(800); return true; } await p.waitForTimeout(400); } return false; };
+  const today = await p.evaluate(() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); });
+  await step('13-first-customer', 'First customer: Money In › Customers › New Customer, fill name and email, save', async () => {
+    await side('Money In', 'Customers'); await click(p.locator('.srp-page button:visible', {hasText: 'New Customer'}).first()); await p.waitForTimeout(2000); const f = p.locator('.srp-page').last().locator('[data-customer-form]'); await f.waitFor({timeout: 15000});
+    await fill(f.locator('[name=name]'), 'Riverside Cafe'); await fill(f.locator('[name=email]'), 'riverside@example.test');
+    const prov = f.locator('[name=province]'); if (await prov.count()) await prov.selectOption('ON').catch(() => {});
+    await click(f.getByRole('button', {name: /Create Customer|Save/})); await p.waitForTimeout(2500);
+    const n = sql(`SELECT COUNT(*) FROM customers WHERE company_id='${CID}' AND name='Riverside Cafe'`);
+    return {ok: n === '1', info: `customer saved: ${n}`};
+  });
+  await step('14-first-invoice', 'First invoice: Money In › Invoices › New Invoice, one line of $500 × 2, issue it; it posts Dr AR $1,130 / Cr sales $1,000 / Cr HST $130', async () => {
+    await side('Money In', 'Invoices'); await click(p.locator('.srp-page button:visible', {hasText: 'New Invoice'}).first()); await p.waitForTimeout(2500); const f = p.locator('.srp-page').last().locator('[data-r151-form]'); await f.waitFor({timeout: 15000});
+    const party = f.locator('[name=partyId]'); const v = await party.evaluate(s => [...s.options].find(o => /Riverside Cafe/.test(o.text))?.value); if (!v) return {ok: false, info: 'the new customer is not offered on the invoice'}; await party.selectOption(v); await p.waitForTimeout(800);
+    await fill(f.locator('[name=description]').first(), 'Catering, opening week'); await fill(f.locator('[name=qty]').first(), '2'); await fill(f.locator('[name=rate]').first(), '500'); await p.waitForTimeout(800);
+    const shown = await f.evaluate(el => /1,130\.00/.test(el.textContent));
+    await click(f.locator('[data-r151-save=post]')); await confirmDialog(); await p.waitForTimeout(2800);
+    const inv = sql(`SELECT CONCAT(id,'|',total_cents,'|',status) FROM invoices WHERE company_id='${CID}' ORDER BY created_at DESC LIMIT 1`); const [id, total, status] = inv.split('|');
+    const j = id ? sql(`SELECT CONCAT(SUM(jl.debit_cents),'|',SUM(jl.credit_cents),'|',GROUP_CONCAT(DISTINCT a.code ORDER BY a.code)) FROM journal_entries je JOIN journal_lines jl ON jl.journal_entry_id=je.id JOIN accounts a ON a.id=jl.account_id WHERE je.company_id='${CID}' AND je.source_id='${id}' AND je.status='posted'`) : '';
+    const [dr, cr, codes] = (j || '||').split('|');
+    return {ok: total === '113000' && dr === '113000' && cr === '113000' && /1200/.test(codes || '') && /2100/.test(codes || '') && /4000/.test(codes || ''), info: `total ${total} ${status}; journal Dr ${dr} Cr ${cr} accounts ${codes}; form showed $1,130.00: ${shown}`};
+  });
+  await step('15-first-statement-import', 'First bank statement: Banking › Upload Statement › this month, a CSV with the customer’s $1,130 deposit, preview, import', async () => {
+    const csv = `/tmp/ftux-${stamp}.csv`; fs.writeFileSync(csv, `Date,Description,Reference,Amount,Balance,Currency\n${today},"E-TRANSFER RIVERSIDE CAFE",ET-${stamp},1130.00,1130.00,CAD\n`);
+    await side('Banking', 'Upload Statement');
+    const month = await p.evaluate(() => new Date().toLocaleString('en-CA', {month: 'long', year: 'numeric'}));
+    const row = p.locator('.srp-page').last().locator('*').filter({hasText: new RegExp('^\\s*' + month)}).filter({has: p.locator('button', {hasText: 'Upload Statement'})}).last();
+    await click(row.locator('button', {hasText: 'Upload Statement'}).first()); await p.waitForTimeout(1500);
+    const f = p.locator('.srp-page').last().locator('[data-r163-upload-form]'); await f.waitFor({timeout: 15000});
+    await f.locator('[name=file]').setInputFiles(csv); await click(f.locator('button', {hasText: /Upload and Check|Upload and Preview/})); 
+    const go = p.locator('button:visible', {hasText: 'Continue with import'}); await go.waitFor({timeout: 20000}); await click(go); await p.waitForTimeout(1200); await confirmDialog(); await p.waitForTimeout(2500);
+    const n = sql(`SELECT COUNT(*) FROM bank_transactions WHERE company_id='${CID}' AND amount_cents=113000`);
+    return {ok: n === '1', info: `bank lines with $1,130.00: ${n}`};
+  });
+  await step('16-first-profit-and-loss', 'First statement: Reports › Profit and Loss shows the $1,000 sale as income', async () => {
+    const rep = p.locator('aside.sidebar nav button').filter({hasText: /^\s*Reports/}).filter({visible: true}).first(); await click(rep); await p.waitForTimeout(2500);
+    const card = p.locator('.srp-page,.stage').last().locator('button,a,[data-report]').filter({hasText: /Profit (and|&) Loss/i}).filter({visible: true}).first(); await click(card); await p.waitForTimeout(4500);
+    const r = await p.evaluate(() => { const pg = [...document.querySelectorAll('.srp-page')].pop(); const t = [...pg.querySelectorAll('table')].find(x => x.getBoundingClientRect().width > 0); const body = t ? [...t.querySelectorAll('tbody tr')].map(tr => tr.innerText) : []; return {monthly: !!t && [...t.querySelectorAll('thead th')].some(h => /Jan \d{4}/.test(h.textContent)), netLabels: (body.join('\n').match(/net profit/gi) || []).length, income: body.some(x => /1,000\.00/.test(x))}; });
+    /* R224 V-31: a Guided owner sees the sale in the table itself (one total column), and the net profit row is labelled once */
+    return {ok: r.income && !r.monthly && r.netLabels === 1, info: JSON.stringify(r)};
+  });
 } finally {
   fs.writeFileSync(process.env.FTUX_OUT || '/srv/gate/ev/journey-ftux.json', JSON.stringify({email: EMAIL, steps, inviteRequests: posts}, null, 1)); if (process.env.FTUX_DEBUG) console.log(posts.join('\n')); save('journey-ftux-checks.json'); await b.close();
 }

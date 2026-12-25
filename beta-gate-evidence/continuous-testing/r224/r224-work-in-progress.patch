@@ -350,6 +350,19 @@ index da828f2..a8eb58f 100644
          else if(state.tab==='counts')main=`<section class="srp-card"><h2>Stock count</h2><p>Count what is on the shelf. ${acc?'Posting a count records the differences as adjustments at cost.':'Your count goes to the Company Owner or an Admin to post.'}</p>
            <form class="srp-form" data-inv-count><div class="srp-form-grid"><label>Location<select name="locationId">${locOpts}</select></label><label>Count date<input name="date" type="date" value="${esc(todayIso())}" required></label>
            <div class="srp-table-wrap"><table class="srp-table"><thead><tr><th>Item</th><th class="num">Counted</th></tr></thead><tbody>${items.filter(i=>i.tracked).map(i=>`<tr><td>${esc(i.name)}</td><td class="num"><input name="c_${esc(i.id)}" type="number" min="0" step="0.001" inputmode="decimal" aria-label="Counted ${esc(i.name)}"></td></tr>`).join('')}</tbody></table></div></div><div class="srp-actions"><button class="srp-btn">Submit count</button></div></form>
+diff --git a/assets/tegh-invoice-reports-r20.js b/assets/tegh-invoice-reports-r20.js
+index 7487199..61862c9 100644
+--- a/assets/tegh-invoice-reports-r20.js
++++ b/assets/tegh-invoice-reports-r20.js
+@@ -25,7 +25,7 @@ async function mountProfit({body,api,initial,setOutput,savePreference,isCurrent}
+  body.dataset.r20Profit='1';
+  let p={...initial},generation=0;if(initial.start&&initial.end)p.mode='custom';
+  try{const resolved=await api('reports/v5600/resolve',{params:{...p,reportKey:'profit_loss'},noCache:true});if(!isCurrent())return;p={...p,...resolved.period};}catch(error){if(!isCurrent())return;body.innerHTML=`<div role="alert">${esc(error.message)}</div>`;return;}
+- p.columnsMode=p.columnsMode||'monthly';p.comparison=p.comparison||'prior_year';
++ /* R224 V-31: a Guided owner sees one total column (Monthly from January put the current month off-screen and showed only dashes); a saved choice still wins. */p.columnsMode=p.columnsMode||(document.documentElement.dataset.bookkeepingMode==='guided'?'total':'monthly');p.comparison=p.comparison||'prior_year';
+  body.innerHTML=`<section class="r20-report-controls"><form data-r20-profit-form><label>From<input name="start" type="date" value="${esc(p.start)}" required></label><label>To<input name="end" type="date" value="${esc(p.end)}" required></label><label>Columns<select name="columnsMode"><option value="monthly">Monthly</option><option value="total">Selected-period total</option></select></label><label>Compare with<select name="comparison"><option value="prior_year">Same dates last year</option><option value="previous_period">Previous equal-length period</option><option value="custom">Custom comparison</option><option value="none">No comparison</option></select></label><label data-r20-custom>Prior from<input name="comparisonStart" type="date" value="${esc(p.comparisonStart||'')}"></label><label data-r20-custom>Prior to<input name="comparisonEnd" type="date" value="${esc(p.comparisonEnd||'')}"></label><button class="srp-btn" type="submit">Run report</button><p class="r20-form-state" role="status" data-r20-report-status></p></form></section>`;
+  const form=q('[data-r20-profit-form]',body);form.elements.columnsMode.value=p.columnsMode;form.elements.comparison.value=p.comparison;
+  const sync=()=>qa('[data-r20-custom]',form).forEach(l=>{l.hidden=form.elements.comparison.value!=='custom';q('input',l).disabled=l.hidden;q('input',l).required=!l.hidden;});sync();form.elements.comparison.addEventListener('change',sync);
 diff --git a/assets/tegh-portal-v5990.js b/assets/tegh-portal-v5990.js
 index 24a15bc..95fc211 100644
 --- a/assets/tegh-portal-v5990.js
@@ -546,7 +559,7 @@ index aa6d577..b4681d5 100644
    'use strict';
    try {
 diff --git a/assets/tegh-registers-r23.js b/assets/tegh-registers-r23.js
-index f083a8e..34fc1d0 100644
+index f083a8e..9e57751 100644
 --- a/assets/tegh-registers-r23.js
 +++ b/assets/tegh-registers-r23.js
 @@ -47,6 +47,9 @@
@@ -568,6 +581,15 @@ index f083a8e..34fc1d0 100644
      for(const c of view.shown){const th=el('th',isNumeric(c)?'r23-num':'');th.scope='col';th.dataset.column=c.key;const header=el('span','r23-header-cell'),grip=el('span','r26-table-drag','⋮⋮');grip.draggable=true;grip.title='Drag Column';grip.setAttribute('aria-label','Drag '+c.label+' column');grip.addEventListener('dragstart',e=>{e.stopPropagation();e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/r26-column',c.key);th.classList.add('is-dragging');});grip.addEventListener('dragend',()=>th.classList.remove('is-dragging'));th.addEventListener('dragover',e=>{const source=e.dataTransfer.types.includes('text/r26-column');if(source){e.preventDefault();th.classList.add('is-drop-target');}});th.addEventListener('dragleave',()=>th.classList.remove('is-drop-target'));th.addEventListener('drop',e=>{e.preventDefault();th.classList.remove('is-drop-target');reorderVisible(s,e.dataTransfer.getData('text/r26-column'),c.key);});const label=button(c.label+(s.sort?.key===c.key?(s.sort.dir===1?' ↑':' ↓'):''),()=>{s.sort={key:c.key,dir:s.sort?.key===c.key?-s.sort.dir:1};s.number=1;render(s);},{'class':'r23-column-sort','aria-label':'Sort by '+c.label});th.setAttribute('aria-sort',s.sort?.key===c.key?s.sort.dir===1?'ascending':'descending':'none');const filter=button('⌄',e=>filterDialog(s,e.currentTarget,c.key),{'aria-label':'Filter '+c.label,'class':'r23-column-filter'});header.append(grip,label,filter);th.append(header);tr.append(th);}
      const actionTh=el('th');actionTh.scope='col';actionTh.className='r23-actions-head';actionTh.append(button('Actions ⋮',e=>tableMenu(s,e.currentTarget),{'aria-label':'Table actions','aria-haspopup':'menu','aria-expanded':'false'}));tr.append(actionTh);thead.append(tr);table.append(thead);const tbody=el('tbody');table.append(tbody);
      // R154: behind the narrow Co. column, a total's label runs across the empty cells up to its first amount.
+@@ -247,7 +250,7 @@
+       if(view.spill.length&&s.expanded.has(entry.id)){const detailRow=el('tr','r23-expanded-row'),detailCell=el('td');detailCell.colSpan=view.shown.length+2;const details=el('dl','r23-expanded-details');for(const c of view.spill){const pair=el('div');pair.append(el('dt','',c.label),el('dd',isNumeric(c)?'r23-num':'',display(s.m,r,c)));details.append(pair);}detailCell.append(details);detailRow.append(detailCell);tbody.append(detailRow);}
+       if(s.m.groupBy&&s.m.definitionKey!=='day-book'&&!s.filters.length){const next=entries[entries.indexOf(entry)+1]?.row;if(!next||String(next[s.m.groupBy])!==String(r[s.m.groupBy])){const raw=s.m.groupTotals?.[String(r[s.m.groupBy])],money=s.columns.filter(c=>c.type==='money').at(-1);if(raw!=null)appendSummary('Total '+(s.m.groupLabels?.[r[s.m.groupBy]]||r[s.m.groupBy]),typeof raw==='object'?raw:money?{[money.key]:raw}:{});}}
+     }
+-    if(s.number===pages&&!s.filters.length)for(const r of s.m.summaryRows||[])appendSummary(r.accountName||r.label||'Total',r);
++    if(s.number===pages&&!s.filters.length)for(const r of s.m.summaryRows||[]){const {accountName:_n,...vals}=r;appendSummary(r.accountName||r.label||'Total',vals);} /* R224 V-31: the label shows once, not again in the Account Name column */
+     if(!entries.length){const row=el('tr'),td=el('td','r23-empty','No matching records. Clear column filters or change the date/search scope.');td.colSpan=view.shown.length+2;row.append(td);tbody.append(row);}
+     scroll.replaceChildren(table);s.scroll=scroll;const pager=el('nav','r23-pagination');pager.setAttribute('aria-label','Report pages');pager.append(el('span','',`${entries.length?start+1:0}–${Math.min(start+s.size,entries.length)} of ${entries.length}`));const controls=el('div');for(const [label,target]of [['First',1],['Previous',s.number-1],['Next',s.number+1],['Last',pages]]){const b=button(label,()=>{s.number=target;s.scroll.scrollTop=0;render(s);$('[data-r23-status]',s.host)?.focus?.();},{'data-r23-page':label.toLowerCase()});b.disabled=target<1||target>pages||target===s.number;controls.append(b);}const pn=el('span','',`Page ${s.number} of ${pages}`);controls.insertBefore(pn,controls.children[2]);pager.append(controls);if(fixedPageSize(s.m)){pager.append(el('span','r23-fixed-page-size','50 rows per page · fixed for performance'));}else{const size=el('select');size.setAttribute('aria-label','Rows per page');[25,50,100,250].forEach(n=>size.add(new Option(String(n),String(n),false,n===s.size)));size.onchange=()=>{s.size=Number(size.value);s.number=1;remember(s);render(s);};const sizeLabel=el('label','','Rows');sizeLabel.append(size);pager.append(sizeLabel);}const live=el('div','r23-live');live.dataset.r23Status='';live.tabIndex=-1;live.setAttribute('role','status');live.setAttribute('aria-live','polite');live.textContent=s.dirty?'Filters changed. Apply to update the report.':'';const nodes=[meta];if(isInvoice(s))nodes.push(el('p','r23-scope-note',s.m.definitionKey==='invoice-register'?'Draft amounts in this register are not posted receivables. Customer opening balances are listed in Receivable Ageing and Customer Ledgers.':'Draft amounts in this register are not posted payables. Vendor opening balances and cutover bills are listed in Payable Ageing and Vendor Ledgers.'));if(warnings)nodes.push(warnings);nodes.push(scroll,pager,live,totalsBlock(s,entries));s.host.replaceChildren(...nodes);s.host.dataset.ready='true';renderSelectionActions(s);requestAnimationFrame(()=>{if(s.scroll===scroll&&scroll.isConnected){scroll.scrollTop=Math.min(prevY,Math.max(0,scroll.scrollHeight-scroll.clientHeight));if(focusWasScroll)scroll.focus({preventScroll:true});}});selectionChanged(s);
+   }
 @@ -274,7 +277,7 @@
      $$('.srp-table-wrap,.sra-table-wrap',body).filter(n=>!n.closest('[data-tegh-authoritative-report],[data-r23-preserve]')).forEach(n=>n.remove());
      $$('.srp-kpis,.srp-report-summary,.srp-metrics,.srp-report-totals,.r27-totals-line',body).filter(n=>!n.closest('[data-tegh-authoritative-report],[data-r23-preserve]')).forEach(n=>n.remove());
@@ -578,10 +600,10 @@ index f083a8e..34fc1d0 100644
      const oldBankDefault=['date','bankAccount','description','moneyOutCents','moneyInCents','status'];
      const interimBankDefault=['date','bankAccount','description','reference','moneyOutCents','moneyInCents','status'];
 diff --git a/assets/tegh-theme-r203.css b/assets/tegh-theme-r203.css
-index 742ae7c..fc29cbe 100644
+index 742ae7c..3568498 100644
 --- a/assets/tegh-theme-r203.css
 +++ b/assets/tegh-theme-r203.css
-@@ -3138,3 +3138,145 @@ html[data-tegh-design] body .wp-payroll [data-wp-period-problem]{grid-column:1/-
+@@ -3138,3 +3138,151 @@ html[data-tegh-design] body .wp-payroll [data-wp-period-problem]{grid-column:1/-
  html[data-tegh-design] body .wp-payroll [data-wp-run-who]{grid-column:1/-1}
  html[data-tegh-design] body .wp-payroll .wp-run-grid thead th{white-space:normal!important;word-break:normal;overflow-wrap:break-word;min-width:0!important;max-width:110px}
  html[data-tegh-design] body .wp-payroll .wp-run-grid thead th:first-child{max-width:none}
@@ -727,6 +749,12 @@ index 742ae7c..fc29cbe 100644
 +   ViewTransition opt-in disabled", 3 of 9 first-company runs) as an uncaught page error. The reload no longer animates;
 +   in-app page transitions (same-document) are unchanged. */
 +@view-transition{navigation:none}
++/* R224 V-30: the light-theme warning colour (#a06a08) is used as text ("Not uploaded" badges on Bank Statements, warning
++   notes) and gave 3.9:1 on its own tinted background; WCAG AA needs 4.5:1. Darker in light themes only (the dark themes
++   set their own value with a more specific selector). */
++:root{--tegh-warning:#74500a}
++/* R224 V-31: the Profit and Loss "Columns" box cut "Selected-period total" short. */
++html[data-tegh-shell] form[data-r20-profit-form] select[name=columnsMode]{min-width:200px}
 diff --git a/assets/tegh-workflow-v5700.js b/assets/tegh-workflow-v5700.js
 index 2ef055e..47b75f7 100644
 --- a/assets/tegh-workflow-v5700.js
