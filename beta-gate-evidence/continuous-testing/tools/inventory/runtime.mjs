@@ -165,7 +165,7 @@ if (layout === 'side' || gotLayout !== 'top') {
   const items = await sideItems(); fs.writeFileSync(`${OUT}/${tagRun}-menu.json`, JSON.stringify(items));
   for (const [par, it] of items) {
     cur = `${par} › ${it === null ? '(module page)' : typeof it === 'object' ? (it.tab ? it.tab + ' › ' : '') + it.card : it}`; errs.length = 0;
-    try { const t0 = Date.now(); await clickSide(par, it); const s = await settle(t0); await inspect(cur, s.ms, s.stuck); count++; if (SWEEP && !s.stuck) await sweepScreen(cur, () => clickSide(par, it)); await extras(cur); }
+    try { const t0 = Date.now(); await clickSide(par, it); const s = await settle(t0); await inspect(cur, s.ms, s.stuck); count++; if (SWEEP && !s.stuck && par !== 'Reports') await sweepScreen(cur, () => clickSide(par, it)); await extras(cur); }
     catch (e) { note('menu item could not be opened', cur, String(e.message).split('\n')[0].slice(0, 200)); }
     await closeOverlays();
   }

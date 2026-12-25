@@ -32,3 +32,9 @@ Each item: screen · what a premium product would show · what Tegh shows · cla
 | V-20 | Bank Reconciliation Report at 390 px | Date filters cut to "01/01/20" | Phone layout | OPEN |
 | V-21 | Bank General Ledger, Bank Transaction Report at 390 px | "From" label floats above the wrong column; "To" alone on its line | Phone layout, systemic report filters | OPEN |
 | D-01 | Dark theme (11 sheets) | No contrast or colour problems seen on the reviewed screens; amounts, badges and headings readable | Review | OK |
+| V-10 | (update) | Bank Transaction Report: one Download menu (beside Generate Report, as R183 placed it); R183 suite 5/5 | | FIXED |
+| V-14 | (update) | Not on Invoice Intelligence itself: the message came from the sweep's click on the previous screen (absent in every run without the sweep) | | EXPLAINED |
+| T-02 | (update) | Inventory report Show is a read (GET); the "Not saved" message was left from an earlier screen in the sweep | | EXPLAINED |
+| T-03 | Crawler | In the sweep run the Reports catalogue's report cards could not be clicked after the sweep had changed the catalogue's saved filters; the sweep now skips the catalogue screen | Test fault | FIXED in crawler |
+| V-22 | Receivables › Customer Ledgers at 390 px | 8.1–8.9 s to open on the large company (Bank reconciliation 8.5 s) | Speed | OPEN |
+| V-23 | Top navigation › module "Open workspace" pages | Section cards 1,408 px wide with 16–26 % of the width used | Density | OPEN |

@@ -294,10 +294,10 @@ index 24a15bc..b5e9050 100644
        const controlBalanceCache=new Map();const contraRows=(rows,accountId)=>{const type=(w.accounts||[]).find(x=>String(x.id)===String(accountId))?.type;return rows.filter(x=>(Number(x.amountCents)>0&&type==='expense')||(Number(x.amountCents)<0&&type==='income'))};
        const postPreview=()=>{
 diff --git a/assets/tegh-theme-r203.css b/assets/tegh-theme-r203.css
-index 742ae7c..7de4e5c 100644
+index 742ae7c..9e8293f 100644
 --- a/assets/tegh-theme-r203.css
 +++ b/assets/tegh-theme-r203.css
-@@ -3138,3 +3138,92 @@ html[data-tegh-design] body .wp-payroll [data-wp-period-problem]{grid-column:1/-
+@@ -3138,3 +3138,95 @@ html[data-tegh-design] body .wp-payroll [data-wp-period-problem]{grid-column:1/-
  html[data-tegh-design] body .wp-payroll [data-wp-run-who]{grid-column:1/-1}
  html[data-tegh-design] body .wp-payroll .wp-run-grid thead th{white-space:normal!important;word-break:normal;overflow-wrap:break-word;min-width:0!important;max-width:110px}
  html[data-tegh-design] body .wp-payroll .wp-run-grid thead th:first-child{max-width:none}
@@ -390,6 +390,9 @@ index 742ae7c..7de4e5c 100644
 +  tr[data-r151-line] select[name=taxKey]{min-width:130px}
 +  tr[data-r151-line] select[name=accountId]{min-width:190px}
 +}
++/* R224 V-10: Bank Transaction Report had two Download menus. The one beside Generate Report (placed there in R183)
++   stays; the page-header copy is hidden on this report. */
++.srp-page[data-srp-page="report-bank-transactions"] .srp-page-head [data-tegh-report-actions]{display:none !important}
 diff --git a/assets/tegh-workflow-v5700.js b/assets/tegh-workflow-v5700.js
 index 2ef055e..47b75f7 100644
 --- a/assets/tegh-workflow-v5700.js
