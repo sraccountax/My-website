@@ -189,17 +189,19 @@ await t('MR-16', 'Screens that looked wrong to an accountant: an empty new journ
   const ok = out.journal && !out.journal.red && /Enter debit and credit/.test(out.journal.text) && out.downloads <= 1 && out.slots <= 1 && /Bank General Ledger/.test(out.title || '') && !errs.length;
   return {ok, info: JSON.stringify({...out, errs})};
 });
-await t('MR-17', 'Layout an accountant noticed: the Bank Accounts frame ends after the last account instead of stretching to the bottom of the page, and the grey background behind a "New General Ledger account" window covers the whole screen (no white strip at the bottom or right)', async () => {
+await t('MR-17', 'Layout an accountant noticed: the Bank Accounts frame ends after the last account instead of stretching to the bottom of the page, and shows the accounts (R224: it had shrunk to an empty strip), and the grey background behind a "New General Ledger account" window covers the whole screen (no white strip at the bottom or right)', async () => {
   errs.length = 0; const out = {};
   await p.evaluate(() => TeghPortal.invokeMenuAction('Banking', 'Manage Bank Accounts')); await p.waitForTimeout(3000);
   out.bank = await p.evaluate(() => { const c = document.querySelector('.r28-bank-directory'); if (!c) return null; const r = c.getBoundingClientRect(); const last = [...c.querySelectorAll('*')].filter(e => e.getBoundingClientRect().height > 0 && (e.matches('button,a,input,select') || (!e.children.length && e.textContent.trim()))).reduce((m, e) => Math.max(m, e.getBoundingClientRect().bottom), r.top); return {h: Math.round(r.height), slack: Math.round(r.bottom - last)}; });
+  // R224: the frame must also show every account (the R221 fix let it shrink to an empty 38 px strip).
+  out.rows = await p.evaluate(() => { const c = document.querySelector('.r28-bank-directory'); if (!c) return null; const cr = c.getBoundingClientRect(); const rows = [...c.querySelectorAll('.r28-bank-account-row')]; const shown = rows.filter(r => { const b = r.getBoundingClientRect(); return b.height > 20 && b.top >= cr.top - 1 && b.top < cr.bottom - 20; }).length; return {rows: rows.length, shown, frame: Math.round(cr.height)}; });
   await p.evaluate(() => TeghPortal.invokeMenuAction('Advanced accounting', 'Fixed Assets')); await p.waitForTimeout(3000);
   const add = p.locator('.stage button').filter({hasText: /Add|New/}).first(); if (await add.count()) { await add.click(); await p.waitForTimeout(1500); }
   out.opened = await p.evaluate(() => { const s = [...document.querySelectorAll('.stage select')].find(s => s.getBoundingClientRect().width > 0 && [...s.options].some(o => /new.*account/i.test(o.textContent))); if (!s) return false; s.value = [...s.options].find(o => /new.*account/i.test(o.textContent)).value; s.dispatchEvent(new Event('change', {bubbles: true})); return true; });
   await p.waitForTimeout(2000);
   out.scrim = await p.evaluate(() => { const s = document.querySelector('.srp-modal-scrim'); if (!s) return null; const r = s.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height), innerWidth, innerHeight]; });
   await p.keyboard.press('Escape'); await p.waitForTimeout(500);
-  const ok = out.bank && out.bank.slack < 60 && out.opened && out.scrim && out.scrim[0] === out.scrim[2] && out.scrim[1] === out.scrim[3] && !errs.length;
+  const ok = out.bank && out.bank.slack < 60 && out.rows && out.rows.rows > 0 && out.rows.shown >= Math.min(out.rows.rows, 3) && out.opened && out.scrim && out.scrim[0] === out.scrim[2] && out.scrim[1] === out.scrim[3] && !errs.length;
   return {ok, info: JSON.stringify({...out, errs})};
 });
 await t('MR-18', 'Layout an accountant noticed: on Create Vendor the Payment & accounting boxes line up in each row at 1440 and 1920 wide (a wrapped "Default Expense or Asset Account" label no longer pushes its box lower), and Receivable Ageing does not show a strip repeating the report subtitle while the report is still loading', async () => {

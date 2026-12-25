@@ -274,10 +274,10 @@ index 24a15bc..b5e9050 100644
        const controlBalanceCache=new Map();const contraRows=(rows,accountId)=>{const type=(w.accounts||[]).find(x=>String(x.id)===String(accountId))?.type;return rows.filter(x=>(Number(x.amountCents)>0&&type==='expense')||(Number(x.amountCents)<0&&type==='income'))};
        const postPreview=()=>{
 diff --git a/assets/tegh-theme-r203.css b/assets/tegh-theme-r203.css
-index 742ae7c..6159182 100644
+index 742ae7c..ab83134 100644
 --- a/assets/tegh-theme-r203.css
 +++ b/assets/tegh-theme-r203.css
-@@ -3138,3 +3138,69 @@ html[data-tegh-design] body .wp-payroll [data-wp-period-problem]{grid-column:1/-
+@@ -3138,3 +3138,76 @@ html[data-tegh-design] body .wp-payroll [data-wp-period-problem]{grid-column:1/-
  html[data-tegh-design] body .wp-payroll [data-wp-run-who]{grid-column:1/-1}
  html[data-tegh-design] body .wp-payroll .wp-run-grid thead th{white-space:normal!important;word-break:normal;overflow-wrap:break-word;min-width:0!important;max-width:110px}
  html[data-tegh-design] body .wp-payroll .wp-run-grid thead th:first-child{max-width:none}
@@ -347,6 +347,13 @@ index 742ae7c..6159182 100644
 +[data-r186-actions]{min-width:30px;min-height:28px;padding:2px 8px !important;font-size:16px;line-height:1;letter-spacing:.06em}
 +/* R224 V-01: the button under the empty detail panel's instruction no longer touches its last line. */
 +[data-r121-excluded]{margin-top:14px}
++
++/* R224 V-09: Manage Bank Accounts showed an empty 38 px frame on every role and size. The R221 rule that stopped the
++   frame stretching to the page bottom (flex:0 1 auto; min-height:0) let it shrink to nothing, because a scrolling list
++   counts as zero height; every account was cut off. The frame is now as tall as its accounts and scrolls only when
++   they do not fit on the page. */
++.r22-workspace>.srp-card.r28-bank-directory.r22-fill-path{flex:0 0 auto !important;max-height:100%}
++.r22-workspace>.srp-card.r28-bank-directory .r28-bank-account-list{flex:1 1 auto;min-height:0}
 diff --git a/assets/tegh-workflow-v5700.js b/assets/tegh-workflow-v5700.js
 index 2ef055e..47b75f7 100644
 --- a/assets/tegh-workflow-v5700.js
