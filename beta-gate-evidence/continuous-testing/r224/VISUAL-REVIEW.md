@@ -28,3 +28,7 @@ Each item: screen · what a premium product would show · what Tegh shows · cla
 | V-18 | Banking › Manage Bank Accounts | Each account repeats "Institution Not Available · Account Number Not Available" and "Not Available" four times | Wording, density | OPEN |
 | V-11 | (update) | Document line selects show "— Custom line —", "Auto · ON 13%", "4000 · Service Revenue" | | FIXED |
 | T-02 | Crawler | The crawler blocked report "Show" requests that are reads, so inventory reports showed "Not saved" | Test fault | FIX in crawler |
+| V-19 | Advanced › Collections | The Recommended column showed a bare lowercase "final" (and "firm", "friendly") | Wording | FIXED ("Final notice", "Firm reminder", "Friendly reminder") |
+| V-20 | Bank Reconciliation Report at 390 px | Date filters cut to "01/01/20" | Phone layout | OPEN |
+| V-21 | Bank General Ledger, Bank Transaction Report at 390 px | "From" label floats above the wrong column; "To" alone on its line | Phone layout, systemic report filters | OPEN |
+| D-01 | Dark theme (11 sheets) | No contrast or colour problems seen on the reviewed screens; amounts, badges and headings readable | Review | OK |
