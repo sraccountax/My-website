@@ -62,12 +62,12 @@ async function country(set, existingCompany) {
   rec(`WP-${K}-06`, `${K}: paying the run clears net pay owed and takes the net pay from the bank`, pay.s === 200 && gl(C, d.netPay) - net0 === exp.net && gl(C, bankLedger) - bank0 === -exp.net, JSON.stringify({pay: [pay.s, pay.b?.code], netCleared: gl(C, d.netPay) - net0, bank: gl(C, bankLedger) - bank0}));
   // September repeats August (including the overtime), then is reversed.
   const before = tbAll(C);
-  const r2 = need('run2', await P('runs', {periodStart: '2026-09-01', periodEnd: '2026-09-30', payDate: '2026-09-30', frequency: 'monthly', copyFrom: 'last'}), [201]);
+  const r2 = need('run2', await P('runs', {periodStart: '2026-09-01', periodEnd: '2026-09-30', payDate: '2026-09-30', frequency: 'monthly', copyFrom: 'last', carryOneOffs: true}), [201]); // R223: one-off amounts (the overtime) are repeated only when asked
   let run2 = (await o.call('world-payroll/workspace')).b.payroll.runs.find(r => r.id === r2.run.id);
   const p2 = await P('runs/post', {runId: run2.id});
   const rv = await P('runs/reverse', {runId: run2.id, reversalDate: '2026-09-30', reason: 'Coverage reversal'});
   run2 = (await o.call('world-payroll/workspace')).b.payroll.runs.find(r => r.id === run2.id);
-  rec(`WP-${K}-07`, `${K}: "repeat the last pay run" copies August (same totals, overtime included); posting and reversing it leaves the books exactly as before`, run2.grossCents === exp.gross && run2.netCents === exp.net && p2.s === 200 && rv.s === 200 && run2.status === 'reversed' && tbAll(C) === before, JSON.stringify({run2: [run2.grossCents, run2.netCents, run2.status], p2: p2.s, rv: [rv.s, rv.b?.code], same: tbAll(C) === before}));
+  rec(`WP-${K}-07`, `${K}: "repeat the last pay run" with its one-off amounts copies August (same totals, overtime included); posting and reversing it leaves the books exactly as before`, run2.grossCents === exp.gross && run2.netCents === exp.net && p2.s === 200 && rv.s === 200 && run2.status === 'reversed' && tbAll(C) === before, JSON.stringify({run2: [run2.grossCents, run2.netCents, run2.status], p2: p2.s, rv: [rv.s, rv.b?.code], same: tbAll(C) === before}));
   return {C, comp, emps, run, d};
 }
 const out = {};
@@ -84,7 +84,7 @@ try {
   const vr = await v.call('world-payroll/workspace'), vw = await v.call('world-payroll/runs', {method: 'POST', json: {periodStart: '2026-09-01', periodEnd: '2026-09-30', payDate: '2026-09-30', frequency: 'monthly'}});
   rec('WP-ROLE', 'A read-only user cannot create a pay run (and the change is refused by the server)', vw.s === 403, JSON.stringify({read: vr.s, write: [vw.s, vw.b?.code]}));
   o.cid = A.C; await o.call('period-close', {method: 'POST', json: {closedThroughDate: '2026-08-31'}});
-  const late = need('late', await P('runs', {periodStart: '2026-08-01', periodEnd: '2026-08-31', payDate: '2026-08-31', frequency: 'monthly', copyFrom: 'structure'}), [201]);
+  const late = need('late', await P('runs', {periodStart: '2026-07-01', periodEnd: '2026-07-31', payDate: '2026-07-31', frequency: 'monthly', copyFrom: 'structure'}), [201]);
   const lp = await P('runs/post', {runId: late.run.id});
   rec('WP-LOCK', 'A pay run dated in a closed period is refused when posted', lp.s === 409 && /period/.test(lp.b?.code || ''), JSON.stringify([lp.s, lp.b?.code, lp.b?.error]));
   await P('runs/delete', {runId: late.run.id});

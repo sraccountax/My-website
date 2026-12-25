@@ -23,24 +23,26 @@ if (await par.getAttribute('aria-expanded').catch(() => null) !== 'true') await 
 const items = await p.evaluate(() => { const el = document.querySelector('aside.sidebar nav .srp-nav-parent[data-srp-label="Payroll"]'); return el?.nextElementSibling ? [...el.nextElementSibling.querySelectorAll('button')].filter(x => !x.hidden).map(x => x.textContent.trim().replace(/\s+/g, ' ')) : []; });
 rec('PU-01', `${COUNTRY}: the Payroll menu shows the same items as every country (set-up, employees and pay, pay runs, register) and no country-specific screens`, items.length >= 3 && items.length <= 5 && !items.some(x => /CRA|Remittance|Quick Calc|Verification|Tax Center/i.test(x)), items.join(' | '));
 const open = async label => { await par.locator('xpath=following-sibling::*[1]').locator('button').filter({hasText: new RegExp(label, 'i')}).first().click({timeout: 5000}); await p.waitForTimeout(1500); };
-// Components.
-await open('Set-up|Set up');
+// Components (R222: Salary Structures is its own page; each component has a category).
+await open('Salary Structures');
 if (PHONE) { await p.setViewportSize({width: +W, height: +H}); await p.waitForTimeout(1200); }
-const addComp = async (kind, name) => { const f = p.locator('[data-wp-component-form]'); await f.locator('select[name=kind]').selectOption(kind); await f.locator('input[name=name]').fill(name); await f.locator('button[type=submit]').click(); await p.waitForTimeout(1500); };
-for (const [k, n] of [['earning', 'Basic salary'], ['earning', 'Allowance'], ['deduction', 'Income tax'], ['employer', 'Employer pension']]) await addComp(k, n);
+const addComp = async (kind, category, name) => { await p.click('[data-wp-comp-add]'); await p.waitForTimeout(300); const f = p.locator('[data-wp-component-form]'); await f.locator('select[name=kind]').selectOption(kind); await p.waitForTimeout(150); await f.locator('select[name=category]').selectOption(category); await f.locator('input[name=name]').fill(name); await f.locator('button[type=submit]').click(); await p.waitForTimeout(1500); };
+for (const [k, c, n] of [['earning', 'regular', 'Basic salary'], ['earning', 'allowance', 'Allowance'], ['deduction', 'tax', 'Income tax'], ['employer', 'benefit', 'Employer pension']]) await addComp(k, c, n);
 const compRows = await p.locator('[data-wp-components] tbody tr').count();
 rec('PU-02', `${COUNTRY}: four pay components are added from the form and listed under Earnings, Deductions and Employer contributions`, compRows >= 4 && Number(sql(`SELECT COUNT(*) FROM world_pay_components WHERE company_id='${C}'`)) === 4, `rows ${compRows}`);
-// Employee.
-await p.locator('[data-wp-tab="employees"]').click(); await p.waitForTimeout(1500);
+// Employee (R222: Payroll Set-up lists employees; regular pay comes from a yearly salary of 36,000.00 paid monthly).
+if (PHONE) { await p.setViewportSize({width: 1440, height: 900}); await p.waitForTimeout(800); } await open('Payroll Set-up'); if (PHONE) { await p.setViewportSize({width: +W, height: +H}); await p.waitForTimeout(1200); }
+await p.click('[data-wp-add-employee]'); await p.waitForTimeout(500);
 const ef = p.locator('[data-wp-employee-form]'); await ef.locator('input[name=employeeNumber]').fill('E-001'); await ef.locator('input[name=name]').fill('Priya Example');
-const amounts = {'Basic salary': '3000.00', 'Allowance': '500', 'Income tax': '450.50', 'Employer pension': '210'};
-for (const [n, v] of Object.entries(amounts)) await ef.locator('label', {hasText: n}).locator('input').fill(v);
+await ef.locator('select[name=payBasis]').selectOption('salary'); await ef.locator('select[name=payFrequency]').selectOption('monthly'); await ef.locator('input[name=rate]').fill('36000'); await ef.locator('input[name=effectiveFrom]').fill('2026-01-01'); // R223
+const amounts = {'Allowance': '500', 'Income tax': '450.50', 'Employer pension': '210'};
+for (const [n, v] of Object.entries(amounts)) await ef.locator(`input[aria-label="${n} amount per pay period"]`).fill(v);
 const live = await ef.locator('[data-wp-emp-totals]').innerText();
 await ef.locator('button[type=submit]').click(); await p.waitForTimeout(1500);
 rec('PU-03', `${COUNTRY}: an employee with a pay structure is added; the form shows gross 3,500.00, net 3,049.50 and employer 210.00 as you type`, /3,500\.00/.test(live) && /3,049\.50/.test(live) && /210\.00/.test(live) && Number(sql(`SELECT COUNT(*) FROM world_pay_employees WHERE company_id='${C}'`)) === 1, live);
-// Pay run: create from structures, post.
-await p.locator('[data-wp-tab="runs"]').click(); await p.waitForTimeout(1500);
-const rf = p.locator('[data-wp-run-form]'); await rf.locator('input[name=periodStart]').fill('2026-09-01'); await rf.locator('input[name=periodEnd]').fill('2026-09-30'); await rf.locator('input[name=payDate]').fill('2026-09-30');
+// Pay run: create from each employee's pay, post.
+if (PHONE) { await p.setViewportSize({width: 1440, height: 900}); await p.waitForTimeout(800); } await open('Pay Runs'); if (PHONE) { await p.setViewportSize({width: +W, height: +H}); await p.waitForTimeout(1200); }
+const rf = p.locator('[data-wp-run-form]'); await rf.locator('select[name=frequency]').selectOption('monthly'); await rf.locator('input[name=periodStart]').fill('2026-09-01'); await rf.locator('input[name=periodStart]').dispatchEvent('change'); await rf.locator('input[name=periodEnd]').fill('2026-09-30'); await rf.locator('input[name=payDate]').fill('2026-09-30'); await rf.locator('input[name=periodEnd]').dispatchEvent('change');
 await rf.locator('button[type=submit]').click(); await p.waitForTimeout(2000);
 await p.locator('[data-wp-post]').click(); await p.waitForTimeout(2500);
 const status = await p.locator('[data-wp-run-status]').getAttribute('data-wp-run-status').catch(() => '');

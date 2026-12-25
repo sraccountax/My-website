@@ -63,6 +63,7 @@ const addEmp = async (e) => {
   const blank = await f.evaluate(x => ({title: x.querySelector('h3').textContent, name: x.name.value, rate: x.rate.value, submit: x.querySelector('button[type=submit]').textContent, buttons: [...x.querySelectorAll('.srp-actions button')].map(b => b.textContent.trim())}));
   await f.locator('input[name=name]').fill(e.name); await f.locator('select[name=payBasis]').selectOption(e.basis); await f.locator('select[name=payFrequency]').selectOption(e.freq); await f.locator('input[name=rate]').fill(e.rate);
   if (e.hours) await f.locator('input[name=hours]').fill(e.hours);
+  await f.locator('input[name=effectiveFrom]').fill(e.from || '2026-01-01'); // R223: the hire date is chosen, not defaulted
   await p.waitForTimeout(300); const live = await f.locator('[data-wp-emp-totals]').innerText();
   await f.locator('button[type=submit]').click(); await p.waitForTimeout(1800);
   const after = await p.evaluate(() => ({form: !!document.querySelector('[data-wp-employee-form]'), rows: document.querySelectorAll('[data-wp-employees] tbody tr[data-wp-employee]').length}));

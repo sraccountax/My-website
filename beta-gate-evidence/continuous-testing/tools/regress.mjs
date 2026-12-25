@@ -389,6 +389,7 @@ await t('MR-29', 'Payroll Set-up: after Add employee saves, the form closes and 
     if (await q.locator('[data-wp-add-employee]').count()) await q.click('[data-wp-add-employee]'); await q.waitForTimeout(500);
     const f = q.locator('[data-wp-employee-form]'); await f.locator('input[name=employeeNumber]').fill('M-9'); await f.locator('input[name=name]').fill('Nora New');
     if (await f.locator('input[name=rate]').count()) await f.locator('input[name=rate]').fill('50000');
+    await f.locator('input[name=effectiveFrom]').fill('2026-01-01'); // R223: the hire date is chosen
     await f.locator('button[type=submit]').click(); await q.waitForTimeout(2000);
     const afterSave = await q.evaluate(() => { const g = document.querySelector('[data-wp-employee-form]'); return g ? {open: true, name: g.querySelector('[name=name]')?.value, title: g.querySelector('h3')?.textContent} : {open: false}; });
     if (await q.locator('[data-wp-add-employee]').count()) await q.click('[data-wp-add-employee]'); else await q.locator('[data-wp-new]').click().catch(() => {}); await q.waitForTimeout(500);
