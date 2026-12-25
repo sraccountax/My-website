@@ -235,7 +235,7 @@ index 799f401..7537ea0 100644
      $('[data-sites-profit]',body).onclick=()=>window.TeghPortal?.openFinancialReport?.('profit-loss',months.length?{start:months[0].periodStart,end:months.at(-1).periodEnd}:{});
      const chart=$('[data-dashboard-profit-chart]',body);chart.innerHTML=signedProfitLossChart(months,currency,period,chart.clientWidth||520)+exactTable(['Month','Income','Expenses','Net profit'],months.map(row=>[row.label,money(row.incomeCents,currency),money(row.expenseCents,currency),money(row.netIncomeCents,currency)]),'Posted monthly figures');chart.dataset.ready='true';chart.removeAttribute('role');
 diff --git a/assets/tegh-gate-v5990.js b/assets/tegh-gate-v5990.js
-index c81376b..6b5abb5 100644
+index c81376b..bec4cf8 100644
 --- a/assets/tegh-gate-v5990.js
 +++ b/assets/tegh-gate-v5990.js
 @@ -113,7 +113,7 @@
@@ -247,6 +247,21 @@ index c81376b..6b5abb5 100644
    let sessionController = null;
    let opening = false;
    let appOpened = false;
+@@ -1456,12 +1456,12 @@
+     const ref=lastAuth?.indiaReference||{};const holder=document.createElement('section');holder.className='sr-first-owner-setup in7-first';holder.dataset.in7First='1';
+     holder.innerHTML=`<header><span>T</span><div><small>India edition</small><h2>Set up your Indian business.</h2><p>Books are kept in Indian rupees with an Indian chart of accounts. Tax codes, payroll and TDS sections are added after the company exists.</p></div></header>${in7CompanyFormMarkup(ref,{},'create')}`;
+     wizard.parentElement?.insertBefore(holder,wizard);
+-    in7BindCompanyForm(holder.querySelector('form'),ref,async data=>{const response=await window.fetch(`/api/index.php?route=companies&v=${BUILD}`,{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':lastAuth?.csrfToken||''},body:JSON.stringify({...data,country:'India'}),credentials:'same-origin',cache:'no-store'});const body=await response.json().catch(()=>({}));if(!response.ok)throw Error(body.error||'The company could not be created.');const id=body.company?.id;try{if(id){localStorage.setItem('sr-accountax-company',id);localStorage.setItem('sr-accountax-companies',JSON.stringify([id]))}}catch{}location.reload()});
++    in7BindCompanyForm(holder.querySelector('form'),ref,async data=>{const response=await window.fetch(`/api/index.php?route=companies&v=${BUILD}`,{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':lastAuth?.csrfToken||''},body:JSON.stringify({...data,country:'India'}),credentials:'same-origin',cache:'no-store'});const body=await response.json().catch(()=>({}));if(!response.ok)throw Error(body.error||'The company could not be created.');const id=body.company?.id;try{if(id){localStorage.setItem('sr-accountax-company',id);localStorage.setItem('sr-accountax-companies',JSON.stringify([id]))}}catch{}(window.teghPlainReload||(()=>location.reload()))()});
+   }
+   function installFirstCompanyOnboarding(){
+     if(firstCompanyCountry()&&firstCompanyCountry()!=='Canada')return; // R210: only the Canadian set-up has this onboarding bar
+     if(!document.querySelector('[data-r157-first-steps]')){const wizard=document.querySelector('.company-create,.company-wizard');if(wizard?.parentElement){const bar=document.createElement('nav');bar.className='r157-first-steps';bar.dataset.r157FirstSteps='1';bar.setAttribute('aria-label','Onboarding steps');
+-      bar.innerHTML=`<p><b>Onboarding · Step 1 of 6</b> Create your company. The next steps open as soon as it exists.</p><label class="r157-first-tz">Company time zone <select data-r157-tz>${firstCompanyTimezoneOptions()}</select></label><ol>${['Company','Chart of accounts','Tax codes','Bank accounts','Data import','Team & invoices'].map((label,i)=>`<li class="${i===0?'active':'locked'}"><span>${i+1}</span>${label}</li>`).join('')}</ol>`;
++      /* R224 FT-U1: the time zone is asked in the company form, after the country, not in this bar. */bar.innerHTML=`<p><b>Onboarding · Step 1 of 6</b> Create your company. The next steps open as soon as it exists.</p><ol>${['Company','Chart of accounts','Tax codes','Bank accounts','Data import','Team & invoices'].map((label,i)=>`<li class="${i===0?'active':'locked'}"><span>${i+1}</span>${label}</li>`).join('')}</ol>`;
+       wizard.parentElement.insertBefore(bar,wizard.parentElement.firstChild)}}
+     // The full-accounting company wizard is part of the core module; its request gets the onboarding flag and the
+     // browser's time zone here. Only the first-company screen is affected.
 @@ -1470,12 +1470,15 @@
    }
    function ownerCompanySetupMarkup(){
@@ -265,6 +280,15 @@ index c81376b..6b5abb5 100644
    }
    // R194: the first-company screen (Canadian wizard, Guided/Full choice or the India form) offers Sign out, so a person
    // who does not want to create a company now can leave. The logout response returns this gate to sign-in.
+@@ -1538,7 +1541,7 @@
+     form.onsubmit=async event=>{event.preventDefault();err.hidden=true;const f=Object.fromEntries(new FormData(form));const btn=form.querySelector('[type=submit]');btn.disabled=true;
+       try{const body={name:f.name,legalName:f.legalName||f.name,businessType:f.businessType,country,province:f.province||'',currency:f.currency,accountingBasis:f.accountingBasis,fiscalYearEndDate:f.fiscalYearEndDate,booksStartDate:f.booksStartDate,moduleMode:'accounting',payrollPostingMode:'none',coaMode:'default',reportingFramework:'not_set',onboarding:true};
+         const response=await window.fetch(`/api/index.php?route=companies&v=${BUILD}`,{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':lastAuth?.csrfToken||''},body:JSON.stringify(body),credentials:'same-origin',cache:'no-store'});
+-        const out=await response.json().catch(()=>({}));if(!response.ok)throw Error(out.error||'The company could not be created.');const id=out.company?.id;setFirstCompanyCountry('');try{if(id){localStorage.setItem('sr-accountax-company',id);localStorage.setItem('sr-accountax-companies',JSON.stringify([id]))}}catch{}location.reload()}
++        const out=await response.json().catch(()=>({}));if(!response.ok)throw Error(out.error||'The company could not be created.');const id=out.company?.id;setFirstCompanyCountry('');try{if(id){localStorage.setItem('sr-accountax-company',id);localStorage.setItem('sr-accountax-companies',JSON.stringify([id]))}}catch{}(window.teghPlainReload||(()=>location.reload()))()}
+       catch(e){err.textContent=e.message;err.hidden=false;btn.disabled=false}};
+   }
+   function installFirstCompanyExperience(forceChoice=false){
 @@ -1578,6 +1581,10 @@
      // deliberately core-only: loading portal, Tegh AI and dashboard observers on
      // the onboarding DOM can make enhancement code react to its own mutations.
@@ -327,7 +351,7 @@ index da828f2..a8eb58f 100644
            <form class="srp-form" data-inv-count><div class="srp-form-grid"><label>Location<select name="locationId">${locOpts}</select></label><label>Count date<input name="date" type="date" value="${esc(todayIso())}" required></label>
            <div class="srp-table-wrap"><table class="srp-table"><thead><tr><th>Item</th><th class="num">Counted</th></tr></thead><tbody>${items.filter(i=>i.tracked).map(i=>`<tr><td>${esc(i.name)}</td><td class="num"><input name="c_${esc(i.id)}" type="number" min="0" step="0.001" inputmode="decimal" aria-label="Counted ${esc(i.name)}"></td></tr>`).join('')}</tbody></table></div></div><div class="srp-actions"><button class="srp-btn">Submit count</button></div></form>
 diff --git a/assets/tegh-portal-v5990.js b/assets/tegh-portal-v5990.js
-index 24a15bc..03b6d6d 100644
+index 24a15bc..95fc211 100644
 --- a/assets/tegh-portal-v5990.js
 +++ b/assets/tegh-portal-v5990.js
 @@ -63,7 +63,7 @@ const TeghPortal = (() => {
@@ -423,6 +447,15 @@ index 24a15bc..03b6d6d 100644
      if(!nav._teghResizeObserver&&typeof ResizeObserver==='function'){let frame=0;nav._teghResizeObserver=new ResizeObserver(()=>{if(frame)return;frame=requestAnimationFrame(()=>{frame=0;fit()})});nav._teghResizeObserver.observe(nav)}
    }
    function buildTopPrimaryNavigation(app){
+@@ -4625,7 +4630,7 @@ const TeghPortal = (() => {
+       body.innerHTML=`<section class="srp-card in1-company">${F.markup(ref,{},'create')}</section>`;
+       F.bind($('[data-in7-company-form]',body),ref,async data=>{let r;try{r=await api('companies',{method:'POST',json:{...data,country:'India'}})}catch(error){throw Error(userFacingError(error))}
+         const id=r.company?.id;if(!id)throw Error('The company was not returned.');toast('Company created',`${data.name} is ready. Next: work down the set-up checklist in India Home.`,'success');
+-        authCache=null;try{localStorage.setItem('sr-accountax-company',id);localStorage.setItem('sr-accountax-companies',JSON.stringify([id]))}catch{}location.reload()});
++        authCache=null;try{localStorage.setItem('sr-accountax-company',id);localStorage.setItem('sr-accountax-companies',JSON.stringify([id]))}catch{}(window.teghPlainReload||(()=>location.reload()))()});
+     },{module:'My account'});
+   }
+   /* R210: the country chosen for a new company decides its version. Choosing India opens the India set-up when it is available. */
 @@ -5454,7 +5459,7 @@ const TeghPortal = (() => {
        const w=await workspace(),customers=w.customers||[],prepared=plainObject(options?.customer)?options.customer:(plainObject(options)?options:{}),editing=editId==='new'?prepared:customers.find(x=>x.id===editId)||null,showForm=editId==='new'||!!editing,locked=!!editing?.locked,terms=termsChoice(editing?.defaultTermsDays??30);
        const page=body.closest('.srp-page');if(page){page.dataset.teghRecordType=editing?.id?'customer':'';page.dataset.teghRecordName=editing?.id?String(editing.name||''):'';}
@@ -474,6 +507,15 @@ index 24a15bc..03b6d6d 100644
              // Keep open-payment application separate from the read-only ledger.
              // This panel stays current, independently of the ledger's date filter.
              const related=$('[data-ledger-apply-open]',body)?.closest('section');
+@@ -8602,7 +8609,7 @@ const late=(r?.payments||[]).filter(x=>x.status==='posted'&&!x.bankTransactionId
+     $('[data-account-tab="users"]',body)?.addEventListener('click',openUsers);
+     $('[data-profile]',body).onsubmit=async e=>{e.preventDefault();const f=e.currentTarget,btn=$('button',f);if(!btn)return;btn.disabled=true;try{await api('auth/profile',{method:'PUT',json:{displayName:f.displayName.value}});authCache=null;toast('Profile updated','Your display name was saved.','success');openAccount()}catch(err){toast('Profile not updated',err.message,'error');btn.disabled=false}};
+     $('[data-password]',body).onsubmit=async e=>{e.preventDefault();const f=e.currentTarget,btn=$('button',f);if(!btn)return;if(f.newPassword.value!==f.confirmPassword.value){toast('Passwords do not match','Enter the same new password in both fields.','error');return}btn.disabled=true;try{await api('auth/change-password',{method:'POST',json:{currentPassword:f.currentPassword.value,newPassword:f.newPassword.value}});f.reset();toast('Password changed','Other signed-in sessions were closed.','success')}catch(err){toast('Password not changed',err.message,'error')}finally{btn.disabled=false}};
+-    $$('[data-switch-company]',body).forEach(b=>b.onclick=()=>{localStorage.setItem('sr-accountax-company',b.dataset.switchCompany);location.reload()});
++    $$('[data-switch-company]',body).forEach(b=>b.onclick=()=>{localStorage.setItem('sr-accountax-company',b.dataset.switchCompany);(window.teghPlainReload||(()=>location.reload()))()});
+     $$('[data-edit-account-company]',body).forEach(b=>b.onclick=()=>openCompanyDetails(b.dataset.editAccountCompany));
+     $$('[data-delete-account-company]',body).forEach(b=>b.onclick=()=>openDeleteCompany(companies.find(c=>c.id===b.dataset.deleteAccountCompany)));
+     $$('[data-archive-account-company]',body).forEach(b=>b.onclick=()=>r159ArchiveCompany(companies.find(c=>c.id===b.dataset.archiveAccountCompany),b));
 @@ -9091,7 +9098,7 @@ const late=(r?.payments||[]).filter(x=>x.status==='posted'&&!x.bankTransactionId
      const selectors=['.sidebar nav button','.sidebar .side-foot button','.srp-page button','.srp-page label','.srp-page th','.stage > .content button','.stage > .content label','.stage > .content th',...headingSelectors];
      const elements=[];if(root.matches?.(selectors.join(',')))elements.push(root);root.querySelectorAll?.(selectors.join(',')).forEach(element=>elements.push(element));
@@ -483,6 +525,26 @@ index 24a15bc..03b6d6d 100644
    }
    function applyFinancialTableSemantics(root=document){
      const financialHeader=/\b(amount|balance|debit|credit|total|subtotal|tax|net|gross|price|cost|income|expense|cash|payable|receivable|variance|difference|budget|forecast|rate|wages?|deductions?|remittance|open balance)\b/i;
+diff --git a/assets/tegh-preflight-v5990.js b/assets/tegh-preflight-v5990.js
+index aa6d577..b4681d5 100644
+--- a/assets/tegh-preflight-v5990.js
++++ b/assets/tegh-preflight-v5990.js
+@@ -1,3 +1,15 @@
++/* R224 FT-E1: a cross-document view transition (@view-transition {navigation:auto}) that the browser aborts, for example
++   when the page reloads right after a company is created, rejected its promises with "Transition was aborted because of
++   invalid state" and nothing handled them. Handle them on both sides; reloads after creating or switching a company do not animate. */
++(() => {
++  const quiet = t => { if (!t) return; for (const k of ['ready', 'finished', 'updateCallbackDone']) { try { t[k]?.catch?.(() => {}); } catch {} } };
++  try {
++    window.addEventListener('pagereveal', e => quiet(e.viewTransition));
++    window.addEventListener('pageswap', e => quiet(e.viewTransition));
++    // A reload that replaces the screen after creating or switching a company does not animate (see teghPlainReload).
++    window.teghPlainReload = () => { try { const st = document.createElement('style'); st.textContent = '@view-transition{navigation:none}'; document.head.append(st); } catch {} window.location.reload(); };
++  } catch {}
++})();
+ (() => {
+   'use strict';
+   try {
 diff --git a/assets/tegh-registers-r23.js b/assets/tegh-registers-r23.js
 index f083a8e..34fc1d0 100644
 --- a/assets/tegh-registers-r23.js
@@ -516,10 +578,10 @@ index f083a8e..34fc1d0 100644
      const oldBankDefault=['date','bankAccount','description','moneyOutCents','moneyInCents','status'];
      const interimBankDefault=['date','bankAccount','description','reference','moneyOutCents','moneyInCents','status'];
 diff --git a/assets/tegh-theme-r203.css b/assets/tegh-theme-r203.css
-index 742ae7c..b31a161 100644
+index 742ae7c..fc29cbe 100644
 --- a/assets/tegh-theme-r203.css
 +++ b/assets/tegh-theme-r203.css
-@@ -3138,3 +3138,136 @@ html[data-tegh-design] body .wp-payroll [data-wp-period-problem]{grid-column:1/-
+@@ -3138,3 +3138,145 @@ html[data-tegh-design] body .wp-payroll [data-wp-period-problem]{grid-column:1/-
  html[data-tegh-design] body .wp-payroll [data-wp-run-who]{grid-column:1/-1}
  html[data-tegh-design] body .wp-payroll .wp-run-grid thead th{white-space:normal!important;word-break:normal;overflow-wrap:break-word;min-width:0!important;max-width:110px}
  html[data-tegh-design] body .wp-payroll .wp-run-grid thead th:first-child{max-width:none}
@@ -656,6 +718,15 @@ index 742ae7c..b31a161 100644
 +html[data-tegh-shell] .srp-page .r157-import-tile small{text-transform:none !important;letter-spacing:0 !important;font-weight:500}
 +/* R224 FT-V6: on the set-up page a top-right toast ("Setup complete") covered the steps-complete badge; there it shows bottom-right. */
 +html[data-tegh-shell] body:has(.r157-onb-hero) .srp-toast{top:auto !important;bottom:24px !important}
++/* R224 FT-U2: on the first-company screens the panel's rows stretched to the full height, leaving ~130 px between the
++   onboarding bar and the question card. The rows now pack together and the group stays centred. */
++html[data-sr-first-company="1"] .auth-panel{align-content:center !important;row-gap:20px}
++html[data-sr-first-company="1"] .auth-panel :is(.sr-first-experience-choice,.sr-first-owner-setup){margin-top:0;margin-bottom:0}
++/* R224 FT-E1: Tegh is one page, so every cross-document "navigation" is /app.html reloading itself after creating or
++   switching a company. Chrome intermittently aborted that transition ("Transition was aborted because of invalid state.
++   ViewTransition opt-in disabled", 3 of 9 first-company runs) as an uncaught page error. The reload no longer animates;
++   in-app page transitions (same-document) are unchanged. */
++@view-transition{navigation:none}
 diff --git a/assets/tegh-workflow-v5700.js b/assets/tegh-workflow-v5700.js
 index 2ef055e..47b75f7 100644
 --- a/assets/tegh-workflow-v5700.js
