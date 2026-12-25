@@ -221,6 +221,19 @@ index a53c2b2..7a64a4a 100644
      return `<div class="sra-section-head"><div><h2>Customer payment follow-up</h2><p>Prioritized by days overdue, with a retained action history.</p></div></div><div class="sra-card full"><div class="sra-table-wrap"><table class="sra-table"><thead><tr><th>Invoice</th><th>Overdue</th><th class="num">Balance</th><th>Last follow-up</th><th>Recommended</th><th>Action</th></tr></thead><tbody>${rows||'<tr><td colspan="6" class="sra-empty">No overdue invoices.</td></tr>'}</tbody></table></div></div>`;
    }
    function cashflow(){
+diff --git a/assets/tegh-forecast-v5300.js b/assets/tegh-forecast-v5300.js
+index 799f401..7537ea0 100644
+--- a/assets/tegh-forecast-v5300.js
++++ b/assets/tegh-forecast-v5300.js
+@@ -129,7 +129,7 @@
+     const period=months.length?`${date(months[0].periodStart)} – ${date(months.at(-1).periodEnd)}`:'No posted period';
+     $('[data-dashboard-profit-period]',body).textContent=period;
+     // R125: one plain sentence under the totals, so the chart answers "am I making money?".
+-    const plain=$('[data-dashboard-profit-plain]',body);if(plain){const net=totals[2],span=months.length===1?'this month':`these ${months.length} months`;plain.textContent=!months.length?'No income or expenses recorded yet.':net>=0?`Over ${span} you earned ${money(net,currency)} more than you spent.`:`Over ${span} you spent ${money(-net,currency)} more than you earned.`;plain.dataset.tone=net>=0?'good':'bad';}
++    const plain=$('[data-dashboard-profit-plain]',body);if(plain){const net=totals[2],span=months.length===1?'this month':`these ${months.length} months`;plain.textContent=!months.length||(!Number(totals[0])&&!Number(totals[1]))?`No income or expenses posted in ${span} yet.`:net>=0?`Over ${span} you earned ${money(net,currency)} more than you spent.`:`Over ${span} you spent ${money(-net,currency)} more than you earned.`;plain.dataset.tone=(!Number(totals[0])&&!Number(totals[1]))?'neutral':net>=0?'good':'bad';}
+     const netLabel=$('[data-dashboard-profit-total="2"]',body)?.previousElementSibling;if(netLabel)netLabel.textContent=totals[2]<0?'Loss':'Profit';
+     $('[data-sites-profit]',body).onclick=()=>window.TeghPortal?.openFinancialReport?.('profit-loss',months.length?{start:months[0].periodStart,end:months.at(-1).periodEnd}:{});
+     const chart=$('[data-dashboard-profit-chart]',body);chart.innerHTML=signedProfitLossChart(months,currency,period,chart.clientWidth||520)+exactTable(['Month','Income','Expenses','Net profit'],months.map(row=>[row.label,money(row.incomeCents,currency),money(row.expenseCents,currency),money(row.netIncomeCents,currency)]),'Posted monthly figures');chart.dataset.ready='true';chart.removeAttribute('role');
 diff --git a/assets/tegh-gate-v5990.js b/assets/tegh-gate-v5990.js
 index c81376b..6b5abb5 100644
 --- a/assets/tegh-gate-v5990.js
@@ -476,10 +489,10 @@ index f083a8e..34fc1d0 100644
      const oldBankDefault=['date','bankAccount','description','moneyOutCents','moneyInCents','status'];
      const interimBankDefault=['date','bankAccount','description','reference','moneyOutCents','moneyInCents','status'];
 diff --git a/assets/tegh-theme-r203.css b/assets/tegh-theme-r203.css
-index 742ae7c..a6ae9b8 100644
+index 742ae7c..36f56c6 100644
 --- a/assets/tegh-theme-r203.css
 +++ b/assets/tegh-theme-r203.css
-@@ -3138,3 +3138,122 @@ html[data-tegh-design] body .wp-payroll [data-wp-period-problem]{grid-column:1/-
+@@ -3138,3 +3138,125 @@ html[data-tegh-design] body .wp-payroll [data-wp-period-problem]{grid-column:1/-
  html[data-tegh-design] body .wp-payroll [data-wp-run-who]{grid-column:1/-1}
  html[data-tegh-design] body .wp-payroll .wp-run-grid thead th{white-space:normal!important;word-break:normal;overflow-wrap:break-word;min-width:0!important;max-width:110px}
  html[data-tegh-design] body .wp-payroll .wp-run-grid thead th:first-child{max-width:none}
@@ -602,6 +615,9 @@ index 742ae7c..a6ae9b8 100644
 +  html[data-tegh-shell] .r23-table td.r23-row-actions{display:table-cell;vertical-align:middle;white-space:nowrap}
 +  html[data-tegh-shell] .r23-table td.r23-row-actions>*+*{margin-left:4px}
 +}
++/* R224 V-03: the Match and Post prompt sat in the top third of a tall empty panel; it is centred in the panel's height. */
++html[data-tegh-shell] [data-r28-right-panel]:has(> .r28-workspace-empty){display:flex;flex-direction:column}
++html[data-tegh-shell] [data-r28-right-panel] > .r28-workspace-empty{flex:1 1 auto}
 diff --git a/assets/tegh-workflow-v5700.js b/assets/tegh-workflow-v5700.js
 index 2ef055e..47b75f7 100644
 --- a/assets/tegh-workflow-v5700.js
