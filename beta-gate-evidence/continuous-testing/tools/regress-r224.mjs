@@ -88,6 +88,34 @@ await t('MR-71', 'V-16 Inventory off: Stocked Items offers only "Add a product o
   const on = await look(); await on.b.close();
   return {ok: off.r.off && off.r.newForm && !off.r.track && !off.r.loc && !off.r.reorder && saved === 1 && !on.r.off && on.r.track && on.r.loc && on.r.reorder, info: {off: off.r, saved, on: on.r}};
 });
+await t('MR-72', 'V-17/V-22 Day Book downloads the report once (R223: twice, 4 MB then 9.9 MB on the large company); Customer and Vendor Ledgers load a light party list instead of the 6 MB workspace, with the same parties and order, id and name only for a stock keeper, another company refused; opening a ledger from the row Actions menu still shows its entries; V-25 the Action column is on screen with a long customer name; V-27 the ledger title is the customer name exactly as entered', async () => {
+  const L = process.env.GATE_L1 || sql("SELECT id FROM companies WHERE name='Limits L1' ORDER BY created_at LIMIT 1").trim(); if (!L) return {ok: false, info: 'Limits L1 not found'};
+  const out = {}; const {b, p} = await open(L, {w: 1440, h: 900});
+  try {
+    await p.waitForTimeout(3000);
+    const seen = []; p.on('request', r => { const u = r.url(); if (/route=/.test(u)) seen.push(decodeURIComponent(u.replace(/^.*route=/, '').split('&')[0])); });
+    seen.length = 0; await p.evaluate(() => TeghPortal.invokeMenuAction('General ledger', 'Day Book')); await p.waitForTimeout(9000);
+    out.dayBook = seen.filter(x => /day-book/.test(x));
+    seen.length = 0; await p.evaluate(() => TeghPortal.invokeMenuAction('Receivables', 'Customer Ledgers')); await p.waitForTimeout(4000);
+    out.ledgerCalls = seen.filter(x => !/opportunistic/.test(x));
+    // V-25: every column, including Action, is on screen (R223: a long customer name pushed Email, Reference and Action off the page)
+    out.actionOnScreen = await p.evaluate(() => { const t = [...document.querySelectorAll('.srp-page table')].find(x => x.getBoundingClientRect().width > 0); const th = [...t.querySelectorAll('thead th')].pop(); const r = th.getBoundingClientRect(); return {label: th.textContent.trim(), right: Math.round(r.right), viewport: innerWidth}; });
+    const first = p.locator('.srp-page tbody tr:visible').first(); const name = (await first.locator('td').first().innerText()).trim();
+    await first.locator('summary:visible,button:visible').first().click({timeout: 10000}); await p.waitForTimeout(600);
+    await p.locator('[data-party]:visible').first().click({timeout: 10000}); await p.waitForTimeout(4000);
+    out.ledgerRows = await p.evaluate(() => [...document.querySelectorAll('.srp-page table tbody tr')].filter(r => r.getBoundingClientRect().height > 0).length);
+    out.heading = await p.evaluate(() => [...document.querySelectorAll('h1')].filter(h => h.getBoundingClientRect().width > 0).map(h => h.textContent.trim())[0] || '');
+    out.partyName = name;
+  } finally { await b.close(); }
+  const ow = new S(); await ow.login('owner@gate.test', 'Gate!Owner#2026pw'); ow.cid = L;
+  const ws = (await ow.call('workspace')).b, cu = (await ow.call('customers')).b, ve = (await ow.call('vendors')).b;
+  out.partyListStatus = [Array.isArray(cu.customers), Array.isArray(ve.vendors)]; out.sameOrder = Array.isArray(cu.customers) && Array.isArray(ve.vendors) && JSON.stringify(cu.customers.map(x => x.id)) === JSON.stringify(ws.customers.map(x => x.id)) && JSON.stringify(ve.vendors.map(x => x.id)) === JSON.stringify(ws.vendors.map(x => x.id));
+  const keeper = sql(`SELECT u.email FROM company_members m JOIN users u ON u.id=m.user_id WHERE m.company_id='${L}' AND m.role='stock_keeper' LIMIT 1`).trim();
+  if (keeper === 'editor@gate.test') { const ek = new S(); await ek.login('editor@gate.test', 'Gate!Member#2026pw'); ek.cid = L; const k = ((await ek.call('customers')).b || {}).customers || []; out.keeperKeys = [...new Set(k.flatMap(x => Object.keys(x)))].sort().join(','); } else out.keeperKeys = 'no stock keeper member (not checked)';
+  const other = sql(`SELECT c.id FROM companies c WHERE c.id NOT IN (SELECT company_id FROM company_members m JOIN users u ON u.id=m.user_id WHERE u.email='owner@gate.test') LIMIT 1`).trim();
+  if (other) { ow.cid = other; out.otherCompany = (await ow.call('customers')).s; } else out.otherCompany = 'none available';
+  return {ok: out.dayBook.length === 1 && out.ledgerCalls.includes('customers') && !out.ledgerCalls.includes('workspace') && out.ledgerRows > 0 && out.heading === out.partyName && /^Action/.test(out.actionOnScreen.label) && out.actionOnScreen.right <= out.actionOnScreen.viewport && out.sameOrder && (out.keeperKeys === 'id,name' || /not checked/.test(out.keeperKeys)) && (out.otherCompany === 403 || out.otherCompany === 'none available'), info: out};
+});
 await t('MR-67', 'Owner request: the standard chart has general payroll names in every country (2320 Pension / Provident Fund Payable, 2330 Employee Insurance Payable; no CPP/QPP or EI), and a Guided owner gets that chart at once with its onboarding step done, but no tax codes', async () => {
   const mk = async (country, extra = {}) => (await o.call('companies', {method: 'POST', company: false, json: {name: `R224 Chart ${country} ${stamp}${extra.guidedChart ? ' G' : ''}`, province: country === 'Canada' ? 'ON' : '', country, businessType: 'corporation', currency: country === 'Canada' ? 'CAD' : 'GBP', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', taxRegistered: country === 'Canada', taxNumber: country === 'Canada' ? '123456789RT0001' : null, coaMode: 'default', ...extra}})).b?.company?.id;
   const names = id => sql(`SELECT GROUP_CONCAT(CONCAT(code,'=',name) ORDER BY code SEPARATOR '; ') FROM accounts WHERE company_id='${id}' AND code IN ('2320','2330')`);

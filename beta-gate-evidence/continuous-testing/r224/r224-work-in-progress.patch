@@ -1,3 +1,39 @@
+diff --git a/api/accounting.php b/api/accounting.php
+index 831a6fa..62745ce 100644
+--- a/api/accounting.php
++++ b/api/accounting.php
+@@ -913,6 +913,14 @@ function create_customer_record(array $user, array $company, array $input, strin
+ 
+ function handle_customers(): never
+ {
++    // R224 V-22: a light customer list (the ledger picker needed the whole workspace, 6 MB on a large company).
++    // Same visibility as the workspace list: without customers.view only id and name.
++    if (request_method() === 'GET') {
++        $user = require_user(); $company = require_company($user); $full = company_role_can((string)($company['role'] ?? ''), 'customers.view');
++        $stmt = db()->prepare("SELECT id,name,email,status FROM customers WHERE company_id=? ORDER BY CASE status WHEN 'active' THEN 0 WHEN 'on_hold' THEN 1 ELSE 2 END,name");
++        $stmt->execute([(string)$company['id']]);
++        json_response(['customers' => array_map(static fn(array $r): array => $full ? ['id' => (string)$r['id'], 'name' => (string)$r['name'], 'email' => $r['email'] !== null ? (string)$r['email'] : null, 'status' => (string)$r['status']] : ['id' => (string)$r['id'], 'name' => (string)$r['name']], $stmt->fetchAll())]);
++    }
+     require_method('POST', 'PUT', 'DELETE');
+     require_csrf();
+     $user = require_user();
+diff --git a/api/books.php b/api/books.php
+index f3a0773..5c2dc4c 100644
+--- a/api/books.php
++++ b/api/books.php
+@@ -229,6 +229,12 @@ function create_vendor_record(array $user, array $company, array $input, string
+ 
+ function handle_vendors(): never
+ {
++    // R224 V-22: a light vendor list for the ledger picker; same visibility as the workspace list.
++    if(request_method()==='GET'){
++        $user=require_user();$company=require_company($user);$full=company_role_can((string)($company['role']??''),'vendors.view');
++        $stmt=db()->prepare("SELECT id,name,email,status FROM vendors WHERE company_id=? ORDER BY CASE status WHEN 'active' THEN 0 ELSE 1 END,name");$stmt->execute([(string)$company['id']]);
++        json_response(['vendors'=>array_map(static fn(array $r):array=>$full?['id'=>(string)$r['id'],'name'=>(string)$r['name'],'email'=>$r['email']!==null?(string)$r['email']:null,'status'=>(string)$r['status']]:['id'=>(string)$r['id'],'name'=>(string)$r['name']],$stmt->fetchAll())]);
++    }
+     require_method('POST','PUT','DELETE');require_csrf();$user=require_user();$company=require_company($user);require_company_permission($company,'vendors.write');$companyId=(string)$company['id'];$input=request_json();
+     if(request_method()==='DELETE'){
+         $id=clean_text($input['vendorId']??'','Vendor',64);$stmt=db()->prepare('SELECT name FROM vendors WHERE id=? AND company_id=?');$stmt->execute([$id,$companyId]);$vendor=$stmt->fetch();if(!$vendor)fail('Vendor not found.',404,'vendor_not_found');
 diff --git a/api/companies.php b/api/companies.php
 index 3a78138..3938333 100644
 --- a/api/companies.php
@@ -278,7 +314,7 @@ index da828f2..a8eb58f 100644
            <form class="srp-form" data-inv-count><div class="srp-form-grid"><label>Location<select name="locationId">${locOpts}</select></label><label>Count date<input name="date" type="date" value="${esc(todayIso())}" required></label>
            <div class="srp-table-wrap"><table class="srp-table"><thead><tr><th>Item</th><th class="num">Counted</th></tr></thead><tbody>${items.filter(i=>i.tracked).map(i=>`<tr><td>${esc(i.name)}</td><td class="num"><input name="c_${esc(i.id)}" type="number" min="0" step="0.001" inputmode="decimal" aria-label="Counted ${esc(i.name)}"></td></tr>`).join('')}</tbody></table></div></div><div class="srp-actions"><button class="srp-btn">Submit count</button></div></form>
 diff --git a/assets/tegh-portal-v5990.js b/assets/tegh-portal-v5990.js
-index 24a15bc..6b955c0 100644
+index 24a15bc..42ba666 100644
 --- a/assets/tegh-portal-v5990.js
 +++ b/assets/tegh-portal-v5990.js
 @@ -139,7 +139,7 @@ const TeghPortal = (() => {
@@ -299,6 +335,15 @@ index 24a15bc..6b955c0 100644
      'Advanced accounting':{icon:'AA',title:'Advanced accounting',desc:'Manage budgets, fixed assets, analytics, and collections.'},
      'Reports':{icon:'⌁',title:'Financial reports',desc:'Review, compare, and export current financial results.'},
      'My account':{icon:'⚙',title:'Company & workspace settings',desc:'Manage company setup, accounting setup, users, automation, data controls, and audit history.'}
+@@ -2992,7 +2992,7 @@ const TeghPortal = (() => {
+     const a=await auth(),company=companyAccess(a)||{},fiscalEnd=String(company.fiscalYearEnd||'12-31');
+     let preset=localStorage.getItem('tegh-report-period-day-book')||'all-time',range=standardPeriod(preset==='custom'?'all-time':preset,fiscalEnd),start=options.start||range.start,end=options.end||range.end,module=options.module||'',status=String(initialStatus||'posted').toLowerCase(),sourceType=options.sourceType||'',sourceId=options.sourceId||'',journalId=options.journalId||'',focusId=options.focusId||'';
+     let reportGeneration=0;const reportCompany=companyId();
+-    const load=async()=>{const generation=++reportGeneration,params={start,end,module,status,sourceType,sourceId,journalId};setPageReportOutput(body,null);const r=await api('portal/day-book',{params});if(generation!==reportGeneration||companyId()!==reportCompany||!body.isConnected)return;
++    const load=async()=>{const generation=++reportGeneration,params={start,end,module,status,sourceType,sourceId,journalId};setPageReportOutput(body,null);/* R224 V-17: when the complete Day Book register is active it loads the report itself; the screen copy was a second, unused download (4 MB on a large company). */const r=(window.TeghActivityShell&&window.TeghProfessionalOutput)?{entries:[]}:await api('portal/day-book',{params});if(generation!==reportGeneration||companyId()!==reportCompany||!body.isConnected)return;
+       const reportRows=(r.entries||[]).flatMap(entry=>(entry.lines?.length?entry.lines:[{}]).map((line,index)=>({date:entry.date,voucher:entry.voucherNumber,glAccount:line.glCode?`${line.glCode} — ${line.account}`:(entry.postingLabel||'Not Posted To General Ledger'),partner:entry.partner||'',remarks:entry.remarks||'',debitCents:line.debitCents??0,creditCents:line.creditCents??0,txnCurrency:line.txnCurrency||(line.glCode?baseCur():''),txnDebitCents:line.txnDebitCents??null,txnCreditCents:line.txnCreditCents??null,rate:line.rate||'',homeCurrency:line.homeCurrency||baseCur(),status:entry.status,sourceModule:entry.module,description:entry.description,lineMemo:line.description||'',sourceType:entry.sourceType,sourceId:entry.sourceId,journalId:entry.journalEntryId,firstLine:index===0})));
+       const rowsByVoucher=new Map;for(const row of reportRows){const key=String(row.journalId||`${row.sourceType}:${row.sourceId}`);if(!rowsByVoucher.has(key))rowsByVoucher.set(key,[]);rowsByVoucher.get(key).push(row)}
+       const useAuthoritativeWorkspace=!!window.TeghActivityShell&&!!window.TeghProfessionalOutput;
 @@ -3108,7 +3108,7 @@ const TeghPortal = (() => {
        const a=await auth(),company=companyAccess(a)||{},w=await workspace(),fiscalEnd=String(company.fiscalYearEnd||'12-31'),banks=(w.bankAccounts||[]).filter(account=>account.ledgerAccountId),origin=companyId();
        if(!banks.length){body.innerHTML='<section class="srp-card"><h2>No Bank Account Is Linked</h2><p>Add or edit a bank account and link it to a General Ledger account first.</p></section>';return}
@@ -365,6 +410,39 @@ index 24a15bc..6b955c0 100644
        const bankRow=x=>{const key=bankKey(x),reference=[x.transactionNumber,x.reference].filter(Boolean).join(' · '),full=[x.description,reference].filter(Boolean).join(' — '),selectable=selectableBank(x);return `<tr data-r28-bank-row class="${selectedBankIds.has(key)?'r186-selected':''} ${body.dataset.r186Active===key?'r186-active':''}" data-key="${esc(key)}" data-search="${esc(full.toLowerCase())}" data-status="${esc(String(x.status||''))}"><td><input type="checkbox" data-r28-bank-select value="${esc(key)}" aria-label="Select ${esc(full||'bank transaction')}" ${selectable?'':'disabled'} ${selectedBankIds.has(key)?'checked':''}></td><td>${bankWorkflowDate(x.date)}</td><td><span class="r27-recon-description r183-desc" title="${esc(full)}"><span>${esc(x.description)}</span>${r186RowActions(x,key)}${reference?`<small>${esc(reference)}</small>`:''}${x.indicator==='manual'||x.suggestionSource==='manual'||String(x.sourceHash||'').startsWith('manual:')?'<small class="r182-manual-tag">Entered by hand</small>':''}</span></td><td class="srp-money">${money(x.amountCents,currency)}</td><td><span class="srp-status ${matched(x)?'matched':x.status==='posted'?'exact':'unmatched'}">${esc(statusOf(x))}</span></td></tr>`};
        const controlBalanceCache=new Map();const contraRows=(rows,accountId)=>{const type=(w.accounts||[]).find(x=>String(x.id)===String(accountId))?.type;return rows.filter(x=>(Number(x.amountCents)>0&&type==='expense')||(Number(x.amountCents)<0&&type==='income'))};
        const postPreview=()=>{
+@@ -7531,9 +7536,11 @@ const late=(r?.payments||[]).filter(x=>x.status==='posted'&&!x.bankTransactionId
+     const isCustomer=type==='customer';
+     const title=isCustomer?'Customer ledgers':'Vendor ledgers';
+     showPage(`ledger-${type}`,title,`Track customer/vendor invoices, payments, open balances and transaction references for each ${type}.`,async body=>{
+-      const w=await workspace();
++      // R224 V-22: one company needs only its party list; several selected companies still use the combined workspace.
++      const w=selectedCompanyIds().length<=1?await api(isCustomer?'customers':'vendors'):await workspace();
+       const parties=isCustomer?(w.customers||[]):(w.vendors||[]);
+       const renderList=()=>{
++        {const pg=body.closest('.srp-page');if(pg)delete pg.dataset.preserveTitle;}
+         body.closest('.srp-page')?.querySelector('[data-r23-ledger-filter]')?.remove();
+         setPageReportOutput(body,null);
+         body.innerHTML=`<section class="srp-card"><div class="srp-page-head"><div><h2>${esc(title)}</h2><p>Select a ${esc(type)} to open the detailed running ledger.</p></div><input class="srp-faq-search" data-ledger-search placeholder="Search ${esc(type)}s"></div><div class="srp-table-wrap"><table class="srp-table"><thead><tr><th>${isCustomer?'Customer':'Vendor'}</th><th>Email</th><th>Reference</th><th>Action</th></tr></thead><tbody data-ledger-rows>${parties.length?parties.map(x=>`<tr data-search="${esc((x.name+' '+(x.email||'')+' '+(x.number||x.vendorNumber||'')).toLowerCase())}"><td><b>${esc(x.name)}</b></td><td>${esc(x.email||'—')}</td><td>${esc(x.number||x.vendorNumber||'—')}</td><td><button class="srp-btn secondary" data-party="${esc(x.id)}">Open ledger</button></td></tr>`).join(''):`<tr><td colspan="4" class="srp-empty">No ${esc(type)} records have been created.</td></tr>`}</tbody></table></div></section>`;
+@@ -7541,8 +7548,8 @@ const late=(r?.payments||[]).filter(x=>x.status==='posted'&&!x.bankTransactionId
+         $$('[data-party]',body).forEach(button=>button.onclick=async()=>{
+           try{
+             const partyId=button.dataset.party,[r,paymentData]=await Promise.all([api(isCustomer?'platform/customer-ledger':'platform/vendor-ledger',{params:{[isCustomer?'customerId':'vendorId']:partyId}}),api('payments',{params:{type:isCustomer?'customer':'vendor'}})]),ledger=r.ledger||{},partyOpenPayments=(paymentData.payments||[]).filter(payment=>String(payment.partyId)===String(partyId)&&Number(payment.foreignRemainingCents||0)>0);
+-            {const ledgerPage=body.closest('.srp-page');if(ledgerPage){ledgerPage.dataset.srpTitle=String(ledger.party?.name||title);const heading=ledgerPage.querySelector('.srp-page-head h1');if(heading)heading.textContent=ledgerPage.dataset.srpTitle}}
+-            body.innerHTML=`<section class="srp-card"><div class="srp-page-head"><div><h2>${esc(ledger.party?.name||title)}</h2><p>${esc(ledger.party?.email||'')} · Open balance ${money(ledger.balanceCents||0)}</p></div><button class="srp-btn secondary" data-ledger-back>Back to ${esc(title.toLowerCase())}</button></div><div class="srp-table-wrap"><table class="srp-table"><thead><tr><th>Date</th><th>Type</th><th>Reference</th><th>Voucher</th><th>Status</th><th class="srp-money">Debit</th><th class="srp-money">Credit</th><th class="srp-money">Running balance</th><th class="srp-money">Open</th></tr></thead><tbody>${(ledger.entries||[]).length?ledger.entries.map(x=>`<tr><td>${date(x.date)}</td><td>${esc(x.type)}</td><td>${esc(x.reference)}</td><td>${esc(x.voucherNumber||'—')}</td><td><span class="srp-status ${esc(x.status)}">${esc(x.status)}</span></td><td class="srp-money">${x.debitCents?money(x.debitCents):''}</td><td class="srp-money">${x.creditCents?money(x.creditCents):''}</td><td class="srp-money">${money(x.balanceCents||0)}</td><td class="srp-money">${x.openCents?money(x.openCents):'—'}</td></tr>`).join(''):`<tr><td colspan="9" class="srp-empty">No ledger entries.</td></tr>`}</tbody></table></div></section><section class="srp-card"><div class="srp-section-title"><div><h2>Open payments</h2><p>Original, applied and remaining amounts are kept separately.</p></div><button type="button" class="srp-btn secondary" data-ledger-apply-open ${partyOpenPayments.length?'':'disabled'}>Apply open payments</button></div><div class="srp-table-wrap"><table class="srp-table"><thead><tr><th>Date</th><th>Voucher / Reference</th><th class="srp-money">Original</th><th class="srp-money">Applied</th><th class="srp-money">Remaining</th><th>Remarks</th></tr></thead><tbody>${partyOpenPayments.length?partyOpenPayments.map(payment=>`<tr><td>${date(payment.date)}</td><td>${esc(payment.transactionNumber||payment.reference||'—')}</td><td class="srp-money">${money(payment.foreignAmountCents,payment.currency)}</td><td class="srp-money">${money(payment.foreignAppliedCents||0,payment.currency)}</td><td class="srp-money"><b>${money(payment.foreignRemainingCents||0,payment.currency)}</b></td><td>${esc(payment.memo||'—')}</td></tr>`).join(''):'<tr><td colspan="6" class="srp-empty">No compatible open payments.</td></tr>'}</tbody></table></div></section>`;
++            {const ledgerPage=body.closest('.srp-page');if(ledgerPage){ledgerPage.dataset.srpTitle=String(ledger.party?.name||title);ledgerPage.dataset.preserveTitle='1';const heading=ledgerPage.querySelector('.srp-page-head h1');if(heading){heading.textContent=ledgerPage.dataset.srpTitle;heading.dataset.preserveCase='';/* R224 V-27: a party name is shown exactly as entered */}}}
++            body.innerHTML=`<section class="srp-card"><div class="srp-page-head"><div><h2 data-preserve-case>${esc(ledger.party?.name||title)}</h2><p>${esc(ledger.party?.email||'')} · Open balance ${money(ledger.balanceCents||0)}</p></div><button class="srp-btn secondary" data-ledger-back>Back to ${esc(title.toLowerCase())}</button></div><div class="srp-table-wrap"><table class="srp-table"><thead><tr><th>Date</th><th>Type</th><th>Reference</th><th>Voucher</th><th>Status</th><th class="srp-money">Debit</th><th class="srp-money">Credit</th><th class="srp-money">Running balance</th><th class="srp-money">Open</th></tr></thead><tbody>${(ledger.entries||[]).length?ledger.entries.map(x=>`<tr><td>${date(x.date)}</td><td>${esc(x.type)}</td><td>${esc(x.reference)}</td><td>${esc(x.voucherNumber||'—')}</td><td><span class="srp-status ${esc(x.status)}">${esc(x.status)}</span></td><td class="srp-money">${x.debitCents?money(x.debitCents):''}</td><td class="srp-money">${x.creditCents?money(x.creditCents):''}</td><td class="srp-money">${money(x.balanceCents||0)}</td><td class="srp-money">${x.openCents?money(x.openCents):'—'}</td></tr>`).join(''):`<tr><td colspan="9" class="srp-empty">No ledger entries.</td></tr>`}</tbody></table></div></section><section class="srp-card"><div class="srp-section-title"><div><h2>Open payments</h2><p>Original, applied and remaining amounts are kept separately.</p></div><button type="button" class="srp-btn secondary" data-ledger-apply-open ${partyOpenPayments.length?'':'disabled'}>Apply open payments</button></div><div class="srp-table-wrap"><table class="srp-table"><thead><tr><th>Date</th><th>Voucher / Reference</th><th class="srp-money">Original</th><th class="srp-money">Applied</th><th class="srp-money">Remaining</th><th>Remarks</th></tr></thead><tbody>${partyOpenPayments.length?partyOpenPayments.map(payment=>`<tr><td>${date(payment.date)}</td><td>${esc(payment.transactionNumber||payment.reference||'—')}</td><td class="srp-money">${money(payment.foreignAmountCents,payment.currency)}</td><td class="srp-money">${money(payment.foreignAppliedCents||0,payment.currency)}</td><td class="srp-money"><b>${money(payment.foreignRemainingCents||0,payment.currency)}</b></td><td>${esc(payment.memo||'—')}</td></tr>`).join(''):'<tr><td colspan="6" class="srp-empty">No compatible open payments.</td></tr>'}</tbody></table></div></section>`;
+             // Keep open-payment application separate from the read-only ledger.
+             // This panel stays current, independently of the ledger's date filter.
+             const related=$('[data-ledger-apply-open]',body)?.closest('section');
+@@ -9091,7 +9098,7 @@ const late=(r?.payments||[]).filter(x=>x.status==='posted'&&!x.bankTransactionId
+     const selectors=['.sidebar nav button','.sidebar .side-foot button','.srp-page button','.srp-page label','.srp-page th','.stage > .content button','.stage > .content label','.stage > .content th',...headingSelectors];
+     const elements=[];if(root.matches?.(selectors.join(',')))elements.push(root);root.querySelectorAll?.(selectors.join(',')).forEach(element=>elements.push(element));
+     const headingSet=new Set(elements.filter(element=>headingSelectors.some(selector=>element.matches(selector))));
+-    elements.forEach(element=>{if(element.closest('option,[contenteditable="true"],[data-command-category],[data-preserve-case]'))return;[...element.childNodes].filter(node=>node.nodeType===Node.TEXT_NODE).forEach(node=>{const raw=node.nodeValue||'',trimmed=raw.trim();if(!trimmed||trimmed.length>80||/[.!?]$/.test(trimmed)||/@/.test(trimmed)||!/[A-Za-z]/.test(trimmed))return;const converted=headingSet.has(element)?headingCasePhrase(trimmed):titleCasePhrase(trimmed);if(converted!==trimmed)node.nodeValue=raw.replace(trimmed,converted)})});
++    elements.forEach(element=>{if(element.closest('option,[contenteditable="true"],[data-command-category],[data-preserve-case]'))return;if(element.tagName==='H1'&&element.closest('.srp-page')?.dataset.preserveTitle==='1')return;/* R224 V-27: a party ledger's title is the party name as entered */[...element.childNodes].filter(node=>node.nodeType===Node.TEXT_NODE).forEach(node=>{const raw=node.nodeValue||'',trimmed=raw.trim();if(!trimmed||trimmed.length>80||/[.!?]$/.test(trimmed)||/@/.test(trimmed)||!/[A-Za-z]/.test(trimmed))return;const converted=headingSet.has(element)?headingCasePhrase(trimmed):titleCasePhrase(trimmed);if(converted!==trimmed)node.nodeValue=raw.replace(trimmed,converted)})});
+   }
+   function applyFinancialTableSemantics(root=document){
+     const financialHeader=/\b(amount|balance|debit|credit|total|subtotal|tax|net|gross|price|cost|income|expense|cash|payable|receivable|variance|difference|budget|forecast|rate|wages?|deductions?|remittance|open balance)\b/i;
 diff --git a/assets/tegh-registers-r23.js b/assets/tegh-registers-r23.js
 index f083a8e..34fc1d0 100644
 --- a/assets/tegh-registers-r23.js
@@ -398,10 +476,10 @@ index f083a8e..34fc1d0 100644
      const oldBankDefault=['date','bankAccount','description','moneyOutCents','moneyInCents','status'];
      const interimBankDefault=['date','bankAccount','description','reference','moneyOutCents','moneyInCents','status'];
 diff --git a/assets/tegh-theme-r203.css b/assets/tegh-theme-r203.css
-index 742ae7c..37bb9ff 100644
+index 742ae7c..a6ae9b8 100644
 --- a/assets/tegh-theme-r203.css
 +++ b/assets/tegh-theme-r203.css
-@@ -3138,3 +3138,111 @@ html[data-tegh-design] body .wp-payroll [data-wp-period-problem]{grid-column:1/-
+@@ -3138,3 +3138,122 @@ html[data-tegh-design] body .wp-payroll [data-wp-period-problem]{grid-column:1/-
  html[data-tegh-design] body .wp-payroll [data-wp-run-who]{grid-column:1/-1}
  html[data-tegh-design] body .wp-payroll .wp-run-grid thead th{white-space:normal!important;word-break:normal;overflow-wrap:break-word;min-width:0!important;max-width:110px}
  html[data-tegh-design] body .wp-payroll .wp-run-grid thead th:first-child{max-width:none}
@@ -513,6 +591,17 @@ index 742ae7c..37bb9ff 100644
 +html[data-tegh-shell] table.r23-table[data-r224-no-row-actions] th.r23-actions-head,html[data-tegh-shell] table.r23-table[data-r224-no-row-actions] td.r23-row-actions{width:52px;min-width:52px;max-width:52px;padding-left:6px;padding-right:6px}
 +/* R224 V-16: room between the stocked-items table and the add-product form. */
 +html[data-tegh-shell] .srp-card > .srp-table-wrap + h3{margin-top:22px}
++/* R224 V-25 (systemic, same cause as V-15): in the classic .srp-table screens a long name with no spaces widened its
++   column past the page (Customer Ledgers: Customer 1,558 px, so Email, Reference and the Open Ledger action were off-screen).
++   Text cells wrap inside their column; amounts never wrap. */
++html[data-tegh-shell] .srp-table td:not(.num):not(.srp-money):not(.r23-num):not([data-r22-numeric]){overflow-wrap:anywhere !important;word-break:break-word}
++html[data-tegh-shell] .srp-table td[data-label="Email"]{overflow-wrap:normal !important;word-break:normal;white-space:nowrap}
++/* R224 V-26: the pinned Actions cell was display:flex, so it did not stretch to the row height; its bottom border sat
++   mid-row and the row stripe stopped short beside wrapped rows. On desktop it is a normal table cell again. */
++@media (min-width:700px){
++  html[data-tegh-shell] .r23-table td.r23-row-actions{display:table-cell;vertical-align:middle;white-space:nowrap}
++  html[data-tegh-shell] .r23-table td.r23-row-actions>*+*{margin-left:4px}
++}
 diff --git a/assets/tegh-workflow-v5700.js b/assets/tegh-workflow-v5700.js
 index 2ef055e..47b75f7 100644
 --- a/assets/tegh-workflow-v5700.js
