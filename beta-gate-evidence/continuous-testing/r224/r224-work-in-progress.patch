@@ -1,8 +1,88 @@
+diff --git a/api/companies.php b/api/companies.php
+index 3a78138..a4290a8 100644
+--- a/api/companies.php
++++ b/api/companies.php
+@@ -8,7 +8,7 @@ function default_chart(string $country = 'Canada', string $businessType = 'corpo
+ 
+ /**
+  * R219: the same accounts and codes for every company, named for its country and business type. Canadian tax and
+- * payroll names (GST/HST, PST, QST, CPP/QPP, EI) only for Canada; equity named for a sole proprietor, partnership,
++ * names (GST/HST, PST, QST) only for Canada (payroll accounts have general names everywhere since R224); equity named for a sole proprietor, partnership,
+  * corporation or non-profit. Codes never change, so everything that finds accounts by code is unaffected.
+  */
+ function default_chart_names(array $rows, string $country, string $businessType): array
+@@ -17,7 +17,7 @@ function default_chart_names(array $rows, string $country, string $businessType)
+     $names = [];
+     if (!$canada) $names += ['1100' => 'Sales Tax / VAT Recoverable', '1110' => 'Other Sales Tax Recoverable', '1115' => 'Second Sales Tax Recoverable',
+         '2100' => 'Sales Tax / VAT Payable', '2110' => 'Other Sales Tax Payable', '2115' => 'Second Sales Tax Payable',
+-        '2310' => 'Payroll Tax Withholdings Payable', '2320' => 'Pension Contributions Payable', '2330' => 'Social Insurance Payable', '1000' => 'Business Bank Account'];
++        '2310' => 'Payroll Tax Withholdings Payable', '1000' => 'Business Bank Account'];
+     $names += match ($businessType) {
+         'sole_proprietor' => ['3000' => "Owner's Capital", '3100' => "Owner's Drawings"],
+         'partnership' => ['3000' => "Partners' Capital", '3100' => "Partners' Drawings"],
+@@ -50,8 +50,10 @@ function default_chart_canada(): array
+         ['2200', 'Loans Payable', 'liability', 'credit', 0, '2700'],
+         ['2300', 'Payroll Net Pay Payable', 'liability', 'credit', 1, '2624'],
+         ['2310', 'Payroll Income Tax Payable', 'liability', 'credit', 1, '2628'],
+-        ['2320', 'CPP/QPP Payable', 'liability', 'credit', 1, '2627'],
+-        ['2330', 'Employment Insurance Payable', 'liability', 'credit', 1, '2627'],
++        // R224 (owner): the standard chart uses general payroll names in every country (CPP and QPP are pension
++        // contributions, EI is employee insurance; the same accounts hold PF, ESI or social insurance elsewhere).
++        ['2320', 'Pension / Provident Fund Payable', 'liability', 'credit', 1, '2627'],
++        ['2330', 'Employee Insurance Payable', 'liability', 'credit', 1, '2627'],
+         ['2340', 'Other Payroll Deductions Payable', 'liability', 'credit', 1, '2627'],
+         ['2350', 'Employer Payroll Levy Payable', 'liability', 'credit', 1, '2620'],
+         ['3000', 'Owner Capital / Share Capital', 'equity', 'credit', 0, '3500'],
+@@ -206,6 +208,10 @@ function handle_companies(): never
+     // R159: a company that starts onboarding gets its chart of accounts and tax codes in onboarding steps 2 and 3, for
+     // this company alone (import, template or by hand). It never starts with a pre-filled chart or starter tax codes.
+     if (!empty($input['onboarding']) && empty($input['testMode'])) $coaMode = 'manual';
++    // R224 (owner): a Guided owner gets Tegh's standard chart at once, with its onboarding step done (reviewable);
++    // sales tax codes stay the owner's choice in step 3.
++    $guidedChart = !empty($input['onboarding']) && !empty($input['guidedChart']) && empty($input['testMode']);
++    if ($guidedChart) $coaMode = 'default';
+     if (!in_array($coaMode, ['default', 'manual'], true)) {
+         fail('Chart of accounts option is invalid.');
+     }
+@@ -303,7 +309,7 @@ function handle_companies(): never
+         if(function_exists('tegh_company_entitlements_initialize'))tegh_company_entitlements_initialize($user,$companyId,$name);
+         // R138: companies on the default chart start with editable Canadian tax codes.
+         // Canadian starter tax codes only for Canadian companies (R141).
+-        if ($coaMode === 'default' && $isCanada && function_exists('tax_codes_seed_canada')) tax_codes_seed_canada($user, $companyId);
++        if ($coaMode === 'default' && !$guidedChart && $isCanada && function_exists('tax_codes_seed_canada')) tax_codes_seed_canada($user, $companyId);
+         db()->commit();
+         break;
+     } catch (Throwable $error) {
+@@ -317,7 +323,7 @@ function handle_companies(): never
+     }
+     // R157: a company created through the app's company forms starts with onboarding (outside the transaction:
+     // the onboarding table is created on first use).
+-    if (!empty($input['onboarding']) && function_exists('tegh_onboarding_start')) tegh_onboarding_start($user, $companyId);
++    if (!empty($input['onboarding']) && function_exists('tegh_onboarding_start')) tegh_onboarding_start($user, $companyId, $guidedChart ? ['chart' => 'standard'] : []);
+     $companies = companies_for_user((string)$user['id']);
+     $created = array_values(array_filter($companies, static fn(array $company): bool => $company['id'] === $companyId))[0] ?? null;
+     json_response(['company' => $created, 'companies' => $companies, 'onboarding' => function_exists('tegh_onboarding_state') ? tegh_onboarding_state($companyId) : null], 201);
 diff --git a/api/onboarding_r157.php b/api/onboarding_r157.php
-index ac277b5..eb2caff 100644
+index ac277b5..5ad5457 100644
 --- a/api/onboarding_r157.php
 +++ b/api/onboarding_r157.php
-@@ -154,6 +154,14 @@ function handle_onboarding(string $action): never
+@@ -44,12 +44,14 @@ function tegh_onboarding_ready(): bool
+ }
+ 
+ /** Starts onboarding for a company just created through the app. The company step is complete at once. */
+-function tegh_onboarding_start(array $user, string $companyId): void
++function tegh_onboarding_start(array $user, string $companyId, array $done = []): void
+ {
+     if (!tegh_onboarding_ready()) return;
+     $steps = [];
+     foreach (TEGH_ONBOARDING_STEPS as $key) $steps[$key] = ['status' => 'pending'];
+     $steps['company'] = ['status' => 'complete', 'completedAt' => gmdate('c'), 'completedBy' => (string)$user['id'], 'method' => 'created'];
++    // R224: steps Tegh already did for the person (Guided: the standard chart), marked with how they were done.
++    foreach ($done as $key => $method) if (isset($steps[$key])) $steps[$key] = ['status' => 'complete', 'completedAt' => gmdate('c'), 'completedBy' => (string)$user['id'], 'method' => (string)$method];
+     db()->prepare('INSERT IGNORE INTO company_onboarding (company_id, required, steps_json, started_by) VALUES (?, 1, ?, ?)')
+         ->execute([$companyId, json_encode($steps, JSON_UNESCAPED_SLASHES), (string)$user['id']]);
+     audit_event($user, $companyId, 'onboarding.started', 'company', $companyId, ['steps' => TEGH_ONBOARDING_STEPS]);
+@@ -154,6 +156,14 @@ function handle_onboarding(string $action): never
              if ($row === null || (int)$row['required'] !== 1) fail('This company has no onboarding to complete.', 409, 'onboarding_not_required');
              if ($row['completed_at'] !== null) fail('Onboarding is already finished for this company. Use Settings to change its setup.', 409, 'onboarding_finished');
              if ($key === 'company' && !$complete) fail('The company step stays complete once the company exists.', 409, 'onboarding_company_step');
@@ -17,8 +97,23 @@ index ac277b5..eb2caff 100644
              $steps = tegh_onboarding_steps($row);
              $steps[$key] = $complete
                  ? ['status' => 'complete', 'completedAt' => gmdate('c'), 'completedBy' => (string)$user['id'], 'method' => $method]
+diff --git a/api/payroll.php b/api/payroll.php
+index 8cef788..22e2493 100644
+--- a/api/payroll.php
++++ b/api/payroll.php
+@@ -419,8 +419,8 @@ function payroll_account_specs(): array
+     return [
+         '2300' => ['Payroll Net Pay Payable', 'liability', 'credit', 1],
+         '2310' => ['Payroll Income Tax Payable', 'liability', 'credit', 1],
+-        '2320' => ['CPP/QPP Payable', 'liability', 'credit', 1],
+-        '2330' => ['Employment Insurance Payable', 'liability', 'credit', 1],
++        '2320' => ['Pension / Provident Fund Payable', 'liability', 'credit', 1],
++        '2330' => ['Employee Insurance Payable', 'liability', 'credit', 1],
+         '2340' => ['Other Payroll Deductions Payable', 'liability', 'credit', 1],
+         '2350' => ['Employer Payroll Levy Payable', 'liability', 'credit', 1],
+         '7000' => ['Wages and Salaries', 'expense', 'debit', 0],
 diff --git a/assets/tegh-gate-v5990.js b/assets/tegh-gate-v5990.js
-index c81376b..6d9f6a9 100644
+index c81376b..6b5abb5 100644
 --- a/assets/tegh-gate-v5990.js
 +++ b/assets/tegh-gate-v5990.js
 @@ -113,7 +113,7 @@
@@ -41,9 +136,9 @@ index c81376b..6d9f6a9 100644
      wizard.hidden=true;document.querySelector('[data-first-experience-choice]')?.remove();document.querySelector('[data-first-owner-setup]')?.remove();
      const holder=document.createElement('div');holder.innerHTML=ownerCompanySetupMarkup();const setup=holder.firstElementChild;wizard.parentElement?.insertBefore(setup,wizard);const form=setup.querySelector('[data-first-owner-company-form]'),tax=form.taxRegistered,taxWrap=setup.querySelector('[data-first-tax-number]'),error=setup.querySelector('[data-first-owner-error]');tax.onchange=()=>{taxWrap.hidden=!tax.checked;form.taxNumber.required=tax.checked};setup.querySelector('[data-change-first-mode]').onclick=()=>{try{localStorage.removeItem(firstCompanyExperienceKey())}catch{}setup.remove();installFirstCompanyExperience(true)};
 -    form.onsubmit=async event=>{event.preventDefault();if(!form.reportValidity())return;const button=form.querySelector('button[type="submit"]');button.disabled=true;error.hidden=true;const data=Object.fromEntries(new FormData(form));try{const response=await window.fetch(`/api/index.php?route=companies&v=${BUILD}`,{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':lastAuth?.csrfToken||''},body:JSON.stringify({name:data.name,legalName:data.legalName||data.name,businessType:data.businessType,province:data.province,currency:'CAD',accountingBasis:'accrual',moduleMode:data.employees==='yes'?'both':'accounting',payrollPostingMode:'draft',fiscalYearEndDate:data.fiscalYearEndDate,booksStartDate:data.booksStartDate,taxRegistered:tax.checked,taxNumber:tax.checked?data.taxNumber:null,coaMode:'manual',timezone:data.timezone||'',onboarding:true}),credentials:'same-origin',cache:'no-store'});const body=await response.json().catch(()=>({}));if(!response.ok)throw Error(body.error||'The company could not be created.');button.textContent='Company created · Opening Guided Bookkeeping…'}catch(err){error.textContent=friendlyError(err,'companies').message||'The company could not be created.';error.hidden=false;button.disabled=false}};
-+    form.onsubmit=async event=>{event.preventDefault();if(!form.reportValidity())return;const button=form.querySelector('button[type="submit"]');button.disabled=true;error.hidden=true;const data=Object.fromEntries(new FormData(form));try{const response=await window.fetch(`/api/index.php?route=companies&v=${BUILD}`,{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':lastAuth?.csrfToken||''},body:JSON.stringify({name:data.name,legalName:data.legalName||data.name,businessType:data.businessType,province:data.province,currency:'CAD',accountingBasis:'accrual',moduleMode:data.employees==='yes'?'both':'accounting',payrollPostingMode:'draft',fiscalYearEndDate:data.fiscalYearEndDate,booksStartDate:data.booksStartDate,taxRegistered:tax.checked,taxNumber:tax.checked?data.taxNumber:null,coaMode:'manual',timezone:data.timezone||'',onboarding:true}),credentials:'same-origin',cache:'no-store'});const body=await response.json().catch(()=>({}));if(!response.ok)throw Error(body.error||'The company could not be created.');
++    form.onsubmit=async event=>{event.preventDefault();if(!form.reportValidity())return;const button=form.querySelector('button[type="submit"]');button.disabled=true;error.hidden=true;const data=Object.fromEntries(new FormData(form));try{const response=await window.fetch(`/api/index.php?route=companies&v=${BUILD}`,{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':lastAuth?.csrfToken||''},body:JSON.stringify({name:data.name,legalName:data.legalName||data.name,businessType:data.businessType,province:data.province,currency:'CAD',accountingBasis:'accrual',moduleMode:data.employees==='yes'?'both':'accounting',payrollPostingMode:'draft',fiscalYearEndDate:data.fiscalYearEndDate,booksStartDate:data.booksStartDate,taxRegistered:tax.checked,taxNumber:tax.checked?data.taxNumber:null,coaMode:'manual',guidedChart:true,timezone:data.timezone||'',onboarding:true}),credentials:'same-origin',cache:'no-store'});const body=await response.json().catch(()=>({}));if(!response.ok)throw Error(body.error||'The company could not be created.');
 +        // R224 FT-U4: keep the Guided choice for the company just created (it fell back to Full Accounting).
-+        const createdId=body.company?.id;if(createdId){try{localStorage.setItem(firstCompanyExperienceKey(createdId),'owner');localStorage.setItem('sr-accountax-company',createdId);localStorage.setItem('sr-accountax-companies',JSON.stringify([createdId]))}catch{}}
++        const createdId=body.company?.id;if(createdId){try{const pending=Object.keys(localStorage).find(k=>k.startsWith('tegh-experience-mode-v2:')&&k.endsWith(':new-company')&&!k.startsWith('tegh-experience-mode-v2:user:'));const who=lastAuth?.user?.id||pending?.split(':')[1]||firstCompanyExperienceUser();localStorage.setItem(`tegh-experience-mode-v2:${who}:${createdId}`,'owner');localStorage.setItem('sr-accountax-company',createdId);localStorage.setItem('sr-accountax-companies',JSON.stringify([createdId]))}catch{}}
 +        button.textContent='Company created · Opening Guided Bookkeeping…'}catch(err){error.textContent=friendlyError(err,'companies').message||'The company could not be created.';error.hidden=false;button.disabled=false}};
    }
    // R194: the first-company screen (Canadian wizard, Guided/Full choice or the India form) offers Sign out, so a person
@@ -90,9 +185,18 @@ index c81376b..6d9f6a9 100644
      try{
        const result=await request('platform/invite-accept',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...inviteRequestBody(),displayName:inviteDetails?.invitation?.existingUser?'':(form.displayName?.value||'').trim(),password:form.password.value,confirmPassword:form.confirm.value,acceptTerms:form.acceptTerms.checked,termsVersion:inviteDetails?.invitation?.termsVersion,privacyVersion:inviteDetails?.invitation?.privacyVersion})},90000);
 diff --git a/assets/tegh-portal-v5990.js b/assets/tegh-portal-v5990.js
-index 24a15bc..087c939 100644
+index 24a15bc..263a59b 100644
 --- a/assets/tegh-portal-v5990.js
 +++ b/assets/tegh-portal-v5990.js
+@@ -139,7 +139,7 @@ const TeghPortal = (() => {
+     const card=(option,icon,title,text,cta,extra='')=>`<button type="button" class="r157-option" data-onb-option="${option}" ${extra}><span class="r157-option-icon">${r157Icon(icon)}</span><b>${title}</b><small>${text}</small><em>${cta} →</em></button>`;
+     if(key==='company')return card('details','company','Review company details','Address, fiscal year, GST/HST number and time zone.','Open company details');
+     if(key==='chart')return card('import','upload','Import your chart','A CSV or Excel file from your previous system. You can bring opening balances with it.','Open the importer')
+-      +card('template','template','Use Tegh’s standard chart',d.accounts?`This company already has ${Number(d.accounts)} accounts, so the template is not needed.`:'About 44 accounts for a Canadian business: bank, receivables, payables, GST/HST, equity, income and expenses. Edit them any time.','Apply the template',d.accounts?'disabled':'')
++      +card('template','template','Use Tegh’s standard chart',d.accounts?`This company already has ${Number(d.accounts)} accounts, so the template is not needed.`:'About 44 accounts: bank, receivables, payables, sales tax, payroll, equity, income and expenses, named for your country. Edit them any time.','Apply the template',d.accounts?'disabled':'')
+       +card('manual','hand','Create accounts yourself','Add each account with its code, type and GIFI line on the Chart of Accounts screen.','Open Chart of Accounts');
+     if(key==='tax')return card('import','upload','Import tax codes','A CSV file with one row per tax. Download the template to see the columns.','Choose a file')
+       +card('template','template','Use Tegh’s Canadian codes',d.accounts?'One code per province and territory, plus GST only, with the right rates. Needs accounts 2100, 1100 and 2110.':'Set up the chart of accounts first: the codes post to its GST/HST and PST accounts.','Add the starter codes',d.accounts?'':'disabled')
 @@ -1271,7 +1271,7 @@ const TeghPortal = (() => {
      'Inventory':{icon:'IN',title:'Inventory',desc:'Stocked items, counts, transfers, adjustments and write-downs, orders, and stock valuation reports.'},
      'Payroll':{icon:'PL',title:'Payroll',desc:'Payroll calculations and accounting records: employees, pay runs, review, posting and history.'},

@@ -12,5 +12,12 @@
   "title": "Every literal menu call in the shipped scripts opens a real menu item (R223: 4 General Ledger calls, including GIFI Report, opened nothing); the General Ledger page no longer points to the GIFI report",
   "status": "PASS",
   "evidence": "{\"calls\":32,\"dead\":[],\"glMentionsGifi\":false}"
+ },
+ {
+  "id": "MR-67",
+  "area": "R224",
+  "title": "Owner request: the standard chart has general payroll names in every country (2320 Pension / Provident Fund Payable, 2330 Employee Insurance Payable; no CPP/QPP or EI), and a Guided owner gets that chart at once with its onboarding step done, but no tax codes",
+  "status": "PASS",
+  "evidence": "{\"canada\":\"2320=Pension / Provident Fund Payable; 2330=Employee Insurance Payable\",\"uk\":\"2320=Pension / Provident Fund Payable; 2330=Employee Insurance Payable\",\"guided\":{\"accounts\":45,\"taxCodes\":0,\"chartStep\":\"complete\",\"taxStep\":\"pending\"},\"canadianNames\":0}"
  }
 ]

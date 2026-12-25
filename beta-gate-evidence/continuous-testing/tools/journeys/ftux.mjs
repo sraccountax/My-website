@@ -84,6 +84,8 @@ try {
   const stepCard = () => p.evaluate(() => { const st = document.querySelector('.stage'); const v = e => e.getBoundingClientRect().width > 0; return {step: (st.innerText.match(/STEP \d OF \d/i) || [''])[0], heading: [...st.querySelectorAll('h2,h3')].filter(v).map(h => h.innerText.trim()).slice(0, 6), links: [...st.querySelectorAll('button,a')].filter(v).map(b => b.innerText.trim().replace(/\s+/g, ' ')).filter(t => t && t.length < 50).slice(0, 25)}; });
   await step('07-chart', 'Onboarding step 2: use Tegh\'s standard chart and mark the step complete', async () => {
     const before = await stepCard();
+    const cid0 = sql(`SELECT c.id FROM companies c JOIN company_members m ON m.company_id=c.id JOIN users u ON u.id=m.user_id WHERE u.email='${EMAIL}' LIMIT 1`);
+    if (sql(`SELECT JSON_UNQUOTE(JSON_EXTRACT(steps_json,'$.chart.status')) FROM company_onboarding WHERE company_id='${cid0}'`) === 'complete') return {ok: Number(sql(`SELECT COUNT(*) FROM accounts WHERE company_id='${cid0}'`)) > 30, info: `Guided: the standard chart was set up with the company (${sql(`SELECT COUNT(*) FROM accounts WHERE company_id='${cid0}'`)} accounts), step already complete; screen: ${JSON.stringify(before.heading)}`};
     const tpl = p.locator('button,a').filter({hasText: /Apply the template/i}).filter({visible: true}).first(); await click(tpl); await p.waitForTimeout(2500);
     const conf = p.locator('dialog[open] button, [role=dialog] button').filter({hasText: /^(Apply|Continue|Confirm|Yes|Use)/}).filter({visible: true}).first(); if (await conf.count()) { await click(conf); await p.waitForTimeout(2500); }
     const mid = await stepCard();
@@ -106,8 +108,8 @@ try {
     });
   }
   await step('12-mode', 'After set-up, the owner who chose Guided is in Guided mode (as the set-up screen promised)', async () => {
-    const m = await p.evaluate(() => ({mode: document.documentElement.dataset.bookkeepingMode || '', nav: [...document.querySelectorAll('aside.sidebar nav .srp-nav-parent, aside.sidebar nav > button, aside.sidebar nav a')].map(x => (x.dataset.srpLabel || x.innerText || '').trim()).filter(Boolean).slice(0, 12)}));
-    return {ok: m.mode === 'guided', info: `mode ${m.mode || '(none)'}; sidebar: ${m.nav.join(', ')}`};
+    const m = await p.evaluate(() => ({ls: Object.keys(localStorage).filter(k => /experience|sr-accountax-company$/.test(k)).map(k => k + '=' + localStorage.getItem(k)), mode: document.documentElement.dataset.bookkeepingMode || '', nav: [...document.querySelectorAll('aside.sidebar nav .srp-nav-parent, aside.sidebar nav > button, aside.sidebar nav a')].map(x => (x.dataset.srpLabel || x.innerText || '').trim()).filter(Boolean).slice(0, 12)}));
+    return {ok: m.mode === 'guided', info: `mode ${m.mode || '(none)'}; storage: ${m.ls.join(' ; ')}; sidebar: ${m.nav.join(', ')}`};
   });
 } finally {
   fs.writeFileSync(process.env.FTUX_OUT || '/srv/gate/ev/journey-ftux.json', JSON.stringify({email: EMAIL, steps, inviteRequests: posts}, null, 1)); if (process.env.FTUX_DEBUG) console.log(posts.join('\n')); save('journey-ftux-checks.json'); await b.close();

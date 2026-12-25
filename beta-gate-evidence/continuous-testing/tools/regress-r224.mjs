@@ -37,4 +37,13 @@ await t('MR-66', 'Every literal menu call in the shipped scripts opens a real me
   await b.close();
   return {ok: !dead.length && !/GIFI report/i.test(gl.slice(0, 600)), info: {calls: calls.size, dead, glMentionsGifi: /GIFI report/i.test(gl.slice(0, 600))}};
 });
+await t('MR-67', 'Owner request: the standard chart has general payroll names in every country (2320 Pension / Provident Fund Payable, 2330 Employee Insurance Payable; no CPP/QPP or EI), and a Guided owner gets that chart at once with its onboarding step done, but no tax codes', async () => {
+  const mk = async (country, extra = {}) => (await o.call('companies', {method: 'POST', company: false, json: {name: `R224 Chart ${country} ${stamp}${extra.guidedChart ? ' G' : ''}`, province: country === 'Canada' ? 'ON' : '', country, businessType: 'corporation', currency: country === 'Canada' ? 'CAD' : 'GBP', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', taxRegistered: country === 'Canada', taxNumber: country === 'Canada' ? '123456789RT0001' : null, coaMode: 'default', ...extra}})).b?.company?.id;
+  const names = id => sql(`SELECT GROUP_CONCAT(CONCAT(code,'=',name) ORDER BY code SEPARATOR '; ') FROM accounts WHERE company_id='${id}' AND code IN ('2320','2330')`);
+  const ca = await mk('Canada'), uk = await mk('United Kingdom'), g = await mk('Canada', {onboarding: true, guidedChart: true, coaMode: 'manual'});
+  const want = '2320=Pension / Provident Fund Payable; 2330=Employee Insurance Payable';
+  const gAcc = Number(sql(`SELECT COUNT(*) FROM accounts WHERE company_id='${g}'`)), gTax = Number(sql(`SELECT COUNT(*) FROM tax_codes WHERE company_id='${g}'`)), gStep = sql(`SELECT JSON_UNQUOTE(JSON_EXTRACT(steps_json,'$.chart.status')) FROM company_onboarding WHERE company_id='${g}'`), gTaxStep = sql(`SELECT JSON_UNQUOTE(JSON_EXTRACT(steps_json,'$.tax.status')) FROM company_onboarding WHERE company_id='${g}'`);
+  const anyCanadian = Number(sql(`SELECT COUNT(*) FROM accounts WHERE company_id IN ('${ca}','${uk}','${g}') AND (name LIKE '%CPP%' OR name LIKE '%QPP%' OR name LIKE 'Employment Insurance%')`));
+  return {ok: names(ca) === want && names(uk) === want && names(g) === want && anyCanadian === 0 && gAcc > 30 && gTax === 0 && gStep === 'complete' && gTaxStep === 'pending', info: {canada: names(ca), uk: names(uk), guided: {accounts: gAcc, taxCodes: gTax, chartStep: gStep, taxStep: gTaxStep}, canadianNames: anyCanadian}};
+});
 save('monkey-regress-r224.json');
