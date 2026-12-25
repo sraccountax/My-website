@@ -600,3 +600,14 @@ Test server only; not checked on IONOS.
 - Full gate on the R222 zip (02:24–03:45 IST): 784 PASS, 7 INFO. Beyond the 5 known pre-existing failures (DI-SCAN, DD-01, RT-04, BT-05, UI-01) two failed: BM-01 and W13-03. Both looked for the old totals labels ("TOTAL", "closing Debit"); R222 names register totals like their columns ("Total (Base)", "Closing Debit"). The app is right; the two tests were updated (tools/24-beta.mjs, tools/e2e-w6.mjs) and pass on rerun: beta 18/18, end-to-end 53/53 on a fresh company (gate-r222/e2e-rerun.json).
 - Script stops in 75-r197, 84-r214 and 90-r203-api are the same as in the R221 gate (old test assumptions, not R222).
 - Package: downloads/Tegh-5_9_9-Build-5990-Schema-46-R222-Premium-Payroll.zip, sha256 5179952a4b3e283361e89a4a6da42e3a9a001875f5393922326c24790668f476, 508 manifest entries, 22 changed. Test server only; not deployed to IONOS.
+
+## R222 read-only audit and R223 (2026-12-25 IST)
+
+- The owner's read-only audit of R222 listed 32 findings (9 P0, 15 P1, 8 P2) in world payroll, inventory accounts, payroll reports, imports and the Product Activity note (r223/R222-read-only-audit.md). All 32 were fixed in R223 (r223/R223-CHANGES.md, r223/r223-vs-r222.patch).
+- Regressions MR-33..MR-64 plus a no-JavaScript-errors check (tools/regress-r223.mjs). All the API checks and 7 UI checks fail on R222 (r223/regress-r223-on-r222.json); 4 UI checks also failed on R222 for test-setup reasons, so they do not prove the fix. All 33 pass on R223 after the full gate's clean database (r223/regress-r223-on-r223.json).
+- Full gate on the R223 zip (09:37–11:18 IST): beyond the 5 known pre-existing failures (DI-SCAN, DD-01, RT-04, BT-05, UI-01), two failed.
+  - WR-06 checked for the old sentence "Tegh does not track stock quantities or cost layers", which R223 corrected on purpose. The check now requires the new Inventory-module sentence. The owner-approved "Ask your accountant if you hold significant stock" had been dropped by mistake and is restored. R142 rerun: 11/11.
+  - IN-09: the test helper looked for the new document card only once, before the queue had refreshed. It now waits for the queue entry. R223 did not change document intake. R152 rerun: 31/31.
+- Payroll coverage 32/32, payroll journey 20/20, payroll screens 5/5.
+- MR-19 (stock keeper sidebar timeout) fails on R222 too; still open.
+- Package: downloads/Tegh-5_9_9-Build-5990-Schema-46-R223-Payroll-Audit-Fixes.zip, sha256 87e8af90bdd1ffa5e594db19202f6f80b97a0da24ce5600f2078f2bfbad34ed3, 509 manifest entries, 17 changed. The rebuilt zip differs from the gated zip only by the restored sentence. Test server only; not deployed to IONOS.
