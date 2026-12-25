@@ -50,6 +50,22 @@ await t('MR-68', 'V-13 The invoice and bill registers open with default columns 
   }
   return {ok, info: out};
 });
+await t('MR-69', 'V-06/V-18 Bank accounts and bank reports: no repeated "Not Available"; a foreign-currency bank account shows its balance in its own currency, equal to its posted lines in that currency; the Currency filter on Bank General Ledger and Bank Transaction Report has a visible label (R223: label hidden, "Not Available" up to 5 times per account, USD and EUR accounts showed only the CAD book balance)', async () => {
+  const L = process.env.GATE_L1 || sql("SELECT id FROM companies WHERE name='Limits L1' ORDER BY created_at LIMIT 1").trim(); if (!L) return {ok: false, info: 'Limits L1 not found'};
+  const want = Object.fromEntries(sql(`SELECT ba.name, SUM(COALESCE(jl.txn_debit_cents,0)-COALESCE(jl.txn_credit_cents,0)) FROM bank_accounts ba JOIN companies c ON c.id=ba.company_id JOIN journal_lines jl ON jl.account_id=ba.ledger_account_id AND jl.txn_currency=ba.currency JOIN journal_entries je ON je.id=jl.journal_entry_id AND je.status='posted' AND je.company_id=ba.company_id WHERE ba.company_id='${L}' AND ba.currency<>c.currency GROUP BY ba.name`).split('\n').filter(Boolean).map(l => { const [n, v] = l.split('\t'); return [n, Number(v)]; }));
+  const {b, p} = await open(L, {w: 1440, h: 900}); await p.waitForTimeout(2500);
+  await p.evaluate(() => TeghPortal.invokeMenuAction('Banking', 'Manage Bank Accounts')); await p.waitForTimeout(3500);
+  const cards = await p.evaluate(() => [...document.querySelectorAll('[data-bank-account-row]')].map(r => ({name: r.querySelector('h3')?.textContent.trim(), na: (r.innerText.match(/Not Available/g) || []).length, own: r.querySelector('[data-r224-account-currency] dd')?.textContent.trim() || null})));
+  const labels = {};
+  for (const id of ['banking:bank-general-ledger-report', 'banking:bank-transaction-report']) {
+    await p.evaluate(id => TeghPortal.invokeMenuAction('', id), id); await p.waitForTimeout(3500);
+    labels[id] = await p.evaluate(() => { const s = [...document.querySelectorAll('select[name=currency]')].find(x => x.getBoundingClientRect().width > 0); const l = s?.closest('label')?.querySelector('.srp-label-text,span'); const r = l?.getBoundingClientRect(); return !!(r && r.width > 20 && r.height > 8 && /Currency/.test(l.textContent)); });
+  }
+  await b.close();
+  const cents = t => Math.round(Number(String(t || '').replace(/[^0-9.-]/g, '')) * 100);
+  const fx = Object.entries(want).map(([n, v]) => { const c = cards.find(x => x.name === n); return {n, want: v, got: c && c.own ? cents(c.own) : null}; });
+  return {ok: cards.length > 0 && cards.every(c => !c.na) && fx.length >= 1 && fx.every(f => f.got === f.want) && Object.values(labels).every(Boolean), info: {cards, fx, labels}};
+});
 await t('MR-67', 'Owner request: the standard chart has general payroll names in every country (2320 Pension / Provident Fund Payable, 2330 Employee Insurance Payable; no CPP/QPP or EI), and a Guided owner gets that chart at once with its onboarding step done, but no tax codes', async () => {
   const mk = async (country, extra = {}) => (await o.call('companies', {method: 'POST', company: false, json: {name: `R224 Chart ${country} ${stamp}${extra.guidedChart ? ' G' : ''}`, province: country === 'Canada' ? 'ON' : '', country, businessType: 'corporation', currency: country === 'Canada' ? 'CAD' : 'GBP', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', taxRegistered: country === 'Canada', taxNumber: country === 'Canada' ? '123456789RT0001' : null, coaMode: 'default', ...extra}})).b?.company?.id;
   const names = id => sql(`SELECT GROUP_CONCAT(CONCAT(code,'=',name) ORDER BY code SEPARATOR '; ') FROM accounts WHERE company_id='${id}' AND code IN ('2320','2330')`);
