@@ -611,3 +611,34 @@ Test server only; not checked on IONOS.
 - Payroll coverage 32/32, payroll journey 20/20, payroll screens 5/5.
 - MR-19 (stock keeper sidebar timeout) fails on R222 too; still open.
 - Package: downloads/Tegh-5_9_9-Build-5990-Schema-46-R223-Payroll-Audit-Fixes.zip, sha256 87e8af90bdd1ffa5e594db19202f6f80b97a0da24ce5600f2078f2bfbad34ed3, 509 manifest entries, 17 changed. The rebuilt zip differs from the gated zip only by the restored sentence. Test server only; not deployed to IONOS.
+
+## New methodology (owner's instruction, 25 Dec 2026 IST) and R224 work in progress
+
+Round 19 (R223) ran its random-user tester (6 configurations, about 1,600 steps, no findings) and personas (114/114). It was stopped at 13:10 IST to rebuild the framework, as instructed. Its regression output was empty, so the regressions run again in the next round.
+
+**Framework added** (tools/inventory, tools/journeys/ftux.mjs, tools/regress-r224.mjs):
+- static inventory from source: 106 screens, 127 menu items, 37 reports, 12 dialogs, 21 routes, with a source fingerprint;
+- runtime inventory crawler with a deterministic control sweep (every visible control activated once; dead controls and browser errors recorded) and a full-page screenshot of every screen;
+- merge with test IDs, a required configuration matrix and a list of untested combinations;
+- contact sheets for visual review;
+- a contrast check of every visible text;
+- a first-time-user journey from invitation email to first statement, which so far reaches the set-up page after company creation.
+
+**Long-standing failures resolved or explained:**
+- RT-04, BT-05, UI-01 and DI-SCAN: test faults (reasons in r224/DEFECTS.md). Suites rerun: R172 16/16, R183 5/5, R200 2/2, R145 45/45.
+- DD-01 exposed a real defect (TOP-01).
+- MR-19 is still open.
+
+**Defects found and fixed (test server):**
+- TOP-01: top navigation fit, now partly fixed (3 modules at 1280 px, 4 at 1440 px; target 5).
+- NAV-01: 4 dead workflow links.
+- NAV-02: stale General Ledger wording.
+- FT-02: invitation accept race.
+- FT-03: Canada-only form shown instead of the country question.
+- FT-V1: unreadable first-company screens.
+- FT-V2: broken Guided set-up layout.
+- FT-V3: province codes instead of names.
+
+Regressions MR-65 and MR-66 fail on R223. MR-66 passes on R224; MR-65 still fails. FTUX FT-02 fails on R223 and passes on R224.
+
+**Open:** MR-19, TOP-01 (partly fixed), FT-U1, FT-U2, FT-E1. Round 20 is BLOCKED until these are fixed and the full inventory sweep has run.

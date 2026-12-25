@@ -1,0 +1,40 @@
+// R224 regressions (new methodology round). Each check fails on R223 and passes on R224.
+// Writes /srv/gate/ev/monkey-regress-r224.json. ONLY=MR-65,MR-66 selects checks.
+import {S, sql, rec, save} from '../lib.mjs'; import {open} from '../e2e/base.mjs'; import fs from 'fs';
+const A = 'R224', ONLY = (process.env.ONLY || '').split(',').filter(Boolean);
+const t = async (id, title, fn) => { if (ONLY.length && !ONLY.includes(id)) return; try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', typeof r.info === 'string' ? r.info : JSON.stringify(r.info)); } catch (e) { rec(id, A, title, 'FAIL', String(e.message || e).split('\n')[0].slice(0, 400)); } };
+const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const stamp = Date.now().toString(36);
+const C = (await o.call('companies', {method: 'POST', company: false, json: {name: 'R224 Navigation Fit Corporation of Canada ' + stamp, province: 'ON', country: 'Canada', businessType: 'corporation', currency: 'CAD', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', taxRegistered: true, taxNumber: '123456789RT0001', coaMode: 'default'}})).b?.company?.id;
+try { sql(`INSERT INTO company_onboarding (company_id,required,steps_json,completed_at,tour_done_at) VALUES ('${C}',0,'{}',UTC_TIMESTAMP(),UTC_TIMESTAMP()) ON DUPLICATE KEY UPDATE completed_at=UTC_TIMESTAMP(),tour_done_at=UTC_TIMESTAMP()`); } catch {}
+o.cid = C;
+await t('MR-65', 'TOP-01 Top navigation keeps at least five modules on the bar at 1280 and 1440 px (R223: none at 1280, two at 1440; the rest were behind More)', async () => {
+  await o.call('agent/interface-preferences', {method: 'PUT', json: {navigationLayout: 'top'}});
+  const out = {};
+  try {
+    for (const w of [1280, 1440]) {
+      const {b, p} = await open(C, {w, h: 900}); await p.waitForTimeout(3000);
+      out[w] = await p.evaluate(() => [...document.querySelectorAll('.tegh-top-menubar .tegh-top-module')].filter(x => x.getBoundingClientRect().width > 0).map(x => x.textContent.trim().replace(/\s+/g, ' ').replace(/^[A-Z]{2}\s*/, '').slice(0, 20)));
+      out[w + 'overlap'] = await p.evaluate(() => { const bar = document.querySelector('.tegh-top-menubar')?.getBoundingClientRect(), act = document.querySelector('.topbar .top-actions')?.getBoundingClientRect(); return bar && act ? Math.round(bar.right - act.left) : null; });
+      await p.screenshot({path: `/srv/gate/ev/shots/r224-topnav-${w}.png`, clip: {x: 0, y: 0, width: w, height: 90}}); await b.close();
+    }
+  } finally { await o.call('agent/interface-preferences', {method: 'PUT', json: {navigationLayout: 'side'}}); }
+  return {ok: out[1280].length >= 5 && out[1440].length >= 5 && (out['1280overlap'] ?? 1) <= 0 && (out['1440overlap'] ?? 1) <= 0, info: out};
+});
+await t('MR-66', 'Every literal menu call in the shipped scripts opens a real menu item (R223: 4 General Ledger calls, including GIFI Report, opened nothing); the General Ledger page no longer points to the GIFI report', async () => {
+  const dir = '/srv/gate/www/assets/'; const calls = new Set();
+  for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.js'))) for (const m of fs.readFileSync(dir + f, 'utf8').matchAll(/invokeMenuAction\?*\.?\(\s*'([^']+)'\s*,\s*'([^']+)'\s*\)/g)) calls.add(m[1] + '|' + m[2]);
+  const {b, p} = await open(C, {w: 1440, h: 900}); await p.waitForTimeout(3000); const dead = [];
+  for (const c of calls) {
+    const [m, n] = c.split('|'); if (m === 'Dashboard') continue;
+    await p.evaluate(() => { TeghPortal.openDashboard(); }); await p.waitForTimeout(1200);
+    await p.evaluate(() => document.querySelectorAll('.srp-page').forEach(x => x.dataset.gateOld = '1'));
+    await p.evaluate(([m, n]) => TeghPortal.invokeMenuAction(m, n), [m, n]).catch(() => {}); await p.waitForTimeout(2200);
+    const opened = await p.evaluate(() => [...document.querySelectorAll('.srp-page')].some(x => !x.dataset.gateOld && x.dataset.srpPage !== 'dashboard'));
+    if (!opened) dead.push(c);
+  }
+  const gl = await p.evaluate(() => { TeghPortal.openModule?.('General ledger'); return new Promise(r => setTimeout(() => r(document.querySelector('.stage')?.innerText || ''), 2500)); });
+  await b.close();
+  return {ok: !dead.length && !/GIFI report/i.test(gl.slice(0, 600)), info: {calls: calls.size, dead, glMentionsGifi: /GIFI report/i.test(gl.slice(0, 600))}};
+});
+save('monkey-regress-r224.json');

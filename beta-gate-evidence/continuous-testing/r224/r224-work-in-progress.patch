@@ -1,0 +1,165 @@
+diff --git a/assets/tegh-gate-v5990.js b/assets/tegh-gate-v5990.js
+index c81376b..007e673 100644
+--- a/assets/tegh-gate-v5990.js
++++ b/assets/tegh-gate-v5990.js
+@@ -113,7 +113,7 @@
+     // Keep the token in memory only; remove it from the address bar and history.
+     try { window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search); } catch (_) {}
+   }
+-  let inviteDetails = null;
++  let inviteDetails = null;let inviteDetailsReady=null;
+   let sessionController = null;
+   let opening = false;
+   let appOpened = false;
+@@ -1470,7 +1470,7 @@
+   }
+   function ownerCompanySetupMarkup(){
+     const now=new Date(),year=now.getFullYear(),start=`${year}-01-01`,end=`${year}-12-31`;
+-    return `<section class="sr-first-owner-setup" data-first-owner-setup><header><span>T</span><div><small>Guided</small><h2>Let’s set up your business.</h2><p>Answer these questions in normal business language. Tegh will create the bookkeeping structure underneath.</p></div><button type="button" data-change-first-mode>Change mode</button></header><form data-first-owner-company-form><div class="sr-first-owner-question"><b>1</b><label><strong>What is your business called?</strong><input name="name" required maxlength="160" autocomplete="organization"></label></div><div class="sr-first-owner-question"><b>2</b><label><strong>What is the legal name?</strong><input name="legalName" maxlength="200" placeholder="Leave blank if it is the same"></label></div><div class="sr-first-owner-question two"><b>3</b><label><strong>What type of business is it?</strong><select name="businessType"><option value="corporation">Corporation</option><option value="sole_proprietor">Sole proprietor</option><option value="partnership">Partnership</option><option value="non_profit">Non-profit</option></select></label><label><strong>Where is the business located?</strong><select name="province">${['AB','BC','MB','NB','NL','NS','NT','NU','ON','PE','QC','SK','YT'].map(code=>`<option ${code==='ON'?'selected':''}>${code}</option>`).join('')}</select></label></div><div class="sr-first-owner-question two"><b>4</b><label><strong>When should Tegh start your books?</strong><input name="booksStartDate" type="date" value="${start}" required></label><label><strong>What is your business year-end?</strong><input name="fiscalYearEndDate" type="date" value="${end}" required></label><label><strong>Which time zone is the business in?</strong><select name="timezone">${firstCompanyTimezoneOptions()}</select></label></div><div class="sr-first-owner-question two"><b>5</b><label class="check"><input name="taxRegistered" type="checkbox"><span><strong>Are you registered for GST/HST?</strong><small>Turn this on only if the business has a GST/HST number.</small></span></label><label data-first-tax-number hidden><strong>What is the GST/HST number?</strong><input name="taxNumber" maxlength="40"></label></div><div class="sr-first-owner-question"><b>6</b><label><strong>Will you use Tegh payroll for employees?</strong><select name="employees"><option value="no">No / not now</option><option value="yes">Yes</option></select></label></div><div class="sr-first-owner-actions"><button class="btn-primary md" type="submit">Create My Company →</button><small>After this is complete, Tegh will open Guided Bookkeeping automatically.</small></div><p class="sr-first-owner-error" data-first-owner-error hidden></p></form></section>`;
++    return `<section class="sr-first-owner-setup" data-first-owner-setup><header><span>T</span><div><small>Guided</small><h2>Let’s set up your business.</h2><p>Answer these questions in normal business language. Tegh will create the bookkeeping structure underneath.</p></div><button type="button" data-change-first-mode>Change mode</button></header><form data-first-owner-company-form><div class="sr-first-owner-question"><b>1</b><label><strong>What is your business called?</strong><input name="name" required maxlength="160" autocomplete="organization"></label></div><div class="sr-first-owner-question"><b>2</b><label><strong>What is the legal name?</strong><input name="legalName" maxlength="200" placeholder="Leave blank if it is the same"></label></div><div class="sr-first-owner-question two"><b>3</b><label><strong>What type of business is it?</strong><select name="businessType"><option value="corporation">Corporation</option><option value="sole_proprietor">Sole proprietor</option><option value="partnership">Partnership</option><option value="non_profit">Non-profit</option></select></label><label><strong>Where is the business located?</strong><select name="province">${[['AB','Alberta'],['BC','British Columbia'],['MB','Manitoba'],['NB','New Brunswick'],['NL','Newfoundland and Labrador'],['NS','Nova Scotia'],['NT','Northwest Territories'],['NU','Nunavut'],['ON','Ontario'],['PE','Prince Edward Island'],['QC','Quebec'],['SK','Saskatchewan'],['YT','Yukon']].map(([code,name])=>`<option value="${code}" ${code==='ON'?'selected':''}>${name}</option>`).join('')}</select></label></div><div class="sr-first-owner-question two"><b>4</b><label><strong>When should Tegh start your books?</strong><input name="booksStartDate" type="date" value="${start}" required></label><label><strong>What is your business year-end?</strong><input name="fiscalYearEndDate" type="date" value="${end}" required></label><label><strong>Which time zone is the business in?</strong><select name="timezone">${firstCompanyTimezoneOptions()}</select></label></div><div class="sr-first-owner-question two"><b>5</b><label class="check"><input name="taxRegistered" type="checkbox"><span><strong>Are you registered for GST/HST?</strong><small>Turn this on only if the business has a GST/HST number.</small></span></label><label data-first-tax-number hidden><strong>What is the GST/HST number?</strong><input name="taxNumber" maxlength="40"></label></div><div class="sr-first-owner-question"><b>6</b><label><strong>Will you use Tegh payroll for employees?</strong><select name="employees"><option value="no">No / not now</option><option value="yes">Yes</option></select></label></div><div class="sr-first-owner-actions"><button class="btn-primary md" type="submit">Create My Company →</button><small>After this is complete, Tegh will open Guided Bookkeeping automatically.</small></div><p class="sr-first-owner-error" data-first-owner-error hidden></p></form></section>`;
+   }
+   function renderFirstOwnerCompanySetup(wizard){
+     wizard.hidden=true;document.querySelector('[data-first-experience-choice]')?.remove();document.querySelector('[data-first-owner-setup]')?.remove();
+@@ -1578,6 +1578,10 @@
+     // deliberately core-only: loading portal, Tegh AI and dashboard observers on
+     // the onboarding DOM can make enhancement code react to its own mutations.
+     // The successful companies POST above reloads once into the full workspace.
++    // R224 FT-03: the core app can draw its company wizard a moment after it reports ready. Without a company,
++    // wait up to 4 s for it, so a new person always gets the country question (it sometimes got the old
++    // Canada-only form, with no country choice).
++    if (!lastCompanyId) for (let i = 0; i < 40 && !document.querySelector('.company-create,.company-wizard') && !document.querySelector('.srp-page[data-srp-page]'); i++) await new Promise(resolve => setTimeout(resolve, 100));
+     const firstCompanyMode = !lastCompanyId && !!document.querySelector('.company-create,.company-wizard');
+     if (firstCompanyMode) {
+       document.documentElement.dataset.srFirstCompany = '1';
+@@ -2171,6 +2175,10 @@
+     clearError();showOnlyForm(inviteForm);markChoice('register');
+     document.documentElement.classList.remove('sr-gate-session-pending');
+     setProgress('Checking account setup…','Confirming the secure link.',true);
++    // R224 FT-02: the form is on screen while the invitation is checked. Until the check answers, Create account
++    // waits for it, so a quick (or password-manager) submit no longer goes out without the terms versions.
++    inviteDetails=null;const inviteSubmit=inviteForm?.querySelector('button[type="submit"]');if(inviteSubmit)inviteSubmit.disabled=true;
++    let releaseInvite;inviteDetailsReady=new Promise(resolve=>releaseInvite=resolve);
+     try{
+       inviteDetails=await request('platform/invite-details',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(inviteRequestBody())},88000);
+       const item=inviteDetails.invitation||{};
+@@ -2184,7 +2192,9 @@
+       inviteSummary.textContent=item.existingUser?'You already have a Tegh account with this email. Enter your current password to accept the invitation.':'You have been invited to Tegh. Enter your name and choose a password.';
+       if(inviteForm?.password)inviteForm.password.autocomplete=item.existingUser?'current-password':'new-password';
+       setProgress('Account setup is ready.','Enter your password to continue.',false);
++      if(inviteSubmit)inviteSubmit.disabled=false;releaseInvite();
+     }catch(error){
++      if(inviteSubmit)inviteSubmit.disabled=false;releaseInvite();
+       // Expired, used or mistyped links: explain in the Create account tab and keep Sign in one click away.
+       const byCode=!!inviteCode;inviteToken='';inviteCode=null;inviteDetails=null;
+       if(error?.status===429)showInviteNeeded('Too many attempts. Wait 15 minutes, then try again.');
+@@ -2197,6 +2207,8 @@
+ 
+   inviteForm?.addEventListener('submit',async(event)=>{
+     event.preventDefault();if(opening)return;clearError();const form=event.currentTarget;if(!form.reportValidity())return;
++    if(!inviteDetails&&inviteDetailsReady)await inviteDetailsReady;
++    if(!inviteDetails?.invitation?.termsVersion){showError(Object.assign(new Error('Tegh is still checking your invitation. Wait a moment, then choose Create account again.'),{code:'invite_details_pending'}),'platform/invite-accept');return}
+     const button=form.querySelector('button[type="submit"]');if(!button)return;button.disabled=true;setProgress('Setting up your account…','Opening your secure workspace.',true);
+     try{
+       const result=await request('platform/invite-accept',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...inviteRequestBody(),displayName:inviteDetails?.invitation?.existingUser?'':(form.displayName?.value||'').trim(),password:form.password.value,confirmPassword:form.confirm.value,acceptTerms:form.acceptTerms.checked,termsVersion:inviteDetails?.invitation?.termsVersion,privacyVersion:inviteDetails?.invitation?.privacyVersion})},90000);
+diff --git a/assets/tegh-portal-v5990.js b/assets/tegh-portal-v5990.js
+index 24a15bc..52cec1f 100644
+--- a/assets/tegh-portal-v5990.js
++++ b/assets/tegh-portal-v5990.js
+@@ -1271,7 +1271,7 @@ const TeghPortal = (() => {
+     'Inventory':{icon:'IN',title:'Inventory',desc:'Stocked items, counts, transfers, adjustments and write-downs, orders, and stock valuation reports.'},
+     'Payroll':{icon:'PL',title:'Payroll',desc:'Payroll calculations and accounting records: employees, pay runs, review, posting and history.'},
+     'Banking':{icon:'▤',title:'Banking Workspace',desc:'Upload statements, match or post transactions, manage transfers, and review banking reports.'},
+-    'General ledger':{icon:'GL',title:'General ledger',desc:'Create journals and expenses, then review the Day Book, trial balance, and GIFI report.'},
++    'General ledger':{icon:'GL',title:'General ledger',desc:'Record journal entries, then review the Day Book, account ledgers and the period trial balance.'},
+     'Advanced accounting':{icon:'AA',title:'Advanced accounting',desc:'Manage budgets, fixed assets, analytics, and collections.'},
+     'Reports':{icon:'⌁',title:'Financial reports',desc:'Review, compare, and export current financial results.'},
+     'My account':{icon:'⚙',title:'Company & workspace settings',desc:'Manage company setup, accounting setup, users, automation, data controls, and audit history.'}
+@@ -5454,7 +5454,7 @@ const TeghPortal = (() => {
+       const w=await workspace(),customers=w.customers||[],prepared=plainObject(options?.customer)?options.customer:(plainObject(options)?options:{}),editing=editId==='new'?prepared:customers.find(x=>x.id===editId)||null,showForm=editId==='new'||!!editing,locked=!!editing?.locked,terms=termsChoice(editing?.defaultTermsDays??30);
+       const page=body.closest('.srp-page');if(page){page.dataset.teghRecordType=editing?.id?'customer':'';page.dataset.teghRecordName=editing?.id?String(editing.name||''):'';}
+       const activeCount=customers.filter(c=>c.status!=='inactive'&&c.active!==false).length,headers=['Customer','Contact','Email','Phone','Address','Terms','Opening Balance','Status','Notes'],rows=customers.map(c=>[c.name,c.contactName||'',c.email||'',c.phone||'',c.billingAddress||'',c.paymentTerms||`Net ${Number(c.defaultTermsDays??30)}`,money(c.openingBalanceCents||0,w.organization?.currency||baseCur()),customerStatusLabel(c.status),c.notes||'']);
+-      const provinceOptions=['AB','BC','MB','NB','NL','NS','NT','NU','ON','PE','QC','SK','YT'].map(code=>`<option value="${code}" ${editing?.province===code?'selected':''}>${code}</option>`).join('');
++      const provinceOptions=[['AB','Alberta'],['BC','British Columbia'],['MB','Manitoba'],['NB','New Brunswick'],['NL','Newfoundland and Labrador'],['NS','Nova Scotia'],['NT','Northwest Territories'],['NU','Nunavut'],['ON','Ontario'],['PE','Prince Edward Island'],['QC','Quebec'],['SK','Saskatchewan'],['YT','Yukon']].map(([code,name])=>`<option value="${code}" ${editing?.province===code?'selected':''}>${name}</option>`).join('');
+       body.innerHTML=`<section class="srp-card"><div class="srp-register-head"><div><h2>Customer Directory</h2><p>${activeCount} active/on-hold customer${activeCount===1?'':'s'} · ${customers.length} total record${customers.length===1?'':'s'}.</p></div><div class="srp-register-actions"><label>Search<input type="search" data-customer-search placeholder="Name, contact, email, phone, address or notes"></label><div class="srp-export-group"><button class="srp-btn secondary" data-export-csv>CSV</button><button class="srp-btn secondary" data-export-xls>Excel</button><button class="srp-btn secondary" data-export-pdf>PDF</button></div><button class="srp-btn secondary" data-import-customers>Import Customers</button><button class="srp-btn secondary" data-new-invoice>New Invoice</button><button class="srp-btn" data-new-customer>New Customer</button></div></div>
+         ${showForm?`<form class="srp-form srp-inline-editor" data-customer-form ${editing?.id?`data-editing-id="${esc(editing.id)}"`:''}><h3 class="full">${editing?.id?'Edit Customer':'New Customer'}</h3>
+           ${locked?'<div class="full srp-note"><b>Accounting history protected.</b> Customer name and province are locked after invoice use. Contact details, terms, notes and status remain editable.</div>':''}
+diff --git a/assets/tegh-theme-r203.css b/assets/tegh-theme-r203.css
+index 742ae7c..3987ef7 100644
+--- a/assets/tegh-theme-r203.css
++++ b/assets/tegh-theme-r203.css
+@@ -3138,3 +3138,45 @@ html[data-tegh-design] body .wp-payroll [data-wp-period-problem]{grid-column:1/-
+ html[data-tegh-design] body .wp-payroll [data-wp-run-who]{grid-column:1/-1}
+ html[data-tegh-design] body .wp-payroll .wp-run-grid thead th{white-space:normal!important;word-break:normal;overflow-wrap:break-word;min-width:0!important;max-width:110px}
+ html[data-tegh-design] body .wp-payroll .wp-run-grid thead th:first-child{max-width:none}
++
++/* R224 TOP-01: with top navigation the module menus must stay on the bar. At 1440 px the long beta notice
++   (234 px), a 260 px company name and a 160 px search box left room for only Banking and Receivables, and at
++   1280 px for none, so every module was behind More. In top navigation the notice shows its short form, the
++   company name is capped and search is its icon button (it opens the same search window, Ctrl+K still works). */
++html[data-tegh-navigation-layout="top"] .topbar .r155-beta-notice .r155-beta-long{display:none}
++html[data-tegh-navigation-layout="top"] .topbar .r155-beta-notice .r155-beta-short{display:inline}
++html[data-tegh-navigation-layout="top"] .topbar .r155-beta-notice{padding:0 10px;margin:0 6px}
++html[data-tegh-navigation-layout="top"] .topbar .srp-company-trigger{max-width:190px}
++html[data-tegh-navigation-layout="top"] .topbar .srp-company-trigger b,html[data-tegh-navigation-layout="top"] .topbar .srp-company-trigger>span{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
++@media (max-width:1799px){
++  html[data-tegh-navigation-layout="top"] .topbar .top-actions>.srp-global-search{width:40px;min-width:40px;max-width:40px;flex:0 0 40px;padding:0;justify-content:center}
++  html[data-tegh-navigation-layout="top"] .topbar .top-actions>.srp-global-search input,html[data-tegh-navigation-layout="top"] .topbar .top-actions>.srp-global-search kbd{display:none}
++}
++
++/* R224 FT-V1: first-company screen. Its copper background kept the sign-in page's dark muted text (1.1:1 to
++   2.1:1), and the light question card kept the white headings and labels meant for a dark panel (1.2:1), so
++   "Where is the business?", "How would you like to keep your books?", the Country label, "Signed in as", the
++   brand line and the hosting note could hardly be read. Text now takes the colour of what is behind it. */
++html[data-sr-first-company="1"] .auth-shell .auth-story .brand-word small,
++html[data-sr-first-company="1"] .auth-shell .auth-story .kicker,
++html[data-sr-first-company="1"] .auth-shell .auth-story>small,
++html[data-sr-first-company="1"] .auth-shell .sr-first-signout span,
++html[data-sr-first-company="1"] .auth-shell .sr-first-signout b{color:#fdf6ee !important;opacity:1 !important}
++html[data-sr-first-company="1"] .auth-shell .sr-first-signout span{opacity:.92 !important}
++.auth-shell .sr-first-experience-choice h2,.auth-shell .sr-first-owner-setup h2,
++.auth-shell .sr-first-experience-choice label,.auth-shell .sr-first-owner-setup label,
++.auth-shell .sr-first-experience-choice header p,.auth-shell .sr-first-owner-setup header p{color:#2e2d2b !important}
++.auth-shell .sr-first-experience-choice header small,.auth-shell .sr-first-owner-setup header small{color:#5b4636 !important}
++/* The Country label sat outside the card's text column, beside the select; it now sits above it like every other field. */
++.auth-shell [data-r210-country-form]{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:end}
++.auth-shell [data-r210-country-form]>label{display:grid;gap:6px;font-weight:600}
++
++/* R224 FT-V2: Guided company set-up. Question 4 had three answers in a two-answer row, so the time zone question
++   fell into the 44 px number column (one word a line, its list showed "Ea"); question 5's checkbox text was squeezed
++   to one word a line and ran over question 6; "Change mode" was white on cream; "Create My Company" wrapped. */
++.auth-shell .sr-first-owner-question.two>label:nth-of-type(3){grid-column:2 / -1}
++.auth-shell .sr-first-owner-question.two>label.check{grid-column:2 / -1;width:auto !important;max-width:none !important;min-width:0;justify-self:stretch;flex:none}
++.auth-shell .sr-first-owner-question.two>label.check+label{grid-column:2 / -1}
++.auth-shell .sr-first-owner-question label.check span{min-width:0;flex:1 1 auto;width:auto !important}
++.auth-shell .sr-first-owner-setup>header>button{color:#2e2d2b !important;white-space:nowrap}
++.auth-shell .sr-first-owner-actions>button{white-space:nowrap}
+diff --git a/assets/tegh-workflow-v5700.js b/assets/tegh-workflow-v5700.js
+index 2ef055e..47b75f7 100644
+--- a/assets/tegh-workflow-v5700.js
++++ b/assets/tegh-workflow-v5700.js
+@@ -40,14 +40,12 @@
+     },
+     'General ledger': {
+       Activity: [
+-        ['Journal Entries', () => portal()?.invokeMenuAction?.('General ledger','Journal Entries'), ['gl-journal-entry']],
+-        ['Expense Vouchers', () => portal()?.invokeMenuAction?.('General ledger','Expense Vouchers'), ['expense-vouchers','expense-register','core-expenses']],
++        ['Journal Entry', () => portal()?.invokeMenuAction?.('General ledger','Journal Entry'), ['gl-journal-entry']],
+       ],
+       Reports: [
+         ['Day Book', () => portal()?.invokeMenuAction?.('General ledger','Day Book'), ['day-book']],
+-        ['GL Account Ledger', () => portal()?.invokeMenuAction?.('General ledger','GL Account Ledger'), ['report-gl-account-ledger']],
++        ['General Ledger Account Report', () => portal()?.invokeMenuAction?.('General ledger','General Ledger Account Report'), ['report-gl-account-ledger']],
+         ['Period Trial Balance', () => portal()?.invokeMenuAction?.('General ledger','Period Trial Balance'), ['trial-balance-general-ledger']],
+-        ['GIFI Report', () => portal()?.invokeMenuAction?.('General ledger','GIFI Report'), ['gifi-report']],
+       ],
+     },
+     Payroll: {
+@@ -77,7 +75,7 @@
+       ['General Ledger Detail', () => openReport('General Ledger Detail'), ['report-general-ledger']],
+       ['Day Book', () => openReport('Day Book'), ['day-book']],
+       ['Audit History', () => openReport('Audit History'), ['audit-history']],
+-      ['GIFI Report', () => portal()?.invokeMenuAction?.('General ledger','GIFI Report'), ['gifi-report']],
++      ['GIFI Report', () => portal()?.openGifiReport?.(), ['gifi-report']],
+     ],
+     Receivables: [
+       ['Receivable Ageing', () => openReport('Receivable Ageing'), ['aging-receivable']],

@@ -1,0 +1,132 @@
+{
+ "email": "ftux-my2oos0e@gate.test",
+ "steps": [
+  {
+   "id": "01-invite",
+   "title": "The invitation email arrives with a code and a clear next step",
+   "contrast": [],
+   "ok": true,
+   "clicks": 0,
+   "seconds": 1.4,
+   "info": "code received",
+   "seen": {
+    "heading": [],
+    "toasts": []
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/shots/ftux-before/01-01-invite.png"
+  },
+  {
+   "id": "02-accept",
+   "title": "Accept the invitation: email + code, then name, password and terms",
+   "contrast": [],
+   "ok": false,
+   "clicks": 4,
+   "seconds": 32.4,
+   "info": "page.waitForFunction: Timeout 30000ms exceeded.",
+   "seen": {
+    "heading": [
+     "Accounting that finally feels effortless.",
+     "Create your account"
+    ],
+    "toasts": [
+     "Tegh could not complete that request.\n\nRead and accept the current Terms and Privacy Notice."
+    ]
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/shots/ftux-before/02-02-accept.png"
+  },
+  {
+   "id": "03-country",
+   "title": "Choose where the business is (Canada) and continue",
+   "contrast": [],
+   "ok": false,
+   "clicks": 0,
+   "seconds": 30.8,
+   "info": "locator.waitFor: Timeout 30000ms exceeded.",
+   "seen": {
+    "heading": [
+     "Accounting that finally feels effortless.",
+     "Create your account"
+    ],
+    "toasts": [
+     "Tegh could not complete that request.\n\nRead and accept the current Terms and Privacy Notice."
+    ]
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/shots/ftux-before/03-03-country.png"
+  },
+  {
+   "id": "04-experience",
+   "title": "Choose how to keep the books: Guided (a business owner)",
+   "contrast": [],
+   "ok": false,
+   "clicks": 0,
+   "seconds": 20.8,
+   "info": "locator.waitFor: Timeout 20000ms exceeded.",
+   "seen": {
+    "heading": [
+     "Accounting that finally feels effortless.",
+     "Create your account"
+    ],
+    "toasts": [
+     "Tegh could not complete that request.\n\nRead and accept the current Terms and Privacy Notice."
+    ]
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/shots/ftux-before/04-04-experience.png"
+  },
+  {
+   "id": "05-owner-questions",
+   "title": "Answer the first-company questions (name, type, province, start date, sales tax) and create the company",
+   "contrast": [],
+   "ok": false,
+   "clicks": 0,
+   "seconds": 20.9,
+   "info": "locator.waitFor: Timeout 20000ms exceeded.",
+   "seen": {
+    "heading": [
+     "Accounting that finally feels effortless.",
+     "Create your account"
+    ],
+    "toasts": [
+     "Tegh could not complete that request.\n\nRead and accept the current Terms and Privacy Notice."
+    ]
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/shots/ftux-before/05-05-owner-questions.png"
+  },
+  {
+   "id": "06-setup-page",
+   "title": "After creating the company, the next screen loads and says what to do next",
+   "contrast": [],
+   "ok": false,
+   "clicks": 0,
+   "seconds": 60.8,
+   "info": "page.waitForFunction: Timeout 60000ms exceeded.",
+   "seen": {
+    "heading": [
+     "Accounting that finally feels effortless.",
+     "Create your account"
+    ],
+    "toasts": [
+     "Tegh could not complete that request.\n\nRead and accept the current Terms and Privacy Notice."
+    ]
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/shots/ftux-before/06-06-setup-page.png"
+  }
+ ],
+ "inviteRequests": [
+  "platform%2Finvite-details&v=5990 {\"email\":\"ftux-my2oos0e@gate.test\",\"code\":\"W868PQWNJK\"}",
+  "platform%2Finvite-accept&v=5990 {\"email\":\"ftux-my2oos0e@gate.test\",\"code\":\"W868PQWNJK\",\"displayName\":\"Priya Fresh\",\"password\":\"*\",\"confirmPassword\":\"*\",\"acceptTerms\":true}",
+  "  -> 200 {\"invitation\":{\"email\":\"ftux-my2oos0e@gate.test\",\"scope\":\"workspace\",\"existingUser\":false,\"suggestedName\":\"Ftux My2oos0e\",\"assignments\":[],\"termsVersion\":\"2026-10-21-beta.1\",\"privacyVersion\":\"2026-10-21-beta.1\"}}",
+  "  -> 422 {\"error\":\"Read and accept the current Terms and Privacy Notice.\",\"code\":\"terms_required\"}"
+ ]
+}

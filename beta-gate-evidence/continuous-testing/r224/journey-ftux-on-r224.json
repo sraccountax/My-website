@@ -1,0 +1,124 @@
+{
+ "email": "ftux-my2oo2su@gate.test",
+ "steps": [
+  {
+   "id": "01-invite",
+   "title": "The invitation email arrives with a code and a clear next step",
+   "contrast": [],
+   "ok": true,
+   "clicks": 0,
+   "seconds": 1.4,
+   "info": "code received",
+   "seen": {
+    "heading": [],
+    "toasts": []
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/shots/ftux/01-01-invite.png"
+  },
+  {
+   "id": "02-accept",
+   "title": "Accept the invitation: email + code, then name, password and terms",
+   "contrast": [],
+   "ok": true,
+   "clicks": 4,
+   "seconds": 4.1,
+   "info": "signed in; first-company set-up shown",
+   "seen": {
+    "heading": [
+     "Create your first set of books",
+     "Where is the business?"
+    ],
+    "toasts": []
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/shots/ftux/02-02-accept.png"
+  },
+  {
+   "id": "03-country",
+   "title": "Choose where the business is (Canada) and continue",
+   "contrast": [],
+   "ok": true,
+   "clicks": 1,
+   "seconds": 2.3,
+   "info": "",
+   "seen": {
+    "heading": [
+     "Create your first set of books",
+     "How would you like to keep your books?"
+    ],
+    "toasts": []
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/shots/ftux/03-03-country.png"
+  },
+  {
+   "id": "04-experience",
+   "title": "Choose how to keep the books: Guided (a business owner)",
+   "contrast": [],
+   "ok": true,
+   "clicks": 1,
+   "seconds": 2.4,
+   "info": "Let’s set up your business. | What is your business called? | What is the legal name? | What type of business is it? | Where is the business located? | When should Tegh start your books? | What is your business year-end? | Which time zone is the business in? | Are you registered for GST/HST? | Will ",
+   "seen": {
+    "heading": [
+     "Create your first set of books",
+     "Let’s set up your business."
+    ],
+    "toasts": []
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/shots/ftux/04-04-experience.png"
+  },
+  {
+   "id": "05-owner-questions",
+   "title": "Answer the first-company questions (name, type, province, start date, sales tax) and create the company",
+   "contrast": [],
+   "ok": true,
+   "clicks": 2,
+   "seconds": 5.4,
+   "info": "fields: name*, legalName, businessType, province, booksStartDate*, fiscalYearEndDate*, timezone, taxRegistered, employees; company created",
+   "seen": {
+    "heading": [
+     "Set Up Your Company",
+     "Let’s set up your books",
+     "Chart of Accounts"
+    ],
+    "toasts": []
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/shots/ftux/05-05-owner-questions.png"
+  },
+  {
+   "id": "06-setup-page",
+   "title": "After creating the company, the next screen loads and says what to do next",
+   "contrast": [],
+   "ok": true,
+   "clicks": 0,
+   "seconds": 0.7,
+   "info": "loaded in 0s; {\"title\":[\"Set Up Your Company\",\"Let’s set up your books\",\"Chart of Accounts\"],\"actions\":[\"MF Maple Fresh Bakery Ltd my2oo2su ⌄\",\"Private beta · sample data only\",\"Your company Complete\",\"2 Chart of accounts To do\",\"3 Sales tax codes To do\",\"4 Bank and card accounts To do\",\"5 Bring in your data To do\",\"6 Team and invoices To do\",\"Import your chart A CSV or Excel file from your previous system. You can bring opening balances with it. Open the importer →\",\"Use Tegh’s standard chart About 44 accounts for a Canadian business: bank, receivables, payables, GST/HST, equity, income and expenses. Edit them any time. Apply the template →\",\"Create accounts yourself Add each account with its code, type and GIFI line on the Chart of Accounts screen. Open Chart of Accounts →\",\"Mark Step 2 Complete\",\"Back\",\"Next Step →\"],\"text\":\"MF Maple Fresh Bakery Ltd my2oo2su ⌄ Private beta · sample data only Creat",
+   "seen": {
+    "heading": [
+     "Set Up Your Company",
+     "Let’s set up your books",
+     "Chart of Accounts"
+    ],
+    "toasts": []
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/shots/ftux/06-06-setup-page.png"
+  }
+ ],
+ "inviteRequests": [
+  "platform%2Finvite-details&v=5990 {\"email\":\"ftux-my2oo2su@gate.test\",\"code\":\"R2FHPSAQNX\"}",
+  "  -> 200 {\"invitation\":{\"email\":\"ftux-my2oo2su@gate.test\",\"scope\":\"workspace\",\"existingUser\":false,\"suggestedName\":\"Ftux My2oo2su\",\"assignments\":[],\"termsVersion\":\"2026-10-21-beta.1\",\"privacyVersion\":\"2026-10-21-beta.1\"}}",
+  "platform%2Finvite-accept&v=5990 {\"email\":\"ftux-my2oo2su@gate.test\",\"code\":\"R2FHPSAQNX\",\"displayName\":\"Priya Fresh\",\"password\":\"*\",\"confirmPassword\":\"*\",\"acceptTerms\":true,\"termsVersion\":\"2026-10-21-beta.1\",\"privacyVersion\":\"2026-10-21-beta.1\"}",
+  "  -> 200 {\"accepted\":true,\"auth\":{\"user\":{\"id\":\"user_f43a9173f33e28c59b77c2dcbe3ed034\",\"email\":\"ftux-my2oo2su@gate.test\",\"displayName\":\"Priya Fresh\",\"platformRole\":\"member\",\"accountPlan\":\"standard\"},\"csrfToken\":\"-2HrR4Ez3H-SA9CbnZMuZJL2yWP_q0yPBYnmcCNFn10\",\"sessionExpiresAt\":\"2026-10-02T07:35:17+00:00\",\"comp"
+ ]
+}
