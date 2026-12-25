@@ -708,3 +708,16 @@ New defects from the crawl, all fixed with regressions that fail on R223 and pas
 - V-39: Canadian wording and Canada-only screens for companies outside Canada (MR-77).
 
 Open: V-35 and V-36 (slow screens: Audit History 8–9.5 s, Collections 8.6–11.4 s, Account & Access 8.2 s, Reconcile Account 9.1 s at phone width).
+
+### Round 20 suite rerun on the final build, and R224 package (23:20 IST)
+- After the crawl fixes (V-34, V-37, V-38, V-39, and the systemic dialog close) every suite was rerun on the final build. All pass:
+  - regress 32/32, regress-r223 33/33, regress-r224 16/16;
+  - R157 21, R145 45, R166 10, R172 16, R183 5, R200 2;
+  - payroll coverage 32/32, payroll journey 20/20, create-again 4/4;
+  - first-time journey 33/33.
+- V-35 and V-36 explained (see r224/VISUAL-REVIEW.md).
+- Package built: Tegh-5_9_9-Build-5990-Schema-46-R224-Premium-Quality.zip.
+  - sha256 9591e4dab5d7389f7b14b45bccd5d084a98282571f690ae7ebedbff47cc5a3d7;
+  - 510 manifest entries, 26 changed;
+  - cache token 5990-r224-premium.
+- The full gate on this exact zip started at 23:20 IST. The round gate is decided on its result.
