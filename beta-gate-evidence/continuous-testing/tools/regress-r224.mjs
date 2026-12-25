@@ -171,7 +171,7 @@ await t('MR-77', 'V-39 A company outside Canada (UK) gets the Canada-only note o
   const go = async route => { await p.evaluate(k => { history.replaceState({...(history.state || {}), teghRoute: k}, '', location.pathname + location.search + '#tegh=' + encodeURIComponent(k)); window.dispatchEvent(new PopStateEvent('popstate', {state: {teghRoute: k}})); }, route); await p.waitForTimeout(3000); return p.evaluate(() => { const pg = [...document.querySelectorAll('.srp-page')].filter(x => x.getClientRects().length).pop(); return {key: pg?.dataset.srpPage || '', text: (pg?.innerText || '').slice(0, 3000)}; }); };
   try {
     await p.waitForTimeout(2500);
-    for (const r of ['sales-tax-rates', 'rates']) { const x = await go(r); out[r] = x.key === 'canada-only' && /for Canadian companies/.test(x.text) && !/CRA Updates|Province \/ Territory/.test(x.text); }
+    for (const r of ['sales-tax-rates', 'rates']) { const x = await go(r); out[r] = String(x.key).startsWith('canada-only') && /* R225 V-42: one page key per Canada-only screen */  /for Canadian companies/.test(x.text) && !/CRA Updates|Province \/ Territory/.test(x.text); }
     const cs = await go('company-setup'); out.companySetup = !/province, GST\/HST, PST/.test(cs.text);
     const tc = await go('tax-codes'); out.taxCodes = tc.key === 'tax-codes' && !/QST 9\.975/.test(tc.text);
     const cd = await go('company-details'); out.noAspe = await p.evaluate(() => ![...document.querySelectorAll('select[name=reportingFramework] option')].some(o => o.value === 'aspe'));

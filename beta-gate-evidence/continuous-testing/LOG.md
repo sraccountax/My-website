@@ -762,3 +762,15 @@ Open: V-35 and V-36 (slow screens: Audit History 8–9.5 s, Collections 8.6–11
 - Coverage rebuilt: 26-r158 (4/4) and 27-r159 (10/10) as API suites; their browser steps are still a gap. India edition added to the crawl matrix.
 - Limits L1 re-seeded (the R224 gate reset the database): company_8c317656…, editor is its stock keeper.
 - Round 21 started 04:40 IST with every suite on the R225 build (`tools/round21-suites.sh`).
+
+### Round 21 suite run on R225 (04:37–04:54 IST)
+- First run: every suite passed except:
+  - regress (14 failed): its "Monkey" company no longer existed (the R224 gate reset the database). A 60-step random-user session (owner, Full Accounting, 1440 px) created it again and found nothing. Rerun 32/32.
+  - regress-r224 MR-77: the check expected the single page key `canada-only`. R225 gives each Canada-only note its own key (V-42), so the check now accepts `canada-only-<screen>`. Rerun 16/16.
+  - create-again: it needs a finished Canadian company; it now uses the Monkey company. Rerun 4/4.
+- Final results on R225:
+  - regress 32/32, regress-r223 33/33, regress-r224 16/16, regress-r225 8/8;
+  - R158 4/4, R159 10/10, R157 21, R145 45, R166 10, R172 16, R183 5, R200 2;
+  - payroll coverage 32/32, payroll journey 20/20, create-again 4/4, first-time journey 33/33.
+- Crawl started 04:55 IST (`tools/round21-crawl.sh`). It covers 15 required configurations plus one extra: a UK company asked for Guided, which should end in Full Accounting.
+  - Matrix companies come from `tools/round21-setup.mjs`: India country (INR), India edition (edition IN) and UK.
