@@ -293,11 +293,34 @@ index 24a15bc..b5e9050 100644
        const bankRow=x=>{const key=bankKey(x),reference=[x.transactionNumber,x.reference].filter(Boolean).join(' · '),full=[x.description,reference].filter(Boolean).join(' — '),selectable=selectableBank(x);return `<tr data-r28-bank-row class="${selectedBankIds.has(key)?'r186-selected':''} ${body.dataset.r186Active===key?'r186-active':''}" data-key="${esc(key)}" data-search="${esc(full.toLowerCase())}" data-status="${esc(String(x.status||''))}"><td><input type="checkbox" data-r28-bank-select value="${esc(key)}" aria-label="Select ${esc(full||'bank transaction')}" ${selectable?'':'disabled'} ${selectedBankIds.has(key)?'checked':''}></td><td>${bankWorkflowDate(x.date)}</td><td><span class="r27-recon-description r183-desc" title="${esc(full)}"><span>${esc(x.description)}</span>${r186RowActions(x,key)}${reference?`<small>${esc(reference)}</small>`:''}${x.indicator==='manual'||x.suggestionSource==='manual'||String(x.sourceHash||'').startsWith('manual:')?'<small class="r182-manual-tag">Entered by hand</small>':''}</span></td><td class="srp-money">${money(x.amountCents,currency)}</td><td><span class="srp-status ${matched(x)?'matched':x.status==='posted'?'exact':'unmatched'}">${esc(statusOf(x))}</span></td></tr>`};
        const controlBalanceCache=new Map();const contraRows=(rows,accountId)=>{const type=(w.accounts||[]).find(x=>String(x.id)===String(accountId))?.type;return rows.filter(x=>(Number(x.amountCents)>0&&type==='expense')||(Number(x.amountCents)<0&&type==='income'))};
        const postPreview=()=>{
+diff --git a/assets/tegh-registers-r23.js b/assets/tegh-registers-r23.js
+index f083a8e..ce8a036 100644
+--- a/assets/tegh-registers-r23.js
++++ b/assets/tegh-registers-r23.js
+@@ -47,6 +47,9 @@
+   /* R220: when every row is in the home currency, the foreign-currency columns only repeat the home figures; leave them
+      out of the default view so the amounts fit on the page (Choose columns still offers them; saved choices are kept). */
+   function singleCurrencyDefaults(m,keys){const fx=new Set(['txnCurrency','txnDebitCents','txnCreditCents','rate','homeCurrency','foreignCurrency','foreignTaxCents','foreignTotalCents','foreignBalanceCents']);const rows=Array.isArray(m.rows)?m.rows:[];if(!rows.length)return keys;const home=String(m.currency||m.homeCurrency||'').toUpperCase();const one=rows.every(r=>{const c=String(r?.txnCurrency??r?.foreignCurrency??'').toUpperCase();const h=String(r?.homeCurrency||home).toUpperCase();return !c||!h||c===h});if(!one)return keys;const kept=keys.filter(k=>!fx.has(k));return kept.length?kept:keys;}
++  /* R224 V-13: the document registers carry up to 16 columns. In the default view (no saved choice) drop the least-used ones
++     until the rest fit the page (amounts in another currency carry their code, so the currency column goes before totals), so amounts are not hidden under the sticky Actions column. Choose columns still offers them. */
++  function fitDocumentDefaults(m,keys){if(!['invoice-register','bill-register','document-register'].includes(m.definitionKey))return keys;let avail=1000;try{const side=document.querySelector('.sidebar');const sw=side&&getComputedStyle(side).display!=='none'?side.getBoundingClientRect().width:0;avail=(window.innerWidth||1280)-sw-200;}catch{}const per=116,order=['originalNumber','rate','homeCurrency','foreignTaxCents','dueDate','foreignCurrency','totalCents','foreignTotalCents'];const keep=keys.slice(),forced=keep.includes('documentKind')?0:1;for(const k of order){if((keep.length+forced)*per<=avail)break;const i=keep.indexOf(k);if(i>=0&&keep.length>6)keep.splice(i,1);}return keep;}
+   function defaults(m){const keys=m.columns.filter(c=>c?.key).map(c=>c.key);if(['invoice-register','bill-register','document-register'].includes(m.definitionKey))return ['number','documentKind','originalNumber','party','date','dueDate','foreignCurrency','foreignTaxCents','foreignTotalCents','foreignBalanceCents','rate','homeCurrency','totalCents','balanceCents','displayStatus','status'].filter(k=>keys.includes(k)).concat(!keys.includes('foreignTotalCents')?['totalCents','balanceCents'].filter(k=>keys.includes(k)):[]).filter((k,i,a)=>a.indexOf(k)===i);
+     if(m.definitionKey==='bank-transactions')return ['date','bankAccount','description','reference','currency','moneyOutCents','moneyInCents','balanceCents','rate','homeAmountCents','accountName','status'].filter(k=>keys.includes(k));
+     if(m.definitionKey==='bank-general-ledger')return ['date','voucher','reference','description','txnCurrency','txnDebitCents','txnCreditCents','rate','debitCents','creditCents','balanceCents'].filter(k=>keys.includes(k));
+@@ -274,7 +277,7 @@
+     $$('.srp-table-wrap,.sra-table-wrap',body).filter(n=>!n.closest('[data-tegh-authoritative-report],[data-r23-preserve]')).forEach(n=>n.remove());
+     $$('.srp-kpis,.srp-report-summary,.srp-metrics,.srp-report-totals,.r27-totals-line',body).filter(n=>!n.closest('[data-tegh-authoritative-report],[data-r23-preserve]')).forEach(n=>n.remove());
+     page.dataset.r23Register='1';host.className='tegh-authoritative-report r23-table-host';host.dataset.r23TableHost='';host.removeAttribute('aria-busy');
+-    const cols=m.columns.filter(c=>c&&c.key&&c.key!==m.groupBy);if(!cols.length)return false;const requiredByDefinition={'bank-general-ledger':'voucher','bank-transactions':'date'},required=requiredByDefinition[m.definitionKey]&&cols.some(c=>c.key===requiredByDefinition[m.definitionKey])?requiredByDefinition[m.definitionKey]:['number','name','accountName','accountCode','date'].find(k=>cols.some(c=>c.key===k))||cols[0].key,pref=preferences(m),base=singleCurrencyDefaults(m,defaults(m).filter(k=>cols.some(c=>c.key===k))),validKeys=new Set(cols.map(c=>c.key));
++    const cols=m.columns.filter(c=>c&&c.key&&c.key!==m.groupBy);if(!cols.length)return false;const requiredByDefinition={'bank-general-ledger':'voucher','bank-transactions':'date'},required=requiredByDefinition[m.definitionKey]&&cols.some(c=>c.key===requiredByDefinition[m.definitionKey])?requiredByDefinition[m.definitionKey]:['number','name','accountName','accountCode','date'].find(k=>cols.some(c=>c.key===k))||cols[0].key,pref=preferences(m),base=fitDocumentDefaults(m,singleCurrencyDefaults(m,defaults(m).filter(k=>cols.some(c=>c.key===k)))),validKeys=new Set(cols.map(c=>c.key));
+     const savedVisible=Array.isArray(pref?.columns)?pref.columns.filter((k,i,a)=>validKeys.has(k)&&a.indexOf(k)===i):null;
+     const oldBankDefault=['date','bankAccount','description','moneyOutCents','moneyInCents','status'];
+     const interimBankDefault=['date','bankAccount','description','reference','moneyOutCents','moneyInCents','status'];
 diff --git a/assets/tegh-theme-r203.css b/assets/tegh-theme-r203.css
-index 742ae7c..9e8293f 100644
+index 742ae7c..fae93fe 100644
 --- a/assets/tegh-theme-r203.css
 +++ b/assets/tegh-theme-r203.css
-@@ -3138,3 +3138,95 @@ html[data-tegh-design] body .wp-payroll [data-wp-period-problem]{grid-column:1/-
+@@ -3138,3 +3138,104 @@ html[data-tegh-design] body .wp-payroll [data-wp-period-problem]{grid-column:1/-
  html[data-tegh-design] body .wp-payroll [data-wp-run-who]{grid-column:1/-1}
  html[data-tegh-design] body .wp-payroll .wp-run-grid thead th{white-space:normal!important;word-break:normal;overflow-wrap:break-word;min-width:0!important;max-width:110px}
  html[data-tegh-design] body .wp-payroll .wp-run-grid thead th:first-child{max-width:none}
@@ -393,6 +416,15 @@ index 742ae7c..9e8293f 100644
 +/* R224 V-10: Bank Transaction Report had two Download menus. The one beside Generate Report (placed there in R183)
 +   stays; the page-header copy is hidden on this report. */
 +.srp-page[data-srp-page="report-bank-transactions"] .srp-page-head [data-tegh-report-actions]{display:none !important}
++/* R224 V-20/V-21: on phones, report filters outside the page toolbar (Bank General Ledger, Bank Reconciliation
++   Report) stayed a wrapping row: dates were cut to "01/01/20" and "From" floated above the wrong column. Every report
++   filter form is one column on phones, each label above its field. */
++@media (max-width:600px){
++  html[data-tegh-shell] body .srp-page form.srp-report-period.r22-filter-controls{display:grid !important;grid-template-columns:minmax(0,1fr) !important;gap:8px !important;width:100% !important}
++  html[data-tegh-shell] body .srp-page form.srp-report-period.r22-filter-controls>*{width:100% !important;min-width:0 !important;max-width:100% !important;grid-column:auto !important}
++  html[data-tegh-shell] body .srp-page form.srp-report-period.r22-filter-controls label,form.srp-report-period.r22-filter-controls .r26-inline-field{display:grid !important;grid-template-columns:minmax(0,1fr) !important;gap:4px !important;align-items:stretch !important;text-align:left !important}
++  html[data-tegh-shell] body .srp-page form.srp-report-period.r22-filter-controls :is(input,select){width:100% !important;min-width:0 !important}
++}
 diff --git a/assets/tegh-workflow-v5700.js b/assets/tegh-workflow-v5700.js
 index 2ef055e..47b75f7 100644
 --- a/assets/tegh-workflow-v5700.js

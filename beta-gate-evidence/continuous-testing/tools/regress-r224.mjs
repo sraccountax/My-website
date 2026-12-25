@@ -37,6 +37,19 @@ await t('MR-66', 'Every literal menu call in the shipped scripts opens a real me
   await b.close();
   return {ok: !dead.length && !/GIFI report/i.test(gl.slice(0, 600)), info: {calls: calls.size, dead, glMentionsGifi: /GIFI report/i.test(gl.slice(0, 600))}};
 });
+await t('MR-68', 'V-13 The invoice and bill registers open with default columns that fit the page at 1280 and 1440 px, so no amount or status sits under the sticky Actions column (R223: the multi-currency invoice register was 1,813 px wide in a 1,164 px panel)', async () => {
+  const L = process.env.GATE_L1 || sql("SELECT id FROM companies WHERE name='Limits L1' ORDER BY created_at LIMIT 1").trim(); if (!L) return {ok: false, info: 'large multi-currency company Limits L1 not found'}; const out = {}; let ok = true;
+  for (const w of [1280, 1440]) {
+    const {b, p} = await open(L, {w, h: 900}); await p.waitForTimeout(2500);
+    for (const [m, n] of [['Receivables', 'Customer Invoice & Note Register'], ['Payables', 'Vendor Invoice & Note Register']]) {
+      await p.evaluate(([m, n]) => TeghPortal.invokeMenuAction(m, n), [m, n]); await p.waitForTimeout(4500);
+      const r = await p.evaluate(() => { const t = [...document.querySelectorAll('.r23-table')].find(x => x.getBoundingClientRect().width > 0); if (!t) return null; let sc = t.parentElement; while (sc && sc.scrollWidth <= sc.clientWidth + 1 && getComputedStyle(sc).overflowX === 'visible') sc = sc.parentElement; let hidden = 0; for (const tr of [...t.querySelectorAll('tbody tr')].slice(0, 8)) { const a = tr.querySelector('td.r23-row-actions'); if (!a) continue; const al = a.getBoundingClientRect().left; for (const td of tr.querySelectorAll('td:not(.r23-row-actions)')) { const rg = document.createRange(); rg.selectNodeContents(td); const rr = rg.getBoundingClientRect(); if (rr.width && rr.right > al + 1) hidden++; } } return {table: Math.round(t.scrollWidth), panel: Math.round(sc ? sc.clientWidth : 0), hidden, cols: t.querySelectorAll('thead th').length - 1}; });
+      out[w + ' ' + m] = r; if (!r || r.table > r.panel + 2 || r.hidden) ok = false;
+    }
+    await b.close();
+  }
+  return {ok, info: out};
+});
 await t('MR-67', 'Owner request: the standard chart has general payroll names in every country (2320 Pension / Provident Fund Payable, 2330 Employee Insurance Payable; no CPP/QPP or EI), and a Guided owner gets that chart at once with its onboarding step done, but no tax codes', async () => {
   const mk = async (country, extra = {}) => (await o.call('companies', {method: 'POST', company: false, json: {name: `R224 Chart ${country} ${stamp}${extra.guidedChart ? ' G' : ''}`, province: country === 'Canada' ? 'ON' : '', country, businessType: 'corporation', currency: country === 'Canada' ? 'CAD' : 'GBP', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', taxRegistered: country === 'Canada', taxNumber: country === 'Canada' ? '123456789RT0001' : null, coaMode: 'default', ...extra}})).b?.company?.id;
   const names = id => sql(`SELECT GROUP_CONCAT(CONCAT(code,'=',name) ORDER BY code SEPARATOR '; ') FROM accounts WHERE company_id='${id}' AND code IN ('2320','2330')`);

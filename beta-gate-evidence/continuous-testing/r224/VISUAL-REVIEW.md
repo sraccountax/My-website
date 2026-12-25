@@ -38,3 +38,6 @@ Each item: screen · what a premium product would show · what Tegh shows · cla
 | T-03 | Crawler | In the sweep run the Reports catalogue's report cards could not be clicked after the sweep had changed the catalogue's saved filters; the sweep now skips the catalogue screen | Test fault | FIXED in crawler |
 | V-22 | Receivables › Customer Ledgers at 390 px | 8.1–8.9 s to open on the large company (Bank reconciliation 8.5 s) | Speed | OPEN |
 | V-23 | Top navigation › module "Open workspace" pages | Section cards 1,408 px wide with 16–26 % of the width used | Density | OPEN |
+| V-20 | (update) | Phone report filters stack one per row with full dates (dd/mm/yyyy visible) | | FIXED |
+| V-21 | (update) | From / To labels sit above their own field on Bank General Ledger and Bank Transaction Report at 390 px | | FIXED |
+| V-13 | (update) | Default columns of the invoice and bill registers are chosen to fit the page width (least-used columns drop first: original document, rate, home currency, tax, due date, currency column, base total, then foreign total at 1280). Saved column choices are kept and Columns still offers every column. MR-68: R223 1,813 px table in a 1,164 px panel with 56 cell contents under Actions; R224 0 at 1280 and 1440 | | FIXED |

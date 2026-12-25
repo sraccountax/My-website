@@ -1,0 +1,30 @@
+[
+ {
+  "id": "MR-65",
+  "area": "R224",
+  "title": "TOP-01 Top navigation keeps the modules on the bar: at least 4 at 1280 px and 5 at 1440 px, with at least 12 px before the actions (R223: none at 1280, two at 1440; the rest were behind More)",
+  "status": "PASS",
+  "evidence": "{\"1280\":[\"BankingBKBankingBank\",\"ReceivablesARReceiva\",\"PayablesAPPayablesPa\",\"InventoryINInventory\"],\"1440\":[\"BankingBKBankingBank\",\"ReceivablesARReceiva\",\"PayablesAPPayablesPa\",\"InventoryINInventory\",\"General LedgerGLGene\"],\"1280gap\":36,\"1440gap\":54}"
+ },
+ {
+  "id": "MR-66",
+  "area": "R224",
+  "title": "Every literal menu call in the shipped scripts opens a real menu item (R223: 4 General Ledger calls, including GIFI Report, opened nothing); the General Ledger page no longer points to the GIFI report",
+  "status": "PASS",
+  "evidence": "{\"calls\":32,\"dead\":[],\"glMentionsGifi\":false}"
+ },
+ {
+  "id": "MR-67",
+  "area": "R224",
+  "title": "Owner request: the standard chart has general payroll names in every country (2320 Pension / Provident Fund Payable, 2330 Employee Insurance Payable; no CPP/QPP or EI), and a Guided owner gets that chart at once with its onboarding step done, but no tax codes",
+  "status": "PASS",
+  "evidence": "{\"canada\":\"2320=Pension / Provident Fund Payable; 2330=Employee Insurance Payable\",\"uk\":\"2320=Pension / Provident Fund Payable; 2330=Employee Insurance Payable\",\"guided\":{\"accounts\":45,\"taxCodes\":0,\"chartStep\":\"complete\",\"taxStep\":\"pending\"},\"canadianNames\":0}"
+ },
+ {
+  "id": "MR-68",
+  "area": "R224",
+  "title": "V-13 The invoice and bill registers open with default columns that fit the page at 1280 and 1440 px, so no amount or status sits under the sticky Actions column (R223: the multi-currency invoice register was 1,813 px wide in a 1,164 px panel)",
+  "status": "PASS",
+  "evidence": "{\"1280 Receivables\":{\"table\":990,\"panel\":1004,\"hidden\":0,\"cols\":8},\"1280 Payables\":{\"table\":991,\"panel\":1004,\"hidden\":0,\"cols\":8},\"1440 Receivables\":{\"table\":1150,\"panel\":1164,\"hidden\":0,\"cols\":9},\"1440 Payables\":{\"table\":1148,\"panel\":1164,\"hidden\":0,\"cols\":9}}"
+ }
+]
