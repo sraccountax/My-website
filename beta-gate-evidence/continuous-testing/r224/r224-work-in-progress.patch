@@ -257,6 +257,26 @@ index c81376b..6b5abb5 100644
      const button=form.querySelector('button[type="submit"]');if(!button)return;button.disabled=true;setProgress('Setting up your account…','Opening your secure workspace.',true);
      try{
        const result=await request('platform/invite-accept',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...inviteRequestBody(),displayName:inviteDetails?.invitation?.existingUser?'':(form.displayName?.value||'').trim(),password:form.password.value,confirmPassword:form.confirm.value,acceptTerms:form.acceptTerms.checked,termsVersion:inviteDetails?.invitation?.termsVersion,privacyVersion:inviteDetails?.invitation?.privacyVersion})},90000);
+diff --git a/assets/tegh-inventory-r214.js b/assets/tegh-inventory-r214.js
+index da828f2..a8eb58f 100644
+--- a/assets/tegh-inventory-r214.js
++++ b/assets/tegh-inventory-r214.js
+@@ -43,12 +43,12 @@
+             <label>Code<input name="code" maxlength="60" placeholder="Optional, e.g. SB-40"></label>
+             <label>Sales price<input name="unitPrice" inputmode="decimal" required placeholder="0.00"></label>
+             <label data-inv-new-stock>Unit<input name="unit" value="each" maxlength="20"></label>
+-            <label data-inv-new-stock>Reorder level<input name="reorderLevel" type="number" min="0" step="0.001" value="0"></label>
++            ${w.enabled?`<label data-inv-new-stock>Reorder level<input name="reorderLevel" type="number" min="0" step="0.001" value="0"></label>`:'<input type="hidden" name="reorderLevel" value="0">'}
+             <label class="srp-check" data-inv-new-stock><input type="checkbox" name="track" ${w.enabled?'checked':''} ${w.enabled?'':'disabled'}> <span>${w.enabled?'Track stock for this product':'Track stock (turn inventory on first)'}</span></label>
+             <label class="srp-check"><input type="checkbox" name="taxable" checked> <span>Taxable by default</span></label>
+           </div><div class="srp-actions"><button class="srp-btn">Add product or service</button></div></form>
+-          <h3>Track an existing product</h3><form class="srp-form" data-inv-add><div class="srp-form-grid"><label>Product<select name="productServiceId" required>${(w.products||[]).map(p=>`<option value="${esc(p.id)}">${esc(p.name)}${p.code?' ('+esc(p.code)+')':''}</option>`).join('')||'<option value="">No untracked products</option>'}</select></label><label>Unit<input name="unit" value="each" maxlength="20"></label><label>Reorder level<input name="reorderLevel" type="number" min="0" step="0.001" value="0"></label></div><div class="srp-actions"><button class="srp-btn">Track this product</button></div></form>
+-          <h3>Locations</h3><p>${locs.map(l=>esc(l.name)).join(' · ')}</p><form class="srp-form" data-inv-loc><div class="srp-form-grid"><label>New location<input name="name" required maxlength="120"></label></div><div class="srp-actions"><button class="srp-btn secondary">Add location</button></div></form></section>`;
++          ${w.enabled?`<h3>Track an existing product</h3><form class="srp-form" data-inv-add><div class="srp-form-grid"><label>Product<select name="productServiceId" required>${(w.products||[]).map(p=>`<option value="${esc(p.id)}">${esc(p.name)}${p.code?' ('+esc(p.code)+')':''}</option>`).join('')||'<option value="">No untracked products</option>'}</select></label><label>Unit<input name="unit" value="each" maxlength="20"></label><label>Reorder level<input name="reorderLevel" type="number" min="0" step="0.001" value="0"></label></div><div class="srp-actions"><button class="srp-btn">Track this product</button></div></form>
++          <h3>Locations</h3><p>${locs.map(l=>esc(l.name)).join(' · ')}</p><form class="srp-form" data-inv-loc><div class="srp-form-grid"><label>New location<input name="name" required maxlength="120"></label></div><div class="srp-actions"><button class="srp-btn secondary">Add location</button></div></form>`:'<p class="srp-muted" data-r224-inv-off-note>Stock tracking and locations appear here once inventory is turned on in Inventory Settings.</p>'}</section>`;
+         else if(state.tab==='counts')main=`<section class="srp-card"><h2>Stock count</h2><p>Count what is on the shelf. ${acc?'Posting a count records the differences as adjustments at cost.':'Your count goes to the Company Owner or an Admin to post.'}</p>
+           <form class="srp-form" data-inv-count><div class="srp-form-grid"><label>Location<select name="locationId">${locOpts}</select></label><label>Count date<input name="date" type="date" value="${esc(todayIso())}" required></label>
+           <div class="srp-table-wrap"><table class="srp-table"><thead><tr><th>Item</th><th class="num">Counted</th></tr></thead><tbody>${items.filter(i=>i.tracked).map(i=>`<tr><td>${esc(i.name)}</td><td class="num"><input name="c_${esc(i.id)}" type="number" min="0" step="0.001" inputmode="decimal" aria-label="Counted ${esc(i.name)}"></td></tr>`).join('')}</tbody></table></div></div><div class="srp-actions"><button class="srp-btn">Submit count</button></div></form>
 diff --git a/assets/tegh-portal-v5990.js b/assets/tegh-portal-v5990.js
 index 24a15bc..6b955c0 100644
 --- a/assets/tegh-portal-v5990.js
@@ -378,10 +398,10 @@ index f083a8e..34fc1d0 100644
      const oldBankDefault=['date','bankAccount','description','moneyOutCents','moneyInCents','status'];
      const interimBankDefault=['date','bankAccount','description','reference','moneyOutCents','moneyInCents','status'];
 diff --git a/assets/tegh-theme-r203.css b/assets/tegh-theme-r203.css
-index 742ae7c..09ec8d0 100644
+index 742ae7c..37bb9ff 100644
 --- a/assets/tegh-theme-r203.css
 +++ b/assets/tegh-theme-r203.css
-@@ -3138,3 +3138,109 @@ html[data-tegh-design] body .wp-payroll [data-wp-period-problem]{grid-column:1/-
+@@ -3138,3 +3138,111 @@ html[data-tegh-design] body .wp-payroll [data-wp-period-problem]{grid-column:1/-
  html[data-tegh-design] body .wp-payroll [data-wp-run-who]{grid-column:1/-1}
  html[data-tegh-design] body .wp-payroll .wp-run-grid thead th{white-space:normal!important;word-break:normal;overflow-wrap:break-word;min-width:0!important;max-width:110px}
  html[data-tegh-design] body .wp-payroll .wp-run-grid thead th:first-child{max-width:none}
@@ -491,6 +511,8 @@ index 742ae7c..09ec8d0 100644
 +html[data-tegh-shell] table.r23-table[data-r224-no-row-actions] th.r23-actions-head button{font-size:0;min-width:36px;padding:4px 10px;line-height:1}
 +html[data-tegh-shell] table.r23-table[data-r224-no-row-actions] th.r23-actions-head button::after{content:"\22EE";font-size:18px;font-weight:700}
 +html[data-tegh-shell] table.r23-table[data-r224-no-row-actions] th.r23-actions-head,html[data-tegh-shell] table.r23-table[data-r224-no-row-actions] td.r23-row-actions{width:52px;min-width:52px;max-width:52px;padding-left:6px;padding-right:6px}
++/* R224 V-16: room between the stocked-items table and the add-product form. */
++html[data-tegh-shell] .srp-card > .srp-table-wrap + h3{margin-top:22px}
 diff --git a/assets/tegh-workflow-v5700.js b/assets/tegh-workflow-v5700.js
 index 2ef055e..47b75f7 100644
 --- a/assets/tegh-workflow-v5700.js

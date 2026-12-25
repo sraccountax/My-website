@@ -45,3 +45,4 @@ Each item: screen · what a premium product would show · what Tegh shows · cla
 | V-06 | (update) | Bank General Ledger and Bank Transaction Report: the Currency filter has a visible label, inline with the other filters on desktop and stacked on phone. MR-69 | | FIXED |
 | V-24 | Bank General Ledger rows | The pinned Actions column is empty on every row of this report (it carries only the column menu in the header) | Wasted width | OPEN |
 | V-24 | (update) | Rows with no actions keep a 52 px pinned column holding the table menu (⋮, still labelled "Table actions"); registers with row actions unchanged. MR-70 | | FIXED |
+| V-16 | (update) | Inventory off: Stocked Items keeps "Add a product or service" (products and services still save, verified in the database) and drops the reorder level, "Track an existing product" and Locations forms, with one line saying where they appear. Turning inventory on brings them back. MR-71 | | FIXED |

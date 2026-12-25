@@ -78,6 +78,16 @@ await t('MR-70', 'V-24 A register whose rows have no actions (Bank General Ledge
   await b.close();
   return {ok: out.bankGL.w > 0 && out.bankGL.w <= 60 && out.bankGL.menu && out.invoices.rowButtons > 0 && out.invoices.w >= 100 && out.invoices.menu, info: out};
 });
+await t('MR-71', 'V-16 Inventory off: Stocked Items offers only "Add a product or service" (no stock tracking, reorder level or locations forms) and a product still saves; after inventory is turned on, the tracking and location forms return (R223: all forms shown while off)', async () => {
+  const look = async () => { const {b, p} = await open(C, {w: 1440, h: 900}); await p.waitForTimeout(2000); await p.evaluate(() => TeghPortal.invokeMenuAction('Inventory', 'Stocked Items')); await p.waitForTimeout(3500);
+    const r = await p.evaluate(() => ({off: !!document.querySelector('[data-inv-off]'), track: !!document.querySelector('[data-inv-add]'), loc: !!document.querySelector('[data-inv-loc]'), reorder: !!document.querySelector('[data-inv-new] input[name=reorderLevel]:not([type=hidden])'), newForm: !!document.querySelector('[data-inv-new]')})); return {b, p, r}; };
+  const off = await look(); const name = 'R224 Synthetic Widget ' + stamp;
+  await off.p.fill('[data-inv-new] input[name=name]', name); await off.p.fill('[data-inv-new] input[name=unitPrice]', '12.50'); await off.p.click('[data-inv-new] button.srp-btn'); await off.p.waitForTimeout(3000); await off.b.close();
+  const saved = Number(sql(`SELECT COUNT(*) FROM products_services WHERE company_id='${C}' AND name='${name}'`));
+  await o.call('inventory/settings', {method: 'POST', json: {enabled: true, method: 'weighted_average'}}).catch(e => ({error: String(e.message || e)}));
+  const on = await look(); await on.b.close();
+  return {ok: off.r.off && off.r.newForm && !off.r.track && !off.r.loc && !off.r.reorder && saved === 1 && !on.r.off && on.r.track && on.r.loc && on.r.reorder, info: {off: off.r, saved, on: on.r}};
+});
 await t('MR-67', 'Owner request: the standard chart has general payroll names in every country (2320 Pension / Provident Fund Payable, 2330 Employee Insurance Payable; no CPP/QPP or EI), and a Guided owner gets that chart at once with its onboarding step done, but no tax codes', async () => {
   const mk = async (country, extra = {}) => (await o.call('companies', {method: 'POST', company: false, json: {name: `R224 Chart ${country} ${stamp}${extra.guidedChart ? ' G' : ''}`, province: country === 'Canada' ? 'ON' : '', country, businessType: 'corporation', currency: country === 'Canada' ? 'CAD' : 'GBP', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', taxRegistered: country === 'Canada', taxNumber: country === 'Canada' ? '123456789RT0001' : null, coaMode: 'default', ...extra}})).b?.company?.id;
   const names = id => sql(`SELECT GROUP_CONCAT(CONCAT(code,'=',name) ORDER BY code SEPARATOR '; ') FROM accounts WHERE company_id='${id}' AND code IN ('2320','2330')`);

@@ -1,0 +1,51 @@
+[
+ {
+  "id": "MR-65",
+  "area": "R224",
+  "title": "TOP-01 Top navigation keeps the modules on the bar: at least 4 at 1280 px and 5 at 1440 px, with at least 12 px before the actions (R223: none at 1280, two at 1440; the rest were behind More)",
+  "status": "PASS",
+  "evidence": "{\"1280\":[\"BankingBKBankingBank\",\"ReceivablesARReceiva\",\"PayablesAPPayablesPa\",\"InventoryINInventory\"],\"1440\":[\"BankingBKBankingBank\",\"ReceivablesARReceiva\",\"PayablesAPPayablesPa\",\"InventoryINInventory\",\"General LedgerGLGene\"],\"1280gap\":36,\"1440gap\":54}"
+ },
+ {
+  "id": "MR-66",
+  "area": "R224",
+  "title": "Every literal menu call in the shipped scripts opens a real menu item (R223: 4 General Ledger calls, including GIFI Report, opened nothing); the General Ledger page no longer points to the GIFI report",
+  "status": "PASS",
+  "evidence": "{\"calls\":32,\"dead\":[],\"glMentionsGifi\":false}"
+ },
+ {
+  "id": "MR-67",
+  "area": "R224",
+  "title": "Owner request: the standard chart has general payroll names in every country (2320 Pension / Provident Fund Payable, 2330 Employee Insurance Payable; no CPP/QPP or EI), and a Guided owner gets that chart at once with its onboarding step done, but no tax codes",
+  "status": "PASS",
+  "evidence": "{\"canada\":\"2320=Pension / Provident Fund Payable; 2330=Employee Insurance Payable\",\"uk\":\"2320=Pension / Provident Fund Payable; 2330=Employee Insurance Payable\",\"guided\":{\"accounts\":45,\"taxCodes\":0,\"chartStep\":\"complete\",\"taxStep\":\"pending\"},\"canadianNames\":0}"
+ },
+ {
+  "id": "MR-68",
+  "area": "R224",
+  "title": "V-13 The invoice and bill registers open with default columns that fit the page at 1280 and 1440 px, so no amount or status sits under the sticky Actions column (R223: the multi-currency invoice register was 1,813 px wide in a 1,164 px panel)",
+  "status": "PASS",
+  "evidence": "{\"1280 Receivables\":{\"table\":990,\"panel\":1004,\"hidden\":0,\"cols\":8},\"1280 Payables\":{\"table\":991,\"panel\":1004,\"hidden\":0,\"cols\":8},\"1440 Receivables\":{\"table\":1150,\"panel\":1164,\"hidden\":0,\"cols\":9},\"1440 Payables\":{\"table\":1148,\"panel\":1164,\"hidden\":0,\"cols\":9}}"
+ },
+ {
+  "id": "MR-69",
+  "area": "R224",
+  "title": "V-06/V-18 Bank accounts and bank reports: no repeated \"Not Available\"; a foreign-currency bank account shows its balance in its own currency, equal to its posted lines in that currency; the Currency filter on Bank General Ledger and Bank Transaction Report has a visible label (R223: label hidden, \"Not Available\" up to 5 times per account, USD and EUR accounts showed only the CAD book balance)",
+  "status": "PASS",
+  "evidence": "{\"cards\":[{\"name\":\"Business Chequing\",\"na\":0,\"own\":null},{\"name\":\"Business Credit Card\",\"na\":0,\"own\":null},{\"name\":\"EUR Operating\",\"na\":0,\"own\":\"€1,975,373.00\"},{\"name\":\"USD Operating\",\"na\":0,\"own\":\"US$2,710,528.00\"}],\"fx\":[{\"n\":\"EUR Operating\",\"want\":197537300,\"got\":197537300},{\"n\":\"USD Operating\",\"want\":271052800,\"got\":271052800}],\"labels\":{\"banking:bank-general-ledger-report\":true,\"banking:bank-transaction-report\":true}}"
+ },
+ {
+  "id": "MR-70",
+  "area": "R224",
+  "title": "V-24 A register whose rows have no actions (Bank General Ledger) keeps a compact table-menu column (at most 60 px) that still opens the table menu; registers with row actions keep their Actions buttons (R223: a 114 px column of empty cells)",
+  "status": "PASS",
+  "evidence": "{\"bankGL\":{\"w\":55,\"rowButtons\":0,\"menu\":true},\"invoices\":{\"w\":114,\"rowButtons\":25,\"menu\":true}}"
+ },
+ {
+  "id": "MR-71",
+  "area": "R224",
+  "title": "V-16 Inventory off: Stocked Items offers only \"Add a product or service\" (no stock tracking, reorder level or locations forms) and a product still saves; after inventory is turned on, the tracking and location forms return (R223: all forms shown while off)",
+  "status": "PASS",
+  "evidence": "{\"off\":{\"off\":true,\"track\":false,\"loc\":false,\"reorder\":false,\"newForm\":true},\"saved\":1,\"on\":{\"off\":false,\"track\":true,\"loc\":true,\"reorder\":true,\"newForm\":true}}"
+ }
+]
