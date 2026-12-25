@@ -198,6 +198,23 @@ if (layout === 'side' || gotLayout !== 'top') {
     }
   }
 }
+// R224: screens the source defines but no menu reached are opened directly by their route (the app's own deep links,
+// #tegh=<route>), the way a bookmarked or shared link opens them. Writes stay blocked by the safety net above.
+if (process.env.DEEP !== '0') {
+  let st = null; try { st = JSON.parse(fs.readFileSync('/srv/gate/inventory/static.json', 'utf8')); } catch {}
+  const got = new Set(screensInv.map(x => x.key).filter(Boolean)); const skip = /^(company-delete|platform-|system-incidents|qa-guardian|site-release-settings)/;
+  for (const sc of (st?.screens || [])) {
+    if (got.has(sc.key) || skip.test(sc.key)) continue;
+    cur = `route: ${sc.key}`; errs.length = 0;
+    try {
+      await closeOverlays(); const t0 = Date.now();
+      await p.evaluate(k => { history.replaceState({...(history.state || {}), teghRoute: k}, '', location.pathname + location.search + '#tegh=' + encodeURIComponent(k)); window.dispatchEvent(new PopStateEvent('popstate', {state: {teghRoute: k}})); }, sc.key);
+      const s = await settle(t0); const opened = await p.evaluate(() => [...document.querySelectorAll('.srp-page')].pop()?.dataset.srpPage || '');
+      if (opened === sc.key || opened.startsWith(sc.key)) { await inspect(cur, s.ms, s.stuck); count++; got.add(sc.key); }
+      else screensInv.push({where: cur, key: '', deepLink: {route: sc.key, opened: opened || '(none)'}});
+    } catch (e) { note('route could not be opened', cur, String(e.message).split('\n')[0].slice(0, 200)); }
+  }
+}
 await api.call('agent/interface-preferences', {method: 'PUT', json: {navigationLayout: 'side'}});
 const slowest = [...visited].sort((a, b) => b.ms - a.ms).slice(0, 5).map(v => `${v.where} ${v.ms}ms`);
 fs.writeFileSync(`${OUT}/${tagRun}-findings.json`, JSON.stringify({findings, visited}, null, 1)); if (SWEEP) fs.writeFileSync(`${OUT}/${tagRun}-sweep.json`, JSON.stringify(sweepLog, null, 1)); fs.writeFileSync(`${OUT}/${tagRun}-inventory.json`, JSON.stringify({config: {company: C, country: COUNTRY, role, mode, layout, theme, width: +W, height: +H}, screens: screensInv}, null, 1));

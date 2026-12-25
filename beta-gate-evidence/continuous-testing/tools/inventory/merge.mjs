@@ -14,10 +14,11 @@ const REQUIRED = [
   ['owner', 'full', 'side', 'light', 1440, 'United Kingdom'], ['owner', 'guided', 'side', 'dark', 390, 'Canada']];
 const cfgTag = c => `${c.role}|${c.mode}|${c.layout}|${c.theme}|${c.width}|${c.country}`;
 const runs = fs.readdirSync(RUN).filter(f => f.endsWith('-inventory.json')).map(f => JSON.parse(fs.readFileSync(`${RUN}/${f}`, 'utf8')));
-const screens = new Map(), controls = new Map();
+const screens = new Map(), controls = new Map(), deepTried = {};
 for (const r of runs) {
   const tag = cfgTag(r.config);
   for (const s of r.screens) {
+    if (s.deepLink) { (deepTried[s.deepLink.route] = deepTried[s.deepLink.route] || []).push(`${tag}: opened ${s.deepLink.opened}`); continue; }
     const sid = 'SCR-' + slug(s.key === 'unknown' ? s.where : s.key);
     const S = screens.get(sid) || {id: sid, key: s.key, module: s.module, titles: [], paths: [], states: {}, seenIn: [], shots: [], tables: [], forms: []};
     if (s.title && !S.titles.includes(s.title)) S.titles.push(s.title); if (!S.paths.includes(s.where)) S.paths.push(s.where);
@@ -38,7 +39,9 @@ const ran = new Set(runs.map(r => cfgTag(r.config)));
 const required = REQUIRED.map(a => ({role: a[0], mode: a[1], layout: a[2], theme: a[3], width: a[4], country: a[5]})).map(c => ({...c, tag: cfgTag(c), executed: ran.has(cfgTag(c))}));
 // Source screens never reached at runtime are listed by key, so nothing is silently unaccounted for.
 const reachedKeys = new Set([...screens.values()].map(s => s.key));
-const unreachedStatic = st.screens.filter(s => !reachedKeys.has(s.key));
+// R224: each unreached screen says why: its deep link opened another screen (needs data, a role or an edition the run did not have), or no run tried it.
+const SKIP = /^(company-delete|platform-|system-incidents|qa-guardian|site-release-settings)/;
+const unreachedStatic = st.screens.filter(s => !reachedKeys.has(s.key)).map(s => ({...s, reason: SKIP.test(s.key) ? 'not opened on purpose (destructive or platform-owner only)' : deepTried[s.key] ? 'deep link opened another screen' : 'not tried (no deep-link pass in these runs)', deepLink: deepTried[s.key] || []}));
 const kinds = {}; for (const c of controls.values()) kinds[c.kind] = (kinds[c.kind] || 0) + 1;
 const inv = {round: ROUND, generatedAt: new Date().toISOString(), sourceFingerprint: st.fingerprint,
   totals: {screens: screens.size, controls: controls.size, controlKinds: kinds, tables: [...screens.values()].reduce((n, s) => n + s.tables.length, 0), forms: [...screens.values()].reduce((n, s) => n + s.forms.length, 0), staticScreens: st.screens.length, staticScreensNotReached: unreachedStatic.length, menuItems: st.menu.length, reports: st.reports.length},

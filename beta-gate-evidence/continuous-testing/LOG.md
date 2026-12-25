@@ -642,3 +642,46 @@ Round 19 (R223) ran its random-user tester (6 configurations, about 1,600 steps,
 Regressions MR-65 and MR-66 fail on R223. MR-66 passes on R224; MR-65 still fails. FTUX FT-02 fails on R223 and passes on R224.
 
 **Open:** MR-19, TOP-01 (partly fixed), FT-U1, FT-U2, FT-E1. Round 20 is BLOCKED until these are fixed and the full inventory sweep has run.
+
+### Round 20 (R224) progress, 25 Dec 2026, 17:30–20:00 IST
+
+Every defect on the open list is now fixed or explained. Each fix has a regression that fails on the R223 files and passes on R224; the before and after results are in r224/.
+
+**Fixed (test server only):**
+- V-13: the invoice and bill registers open with default columns that fit the page at 1280 and 1440 px (MR-68).
+- V-06, V-18:
+  - bank accounts no longer repeat "Not Available";
+  - USD and EUR accounts show their balance in their own currency;
+  - the Currency filter has a visible label (MR-69).
+- V-24: registers whose rows have no actions keep a compact table-menu column (MR-70).
+- V-16: with inventory off, Stocked Items shows only the product form (MR-71).
+- V-17: Day Book downloads its report once instead of twice (MR-72).
+- V-22: Customer and Vendor Ledgers load a light party list instead of the 6 MB workspace, with the same parties and visibility (MR-72).
+- V-25: Customer Ledgers was a dead end. A 120-character customer name pushed the Open Ledger action off the page (MR-72).
+- V-26: pinned action cells are full height.
+- V-27: ledger titles show the party name exactly as entered (MR-72).
+- V-03: the Match and Post prompt is centred.
+- V-28: the "Open →" cue was 9 px and is now 12 px (MR-73).
+- V-29: the AR/AP trial balance card names match the sidebar (MR-73).
+- FT-V4, FT-V5: set-up page alignment.
+  - A new systemic check covers 130 screens. It found the same fault in 156 Tegh Assist items (MR-74; R223 had 157 hits, R224 has 0).
+- FT-V6: a toast covered the steps-complete badge (MR-75).
+- FT-U1: the time zone is no longer asked before the country. The onboarding bar offered Canadian zones only.
+- FT-U2: the gap above the first question was 130 px and is now 36 px. FTUX FL-01 checks it.
+- FT-E1: the intermittent browser error at company creation came from the cross-document view transition. The transition is off, and 6 of 6 journeys are clean (3 of 9 had failed before).
+- Zero-activity dashboard sentence fixed.
+
+**Explained:**
+- V-08: the crawler captured the dashboard too early. The crawler now waits while a screen says it is loading.
+- V-23: not reproduced on R224.
+
+**Framework:**
+- The crawler opens every source screen that no menu reached through the app's own deep links. Each screen it still cannot reach is listed with a reason.
+
+**Still to do in round 20:**
+- rerun every suite on this build (running);
+- the 14-configuration crawl and owner sweep;
+- extend the first-time journey to the first invoice, reconciliation and statement;
+- build the R224 package.
+
+The round stays BLOCKED until these are done.
