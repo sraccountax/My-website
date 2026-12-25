@@ -128,6 +128,31 @@ await t('MR-73', 'V-28/V-29 Module workspace cards: the "Open →" cue is at lea
   const ok = out.Receivables.cue >= 12 && out.Payables.cue >= 12 && out.Receivables.tb?.[0] === 'AR Trial Balance' && /customer/i.test(out.Receivables.tb?.[1] || '') && out.Payables.tb?.[0] === 'AP Trial Balance' && /vendor/i.test(out.Payables.tb?.[1] || '');
   return {ok, info: out};
 });
+await t('MR-74', 'Systemic (FT-V4/FT-V5): no wide left-aligned card button floats its content away from its left edge (a grid centred by a global button rule) on any menu screen, the set-up page or the Tegh Assist list; deliberately centred cards are skipped (R223: set-up tiles and option cards up to 100 px in, Tegh Assist items 329 px in)', async () => {
+  const L = process.env.GATE_L1 || sql("SELECT id FROM companies WHERE name='Limits L1' ORDER BY created_at LIMIT 1").trim();
+  const st = JSON.parse(fs.readFileSync('/srv/gate/inventory/static.json', 'utf8')); const menu = [...new Set(st.menu.map(m => m.module + '|' + m.item))];
+  const scan = p => p.evaluate(() => { const out = []; for (const bt of document.querySelectorAll('.srp-page button,.stage button')) { const r = bt.getBoundingClientRect(); if (r.width < 200 || r.height < 40) continue; const c = getComputedStyle(bt); if (!/left|start/.test(c.textAlign)) continue; const kids = [...bt.children].filter(k => k.getBoundingClientRect().width > 0); if (!kids.length || kids.some(k => /center/.test(getComputedStyle(k).textAlign))) continue; const lefts = kids.map(k => k.getBoundingClientRect().left); if (kids.length > 1 && Math.max(...lefts) - Math.min(...lefts) > 2) continue; /* each line centred on its own = a deliberately centred card */ const off = Math.min(...lefts) - (r.left + parseFloat(c.paddingLeft) + parseFloat(c.borderLeftWidth)); if (off > 24) out.push([String(bt.className).slice(0, 40), Math.round(off), bt.textContent.trim().slice(0, 30)]); } return out; }).catch(() => []);
+  const hits = []; let screens = 0;
+  { const {b, p} = await open(L, {w: 1440, h: 900});
+    try { await p.waitForTimeout(2500);
+      for (const id of menu) { await p.evaluate(id => { const [a, c] = id.split('|'); return TeghPortal.invokeMenuAction(a, c); }, id).catch(() => {}); await p.waitForTimeout(1300); screens++;
+        if (id === 'My account|Tegh Command Centre') { await p.locator('summary:visible', {hasText: 'See everything'}).first().click({timeout: 5000}).catch(() => {}); await p.locator('summary:visible', {hasText: 'Money in'}).first().click({timeout: 5000}).catch(() => {}); await p.waitForTimeout(500); }
+        for (const h of await scan(p)) hits.push([id, ...h]); }
+    } finally { await b.close(); } }
+  const G = sql("SELECT o.company_id FROM company_onboarding o JOIN company_members m ON m.company_id=o.company_id JOIN users u ON u.id=m.user_id AND u.email='owner@gate.test' WHERE o.completed_at IS NULL AND o.required=1 LIMIT 1").trim();
+  if (G) { const {b, p} = await open(G, {w: 1440, h: 900});
+    try { await p.waitForTimeout(3500); for (const step of ['Bank and card accounts', 'Bring in your data', 'Sales tax codes']) { await p.locator('.srp-page button', {hasText: step}).first().click({timeout: 8000}).catch(() => {}); await p.waitForTimeout(1200); screens++; for (const h of await scan(p)) hits.push(['setup: ' + step, ...h]); } } finally { await b.close(); } }
+  const byClass = {}; for (const h of hits) (byClass[h[1]] = byClass[h[1]] || []).push(h);
+  return {ok: screens > 100 && !!G && !hits.length, info: {screens, setupCompany: !!G, hits: hits.length, byClass: Object.entries(byClass).map(([k, v]) => [k, v.length, v[0]])}};
+});
+await t('MR-75', 'FT-V6 On the set-up page a toast does not cover the steps-complete badge (R223: the "Setup complete" toast sat on the 6/6 badge)', async () => {
+  const G = sql("SELECT o.company_id FROM company_onboarding o JOIN company_members m ON m.company_id=o.company_id JOIN users u ON u.id=m.user_id AND u.email='owner@gate.test' WHERE o.completed_at IS NULL AND o.required=1 LIMIT 1").trim(); if (!G) return {ok: false, info: 'no company with set-up in progress'};
+  const {b, p} = await open(G, {w: 1440, h: 900}); let r;
+  try { await p.waitForTimeout(3500); await p.evaluate(() => { const d = document.createElement('div'); d.className = 'srp-toast success'; d.innerHTML = '<b>Setup complete</b><span>Every part of Tegh is now unlocked for this company.</span>'; document.body.append(d); }); await p.waitForTimeout(300);
+    r = await p.evaluate(() => { const t = document.querySelector('.srp-toast').getBoundingClientRect(), h = document.querySelector('.r157-onb-hero'); const badge = h && [...h.querySelectorAll('*')].find(x => /steps complete/i.test(x.textContent) && x.children.length <= 3); const br = badge?.getBoundingClientRect(); return {hero: !!h, badge: !!br, overlap: br ? !(t.right < br.left || t.left > br.right || t.bottom < br.top || t.top > br.bottom) : null}; });
+  } finally { await b.close(); }
+  return {ok: r.hero && r.badge && r.overlap === false, info: r};
+});
 await t('MR-67', 'Owner request: the standard chart has general payroll names in every country (2320 Pension / Provident Fund Payable, 2330 Employee Insurance Payable; no CPP/QPP or EI), and a Guided owner gets that chart at once with its onboarding step done, but no tax codes', async () => {
   const mk = async (country, extra = {}) => (await o.call('companies', {method: 'POST', company: false, json: {name: `R224 Chart ${country} ${stamp}${extra.guidedChart ? ' G' : ''}`, province: country === 'Canada' ? 'ON' : '', country, businessType: 'corporation', currency: country === 'Canada' ? 'CAD' : 'GBP', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', taxRegistered: country === 'Canada', taxNumber: country === 'Canada' ? '123456789RT0001' : null, coaMode: 'default', ...extra}})).b?.company?.id;
   const names = id => sql(`SELECT GROUP_CONCAT(CONCAT(code,'=',name) ORDER BY code SEPARATOR '; ') FROM accounts WHERE company_id='${id}' AND code IN ('2320','2330')`);

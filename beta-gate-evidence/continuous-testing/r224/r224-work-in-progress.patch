@@ -327,9 +327,18 @@ index da828f2..a8eb58f 100644
            <form class="srp-form" data-inv-count><div class="srp-form-grid"><label>Location<select name="locationId">${locOpts}</select></label><label>Count date<input name="date" type="date" value="${esc(todayIso())}" required></label>
            <div class="srp-table-wrap"><table class="srp-table"><thead><tr><th>Item</th><th class="num">Counted</th></tr></thead><tbody>${items.filter(i=>i.tracked).map(i=>`<tr><td>${esc(i.name)}</td><td class="num"><input name="c_${esc(i.id)}" type="number" min="0" step="0.001" inputmode="decimal" aria-label="Counted ${esc(i.name)}"></td></tr>`).join('')}</tbody></table></div></div><div class="srp-actions"><button class="srp-btn">Submit count</button></div></form>
 diff --git a/assets/tegh-portal-v5990.js b/assets/tegh-portal-v5990.js
-index 24a15bc..ffb0d37 100644
+index 24a15bc..03b6d6d 100644
 --- a/assets/tegh-portal-v5990.js
 +++ b/assets/tegh-portal-v5990.js
+@@ -63,7 +63,7 @@ const TeghPortal = (() => {
+   // the rest of Tegh stays locked meanwhile (the setup screens the steps lead to stay open). Companies created
+   // before R157 have no onboarding and are never locked. The state is per company and kept on the server.
+   // ---------------------------------------------------------------------------------------------------------------
+-  const R157_ICON={
++  const R157_ICON={info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/>',
+     company:'<path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M15 9h4a1 1 0 0 1 1 1v11"/><path d="M8 8h3M8 12h3M8 16h3"/><path d="M3 21h18"/>',
+     chart:'<path d="M4 5h16M4 10h16M4 15h10M4 20h7"/><circle cx="18.5" cy="18" r="2.5"/>',
+     tax:'<path d="M7 17 17 7"/><circle cx="7.5" cy="7.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/><rect x="3" y="3" width="18" height="18" rx="4"/>',
 @@ -139,7 +139,7 @@ const TeghPortal = (() => {
      const card=(option,icon,title,text,cta,extra='')=>`<button type="button" class="r157-option" data-onb-option="${option}" ${extra}><span class="r157-option-icon">${r157Icon(icon)}</span><b>${title}</b><small>${text}</small><em>${cta} →</em></button>`;
      if(key==='company')return card('details','company','Review company details','Address, fiscal year, GST/HST number and time zone.','Open company details');
@@ -339,6 +348,15 @@ index 24a15bc..ffb0d37 100644
        +card('manual','hand','Create accounts yourself','Add each account with its code, type and GIFI line on the Chart of Accounts screen.','Open Chart of Accounts');
      if(key==='tax')return card('import','upload','Import tax codes','A CSV file with one row per tax. Download the template to see the columns.','Choose a file')
        +card('template','template','Use Tegh’s Canadian codes',d.accounts?'One code per province and territory, plus GST only, with the right rates. Needs accounts 2100, 1100 and 2110.':'Set up the chart of accounts first: the codes post to its GST/HST and PST accounts.','Add the starter codes',d.accounts?'':'disabled')
+@@ -224,7 +224,7 @@ const TeghPortal = (() => {
+     const i=order.indexOf(key),ok=steps[key]?.status==='complete',meta=R157_STEPS[key],det=r157DetectedText(key,d);
+     const toggle=!canEdit?'':key==='company'?'<span class="r157-done-chip">'+r157Icon('check')+'Complete</span>':ok?`<span class="r157-done-chip">${r157Icon('check')}Complete</span><button type="button" class="srp-btn secondary" data-onb-toggle="pending">Mark as not complete</button>`:`<button type="button" class="srp-btn r157-complete-btn" data-onb-toggle="complete" data-method="${key==='tax'&&!d.taxCodes?'not_registered':''}">${r157Icon('check')}Mark step ${i+1} complete</button>`;
+     return `<article class="r157-step-card" data-onb-current="${key}">
+-      <header><span class="r157-step-icon">${r157Icon(key)}</span><div><small>Step ${i+1} of ${order.length}</small><h2>${esc(meta.title)}</h2><p>${esc(meta.lead)}</p>${det?`<p class="r157-detected">${r157Icon('spark')}${esc(det)}</p>`:''}</div></header>
++      <header><span class="r157-step-icon">${r157Icon(key)}</span><div><small>Step ${i+1} of ${order.length}</small><h2>${esc(meta.title)}</h2><p>${esc(meta.lead)}</p>${det?`<p class="r157-detected">${r157Icon('info')}${esc(det)}</p>`:''}</div></header>
+       <div class="r157-options">${r157OptionCards(key,d)}</div>
+       ${key==='tax'?`<div class="r157-tax-import" data-onb-tax-import hidden><input type="file" accept=".csv,text/csv" data-onb-tax-file hidden><p>One row per tax; rows with the same code are the taxes of that code (for example GST and PST). GL codes must already be in the chart of accounts. <button type="button" class="r157-link" data-onb-tax-template>Download the template</button></p><div data-onb-tax-preview></div></div><p class="r157-note">Not registered for sales tax? Mark this step complete; you can add codes later in Settings.</p>`:''}
+       ${key==='imports'?'<p class="r157-note">Starting fresh with nothing to bring in? Mark this step complete. Bank statements are imported after setup, from Banking.</p>':''}
 @@ -1271,7 +1271,7 @@ const TeghPortal = (() => {
      'Inventory':{icon:'IN',title:'Inventory',desc:'Stocked items, counts, transfers, adjustments and write-downs, orders, and stock valuation reports.'},
      'Payroll':{icon:'PL',title:'Payroll',desc:'Payroll calculations and accounting records: employees, pay runs, review, posting and history.'},
@@ -498,10 +516,10 @@ index f083a8e..34fc1d0 100644
      const oldBankDefault=['date','bankAccount','description','moneyOutCents','moneyInCents','status'];
      const interimBankDefault=['date','bankAccount','description','reference','moneyOutCents','moneyInCents','status'];
 diff --git a/assets/tegh-theme-r203.css b/assets/tegh-theme-r203.css
-index 742ae7c..0447e9e 100644
+index 742ae7c..b31a161 100644
 --- a/assets/tegh-theme-r203.css
 +++ b/assets/tegh-theme-r203.css
-@@ -3138,3 +3138,127 @@ html[data-tegh-design] body .wp-payroll [data-wp-period-problem]{grid-column:1/-
+@@ -3138,3 +3138,136 @@ html[data-tegh-design] body .wp-payroll [data-wp-period-problem]{grid-column:1/-
  html[data-tegh-design] body .wp-payroll [data-wp-run-who]{grid-column:1/-1}
  html[data-tegh-design] body .wp-payroll .wp-run-grid thead th{white-space:normal!important;word-break:normal;overflow-wrap:break-word;min-width:0!important;max-width:110px}
  html[data-tegh-design] body .wp-payroll .wp-run-grid thead th:first-child{max-width:none}
@@ -629,6 +647,15 @@ index 742ae7c..0447e9e 100644
 +html[data-tegh-shell] [data-r28-right-panel] > .r28-workspace-empty{flex:1 1 auto}
 +/* R224 V-28: the "Open →" cue on module workspace and settings cards was 9 px; readable size, still secondary. */
 +html[data-tegh-shell] :is(.srp-sites-module-menu-grid>button,.srp-settings-menu-grid>button,.srp-sites-report-group button) em{font-size:12px !important;letter-spacing:0;white-space:nowrap}
++/* R224 FT-V4/FT-V5: set-up page. Step rows start at the left so the step marks and titles line up; option tiles keep their
++   text at the left (the tile without a count was centred), long titles stay clear of the count badge, and the hint keeps
++   normal case. */
++html[data-tegh-shell] .srp-page .r157-steps li>button{justify-content:flex-start !important;text-align:left !important}
++html[data-tegh-shell] :is(.srp-page .r157-import-tile,.srp-page .r157-option,.tegh-assist-item){justify-content:stretch !important;justify-items:start !important;align-content:start;text-align:left !important}
++html[data-tegh-shell] .srp-page .r157-import-tile:has(>span){padding-right:52px}
++html[data-tegh-shell] .srp-page .r157-import-tile small{text-transform:none !important;letter-spacing:0 !important;font-weight:500}
++/* R224 FT-V6: on the set-up page a top-right toast ("Setup complete") covered the steps-complete badge; there it shows bottom-right. */
++html[data-tegh-shell] body:has(.r157-onb-hero) .srp-toast{top:auto !important;bottom:24px !important}
 diff --git a/assets/tegh-workflow-v5700.js b/assets/tegh-workflow-v5700.js
 index 2ef055e..47b75f7 100644
 --- a/assets/tegh-workflow-v5700.js
