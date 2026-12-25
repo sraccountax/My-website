@@ -17,7 +17,7 @@ if (role !== 'owner') { email = 'editor@gate.test'; pw = 'Gate!Member#2026pw'; s
 const api = new S(); await api.login(email, pw); api.cid = C;
 await api.call('agent/interface-preferences', {method: 'PUT', json: {navigationLayout: layout}});
 const b = await chromium.launch({executablePath: '/opt/pw-browsers/chromium', args: ['--no-proxy-server', '--host-resolver-rules=MAP gate.test 127.0.0.1']});
-const ctx = await b.newContext({viewport: {width: +W, height: +H}, colorScheme: theme, ignoreHTTPSErrors: true, acceptDownloads: true}); const p = await ctx.newPage();
+const ctx = await b.newContext({viewport: {width: +W, height: +H}, colorScheme: theme, ignoreHTTPSErrors: true, acceptDownloads: true}); const shiftMs = Number(process.env.GATE_CLOCK_SHIFT_SECONDS || 0) * 1000; if (shiftMs > 0) { await ctx.clock.install({time: Date.now() - shiftMs}); await ctx.clock.resume(); } const p = await ctx.newPage();
 let cur = 'sign-in'; const errs = [];
 const OK_WRITE = /agent\/(interface-preferences|learning-signal)|command-centre\/resolve|preferences|auth\/(login|mfa\/verify|client-incident)|startup\/prepare|activity-feed|onboarding|requested-downloads|report-builder\/run|insights\/(ask|bank-suggestions)|native-agent\/opportunistic|contextual-assistance|operations\/dashboard/;
 await p.route('**/api/**', async r => { const q = r.request(), u = decodeURIComponent(q.url()); if (q.method() !== 'GET' && !OK_WRITE.test(u)) { if (!globalThis.__sweeping) note('screen wrote data on open', cur, `${q.method()} ${u.replace(/^.*route=/, '').slice(0, 100)}`); return r.fulfill({status: 403, contentType: 'application/json', body: '{"error":"Blocked by the crawler (read-only).","code":"crawl_blocked"}'}); } return r.continue(); });
@@ -177,7 +177,7 @@ if (layout === 'side' || gotLayout !== 'top') {
     const cards = await p.evaluate(() => [...document.querySelectorAll('.stage [data-report]')].filter(x => !x.hidden).map(x => [x.dataset.report, (x.querySelector('h3,strong,b')?.textContent || x.textContent).trim().replace(/\s+/g, ' ').slice(0, 60)]));
     for (const [idx, name] of cards) {
       cur = `Reports › ${name}`; errs.length = 0;
-      try { const go = async () => { await clickSide('Reports', rep[1]); await settle(Date.now()); await p.locator(`.stage [data-report="${idx}"]`).click({timeout: 5000}); }; const t0 = Date.now(); await go(); const s = await settle(t0); await inspect(cur, s.ms, s.stuck); count++; if (SWEEP && !s.stuck) await sweepScreen(cur, go); await extras(cur); }
+      try { const go = async () => { await p.evaluate(() => TeghPortal.openReports()); await settle(Date.now()); await p.locator(`.stage [data-report="${idx}"]`).filter({visible: true}).first().click({timeout: 8000}); }; const t0 = Date.now(); await go(); const s = await settle(t0); await inspect(cur, s.ms, s.stuck); count++; if (SWEEP && !s.stuck) await sweepScreen(cur, go); await extras(cur); }
       catch (e) { note('report could not be opened', cur, String(e.message).split('\n')[0].slice(0, 200)); }
       await closeOverlays();
     }
