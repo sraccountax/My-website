@@ -153,6 +153,18 @@ await t('MR-75', 'FT-V6 On the set-up page a toast does not cover the steps-comp
   } finally { await b.close(); }
   return {ok: r.hero && r.badge && r.overlap === false, info: r};
 });
+await t('MR-76', 'V-32/V-33 Report Builder "Save report" dialog: Escape closes it, moving to another screen closes it, and its "Who can open it" options sit beside their radio buttons (R223: it ignored Escape and stayed over every later screen; radios sat above their words)', async () => {
+  const {b, p} = await open(C, {w: 1440, h: 900}); const out = {};
+  const openSave = async () => { await p.evaluate(() => TeghPortal.invokeMenuAction('Reports', 'Report Builder')); await p.waitForTimeout(3500); await p.locator('[data-rb-save]:visible').first().click({timeout: 10000}); await p.waitForTimeout(600); };
+  const shown = () => p.evaluate(() => [...document.querySelectorAll('.srp-modal-scrim')].some(n => n.getBoundingClientRect().width > 0 && /Save report|Save changes/.test(n.textContent)));
+  try {
+    await p.waitForTimeout(2500); await openSave(); out.opened = await shown();
+    out.radio = await p.evaluate(() => { const l = [...document.querySelectorAll('.srp-modal label.rb-check')].find(x => /Only me/.test(x.textContent)); if (!l) return null; const i = l.querySelector('input').getBoundingClientRect(); const r = document.createRange(); r.selectNodeContents(l); const t = [...r.getClientRects()].pop(); return {sameRow: Math.abs((i.top + i.bottom) / 2 - (t.top + t.bottom) / 2) < 10}; });
+    await p.keyboard.press('Escape'); await p.waitForTimeout(500); out.afterEscape = await shown();
+    await openSave(); await p.evaluate(() => TeghPortal.invokeMenuAction('Banking', 'Manage Bank Accounts')); await p.waitForTimeout(2500); out.page = await p.evaluate(() => [...document.querySelectorAll('.srp-page')].filter(x => x.getClientRects().length).pop()?.dataset.srpPage); out.afterNavigate = await shown();
+  } finally { await b.close(); }
+  return {ok: out.opened && out.radio?.sameRow && !out.afterEscape && !out.afterNavigate, info: out};
+});
 await t('MR-67', 'Owner request: the standard chart has general payroll names in every country (2320 Pension / Provident Fund Payable, 2330 Employee Insurance Payable; no CPP/QPP or EI), and a Guided owner gets that chart at once with its onboarding step done, but no tax codes', async () => {
   const mk = async (country, extra = {}) => (await o.call('companies', {method: 'POST', company: false, json: {name: `R224 Chart ${country} ${stamp}${extra.guidedChart ? ' G' : ''}`, province: country === 'Canada' ? 'ON' : '', country, businessType: 'corporation', currency: country === 'Canada' ? 'CAD' : 'GBP', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', taxRegistered: country === 'Canada', taxNumber: country === 'Canada' ? '123456789RT0001' : null, coaMode: 'default', ...extra}})).b?.company?.id;
   const names = id => sql(`SELECT GROUP_CONCAT(CONCAT(code,'=',name) ORDER BY code SEPARATOR '; ') FROM accounts WHERE company_id='${id}' AND code IN ('2320','2330')`);

@@ -685,3 +685,5 @@ Every defect on the open list is now fixed or explained. Each fix has a regressi
 - build the R224 package.
 
 The round stays BLOCKED until these are done.
+
+Process note (round 20, 20:45 IST): two app files were deployed while the inventory crawl was running, against the standing rule. The crawl was stopped, its partial results moved to run-20b-stopped (not used for coverage), and the full 14-configuration crawl restarted after the fixes.

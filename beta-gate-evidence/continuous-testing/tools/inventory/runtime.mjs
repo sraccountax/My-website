@@ -172,14 +172,14 @@ if (layout === 'side' || gotLayout !== 'top') {
   }
   // Every report in the Reports catalogue.
   const rep = items.find(([par]) => par === 'Reports');
-  if (rep && SWEEP) { await p.reload({waitUntil: 'networkidle'}).catch(() => {}); await p.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar'), null, {timeout: 60000}).catch(() => {}); await p.waitForTimeout(2000); }
+  if (rep && SWEEP) { /* R224: a clean start, not a reload that reopens the last swept screen from its #tegh= link */ await p.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}).catch(() => {}); await p.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar'), null, {timeout: 60000}).catch(() => {}); await p.waitForTimeout(2000); }
   if (rep) {
     await clickSide('Reports', rep[1]); await settle(Date.now());
     const cards = await p.evaluate(() => [...document.querySelectorAll('.stage [data-report]')].filter(x => !x.hidden).map(x => [x.dataset.report, (x.querySelector('h3,strong,b')?.textContent || x.textContent).trim().replace(/\s+/g, ' ').slice(0, 60)]));
     for (const [idx, name] of cards) {
       cur = `Reports › ${name}`; errs.length = 0;
       try { const go = async () => { await p.evaluate(() => TeghPortal.openReports()); await settle(Date.now()); await p.locator(`.stage [data-report="${idx}"]`).filter({visible: true}).first().click({timeout: 8000}); }; const t0 = Date.now(); await go(); const s = await settle(t0); await inspect(cur, s.ms, s.stuck); count++; if (SWEEP && !s.stuck) await sweepScreen(cur, go); await extras(cur); }
-      catch (e) { note('report could not be opened', cur, String(e.message).split('\n')[0].slice(0, 200)); }
+      catch (e) { const shot = `${SHOTS}/${tagRun}-report-fail-${String(visited.length).padStart(3, '0')}.png`; await p.screenshot({path: shot}).catch(() => {}); const top = await p.evaluate(() => { const c = document.querySelector('.stage [data-report]'); if (!c) return 'no card'; const r = c.getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return e ? (e.closest('[class]')?.className || e.tagName).toString().slice(0, 80) : 'nothing'; }).catch(() => ''); note('report could not be opened', cur, String(e.message).split('\n')[0].slice(0, 160) + ' | on top: ' + top, {shot}); }
       await closeOverlays();
     }
   }
