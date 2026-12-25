@@ -11,7 +11,7 @@ const REQUIRED = [
   ['viewer', 'full', 'side', 'light', 1440, 'Canada'], ['stock_keeper', 'full', 'side', 'light', 1440, 'Canada'], ['owner', 'guided', 'side', 'light', 1440, 'Canada'],
   ['owner', 'full', 'side', 'dark', 1440, 'Canada'], ['owner', 'full', 'top', 'light', 1440, 'Canada'], ['owner', 'full', 'side', 'light', 390, 'Canada'],
   ['owner', 'full', 'side', 'light', 768, 'Canada'], ['owner', 'full', 'side', 'light', 1920, 'Canada'], ['owner', 'full', 'side', 'light', 1440, 'India'],
-  ['owner', 'full', 'side', 'light', 1440, 'United Kingdom'], ['owner', 'guided', 'side', 'dark', 390, 'Canada']];
+  ['owner', 'full', 'side', 'light', 1440, 'United Kingdom'], ['owner', 'guided', 'side', 'dark', 390, 'Canada'], ['owner', 'full', 'side', 'light', 1440, 'India (India edition)']];
 const cfgTag = c => `${c.role}|${c.mode}|${c.layout}|${c.theme}|${c.width}|${c.country}`;
 const runs = fs.readdirSync(RUN).filter(f => f.endsWith('-inventory.json')).map(f => JSON.parse(fs.readFileSync(`${RUN}/${f}`, 'utf8')));
 const screens = new Map(), controls = new Map(), deepTried = {};

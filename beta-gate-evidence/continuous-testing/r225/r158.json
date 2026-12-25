@@ -1,0 +1,30 @@
+[
+ {
+  "id": "DEL-01",
+  "area": "R158",
+  "title": "Refusals leave every row in place: wrong name, wrong password, no backup confirmation, and a Company Admin (403)",
+  "status": "PASS",
+  "evidence": "{\"name\":[409,\"company_name_mismatch\"],\"pw\":[403,\"password_incorrect\"],\"backup\":[409,\"company_backup_required\"],\"admin\":[403,\"permission_forbidden\"],\"rowsSame\":true,\"tables\":23}"
+ },
+ {
+  "id": "DEL-02",
+  "area": "R158",
+  "title": "The platform owner deletes the company: no row of it is left in any table that has a company column (list read from the database), and rows found through their parents are gone too",
+  "status": "PASS",
+  "evidence": "{\"status\":200,\"left\":{},\"orphans\":{\"invoice_lines\":\"0\",\"bill_lines\":\"0\",\"tax_code_components\":\"0\"},\"tablesBefore\":23}"
+ },
+ {
+  "id": "DEL-03",
+  "area": "R158",
+  "title": "The deletion log holds the record counts from before the deletion",
+  "status": "PASS",
+  "evidence": "{\"recordsBeforeDeletion\":{\"accountant_requests\":0,\"asset_impairments\":0,\"client_portal_approval_history\":0,\"client_portal_documents\":0,\"client_portal_messages\":0,\"client_portal_requests\":0,\"company_exchange_rates\":0,\"company_india_profile\":0,\"document_void_reversals\":0,\"guided_statement_batches\":0,\""
+ },
+ {
+  "id": "DEL-04",
+  "area": "R158",
+  "title": "Another company of the same owner is untouched",
+  "status": "PASS",
+  "evidence": "{\"tables\":15}"
+ }
+]

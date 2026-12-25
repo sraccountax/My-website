@@ -8,8 +8,8 @@ import {chromium} from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import {S, sql} from '../lib.mjs'; import {captureScreen} from './capture.mjs'; import fs from 'fs'; import {layoutReview} from '../coverage/layout.mjs'; import {premiumReview} from '../coverage/premium.mjs';
 const [C, role = 'owner', mode = 'full', layout = 'side', theme = 'light', W = '1440', H = '900', OUT = '/srv/gate/inventory/run'] = process.argv.slice(2);
 const screensInv = []; const SHOTS = OUT + '/shots'; fs.mkdirSync(SHOTS, {recursive: true});
-const tagRun = `${role}-${mode}-${layout}-${theme}-${W}-${(sql(`SELECT country FROM companies WHERE id='${C}'`) || 'xx').toLowerCase().replace(/[^a-z]+/g, '')}`; fs.mkdirSync(OUT, {recursive: true});
-const COUNTRY = sql(`SELECT country FROM companies WHERE id='${C}'`) || ''; // R222 premium review: wording must fit the company's country
+const tagRun = `${role}-${mode}-${layout}-${theme}-${W}-${(sql(`SELECT country FROM companies WHERE id='${C}'`) || 'xx').toLowerCase().replace(/[^a-z]+/g, '')}${(sql(`SELECT edition FROM companies WHERE id='${C}'`) || '').trim() === 'IN' ? '-inedition' : ''}`; fs.mkdirSync(OUT, {recursive: true});
+const COUNTRY = sql(`SELECT country FROM companies WHERE id='${C}'`) || ''; const EDITION = (sql(`SELECT edition FROM companies WHERE id='${C}'`) || '').trim(); const COUNTRY_TAG = COUNTRY.trim() + (EDITION === 'IN' ? ' (India edition)' : ''); // R225: the India edition is its own matrix value // R222 premium review: wording must fit the company's country
 const findings = [], visited = []; const seen = new Set();
 const note = (kind, where, detail, extra = {}) => { const sig = kind + '|' + where + '|' + String(detail).replace(/\d+/g, '#').slice(0, 120); if (seen.has(sig)) return null; seen.add(sig); const f = {kind, where, detail: String(detail).slice(0, 600), ...extra}; findings.push(f); return f; };
 let email = 'owner@gate.test', pw = 'Gate!Owner#2026pw';
@@ -217,6 +217,6 @@ if (process.env.DEEP !== '0') {
 }
 await api.call('agent/interface-preferences', {method: 'PUT', json: {navigationLayout: 'side'}});
 const slowest = [...visited].sort((a, b) => b.ms - a.ms).slice(0, 5).map(v => `${v.where} ${v.ms}ms`);
-fs.writeFileSync(`${OUT}/${tagRun}-findings.json`, JSON.stringify({findings, visited}, null, 1)); if (SWEEP) fs.writeFileSync(`${OUT}/${tagRun}-sweep.json`, JSON.stringify(sweepLog, null, 1)); fs.writeFileSync(`${OUT}/${tagRun}-inventory.json`, JSON.stringify({config: {company: C, country: COUNTRY, role, mode, layout, theme, width: +W, height: +H}, screens: screensInv}, null, 1));
+fs.writeFileSync(`${OUT}/${tagRun}-findings.json`, JSON.stringify({findings, visited}, null, 1)); if (SWEEP) fs.writeFileSync(`${OUT}/${tagRun}-sweep.json`, JSON.stringify(sweepLog, null, 1)); fs.writeFileSync(`${OUT}/${tagRun}-inventory.json`, JSON.stringify({config: {company: C, country: COUNTRY_TAG, role, mode, layout, theme, width: +W, height: +H}, screens: screensInv}, null, 1));
 console.log(JSON.stringify({run: tagRun, company: C, screens: count, minutes: Math.round((Date.now() - t0all) / 60000), slowest, findings: findings.map(f => ({kind: f.kind, where: f.where, detail: f.detail.slice(0, 300), shot: f.shot}))}));
 await b.close();

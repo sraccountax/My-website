@@ -748,3 +748,17 @@ Open: V-35 and V-36 (slow screens: Audit History 8–9.5 s, Collections 8.6–11
   - hide page-head create buttons for restricted roles;
   - Canadian payroll wording;
   - Reconcile workspace size.
+
+## Round 21 (R225), started 26 Dec 2026
+### Owner request before the round (01:20 IST): fix the open items; Guided mode for Canadian companies only
+- Fixed, each with a regression that fails on R224 and passes on R225 (MR-81..MR-88, 0/8 on R224, 8/8 on R225), see r225/DEFECTS.md:
+  - Guided mode only for Canadian companies (G-21);
+  - restricted roles see no page-head actions on screens outside their role (V-40);
+  - no Canadian payroll or tax wording for companies outside Canada (V-41..V-43);
+  - the Bookkeeping Guide follows the company (V-44);
+  - Tegh brief on the new dashboard (V-45);
+  - Reconcile Account no longer downloads the whole workspace (P-02).
+- Probes used to find them: `tools/monkey/probe-roles.mjs` (what a role sees on finance screens), `probe-ca-words.mjs` and `probe-ca-routes.mjs` (Canadian words on every menu item and payroll route of a UK company).
+- Coverage rebuilt: 26-r158 (4/4) and 27-r159 (10/10) as API suites; their browser steps are still a gap. India edition added to the crawl matrix.
+- Limits L1 re-seeded (the R224 gate reset the database): company_8c317656…, editor is its stock keeper.
+- Round 21 started 04:40 IST with every suite on the R225 build (`tools/round21-suites.sh`).
