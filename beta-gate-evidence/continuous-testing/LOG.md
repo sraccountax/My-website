@@ -687,3 +687,24 @@ Every defect on the open list is now fixed or explained. Each fix has a regressi
 The round stays BLOCKED until these are done.
 
 Process note (round 20, 20:45 IST): two app files were deployed while the inventory crawl was running, against the standing rule. The crawl was stopped, its partial results moved to run-20b-stopped (not used for coverage), and the full 14-configuration crawl restarted after the fixes.
+
+### Round 20 inventory (crawl run-20b, 20:42–23:45 IST)
+
+- All 14 configurations executed (14/14): 5 roles, Guided and Full, side and top navigation, light and dark, 390/768/1440/1920 px, Canada/India/UK.
+- 124 distinct screens, 12,938 controls, 109 tables, 74 forms. The owner baseline swept 2,082 controls.
+- Source screens never reached: 33 of 106 (round 20 first pass: 73).
+  - 6 are left unopened on purpose (destructive, or platform owner only).
+  - 27 open another screen by link because they need data, a role or an edition the matrix does not have:
+    - India edition screens: none of the matrix companies is on the India edition (the India company is country India on the standard menus). This is a gap for the next round.
+    - Records: invoice detail, a draft pay run.
+    - Guided-only data.
+- Untested combinations: the full product of the matrix (5x2x2x3x4x3) is not run. Each value is covered against the owner baseline.
+
+New defects from the crawl, all fixed with regressions that fail on R223 and pass on R224:
+- V-32/V-33: Save report dialog (MR-76).
+- V-34: month-end buttons and Period Locking (MR-80).
+- V-37: role message on finance reports (MR-78).
+- V-38: module workspace density (MR-79).
+- V-39: Canadian wording and Canada-only screens for companies outside Canada (MR-77).
+
+Open: V-35 and V-36 (slow screens: Audit History 8–9.5 s, Collections 8.6–11.4 s, Account & Access 8.2 s, Reconcile Account 9.1 s at phone width).

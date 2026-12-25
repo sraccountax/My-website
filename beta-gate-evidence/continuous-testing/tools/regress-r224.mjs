@@ -165,6 +165,54 @@ await t('MR-76', 'V-32/V-33 Report Builder "Save report" dialog: Escape closes i
   } finally { await b.close(); }
   return {ok: out.opened && out.radio?.sameRow && !out.afterEscape && !out.afterNavigate, info: out};
 });
+await t('MR-77', 'V-39 A company outside Canada (UK) gets the Canada-only note on Sales tax rates and Payroll updates, country-neutral Company Setup and Tax codes wording, and no ASPE choice; Tax codes still opens (R223: Canadian provincial table, "Check CRA Updates", "province, GST/HST, PST", "GST 5% + QST 9.975%", ASPE offered)', async () => {
+  const UK = process.env.GATE_UK || sql("SELECT c.id FROM companies c JOIN company_members m ON m.company_id=c.id JOIN users u ON u.id=m.user_id AND u.email='owner@gate.test' WHERE c.country='United Kingdom' ORDER BY c.created_at LIMIT 1").trim(); if (!UK) return {ok: false, info: 'no UK company'};
+  const {b, p} = await open(UK, {w: 1440, h: 900}); const out = {};
+  const go = async route => { await p.evaluate(k => { history.replaceState({...(history.state || {}), teghRoute: k}, '', location.pathname + location.search + '#tegh=' + encodeURIComponent(k)); window.dispatchEvent(new PopStateEvent('popstate', {state: {teghRoute: k}})); }, route); await p.waitForTimeout(3000); return p.evaluate(() => { const pg = [...document.querySelectorAll('.srp-page')].filter(x => x.getClientRects().length).pop(); return {key: pg?.dataset.srpPage || '', text: (pg?.innerText || '').slice(0, 3000)}; }); };
+  try {
+    await p.waitForTimeout(2500);
+    for (const r of ['sales-tax-rates', 'rates']) { const x = await go(r); out[r] = x.key === 'canada-only' && /for Canadian companies/.test(x.text) && !/CRA Updates|Province \/ Territory/.test(x.text); }
+    const cs = await go('company-setup'); out.companySetup = !/province, GST\/HST, PST/.test(cs.text);
+    const tc = await go('tax-codes'); out.taxCodes = tc.key === 'tax-codes' && !/QST 9\.975/.test(tc.text);
+    const cd = await go('company-details'); out.noAspe = await p.evaluate(() => ![...document.querySelectorAll('select[name=reportingFramework] option')].some(o => o.value === 'aspe'));
+  } finally { await b.close(); }
+  return {ok: Object.values(out).every(Boolean), info: out};
+});
+await t('MR-78', 'V-37 A stock keeper opening a finance report by link sees "This report is not part of your role" with no Retry button, and no money figures (R223: "Complete report unavailable" with a Retry that can never succeed)', async () => {
+  const L = process.env.GATE_L1 || sql("SELECT id FROM companies WHERE name='Limits L1' ORDER BY created_at LIMIT 1").trim();
+  const role = sql(`SELECT m.role FROM company_members m JOIN users u ON u.id=m.user_id WHERE m.company_id='${L}' AND u.email='editor@gate.test'`).trim(); if (role !== 'stock_keeper') return {ok: false, info: 'editor is not the stock keeper on Limits L1: ' + role};
+  const {chromium} = await import('/opt/node22/lib/node_modules/playwright/index.mjs');
+  const b = await chromium.launch({executablePath: '/opt/pw-browsers/chromium', args: ['--no-proxy-server', '--host-resolver-rules=MAP gate.test 127.0.0.1']}); const out = {};
+  try {
+    const ctx = await b.newContext({viewport: {width: 1440, height: 900}, ignoreHTTPSErrors: true}); const sh = Number(process.env.GATE_CLOCK_SHIFT_SECONDS || 0) * 1000; if (sh > 0) { await ctx.clock.install({time: Date.now() - sh}); await ctx.clock.resume(); }
+    const p = await ctx.newPage(); await p.route(/clarity|cloudflare|googleapis|gstatic|bing|turnstile/, r => r.abort());
+    await p.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}); sql('DELETE FROM login_attempts');
+    await p.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, L);
+    await p.fill('#sr-login-form input[name=email]', 'editor@gate.test'); await p.fill('#sr-login-form input[name=password]', 'Gate!Member#2026pw'); await p.click('#sr-login-form button[type=submit]');
+    await p.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar,.topbar'), null, {timeout: 60000}); await p.waitForTimeout(2500);
+    for (const r of ['day-book', 'report-bank-general-ledger']) {
+      await p.evaluate(k => { history.replaceState({...(history.state || {}), teghRoute: k}, '', location.pathname + location.search + '#tegh=' + encodeURIComponent(k)); window.dispatchEvent(new PopStateEvent('popstate', {state: {teghRoute: k}})); }, r); await p.waitForTimeout(5000);
+      out[r] = await p.evaluate(() => { const pg = [...document.querySelectorAll('.srp-page')].filter(x => x.getClientRects().length).pop(); const t = pg?.innerText || ''; return {role: /not part of your role/.test(t), retry: !!pg?.querySelector('[data-tegh-report-retry]'), money: /\$\d[\d,]*\.\d\d/.test(t)}; });
+    }
+  } finally { await b.close(); }
+  return {ok: Object.values(out).every(x => x.role && !x.retry && !x.money), info: out};
+});
+await t('MR-79', 'V-38 Top navigation: a module workspace whose sections hold four options or fewer (General Ledger) gives a section with one or two options half the width and fills it (R223: one card in a full-width row, 16 % used)', async () => {
+  await o.call('agent/interface-preferences', {method: 'PUT', json: {navigationLayout: 'top'}}); let r;
+  try { const {b, p} = await open(C, {w: 1440, h: 900}); try { await p.waitForTimeout(3000); await p.evaluate(() => TeghPortal.openModule?.('General ledger')); await p.waitForTimeout(2500);
+      r = await p.evaluate(() => { const secs = [...document.querySelectorAll('.srp-sites-module-section-card')].filter(x => x.getBoundingClientRect().width > 0); const tops = secs.map(x => Math.round(x.getBoundingClientRect().top)); const host = secs[0]?.parentElement.getBoundingClientRect(); const used = secs.map(sct => { const k = [...sct.querySelectorAll('.srp-sites-menu-card')]; const r0 = sct.getBoundingClientRect(); return k.length ? Math.round((Math.max(...k.map(x => x.getBoundingClientRect().right)) - r0.left) / r0.width * 100) : 0; }); const widths = secs.map(x => Math.round(x.getBoundingClientRect().width / (host?.width || 1) * 100)); const small = secs.map(x => x.querySelectorAll('.srp-sites-menu-card').length <= 2); return {sections: secs.length, used, widths, small, hostW: Math.round(host?.width || 0)}; });
+    } finally { await b.close(); } } finally { await o.call('agent/interface-preferences', {method: 'PUT', json: {navigationLayout: 'side'}}); }
+  return {ok: r.sections >= 2 && r.small.some(Boolean) && r.used.every(u => u >= 45) && r.widths.every((w, i) => !r.small[i] || w <= 55), info: r};
+});
+await t('MR-80', 'V-34 Period Locking: From, To and Reason line up in one row; Guided month-end actions are styled buttons with plain wording (R223: Reason 11 px off, browser-default buttons, "and/or")', async () => {
+  const {b, p} = await open(C, {w: 1440, h: 900}); const out = {};
+  try { await p.waitForTimeout(2500);
+    await p.evaluate(() => { history.replaceState({...(history.state || {}), teghRoute: 'period-locking'}, '', location.pathname + '#tegh=period-locking'); window.dispatchEvent(new PopStateEvent('popstate', {state: {teghRoute: 'period-locking'}})); }); await p.waitForTimeout(3000);
+    out.period = await p.evaluate(() => { const f = document.querySelector('form[data-period-form]'); if (!f) return null; const ins = ['periodStart', 'periodEnd', 'reason'].map(n => f.querySelector(`[name=${n}]`).getBoundingClientRect().top); return Math.round(Math.max(...ins) - Math.min(...ins)); });
+    const src = fs.readFileSync('/srv/gate/www/assets/tegh-portal-v5990.js', 'utf8'); out.styled = (src.match(/class="srp-btn secondary" data-check-action/g) || []).length; out.andOr = /checks still need attention\.`/.test(src) && /and\/or accounting checks/.test(src);
+  } finally { await b.close(); }
+  return {ok: out.period !== null && out.period <= 2 && out.styled >= 2 && !out.andOr, info: out};
+});
 await t('MR-67', 'Owner request: the standard chart has general payroll names in every country (2320 Pension / Provident Fund Payable, 2330 Employee Insurance Payable; no CPP/QPP or EI), and a Guided owner gets that chart at once with its onboarding step done, but no tax codes', async () => {
   const mk = async (country, extra = {}) => (await o.call('companies', {method: 'POST', company: false, json: {name: `R224 Chart ${country} ${stamp}${extra.guidedChart ? ' G' : ''}`, province: country === 'Canada' ? 'ON' : '', country, businessType: 'corporation', currency: country === 'Canada' ? 'CAD' : 'GBP', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', taxRegistered: country === 'Canada', taxNumber: country === 'Canada' ? '123456789RT0001' : null, coaMode: 'default', ...extra}})).b?.company?.id;
   const names = id => sql(`SELECT GROUP_CONCAT(CONCAT(code,'=',name) ORDER BY code SEPARATOR '; ') FROM accounts WHERE company_id='${id}' AND code IN ('2320','2330')`);
