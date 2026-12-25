@@ -66,6 +66,18 @@ await t('MR-69', 'V-06/V-18 Bank accounts and bank reports: no repeated "Not Ava
   const fx = Object.entries(want).map(([n, v]) => { const c = cards.find(x => x.name === n); return {n, want: v, got: c && c.own ? cents(c.own) : null}; });
   return {ok: cards.length > 0 && cards.every(c => !c.na) && fx.length >= 1 && fx.every(f => f.got === f.want) && Object.values(labels).every(Boolean), info: {cards, fx, labels}};
 });
+await t('MR-70', 'V-24 A register whose rows have no actions (Bank General Ledger) keeps a compact table-menu column (at most 60 px) that still opens the table menu; registers with row actions keep their Actions buttons (R223: a 114 px column of empty cells)', async () => {
+  const L = process.env.GATE_L1 || sql("SELECT id FROM companies WHERE name='Limits L1' ORDER BY created_at LIMIT 1").trim(); if (!L) return {ok: false, info: 'Limits L1 not found'};
+  const {b, p} = await open(L, {w: 1440, h: 900}); await p.waitForTimeout(2500); const out = {};
+  for (const [k, args] of [['bankGL', ['', 'banking:bank-general-ledger-report']], ['invoices', ['Receivables', 'Customer Invoice & Note Register']]]) {
+    await p.evaluate(a => TeghPortal.invokeMenuAction(...a), args); await p.waitForTimeout(4500);
+    out[k] = await p.evaluate(() => { const t = [...document.querySelectorAll('table.r23-table')].find(x => x.getBoundingClientRect().width > 0); const th = t?.querySelector('th.r23-actions-head'); return {w: Math.round(th?.getBoundingClientRect().width || 0), rowButtons: t ? t.querySelectorAll('tbody td.r23-row-actions button').length : 0}; });
+    const btn = p.locator('th.r23-actions-head button:visible').first(); await btn.click(); await p.waitForTimeout(500);
+    out[k].menu = await p.evaluate(() => [...document.querySelectorAll('[role=menu]')].some(m => m.getBoundingClientRect().width > 0)); await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+  }
+  await b.close();
+  return {ok: out.bankGL.w > 0 && out.bankGL.w <= 60 && out.bankGL.menu && out.invoices.rowButtons > 0 && out.invoices.w >= 100 && out.invoices.menu, info: out};
+});
 await t('MR-67', 'Owner request: the standard chart has general payroll names in every country (2320 Pension / Provident Fund Payable, 2330 Employee Insurance Payable; no CPP/QPP or EI), and a Guided owner gets that chart at once with its onboarding step done, but no tax codes', async () => {
   const mk = async (country, extra = {}) => (await o.call('companies', {method: 'POST', company: false, json: {name: `R224 Chart ${country} ${stamp}${extra.guidedChart ? ' G' : ''}`, province: country === 'Canada' ? 'ON' : '', country, businessType: 'corporation', currency: country === 'Canada' ? 'CAD' : 'GBP', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', taxRegistered: country === 'Canada', taxNumber: country === 'Canada' ? '123456789RT0001' : null, coaMode: 'default', ...extra}})).b?.company?.id;
   const names = id => sql(`SELECT GROUP_CONCAT(CONCAT(code,'=',name) ORDER BY code SEPARATOR '; ') FROM accounts WHERE company_id='${id}' AND code IN ('2320','2330')`);
