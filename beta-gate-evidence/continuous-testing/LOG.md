@@ -721,3 +721,30 @@ Open: V-35 and V-36 (slow screens: Audit History 8–9.5 s, Collections 8.6–11
   - 510 manifest entries, 26 changed;
   - cache token 5990-r224-premium.
 - The full gate on this exact zip started at 23:20 IST. The round gate is decided on its result.
+
+### Round 20 gate result and end-of-round report
+- The full gate on the exact R224 ZIP finished at 00:58 IST on 26 Dec. As run: 1,349 PASS, 14 INFO, 11 FAIL.
+- All 11 failures were traced (details in r224/DEFECTS.md, G-01..G-06):
+  - G-01: the 10 R144 UI failures came from the container restart, not the app. The restart stopped R210 after it had switched the new dashboard on, and the resumed R210 "restored" it to on. Switch reset to off; R144 UI rerun 22/22 PASS. The harness now keeps each suite's starting values in a file that survives a restart. Tested by killing R210 mid-run and resuming.
+  - G-02: P-01 slow ledger came from concurrent seeding writes. Alone it takes 746 ms.
+- Three suites had been stopping early in the R222, R223 and R224 gates without being counted as failures. Their test scripts are fixed and they now run in full:
+  - 84-r214 inventory costing: 13/13;
+  - 75-r197: 8/8;
+  - 90-r203-api: 7/7.
+- Not run: the 26-r158 and 27-r159 suites. The files are missing from the test server and from git. **Coverage is incomplete** for those two suites.
+- App code is unchanged since the package was built, so the gate result applies to the ZIP as built (sha256 9591e4dab5d7389f7b14b45bccd5d084a98282571f690ae7ebedbff47cc5a3d7).
+- **Round 20 verdict: PASSED for release R224.** No open defects and no unexplained failures. Coverage is incomplete (R158/R159).
+- Round 20 totals:
+  - crawl: 124 screens, 12,938 controls;
+  - 27 defects fixed (V-, FT- series) with 16 new regressions (MR-65..80) that fail on R223 and pass on R224;
+  - first-time journey: 33 checks;
+  - 6 gate items traced.
+- All checks ran on the isolated test server with synthetic data. Nothing was checked on IONOS or production.
+- Next round:
+  - re-seed the large companies (the gate reset the database);
+  - add an India-edition company to the matrix;
+  - rebuild the R158/R159 coverage;
+  - add the Tegh brief to the new dashboard;
+  - hide page-head create buttons for restricted roles;
+  - Canadian payroll wording;
+  - Reconcile workspace size.

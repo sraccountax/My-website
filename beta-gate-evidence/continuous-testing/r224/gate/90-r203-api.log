@@ -1,0 +1,7 @@
+PASS     PERM-01    Server refuses import types a role lacks: Viewer cannot validate customers; Editor cannot  | {"viewerCustomers":403,"editorCoa":403,"editorOpening":403,"editorCustomers":200}
+PASS     PERM-02    A preview cannot be committed by another person, from another company, or after the role l | {"byEditor":404,"otherCompany":404,"afterDowngrade":403,"cancel":200}
+PASS     DUP-01     Retrying one commit (two identical requests at once) posts once: one 201, one 409; one cus | {"statuses":[409,201],"customers":"1"}
+PASS     DUP-02     The same customer file validated twice and both previews committed one after the other: th | {"c1":201,"c2":422,"customers":"1"}
+PASS     DUP-03     The same customer file validated twice and both previews committed at the same moment (dou | {"c1":201,"c2":422,"customers":"1"}
+PASS     DUP-04     The same opening-balance file validated twice and both previews committed at once: one jou | {"c1":201,"c2":409,"c2code":"opening_balance_duplicate","journals":"1"}
+PASS     DUP-05     The same customer-invoice file validated twice and both committed at once: one invoice | {"c1":201,"c2":422,"c2body":"{\"error\":\"Choose between 1 and 5,000 eligible records.\",\"code\":\"import_selection_required\"}","invoices":"1","p1ready":{"rowsRead":1,"ready":1,"warnings":0,"errors"
