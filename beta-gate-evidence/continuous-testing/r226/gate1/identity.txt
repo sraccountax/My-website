@@ -1,0 +1,4 @@
+zip: /tmp/claude-0/-home-user-My-website/834fb1bf-17e8-5e8f-899f-8d592ddf4b34/scratchpad/r226/Tegh-5_9_9-Build-5990-Schema-46-R226-Premium-Quality.zip
+e098743cb6d4886ddabee50273a3c198e99a2b8cc09402013c93e811d6ff5b49  /tmp/claude-0/-home-user-My-website/834fb1bf-17e8-5e8f-899f-8d592ddf4b34/scratchpad/r226/Tegh-5_9_9-Build-5990-Schema-46-R226-Premium-Quality.zip
+tag: r226
+FILE-MANIFEST: all 511 entries OK
