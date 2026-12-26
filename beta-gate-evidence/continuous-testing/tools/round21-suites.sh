@@ -2,7 +2,7 @@
 # Round 21 (R225): rerun every suite on the current build, one at a time. Summary in $OUT/summary.txt
 cd /srv/gate/t && . ./clock.env && export NODE_EXTRA_CA_CERTS=/srv/gate/pki/ca.crt NODE_OPTIONS="--import /srv/gate/t/mfa-preload.mjs" GATE_SETUP_KEY_FILE=/srv/gate/t/.setup-key
 OUT=/srv/gate/ev/round21; mkdir -p $OUT; : > $OUT/summary.txt
-CA=$(mysql tegh_gate -N -e "SELECT o.company_id FROM company_onboarding o JOIN companies c ON c.id=o.company_id WHERE c.name LIKE 'R224 Chart Canada%' AND c.name NOT LIKE '% G' AND o.completed_at IS NOT NULL LIMIT 1")
+CA=$(mysql tegh_gate -N -e "SELECT o.company_id FROM company_onboarding o JOIN companies c ON c.id=o.company_id WHERE c.name LIKE 'R224 Chart Canada%' AND c.name NOT LIKE '% G' AND o.completed_at IS NOT NULL LIMIT 1"); [ -n "$CA" ] || CA=company_4cf722238e9f99909e3f028be7e06019  # fixture gone: use the Monkey company (round 21 triage)
 run(){ name=$1; shift; mysql tegh_gate -e "DELETE FROM login_attempts; DELETE FROM invitation_attempts" 2>/dev/null; s=$(date +%s); timeout ${T:-1500} "$@" > $OUT/$name.log 2>&1; rc=$?; p=$(grep -c '^PASS' $OUT/$name.log); f=$(grep -c '^FAIL' $OUT/$name.log); echo "$name rc=$rc pass=$p fail=$f $(( $(date +%s)-s ))s" >> $OUT/summary.txt; grep '^FAIL' $OUT/$name.log | cut -c1-220 >> $OUT/summary.txt; }
 run regress node monkey/regress.mjs
 run regress-r223 node monkey/regress-r223.mjs

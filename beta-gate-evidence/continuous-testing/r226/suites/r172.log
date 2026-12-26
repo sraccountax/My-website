@@ -1,0 +1,16 @@
+PASS     RT-01      Create Vendor loads its supplier list without a failed request (a vendor’s currency field  | failed requests: none; table rows 2
+PASS     RT-02      Tegh Assist page: the question box uses the page width (was squeezed into a 190px column) | question box 748px at 1440 wide
+PASS     RT-03      Account & Access: name and email fields are wide enough to type in (were about 106–132px) | field widths 349px
+PASS     RT-04      GIFI codes a person chose are kept when the GIFI report opens; blank standard accounts sti | 1500 → 1774 (chosen 1774); 6810 → 8670; audit entries from two openings 1; "updated 0" entries 0
+PASS     RT-05      Fixed asset schedule: $12,000 over 60 months is $200 a month; months in the closed period  | 8 lines due at $200 (Feb–Sep); in the closed period 5 (Feb–Jun); open 3
+PASS     RT-06      Posting September depreciation makes one balanced entry: Dr 6810 Depreciation Expense, Cr  | 1590:0/20000,6810:20000/0
+PASS     RT-07      The server still refuses depreciation in a closed period (the screen no longer offers it) | 409 {"error":"This date is in a locked period. Reopen the period before posting.","code":"period_locked"}
+PASS     RT-08      Recurring invoice profile run from its Actions menu issues the invoice with BC GST and PST | sent 50000+6000=56000; next 2026-11-01
+PASS     RT-09      Budget for 6400 Office Supplies shows planned $1,200 and actual equal to the posted GL amo | Office budget my3rw0u0 Jan 1, 2026 – Dec 31, 2026 active $1,200.00 $0.00 $1,200.00 Actions · GL $0.00
+PASS     RT-10      Customer CSV import: 5 rows → 2 eligible, 2 errors (no name, bad email), 1 duplicate; only | ELIGIBLE 2 WARNINGS 0 ERRORS 2 DUPLICATES 1; created: Cedar Florist my3rw0u0 | Maple Bakery my3rw0u0
+PASS     RT-11      The company feed shows the recurring invoice (with the customer), the new fixed asset, the | missing: none
+PASS     RT-13      Fixed Assets "Export ▾" menu (opened over the page) downloads a PDF and an Excel file; it  | Tegh-Fixed-assets.pdf 5328 bytes; Tegh-Fixed-assets.xlsx 11657 bytes
+PASS     RT-14      Profit and Loss by month at 1440 wide: the "Actions ⋮" table menu stays on screen and its  | button right edge 1421px; Tegh-Profit-and-Loss.pdf 13873 bytes
+PASS     RT-JS      No browser errors on the desktop | none
+PASS     RT-12      Phone 390×844: Invoice Intelligence filters are full width (the search box was 95px) | search box 347px
+PASS     RT-PH-JS   No browser errors on the phone | none
