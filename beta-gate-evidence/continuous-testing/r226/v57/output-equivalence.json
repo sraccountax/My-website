@@ -1,0 +1,26 @@
+{
+ "general-ledger": {
+  "rows": 3828,
+  "identical": true,
+  "msBefore": 690,
+  "msAfter": 655
+ },
+ "general-ledger-q1": {
+  "rows": 9892,
+  "identical": true,
+  "msBefore": 595,
+  "msAfter": 671
+ },
+ "gl-account-ledger": {
+  "rows": 8699,
+  "identical": true,
+  "msBefore": 657,
+  "msAfter": 633
+ },
+ "bank-general-ledger": {
+  "rows": 5292,
+  "identical": true,
+  "msBefore": 495,
+  "msAfter": 443
+ }
+}

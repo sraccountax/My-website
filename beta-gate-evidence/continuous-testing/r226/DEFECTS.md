@@ -49,4 +49,12 @@ Open after gate 1 (not in this ZIP):
 
 | ID | Where | Expected | Actual | Root cause | Fix | Retest | Status |
 |---|---|---|---|---|---|---|---|
-| V-56 | Server log during India pay runs | No PHP warnings | `india_payroll_in5.php` line 281: "Undefined array key amountCents" for every structure line without a fixed amount (percent and rule lines). Results are correct (UI-03 figures pass) | The line read `$l['amountCents']` directly | `?? null` (same value, no warning). In the work copy for the next package; not in this ZIP | Next package: check the error log after 74-r196 | OPEN (fixed in work copy) |
+| V-56 | Server log during India pay runs | No PHP warnings | `india_payroll_in5.php` line 281: "Undefined array key amountCents" for every structure line without a fixed amount (percent and rule lines). Results are correct (UI-03 figures pass) | The line read `$l['amountCents']` directly | `?? null` (same value, no warning). In the work copy for the next package; not in this ZIP | Next package: check the error log after 74-r196 | FIXED in ZIP 6442e0cf (retest: the error log after 74-r196 in gate 3) |
+
+## Gate 2 on ZIP 3238223e (26 Dec 09:47–11:24 IST): 765 pass, 1 failure
+
+| ID | Test | What happened | Root cause | Fix | Regression | Status |
+|---|---|---|---|---|---|---|
+| V-57 | vol P-01 (report outputs on the volume company) | GL Account Report 34.2 s and Bank General Ledger 32.2 s right after the volume seed. Earlier: R224 45.7 s, R226 gate 1 6.6 s. Later the same calls take 0.4–0.7 s | The ledger loader took voucher numbers, modules and payment partners from grouped derived tables covering all of the company's vouchers and payments. They are fast only when MariaDB builds a key on them. Shown by turning that off (`derived_with_keys=off`): GL Account Report 79 s, General Ledger Detail 25 s. Ruled out: concurrent seeding (check-vol starts after the seeds), a cold buffer pool (1.6 s after a restart), stale row counts, purge lag and open transactions (sampled: history length 0–23, no old transaction). The gate's slow runs spent 31 s inside this single query | Per-journal lookups through `vouchers_journal_fk` and `party_payments_journal_fk`, and a direct join on the unique `vouchers_company_source_uq`. The grouped derived tables are removed from both ledger queries. The Bank General Ledger uses the same loader | P-02 (`vol/check-nokeys.mjs`, run by 29-r161): every report definition with `derived_with_keys=off`. Before: 25 s and 79 s (FAIL). After: under 0.7 s (PASS, twice). The output of four reports is identical row for row (`v57/output-equivalence.json`) | FIXED in ZIP 6442e0cf |
+
+The R224 note G-02 ("contention") and the R226 gate 1 note G-10 are withdrawn. The cause was V-57.
