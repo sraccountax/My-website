@@ -84,3 +84,16 @@ The R224 note G-02 ("contention") and the R226 gate 1 note G-10 are withdrawn. T
 - **Output.** Identical to R224, row for row (`v57/output-equivalence-vs-r224.json`): General Ledger Detail, GL Account, Bank General Ledger, Day Book.
 - **Regression P-03** (`vol/check-plan.mjs`): the captured SQL and its plan must use PRIMARY for each document join. It fails on ZIP 6442e0cf and passes on the fix. P-02 still passes.
 - **Status.** FIXED in ZIP 791fb886. Gate 5 runs next.
+
+## Gate 5 on ZIP 791fb886 (restarted after a container restart, 26 Dec 14:25–16:10 IST): 766 pass, 2 failures
+- **GL Account Report: fixed.** 0.96 s right after the import (it was 32–50 s). P-03 passed.
+- **Bank General Ledger: 125 s** in both P-01 and P-02. This was the **third V-57 cause**:
+  - The per-journal voucher lookup `(SELECT MIN(voucher_number) FROM vouchers v1 WHERE v1.journal_entry_id=je.id AND v1.company_id=je.company_id)` could be run through a company-prefix index (serial, number or date). It then read every voucher of the company for each line, three times per line.
+  - Forcing `vouchers_company_serial_uq` on the Bank General Ledger query reproduces it: 253 s, against 0.28 s.
+- **Fix.**
+  - The company check in that lookup is written as `CONCAT(v1.company_id,'')=je.company_id`, so no company index is usable. The journal index (created by the `vouchers_journal_fk` foreign key) is the only option, and company isolation is kept.
+  - The source voucher join names `vouchers_company_source_uq` only when the database has that index. `tegh_r226_index_hint()` checks once per request, because `schema.sql` creates the name but older migrated installs may not have it.
+- **Output.** Identical to R224 for General Ledger Detail, GL Account, Bank General Ledger and Day Book (`v57/output-equivalence-vs-r224-part3.json`).
+- **Regression P-03, extended.** The voucher lookups must leave no company index usable, and the source join must use the unique source index. It fails on ZIP 791fb886 and passes on the fix. P-02 still passes.
+- **Gate harness.** Every gate now records a slow-query log with plans (`ev/slow-queries.log`), so a slow statement's plan is captured the first time.
+- **Status.** FIXED in ZIP 1df7a1c5. Gate 6 runs next. Round 21 stays open until gate 6 is clean.

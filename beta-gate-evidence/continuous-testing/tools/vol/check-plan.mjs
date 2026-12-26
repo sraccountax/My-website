@@ -19,7 +19,13 @@ for(const s of stmts){const kind=s.startsWith('SELECT jl.id')?'gl-account':'day-
   const unpinned=aliases.filter(a=>!new RegExp(`LEFT JOIN ${want[a]} ${a} FORCE INDEX \\(PRIMARY\\)`).test(s));
   const plan=my('EXPLAIN '+s,['tegh_gate']).split('\n').filter(Boolean).map(l=>l.split('\t'));
   const notPrimary=plan.filter(r=>aliases.includes(r[2])&&!(r[3]==='eq_ref'&&r[5]==='PRIMARY')).map(r=>`${r[2]}:${r[3]}/${r[5]}`);
-  out[kind]={joins:aliases.length,unpinned,notPrimary};}
-const ok=out['gl-account']&&out['day-book']&&Object.values(out).every(v=>v.joins>=5&&!v.unpinned.length&&!v.notPrimary.length);
-rec('P-03',A,`${e.name.split(' ')[1]}: the GL Account / Bank General Ledger and Day Book queries look up each payment, bank line, note, invoice, bill, customer, vendor and bank account by its primary key (named in the statement and used by the plan), so stale statistics after a large import cannot make them read every document of the company per line (R226 V-57: 32-50 s)`,ok?'PASS':'FAIL',JSON.stringify(out));
+  // R226 V-57 part 3: the per-journal voucher lookups (v1, v2) must leave no company-prefix index usable (a company index
+  // scanned every voucher of the company for each line: Bank General Ledger 125 s), and the source voucher join must use
+  // the unique source index.
+  const vouch=plan.filter(r=>['v1','v2'].includes(r[2])).map(r=>({t:r[2],possible:r[4],key:r[5],ref:r[7]}));
+  const companyUsable=vouch.filter(v=>/vouchers_company_(serial|number|date)/.test(v.possible||'')).map(v=>`${v.t}:${v.possible}`);
+  const vsRow=plan.find(r=>r[2]==='vs');const vsOk=!vsRow||(vsRow[3]==='eq_ref'&&vsRow[5]==='vouchers_company_source_uq');
+  out[kind]={joins:aliases.length,unpinned,notPrimary,voucherLookups:vouch.length,companyUsable,vsOk};}
+const ok=out['gl-account']&&out['day-book']&&Object.values(out).every(v=>v.joins>=5&&!v.unpinned.length&&!v.notPrimary.length&&v.voucherLookups>=1&&!v.companyUsable.length&&v.vsOk);
+rec('P-03',A,`${e.name.split(' ')[1]}: the GL Account / Bank General Ledger and Day Book queries look up each payment, bank line, note, invoice, bill, customer, vendor and bank account by its primary key (named in the statement and used by the plan), and look up each voucher by its journal (no company index usable) and source (unique index), so stale statistics after a large import cannot make them read every document of the company per line (R226 V-57: 32-125 s)`,ok?'PASS':'FAIL',JSON.stringify(out));
 save('r161.json');

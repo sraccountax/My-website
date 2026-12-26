@@ -1,0 +1,12 @@
+clock: pinned -7403296s → PHP 2026-12-26 (cli unshifted); DB 2026-10-01
+ZIP-PERMS: 0 file entries not 0644
+zip: /tmp/claude-0/-home-user-My-website/834fb1bf-17e8-5e8f-899f-8d592ddf4b34/scratchpad/r226/Tegh-5_9_9-Build-5990-Schema-46-R226-Premium-Quality.zip
+791fb8867e132bd4fa99ce53d791ced33b79bc55dd62b403623fcdaf9199c96f  /tmp/claude-0/-home-user-My-website/834fb1bf-17e8-5e8f-899f-8d592ddf4b34/scratchpad/r226/Tegh-5_9_9-Build-5990-Schema-46-R226-Premium-Quality.zip
+tag: r226e
+FILE-MANIFEST: all 511 entries OK
+PASS /?invite= goes to the app: 302 https://gate.test/app.html?invite=x
+FAIL     P-01       Northwind: the complete output of all 22 report definitions (registers, ledgers, Bank Gene | general-ledger 200 629 ms; gl-account-ledger 200 955 ms; audit-history 200 29 ms; tax-summary 200 80 ms; currency-exposure 200 49 ms; reconciliation-summary 200 21 ms; ar-ageing 200 534 ms; ap-ageing 
+FAIL     P-02       Northwind: every report definition (23 outputs, including General Ledger Detail and the GL | general-ledger 200 426 ms; general-ledger 200 625 ms; gl-account-ledger 200 616 ms; audit-history 200 20 ms; tax-summary 200 66 ms; currency-exposure 200 33 ms; reconciliation-summary 200 20 ms; ar-ag
+{'PASS': 766, 'INFO': 8, 'FAIL': 2}
+{'H-INST': {'PASS': 12}, 'H-MAIL': {'PASS': 19}, 'ACCT': {'PASS': 63}, 'TAX': {'PASS': 20, 'INFO': 1}, 'FX': {'PASS': 5}, 'SEC': {'PASS': 43, 'INFO': 1}, 'CVL': {'PASS': 20}, 'PAY': {'PASS': 7, 'INFO': 2}, 'REC': {'PASS': 9}, 'OPS': {'PASS': 5, 'INFO': 2}, 'R141': {'PASS': 38}, 'R142': {'PASS': 11}, 'R144': {'PASS': 35}, 'E2E': {'PASS': 53}, 'R145': {'PASS': 45, 'INFO': 2}, 'R149': {'PASS': 20}, 'R151': {'PASS': 40}, 'R151UI': {'PASS': 19}, 'R152': {'PASS': 31}, 'R153': {'PASS': 20}, 'R154': {'PASS': 11}, 'BETA': {'PASS': 18}, 'R157': {'PASS': 21}, 'R158': {'PASS': 4}, 'R159': {'PASS': 10}, 'R160': {'PASS': 9}, 'R161': {'PASS': 20, 'FAIL': 2}, 'GUIDED': {'PASS': 23}, 'R163': {'PASS': 46}, 'R163SEC': {'PASS': 10}, 'SEC2': {'PASS': 13}, 'MFA': {'PASS': 17}, 'SESSION': {'PASS': 14}, 'MONITOR': {'PASS': 10}, 'AUDIT': {'PASS': 7}, 'FILES': {'PASS': 11}, 'RESTORE': {'PASS': 7}}
+GATE-RUN-DONE
