@@ -26,6 +26,7 @@ AREAS = [  # first match wins; the name is the declared function or constant
     ('ai', r'agent|^ai|ask|native|intel|assist'),
     ('shell', r'menu|nav|route|page|module|sidebar|topbar|search|shortcut|toast|modal|dialog|overlay|history|focus|layout'),
 ]
+AREA_MARK = re.compile(r'^\s*/\* @area ([a-z][a-z-]*)(?::\s*([A-Za-z][\w ]{0,40}))?')
 DECL = re.compile(r'^(?:  |)(?:async\s+)?(?:function\s*\*?\s*([A-Za-z_$][\w$]*)|(?:const|let|var)\s+([A-Za-z_$][\w$]*))')
 
 def area_for(name):
@@ -46,8 +47,14 @@ def main(src, out):
         stripped = line.strip()
         is_comment = top and (stripped.startswith('//') or stripped.startswith('/*') or stripped.startswith('*'))
         m = DECL.match(line) if top else None
+        mark = AREA_MARK.match(line) if top else None
+        if mark:  # P1: an explicit area marker starts a unit of that area
+            units.append([mark.group(1), mark.group(2) or mark.group(1), pending + [i]]); pending = []
+            continue
         if m:
             name = m.group(1) or m.group(2)
+            if name in ('teghMenuRegistry', 'teghRouteRegistry'):  # P1 registries stay with their core marker
+                units[-1][2].extend(pending + [i]); pending = []; continue
             units.append([area_for(name), name, pending + [i]]); pending = []
         elif is_comment:
             pending.append(i)
