@@ -844,3 +844,27 @@ Open: V-35 and V-36 (slow screens: Audit History 8–9.5 s, Collections 8.6–11
 - **Browser comparison, R226 against P1, same company:** menus identical, 106 of 106 routes reach the same page, title or dialog, no browser errors (`p1/`).
 - **Package:** ZIP `Tegh-5_9_9-Build-5990-Schema-46-R227-Architecture-P1.zip`, sha256 1b597eca…. The full gate started at 17:50 IST; the inventory crawl follows.
 - **Change from the plan:** Vite moves to P2. `TeghPortal` is a top-level global read by other scripts, and a bundle would hide it.
+
+## P1 shipped: R227 (26 Dec 2026, 22:45 IST)
+- **Package:** `Tegh-5_9_9-Build-5990-Schema-46-R227-Architecture-P1.zip`, sha256 1b597eca…. No app change since the gate.
+- **Full gate on the exact ZIP:** 768 pass, 0 slow queries. Two test defects (G-12 II-UI-DRAFT race, G-13 journeys144 run without the MFA helper) were fixed, and the affected suites pass on rerun: 57/57 and 22/22. Details: `p1/gate1/TRIAGE.md`.
+- **Inventory crawl, round 22:** 16 of 16 configurations, menus identical to round 21, no new app findings. 130 screens and 11,590 controls; every difference from round 21 is traced to an R226 fix or to data. Test fixes G-14 (clock re-pin behind audit entries), G-15 (company names read as country wording) and G-16 (static scanner and the menu registry). Details: `p1/crawl-round22/RESULT.md`.
+- **Back, Forward and refresh** (P1 acceptance, `p1/navigation/`), on the same company:
+
+| Check | R227 | R226 |
+|---|---|---|
+| Refresh | 106/106 | 106/106 |
+| Back | 103/103 | 103/103 |
+| Forward | 103/103 | 102/103 |
+
+  - G-17: the first version of the test went through 106 routes in one chain. Chromium keeps 50 history entries, so the test now uses chains of 40.
+  - Routes the app refuses for a company, and neighbouring routes that open the same screen, are scored by the screen they show going forward.
+  - R226's single miss read a heading before the page had finished drawing.
+- **Source tree:** `tegh-src/portal` holds the P1 tree (374 files, 17 areas) and rebuilds the shipped R227 file byte for byte. Cross-area references: 2,868 → 2,786.
+- **Not covered:** the IONOS host, the browser steps of R158/R159, and the full 720-combination matrix.
+- **Next (owner, 26 Dec): P2 with the five speed-ups.**
+  1. A second test server (gate2: its own database, storage and mailbox).
+  2. The crawl four configurations at a time, after it is proved to match a normal crawl.
+  3. The gate and the crawl in parallel.
+  4. A full gate only for milestone packages.
+  5. P4 merged into P3, with phases started back to back.

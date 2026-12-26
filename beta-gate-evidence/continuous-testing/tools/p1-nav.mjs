@@ -18,13 +18,21 @@ await p.waitForFunction(() => window.TeghPortal && document.querySelector('.side
 const look = () => p.evaluate(() => { const pg = [...document.querySelectorAll('.srp-page')].filter(x => x.getClientRects().length).pop(); return {page: pg?.dataset.srpPage || '', h1: pg?.querySelector('h1')?.textContent.trim() || '', hash: decodeURIComponent((location.hash.match(/tegh=([^&]+)/) || [])[1] || '')}; });
 const same = (a, b) => a.page === b.page && a.h1 === b.h1;
 const out = {forward: {}, back: [], forwardAgain: [], reload: {}, errors: errs};
-// 1. Forward through every route by address change (one history entry each).
-const seen = [];
-for (const k of keys) { await p.evaluate(k => { location.hash = '#tegh=' + encodeURIComponent(k); }, k); await p.waitForTimeout(2200); await p.keyboard.press('Escape').catch(() => {}); const s = await look(); out.forward[k] = s; seen.push([k, s]); }
-// 2. Back through the whole chain: each step must show the screen of the previous route.
-for (let i = seen.length - 1; i > 0; i--) { await p.goBack({waitUntil: 'commit'}).catch(() => {}); await p.waitForTimeout(1800); await p.keyboard.press('Escape').catch(() => {}); const s = await look(); out.back.push({from: seen[i][0], expect: seen[i - 1][0], ok: same(s, seen[i - 1][1]), got: s, want: seen[i - 1][1]}); }
-// 3. Forward again through the first 20.
-for (let i = 1; i <= Math.min(20, seen.length - 1); i++) { await p.goForward({waitUntil: 'commit'}).catch(() => {}); await p.waitForTimeout(1800); await p.keyboard.press('Escape').catch(() => {}); const s = await look(); out.forwardAgain.push({expect: seen[i][0], ok: same(s, seen[i][1]), got: s, want: seen[i][1]}); }
+// G-17: Chromium keeps at most 50 session-history entries, so the routes run in chains of 40 (forward, Back through
+// the chain, Forward again through it). A route the app refuses for this company (India screens on a Canadian
+// company show "Not available") leaves the screen as it was, so Back onto it expects the screen to stay unchanged.
+// A route that opens the same screen as the route before it (e.g. Edit Pay Run and Pay Runs) is also accepted when
+// it shows the screen it showed going forward.
+const seen = []; const CH = 40;
+for (let c = 0; c < keys.length; c += CH) {
+  const chain = keys.slice(c, c + CH), steps = [];
+  let prev = await look();
+  for (const k of chain) { await p.evaluate(k => { location.hash = '#tegh=' + encodeURIComponent(k); }, k); await p.waitForTimeout(2200); await p.keyboard.press('Escape').catch(() => {}); const s = await look(); out.forward[k] = s; const refused = same(s, prev); steps.push([k, s, refused]); seen.push([k, s]); prev = s; }
+  for (let i = steps.length - 1; i > 0; i--) { const before = await look(); await p.goBack({waitUntil: 'commit'}).catch(() => {}); await p.waitForTimeout(1800); await p.keyboard.press('Escape').catch(() => {}); const s = await look(); const want = steps[i - 1][2] ? before : steps[i - 1][1]; out.back.push({from: steps[i][0], expect: steps[i - 1][0], refused: steps[i - 1][2], ok: (same(s, want) || same(s, steps[i - 1][1])) && s.hash === steps[i - 1][0], got: s, want}); }
+  for (let i = 1; i < steps.length; i++) { const before = await look(); await p.goForward({waitUntil: 'commit'}).catch(() => {}); await p.waitForTimeout(1800); await p.keyboard.press('Escape').catch(() => {}); const s = await look(); const want = steps[i][2] ? before : steps[i][1]; out.forwardAgain.push({expect: steps[i][0], refused: steps[i][2], ok: (same(s, want) || same(s, steps[i][1])) && s.hash === steps[i][0], got: s, want}); }
+  for (let i = 1; i < steps.length; i++) { await p.goBack({waitUntil: 'commit'}).catch(() => {}); await p.waitForTimeout(300); }
+  await p.evaluate(() => { location.hash = '#tegh=dashboard'; }); await p.waitForTimeout(2200);
+}
 // 4. Refresh on every route: a full reload of the address must show the same screen.
 for (const [k, want] of seen) { await p.goto('https://gate.test/app.html#tegh=' + encodeURIComponent(k) + '&co=' + cid, {waitUntil: 'load'}); await p.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar,.topbar'), null, {timeout: 60000}).catch(() => {}); await p.waitForTimeout(3500); await p.keyboard.press('Escape').catch(() => {}); const s = await look(); out.reload[k] = {ok: same(s, want), got: s, want}; }
 const n = a => a.filter(x => x.ok).length; const rl = Object.values(out.reload);

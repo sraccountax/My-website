@@ -5,7 +5,7 @@
 // Read-only: it opens screens and does not submit forms. A network safety net blocks writes other than preferences.
 // Usage: node crawl.mjs <companyId> <role> <mode full|guided> <layout side|top> <theme> <W> <H> <outdir>
 import {chromium} from '/opt/node22/lib/node_modules/playwright/index.mjs';
-import {S, sql} from '../lib.mjs'; import {captureScreen} from './capture.mjs'; import fs from 'fs'; import {layoutReview} from '../coverage/layout.mjs'; import {premiumReview} from '../coverage/premium.mjs';
+import {S, sql, ORIGIN} from '../lib.mjs'; import {captureScreen} from './capture.mjs'; import fs from 'fs'; import {layoutReview} from '../coverage/layout.mjs'; import {premiumReview} from '../coverage/premium.mjs';
 // G-15 (R227): company names are user data. The country-wording check ignores them (synthetic names such as "IN6 TDS").
 const COMPANY_NAMES = sql('SELECT name FROM companies').split('\n').map(x => x.trim()).filter(x => x.length >= 3);
 const [C, role = 'owner', mode = 'full', layout = 'side', theme = 'light', W = '1440', H = '900', OUT = '/srv/gate/inventory/run'] = process.argv.slice(2);
@@ -28,7 +28,7 @@ p.on('pageerror', e => { errs.push(e.message); note('browser error', cur, e.mess
 p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|net::ERR|favicon|status of 4\d\d|crawl_blocked/.test(m.text())) note('console error', cur, m.text().slice(0, 300)); });
 p.on('dialog', d => d.dismiss().catch(() => {})); p.on('popup', pp => pp.close().catch(() => {}));
 await p.route(/clarity|cloudflare|googleapis|gstatic|bing|turnstile/, r => r.abort());
-await p.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}); sql('DELETE FROM login_attempts');
+await p.goto(ORIGIN + '/app.html', {waitUntil: 'networkidle'}); sql('DELETE FROM login_attempts');
 const uid = sql(`SELECT id FROM users WHERE email='${email}'`);
 await p.evaluate(([id, k, g]) => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); localStorage.setItem(k, g); }, [C, `tegh-experience-mode-v2:${uid}:${C}`, mode === 'guided' ? 'owner' : 'accountant']);
 await p.fill('#sr-login-form input[name=email]', email); await p.fill('#sr-login-form input[name=password]', pw); await p.click('#sr-login-form button[type=submit]');
@@ -174,7 +174,7 @@ if (layout === 'side' || gotLayout !== 'top') {
   }
   // Every report in the Reports catalogue.
   const rep = items.find(([par]) => par === 'Reports');
-  if (rep && SWEEP) { /* R224: a clean start, not a reload that reopens the last swept screen from its #tegh= link */ await p.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}).catch(() => {}); await p.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar'), null, {timeout: 60000}).catch(() => {}); await p.waitForTimeout(2000); }
+  if (rep && SWEEP) { /* R224: a clean start, not a reload that reopens the last swept screen from its #tegh= link */ await p.goto(ORIGIN + '/app.html', {waitUntil: 'networkidle'}).catch(() => {}); await p.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar'), null, {timeout: 60000}).catch(() => {}); await p.waitForTimeout(2000); }
   if (rep) {
     await clickSide('Reports', rep[1]); await settle(Date.now());
     const cards = await p.evaluate(() => [...document.querySelectorAll('.stage [data-report]')].filter(x => !x.hidden).map(x => [x.dataset.report, (x.querySelector('h3,strong,b')?.textContent || x.textContent).trim().replace(/\s+/g, ' ').slice(0, 60)]));
@@ -203,7 +203,7 @@ if (layout === 'side' || gotLayout !== 'top') {
 // R224: screens the source defines but no menu reached are opened directly by their route (the app's own deep links,
 // #tegh=<route>), the way a bookmarked or shared link opens them. Writes stay blocked by the safety net above.
 if (process.env.DEEP !== '0') {
-  let st = null; try { st = JSON.parse(fs.readFileSync('/srv/gate/inventory/static.json', 'utf8')); } catch {}
+  let st = null; try { st = JSON.parse(fs.readFileSync(process.env.GATE_STATIC || '/srv/gate/inventory/static.json', 'utf8')); } catch {}
   const got = new Set(screensInv.map(x => x.key).filter(Boolean)); const skip = /^(company-delete|platform-|system-incidents|qa-guardian|site-release-settings)/;
   for (const sc of (st?.screens || [])) {
     if (got.has(sc.key) || skip.test(sc.key)) continue;

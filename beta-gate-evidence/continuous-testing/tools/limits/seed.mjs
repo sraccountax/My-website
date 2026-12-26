@@ -152,4 +152,4 @@ lap('bank');
 const arOpen = invs.reduce((s, x) => s + (x.voided ? 0 : (x.cur === 'CAD' ? x.open : x.open * RATE[x.cur][0] / 1e6)), 0), apOpen = bills.reduce((s, x) => s + x.open, 0);
 const out = {name: NAME, id: CID, tag: TAG, counts: {customers: N.c, vendors: N.v, invoices: N.i, creditNotes: cn.length, voids: vd.length, customerPayments: pays.length, bills: N.b, vendorPayments: vps.length, journals: N.j, bankLines: N.bank, invoiceLines: invs.reduce((s, x) => s, 0)}, gl: Object.fromEntries(Object.entries(exp).filter(([, v]) => v !== 0).map(([c, v]) => [c, Math.round(v * 1000) / 1000]).sort()), arOpen, apOpen, seconds: Math.round((Date.now() - t0) / 1000)};
 for (const [c, v] of Object.entries(out.gl)) if (!Number.isInteger(v)) throw new Error(`expected ${c} is not whole cents: ${v}`);
-fs.writeFileSync(`/srv/gate/t/limits/expected-${TAG}.json`, JSON.stringify(out, null, 1)); console.log(JSON.stringify(out));
+fs.writeFileSync(`${process.env.GATE_LIMITS_DIR || '/srv/gate/t/limits'}/expected-${TAG}.json`, JSON.stringify(out, null, 1)); console.log(JSON.stringify(out));

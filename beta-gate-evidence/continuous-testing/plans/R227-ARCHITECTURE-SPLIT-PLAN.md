@@ -95,3 +95,20 @@ Order: P0 → P1 → P2 (India edition) → P2 (Canada, worldwide) → P3 → P4
 - **Other measures** (unchanged by P0): 90 country checks outside packs, 6,904 `!important`, 31 CSS files, core = the whole 2.2 MB file.
 - **Change from the plan:** the Vite build is moved to P1. In P0 the files are still one shared scope, so a bundler would change the output. P0 uses a plain ordered join that proves byte identity.
 - **Next: P1 (core and registry).** Modules register their menu items, routes and page openers in one registry. The files become ES modules with a Vite build. It ships with a full gate and an inventory crawl that must match R226's screens and controls.
+
+## P1 result (26 Dec 2026, 22:45 IST): done, shipped as R227
+- **Registries:** menus come from `teghMenuRegistry` (10 modules, original order) and routes from `teghRouteRegistry` (106 of 106, same handlers). Each area registers its own items.
+- **Acceptance:**
+  - Menus are identical in all 16 crawl configurations.
+  - All 106 routes open the same screen as R226.
+  - Refresh passes 106/106, Back 103/103 and Forward 103/103.
+  - The full gate passed (768, with the two test defects fixed and rerun).
+  - The crawl lost no screen or control (every difference traced).
+- **Change from the plan:** Vite moves to P2. `TeghPortal` is a top-level global read by other scripts, so bundling waits until those scripts are folded in or read it explicitly.
+
+## Speed-ups from P2 onward (owner approved, 26 Dec 2026)
+1. **Second test server (gate2):** `https://gate.test:8445`, database `tegh_gate2`, its own storage and mail sink (`tools/gate2-*.sh`).
+2. **Crawl four at a time** (`tools/crawl-par.sh`). It is used only after one run is shown to match a normal crawl on the same state.
+3. **Gate and crawl in parallel:** the gate on the first server, the crawl on gate2, on the exact same ZIP.
+4. **Milestone packages only:** P2 complete, P3 with P4, P5, P6. Every shipped package still gets the full gate and crawl. The steps between milestones get the fast checks: identical-build proof, menu and route comparison, Back/Forward/refresh, and the crawl.
+5. **P4 merged into P3**, and each phase starts as soon as the previous one passes.

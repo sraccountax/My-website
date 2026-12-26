@@ -2,7 +2,7 @@
 // one entry per screen and per control with a stable test ID, where it was seen, and the coverage matrix.
 // Usage: node merge.mjs <runDir> [round]
 import fs from 'fs';
-const RUN = process.argv[2] || '/srv/gate/inventory/run', ROUND = process.argv[3] || '', BASE = '/srv/gate/inventory';
+const RUN = process.argv[2] || '/srv/gate/inventory/run', ROUND = process.argv[3] || '', BASE = process.env.GATE_INV_BASE || '/srv/gate/inventory';
 const st = JSON.parse(fs.readFileSync(BASE + '/static.json', 'utf8'));
 const slug = s => String(s || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'x';
 // The required matrix: every dimension value is covered at least once against the owner baseline (pairwise with the baseline).
