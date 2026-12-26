@@ -1,0 +1,810 @@
+{
+ "menus": {
+  "Dashboard": {},
+  "Receivables": {
+   "Activity": [
+    {
+     "id": "receivables:create-customer",
+     "name": "Create Customer"
+    },
+    {
+     "id": "receivables:products-and-services",
+     "name": "Products and Services"
+    },
+    {
+     "id": "receivables:sales-orders",
+     "name": "Sales Orders"
+    },
+    {
+     "id": "receivables:customer-invoices",
+     "name": "Customer Invoices"
+    },
+    {
+     "id": "receivables:customer-payments",
+     "name": "Customer Payments"
+    },
+    {
+     "id": "receivables:collection-drafts",
+     "name": "Collection Drafts"
+    }
+   ],
+   "Reports": [
+    {
+     "id": "receivables:customers",
+     "name": "Customers"
+    },
+    {
+     "id": "receivables:customer-invoice-note-register",
+     "name": "Customer Invoice & Note Register"
+    },
+    {
+     "id": "receivables:customer-ledgers",
+     "name": "Customer Ledgers"
+    },
+    {
+     "id": "receivables:receivable-ageing",
+     "name": "Receivable Ageing"
+    },
+    {
+     "id": "receivables:period-trial-balance",
+     "name": "Period Trial Balance"
+    }
+   ]
+  },
+  "Payables": {
+   "Activity": [
+    {
+     "id": "payables:create-vendor",
+     "name": "Create Vendor"
+    },
+    {
+     "id": "payables:products-and-services",
+     "name": "Products and Services"
+    },
+    {
+     "id": "payables:purchase-orders",
+     "name": "Purchase Orders"
+    },
+    {
+     "id": "payables:vendor-invoices",
+     "name": "Vendor Invoices"
+    },
+    {
+     "id": "payables:invoice-intelligence",
+     "name": "Invoice Intelligence"
+    },
+    {
+     "id": "payables:vendor-payments",
+     "name": "Vendor Payments"
+    },
+    {
+     "id": "payables:tds-and-tcs",
+     "name": "TDS and TCS"
+    },
+    {
+     "id": "payables:document-intake",
+     "name": "Document Intake"
+    }
+   ],
+   "Reports": [
+    {
+     "id": "payables:vendors",
+     "name": "Vendors"
+    },
+    {
+     "id": "payables:vendor-invoice-note-register",
+     "name": "Vendor Invoice & Note Register"
+    },
+    {
+     "id": "payables:vendor-ledgers",
+     "name": "Vendor Ledgers"
+    },
+    {
+     "id": "payables:payable-ageing",
+     "name": "Payable Ageing"
+    },
+    {
+     "id": "payables:period-trial-balance",
+     "name": "Period Trial Balance"
+    }
+   ]
+  },
+  "Payroll": {
+   "Activity": [
+    {
+     "id": "payroll:payroll-set-up",
+     "name": "Payroll Set-up"
+    },
+    {
+     "id": "payroll:salary-structures",
+     "name": "Salary Structures"
+    },
+    {
+     "id": "payroll:pay-runs",
+     "name": "Pay Runs"
+    }
+   ],
+   "Reports": [
+    {
+     "id": "payroll:payroll-registers",
+     "name": "Payroll Registers"
+    }
+   ]
+  },
+  "Banking": {
+   "Activity": [
+    {
+     "id": "banking:upload-statement",
+     "name": "Upload Statement"
+    },
+    {
+     "id": "banking:match-and-post-transactions",
+     "name": "Match And Post Transactions"
+    },
+    {
+     "id": "banking:reconcile-bank-account",
+     "name": "Reconcile Bank Account"
+    },
+    {
+     "id": "banking:manage-bank-accounts",
+     "name": "Manage Bank Accounts"
+    }
+   ],
+   "Reports": [
+    {
+     "id": "banking:bank-transaction-report",
+     "name": "Bank Transaction Report"
+    },
+    {
+     "id": "banking:bank-general-ledger-report",
+     "name": "Bank General Ledger Report"
+    },
+    {
+     "id": "banking:bank-reconciliation-report",
+     "name": "Bank Reconciliation Report"
+    }
+   ]
+  },
+  "General ledger": {
+   "Activity": [
+    {
+     "id": "general-ledger:journal-entry",
+     "name": "Journal Entry"
+    }
+   ],
+   "Reports": [
+    {
+     "id": "general-ledger:day-book",
+     "name": "Day Book"
+    },
+    {
+     "id": "general-ledger:general-ledger-account-report",
+     "name": "General Ledger Account Report"
+    },
+    {
+     "id": "general-ledger:period-trial-balance",
+     "name": "Period Trial Balance"
+    }
+   ]
+  },
+  "Inventory": {
+   "Activity": [
+    {
+     "id": "inventory:stocked-items",
+     "name": "Stocked Items"
+    },
+    {
+     "id": "inventory:stock-counts",
+     "name": "Stock Counts"
+    },
+    {
+     "id": "inventory:stock-transfers",
+     "name": "Stock Transfers"
+    },
+    {
+     "id": "inventory:stock-adjustments",
+     "name": "Stock Adjustments"
+    },
+    {
+     "id": "inventory:inventory-write-downs",
+     "name": "Inventory Write-downs"
+    },
+    {
+     "id": "inventory:purchase-orders",
+     "name": "Purchase Orders"
+    },
+    {
+     "id": "inventory:sales-orders",
+     "name": "Sales Orders"
+    },
+    {
+     "id": "inventory:inventory-settings",
+     "name": "Inventory Settings"
+    }
+   ],
+   "Reports": [
+    {
+     "id": "inventory:inventory-valuation",
+     "name": "Inventory Valuation"
+    },
+    {
+     "id": "inventory:stock-movement-history",
+     "name": "Stock Movement History"
+    },
+    {
+     "id": "inventory:cost-of-goods-sold-and-gross-margin",
+     "name": "Cost of Goods Sold and Gross Margin"
+    },
+    {
+     "id": "inventory:stock-movements-log",
+     "name": "Stock Movements Log"
+    },
+    {
+     "id": "inventory:product-activity",
+     "name": "Product Activity"
+    }
+   ]
+  },
+  "Advanced accounting": {
+   "Activity": [
+    {
+     "id": "advanced-accounting:budgets",
+     "name": "Budgets"
+    },
+    {
+     "id": "advanced-accounting:fixed-assets",
+     "name": "Fixed Assets"
+    },
+    {
+     "id": "advanced-accounting:recurring-transactions",
+     "name": "Recurring Transactions"
+    }
+   ],
+   "Reports": [
+    {
+     "id": "advanced-accounting:analytics",
+     "name": "Analytics"
+    },
+    {
+     "id": "advanced-accounting:collections",
+     "name": "Collections"
+    }
+   ]
+  },
+  "Reports": {},
+  "My account": {}
+ },
+ "routes": {
+  "customers": {
+   "page": "customers",
+   "h1": "Customers",
+   "dialog": "dialog"
+  },
+  "customer-invoice": {
+   "page": "customer-document",
+   "h1": "New Customer Document",
+   "dialog": "dialog"
+  },
+  "invoices": {
+   "page": "invoices",
+   "h1": "Customer Invoice & Note Register",
+   "dialog": "dialog"
+  },
+  "customer-notes": {
+   "page": "customer-notes",
+   "h1": "Customer Credit & Debit Notes",
+   "dialog": "dialog"
+  },
+  "customer-payments": {
+   "page": "customer-payments",
+   "h1": "New Customer Receipt",
+   "dialog": "dialog"
+  },
+  "products": {
+   "page": "products",
+   "h1": "Products & services",
+   "dialog": "dialog"
+  },
+  "ledger-customer": {
+   "page": "ledger-customer",
+   "h1": "Customer Ledgers",
+   "dialog": "dialog"
+  },
+  "aging-receivable": {
+   "page": "aging-receivable",
+   "h1": "Receivable Ageing",
+   "dialog": "dialog"
+  },
+  "vendors": {
+   "page": "vendors",
+   "h1": "Vendors",
+   "dialog": "dialog"
+  },
+  "bills": {
+   "page": "bills",
+   "h1": "Vendor Invoice & Note Register",
+   "dialog": "dialog"
+  },
+  "vendor-notes": {
+   "page": "vendor-notes",
+   "h1": "Supplier Credit & Debit Notes",
+   "dialog": "dialog"
+  },
+  "vendor-payments": {
+   "page": "vendor-payments",
+   "h1": "New Vendor Payment",
+   "dialog": "dialog"
+  },
+  "ledger-vendor": {
+   "page": "ledger-vendor",
+   "h1": "Vendor Ledgers",
+   "dialog": "dialog"
+  },
+  "aging-payable": {
+   "page": "aging-payable",
+   "h1": "Payable Ageing",
+   "dialog": "dialog"
+  },
+  "expense-register": {
+   "page": "expense-vouchers",
+   "h1": "New Expense Voucher",
+   "dialog": "dialog"
+  },
+  "expense-vouchers": {
+   "page": "expense-vouchers",
+   "h1": "New Expense Voucher",
+   "dialog": "dialog"
+  },
+  "report-invoice-register": {
+   "page": "invoices",
+   "h1": "Customer Invoice & Note Register",
+   "dialog": "dialog"
+  },
+  "report-document-register": {
+   "page": "report-document-register",
+   "h1": "Sales & Purchase Document Register",
+   "dialog": "dialog"
+  },
+  "report-bill-register": {
+   "page": "bills",
+   "h1": "Vendor Invoice & Note Register",
+   "dialog": "dialog"
+  },
+  "bank-review": {
+   "page": "bank-reconciliation",
+   "h1": "Match and Post Transactions",
+   "dialog": "dialog"
+  },
+  "bank-transactions": {
+   "page": "bank-transactions",
+   "h1": "Bank Transactions",
+   "dialog": "dialog"
+  },
+  "financial-accounts": {
+   "page": "financial-accounts",
+   "h1": "Manage Bank Accounts",
+   "dialog": "dialog"
+  },
+  "bank-reconciliation": {
+   "page": "bank-reconciliation",
+   "h1": "Match and Post Transactions",
+   "dialog": "dialog"
+  },
+  "bank-reconciliation-complete": {
+   "page": "bank-reconciliation-complete",
+   "h1": "Reconcile Bank Account",
+   "dialog": "dialog"
+  },
+  "bank-imports": {
+   "page": "bank-imports",
+   "h1": "Upload StatementBeta",
+   "dialog": "dialog"
+  },
+  "bank-transfers": {
+   "page": "bank-transfers",
+   "h1": "Transfers",
+   "dialog": "dialog"
+  },
+  "gl-journal-entry": {
+   "page": "gl-journal-entry",
+   "h1": "Journal Entry",
+   "dialog": "dialog"
+  },
+  "opening-balances": {
+   "page": "opening-balances",
+   "h1": "Opening Trial Balance",
+   "dialog": "dialog"
+  },
+  "data-import": {
+   "page": "data-import",
+   "h1": "Data Import",
+   "dialog": "dialog"
+  },
+  "day-book": {
+   "page": "day-book",
+   "h1": "Day Book",
+   "dialog": "dialog"
+  },
+  "trial-balance-general-ledger": {
+   "page": "trial-balance-general-ledger",
+   "h1": "Trial Balance",
+   "dialog": "dialog"
+  },
+  "trial-balance-receivables": {
+   "page": "trial-balance-receivables",
+   "h1": "Customer Trial Balance",
+   "dialog": "dialog"
+  },
+  "trial-balance-payables": {
+   "page": "trial-balance-payables",
+   "h1": "Vendor Trial Balance",
+   "dialog": "dialog"
+  },
+  "payroll-quick-calculator": {
+   "page": "world-payroll",
+   "h1": "Pay Runs",
+   "dialog": "dialog"
+  },
+  "payroll-employees": {
+   "page": "world-payroll",
+   "h1": "Payroll Set-up",
+   "dialog": "dialog"
+  },
+  "payroll-runs": {
+   "page": "world-payroll",
+   "h1": "Pay Runs",
+   "dialog": "dialog"
+  },
+  "payroll-run-edit": {
+   "page": "world-payroll",
+   "h1": "Pay Runs",
+   "dialog": "dialog"
+  },
+  "payroll-history": {
+   "page": "payroll-history",
+   "h1": "Payroll History & Deletion",
+   "dialog": "dialog"
+  },
+  "payroll-verification": {
+   "page": "payroll-verification",
+   "h1": "Payroll Verification",
+   "dialog": "dialog"
+  },
+  "payroll-remittance": {
+   "page": "payroll-remittance",
+   "h1": "Payroll Remittance Records",
+   "dialog": "dialog"
+  },
+  "bookkeeping-workspace": {
+   "page": "bookkeeping-workspace",
+   "h1": "Bookkeeping Workflow",
+   "dialog": "dialog"
+  },
+  "guided-bookkeeping": {
+   "page": "guided-bookkeeping",
+   "h1": "Guided Home",
+   "dialog": "dialog"
+  },
+  "guided-review": {
+   "page": "bank-reconciliation",
+   "h1": "Match and Post Transactions",
+   "dialog": "dialog"
+  },
+  "guided-month-end": {
+   "page": "guided-month-end",
+   "h1": "Finish October 2026 Bookkeeping",
+   "dialog": "dialog"
+  },
+  "guided-statements": {
+   "page": "guided-statements",
+   "h1": "Bank Statements",
+   "dialog": "dialog"
+  },
+  "guided-financial-statements": {
+   "page": "guided-financial-statements",
+   "h1": "Your Financial Statements",
+   "dialog": "dialog"
+  },
+  "agent-center": {
+   "page": "agent-center",
+   "h1": "Tegh Assist",
+   "dialog": "dialog"
+  },
+  "payroll-tax-center": {
+   "page": "payroll-tax-center",
+   "h1": "Payroll & Tax Center",
+   "dialog": "dialog"
+  },
+  "document-intake": {
+   "page": "document-intake",
+   "h1": "Document IntakeBeta",
+   "dialog": "dialog"
+  },
+  "collection-drafts": {
+   "page": "collection-drafts",
+   "h1": "Collection Drafts",
+   "dialog": "dialog"
+  },
+  "month-end-close": {
+   "page": "month-end-close",
+   "h1": "Month-End Review & Lock",
+   "dialog": "dialog"
+  },
+  "native-agent-settings": {
+   "page": "native-agent-settings",
+   "h1": "Tegh Agent Settings",
+   "dialog": "dialog"
+  },
+  "reports-centre": {
+   "page": "reports-centre",
+   "h1": "Professional Reports",
+   "dialog": "dialog"
+  },
+  "financial-analyst": {
+   "page": "financial-analyst",
+   "h1": "Financial Analyst",
+   "dialog": "dialog"
+  },
+  "financial-trial-balance": {
+   "page": "trial-balance-general-ledger",
+   "h1": "Trial Balance",
+   "dialog": "dialog"
+  },
+  "cash-flow": {
+   "page": "cash-flow",
+   "h1": "Cash Flow Statement",
+   "dialog": "dialog"
+  },
+  "cash-forecast": {
+   "page": "cash-forecast",
+   "h1": "Cash Forecast",
+   "dialog": "dialog"
+  },
+  "report-gl-account-ledger": {
+   "page": "report-gl-account-ledger",
+   "h1": "General Ledger Account Report",
+   "dialog": "dialog"
+  },
+  "report-inventory": {
+   "page": "report-inventory",
+   "h1": "Product Activity",
+   "dialog": "dialog"
+  },
+  "account-access": {
+   "page": "account-access",
+   "h1": "Account & Access",
+   "dialog": "dialog"
+  },
+  "bookkeeping-mode-settings": {
+   "page": "bookkeeping-mode-settings",
+   "h1": "Bookkeeping Mode",
+   "dialog": "dialog"
+  },
+  "requested-downloads": {
+   "page": "requested-downloads",
+   "h1": "Requested Downloads",
+   "dialog": "dialog"
+  },
+  "workspace-preferences": {
+   "page": "workspace-preferences",
+   "h1": "Dashboard & Reconciliation",
+   "dialog": "dialog"
+  },
+  "tegh-preferences": {
+   "page": "tegh-preferences",
+   "h1": "Appearance",
+   "dialog": "dialog"
+  },
+  "tegh-connections": {
+   "page": "tegh-connections",
+   "h1": "Tegh Native Intelligence",
+   "dialog": "dialog"
+  },
+  "tegh-ai-licences": {
+   "page": "tegh-ai-licences",
+   "h1": "Open Source / AI Licences",
+   "dialog": "dialog"
+  },
+  "tegh-learned-rules": {
+   "page": "tegh-learned-rules",
+   "h1": "Tegh AI Learned Rules",
+   "dialog": "dialog"
+  },
+  "tegh-improvement-lab": {
+   "page": "tegh-improvement-lab",
+   "h1": "Improve Tegh Assist",
+   "dialog": "dialog"
+  },
+  "sales-purchase-defaults": {
+   "page": "sales-purchase-defaults",
+   "h1": "Sales & Purchase Defaults",
+   "dialog": "dialog"
+  },
+  "company-setup": {
+   "page": "company-setup",
+   "h1": "Company Setup",
+   "dialog": "dialog"
+  },
+  "insights": {
+   "page": "insights",
+   "h1": "Tegh Intelligence",
+   "dialog": "dialog"
+  },
+  "company-details": {
+   "page": "company-details",
+   "h1": "Company Details",
+   "dialog": "dialog"
+  },
+  "india-masters": {
+   "page": "company-details",
+   "h1": "Company Details",
+   "dialog": "dialog"
+  },
+  "gst-summary": {
+   "page": "company-details",
+   "h1": "Company Details",
+   "dialog": "dialog"
+  },
+  "gst-returns": {
+   "page": "company-details",
+   "h1": "Company Details",
+   "dialog": "dialog"
+  },
+  "india-payroll": {
+   "page": "company-details",
+   "h1": "Company Details",
+   "dialog": "dialog"
+  },
+  "india-tds": {
+   "page": "company-details",
+   "h1": "Company Details",
+   "dialog": "dialog"
+  },
+  "india-home": {
+   "page": "company-details",
+   "h1": "Company Details",
+   "dialog": "dialog"
+  },
+  "india-help": {
+   "page": "company-details",
+   "h1": "Company Details",
+   "dialog": "dialog"
+  },
+  "sales-tax-rates": {
+   "page": "sales-tax-rates",
+   "h1": "Sales Tax Rates",
+   "dialog": "dialog"
+  },
+  "tax-codes": {
+   "page": "tax-codes",
+   "h1": "Tax Codes",
+   "dialog": "dialog"
+  },
+  "invoice-templates": {
+   "page": "invoice-templates",
+   "h1": "Invoice Templates",
+   "dialog": "dialog"
+  },
+  "company-create": {
+   "page": "company-create",
+   "h1": "Add Company or Client File",
+   "dialog": "dialog"
+  },
+  "company-delete": {
+   "page": "account-access",
+   "h1": "Account & Access",
+   "dialog": "dialog"
+  },
+  "backup": {
+   "page": "backup",
+   "h1": "Backup & Restore",
+   "dialog": "dialog"
+  },
+  "users": {
+   "page": "account-access",
+   "h1": "Account & Access",
+   "dialog": "dialog"
+  },
+  "rates": {
+   "page": "rates",
+   "h1": "Payroll Updates",
+   "dialog": "dialog"
+  },
+  "currencies": {
+   "page": "currencies",
+   "h1": "Currency Exchange Rates",
+   "dialog": "dialog"
+  },
+  "period-locking": {
+   "page": "period-locking",
+   "h1": "Period Locking",
+   "dialog": "dialog"
+  },
+  "support": {
+   "page": "support",
+   "h1": "Support Centre",
+   "dialog": "dialog"
+  },
+  "faq": {
+   "page": "faq",
+   "h1": "Help Centre",
+   "dialog": "dialog"
+  },
+  "tutorial-hub": {
+   "page": "tutorial-hub",
+   "h1": "Bookkeeping Guide",
+   "dialog": "dialog"
+  },
+  "audit-history": {
+   "page": "audit-history",
+   "h1": "Audit History",
+   "dialog": "dialog"
+  },
+  "advanced-budgets": {
+   "page": "advanced-budgets",
+   "h1": "Budgets",
+   "dialog": "dialog"
+  },
+  "advanced-assets": {
+   "page": "advanced-assets",
+   "h1": "Fixed Assets",
+   "dialog": "dialog"
+  },
+  "advanced-analytics": {
+   "page": "advanced-analytics",
+   "h1": "Analytics",
+   "dialog": "dialog"
+  },
+  "advanced-collections": {
+   "page": "advanced-collections",
+   "h1": "Collections",
+   "dialog": "dialog"
+  },
+  "recurring-transactions": {
+   "page": "recurring-transactions",
+   "h1": "Recurring Transactions",
+   "dialog": "dialog"
+  },
+  "release-administration": {
+   "page": "release-administration",
+   "h1": "Invitations & Access",
+   "dialog": "dialog"
+  },
+  "site-release-settings": {
+   "page": "site-release-settings",
+   "h1": "Site & Release Settings",
+   "dialog": "dialog"
+  },
+  "client-dashboard-demo": {
+   "page": "client-dashboard-demo",
+   "h1": "Client Dashboard Demo",
+   "dialog": "dialog"
+  },
+  "platform-administration": {
+   "page": "platform-administration",
+   "h1": "Platform Owner Home",
+   "dialog": "dialog"
+  },
+  "qa-guardian": {
+   "page": "qa-guardian",
+   "h1": "QA Centre",
+   "dialog": "dialog"
+  },
+  "system-incidents": {
+   "page": "system-incidents",
+   "h1": "System Incident Audit",
+   "dialog": "dialog"
+  },
+  "modules-access": {
+   "page": "modules-access",
+   "h1": "Included Native Features",
+   "dialog": "dialog"
+  },
+  "platform-feature-control": {
+   "page": "platform-feature-control",
+   "h1": "Requests & Access",
+   "dialog": "dialog"
+  }
+ },
+ "errors": []
+}

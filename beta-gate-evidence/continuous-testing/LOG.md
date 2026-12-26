@@ -835,3 +835,12 @@ Open: V-35 and V-36 (slow screens: Audit History 8–9.5 s, Collections 8.6–11
 - **Sign-in baseline:** 1.5–2.1 s to the dashboard on a normal device, 3.5–4.3 s on a 4× slowed one. 945 KB of scripts for every company type.
 - **No app change**, so no package. Details are in `plans/R227-ARCHITECTURE-SPLIT-PLAN.md`.
 - **Test-server state:** the India edition is switched on for the owner (release `indiaEdition: owner`), as in round 21.
+
+## P1: registries (R227), 26 Dec 2026
+- **Menus and routes are registered per area.**
+  - `teghMenuRegistry`: 10 modules in the original order.
+  - `teghRouteRegistry`: 106 of 106 routes, with the same handlers.
+  - The source tree has 374 files in 17 areas.
+- **Browser comparison, R226 against P1, same company:** menus identical, 106 of 106 routes reach the same page, title or dialog, no browser errors (`p1/`).
+- **Package:** ZIP `Tegh-5_9_9-Build-5990-Schema-46-R227-Architecture-P1.zip`, sha256 1b597eca…. The full gate started at 17:50 IST; the inventory crawl follows.
+- **Change from the plan:** Vite moves to P2. `TeghPortal` is a top-level global read by other scripts, and a bundle would hide it.

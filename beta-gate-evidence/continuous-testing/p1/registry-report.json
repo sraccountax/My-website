@@ -1,0 +1,83 @@
+{
+ "menuModules": [
+  {
+   "module": "Dashboard",
+   "area": "dashboard",
+   "items": 0,
+   "pushed": 0
+  },
+  {
+   "module": "Receivables",
+   "area": "sales",
+   "items": 13,
+   "pushed": 0
+  },
+  {
+   "module": "Payables",
+   "area": "purchases",
+   "items": 15,
+   "pushed": 0
+  },
+  {
+   "module": "Payroll",
+   "area": "payroll-world",
+   "items": 11,
+   "pushed": 0
+  },
+  {
+   "module": "Banking",
+   "area": "banking",
+   "items": 7,
+   "pushed": 0
+  },
+  {
+   "module": "General ledger",
+   "area": "ledger",
+   "items": 4,
+   "pushed": 0
+  },
+  {
+   "module": "Inventory",
+   "area": "inventory",
+   "items": 13,
+   "pushed": 0
+  },
+  {
+   "module": "Advanced accounting",
+   "area": "advanced",
+   "items": 5,
+   "pushed": 0
+  },
+  {
+   "module": "Reports",
+   "area": "reports",
+   "items": 19,
+   "pushed": 1
+  },
+  {
+   "module": "My account",
+   "area": "settings",
+   "items": 49,
+   "pushed": 8
+  }
+ ],
+ "routes": {
+  "sales": 7,
+  "core": 32,
+  "inventory": 2,
+  "reports": 16,
+  "purchases": 5,
+  "banking": 7,
+  "payroll-world": 4,
+  "payroll-canada": 4,
+  "guided": 7,
+  "ai": 1,
+  "settings": 13,
+  "dashboard": 2,
+  "india": 5,
+  "tax": 1
+ },
+ "routeTotal": 106,
+ "routeKept": 106,
+ "duplicateKeysDropped": []
+}
