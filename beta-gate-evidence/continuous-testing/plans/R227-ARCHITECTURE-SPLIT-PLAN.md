@@ -2,7 +2,7 @@
 
 Owner request (26 Dec 2026): plan the splits so Tegh is built like a premium SaaS product and is easier to maintain. A change asked for in one area should be made in that area's own files, without searching one large file.
 
-Status: **plan only.** Work starts after R226 ships. Each phase is its own release and passes the full gate before it ships.
+Status: **approved by the owner (26 Dec 2026): all three recommendations accepted.** P0 starts in the round after R226 ships. Each phase is its own release and passes the full gate before it ships.
 
 ## 1. Where Tegh is today (measured on the R226 work copy)
 
@@ -67,3 +67,8 @@ Order: P0 → P1 → P2 (India edition) → P2 (Canada, worldwide) → P3 → P4
 1. **Framework.** Recommended: no full React or Vue rewrite now. Use plain ES modules with a build step and one component layer. A framework rewrite of 2.2 MB of working screens would carry a high regression risk. New, self-contained screens could later use a framework if wanted.
 2. **First country pack.** Recommended: the India edition (P2), because it is the most self-contained and has had the most country bugs.
 3. **Start.** Recommended: after R226 ships and V-57 is fixed, P0 in the next round.
+
+**Owner decision, 26 Dec 2026:** go with the recommendations:
+- no framework rewrite;
+- the India edition is the first country pack;
+- P0 starts after R226.
