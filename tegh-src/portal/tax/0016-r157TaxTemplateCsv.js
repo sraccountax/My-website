@@ -1,0 +1,1 @@
+  function r157TaxTemplateCsv(){return 'Code,Name,Region,Tax name,Rate %,Sales GL code,Purchase GL code,Recoverable\nON-HST,Ontario HST 13%,ON,HST,13,2100,1100,Yes\nBC-GST-PST,BC GST 5% + PST 7%,BC,GST,5,2100,1100,Yes\nBC-GST-PST,BC GST 5% + PST 7%,BC,PST,7,2110,,No\n'}

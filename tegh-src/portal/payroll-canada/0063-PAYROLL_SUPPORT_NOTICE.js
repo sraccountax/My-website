@@ -1,0 +1,23 @@
+  // R130: Payroll Support is a calculation and records aid, not a filing or payment service.
+  const PAYROLL_SUPPORT_NOTICE='Tegh Payroll Support is for Canadian payroll outside Quebec. It follows the CRA payroll deduction tables (T4127) and does not handle Quebec payroll (Revenu Québec, QPP, QPIP). It is intended to assist with payroll calculations and accounting records. Do not enter or store Social Insurance Numbers (SINs) in Tegh. Payroll calculations and statutory deductions should be independently reviewed before payroll is finalized.';
+  const PAYROLL_REVIEW_CONFIRMATION='I have reviewed and verified the payroll calculations and statutory deductions.';
+  function payrollSupportNoticeMarkup(){return `<aside class="payroll-support-notice" data-payroll-support-notice role="note" aria-label="Payroll Support Tool"><b>Payroll Support Tool</b><span>${esc(PAYROLL_SUPPORT_NOTICE)}</span><small data-payroll-rate-tables hidden></small></aside>`}
+  // R142: show which CRA T4127 rate tables are loaded (each pay run uses the one in effect on its pay date).
+  let payrollRateTables=null;
+  function fillPayrollRateTables(scope){const slot=$('[data-payroll-rate-tables]',scope);if(!slot)return;const key=companyId();if(!payrollRateTables||payrollRateTables.key!==key)payrollRateTables={key,promise:api('payroll').then(r=>r?.payroll?.rateTables||[]).catch(()=>[])};payrollRateTables.promise.then(list=>{if(!list.length||!slot.isConnected)return;slot.textContent='Rate tables loaded: '+list.map(t=>`${t.label} (from ${t.effectiveFrom})`).join('; ')+'. Each pay run uses the table in effect on its pay date.';slot.hidden=false})}
+  function payrollFinalizeDialog(run,modeCopy){
+    teghActionDialog?.cancel?.();
+    return new Promise(resolve=>{
+      const id=`tegh-payfinal-${crypto.randomUUID()}`,scrim=document.createElement('div'),prior=document.activeElement,count=(run?.items||[]).length;
+      scrim.className='srp-modal-scrim tegh-action-dialog-scrim';
+      scrim.innerHTML=`<section class="srp-modal tegh-action-dialog r130-finalize-dialog" role="dialog" aria-modal="true" aria-labelledby="${id}-title"><header><div><small>Review action</small><h2 id="${id}-title">${esc(modeCopy.action)}</h2></div><button type="button" data-tegh-dialog-cancel aria-label="Close">×</button></header><form novalidate><p>This applies to ${count===1?'the 1 employee':`all ${count} employees`} in the pay run dated ${esc(run?.payDate||'')}. Calculated using configured payroll rules. Review before finalizing.</p><label>Verification reference<input name="reference" maxlength="200" autocomplete="off" required placeholder="Example: PDOC checked 2026-07-21 · SR"></label><label class="srp-check r130-review-check"><input type="checkbox" name="reviewed" required> <span>${esc(PAYROLL_REVIEW_CONFIRMATION)}</span></label><p class="r130-finalize-error" role="alert" hidden></p><div class="srp-actions"><button type="button" class="srp-btn secondary" data-tegh-dialog-cancel>Cancel</button><button type="submit" class="srp-btn" disabled>${esc(modeCopy.action)}</button></div></form></section>`;
+      document.body.append(scrim);document.body.classList.add('srp-modal-open');
+      const form=$('form',scrim),reference=form.reference,reviewed=form.reviewed,submit=$('button[type="submit"]',scrim),error=$('.r130-finalize-error',scrim);let settled=false;
+      const sync=()=>{submit.disabled=!(reviewed.checked&&reference.value.trim())};reviewed.addEventListener('change',sync);reference.addEventListener('input',sync);
+      const finish=value=>{if(settled)return;settled=true;scrim.remove();document.body.classList.remove('srp-modal-open');window.removeEventListener('keydown',onKey,true);teghActionDialog=null;try{prior?.focus?.()}catch{}resolve(value)};
+      const onKey=event=>{if(event.key==='Escape'){event.preventDefault();event.stopImmediatePropagation();finish(null)}};teghActionDialog={cancel:()=>finish(null)};window.addEventListener('keydown',onKey,true);
+      $$('[data-tegh-dialog-cancel]',scrim).forEach(button=>button.onclick=()=>finish(null));scrim.onclick=event=>{if(event.target===scrim)finish(null)};
+      form.onsubmit=event=>{event.preventDefault();if(!reference.value.trim()){error.hidden=false;error.textContent='Enter the verification reference.';reference.focus();return}if(!reviewed.checked){error.hidden=false;error.textContent='Confirm that you have reviewed and verified the payroll calculations and statutory deductions.';reviewed.focus();return}finish({reference:reference.value.trim(),reviewConfirmed:true})};
+      requestAnimationFrame(()=>reference.focus());
+    });
+  }

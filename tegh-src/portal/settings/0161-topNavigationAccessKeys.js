@@ -1,0 +1,1 @@
+  const topNavigationAccessKeys=new Map([['Dashboard','1'],['Banking','2'],['Receivables','3'],['Payables','4'],['General ledger','5'],['Payroll','6'],['Reports','7'],['Advanced accounting','8'],['My account','9']]);

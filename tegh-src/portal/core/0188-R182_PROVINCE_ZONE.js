@@ -1,0 +1,4 @@
+  // R182: new company page. The original fields (names, data hooks, validation, tax and location logic) are generated as
+  // before and then arranged in sections with a live summary; nothing about what is submitted changes.
+  const R182_PROVINCE_ZONE={NL:'America/St_Johns',NS:'America/Halifax',PE:'America/Halifax',NB:'America/Moncton',QC:'America/Toronto',ON:'America/Toronto',MB:'America/Winnipeg',SK:'America/Regina',AB:'America/Edmonton',BC:'America/Vancouver',YT:'America/Whitehorse',NT:'America/Yellowknife',NU:'America/Iqaluit'};
+  const R182_COUNTRY_ZONE={GB:'Europe/London',IE:'Europe/London',FR:'Europe/Paris',DE:'Europe/Paris',ES:'Europe/Paris',IT:'Europe/Paris',NL:'Europe/Paris',BE:'Europe/Paris',CH:'Europe/Paris',AT:'Europe/Paris',IN:'Asia/Kolkata',AE:'Asia/Dubai',SG:'Asia/Singapore'};

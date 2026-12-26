@@ -827,3 +827,11 @@ Open: V-35 and V-36 (slow screens: Audit History 8–9.5 s, Collections 8.6–11
   - the browser steps of R158/R159;
   - the full 720-combination matrix (16 configurations crawled).
 - **Next:** P0 Foundations of `plans/R227-ARCHITECTURE-SPLIT-PLAN.md` (owner approved).
+
+## P0 Foundations: done (26 Dec 2026, 17:30 IST)
+- **Source tree** `tegh-src/`: 350 files in 15 area folders. The build is byte-identical to the shipped R226 portal file.
+- **`CODEMAP.md`:** 106 screens, 111 routes and 127 menu items mapped to their files.
+- **Checks:** syntax ok, 0 unused declarations, 2,868 cross-area references (baseline).
+- **Sign-in baseline:** 1.5–2.1 s to the dashboard on a normal device, 3.5–4.3 s on a 4× slowed one. 945 KB of scripts for every company type.
+- **No app change**, so no package. Details are in `plans/R227-ARCHITECTURE-SPLIT-PLAN.md`.
+- **Test-server state:** the India edition is switched on for the owner (release `indiaEdition: owner`), as in round 21.

@@ -1,0 +1,1 @@
+  let historyRestoring=false,currentRoute='';

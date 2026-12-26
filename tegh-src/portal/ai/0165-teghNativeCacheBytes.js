@@ -1,0 +1,2 @@
+  async function teghNativeCacheBytes(){if(!('caches'in window))return 0;let total=0;for(const key of await caches.keys()){if(!key.startsWith('tegh-ai-'))continue;const cache=await caches.open(key);for(const req of await cache.keys()){const res=await cache.match(req);if(res)total+=(await res.clone().arrayBuffer()).byteLength}}return total}
+  async function teghNativeClearCache(){if(!('caches'in window))return;for(const key of await caches.keys())if(key.startsWith('tegh-ai-'))await caches.delete(key)}

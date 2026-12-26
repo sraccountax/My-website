@@ -72,3 +72,26 @@ Order: P0 → P1 → P2 (India edition) → P2 (Canada, worldwide) → P3 → P4
 - no framework rewrite;
 - the India edition is the first country pack;
 - P0 starts after R226.
+
+## P0 result (26 Dec 2026, 17:30 IST): done
+- **Source tree** (`tegh-src/`): the R226 portal file is split into 350 files in 15 area folders.
+  - core 643 KB, banking 274 KB, settings 268 KB, reports 202 KB, shell 177 KB, guided 127 KB, india 103 KB, sales 91 KB, payroll-canada 68 KB, purchases 57 KB, payroll-world 52 KB, dashboard 48 KB, ai 48 KB, tax 19 KB, inventory 15 KB.
+  - `portal/manifest.json` gives the order.
+- **Build:** `tools/build_portal.mjs --check` rebuilds the file **byte-identical** to the shipped R226 file (sha256 aeae364a…). The app is unchanged, so R226 gate 6 (790 pass, 0 fail) covers it. No new package.
+- **`CODEMAP.md`:** 106 screens (page ids), 111 routes and 127 menu items, each with the file that owns it.
+- **Checks** (`checks.json`):
+  - the built file's syntax: ok;
+  - 884 declarations, 0 never referenced (by name);
+  - 2,868 references between areas (baseline, not enforced yet).
+- **Sign-in baseline** (`p0/sign-in-baseline.json`). Median of 3 cold runs at 1440 px:
+
+| Company | Open → sign-in form | Sign-in → dashboard | Slowed 4× device |
+|---|---|---|---|
+| Canada (large) | 0.74 s | 2.06 s | 4.27 s |
+| India edition | 0.73 s | 1.54 s | 3.47 s |
+| United Kingdom | 0.73 s | 1.73 s | 3.56 s |
+
+  Every company type loads the same 23 script files (945 KB compressed) and 20 style files (382 KB). Browser script time after sign-in: 110–200 ms (440–640 ms on the slowed device).
+- **Other measures** (unchanged by P0): 90 country checks outside packs, 6,904 `!important`, 31 CSS files, core = the whole 2.2 MB file.
+- **Change from the plan:** the Vite build is moved to P1. In P0 the files are still one shared scope, so a bundler would change the output. P0 uses a plain ordered join that proves byte identity.
+- **Next: P1 (core and registry).** Modules register their menu items, routes and page openers in one registry. The files become ES modules with a Vite build. It ships with a full gate and an inventory crawl that must match R226's screens and controls.

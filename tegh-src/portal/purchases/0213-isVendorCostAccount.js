@@ -1,0 +1,2 @@
+  function isVendorCostAccount(account){return !!account&&['expense','asset'].includes(account.type)&&account.active!==false&&!account.isControl&&!account.systemControl&&String(account.code||'')!=='9999'}
+  function vendorAccountOptions(w,selected=''){return (w.accounts||[]).filter(isVendorCostAccount).map(a=>`<option value="${esc(a.id)}" ${a.id===selected?'selected':''}>${esc(a.code)} · ${esc(a.name)}</option>`).join('')}
