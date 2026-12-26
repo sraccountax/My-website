@@ -783,3 +783,19 @@ Open: V-35 and V-36 (slow screens: Audit History 8–9.5 s, Collections 8.6–11
 - **Fixes:** all 9 are fixed in R226 (browser assets only). Regressions MR-89 to MR-96 fail on R225 (0/8) and pass on R226 (8/8).
 - **Before packaging:** every round 21 suite is being re-run on R226 (`round21b-suites.sh`). An earlier R224-suite rerun was invalid, because I passed a wrong `GATE_L1` value. I stopped it, and it is not counted.
 - **Next:** build the R226 package on R224, then run the full gate on the exact ZIP.
+
+## Round 21: R226 gates (26 Dec 2026 IST)
+- **Gate 1** on ZIP e098743c (07:38–09:15 IST): 764 pass, 5 failures. Triaged in `r226/DEFECTS.md`:
+  - V-55 is an app fix, so the ZIP was rebuilt.
+  - G-07, G-08 and G-09 were test fixes.
+  - G-10, the P-01 report timing, was first put down to contention.
+- **Gate 2** on ZIP 3238223e (V-55 included, all files 0644; 09:47–11:24 IST): 765 pass, 1 failure.
+  - The failure is P-01 again. The GL Account Report took 34.2 s and the Bank General Ledger 32.2 s, right after the volume seed.
+  - That makes 3 gates in a row (R224 45.7 s; R226 gate 1 6.6 s; gate 2 34.2 s), so it is no longer accepted as contention. It is now **V-57, under investigation**.
+  - Ruled out so far:
+    - concurrent seeding: check-vol starts after both seeds have finished;
+    - a cold buffer pool: 1.6 s after a MariaDB restart;
+    - stale row-count statistics: no change;
+    - the same parallel seed then the same reports: 2.7 s.
+  - Running now: the whole R161 suite, as the gate runs it, with a database activity sampler.
+- **Round 21 is not passed.** The R226 package is not shipped while V-57 is unexplained.
