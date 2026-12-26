@@ -1,6 +1,7 @@
 #!/bin/bash
 # R226 G-11: re-pin the test clock at the start of every gate, so a run never crosses Toronto midnight (the pin gives about 12 hours).
-[ -f /srv/gate/t/clock.env ] && PIN_ALLOW_BACK=1 bash /srv/gate/t/clock-pin.sh
+# R228 G-19: both test servers share PHP-FPM and MariaDB, so the clock. GATE_NO_PIN=1 (set by round-both.sh, which pins once while both are idle) skips the re-pin.
+if [ -z "$GATE_NO_PIN" ]; then [ -f /srv/gate/t/clock.env ] && PIN_ALLOW_BACK=1 bash /srv/gate/t/clock-pin.sh; else echo "clock: not re-pinned (GATE_NO_PIN)"; fi
 [ -f /srv/gate/t/clock.env ] && . /srv/gate/t/clock.env
 # Full gate on an exact ZIP: reset, paths, API suite + click-through suite, aggregate.
 ZIP="$1"; TAG="$2"
