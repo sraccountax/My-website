@@ -33,3 +33,16 @@ Every fix has a regression in `tools/monkey/regress-r226.mjs`. Each check was ru
 | Empty (no data yet): Match and Post, Tax Code Report, Agent Center (17) | No unmatched lines or tax codes on those companies. |
 | Mode not applied, UK company asked for Guided (1) | Intended: Guided mode is for Canadian companies only (G-21). |
 | "Not available: India masters…" toast on Add Company | The crawler opened the India Masters route on a Canadian company. The toast is the correct refusal. |
+
+## Gate 1 on the first R226 ZIP (sha256 e098743c…, 26 Dec 07:38–09:15 IST)
+Result: 764 pass, 5 failures. Each failure was triaged and none was waived.
+
+| ID | Test | What happened | Root cause | Action | After | Status |
+|---|---|---|---|---|---|---|
+| V-55 | 74-r196 UI-02 / UI-03 (India Payroll Set-up) | The added employee did not appear; the page showed "The workspace changed while this request was loading". 1 failure in 5 runs alone, and in the gate | Typing in the employee form schedules a pay preview 350 ms later. It is a calculation, but it is sent as a POST, and every POST invalidates the screen's reads. When it fired after Save, the employee-list read was thrown away. Reproduced every time by delaying the list read 1.5 s | The preview is treated as a read (no invalidation), and Save cancels a pending preview. App change, so the ZIP was rebuilt (sha256 3238223e…) | Delayed 1.5 s and 3 s: 7/7. `74-r196.mjs` now takes `DELAY_RE` / `DELAY_MS` | FIXED |
+| G-07 | 36-monitor MO-01 | Two "No successful backup" emails where one was expected | Test host only: PHP-FPM runs on the pinned clock (2 Oct) and the CLI cron on the real clock (26 Dec). A request's opportunistic sweep and cron() ran in the same second, and each saw the other's lastSentAt as 85 days old. With one clock, as on a real host, the throttle (flock) allows one email | Test: the request sweeps are held off for the suite's length (stamp dated a day ahead, restored at the end) | 10/10 twice | FIXED (test) |
+| G-08 | 36-monitor MO-08, on a rerun only | "patterns found /sess\|csrf/i" | The pattern matched the setting name `app.session_hours` in a "Security settings changed" alert left by the earlier run. That is not a session token | Pattern narrowed to PHPSESSID / session id, token or key / csrf | 10/10 twice | FIXED (test) |
+| G-09 | 71-r193 UI-02 | The test expected "not available for India" and a note that does not mention Canada | Intended change: R225 G-21 (owner, 26 Dec). The toast and note now read "Guided mode is for Canadian companies. India companies use Full Accounting." | Expectation updated to the owner's wording; the mode, the disabled button and the Canadian switch are still checked | 7/7 | FIXED (test) |
+| G-10 | vol P-01 (report output) | gl-account-ledger took 6.6 s in the gate | Contention: as in R224 G-02, it ran while the volume seed was writing | None in app | Alone: 676 ms, 9/9 | EXPLAINED |
+
+Pre-existing, not a failure: `india_payroll_in5.php` line 281 logs "Undefined array key amountCents" warnings during India pay runs. The results are correct (UI-03 figures pass). This is recorded for a later clean-up and does not block the round.
