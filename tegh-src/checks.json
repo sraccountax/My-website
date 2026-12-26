@@ -1,9 +1,240 @@
 {
- "built": "chk.js",
+ "built": "tegh-portal-v5990.js",
  "syntax": "ok",
  "declarations": 884,
- "unusedCount": 0,
- "unused": [],
+ "unusedCount": 46,
+ "unused": [
+  {
+   "name": "clickByText",
+   "area": "core",
+   "file": "core/0052-confirmDiscard.js"
+  },
+  {
+   "name": "navigateCoreRoute",
+   "area": "shell",
+   "file": "shell/0058-coreRouteModule.js"
+  },
+  {
+   "name": "payrollSupportNoticeMarkup",
+   "area": "payroll-canada",
+   "file": "payroll-canada/0063-PAYROLL_SUPPORT_NOTICE.js"
+  },
+  {
+   "name": "fillPayrollRateTables",
+   "area": "payroll-canada",
+   "file": "payroll-canada/0063-PAYROLL_SUPPORT_NOTICE.js"
+  },
+  {
+   "name": "moduleCounts",
+   "area": "shell",
+   "file": "shell/0093-moduleItemDescriptions.js"
+  },
+  {
+   "name": "moduleChartData",
+   "area": "shell",
+   "file": "shell/0093-moduleItemDescriptions.js"
+  },
+  {
+   "name": "moduleChartMarkup",
+   "area": "shell",
+   "file": "shell/0093-moduleItemDescriptions.js"
+  },
+  {
+   "name": "moduleSectionGuidance",
+   "area": "shell",
+   "file": "shell/0100-moduleSectionGuidance.js"
+  },
+  {
+   "name": "dashboardCashFlow",
+   "area": "reports",
+   "file": "reports/0102-dashboardCashFlow.js"
+  },
+  {
+   "name": "guidedCompanyCard",
+   "area": "guided",
+   "file": "guided/0103-experienceModeUser.js"
+  },
+  {
+   "name": "guidedCategoryLegend",
+   "area": "guided",
+   "file": "guided/0103-experienceModeUser.js"
+  },
+  {
+   "name": "openNativeBankSuggestions",
+   "area": "banking",
+   "file": "banking/0107-openNativeBankSuggestions.js"
+  },
+  {
+   "name": "openGuidedQuestionModalLegacy",
+   "area": "guided",
+   "file": "guided/0108-openGuidedQuestionModalLegacy.js"
+  },
+  {
+   "name": "openGuidedCompanySetupModal",
+   "area": "guided",
+   "file": "guided/0108-openGuidedQuestionModalLegacy.js"
+  },
+  {
+   "name": "bookkeepingDashboardStripMarkup",
+   "area": "dashboard",
+   "file": "dashboard/0110-bookkeepingDashboardStripMarkup.js"
+  },
+  {
+   "name": "openFinancialReportLegacy",
+   "area": "reports",
+   "file": "reports/0132-dashboardForecastChartMarkup.js"
+  },
+  {
+   "name": "moduleDashboardSimple",
+   "area": "dashboard",
+   "file": "dashboard/0135-openAdvancedDashboard.js"
+  },
+  {
+   "name": "normalizeAccountType",
+   "area": "core",
+   "file": "core/0138-downloadExcel.js"
+  },
+  {
+   "name": "openImportVerificationDialogLegacy",
+   "area": "banking",
+   "file": "banking/0141-retainImportFile.js"
+  },
+  {
+   "name": "glEntryLabel",
+   "area": "core",
+   "file": "core/0142-downloadPdf.js"
+  },
+  {
+   "name": "readBankDirectoryState",
+   "area": "banking",
+   "file": "banking/0146-reconciliationDetailExportModel.js"
+  },
+  {
+   "name": "currentThemeChoice",
+   "area": "settings",
+   "file": "settings/0160-currentThemeChoice.js"
+  },
+  {
+   "name": "buildTopUtilityRail",
+   "area": "core",
+   "file": "core/0170-buildTopUtilityRail.js"
+  },
+  {
+   "name": "cachedSidebarPreference",
+   "area": "shell",
+   "file": "shell/0174-refreshNavigationHeader.js"
+  },
+  {
+   "name": "installFind",
+   "area": "core",
+   "file": "core/0216-installFind.js"
+  },
+  {
+   "name": "installFindInteractiveLegacy5530",
+   "area": "core",
+   "file": "core/0216-installFind.js"
+  },
+  {
+   "name": "bankTaxDecisionFields",
+   "area": "banking",
+   "file": "banking/0236-bankTaxOptionPairs.js"
+  },
+  {
+   "name": "openBankCategoryWorkbook",
+   "area": "banking",
+   "file": "banking/0254-teghBankMutation.js"
+  },
+  {
+   "name": "openBankCategoryWorkbookUpload",
+   "area": "banking",
+   "file": "banking/0254-teghBankMutation.js"
+  },
+  {
+   "name": "openLegacyBankReconciliation",
+   "area": "banking",
+   "file": "banking/0260-openLegacyBankReconciliation.js"
+  },
+  {
+   "name": "dayBookCsv",
+   "area": "reports",
+   "file": "reports/0278-dayBookCsv.js"
+  },
+  {
+   "name": "voidTargetForEntry",
+   "area": "core",
+   "file": "core/0279-VOID_SOURCE_TYPES.js"
+  },
+  {
+   "name": "r182EditBankDescription",
+   "area": "banking",
+   "file": "banking/0296-r182AddBankTransaction.js"
+  },
+  {
+   "name": "guidedChoices",
+   "area": "guided",
+   "file": "guided/0306-tutorialSteps.js"
+  },
+  {
+   "name": "openCashFlowLegacy",
+   "area": "reports",
+   "file": "reports/0308-openCashFlowLegacy.js"
+  },
+  {
+   "name": "legacyGlobalSearchItems",
+   "area": "shell",
+   "file": "shell/0311-legacyGlobalSearchItems.js"
+  },
+  {
+   "name": "setReactValue",
+   "area": "core",
+   "file": "core/0320-setReactValue.js"
+  },
+  {
+   "name": "setReactChecked",
+   "area": "core",
+   "file": "core/0320-setReactValue.js"
+  },
+  {
+   "name": "contextualAssistTypedContext",
+   "area": "ai",
+   "file": "ai/0335-nativeAgentClassLabel.js"
+  },
+  {
+   "name": "contextualAssistClass",
+   "area": "ai",
+   "file": "ai/0335-nativeAgentClassLabel.js"
+  },
+  {
+   "name": "entitlementState",
+   "area": "settings",
+   "file": "settings/0337-openNativeAgentSettings.js"
+  },
+  {
+   "name": "loadCompanyAccessPanels",
+   "area": "settings",
+   "file": "settings/0337-openNativeAgentSettings.js"
+  },
+  {
+   "name": "openFeatureRequestDialog",
+   "area": "settings",
+   "file": "settings/0337-openNativeAgentSettings.js"
+  },
+  {
+   "name": "openPlatformFeatureControlLegacy",
+   "area": "settings",
+   "file": "settings/0337-openNativeAgentSettings.js"
+  },
+  {
+   "name": "openPlatformFeatureControl5600",
+   "area": "settings",
+   "file": "settings/0337-openNativeAgentSettings.js"
+  },
+  {
+   "name": "assistNameFromQuestion",
+   "area": "ai",
+   "file": "ai/0350-assistNameFromQuestion.js"
+  }
+ ],
  "crossAreaReferences": {
   "settings -> core": 225,
   "reports -> core": 209,
