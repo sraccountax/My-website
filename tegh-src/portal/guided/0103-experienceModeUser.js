@@ -91,7 +91,7 @@
     return `<article class="tegh-guided-task is-${esc(task.tone||'next')}" data-guided-task-card="${esc(task.id)}"><header><span>${esc(task.eyebrow||'Next')}</span><i aria-hidden="true">${task.id==='review'?'↕':task.id==='upload'?'↥':task.id==='invoices'?'↗':task.id==='bills'?'↙':'✓'}</i></header><h3>${esc(task.title)}</h3>${task.value?`<strong>${esc(task.value)}</strong>`:''}<p>${esc(task.copy)}</p><button type="button" class="primary" data-guided-task-action="${esc(task.action)}" ${restricted?'disabled aria-disabled="true" title="View Only access cannot upload statements."':''}>${restricted?'View Only':`${esc(task.label)} →`}</button></article>`;
   }
   function openGuidedBookkeeping(){
-    /* R225: Guided Home is for Canadian companies only; others open the Full Accounting dashboard. */if(!guidedAllowed())return openDashboard();if(onboardingGate(()=>openGuidedBookkeeping()))return;setTimeout(()=>r157ShowBankStart(),1400);
+    /* R225: Guided Home is for Canadian companies only; others open the Full Accounting dashboard. */if(!guidedAllowed())return openDashboard();{const mark=showPage.seq||0;if(onboardingGate(()=>{if(!homeOpenedAway(mark))openGuidedBookkeeping()}))return} // R228 V-60setTimeout(()=>r157ShowBankStart(),1400);
     cancelCoreRouting();collapseOther(null);activeModule='';coreModule='';
     showPage('guided-bookkeeping','Guided Home','What needs your attention today.',async body=>{
       mountCompanyFeed();

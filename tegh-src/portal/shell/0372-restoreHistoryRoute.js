@@ -52,7 +52,7 @@
   function installHistoryRouting(){
     if(document.documentElement.dataset.srpHistoryRouting)return;document.documentElement.dataset.srpHistoryRouting='1';
     addEventListener('popstate',()=>restoreHistoryRoute(history.state?.teghRoute||historyRouteFromLocation()||'dashboard'));
-    const initial=historyRouteFromLocation();if(initial)setTimeout(()=>restoreHistoryRoute(initial),220);
+    const initial=historyRouteFromLocation(),mark=showPage.seq||0;if(initial)setTimeout(()=>{if(/^(dashboard|guided-bookkeeping)$/.test(initial)&&homeOpenedAway(mark))return;restoreHistoryRoute(initial)},220); // R228 V-60: the first route is home and the person has already opened another screen: leave it
     const openId=(location.hash.match(/(?:^#|&)tegh-open=([^&]+)/)||[])[1],openMenuEntry=()=>{try{invokeMenuAction('',decodeURIComponent(openId))}catch{openDashboard()}};
     // R168: start-up can still open the Dashboard (for example after the workspace finishes loading) over the screen
     // the address asked for. If that happens before the person clicks or types anything, restore the screen once more.

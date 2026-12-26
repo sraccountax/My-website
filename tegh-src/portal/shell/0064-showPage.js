@@ -1,3 +1,4 @@
+  function homeOpenedAway(mark){return (showPage.awaySeq||0)>mark} // R228 V-60: a screen other than home was shown after `mark`
   function showPage(id,title,description,render,options={}){if(indiaEdition()&&!showPage.inSwept){showPage.inSwept=true;queueMicrotask(()=>inRewrite(document.body))} // R192: wording already on the page before the India observer saw it
 
     // R157: while onboarding is incomplete only the setup screens open; anything else shows the onboarding page.
@@ -13,6 +14,9 @@
     {const left=$$('.srp-modal-scrim').filter(n=>!n.classList.contains('tegh-action-dialog-scrim')&&!n.dataset.keepAcrossPages);left.forEach(n=>n.remove());if(left.length&&!document.querySelector('.srp-modal-scrim'))document.body.classList.remove('srp-modal-open')}
     const stage=$('.stage'),content=$('.stage > .content,.stage main.content');
     if(!stage||!content){toast('Page unavailable','The main workspace is not ready.','error');return}
+    // R228 V-60: count the screens shown, so a start-up step that waited (sign-in details, onboarding state, the first route)
+    // can tell that the person has opened another screen meanwhile and must not cover it with the home screen.
+    showPage.seq=(showPage.seq||0)+1;if(!/^(dashboard|guided-bookkeeping)$/.test(id))showPage.awaySeq=showPage.seq;
     const moduleName=options.module||pageModule(id),isMain=id==='dashboard',isModule=id.startsWith('module-')||['reports-centre','advanced-accounting'].includes(id),route=options.route||id;
     const backAction=options.back===null?null:(options.back||(isMain?null:(isModule||moduleName==='Audit history'?openDashboard:(moduleName?()=>moduleDashboard(moduleName):openDashboard))));
     const backLabel=options.backLabel||(moduleName==='Dashboard'?'Dashboard':isModule?'Main Dashboard':moduleName==='Payroll'?'Payroll Dashboard':`${titleCasePhrase(moduleName||'Main')} Dashboard`);
