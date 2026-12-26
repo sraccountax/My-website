@@ -96,7 +96,7 @@ Order: P0 → P1 → P2 (India edition) → P2 (Canada, worldwide) → P3 → P4
 - **Change from the plan:** the Vite build is moved to P1. In P0 the files are still one shared scope, so a bundler would change the output. P0 uses a plain ordered join that proves byte identity.
 - **Next: P1 (core and registry).** Modules register their menu items, routes and page openers in one registry. The files become ES modules with a Vite build. It ships with a full gate and an inventory crawl that must match R226's screens and controls.
 
-## P1 result (26 Dec 2026, 22:45 IST): done, shipped as R227
+## P1 result (26 Dec 2026, 22:40 IST): done, shipped as R227
 - **Registries:** menus come from `teghMenuRegistry` (10 modules, original order) and routes from `teghRouteRegistry` (106 of 106, same handlers). Each area registers its own items.
 - **Acceptance:**
   - Menus are identical in all 16 crawl configurations.

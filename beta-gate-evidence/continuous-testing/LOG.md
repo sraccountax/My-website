@@ -845,7 +845,7 @@ Open: V-35 and V-36 (slow screens: Audit History 8–9.5 s, Collections 8.6–11
 - **Package:** ZIP `Tegh-5_9_9-Build-5990-Schema-46-R227-Architecture-P1.zip`, sha256 1b597eca…. The full gate started at 17:50 IST; the inventory crawl follows.
 - **Change from the plan:** Vite moves to P2. `TeghPortal` is a top-level global read by other scripts, and a bundle would hide it.
 
-## P1 shipped: R227 (26 Dec 2026, 22:45 IST)
+## P1 shipped: R227 (26 Dec 2026, 22:40 IST)
 - **Package:** `Tegh-5_9_9-Build-5990-Schema-46-R227-Architecture-P1.zip`, sha256 1b597eca…. No app change since the gate.
 - **Full gate on the exact ZIP:** 768 pass, 0 slow queries. Two test defects (G-12 II-UI-DRAFT race, G-13 journeys144 run without the MFA helper) were fixed, and the affected suites pass on rerun: 57/57 and 22/22. Details: `p1/gate1/TRIAGE.md`.
 - **Inventory crawl, round 22:** 16 of 16 configurations, menus identical to round 21, no new app findings. 130 screens and 11,590 controls; every difference from round 21 is traced to an R226 fix or to data. Test fixes G-14 (clock re-pin behind audit entries), G-15 (company names read as country wording) and G-16 (static scanner and the menu registry). Details: `p1/crawl-round22/RESULT.md`.
@@ -868,3 +868,10 @@ Open: V-35 and V-36 (slow screens: Audit History 8–9.5 s, Collections 8.6–11
   3. The gate and the crawl in parallel.
   4. A full gate only for milestone packages.
   5. P4 merged into P3, with phases started back to back.
+
+## R228: V-58 fix, gate and crawl in parallel (26 Dec 2026, from 22:44 IST)
+- **V-58** was found when the second test server was first seeded: concurrent first requests failed while schema set-up added a column. Fixed in R228 (server only, schema 46). See `r228/DEFECTS.md`.
+- R228 ships alone, without P2, because bug fixes go in separate releases.
+- **ZIP:** `Tegh-5_9_9-Build-5990-Schema-46-R228-Schema-Race.zip`, sha256 3ae9e8f0….
+- **First use of speed-up 3:** the full gate runs on the first server while gate2 runs a fresh install, seeds the companies, and runs the crawl on the same ZIP.
+- **Speed-up 2 validation on gate2:** a sequential crawl and a four-at-a-time crawl on the same state, compared before the four-at-a-time crawl is used.
