@@ -45,4 +45,8 @@ Result: 764 pass, 5 failures. Each failure was triaged and none was waived.
 | G-09 | 71-r193 UI-02 | The test expected "not available for India" and a note that does not mention Canada | Intended change: R225 G-21 (owner, 26 Dec). The toast and note now read "Guided mode is for Canadian companies. India companies use Full Accounting." | Expectation updated to the owner's wording; the mode, the disabled button and the Canadian switch are still checked | 7/7 | FIXED (test) |
 | G-10 | vol P-01 (report output) | gl-account-ledger took 6.6 s in the gate | Contention: as in R224 G-02, it ran while the volume seed was writing | None in app | Alone: 676 ms, 9/9 | EXPLAINED |
 
-Pre-existing, not a failure: `india_payroll_in5.php` line 281 logs "Undefined array key amountCents" warnings during India pay runs. The results are correct (UI-03 figures pass). This is recorded for a later clean-up and does not block the round.
+Open after gate 1 (not in this ZIP):
+
+| ID | Where | Expected | Actual | Root cause | Fix | Retest | Status |
+|---|---|---|---|---|---|---|---|
+| V-56 | Server log during India pay runs | No PHP warnings | `india_payroll_in5.php` line 281: "Undefined array key amountCents" for every structure line without a fixed amount (percent and rule lines). Results are correct (UI-03 figures pass) | The line read `$l['amountCents']` directly | `?? null` (same value, no warning). In the work copy for the next package; not in this ZIP | Next package: check the error log after 74-r196 | OPEN (fixed in work copy) |
