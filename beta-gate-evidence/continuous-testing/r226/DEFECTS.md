@@ -97,3 +97,15 @@ The R224 note G-02 ("contention") and the R226 gate 1 note G-10 are withdrawn. T
 - **Regression P-03, extended.** The voucher lookups must leave no company index usable, and the source join must use the unique source index. It fails on ZIP 791fb886 and passes on the fix. P-02 still passes.
 - **Gate harness.** Every gate now records a slow-query log with plans (`ev/slow-queries.log`), so a slow statement's plan is captured the first time.
 - **Status.** FIXED in ZIP 1df7a1c5. Gate 6 runs next. Round 21 stays open until gate 6 is clean.
+
+## Gate 6 on ZIP 1df7a1c5 (26 Dec 15:15–16:30 IST): PASSED
+- **Tally:** 790 pass, 0 fail, 8 info (the same 8 information notes as earlier gates).
+- **Container restart:** the container restarted during the last API suite, 91-r203-ui. All earlier suites had finished with no failures, and the database and results survived. I re-ran 91-r203-ui, then the e2e, R144 journeys and tally on the same state (`tools/finish6.sh`).
+- **V-57 checks:** P-01, P-02 and P-03 pass. Right after the volume import, GL Account took 978 ms and Bank General Ledger 446 ms; they had taken 32–125 s.
+- **Slow-query log:** 0 statements over 5 s.
+- **V-56:** no warnings in the error log.
+
+**Round 21: PASSED.**
+- Every defect found this round is fixed and retested: V-46 to V-57.
+- Every test-host issue is fixed: G-07 to G-11.
+- R226 ships as ZIP `1df7a1c5e762ac390f224f937b7bd6e6ce855986bccdd3514c0729d75a8d7f58`.

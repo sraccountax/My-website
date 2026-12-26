@@ -799,3 +799,31 @@ Open: V-35 and V-36 (slow screens: Audit History 8–9.5 s, Collections 8.6–11
     - the same parallel seed then the same reports: 2.7 s.
   - Running now: the whole R161 suite, as the gate runs it, with a database activity sampler.
 - **Round 21 is not passed.** The R226 package is not shipped while V-57 is unexplained.
+
+## Round 21: PASSED, R226 shipped (26 Dec 2026, 16:35 IST)
+- **Package:** `downloads/Tegh-5_9_9-Build-5990-Schema-46-R226-Premium-Quality.zip`, sha256 1df7a1c5…
+  - Contents: browser assets plus two API files. Schema 46, no migration.
+  - All files are 0644. The manifest verifies (511 entries).
+- **Final gate (gate 6):** 790 pass, 0 fail, 8 info. Slow-query log empty.
+- **Fixed this round:**
+  - R225 (owner requests): G-21 (Guided mode for Canadian companies only), V-40 to V-45, P-02.
+  - R226, from the crawl: V-46 to V-54.
+  - R226, from the gates:
+    - V-55: India employee add;
+    - V-56: PHP warning;
+    - V-57: ledger reports slow right after a large import. Three causes: grouped derived tables, the index chosen for document joins, and the index chosen for voucher lookups.
+- **Regressions:**
+  - MR-81 to MR-96, each failing on the build before;
+  - P-02 and P-03, failing before and passing after.
+- **Test-host fixes:**
+  - the monitor suite clock split (G-07);
+  - the MO-08 pattern (G-08);
+  - R193 wording (G-09);
+  - the clock pin, now re-pinned at every gate start (G-11).
+  - Gates now keep a slow-query log with plans.
+- **Withdrawn:** the "contention" explanations for P-01 (R224 G-02, R226 G-10). The cause was V-57.
+- **Coverage gaps, still open:**
+  - IONOS/host acceptance;
+  - the browser steps of R158/R159;
+  - the full 720-combination matrix (16 configurations crawled).
+- **Next:** P0 Foundations of `plans/R227-ARCHITECTURE-SPLIT-PLAN.md` (owner approved).
