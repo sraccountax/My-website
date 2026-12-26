@@ -878,3 +878,15 @@ Open: V-35 and V-36 (slow screens: Audit History 8–9.5 s, Collections 8.6–11
 - **23:55 IST:** the gate on the V-58-only ZIP (3ae9e8f0) passed: 790 pass, 0 fail, 0 slow queries, while the gate2 crawl ran alongside (`r228/gate1-v58only/`).
 - **V-59 found by the gate2 crawl:** the first stock-keeper role change on a fresh database returned 500. It was reproduced and fixed. Final R228 ZIP: `Tegh-5_9_9-Build-5990-Schema-46-R228-Fresh-Install-Fixes.zip`, sha256 b9bd1421…; its gate started at 23:56 IST.
 - **G-19:** the gate's clock re-pin broke the running gate2 round, because both servers share one clock. That gate2 round was stopped and restarted on the final ZIP at 23:58 IST. From the next round on, the clock is pinned once per combined round.
+- **r228b gate (ZIP b9bd1421):** the summary showed 790 pass, but it counted only part of the suites (G-20). The full count was 1,379 pass, 14 info and 1 fail. The fail was BK-05, which turned out to be app defect **V-60**: on a slow device, a screen opened right after sign-in was replaced by the Dashboard. It was reproduced on a browser slowed six times (5 of 12 runs) and fixed (0 of 24).
+- **Test fixes:**
+  - G-20: the summary counts every suite.
+  - G-21: each crawl member role signs in as its own user.
+  - G-22: no reload of the shared PHP-FPM while gate2 runs.
+  - G-23: install check H-06 counts the tables of the database under test.
+  - G-19 was applied through `round-both.sh`, which pins the clock once and then starts the gate and the gate2 round.
+- **R228 shipped 27 Dec, 04:30 IST:** `Tegh-5_9_9-Build-5990-Schema-46-R228-Fixes.zip`, sha256 5f06eab0…, token 5990-r228-fixes, fixes V-58, V-59 and V-60.
+  - **Gate r228c:** 1,380 pass, 14 info, 0 fail (all suites), 0 slow queries. V-60 repro on that build: 0 of 24.
+  - **gate2 round r228c, same ZIP:** fresh install, seeding, both crawls and the V-58 check (80 of 80 concurrent credit notes accepted), with 0 server errors.
+  - **Speed-up 1 proved:** the four-at-a-time crawl matched the sequential crawl in all 16 configurations: 2,458 screens and 100 findings each, same menus. Control counts differed by 6–15 in 8 owner Canada configurations, from data the earlier crawls had added (downloads list, member list). The crawls took 26 min four at a time, against 105 min sequential. Four at a time is used from P2 on.
+- Not covered: IONOS/host acceptance, the browser steps of R158/R159, and the full 720-combination matrix.

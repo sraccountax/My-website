@@ -2,7 +2,7 @@
 
 This is the browser app's main file, `assets/tegh-portal-v5990.js`, split into 17 area folders (core, shell, dashboard, sales, purchases, banking, ledger, inventory, advanced, reports, tax, payroll-canada, payroll-world, india, guided, settings and ai). See `CODEMAP.md` for which folder owns which screen, route and menu item.
 
-**The tree matches the shipped R227 file.** The build joins the files in the order given in `portal/manifest.json` and reproduces the shipped R227 file byte for byte. `--check` fails the build if one byte differs.
+**The tree matches the shipped R228 file** (apart from the release token, which the package step sets). The build joins the files in the order given in `portal/manifest.json`. R227 was reproduced byte for byte; R228 adds the V-60 fix. `--check` fails the build if one byte differs.
 
 ```
 node tools/build_portal.mjs portal out/tegh-portal-v5990.js --check   # rebuild and prove it is identical

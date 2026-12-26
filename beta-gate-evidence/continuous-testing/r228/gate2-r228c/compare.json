@@ -1,0 +1,612 @@
+{
+ "configsA": 16,
+ "configsB": 16,
+ "onlyA": [],
+ "onlyB": [],
+ "configs": {
+  "admin-full-side-light-1440-canada": {
+   "menuSame": true,
+   "screens": [
+    163,
+    163
+   ],
+   "controls": [
+    10092,
+    10092
+   ],
+   "screensOnlyA": [],
+   "screensOnlyB": [],
+   "controlDiffs": {},
+   "findings": [
+    7,
+    7
+   ],
+   "findingsGone": [],
+   "findingsNew": []
+  },
+  "editor-full-side-light-1440-canada": {
+   "menuSame": true,
+   "screens": [
+    156,
+    156
+   ],
+   "controls": [
+    9880,
+    9880
+   ],
+   "screensOnlyA": [],
+   "screensOnlyB": [],
+   "controlDiffs": {},
+   "findings": [
+    7,
+    7
+   ],
+   "findingsGone": [],
+   "findingsNew": []
+  },
+  "owner-full-side-dark-1440-canada": {
+   "menuSame": true,
+   "screens": [
+    163,
+    163
+   ],
+   "controls": [
+    10253,
+    10259
+   ],
+   "screensOnlyA": [],
+   "screensOnlyB": [],
+   "controlDiffs": {
+    "route: requested-downloads": {
+     "lost": [],
+     "gained": [
+      [
+       "menu",
+       "Actions for Tegh_Bank_Import_Template.csv"
+      ],
+      [
+       "menu",
+       "Actions for Tegh_Bank_Import_Template.xlsx"
+      ],
+      [
+       "menuitem",
+       "data-download"
+      ],
+      [
+       "menuitem",
+       "data-remove-download"
+      ]
+     ]
+    }
+   },
+   "findings": [
+    7,
+    7
+   ],
+   "findingsGone": [],
+   "findingsNew": []
+  },
+  "owner-full-side-light-1440-canada": {
+   "menuSame": true,
+   "screens": [
+    163,
+    163
+   ],
+   "controls": [
+    10227,
+    10242
+   ],
+   "screensOnlyA": [],
+   "screensOnlyB": [],
+   "controlDiffs": {
+    "route: payroll-tax-center": {
+     "lost": [
+      [
+       "dropdown",
+       "Approved AssigneeChoose an active memberGate Owner"
+      ]
+     ],
+     "gained": [
+      [
+       "dropdown",
+       "Approved AssigneeChoose an active memberCrawl stock_keeperGate OwnerAdminEditorV"
+      ]
+     ]
+    },
+    "route: requested-downloads": {
+     "lost": [],
+     "gained": [
+      [
+       "menu",
+       "Actions for Tegh_Bank_Import_Template.csv"
+      ],
+      [
+       "menu",
+       "Actions for Tegh_Bank_Import_Template.xlsx"
+      ],
+      [
+       "menu",
+       "Actions for tegh-tax-code-report.csv"
+      ],
+      [
+       "menu",
+       "Actions for tegh-tax-code-report.pdf"
+      ],
+      [
+       "menu",
+       "Actions for tegh-tax-code-report.xlsx"
+      ],
+      [
+       "menuitem",
+       "data-download"
+      ],
+      [
+       "menuitem",
+       "data-remove-download"
+      ]
+     ]
+    }
+   },
+   "findings": [
+    7,
+    7
+   ],
+   "findingsGone": [],
+   "findingsNew": []
+  },
+  "owner-full-side-light-1440-india": {
+   "menuSame": true,
+   "screens": [
+    162,
+    162
+   ],
+   "controls": [
+    2990,
+    2990
+   ],
+   "screensOnlyA": [],
+   "screensOnlyB": [],
+   "controlDiffs": {},
+   "findings": [
+    9,
+    9
+   ],
+   "findingsGone": [],
+   "findingsNew": []
+  },
+  "owner-full-side-light-1440-india-inedition": {
+   "menuSame": true,
+   "screens": [
+    169,
+    169
+   ],
+   "controls": [
+    3061,
+    3061
+   ],
+   "screensOnlyA": [],
+   "screensOnlyB": [],
+   "controlDiffs": {},
+   "findings": [
+    7,
+    7
+   ],
+   "findingsGone": [],
+   "findingsNew": []
+  },
+  "owner-full-side-light-1440-unitedkingdom": {
+   "menuSame": true,
+   "screens": [
+    162,
+    162
+   ],
+   "controls": [
+    2996,
+    2996
+   ],
+   "screensOnlyA": [],
+   "screensOnlyB": [],
+   "controlDiffs": {},
+   "findings": [
+    9,
+    9
+   ],
+   "findingsGone": [],
+   "findingsNew": []
+  },
+  "owner-full-side-light-1920-canada": {
+   "menuSame": true,
+   "screens": [
+    163,
+    163
+   ],
+   "controls": [
+    10281,
+    10287
+   ],
+   "screensOnlyA": [],
+   "screensOnlyB": [],
+   "controlDiffs": {
+    "route: requested-downloads": {
+     "lost": [],
+     "gained": [
+      [
+       "menu",
+       "Actions for Tegh_Bank_Import_Template.csv"
+      ],
+      [
+       "menu",
+       "Actions for Tegh_Bank_Import_Template.xlsx"
+      ],
+      [
+       "menuitem",
+       "data-download"
+      ],
+      [
+       "menuitem",
+       "data-remove-download"
+      ]
+     ]
+    }
+   },
+   "findings": [
+    7,
+    7
+   ],
+   "findingsGone": [],
+   "findingsNew": []
+  },
+  "owner-full-side-light-390-canada": {
+   "menuSame": true,
+   "screens": [
+    170,
+    170
+   ],
+   "controls": [
+    10339,
+    10346
+   ],
+   "screensOnlyA": [],
+   "screensOnlyB": [],
+   "controlDiffs": {
+    "Payables › Vendor PaymentsPayments, allocations and bank matc": {
+     "lost": [
+      [
+       "button",
+       "Record payment"
+      ],
+      [
+       "dropdown",
+       "Payment type Payment / open vendor debit Vendor refund — money in"
+      ]
+     ],
+     "gained": [
+      [
+       "button",
+       "Record Payment"
+      ],
+      [
+       "dropdown",
+       "Payment Type Payment / open vendor debit Vendor refund — money in"
+      ]
+     ]
+    },
+    "Reports › GIFI Report": {
+     "lost": [],
+     "gained": [
+      [
+       "button",
+       "Clear Selection"
+      ]
+     ]
+    },
+    "route: requested-downloads": {
+     "lost": [],
+     "gained": [
+      [
+       "menu",
+       "Actions for Tegh_Bank_Import_Template.csv"
+      ],
+      [
+       "menu",
+       "Actions for Tegh_Bank_Import_Template.xlsx"
+      ],
+      [
+       "menuitem",
+       "data-download"
+      ],
+      [
+       "menuitem",
+       "data-remove-download"
+      ]
+     ]
+    }
+   },
+   "findings": [
+    1,
+    1
+   ],
+   "findingsGone": [],
+   "findingsNew": []
+  },
+  "owner-full-side-light-768-canada": {
+   "menuSame": true,
+   "screens": [
+    170,
+    170
+   ],
+   "controls": [
+    10302,
+    10308
+   ],
+   "screensOnlyA": [],
+   "screensOnlyB": [],
+   "controlDiffs": {
+    "Payables › Vendor PaymentsPayments, allocations and bank matc": {
+     "lost": [
+      [
+       "button",
+       "Record payment"
+      ],
+      [
+       "dropdown",
+       "Payment type Payment / open vendor debit Vendor refund — money in"
+      ]
+     ],
+     "gained": [
+      [
+       "button",
+       "Record Payment"
+      ],
+      [
+       "dropdown",
+       "Payment Type Payment / open vendor debit Vendor refund — money in"
+      ]
+     ]
+    },
+    "route: requested-downloads": {
+     "lost": [],
+     "gained": [
+      [
+       "menu",
+       "Actions for Tegh_Bank_Import_Template.csv"
+      ],
+      [
+       "menu",
+       "Actions for Tegh_Bank_Import_Template.xlsx"
+      ],
+      [
+       "menuitem",
+       "data-download"
+      ],
+      [
+       "menuitem",
+       "data-remove-download"
+      ]
+     ]
+    }
+   },
+   "findings": [
+    4,
+    4
+   ],
+   "findingsGone": [],
+   "findingsNew": []
+  },
+  "owner-full-top-light-1440-canada": {
+   "menuSame": true,
+   "screens": [
+    169,
+    169
+   ],
+   "controls": [
+    10749,
+    10756
+   ],
+   "screensOnlyA": [],
+   "screensOnlyB": [],
+   "controlDiffs": {
+    "route: requested-downloads": {
+     "lost": [],
+     "gained": [
+      [
+       "menu",
+       "Actions for Tegh_Bank_Import_Template.csv"
+      ],
+      [
+       "menu",
+       "Actions for Tegh_Bank_Import_Template.xlsx"
+      ],
+      [
+       "menuitem",
+       "data-download"
+      ],
+      [
+       "menuitem",
+       "data-remove-download"
+      ]
+     ]
+    },
+    "top: ReportsOpen menu→ › GIFI Report→": {
+     "lost": [],
+     "gained": [
+      [
+       "button",
+       "Clear Selection"
+      ]
+     ]
+    }
+   },
+   "findings": [
+    7,
+    7
+   ],
+   "findingsGone": [],
+   "findingsNew": []
+  },
+  "owner-guided-side-dark-390-canada": {
+   "menuSame": true,
+   "screens": [
+    131,
+    131
+   ],
+   "controls": [
+    7836,
+    7851
+   ],
+   "screensOnlyA": [],
+   "screensOnlyB": [],
+   "controlDiffs": {
+    "route: requested-downloads": {
+     "lost": [],
+     "gained": [
+      [
+       "menu",
+       "Actions for Tegh_Bank_Import_Template.csv"
+      ],
+      [
+       "menu",
+       "Actions for Tegh_Bank_Import_Template.xlsx"
+      ],
+      [
+       "menu",
+       "Actions for tegh-tax-code-report.csv"
+      ],
+      [
+       "menu",
+       "Actions for tegh-tax-code-report.pdf"
+      ],
+      [
+       "menu",
+       "Actions for tegh-tax-code-report.xlsx"
+      ],
+      [
+       "menuitem",
+       "data-download"
+      ],
+      [
+       "menuitem",
+       "data-remove-download"
+      ]
+     ]
+    }
+   },
+   "findings": [
+    1,
+    1
+   ],
+   "findingsGone": [],
+   "findingsNew": []
+  },
+  "owner-guided-side-light-1440-canada": {
+   "menuSame": true,
+   "screens": [
+    113,
+    113
+   ],
+   "controls": [
+    6335,
+    6341
+   ],
+   "screensOnlyA": [],
+   "screensOnlyB": [],
+   "controlDiffs": {
+    "route: requested-downloads": {
+     "lost": [],
+     "gained": [
+      [
+       "menu",
+       "Actions for Tegh_Bank_Import_Template.csv"
+      ],
+      [
+       "menu",
+       "Actions for Tegh_Bank_Import_Template.xlsx"
+      ],
+      [
+       "menuitem",
+       "data-download"
+      ],
+      [
+       "menuitem",
+       "data-remove-download"
+      ]
+     ]
+    }
+   },
+   "findings": [
+    7,
+    7
+   ],
+   "findingsGone": [],
+   "findingsNew": []
+  },
+  "owner-guided-side-light-1440-unitedkingdom": {
+   "menuSame": true,
+   "screens": [
+    162,
+    162
+   ],
+   "controls": [
+    2996,
+    2996
+   ],
+   "screensOnlyA": [],
+   "screensOnlyB": [],
+   "controlDiffs": {},
+   "findings": [
+    10,
+    10
+   ],
+   "findingsGone": [],
+   "findingsNew": []
+  },
+  "stock_keeper-full-side-light-1440-canada": {
+   "menuSame": true,
+   "screens": [
+    103,
+    103
+   ],
+   "controls": [
+    1772,
+    1772
+   ],
+   "screensOnlyA": [],
+   "screensOnlyB": [],
+   "controlDiffs": {},
+   "findings": [
+    4,
+    4
+   ],
+   "findingsGone": [],
+   "findingsNew": []
+  },
+  "viewer-full-side-light-1440-canada": {
+   "menuSame": true,
+   "screens": [
+    139,
+    139
+   ],
+   "controls": [
+    8297,
+    8297
+   ],
+   "screensOnlyA": [],
+   "screensOnlyB": [],
+   "controlDiffs": {},
+   "findings": [
+    6,
+    6
+   ],
+   "findingsGone": [],
+   "findingsNew": []
+  }
+ },
+ "totals": {
+  "screensA": 2458,
+  "screensB": 2458,
+  "controlsA": 118406,
+  "controlsB": 118474,
+  "findingsA": 100,
+  "findingsB": 100
+ }
+}
