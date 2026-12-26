@@ -76,3 +76,11 @@ The R224 note G-02 ("contention") and the R226 gate 1 note G-10 are withdrawn. T
   - The statistics were last recalculated after P-01 had run, so at P-01 the optimizer was working from figures taken before the seed.
   - Next: a partial gate (suites 01–29) with the MariaDB slow-query log recording the actual plan of any statement over 5 s.
 - **Round 21 stays open. R226 is not shipped.**
+
+### V-57, second cause: found with the slow-query log (partial gate, 26 Dec 13:00–13:45 IST)
+- **What the log showed.** The slow statements were the GL Account and Bank General Ledger queries: 35–50 s, examining 24–43 million rows. Their plans joined `party_payments` by `party_payments_company_type_date_idx` (2,079 rows read per line) and `invoices` by `invoices_company_number_uq` (2,874 per line), instead of the primary key. The statistics had been sampled during the import, so the optimizer took the company index to be as selective as the primary key.
+- **Proof.** Forcing those two indexes on the current query reproduces it: 34.2 s, against 0.4 s with the primary key.
+- **Fix.** All 11 id-keyed joins in the ledger and Day Book queries name `FORCE INDEX (PRIMARY)`. Every install has a primary key on `id` for these tables.
+- **Output.** Identical to R224, row for row (`v57/output-equivalence-vs-r224.json`): General Ledger Detail, GL Account, Bank General Ledger, Day Book.
+- **Regression P-03** (`vol/check-plan.mjs`): the captured SQL and its plan must use PRIMARY for each document join. It fails on ZIP 6442e0cf and passes on the fix. P-02 still passes.
+- **Status.** FIXED in ZIP 791fb886. Gate 5 runs next.
