@@ -63,3 +63,16 @@ The R224 note G-02 ("contention") and the R226 gate 1 note G-10 are withdrawn. T
 | ID | What happened | Cause | Action | Status |
 |---|---|---|---|---|
 | G-11 | IN-10, IN-11, IN-12 and IN-20 (brief and "who to chase") failed by one day ("62 days", "up / down from 30 days ago") | The test clock had been pinned at 23:20 IST on 25 Dec to 1 Oct 12:00 Toronto. About 12 hours later (11:30 IST, 26 Dec) the pinned Toronto date passed midnight into 2 Oct during the gate, while the expected figures are for 1 Oct | Gate stopped. `gate-run.sh` now re-pins the clock at its start. Gate 4 started on the same ZIP at 11:35 IST | FIXED (test host) |
+
+## Gate 4 on ZIP 6442e0cf (26 Dec 11:35–13:20 IST): 765 pass, 2 failures
+- **V-56:** confirmed fixed. No "amountCents" warning in the error log after the India payroll suites.
+- **V-57 is still OPEN.** P-01 and the new P-02 both failed on the GL Account Report alone: 32.5 s and 32.9 s.
+  - General Ledger Detail is now fast in both checks (0.5–0.7 s). It was 25 s with derived keys off, so the first fix holds for that report.
+  - The account-filtered ledger still has a second cause. Its time is consistent at 32–34 s in every slow run.
+  - Ruled out since gate 2:
+    - stale statistics: rebuilt to their pre-seed values, the plan stays fast (0.5 s);
+    - the accounting-notes join: the volume company has no notes;
+    - column type mismatches.
+  - The statistics were last recalculated after P-01 had run, so at P-01 the optimizer was working from figures taken before the seed.
+  - Next: a partial gate (suites 01–29) with the MariaDB slow-query log recording the actual plan of any statement over 5 s.
+- **Round 21 stays open. R226 is not shipped.**
