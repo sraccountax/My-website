@@ -1,0 +1,8 @@
+# R227 gate 1: result and triage (ZIP 1b597eca, 26 Dec 2026)
+
+**Result: 768 pass, 1 fail (II-UI-DRAFT), 22 checks missing (R144UI), 0 slow queries.** Both problems are test defects. Neither is an app defect, and both are fixed in the tests. The affected suites were rerun on the same ZIP and pass.
+
+| ID | Check | Cause | Fix | Rerun evidence |
+|---|---|---|---|---|
+| G-12 | II-UI-DRAFT (45-r170) | Test race. After Save, the test's wait for the form returned at once on the old form. During its fixed 1.5 s wait, the form was replaced by the loading state, so it skipped ticking the confirm boxes. It then pressed Draft on the new form with the boxes unticked, and no draft was created. A probe 300 ms after Save shows the loading state with no Draft button, which is expected app behaviour. | The test waits for the job re-read, then for the new form, before ticking. | `reruns/r170-1..3.out`: 57/57 each. With a 2.5 s delay on the re-read: the old test fails (`r170-delay.out`, 56/1); the fixed test passes (`r170-delay-fixed.out`, 57/57). R226 with the delay passed 57/57 only because it took the no-save path (`r170-delay-r226.out`). |
+| G-13 | R144UI (journeys144) | `gate-run.sh` ran journeys144 without the MFA preload and discarded its output. Sign-in timed out (`reruns/j144-without-mfa-preload.out`), and the suite's checks were silently missing. The same silent drop affected R226 gates 1–5; gate 6 ran it through `finish6.sh` with the preload. | `gate-run.sh` runs it with the preload, keeps its output in `ev/journeys144.log`, and writes a FAIL line to `run-all.log` when the result is missing or failed. | `reruns/j144.out` and `r144ui.json`: 22/22 (desk and phone). |

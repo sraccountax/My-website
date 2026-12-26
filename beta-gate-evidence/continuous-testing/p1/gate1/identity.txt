@@ -1,0 +1,4 @@
+zip: /tmp/claude-0/-home-user-My-website/834fb1bf-17e8-5e8f-899f-8d592ddf4b34/scratchpad/r227/Tegh-5_9_9-Build-5990-Schema-46-R227-Architecture-P1.zip
+1b597eca4e4058ae8cc5f8773fc4b8a86bc720138fddd715d7452e34a317b6e3  /tmp/claude-0/-home-user-My-website/834fb1bf-17e8-5e8f-899f-8d592ddf4b34/scratchpad/r227/Tegh-5_9_9-Build-5990-Schema-46-R227-Architecture-P1.zip
+tag: r227a
+FILE-MANIFEST: all 512 entries OK

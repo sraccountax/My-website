@@ -1,7 +1,7 @@
 {
- "source": "tegh-portal-v5990.js",
- "sha256": "aeae364ad9338cdf039837b0d6cc760a6534dce9541cb5e92d5c8aff024fee17",
- "bytes": 2244322,
+ "source": "r227-portal.js",
+ "sha256": "478618f021525f5b4fe046a2734ffc8f52c1cc4c0b5e50c2530fb46fe2c4c5c4",
+ "bytes": 2247739,
  "chunks": [
   {
    "file": "core/0000-TeghPortal.js",
@@ -571,19 +571,91 @@
    "area": "core",
    "declarations": [
     "openAdvancedTab",
-    "returnFromAdvanced"
+    "returnFromAdvanced",
+    "P1 registries"
    ]
   },
   {
-   "file": "shell/0068-menus.js",
+   "file": "dashboard/0068-Dashboard_menu_items_.js",
+   "area": "dashboard",
+   "declarations": [
+    "Dashboard menu items "
+   ]
+  },
+  {
+   "file": "sales/0069-Receivables_menu_items_.js",
+   "area": "sales",
+   "declarations": [
+    "Receivables menu items "
+   ]
+  },
+  {
+   "file": "purchases/0070-Payables_menu_items_.js",
+   "area": "purchases",
+   "declarations": [
+    "Payables menu items "
+   ]
+  },
+  {
+   "file": "payroll-world/0071-Payroll_menu_items_.js",
+   "area": "payroll-world",
+   "declarations": [
+    "Payroll menu items "
+   ]
+  },
+  {
+   "file": "banking/0072-Banking_menu_items_.js",
+   "area": "banking",
+   "declarations": [
+    "Banking menu items "
+   ]
+  },
+  {
+   "file": "ledger/0073-General_ledger_menu_items_.js",
+   "area": "ledger",
+   "declarations": [
+    "General ledger menu items "
+   ]
+  },
+  {
+   "file": "inventory/0074-Inventory_menu_items_.js",
+   "area": "inventory",
+   "declarations": [
+    "Inventory menu items "
+   ]
+  },
+  {
+   "file": "advanced/0075-Advanced_accounting_menu_items_.js",
+   "area": "advanced",
+   "declarations": [
+    "Advanced accounting menu items "
+   ]
+  },
+  {
+   "file": "reports/0076-Reports_menu_items_.js",
+   "area": "reports",
+   "declarations": [
+    "Reports menu items "
+   ]
+  },
+  {
+   "file": "settings/0077-My_account_menu_items_.js",
+   "area": "settings",
+   "declarations": [
+    "My account menu items "
+   ]
+  },
+  {
+   "file": "shell/0078-the_menus.js",
    "area": "shell",
    "declarations": [
+    "the menus",
     "menus",
     "moduleSections"
    ]
   },
   {
-   "file": "settings/0069-settingsGroups.js",
+   "file": "settings/0079-settingsGroups.js",
    "area": "settings",
    "declarations": [
     "settingsGroups",
@@ -593,7 +665,7 @@
    ]
   },
   {
-   "file": "shell/0070-menuItemDisplayNames.js",
+   "file": "shell/0080-menuItemDisplayNames.js",
    "area": "shell",
    "declarations": [
     "menuItemDisplayNames",
@@ -604,28 +676,28 @@
    ]
   },
   {
-   "file": "guided/0071-guidedModuleDisplayNames.js",
+   "file": "guided/0081-guidedModuleDisplayNames.js",
    "area": "guided",
    "declarations": [
     "guidedModuleDisplayNames"
    ]
   },
   {
-   "file": "shell/0072-fullNavigationOrder.js",
+   "file": "shell/0082-fullNavigationOrder.js",
    "area": "shell",
    "declarations": [
     "fullNavigationOrder"
    ]
   },
   {
-   "file": "guided/0073-guidedNavigationOrder.js",
+   "file": "guided/0083-guidedNavigationOrder.js",
    "area": "guided",
    "declarations": [
     "guidedNavigationOrder"
    ]
   },
   {
-   "file": "shell/0074-moduleDisplayName.js",
+   "file": "shell/0084-moduleDisplayName.js",
    "area": "shell",
    "declarations": [
     "moduleDisplayName",
@@ -636,35 +708,35 @@
    ]
   },
   {
-   "file": "core/0075-standalone.js",
+   "file": "core/0085-standalone.js",
    "area": "core",
    "declarations": [
     "standalone"
    ]
   },
   {
-   "file": "shell/0076-navCodes.js",
+   "file": "shell/0086-navCodes.js",
    "area": "shell",
    "declarations": [
     "navCodes"
    ]
   },
   {
-   "file": "guided/0077-guidedNavCodes.js",
+   "file": "guided/0087-guidedNavCodes.js",
    "area": "guided",
    "declarations": [
     "guidedNavCodes"
    ]
   },
   {
-   "file": "shell/0078-navigationIconMarkup.js",
+   "file": "shell/0088-navigationIconMarkup.js",
    "area": "shell",
    "declarations": [
     "navigationIconMarkup"
    ]
   },
   {
-   "file": "core/0079-sideUtilityIconMarkup.js",
+   "file": "core/0089-sideUtilityIconMarkup.js",
    "area": "core",
    "declarations": [
     "sideUtilityIconMarkup",
@@ -672,7 +744,7 @@
    ]
   },
   {
-   "file": "shell/0080-navLabel.js",
+   "file": "shell/0090-navLabel.js",
    "area": "shell",
    "declarations": [
     "navLabel",
@@ -684,21 +756,21 @@
    ]
   },
   {
-   "file": "settings/0081-rememberNavCollapsed.js",
+   "file": "settings/0091-rememberNavCollapsed.js",
    "area": "settings",
    "declarations": [
     "rememberNavCollapsed"
    ]
   },
   {
-   "file": "core/0082-collapseOther.js",
+   "file": "core/0092-collapseOther.js",
    "area": "core",
    "declarations": [
     "collapseOther"
    ]
   },
   {
-   "file": "shell/0083-moduleItemDescriptions.js",
+   "file": "shell/0093-moduleItemDescriptions.js",
    "area": "shell",
    "declarations": [
     "moduleItemDescriptions",
@@ -709,7 +781,7 @@
    ]
   },
   {
-   "file": "settings/0084-menuPermissionRules.js",
+   "file": "settings/0094-menuPermissionRules.js",
    "area": "settings",
    "declarations": [
     "menuPermissionRules",
@@ -717,7 +789,7 @@
    ]
   },
   {
-   "file": "india/0085-INDIA_PAYROLL_ITEMS.js",
+   "file": "india/0095-INDIA_PAYROLL_ITEMS.js",
    "area": "india",
    "declarations": [
     "INDIA_PAYROLL_ITEMS",
@@ -725,14 +797,14 @@
    ]
   },
   {
-   "file": "settings/0086-MODULE_VIEW_PERMISSION.js",
+   "file": "settings/0096-MODULE_VIEW_PERMISSION.js",
    "area": "settings",
    "declarations": [
     "MODULE_VIEW_PERMISSION"
    ]
   },
   {
-   "file": "shell/0087-menuItemAllowed.js",
+   "file": "shell/0097-menuItemAllowed.js",
    "area": "shell",
    "declarations": [
     "menuItemAllowed",
@@ -740,14 +812,14 @@
    ]
   },
   {
-   "file": "dashboard/0088-dashboardMenuCardMarkup.js",
+   "file": "dashboard/0098-dashboardMenuCardMarkup.js",
    "area": "dashboard",
    "declarations": [
     "dashboardMenuCardMarkup"
    ]
   },
   {
-   "file": "settings/0089-settingsOptionMarkup.js",
+   "file": "settings/0099-settingsOptionMarkup.js",
    "area": "settings",
    "declarations": [
     "settingsOptionMarkup",
@@ -759,28 +831,28 @@
    ]
   },
   {
-   "file": "shell/0090-moduleSectionGuidance.js",
+   "file": "shell/0100-moduleSectionGuidance.js",
    "area": "shell",
    "declarations": [
     "moduleSectionGuidance"
    ]
   },
   {
-   "file": "dashboard/0091-moduleDashboard.js",
+   "file": "dashboard/0101-moduleDashboard.js",
    "area": "dashboard",
    "declarations": [
     "moduleDashboard"
    ]
   },
   {
-   "file": "reports/0092-dashboardCashFlow.js",
+   "file": "reports/0102-dashboardCashFlow.js",
    "area": "reports",
    "declarations": [
     "dashboardCashFlow"
    ]
   },
   {
-   "file": "guided/0093-experienceModeUser.js",
+   "file": "guided/0103-experienceModeUser.js",
    "area": "guided",
    "declarations": [
     "experienceModeUser",
@@ -809,7 +881,7 @@
    ]
   },
   {
-   "file": "banking/0094-createBankStatementPreview.js",
+   "file": "banking/0104-createBankStatementPreview.js",
    "area": "banking",
    "declarations": [
     "createBankStatementPreview",
@@ -818,7 +890,7 @@
    ]
   },
   {
-   "file": "guided/0095-openGuidedStatementUploadModal.js",
+   "file": "guided/0105-openGuidedStatementUploadModal.js",
    "area": "guided",
    "declarations": [
     "openGuidedStatementUploadModal",
@@ -828,7 +900,7 @@
    ]
   },
   {
-   "file": "ai/0096-teghNativePortalRuntime.js",
+   "file": "ai/0106-teghNativePortalRuntime.js",
    "area": "ai",
    "declarations": [
     "teghNativePortalRuntime",
@@ -837,7 +909,7 @@
    ]
   },
   {
-   "file": "banking/0097-openNativeBankSuggestions.js",
+   "file": "banking/0107-openNativeBankSuggestions.js",
    "area": "banking",
    "declarations": [
     "openNativeBankSuggestions",
@@ -845,7 +917,7 @@
    ]
   },
   {
-   "file": "guided/0098-openGuidedQuestionModalLegacy.js",
+   "file": "guided/0108-openGuidedQuestionModalLegacy.js",
    "area": "guided",
    "declarations": [
     "openGuidedQuestionModalLegacy",
@@ -870,7 +942,7 @@
    ]
   },
   {
-   "file": "core/0099-openConnectAccountant.js",
+   "file": "core/0109-openConnectAccountant.js",
    "area": "core",
    "declarations": [
     "openConnectAccountant",
@@ -880,14 +952,14 @@
    ]
   },
   {
-   "file": "dashboard/0100-bookkeepingDashboardStripMarkup.js",
+   "file": "dashboard/0110-bookkeepingDashboardStripMarkup.js",
    "area": "dashboard",
    "declarations": [
     "bookkeepingDashboardStripMarkup"
    ]
   },
   {
-   "file": "core/0101-openBookkeepingWorkspace.js",
+   "file": "core/0111-openBookkeepingWorkspace.js",
    "area": "core",
    "declarations": [
     "openBookkeepingWorkspace",
@@ -896,14 +968,14 @@
    ]
   },
   {
-   "file": "shell/0102-quickActionModuleOrder.js",
+   "file": "shell/0112-quickActionModuleOrder.js",
    "area": "shell",
    "declarations": [
     "quickActionModuleOrder"
    ]
   },
   {
-   "file": "core/0103-quickActionCatalogueCache.js",
+   "file": "core/0113-quickActionCatalogueCache.js",
    "area": "core",
    "declarations": [
     "quickActionCatalogueCache",
@@ -919,7 +991,7 @@
    ]
   },
   {
-   "file": "shell/0104-quickActionSearchText.js",
+   "file": "shell/0114-quickActionSearchText.js",
    "area": "shell",
    "declarations": [
     "quickActionSearchText",
@@ -929,7 +1001,7 @@
    ]
   },
   {
-   "file": "core/0105-resolveQuickActionMetadata.js",
+   "file": "core/0115-resolveQuickActionMetadata.js",
    "area": "core",
    "declarations": [
     "resolveQuickActionMetadata",
@@ -937,14 +1009,14 @@
    ]
   },
   {
-   "file": "shell/0106-registeredNavigationFilter.js",
+   "file": "shell/0116-registeredNavigationFilter.js",
    "area": "shell",
    "declarations": [
     "registeredNavigationFilter"
    ]
   },
   {
-   "file": "core/0107-quickActionCatalogueKey.js",
+   "file": "core/0117-quickActionCatalogueKey.js",
    "area": "core",
    "declarations": [
     "quickActionCatalogueKey",
@@ -953,7 +1025,7 @@
    ]
   },
   {
-   "file": "shell/0108-getRegisteredNavigationCatalogue.js",
+   "file": "shell/0118-getRegisteredNavigationCatalogue.js",
    "area": "shell",
    "declarations": [
     "getRegisteredNavigationCatalogue",
@@ -961,7 +1033,7 @@
    ]
   },
   {
-   "file": "core/0109-selectedQuickActions.js",
+   "file": "core/0119-selectedQuickActions.js",
    "area": "core",
    "declarations": [
     "selectedQuickActions",
@@ -969,21 +1041,21 @@
    ]
   },
   {
-   "file": "banking/0110-quickActionImportType.js",
+   "file": "banking/0120-quickActionImportType.js",
    "area": "banking",
    "declarations": [
     "quickActionImportType"
    ]
   },
   {
-   "file": "core/0111-canonicalGuidanceAction.js",
+   "file": "core/0121-canonicalGuidanceAction.js",
    "area": "core",
    "declarations": [
     "canonicalGuidanceAction"
    ]
   },
   {
-   "file": "shell/0112-invokeGuidanceNavigation.js",
+   "file": "shell/0122-invokeGuidanceNavigation.js",
    "area": "shell",
    "declarations": [
     "invokeGuidanceNavigation",
@@ -991,21 +1063,21 @@
    ]
   },
   {
-   "file": "core/0113-invokeQuickAction.js",
+   "file": "core/0123-invokeQuickAction.js",
    "area": "core",
    "declarations": [
     "invokeQuickAction"
    ]
   },
   {
-   "file": "reports/0114-quickActionCatalogueAudit.js",
+   "file": "reports/0124-quickActionCatalogueAudit.js",
    "area": "reports",
    "declarations": [
     "quickActionCatalogueAudit"
    ]
   },
   {
-   "file": "core/0115-openQuickActionPicker.js",
+   "file": "core/0125-openQuickActionPicker.js",
    "area": "core",
    "declarations": [
     "openQuickActionPicker",
@@ -1017,21 +1089,21 @@
    ]
   },
   {
-   "file": "settings/0116-r181CurrencyLabel.js",
+   "file": "settings/0126-r181CurrencyLabel.js",
    "area": "settings",
    "declarations": [
     "r181CurrencyLabel"
    ]
   },
   {
-   "file": "core/0117-r181FillBase.js",
+   "file": "core/0127-r181FillBase.js",
    "area": "core",
    "declarations": [
     "r181FillBase"
    ]
   },
   {
-   "file": "dashboard/0118-r177DashboardAllowed.js",
+   "file": "dashboard/0128-r177DashboardAllowed.js",
    "area": "dashboard",
    "declarations": [
     "r177DashboardAllowed",
@@ -1041,21 +1113,21 @@
    ]
   },
   {
-   "file": "shell/0119-R177_ROUTES.js",
+   "file": "shell/0129-R177_ROUTES.js",
    "area": "shell",
    "declarations": [
     "R177_ROUTES"
    ]
   },
   {
-   "file": "core/0120-R178_DEMO_LABELS.js",
+   "file": "core/0130-R178_DEMO_LABELS.js",
    "area": "core",
    "declarations": [
     "R178_DEMO_LABELS"
    ]
   },
   {
-   "file": "dashboard/0121-openClientDashboardDemo.js",
+   "file": "dashboard/0131-openClientDashboardDemo.js",
    "area": "dashboard",
    "declarations": [
     "openClientDashboardDemo",
@@ -1065,7 +1137,7 @@
    ]
   },
   {
-   "file": "reports/0122-dashboardForecastChartMarkup.js",
+   "file": "reports/0132-dashboardForecastChartMarkup.js",
    "area": "reports",
    "declarations": [
     "dashboardForecastChartMarkup",
@@ -1081,7 +1153,7 @@
    ]
   },
   {
-   "file": "guided/0123-openGuidedCashPosition.js",
+   "file": "guided/0133-openGuidedCashPosition.js",
    "area": "guided",
    "declarations": [
     "openGuidedCashPosition",
@@ -1089,7 +1161,7 @@
    ]
   },
   {
-   "file": "reports/0124-renderFullReportsDashboard.js",
+   "file": "reports/0134-renderFullReportsDashboard.js",
    "area": "reports",
    "declarations": [
     "renderFullReportsDashboard",
@@ -1097,7 +1169,7 @@
    ]
   },
   {
-   "file": "dashboard/0125-openAdvancedDashboard.js",
+   "file": "dashboard/0135-openAdvancedDashboard.js",
    "area": "dashboard",
    "declarations": [
     "openAdvancedDashboard",
@@ -1105,7 +1177,7 @@
    ]
   },
   {
-   "file": "core/0126-triggerDownload.js",
+   "file": "core/0136-triggerDownload.js",
    "area": "core",
    "declarations": [
     "triggerDownload",
@@ -1114,14 +1186,14 @@
    ]
   },
   {
-   "file": "reports/0127-registerReportOutput.js",
+   "file": "reports/0137-registerReportOutput.js",
    "area": "reports",
    "declarations": [
     "registerReportOutput"
    ]
   },
   {
-   "file": "core/0128-downloadExcel.js",
+   "file": "core/0138-downloadExcel.js",
    "area": "core",
    "declarations": [
     "downloadExcel",
@@ -1131,21 +1203,21 @@
    ]
   },
   {
-   "file": "banking/0129-importMoneyCents.js",
+   "file": "banking/0139-importMoneyCents.js",
    "area": "banking",
    "declarations": [
     "importMoneyCents"
    ]
   },
   {
-   "file": "core/0130-parseSpreadsheetRows.js",
+   "file": "core/0140-parseSpreadsheetRows.js",
    "area": "core",
    "declarations": [
     "parseSpreadsheetRows"
    ]
   },
   {
-   "file": "banking/0131-retainImportFile.js",
+   "file": "banking/0141-retainImportFile.js",
    "area": "banking",
    "declarations": [
     "retainImportFile",
@@ -1169,7 +1241,7 @@
    ]
   },
   {
-   "file": "core/0132-downloadPdf.js",
+   "file": "core/0142-downloadPdf.js",
    "area": "core",
    "declarations": [
     "downloadPdf",
@@ -1179,7 +1251,7 @@
    ]
   },
   {
-   "file": "reports/0133-openDayBookEntry.js",
+   "file": "reports/0143-openDayBookEntry.js",
    "area": "reports",
    "declarations": [
     "openDayBookEntry",
@@ -1189,21 +1261,21 @@
    ]
   },
   {
-   "file": "banking/0134-bankLedgerMulti.js",
+   "file": "banking/0144-bankLedgerMulti.js",
    "area": "banking",
    "declarations": [
     "bankLedgerMulti"
    ]
   },
   {
-   "file": "reports/0135-openGlAccountLedger.js",
+   "file": "reports/0145-openGlAccountLedger.js",
    "area": "reports",
    "declarations": [
     "openGlAccountLedger"
    ]
   },
   {
-   "file": "banking/0136-reconciliationDetailExportModel.js",
+   "file": "banking/0146-reconciliationDetailExportModel.js",
    "area": "banking",
    "declarations": [
     "reconciliationDetailExportModel",
@@ -1214,7 +1286,7 @@
    ]
   },
   {
-   "file": "shell/0137-encodeRouteContext.js",
+   "file": "shell/0147-encodeRouteContext.js",
    "area": "shell",
    "declarations": [
     "encodeRouteContext",
@@ -1222,7 +1294,7 @@
    ]
   },
   {
-   "file": "banking/0138-bankReportReturn.js",
+   "file": "banking/0148-bankReportReturn.js",
    "area": "banking",
    "declarations": [
     "bankReportReturn",
@@ -1231,14 +1303,14 @@
    ]
   },
   {
-   "file": "core/0139-openTradeDocuments.js",
+   "file": "core/0149-openTradeDocuments.js",
    "area": "core",
    "declarations": [
     "openTradeDocuments"
    ]
   },
   {
-   "file": "inventory/0140-inventoryModulePromise.js",
+   "file": "inventory/0150-inventoryModulePromise.js",
    "area": "inventory",
    "declarations": [
     "inventoryModulePromise",
@@ -1246,21 +1318,21 @@
    ]
   },
   {
-   "file": "shell/0141-ordersModulePromise.js",
+   "file": "shell/0151-ordersModulePromise.js",
    "area": "shell",
    "declarations": [
     "ordersModulePromise"
    ]
   },
   {
-   "file": "core/0142-openOrders.js",
+   "file": "core/0152-openOrders.js",
    "area": "core",
    "declarations": [
     "openOrders"
    ]
   },
   {
-   "file": "inventory/0143-inventoryModuleAllowed.js",
+   "file": "inventory/0153-inventoryModuleAllowed.js",
    "area": "inventory",
    "declarations": [
     "inventoryModuleAllowed",
@@ -1268,7 +1340,7 @@
    ]
   },
   {
-   "file": "reports/0144-openWorkspaceReport.js",
+   "file": "reports/0154-openWorkspaceReport.js",
    "area": "reports",
    "declarations": [
     "openWorkspaceReport",
@@ -1280,21 +1352,21 @@
    ]
   },
   {
-   "file": "core/0145-tableExportRows.js",
+   "file": "core/0155-tableExportRows.js",
    "area": "core",
    "declarations": [
     "tableExportRows"
    ]
   },
   {
-   "file": "reports/0146-enhanceReportColumns.js",
+   "file": "reports/0156-enhanceReportColumns.js",
    "area": "reports",
    "declarations": [
     "enhanceReportColumns"
    ]
   },
   {
-   "file": "core/0147-teghPreferencesKey.js",
+   "file": "core/0157-teghPreferencesKey.js",
    "area": "core",
    "declarations": [
     "teghPreferencesKey",
@@ -1306,7 +1378,7 @@
    ]
   },
   {
-   "file": "settings/0148-THEME_ICONS.js",
+   "file": "settings/0158-THEME_ICONS.js",
    "area": "settings",
    "declarations": [
     "THEME_ICONS",
@@ -1314,35 +1386,35 @@
    ]
   },
   {
-   "file": "core/0149-systemDarkQuery.js",
+   "file": "core/0159-systemDarkQuery.js",
    "area": "core",
    "declarations": [
     "systemDarkQuery"
    ]
   },
   {
-   "file": "settings/0150-currentThemeChoice.js",
+   "file": "settings/0160-currentThemeChoice.js",
    "area": "settings",
    "declarations": [
     "currentThemeChoice"
    ]
   },
   {
-   "file": "core/0151-applySiteFlags.js",
+   "file": "core/0161-applySiteFlags.js",
    "area": "core",
    "declarations": [
     "applySiteFlags"
    ]
   },
   {
-   "file": "dashboard/0152-installBetaNotice.js",
+   "file": "dashboard/0162-installBetaNotice.js",
    "area": "dashboard",
    "declarations": [
     "installBetaNotice"
    ]
   },
   {
-   "file": "settings/0153-installThemeSwitch.js",
+   "file": "settings/0163-installThemeSwitch.js",
    "area": "settings",
    "declarations": [
     "installThemeSwitch",
@@ -1350,14 +1422,14 @@
    ]
   },
   {
-   "file": "core/0154-applyTeghPreferences.js",
+   "file": "core/0164-applyTeghPreferences.js",
    "area": "core",
    "declarations": [
     "applyTeghPreferences"
    ]
   },
   {
-   "file": "shell/0155-topNavigationActions.js",
+   "file": "shell/0165-topNavigationActions.js",
    "area": "shell",
    "declarations": [
     "topNavigationActions",
@@ -1371,7 +1443,7 @@
    ]
   },
   {
-   "file": "core/0156-signOutPending.js",
+   "file": "core/0166-signOutPending.js",
    "area": "core",
    "declarations": [
     "signOutPending",
@@ -1380,14 +1452,14 @@
    ]
   },
   {
-   "file": "shell/0157-openWorkspaceSearch.js",
+   "file": "shell/0167-openWorkspaceSearch.js",
    "area": "shell",
    "declarations": [
     "openWorkspaceSearch"
    ]
   },
   {
-   "file": "core/0158-workspaceUtilityIcon.js",
+   "file": "core/0168-workspaceUtilityIcon.js",
    "area": "core",
    "declarations": [
     "workspaceUtilityIcon",
@@ -1395,7 +1467,7 @@
    ]
   },
   {
-   "file": "shell/0159-actionSearchControllers.js",
+   "file": "shell/0169-actionSearchControllers.js",
    "area": "shell",
    "declarations": [
     "actionSearchControllers",
@@ -1406,21 +1478,21 @@
    ]
   },
   {
-   "file": "core/0160-buildTopUtilityRail.js",
+   "file": "core/0170-buildTopUtilityRail.js",
    "area": "core",
    "declarations": [
     "buildTopUtilityRail"
    ]
   },
   {
-   "file": "settings/0161-topNavigationAccessKeys.js",
+   "file": "settings/0171-topNavigationAccessKeys.js",
    "area": "settings",
    "declarations": [
     "topNavigationAccessKeys"
    ]
   },
   {
-   "file": "shell/0162-actionKeyboardShortcutMap.js",
+   "file": "shell/0172-actionKeyboardShortcutMap.js",
    "area": "shell",
    "declarations": [
     "actionKeyboardShortcutMap",
@@ -1433,7 +1505,7 @@
    ]
   },
   {
-   "file": "settings/0163-profilePreferenceIcon.js",
+   "file": "settings/0173-profilePreferenceIcon.js",
    "area": "settings",
    "declarations": [
     "profilePreferenceIcon",
@@ -1442,7 +1514,7 @@
    ]
   },
   {
-   "file": "shell/0164-refreshNavigationHeader.js",
+   "file": "shell/0174-refreshNavigationHeader.js",
    "area": "shell",
    "declarations": [
     "refreshNavigationHeader",
@@ -1456,7 +1528,7 @@
    ]
   },
   {
-   "file": "ai/0165-teghNativeCacheBytes.js",
+   "file": "ai/0175-teghNativeCacheBytes.js",
    "area": "ai",
    "declarations": [
     "teghNativeCacheBytes",
@@ -1464,7 +1536,7 @@
    ]
   },
   {
-   "file": "core/0166-openTeghPreferences.js",
+   "file": "core/0176-openTeghPreferences.js",
    "area": "core",
    "declarations": [
     "openTeghPreferences",
@@ -1477,77 +1549,77 @@
    ]
   },
   {
-   "file": "guided/0167-openBookkeepingModeSettings.js",
+   "file": "guided/0177-openBookkeepingModeSettings.js",
    "area": "guided",
    "declarations": [
     "openBookkeepingModeSettings"
    ]
   },
   {
-   "file": "dashboard/0168-openDashboardFigures.js",
+   "file": "dashboard/0178-openDashboardFigures.js",
    "area": "dashboard",
    "declarations": [
     "openDashboardFigures"
    ]
   },
   {
-   "file": "core/0169-r144OpenLink.js",
+   "file": "core/0179-r144OpenLink.js",
    "area": "core",
    "declarations": [
     "r144OpenLink"
    ]
   },
   {
-   "file": "dashboard/0170-r144BriefListHtml.js",
+   "file": "dashboard/0180-r144BriefListHtml.js",
    "area": "dashboard",
    "declarations": [
     "r144BriefListHtml"
    ]
   },
   {
-   "file": "core/0171-wireR144Links.js",
+   "file": "core/0181-wireR144Links.js",
    "area": "core",
    "declarations": [
     "wireR144Links"
    ]
   },
   {
-   "file": "dashboard/0172-mountDashboardBrief.js",
+   "file": "dashboard/0182-mountDashboardBrief.js",
    "area": "dashboard",
    "declarations": [
     "mountDashboardBrief"
    ]
   },
   {
-   "file": "core/0173-r144CashChart.js",
+   "file": "core/0183-r144CashChart.js",
    "area": "core",
    "declarations": [
     "r144CashChart"
    ]
   },
   {
-   "file": "dashboard/0174-openInsights.js",
+   "file": "dashboard/0184-openInsights.js",
    "area": "dashboard",
    "declarations": [
     "openInsights"
    ]
   },
   {
-   "file": "settings/0175-openCompanySetup.js",
+   "file": "settings/0185-openCompanySetup.js",
    "area": "settings",
    "declarations": [
     "openCompanySetup"
    ]
   },
   {
-   "file": "india/0176-openIndiaCompanyDetails.js",
+   "file": "india/0186-openIndiaCompanyDetails.js",
    "area": "india",
    "declarations": [
     "openIndiaCompanyDetails"
    ]
   },
   {
-   "file": "core/0177-openGstSummary.js",
+   "file": "core/0187-openGstSummary.js",
    "area": "core",
    "declarations": [
     "openGstSummary",
@@ -1555,7 +1627,7 @@
    ]
   },
   {
-   "file": "india/0178-r196Rupees.js",
+   "file": "india/0188-r196Rupees.js",
    "area": "india",
    "declarations": [
     "r196Rupees",
@@ -1565,14 +1637,14 @@
    ]
   },
   {
-   "file": "payroll-world/0179-openWorldPayroll.js",
+   "file": "payroll-world/0189-openWorldPayroll.js",
    "area": "payroll-world",
    "declarations": [
     "openWorldPayroll"
    ]
   },
   {
-   "file": "india/0180-openIndiaPayroll.js",
+   "file": "india/0190-openIndiaPayroll.js",
    "area": "india",
    "declarations": [
     "openIndiaPayroll",
@@ -1583,7 +1655,7 @@
    ]
   },
   {
-   "file": "core/0181-IN_TERMS.js",
+   "file": "core/0191-IN_TERMS.js",
    "area": "core",
    "declarations": [
     "IN_TERMS",
@@ -1592,21 +1664,21 @@
    ]
   },
   {
-   "file": "settings/0182-canadaCompany.js",
+   "file": "settings/0192-canadaCompany.js",
    "area": "settings",
    "declarations": [
     "canadaCompany"
    ]
   },
   {
-   "file": "reports/0183-gifiCanadaOnly.js",
+   "file": "reports/0193-gifiCanadaOnly.js",
    "area": "reports",
    "declarations": [
     "gifiCanadaOnly"
    ]
   },
   {
-   "file": "core/0184-outsideCanada.js",
+   "file": "core/0194-outsideCanada.js",
    "area": "core",
    "declarations": [
     "outsideCanada",
@@ -1614,28 +1686,28 @@
    ]
   },
   {
-   "file": "shell/0185-r186PlaceMenu.js",
+   "file": "shell/0195-r186PlaceMenu.js",
    "area": "shell",
    "declarations": [
     "r186PlaceMenu"
    ]
   },
   {
-   "file": "india/0186-openIndiaMasters.js",
+   "file": "india/0196-openIndiaMasters.js",
    "area": "india",
    "declarations": [
     "openIndiaMasters"
    ]
   },
   {
-   "file": "settings/0187-openCompanyDetails.js",
+   "file": "settings/0197-openCompanyDetails.js",
    "area": "settings",
    "declarations": [
     "openCompanyDetails"
    ]
   },
   {
-   "file": "core/0188-R182_PROVINCE_ZONE.js",
+   "file": "core/0198-R182_PROVINCE_ZONE.js",
    "area": "core",
    "declarations": [
     "R182_PROVINCE_ZONE",
@@ -1643,21 +1715,21 @@
    ]
   },
   {
-   "file": "settings/0189-r182LayoutCompanyForm.js",
+   "file": "settings/0199-r182LayoutCompanyForm.js",
    "area": "settings",
    "declarations": [
     "r182LayoutCompanyForm"
    ]
   },
   {
-   "file": "india/0190-openCreateIndiaCompany.js",
+   "file": "india/0200-openCreateIndiaCompany.js",
    "area": "india",
    "declarations": [
     "openCreateIndiaCompany"
    ]
   },
   {
-   "file": "settings/0191-openCreateCompany.js",
+   "file": "settings/0201-openCreateCompany.js",
    "area": "settings",
    "declarations": [
     "openCreateCompany",
@@ -1666,21 +1738,21 @@
    ]
   },
   {
-   "file": "core/0192-collectInvitationAssignments.js",
+   "file": "core/0202-collectInvitationAssignments.js",
    "area": "core",
    "declarations": [
     "collectInvitationAssignments"
    ]
   },
   {
-   "file": "settings/0193-wireInvitationCompanyFields.js",
+   "file": "settings/0203-wireInvitationCompanyFields.js",
    "area": "settings",
    "declarations": [
     "wireInvitationCompanyFields"
    ]
   },
   {
-   "file": "core/0194-invitationDeliveryText.js",
+   "file": "core/0204-invitationDeliveryText.js",
    "area": "core",
    "declarations": [
     "invitationDeliveryText",
@@ -1688,7 +1760,7 @@
    ]
   },
   {
-   "file": "settings/0195-openReleaseAdministration.js",
+   "file": "settings/0205-openReleaseAdministration.js",
    "area": "settings",
    "declarations": [
     "openReleaseAdministration",
@@ -1698,7 +1770,7 @@
    ]
   },
   {
-   "file": "core/0196-r159AfterRemoval.js",
+   "file": "core/0206-r159AfterRemoval.js",
    "area": "core",
    "declarations": [
     "r159AfterRemoval",
@@ -1706,42 +1778,42 @@
    ]
   },
   {
-   "file": "settings/0197-installCompanySwitcher.js",
+   "file": "settings/0207-installCompanySwitcher.js",
    "area": "settings",
    "declarations": [
     "installCompanySwitcher"
    ]
   },
   {
-   "file": "shell/0198-installSidebarNavigator.js",
+   "file": "shell/0208-installSidebarNavigator.js",
    "area": "shell",
    "declarations": [
     "installSidebarNavigator"
    ]
   },
   {
-   "file": "settings/0199-installSettingsUtility.js",
+   "file": "settings/0209-installSettingsUtility.js",
    "area": "settings",
    "declarations": [
     "installSettingsUtility"
    ]
   },
   {
-   "file": "ai/0200-installAgentCenterUtility.js",
+   "file": "ai/0210-installAgentCenterUtility.js",
    "area": "ai",
    "declarations": [
     "installAgentCenterUtility"
    ]
   },
   {
-   "file": "core/0201-installSideUtilityControls.js",
+   "file": "core/0211-installSideUtilityControls.js",
    "area": "core",
    "declarations": [
     "installSideUtilityControls"
    ]
   },
   {
-   "file": "shell/0202-installSidebarSearch.js",
+   "file": "shell/0212-installSidebarSearch.js",
    "area": "shell",
    "declarations": [
     "installSidebarSearch",
@@ -1752,21 +1824,21 @@
    ]
   },
   {
-   "file": "core/0203-installCoreBack.js",
+   "file": "core/0213-installCoreBack.js",
    "area": "core",
    "declarations": [
     "installCoreBack"
    ]
   },
   {
-   "file": "dashboard/0204-guardLegacyDashboard.js",
+   "file": "dashboard/0214-guardLegacyDashboard.js",
    "area": "dashboard",
    "declarations": [
     "guardLegacyDashboard"
    ]
   },
   {
-   "file": "shell/0205-installSidebarBrandHome.js",
+   "file": "shell/0215-installSidebarBrandHome.js",
    "area": "shell",
    "declarations": [
     "installSidebarBrandHome",
@@ -1774,7 +1846,7 @@
    ]
   },
   {
-   "file": "core/0206-installFind.js",
+   "file": "core/0216-installFind.js",
    "area": "core",
    "declarations": [
     "installFind",
@@ -1785,14 +1857,14 @@
    ]
   },
   {
-   "file": "settings/0207-mergeCompanyWorkspaces.js",
+   "file": "settings/0217-mergeCompanyWorkspaces.js",
    "area": "settings",
    "declarations": [
     "mergeCompanyWorkspaces"
    ]
   },
   {
-   "file": "core/0208-workspace.js",
+   "file": "core/0218-workspace.js",
    "area": "core",
    "declarations": [
     "workspace",
@@ -1803,7 +1875,7 @@
    ]
   },
   {
-   "file": "reports/0209-standardGifiByGlCode.js",
+   "file": "reports/0219-standardGifiByGlCode.js",
    "area": "reports",
    "declarations": [
     "standardGifiByGlCode",
@@ -1812,7 +1884,7 @@
    ]
   },
   {
-   "file": "core/0210-addDaysIso.js",
+   "file": "core/0220-addDaysIso.js",
    "area": "core",
    "declarations": [
     "addDaysIso",
@@ -1822,7 +1894,7 @@
    ]
   },
   {
-   "file": "settings/0211-standardPeriod.js",
+   "file": "settings/0221-standardPeriod.js",
    "area": "settings",
    "declarations": [
     "standardPeriod",
@@ -1830,7 +1902,7 @@
    ]
   },
   {
-   "file": "core/0212-bindDirtyForm.js",
+   "file": "core/0222-bindDirtyForm.js",
    "area": "core",
    "declarations": [
     "bindDirtyForm",
@@ -1838,7 +1910,7 @@
    ]
   },
   {
-   "file": "purchases/0213-isVendorCostAccount.js",
+   "file": "purchases/0223-isVendorCostAccount.js",
    "area": "purchases",
    "declarations": [
     "isVendorCostAccount",
@@ -1846,7 +1918,7 @@
    ]
   },
   {
-   "file": "core/0214-openCreateAccountPopup.js",
+   "file": "core/0224-openCreateAccountPopup.js",
    "area": "core",
    "declarations": [
     "openCreateAccountPopup",
@@ -1854,14 +1926,14 @@
    ]
   },
   {
-   "file": "ai/0215-setNativeSelectValue.js",
+   "file": "ai/0225-setNativeSelectValue.js",
    "area": "ai",
    "declarations": [
     "setNativeSelectValue"
    ]
   },
   {
-   "file": "core/0216-openQuickEntityPopup.js",
+   "file": "core/0226-openQuickEntityPopup.js",
    "area": "core",
    "declarations": [
     "openQuickEntityPopup",
@@ -1869,14 +1941,14 @@
    ]
   },
   {
-   "file": "settings/0217-currencyOptions.js",
+   "file": "settings/0227-currencyOptions.js",
    "area": "settings",
    "declarations": [
     "currencyOptions"
    ]
   },
   {
-   "file": "core/0218-termsChoice.js",
+   "file": "core/0228-termsChoice.js",
    "area": "core",
    "declarations": [
     "termsChoice",
@@ -1884,28 +1956,28 @@
    ]
   },
   {
-   "file": "sales/0219-customerStatusLabel.js",
+   "file": "sales/0229-customerStatusLabel.js",
    "area": "sales",
    "declarations": [
     "customerStatusLabel"
    ]
   },
   {
-   "file": "shell/0220-applyCompactFormLayout.js",
+   "file": "shell/0230-applyCompactFormLayout.js",
    "area": "shell",
    "declarations": [
     "applyCompactFormLayout"
    ]
   },
   {
-   "file": "core/0221-openingBalancePostMarkup.js",
+   "file": "core/0231-openingBalancePostMarkup.js",
    "area": "core",
    "declarations": [
     "openingBalancePostMarkup"
    ]
   },
   {
-   "file": "sales/0222-openCustomers.js",
+   "file": "sales/0232-openCustomers.js",
    "area": "sales",
    "declarations": [
     "openCustomers",
@@ -1913,14 +1985,14 @@
    ]
   },
   {
-   "file": "tax/0223-sharedTaxPresetCache.js",
+   "file": "tax/0233-sharedTaxPresetCache.js",
    "area": "tax",
    "declarations": [
     "sharedTaxPresetCache"
    ]
   },
   {
-   "file": "sales/0224-browserSalesTaxPresets.js",
+   "file": "sales/0234-browserSalesTaxPresets.js",
    "area": "sales",
    "declarations": [
     "browserSalesTaxPresets",
@@ -1929,14 +2001,14 @@
    ]
   },
   {
-   "file": "tax/0225-taxCodeLabel.js",
+   "file": "tax/0235-taxCodeLabel.js",
    "area": "tax",
    "declarations": [
     "taxCodeLabel"
    ]
   },
   {
-   "file": "banking/0226-bankTaxOptionPairs.js",
+   "file": "banking/0236-bankTaxOptionPairs.js",
    "area": "banking",
    "declarations": [
     "bankTaxOptionPairs",
@@ -1945,7 +2017,7 @@
    ]
   },
   {
-   "file": "purchases/0227-purchaseTaxCodeField.js",
+   "file": "purchases/0237-purchaseTaxCodeField.js",
    "area": "purchases",
    "declarations": [
     "purchaseTaxCodeField",
@@ -1953,7 +2025,7 @@
    ]
   },
   {
-   "file": "tax/0228-taxRatePctText.js",
+   "file": "tax/0238-taxRatePctText.js",
    "area": "tax",
    "declarations": [
     "taxRatePctText",
@@ -1962,21 +2034,21 @@
    ]
   },
   {
-   "file": "reports/0229-openTaxCodeReport.js",
+   "file": "reports/0239-openTaxCodeReport.js",
    "area": "reports",
    "declarations": [
     "openTaxCodeReport"
    ]
   },
   {
-   "file": "tax/0230-openTaxCodes.js",
+   "file": "tax/0240-openTaxCodes.js",
    "area": "tax",
    "declarations": [
     "openTaxCodes"
    ]
   },
   {
-   "file": "sales/0231-openSalesTaxRates.js",
+   "file": "sales/0241-openSalesTaxRates.js",
    "area": "sales",
    "declarations": [
     "openSalesTaxRates",
@@ -1986,14 +2058,14 @@
    ]
   },
   {
-   "file": "tax/0232-orgPstBps.js",
+   "file": "tax/0242-orgPstBps.js",
    "area": "tax",
    "declarations": [
     "orgPstBps"
    ]
   },
   {
-   "file": "core/0233-ratePctLabel.js",
+   "file": "core/0243-ratePctLabel.js",
    "area": "core",
    "declarations": [
     "ratePctLabel",
@@ -2009,14 +2081,14 @@
    ]
   },
   {
-   "file": "settings/0234-companyProfileFieldsHtml.js",
+   "file": "settings/0244-companyProfileFieldsHtml.js",
    "area": "settings",
    "declarations": [
     "companyProfileFieldsHtml"
    ]
   },
   {
-   "file": "core/0235-locationFieldsHtml.js",
+   "file": "core/0245-locationFieldsHtml.js",
    "area": "core",
    "declarations": [
     "locationFieldsHtml",
@@ -2024,7 +2096,7 @@
    ]
   },
   {
-   "file": "sales/0236-salesTaxPstName.js",
+   "file": "sales/0246-salesTaxPstName.js",
    "area": "sales",
    "declarations": [
     "salesTaxPstName",
@@ -2034,7 +2106,7 @@
    ]
   },
   {
-   "file": "core/0237-accountingNotePdf.js",
+   "file": "core/0247-accountingNotePdf.js",
    "area": "core",
    "declarations": [
     "accountingNotePdf",
@@ -2044,7 +2116,7 @@
    ]
   },
   {
-   "file": "sales/0238-openInvoices.js",
+   "file": "sales/0248-openInvoices.js",
    "area": "sales",
    "declarations": [
     "openInvoices",
@@ -2052,14 +2124,14 @@
    ]
   },
   {
-   "file": "core/0239-openDocumentView.js",
+   "file": "core/0249-openDocumentView.js",
    "area": "core",
    "declarations": [
     "openDocumentView"
    ]
   },
   {
-   "file": "purchases/0240-openVendors.js",
+   "file": "purchases/0250-openVendors.js",
    "area": "purchases",
    "declarations": [
     "openVendors",
@@ -2067,7 +2139,7 @@
    ]
   },
   {
-   "file": "core/0241-openPayments.js",
+   "file": "core/0251-openPayments.js",
    "area": "core",
    "declarations": [
     "openPayments",
@@ -2075,21 +2147,21 @@
    ]
   },
   {
-   "file": "guided/0242-openGuidedQuestionModal.js",
+   "file": "guided/0252-openGuidedQuestionModal.js",
    "area": "guided",
    "declarations": [
     "openGuidedQuestionModal"
    ]
   },
   {
-   "file": "core/0243-reviewWorkspaceStates.js",
+   "file": "core/0253-reviewWorkspaceStates.js",
    "area": "core",
    "declarations": [
     "reviewWorkspaceStates"
    ]
   },
   {
-   "file": "banking/0244-teghBankMutation.js",
+   "file": "banking/0254-teghBankMutation.js",
    "area": "banking",
    "declarations": [
     "teghBankMutation",
@@ -2104,7 +2176,7 @@
    ]
   },
   {
-   "file": "core/0245-converterSafeText.js",
+   "file": "core/0255-converterSafeText.js",
    "area": "core",
    "declarations": [
     "converterSafeText",
@@ -2112,7 +2184,7 @@
    ]
   },
   {
-   "file": "banking/0246-renderBankStatementConverterPanel.js",
+   "file": "banking/0256-renderBankStatementConverterPanel.js",
    "area": "banking",
    "declarations": [
     "renderBankStatementConverterPanel",
@@ -2121,28 +2193,28 @@
    ]
   },
   {
-   "file": "reports/0247-openFinancialAccounts.js",
+   "file": "reports/0257-openFinancialAccounts.js",
    "area": "reports",
    "declarations": [
     "openFinancialAccounts"
    ]
   },
   {
-   "file": "banking/0248-openBankReconciliationCompletion.js",
+   "file": "banking/0258-openBankReconciliationCompletion.js",
    "area": "banking",
    "declarations": [
     "openBankReconciliationCompletion"
    ]
   },
   {
-   "file": "shell/0249-r15Dialog.js",
+   "file": "shell/0259-r15Dialog.js",
    "area": "shell",
    "declarations": [
     "r15Dialog"
    ]
   },
   {
-   "file": "banking/0250-openLegacyBankReconciliation.js",
+   "file": "banking/0260-openLegacyBankReconciliation.js",
    "area": "banking",
    "declarations": [
     "openLegacyBankReconciliation",
@@ -2150,35 +2222,35 @@
    ]
   },
   {
-   "file": "core/0251-late.js",
+   "file": "core/0261-late.js",
    "area": "core",
    "declarations": [
     "late"
    ]
   },
   {
-   "file": "banking/0252-openBankTransfers.js",
+   "file": "banking/0262-openBankTransfers.js",
    "area": "banking",
    "declarations": [
     "openBankTransfers"
    ]
   },
   {
-   "file": "reports/0253-openPeriodTrialBalance.js",
+   "file": "reports/0263-openPeriodTrialBalance.js",
    "area": "reports",
    "declarations": [
     "openPeriodTrialBalance"
    ]
   },
   {
-   "file": "purchases/0254-openExpenseVouchers.js",
+   "file": "purchases/0264-openExpenseVouchers.js",
    "area": "purchases",
    "declarations": [
     "openExpenseVouchers"
    ]
   },
   {
-   "file": "core/0255-journalEntryTabs.js",
+   "file": "core/0265-journalEntryTabs.js",
    "area": "core",
    "declarations": [
     "journalEntryTabs",
@@ -2186,14 +2258,14 @@
    ]
   },
   {
-   "file": "banking/0256-openInterbankJournal.js",
+   "file": "banking/0266-openInterbankJournal.js",
    "area": "banking",
    "declarations": [
     "openInterbankJournal"
    ]
   },
   {
-   "file": "core/0257-R187_ADD.js",
+   "file": "core/0267-R187_ADD.js",
    "area": "core",
    "declarations": [
     "R187_ADD",
@@ -2205,14 +2277,14 @@
    ]
   },
   {
-   "file": "shell/0258-r187QuickAddDialog.js",
+   "file": "shell/0268-r187QuickAddDialog.js",
    "area": "shell",
    "declarations": [
     "r187QuickAddDialog"
    ]
   },
   {
-   "file": "core/0259-r187InstallQuickAdd.js",
+   "file": "core/0269-r187InstallQuickAdd.js",
    "area": "core",
    "declarations": [
     "r187InstallQuickAdd",
@@ -2220,7 +2292,7 @@
    ]
   },
   {
-   "file": "payroll-canada/0260-payrollModeCopy.js",
+   "file": "payroll-canada/0270-payrollModeCopy.js",
    "area": "payroll-canada",
    "declarations": [
     "payrollModeCopy",
@@ -2229,7 +2301,7 @@
    ]
   },
   {
-   "file": "sales/0261-openSalesPurchaseDefaults.js",
+   "file": "sales/0271-openSalesPurchaseDefaults.js",
    "area": "sales",
    "declarations": [
     "openSalesPurchaseDefaults",
@@ -2237,7 +2309,7 @@
    ]
   },
   {
-   "file": "payroll-canada/0262-openPayrollQuickCalculator.js",
+   "file": "payroll-canada/0272-openPayrollQuickCalculator.js",
    "area": "payroll-canada",
    "declarations": [
     "openPayrollQuickCalculator",
@@ -2250,14 +2322,14 @@
    ]
   },
   {
-   "file": "banking/0263-gifiStatementForType.js",
+   "file": "banking/0273-gifiStatementForType.js",
    "area": "banking",
    "declarations": [
     "gifiStatementForType"
    ]
   },
   {
-   "file": "reports/0264-gifiWholeDollars.js",
+   "file": "reports/0274-gifiWholeDollars.js",
    "area": "reports",
    "declarations": [
     "gifiWholeDollars",
@@ -2267,7 +2339,7 @@
    ]
   },
   {
-   "file": "core/0265-openOpeningBalances.js",
+   "file": "core/0275-openOpeningBalances.js",
    "area": "core",
    "declarations": [
     "openOpeningBalances",
@@ -2275,14 +2347,14 @@
    ]
   },
   {
-   "file": "reports/0266-openLedgers.js",
+   "file": "reports/0276-openLedgers.js",
    "area": "reports",
    "declarations": [
     "openLedgers"
    ]
   },
   {
-   "file": "inventory/0267-openProducts.js",
+   "file": "inventory/0277-openProducts.js",
    "area": "inventory",
    "declarations": [
     "openProducts",
@@ -2290,14 +2362,14 @@
    ]
   },
   {
-   "file": "reports/0268-dayBookCsv.js",
+   "file": "reports/0278-dayBookCsv.js",
    "area": "reports",
    "declarations": [
     "dayBookCsv"
    ]
   },
   {
-   "file": "core/0269-VOID_SOURCE_TYPES.js",
+   "file": "core/0279-VOID_SOURCE_TYPES.js",
    "area": "core",
    "declarations": [
     "VOID_SOURCE_TYPES",
@@ -2309,14 +2381,14 @@
    ]
   },
   {
-   "file": "reports/0270-openAgeing.js",
+   "file": "reports/0280-openAgeing.js",
    "area": "reports",
    "declarations": [
     "openAgeing"
    ]
   },
   {
-   "file": "payroll-canada/0271-openPayrollHistory.js",
+   "file": "payroll-canada/0281-openPayrollHistory.js",
    "area": "payroll-canada",
    "declarations": [
     "openPayrollHistory",
@@ -2324,14 +2396,14 @@
    ]
   },
   {
-   "file": "settings/0272-openBackup.js",
+   "file": "settings/0282-openBackup.js",
    "area": "settings",
    "declarations": [
     "openBackup"
    ]
   },
   {
-   "file": "core/0273-openClientViewLinks.js",
+   "file": "core/0283-openClientViewLinks.js",
    "area": "core",
    "declarations": [
     "openClientViewLinks",
@@ -2339,14 +2411,14 @@
    ]
   },
   {
-   "file": "settings/0274-openUsers.js",
+   "file": "settings/0284-openUsers.js",
    "area": "settings",
    "declarations": [
     "openUsers"
    ]
   },
   {
-   "file": "core/0275-r159DeletionRequestsHtml.js",
+   "file": "core/0285-r159DeletionRequestsHtml.js",
    "area": "core",
    "declarations": [
     "r159DeletionRequestsHtml",
@@ -2355,14 +2427,14 @@
    ]
   },
   {
-   "file": "shell/0276-r174PageToText.js",
+   "file": "shell/0286-r174PageToText.js",
    "area": "shell",
    "declarations": [
     "r174PageToText"
    ]
   },
   {
-   "file": "reports/0277-reportBuilderAllowed.js",
+   "file": "reports/0287-reportBuilderAllowed.js",
    "area": "reports",
    "declarations": [
     "reportBuilderAllowed",
@@ -2370,7 +2442,7 @@
    ]
   },
   {
-   "file": "settings/0278-openSiteReleaseSettings.js",
+   "file": "settings/0288-openSiteReleaseSettings.js",
    "area": "settings",
    "declarations": [
     "openSiteReleaseSettings",
@@ -2378,7 +2450,7 @@
    ]
   },
   {
-   "file": "core/0279-openQaGuardian.js",
+   "file": "core/0289-openQaGuardian.js",
    "area": "core",
    "declarations": [
     "openQaGuardian",
@@ -2386,14 +2458,14 @@
    ]
   },
   {
-   "file": "settings/0280-openCurrencies.js",
+   "file": "settings/0290-openCurrencies.js",
    "area": "settings",
    "declarations": [
     "openCurrencies"
    ]
   },
   {
-   "file": "core/0281-r181Policies.js",
+   "file": "core/0291-r181Policies.js",
    "area": "core",
    "declarations": [
     "r181Policies",
@@ -2401,14 +2473,14 @@
    ]
   },
   {
-   "file": "settings/0282-r181DatedCompany.js",
+   "file": "settings/0292-r181DatedCompany.js",
    "area": "settings",
    "declarations": [
     "r181DatedCompany"
    ]
   },
   {
-   "file": "core/0283-R181_DATE_FIELDS.js",
+   "file": "core/0293-R181_DATE_FIELDS.js",
    "area": "core",
    "declarations": [
     "R181_DATE_FIELDS",
@@ -2416,21 +2488,21 @@
    ]
   },
   {
-   "file": "settings/0284-r181RenderCurrencies.js",
+   "file": "settings/0294-r181RenderCurrencies.js",
    "area": "settings",
    "declarations": [
     "r181RenderCurrencies"
    ]
   },
   {
-   "file": "shell/0285-r182CloseModal.js",
+   "file": "shell/0295-r182CloseModal.js",
    "area": "shell",
    "declarations": [
     "r182CloseModal"
    ]
   },
   {
-   "file": "banking/0286-r182AddBankTransaction.js",
+   "file": "banking/0296-r182AddBankTransaction.js",
    "area": "banking",
    "declarations": [
     "r182AddBankTransaction",
@@ -2441,21 +2513,21 @@
    ]
   },
   {
-   "file": "sales/0287-r182DecorateInvoiceDetails.js",
+   "file": "sales/0297-r182DecorateInvoiceDetails.js",
    "area": "sales",
    "declarations": [
     "r182DecorateInvoiceDetails"
    ]
   },
   {
-   "file": "shell/0288-r182Modal.js",
+   "file": "shell/0298-r182Modal.js",
    "area": "shell",
    "declarations": [
     "r182Modal"
    ]
   },
   {
-   "file": "core/0289-r182EntryTable.js",
+   "file": "core/0299-r182EntryTable.js",
    "area": "core",
    "declarations": [
     "r182EntryTable",
@@ -2463,14 +2535,14 @@
    ]
   },
   {
-   "file": "sales/0290-r182InvoiceHistory.js",
+   "file": "sales/0300-r182InvoiceHistory.js",
    "area": "sales",
    "declarations": [
     "r182InvoiceHistory"
    ]
   },
   {
-   "file": "banking/0291-r183SortBank.js",
+   "file": "banking/0301-r183SortBank.js",
    "area": "banking",
    "declarations": [
     "r183SortBank",
@@ -2478,14 +2550,14 @@
    ]
   },
   {
-   "file": "settings/0292-openPeriodLocks.js",
+   "file": "settings/0302-openPeriodLocks.js",
    "area": "settings",
    "declarations": [
     "openPeriodLocks"
    ]
   },
   {
-   "file": "core/0293-openRates.js",
+   "file": "core/0303-openRates.js",
    "area": "core",
    "declarations": [
     "openRates",
@@ -2498,7 +2570,7 @@
    ]
   },
   {
-   "file": "reports/0294-auditActionLabel.js",
+   "file": "reports/0304-auditActionLabel.js",
    "area": "reports",
    "declarations": [
     "auditActionLabel",
@@ -2507,14 +2579,14 @@
    ]
   },
   {
-   "file": "core/0295-openIntegrity.js",
+   "file": "core/0305-openIntegrity.js",
    "area": "core",
    "declarations": [
     "openIntegrity"
    ]
   },
   {
-   "file": "guided/0296-tutorialSteps.js",
+   "file": "guided/0306-tutorialSteps.js",
    "area": "guided",
    "declarations": [
     "tutorialSteps",
@@ -2528,7 +2600,7 @@
    ]
   },
   {
-   "file": "core/0297-faqs.js",
+   "file": "core/0307-faqs.js",
    "area": "core",
    "declarations": [
     "faqs",
@@ -2536,7 +2608,7 @@
    ]
   },
   {
-   "file": "reports/0298-openCashFlowLegacy.js",
+   "file": "reports/0308-openCashFlowLegacy.js",
    "area": "reports",
    "declarations": [
     "openCashFlowLegacy",
@@ -2555,7 +2627,7 @@
    ]
   },
   {
-   "file": "core/0299-openWorkspacePreferences.js",
+   "file": "core/0309-openWorkspacePreferences.js",
    "area": "core",
    "declarations": [
     "openWorkspacePreferences",
@@ -2563,7 +2635,7 @@
    ]
   },
   {
-   "file": "dashboard/0300-canonicalNotificationBell.js",
+   "file": "dashboard/0310-canonicalNotificationBell.js",
    "area": "dashboard",
    "declarations": [
     "canonicalNotificationBell",
@@ -2573,7 +2645,7 @@
    ]
   },
   {
-   "file": "shell/0301-legacyGlobalSearchItems.js",
+   "file": "shell/0311-legacyGlobalSearchItems.js",
    "area": "shell",
    "declarations": [
     "legacyGlobalSearchItems",
@@ -2582,14 +2654,14 @@
    ]
   },
   {
-   "file": "settings/0302-installProfileMenuActions.js",
+   "file": "settings/0312-installProfileMenuActions.js",
    "area": "settings",
    "declarations": [
     "installProfileMenuActions"
    ]
   },
   {
-   "file": "guided/0303-bookkeepingModeMeta.js",
+   "file": "guided/0313-bookkeepingModeMeta.js",
    "area": "guided",
    "declarations": [
     "bookkeepingModeMeta",
@@ -2598,7 +2670,7 @@
    ]
   },
   {
-   "file": "core/0304-r182ModeReviewItems.js",
+   "file": "core/0314-r182ModeReviewItems.js",
    "area": "core",
    "declarations": [
     "r182ModeReviewItems",
@@ -2606,42 +2678,42 @@
    ]
   },
   {
-   "file": "guided/0305-wireBookkeepingModeMenu.js",
+   "file": "guided/0315-wireBookkeepingModeMenu.js",
    "area": "guided",
    "declarations": [
     "wireBookkeepingModeMenu"
    ]
   },
   {
-   "file": "core/0306-installBookkeepingTopButton.js",
+   "file": "core/0316-installBookkeepingTopButton.js",
    "area": "core",
    "declarations": [
     "installBookkeepingTopButton"
    ]
   },
   {
-   "file": "dashboard/0307-openTeghNotificationCenter.js",
+   "file": "dashboard/0317-openTeghNotificationCenter.js",
    "area": "dashboard",
    "declarations": [
     "openTeghNotificationCenter"
    ]
   },
   {
-   "file": "core/0308-installBell.js",
+   "file": "core/0318-installBell.js",
    "area": "core",
    "declarations": [
     "installBell"
    ]
   },
   {
-   "file": "inventory/0309-loadProducts.js",
+   "file": "inventory/0319-loadProducts.js",
    "area": "inventory",
    "declarations": [
     "loadProducts"
    ]
   },
   {
-   "file": "core/0310-setReactValue.js",
+   "file": "core/0320-setReactValue.js",
    "area": "core",
    "declarations": [
     "setReactValue",
@@ -2650,7 +2722,7 @@
    ]
   },
   {
-   "file": "sales/0311-findInvoicePage.js",
+   "file": "sales/0321-findInvoicePage.js",
    "area": "sales",
    "declarations": [
     "findInvoicePage",
@@ -2658,14 +2730,14 @@
    ]
   },
   {
-   "file": "core/0312-enhanceCoreForms.js",
+   "file": "core/0322-enhanceCoreForms.js",
    "area": "core",
    "declarations": [
     "enhanceCoreForms"
    ]
   },
   {
-   "file": "payroll-canada/0313-installPayrollSetupReturnRepair.js",
+   "file": "payroll-canada/0323-installPayrollSetupReturnRepair.js",
    "area": "payroll-canada",
    "declarations": [
     "installPayrollSetupReturnRepair",
@@ -2673,7 +2745,7 @@
    ]
   },
   {
-   "file": "core/0314-enhanceCustomForms.js",
+   "file": "core/0324-enhanceCustomForms.js",
    "area": "core",
    "declarations": [
     "enhanceCustomForms",
@@ -2681,21 +2753,21 @@
    ]
   },
   {
-   "file": "reports/0315-applyFinancialTableSemantics.js",
+   "file": "reports/0325-applyFinancialTableSemantics.js",
    "area": "reports",
    "declarations": [
     "applyFinancialTableSemantics"
    ]
   },
   {
-   "file": "settings/0316-enhanceCompanyWizard.js",
+   "file": "settings/0326-enhanceCompanyWizard.js",
    "area": "settings",
    "declarations": [
     "enhanceCompanyWizard"
    ]
   },
   {
-   "file": "core/0317-interceptRateLinks.js",
+   "file": "core/0327-interceptRateLinks.js",
    "area": "core",
    "declarations": [
     "interceptRateLinks",
@@ -2711,7 +2783,7 @@
    ]
   },
   {
-   "file": "ai/0318-scheduleNativeAgentOpportunistic.js",
+   "file": "ai/0328-scheduleNativeAgentOpportunistic.js",
    "area": "ai",
    "declarations": [
     "scheduleNativeAgentOpportunistic",
@@ -2721,21 +2793,21 @@
    ]
   },
   {
-   "file": "sales/0319-openInvoiceIntelligence.js",
+   "file": "sales/0329-openInvoiceIntelligence.js",
    "area": "sales",
    "declarations": [
     "openInvoiceIntelligence"
    ]
   },
   {
-   "file": "settings/0320-mountCompanyFeed.js",
+   "file": "settings/0330-mountCompanyFeed.js",
    "area": "settings",
    "declarations": [
     "mountCompanyFeed"
    ]
   },
   {
-   "file": "core/0321-openDocumentIntake.js",
+   "file": "core/0331-openDocumentIntake.js",
    "area": "core",
    "declarations": [
     "openDocumentIntake",
@@ -2743,7 +2815,7 @@
    ]
   },
   {
-   "file": "payroll-canada/0322-payrollTaxAdapter.js",
+   "file": "payroll-canada/0332-payrollTaxAdapter.js",
    "area": "payroll-canada",
    "declarations": [
     "payrollTaxAdapter",
@@ -2752,7 +2824,7 @@
    ]
   },
   {
-   "file": "ai/0323-nativeAgentViews.js",
+   "file": "ai/0333-nativeAgentViews.js",
    "area": "ai",
    "declarations": [
     "nativeAgentViews",
@@ -2763,14 +2835,14 @@
    ]
   },
   {
-   "file": "settings/0324-nativeAgentDefaultPeriod.js",
+   "file": "settings/0334-nativeAgentDefaultPeriod.js",
    "area": "settings",
    "declarations": [
     "nativeAgentDefaultPeriod"
    ]
   },
   {
-   "file": "ai/0325-nativeAgentClassLabel.js",
+   "file": "ai/0335-nativeAgentClassLabel.js",
    "area": "ai",
    "declarations": [
     "nativeAgentClassLabel",
@@ -2790,14 +2862,14 @@
    ]
   },
   {
-   "file": "core/0326-openMonthEndClose.js",
+   "file": "core/0336-openMonthEndClose.js",
    "area": "core",
    "declarations": [
     "openMonthEndClose"
    ]
   },
   {
-   "file": "settings/0327-openNativeAgentSettings.js",
+   "file": "settings/0337-openNativeAgentSettings.js",
    "area": "settings",
    "declarations": [
     "openNativeAgentSettings",
@@ -2815,28 +2887,28 @@
    ]
   },
   {
-   "file": "core/0328-commandExecutionParameters.js",
+   "file": "core/0338-commandExecutionParameters.js",
    "area": "core",
    "declarations": [
     "commandExecutionParameters"
    ]
   },
   {
-   "file": "settings/0329-assistPeriodLabel.js",
+   "file": "settings/0339-assistPeriodLabel.js",
    "area": "settings",
    "declarations": [
     "assistPeriodLabel"
    ]
   },
   {
-   "file": "reports/0330-assistReportParameters.js",
+   "file": "reports/0340-assistReportParameters.js",
    "area": "reports",
    "declarations": [
     "assistReportParameters"
    ]
   },
   {
-   "file": "ai/0331-assistInterpretationReady.js",
+   "file": "ai/0341-assistInterpretationReady.js",
    "area": "ai",
    "declarations": [
     "assistInterpretationReady",
@@ -2847,14 +2919,14 @@
    ]
   },
   {
-   "file": "banking/0332-assistReconciliationChoices.js",
+   "file": "banking/0342-assistReconciliationChoices.js",
    "area": "banking",
    "declarations": [
     "assistReconciliationChoices"
    ]
   },
   {
-   "file": "ai/0333-assistSelectedDecisions.js",
+   "file": "ai/0343-assistSelectedDecisions.js",
    "area": "ai",
    "declarations": [
     "assistSelectedDecisions",
@@ -2863,7 +2935,7 @@
    ]
   },
   {
-   "file": "banking/0334-assistReconciliationMarkup.js",
+   "file": "banking/0344-assistReconciliationMarkup.js",
    "area": "banking",
    "declarations": [
     "assistReconciliationMarkup",
@@ -2871,28 +2943,28 @@
    ]
   },
   {
-   "file": "core/0335-commandParameterForm.js",
+   "file": "core/0345-commandParameterForm.js",
    "area": "core",
    "declarations": [
     "commandParameterForm"
    ]
   },
   {
-   "file": "ai/0336-assistNiceDate.js",
+   "file": "ai/0346-assistNiceDate.js",
    "area": "ai",
    "declarations": [
     "assistNiceDate"
    ]
   },
   {
-   "file": "settings/0337-assistNicePeriod.js",
+   "file": "settings/0347-assistNicePeriod.js",
    "area": "settings",
    "declarations": [
     "assistNicePeriod"
    ]
   },
   {
-   "file": "ai/0338-assistPlainSummary.js",
+   "file": "ai/0348-assistPlainSummary.js",
    "area": "ai",
    "declarations": [
     "assistPlainSummary",
@@ -2903,14 +2975,14 @@
    ]
   },
   {
-   "file": "reports/0339-assistFullReportAction.js",
+   "file": "reports/0349-assistFullReportAction.js",
    "area": "reports",
    "declarations": [
     "assistFullReportAction"
    ]
   },
   {
-   "file": "ai/0340-assistNameFromQuestion.js",
+   "file": "ai/0350-assistNameFromQuestion.js",
    "area": "ai",
    "declarations": [
     "assistNameFromQuestion",
@@ -2918,28 +2990,28 @@
    ]
   },
   {
-   "file": "settings/0341-assistRememberQuestion.js",
+   "file": "settings/0351-assistRememberQuestion.js",
    "area": "settings",
    "declarations": [
     "assistRememberQuestion"
    ]
   },
   {
-   "file": "core/0342-openCommandCentre.js",
+   "file": "core/0352-openCommandCentre.js",
    "area": "core",
    "declarations": [
     "openCommandCentre"
    ]
   },
   {
-   "file": "banking/0343-openAdvancedReconciliation.js",
+   "file": "banking/0353-openAdvancedReconciliation.js",
    "area": "banking",
    "declarations": [
     "openAdvancedReconciliation"
    ]
   },
   {
-   "file": "shell/0344-keyboardShortcuts.js",
+   "file": "shell/0354-keyboardShortcuts.js",
    "area": "shell",
    "declarations": [
     "keyboardShortcuts",
@@ -2947,28 +3019,126 @@
    ]
   },
   {
-   "file": "core/0345-removeLegacyTopQuickActions.js",
+   "file": "core/0355-removeLegacyTopQuickActions.js",
    "area": "core",
    "declarations": [
     "removeLegacyTopQuickActions"
    ]
   },
   {
-   "file": "shell/0346-openKeyboardShortcutHelp.js",
+   "file": "shell/0356-openKeyboardShortcutHelp.js",
    "area": "shell",
    "declarations": [
     "openKeyboardShortcutHelp"
    ]
   },
   {
-   "file": "core/0347-installQuickKeys.js",
+   "file": "core/0357-installQuickKeys.js",
    "area": "core",
    "declarations": [
     "installQuickKeys"
    ]
   },
   {
-   "file": "shell/0348-restoreHistoryRoute.js",
+   "file": "sales/0358-routes_.js",
+   "area": "sales",
+   "declarations": [
+    "routes "
+   ]
+  },
+  {
+   "file": "core/0359-routes_.js",
+   "area": "core",
+   "declarations": [
+    "routes "
+   ]
+  },
+  {
+   "file": "inventory/0360-routes_.js",
+   "area": "inventory",
+   "declarations": [
+    "routes "
+   ]
+  },
+  {
+   "file": "reports/0361-routes_.js",
+   "area": "reports",
+   "declarations": [
+    "routes "
+   ]
+  },
+  {
+   "file": "purchases/0362-routes_.js",
+   "area": "purchases",
+   "declarations": [
+    "routes "
+   ]
+  },
+  {
+   "file": "banking/0363-routes_.js",
+   "area": "banking",
+   "declarations": [
+    "routes "
+   ]
+  },
+  {
+   "file": "payroll-world/0364-routes_.js",
+   "area": "payroll-world",
+   "declarations": [
+    "routes "
+   ]
+  },
+  {
+   "file": "payroll-canada/0365-routes_.js",
+   "area": "payroll-canada",
+   "declarations": [
+    "routes "
+   ]
+  },
+  {
+   "file": "guided/0366-routes_.js",
+   "area": "guided",
+   "declarations": [
+    "routes "
+   ]
+  },
+  {
+   "file": "ai/0367-routes_.js",
+   "area": "ai",
+   "declarations": [
+    "routes "
+   ]
+  },
+  {
+   "file": "settings/0368-routes_.js",
+   "area": "settings",
+   "declarations": [
+    "routes "
+   ]
+  },
+  {
+   "file": "dashboard/0369-routes_.js",
+   "area": "dashboard",
+   "declarations": [
+    "routes "
+   ]
+  },
+  {
+   "file": "india/0370-routes_.js",
+   "area": "india",
+   "declarations": [
+    "routes "
+   ]
+  },
+  {
+   "file": "tax/0371-routes_.js",
+   "area": "tax",
+   "declarations": [
+    "routes "
+   ]
+  },
+  {
+   "file": "shell/0372-restoreHistoryRoute.js",
    "area": "shell",
    "declarations": [
     "restoreHistoryRoute",
@@ -2976,7 +3146,7 @@
    ]
   },
   {
-   "file": "core/0349-init.js",
+   "file": "core/0373-init.js",
    "area": "core",
    "declarations": [
     "init",

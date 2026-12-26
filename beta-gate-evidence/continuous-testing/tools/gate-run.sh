@@ -11,7 +11,10 @@ bash /srv/gate/t/reset.sh "$ZIP" "$TAG"
 : > /var/lib/mysql/vm-slow.log; mysql -e "SET GLOBAL log_output='FILE'; SET GLOBAL long_query_time=5; SET GLOBAL log_slow_verbosity='query_plan,explain'; SET GLOBAL slow_query_log=1"
 bash /srv/gate/t/paths.sh > /dev/null 2>&1; tail -1 /srv/gate/ev/paths.txt
 cd /srv/gate/t && bash run-all.sh > /srv/gate/ev/run-all.log 2>&1
-rm -f /srv/gate/ev/r144ui.json; for v in '1440 900 desk' '390 844 phone'; do NODE_EXTRA_CA_CERTS=/srv/gate/pki/ca.crt timeout 400 node journeys144.mjs $v > /dev/null 2>&1; done
+# R227 G-13: the R144 journeys need the MFA helper like every other suite (the owner has MFA after 34-mfa); their output
+# is kept, and a missing result file is a failure instead of 22 checks silently left out of the tally.
+rm -f /srv/gate/ev/r144ui.json; for v in '1440 900 desk' '390 844 phone'; do NODE_EXTRA_CA_CERTS=/srv/gate/pki/ca.crt NODE_OPTIONS="--import /srv/gate/t/mfa-preload.mjs" timeout 400 node journeys144.mjs $v >> /srv/gate/ev/journeys144.log 2>&1 || echo "FAIL     R144UI-$v journeys144.mjs exited with an error (see ev/journeys144.log)" >> /srv/gate/ev/run-all.log; done
+[ -s /srv/gate/ev/r144ui.json ] || echo "FAIL     R144UI     journeys144.mjs wrote no results" >> /srv/gate/ev/run-all.log
 grep -E "^(FAIL|BLOCKED)" /srv/gate/ev/run-all.log | head -20
 python3 aggregate.py | head -2
 cp /var/lib/mysql/vm-slow.log /srv/gate/ev/slow-queries.log 2>/dev/null; echo "SLOW-QUERIES: $(grep -c Query_time /var/lib/mysql/vm-slow.log 2>/dev/null)"

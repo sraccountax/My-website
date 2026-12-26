@@ -1,0 +1,11 @@
+PASS     UI-01-phone Dashboard shows the Tegh brief with the cash line ($4,887.00) and a link to all insights | Tegh briefWorked out from your books just nowSee All InsightsCash in the bank is $4,887.00, up $4,943.50 from 30 days ago.2 customer invoices are overdue ($2,59
+PASS     UI-02-phone "See all insights" opens Tegh Intelligence with findings, the chase list (Lakeview Dental  | Tegh Intelligence | Lakeview Dental$2,260.00 overdue across 1 invoice; the oldes
+PASS     UI-03-phone "Not a problem" marks a finding, and Undo restores it | 6→5→6
+PASS     UI-04-phone What-if: adding $1,000 a month shows a runway sentence | Even with $1,000.00 more a month, cash would still grow by about $1,443.50 a month.
+PASS     UI-05-phone A finding's Open button goes to its screen (duplicate vendor invoice → Vendor Invoice Regi | Vendor Invoice & Note Register
+PASS     UI-06-phone Match and Post: the pending Rogers line shows "Suggested: 6300 · Telephone and Internet ·  | Suggested: 6300 · Telephone and Internet · ON67% sureYou posted “Rogers Wireless Pad” to 6300 Telephone and Internet wit | 6300 · Telephone and Internet | ON · Ontario — HST 13% · tax included | still
+PASS     UI-07-phone Tegh Assist answers "how much did I spend on telephone this year" from the books: $1,000.0 | You spent $1,000.00 on 6300 Telephone and Internet in this year.Worked out by Tegh from your posted books · this year (2026-01-01 to 2026-10
+PASS     UI-08-phone Tegh Assist "top customers this year" lists Lakeview Dental first | Your biggest customer in this year was Lakeview Dental ($2,000.00 before tax, 1 invoice).Lakeview Dental$2,000.00Coastal Rentals$1,300.00Wor
+PASS     UI-09-phone Tegh Assist "anything unusual?" opens Tegh Intelligence | Tegh Intelligence
+PASS     UI-10-phone Ordinary Assist requests still route as before ("who owes me money" → receivables answer) | Receivable AgeingAs of Oct 1, 2026Customers owe you $3,649.00 in total.$2,599.00 of that is overdue · 4 open invoicesSee the detailsCurrent outstanding balances
+PASS     UI-JS-phone No JavaScript errors | 
