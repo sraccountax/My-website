@@ -774,3 +774,12 @@ Open: V-35 and V-36 (slow screens: Audit History 8–9.5 s, Collections 8.6–11
   - payroll coverage 32/32, payroll journey 20/20, create-again 4/4, first-time journey 33/33.
 - Crawl started 04:55 IST (`tools/round21-crawl.sh`). It covers 15 required configurations plus one extra: a UK company asked for Guided, which should end in Full Accounting.
   - Matrix companies come from `tools/round21-setup.mjs`: India country (INR), India edition (edition IN) and UK.
+
+## Round 21: crawl result and R226 fixes (26 Dec 2026 IST)
+- **Crawl on R225:** 16/16 configurations completed (merge `executed 15/15` required). It covered 131 screens and 12,188 controls, 26 more screens than round 20.
+- **Triage:** every finding was reviewed against its screenshot.
+  - 9 real defects: V-46 to V-54, listed in `r226/DEFECTS.md`.
+  - The rest are false alarms, explained in the same file.
+- **Fixes:** all 9 are fixed in R226 (browser assets only). Regressions MR-89 to MR-96 fail on R225 (0/8) and pass on R226 (8/8).
+- **Before packaging:** every round 21 suite is being re-run on R226 (`round21b-suites.sh`). An earlier R224-suite rerun was invalid, because I passed a wrong `GATE_L1` value. I stopped it, and it is not counted.
+- **Next:** build the R226 package on R224, then run the full gate on the exact ZIP.

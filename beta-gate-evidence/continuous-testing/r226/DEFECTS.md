@@ -1,0 +1,35 @@
+# R226 defect register (round 21 crawl, 26 Dec 2026 IST)
+
+Source: the round 21 inventory crawl on R225.
+- Configurations: 16 (15 required plus a UK company asked for Guided).
+- Coverage: 131 screens, 12,188 controls. The crawl reached 26 more screens than round 20.
+- Findings: 129 raw findings across all configurations, reviewed one by one against their screenshots.
+
+Every fix has a regression in `tools/monkey/regress-r226.mjs`. Each check was run against the R225 files (`OLD=1` serves them to the browser) and failed, then against R226 and passed:
+- `regress-r226-on-r225.json`: 0/8
+- `regress-r226-on-r226.json`: 8/8
+
+| ID | Where | Expected | Actual on R225 | Root cause | Fix (R226) | Regression | Status |
+|---|---|---|---|---|---|---|---|
+| V-46 | Company Details, company outside Canada | Country-neutral tax labels | "Registered for GST/HST", "GST/HST Number", a GST/HST rate field and "GST/HST and PST are calculated separately" on a UK and an India company | The labels were written for Canada; only the tax guide below them followed the country | The labels follow the Country field. Outside Canada they read "Registered to charge sales tax, VAT or GST" and "Tax registration number"; the GST/HST rate and PST fields are hidden. Canada is unchanged | MR-89 | FIXED |
+| V-47 | Account & Access › Company Access | Values wrap between words | The Mode column showed "Standar / d" on every row at 1440 px | A theme rule set `overflow-wrap:anywhere !important` on all text cells, which also shrinks a column's minimum width | On this table, cells use `overflow-wrap:break-word`: long values still wrap, short words stay whole | MR-93 | FIXED |
+| V-48 | Help Centre heading band | Readable text | The small heading, sentence and search label were dark brown on copper: 1.1:1 to 2.1:1 | The R203 theme gave them graphite / secondary ink on the copper fill | They use the on-copper ink: 7:1 in light mode, 5.1:1 in dark mode | MR-91 | FIXED |
+| V-49 | India edition › Payroll pages | One page per menu item (owner rule U6) | One "Payroll" page with Pay runs / Salary structures / Registers tabs repeating the menu | An older tabbed page | Each page has its own title and route (`india-payroll-runs`, `-structures`, `-registers`); the tab row is removed. A reload keeps the page | MR-92 | FIXED |
+| V-50 | New Expense Voucher | The boxes in a row line up | The "(net, before tax)" note between the label and the box pushed the Amount box 26 px below Amount Entry and Expense Category | The note was placed above the input | The note sits under the box, like other field notes | MR-94 | FIXED |
+| V-51 | Bank Transactions filters | Labels above boxes, no overlap | At 768 px the search box was 83 px wide; From, To and Bank Account had inline labels beside stacked ones; buttons were scattered. At 1440 px Bank Account overlapped Category | Mixed inline (`r26-inline-field`) and stacked labels in a wrapping flex row | One grid: every label above its box, the search spans two columns, and Apply / Clear / Refresh newest sit together on one row | MR-95 | FIXED |
+| V-52 | Tegh Native Intelligence, phone | Space between the value and the button | "Not checked" and Check Local Storage touched | Both were inline in one bold element | They wrap with a gap | MR-96 | FIXED |
+| V-53 | Audit History › Run integrity check | The check is recorded and the page redraws | Browser error "The workspace changed while this request was loading" | The POST that records the check ran in parallel with the audit-list read. The POST invalidates cached reads, so the read was discarded and the click handler had no error handling | The check is recorded first, then the list and results are read. Errors show a message and the button is disabled while the check runs. The regression delays the list response by 1.5 s so the race happens every time | MR-90 | FIXED |
+| V-54 | Account & Access, phone | Cards use the full width | The Company Access card used 228 of 347 px (8 of 12 columns). The crawler did not flag this; it was found while checking V-47 | The desktop column span applied at phone width | Below 760 px each card spans the full row | MR-96 | FIXED |
+
+## Reviewed and not defects
+| Finding (count) | Why it is not a defect |
+|---|---|
+| "TDS" on Account & Access (14) | Part of test company names ("IN6 TDS my3caux9"). |
+| "GST/HST" on Add Company (3) | The new-company form starts on Canada and changes its wording when another country is chosen. |
+| "GST/HST" on the Client Dashboard Demo (3) | A fixed Canadian sample company, labelled "Demo · sample figures". |
+| Oversized checkbox on Appearance / India Masters (17) | Radio cards and a switch. The detector measured the label row. |
+| Misaligned: Accounting Basis on Add Company (13), Show on Opening Trial Balance (11) | A two-choice control and a short select beside wide fields. Their positions are aligned. |
+| Empty: Help Centre "All Questions" (13), module pages at 768 px (2), Native Intelligence card at 390 px (2) | An accordion list and summary cards. Their content fills the card width. |
+| Empty (no data yet): Match and Post, Tax Code Report, Agent Center (17) | No unmatched lines or tax codes on those companies. |
+| Mode not applied, UK company asked for Guided (1) | Intended: Guided mode is for Canadian companies only (G-21). |
+| "Not available: India masters…" toast on Add Company | The crawler opened the India Masters route on a Canadian company. The toast is the correct refusal. |
