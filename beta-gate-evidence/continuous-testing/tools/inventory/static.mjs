@@ -14,11 +14,23 @@ for (const [f, s] of js) {
 }
 // Menus: the `const menus={ 'Module':[ ['Item',()=>…], … ], … }` block of the portal.
 const portal = js.find(([f]) => /tegh-portal-v\d+\.js$/.test(f))?.[1] || '';
-const mStart = portal.search(/const menus\s*=\s*\{/);
+const mStart = portal.search(/const menus\s*=\s*\{\s*['"]?[A-Za-z]/); // G-16: not the empty `const menus={}` inside teghMenuRegistry.build
 if (mStart >= 0) {
   let depth = 0, i = portal.indexOf('{', mStart), end = i; for (; end < portal.length; end++) { const c = portal[end]; if (c === '{') depth++; else if (c === '}') { depth--; if (!depth) break; } }
   const block = portal.slice(i, end + 1); let mod = null;
   for (const line of block.split('\n')) { const mm = /^\s*['"]?([A-Za-z][A-Za-z &]+?)['"]?\s*:\s*\[/.exec(line); if (mm) mod = mm[1]; for (const it of line.matchAll(/\[\s*'([^']{2,80})'\s*,\s*\(\)\s*=>/g)) if (mod) menu.push({id: 'MNU-' + slug(mod) + '--' + slug(it[1]), module: mod, item: it[1]}); }
+}
+// G-16 (R227 P1): menus are registered per area with teghMenuRegistry.add("Module",[ … ]) and put in order by
+// teghMenuRegistry.build([…]). Read those when the old literal is gone.
+if (mStart < 0) {
+  const adds = [];
+  for (const m of portal.matchAll(/teghMenuRegistry\.add\(\s*["']([^"']+)["']\s*,\s*\[/g)) {
+    let depth = 0, i = m.index + m[0].length - 1, end = i; for (; end < portal.length; end++) { const c = portal[end]; if (c === '[') depth++; else if (c === ']') { depth--; if (!depth) break; } }
+    adds.push({mod: m[1], at: m.index, block: portal.slice(i, end + 1)});
+  }
+  const order = (/teghMenuRegistry\.build\(\s*(\[[^\]]*\])/.exec(portal) || [])[1]; const ord = order ? JSON.parse(order.replace(/'/g, '"')) : [];
+  adds.sort((a, b) => ((ord.indexOf(a.mod) + 1 || 999) - (ord.indexOf(b.mod) + 1 || 999)) || a.at - b.at);
+  for (const a of adds) for (const it of a.block.matchAll(/\[\s*'([^']{2,80})'\s*,\s*\(\)\s*=>/g)) menu.push({id: 'MNU-' + slug(a.mod) + '--' + slug(it[1]), module: a.mod, item: it[1]});
 }
 for (const m of portal.matchAll(/\{group:'([^']+)',name:'([^']+)'/g)) reports.push({id: 'RPT-' + slug(m[2]), group: m[1], name: m[2]});
 const out = {generatedAt: new Date().toISOString(), www: WWW, fingerprint: crypto.createHash('sha256').update(JSON.stringify(fp)).digest('hex').slice(0, 16), files: fp,

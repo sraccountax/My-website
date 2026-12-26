@@ -25,7 +25,9 @@ export function premiumReview(ctx) {
   const big = [...main.querySelectorAll('input[type=checkbox],input[type=radio]')].filter(vis).filter(i => { const r = i.getBoundingClientRect(); return r.width > 26 || r.height > 26; });
   if (big.length) add('oversized checkbox', `${big.length} box(es), e.g. ${Math.round(big[0].getBoundingClientRect().width)}×${Math.round(big[0].getBoundingClientRect().height)} px beside "${(big[0].closest('label')?.textContent || big[0].name || '').trim().slice(0, 60)}"`);
   // 4. Another country's terms (the whole screen text, tables included).
-  const text = main.innerText || '';
+  // G-15: company names (user data) are removed before the country-wording check.
+  let text = main.innerText || '';
+  for (const n of [...(ctx?.names || [])].sort((a, b) => b.length - a.length)) text = text.split(n).join(' ');
   const country = String(ctx?.country || '');
   const india = /\b(EPF|ESIC|Professional Tax|GSTIN|TDS|TCS|GSTR-?\d)\b/;
   const canada = /\b(CRA|GST\/HST|HST|QST|CPP|QPP|Employment Insurance|T4|ROE|GIFI|ASPE)\b/;

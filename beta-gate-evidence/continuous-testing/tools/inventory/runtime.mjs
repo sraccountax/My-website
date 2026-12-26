@@ -6,6 +6,8 @@
 // Usage: node crawl.mjs <companyId> <role> <mode full|guided> <layout side|top> <theme> <W> <H> <outdir>
 import {chromium} from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import {S, sql} from '../lib.mjs'; import {captureScreen} from './capture.mjs'; import fs from 'fs'; import {layoutReview} from '../coverage/layout.mjs'; import {premiumReview} from '../coverage/premium.mjs';
+// G-15 (R227): company names are user data. The country-wording check ignores them (synthetic names such as "IN6 TDS").
+const COMPANY_NAMES = sql('SELECT name FROM companies').split('\n').map(x => x.trim()).filter(x => x.length >= 3);
 const [C, role = 'owner', mode = 'full', layout = 'side', theme = 'light', W = '1440', H = '900', OUT = '/srv/gate/inventory/run'] = process.argv.slice(2);
 const screensInv = []; const SHOTS = OUT + '/shots'; fs.mkdirSync(SHOTS, {recursive: true});
 const tagRun = `${role}-${mode}-${layout}-${theme}-${W}-${(sql(`SELECT country FROM companies WHERE id='${C}'`) || 'xx').toLowerCase().replace(/[^a-z]+/g, '')}${(sql(`SELECT edition FROM companies WHERE id='${C}'`) || '').trim() === 'IN' ? '-inedition' : ''}`; fs.mkdirSync(OUT, {recursive: true});
@@ -62,7 +64,7 @@ async function inspect(where, ms, stuck) {
   if (!stuck) { const inv = await p.evaluate(captureScreen).catch(e => ({error: String(e.message).slice(0, 200)})); const shotFile = `${SHOTS}/${tagRun}-${String(visited.length).padStart(3, '0')}.png`; await p.screenshot({path: shotFile, fullPage: true}).catch(() => {}); screensInv.push({where, ms, ...inv, shot: shotFile}); }
   const shot = async k => { const f = `${OUT}/${tagRun}-${visited.length}-${k}.png`.replace(/\s+/g, '_'); await p.screenshot({path: f}).catch(() => {}); return f; };
   if (!stuck) { const L = await p.evaluate(layoutReview).catch(() => ({issues: []})); for (const i of L.issues) note('layout: ' + i.kind, where, i.detail, {shot: await shot('layout')}); }
-  if (!stuck) { const Q = await p.evaluate(premiumReview, {country: COUNTRY}).catch(() => ({issues: []})); for (const i of Q.issues) note('premium: ' + i.kind, where, i.detail, {shot: await shot('premium')}); } // R222
+  if (!stuck) { const Q = await p.evaluate(premiumReview, {country: COUNTRY, names: COMPANY_NAMES}).catch(() => ({issues: []})); for (const i of Q.issues) note('premium: ' + i.kind, where, i.detail, {shot: await shot('premium')}); } // R222
   if (stuck) note('stuck loading', where, `still busy after ${ms} ms`, {shot: await shot('stuck')});
   else if (ms > 8000) note('slow screen', where, `${ms} ms`);
   if (r.len !== undefined && r.len < 30) note('blank screen', where, `only ${r.len} characters`, {shot: await shot('blank')});
