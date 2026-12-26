@@ -875,3 +875,6 @@ Open: V-35 and V-36 (slow screens: Audit History 8–9.5 s, Collections 8.6–11
 - **ZIP:** `Tegh-5_9_9-Build-5990-Schema-46-R228-Schema-Race.zip`, sha256 3ae9e8f0….
 - **First use of speed-up 3:** the full gate runs on the first server while gate2 runs a fresh install, seeds the companies, and runs the crawl on the same ZIP.
 - **Speed-up 2 validation on gate2:** a sequential crawl and a four-at-a-time crawl on the same state, compared before the four-at-a-time crawl is used.
+- **23:55 IST:** the gate on the V-58-only ZIP (3ae9e8f0) passed: 790 pass, 0 fail, 0 slow queries, while the gate2 crawl ran alongside (`r228/gate1-v58only/`).
+- **V-59 found by the gate2 crawl:** the first stock-keeper role change on a fresh database returned 500. It was reproduced and fixed. Final R228 ZIP: `Tegh-5_9_9-Build-5990-Schema-46-R228-Fresh-Install-Fixes.zip`, sha256 b9bd1421…; its gate started at 23:56 IST.
+- **G-19:** the gate's clock re-pin broke the running gate2 round, because both servers share one clock. That gate2 round was stopped and restarted on the final ZIP at 23:58 IST. From the next round on, the clock is pinned once per combined round.
