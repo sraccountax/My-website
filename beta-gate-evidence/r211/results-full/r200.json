@@ -1,0 +1,16 @@
+[
+ {
+  "id": "R200-01",
+  "area": "R200",
+  "title": "The group API is gone: every group/ route answers 404 and creates no tables",
+  "status": "PASS",
+  "evidence": "{\"r\":[[\"group/companies\",404],[\"group/pairs\",404],[\"group/reconciliation\",404],[\"group/consolidation\",404],[\"POST group/close\",404]],\"before\":\"0\",\"after\":\"0\"}"
+ },
+ {
+  "id": "UI-01",
+  "area": "R200",
+  "title": "No menu item and no group sections for a person with two companies: Settings, Company Details, the Invoice Register and Month-End Close open without the group parts and without page errors",
+  "status": "FAIL",
+  "evidence": "{\"noApi\":true,\"noMenu\":true,\"seen\":{\"companyDetails\":{\"host\":0,\"ic\":false},\"invoiceRegister\":{\"host\":0,\"ic\":false},\"monthEnd\":{\"host\":0,\"ic\":false}},\"errs\":[\"api 422 native-agent%2Fmonth-end-attestations&v=5700&period=2026-11\"]}"
+ }
+]

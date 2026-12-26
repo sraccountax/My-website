@@ -1,0 +1,14 @@
+import {chromium} from '/opt/node22/lib/node_modules/playwright/index.mjs'; import {sql} from '../lib.mjs';
+const C=process.argv[2]||'company_ea238eaa771bf3e74624e0a4844fa9d6'; const W=+(process.argv[3]||1440);
+const b = await chromium.launch({executablePath:'/opt/pw-browsers/chromium', args:['--no-proxy-server','--host-resolver-rules=MAP gate.test 127.0.0.1']});
+const q = await (await b.newContext({viewport:{width:W,height:900},ignoreHTTPSErrors:true})).newPage();
+await q.route(/clarity|cloudflare|googleapis|gstatic|bing|turnstile/, r => r.abort());
+await q.goto('https://gate.test/app.html',{waitUntil:'networkidle'}); sql('DELETE FROM login_attempts');
+await q.evaluate(id=>{localStorage.setItem('sr-accountax-company',id);localStorage.setItem('sr-accountax-companies',JSON.stringify([id]));},C);
+await q.fill('#sr-login-form input[name=email]','owner@gate.test'); await q.fill('#sr-login-form input[name=password]','Gate!Owner#2026pw'); await q.click('#sr-login-form button[type=submit]');
+await q.waitForFunction(()=>window.TeghPortal&&document.querySelector('.sidebar'),null,{timeout:60000}); await q.waitForTimeout(2500);
+await q.evaluate(()=>TeghPortal.invokeMenuAction('Receivables','Receivable Ageing')); await q.waitForTimeout(9000);
+console.log(JSON.stringify(await q.evaluate(()=>{const t=[...document.querySelectorAll('table')].sort((a,b)=>b.rows.length-a.rows.length)[0];const sc=t.closest('[class*=scroll],[class*=wrap],div');let p=t.parentElement;while(p&&p.scrollWidth<=p.clientWidth+1)p=p.parentElement;
+const ths=[...t.querySelectorAll('thead th')].map(th=>{const r=th.getBoundingClientRect();return [th.textContent.trim().slice(0,22),Math.round(r.x),Math.round(r.width)]});
+return {cls:t.className,tw:Math.round(t.getBoundingClientRect().width),scroller:p&&p.className,sw:p&&p.scrollWidth,cw:p&&p.clientWidth,ths}})));
+await q.screenshot({path:`/srv/gate/monkey/ageing-${W}.png`}); await b.close();

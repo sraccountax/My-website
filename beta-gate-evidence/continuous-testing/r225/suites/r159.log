@@ -1,0 +1,10 @@
+PASS     PC-01      A company added with onboarding starts its own onboarding with an empty chart (only the 99 | {"accounts":1,"taxCodes":0,"onboarding":"1\t1","firstAccounts":45}
+PASS     PC-02      Setting up the second company's chart from a template changes only that company: the first | {"chart":[201,null],"p1":[45,45],"p2Accounts":45,"cross":"0"}
+PASS     AR-01      Only the owner archives: a Company Admin gets 403, someone who is not a member gets 404 | {"admin":[403,"permission_forbidden"],"nonMember":[404,"company_not_found"]}
+PASS     AR-02      Archiving hides the company from every member and refuses opening it; its records are unch | {"archive":200,"ownerSees":false,"adminSees":false,"open":404,"adminOpen":404,"invite":404,"inArchivedList":true}
+PASS     AR-03      Restore brings the company back as it was, for its members too | {"restore":200}
+PASS     DR-01      A company owner who is not the platform owner cannot delete directly (409 company_delete_b | [409,"company_delete_by_request"]
+PASS     DR-02      The request checks name, password, backup and reason; it archives the company, emails supp | {"name":409,"pw":403,"backup":409,"reason":422,"sent":201,"archived":true,"mails":6,"duplicate":[409,"deletion_request_pending"]}
+PASS     DR-03      Only the platform owner sees the deletion requests, with record counts | {"editor":403,"platform":200,"row":"{\"id\":\"companydelreq_14a6c4822dbdd03c3d727ae0af37f579\",\"companyId\":\"company_4b0f8a9b70b4ec718a4b86d0bcb8423c\",\"companyName\":\"R159 Request Delete Co my3ld
+PASS     DR-04      Reject needs a note; the company stays archived and can be restored, which needs a new req | {"noNote":[422,"deletion_note_required"],"reject":[200,null],"stillArchived":true}
+PASS     DR-05      Approve: name and password checked; no row of the company is left in any company table; th | {"request":201,"badName":409,"approve":[200,null],"left":[],"logNamesRequest":true}

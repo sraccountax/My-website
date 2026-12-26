@@ -1,0 +1,20 @@
+{
+ "contractor+bookkeeper": {
+  "checks": 53,
+  "fail": []
+ },
+ "guided owner": {
+  "checks": 23,
+  "fail": []
+ },
+ "shop": {
+  "checks": 19,
+  "fail": []
+ },
+ "shop UI": {
+  "checks": 8,
+  "fail": [
+   "UI-06"
+  ]
+ }
+}

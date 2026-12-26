@@ -1,0 +1,26 @@
+{
+ "general-ledger": {
+  "rows": 3828,
+  "identical": true
+ },
+ "general-ledger-q1": {
+  "rows": 9892,
+  "identical": true
+ },
+ "gl-account-ledger": {
+  "rows": 8699,
+  "identical": true
+ },
+ "bank-general-ledger": {
+  "rows": 5292,
+  "identical": true
+ },
+ "day-book": {
+  "rows": 3814,
+  "identical": true
+ },
+ "day-book-q1": {
+  "rows": 9878,
+  "identical": true
+ }
+}

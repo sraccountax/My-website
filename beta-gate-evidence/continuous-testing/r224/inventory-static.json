@@ -1,0 +1,1874 @@
+{
+ "generatedAt": "2026-12-25T15:12:12.287Z",
+ "www": "/srv/gate/www",
+ "fingerprint": "df2531a8a7b28734",
+ "files": {
+  "assets/index-BsxPiq85-v211.js": "00b3bc8da710b2f1",
+  "assets/index-BsxPiq85-v2817.js": "875f0f2adfa932c9",
+  "assets/pdfStatementImport-BTobSMtl-v211.js": "bc1b1a8d1d525dcb",
+  "assets/qrcode-generator-2.0.4.js": "79ec86f82856005b",
+  "assets/spreadsheetStatementImport-R-lkb343-v211.js": "9797bdcef8722c25",
+  "assets/statementRowRules-mL-yEqfq.js": "a90b1207a79dc0fd",
+  "assets/tegh-activity-r22.css": "84eb19d35870f241",
+  "assets/tegh-activity-r22.js": "fae40a4fb3c846a2",
+  "assets/tegh-advanced-v5800.js": "82af8d1f55c0c9df",
+  "assets/tegh-audit-r25.css": "54c6d922ad0828ca",
+  "assets/tegh-bank-converter-core-v5990.js": "a179f3b056b4ed6c",
+  "assets/tegh-bank-converter-v5990.css": "0f354b672f6ce64f",
+  "assets/tegh-bank-converter-v5990.js": "2efedc568d5e02eb",
+  "assets/tegh-charts-r177.js": "629eaa563d6f910b",
+  "assets/tegh-client-view-charts-r134.js": "f3377e4dcb1be87f",
+  "assets/tegh-client-view-r133.css": "52888c85364ae908",
+  "assets/tegh-client-view-r133.js": "da1b996909026ac9",
+  "assets/tegh-dark-r193.css": "dc248a616dcfbb09",
+  "assets/tegh-dashboard-demo-r178.js": "87b5760b98f60c2d",
+  "assets/tegh-dashboard-r177.css": "c45ea62b64fd5f62",
+  "assets/tegh-dashboard-r177.js": "499363e344230a48",
+  "assets/tegh-downloads-r15.js": "32f97ba504187fb5",
+  "assets/tegh-experience-v5700.js": "27cb2280b1205e5a",
+  "assets/tegh-feed-r171.css": "d84316103ce318f7",
+  "assets/tegh-feed-r171.js": "338d38d9a61dd601",
+  "assets/tegh-forecast-v5300.js": "1630c5bd164531a6",
+  "assets/tegh-foundation-r22.css": "1147b116adf4845f",
+  "assets/tegh-gate-v5990.js": "aec4f38995af59af",
+  "assets/tegh-inventory-r214.js": "6780030213e7024d",
+  "assets/tegh-invoice-intel-r170.css": "0379ddd214165fc9",
+  "assets/tegh-invoice-intel-r170.js": "4a70701831a085d2",
+  "assets/tegh-invoice-reports-r20.css": "590024caacb1e025",
+  "assets/tegh-invoice-reports-r20.js": "cf6ecbf4457ed1d3",
+  "assets/tegh-layout-r15.css": "7a41014c2572881a",
+  "assets/tegh-legal-r156.js": "e01c481fb80c51f9",
+  "assets/tegh-marketing-v5900.js": "8e4a26181386ecfc",
+  "assets/tegh-mobile-r30.css": "410c054fd00131ca",
+  "assets/tegh-modern-v5700.js": "8f2573a7232f4dee",
+  "assets/tegh-motion-v5700.js": "5353281c3114931e",
+  "assets/tegh-native-ap-ar-v5600.js": "2fca42798c4b9751",
+  "assets/tegh-native-ocr-v5220.js": "1dfc1d8bde1b8b59",
+  "assets/tegh-navigation-r24.css": "5c2da5c9961e747b",
+  "assets/tegh-orders-r216.js": "194a2dce1b9a3234",
+  "assets/tegh-output-hotfix-v5710.css": "fa8b98e7c3599fc3",
+  "assets/tegh-paddle-ocr-r179.js": "d1dbe0e16cb20b2e",
+  "assets/tegh-payroll-tax-v5100.js": "d43926a84be220ec",
+  "assets/tegh-pdf-v5990.js": "0b41e998b639ed1c",
+  "assets/tegh-polish-r32.css": "843a2e538f29bcdf",
+  "assets/tegh-portal-v5990.js": "76544334c9bcf0c2",
+  "assets/tegh-preflight-v5990.js": "016dee11de3fb76d",
+  "assets/tegh-premium-v5700.js": "66808a8d4578d84b",
+  "assets/tegh-professional-output-v5950.css": "ed4e907ce30de049",
+  "assets/tegh-professional-output-v5990.js": "3636962cdb27029c",
+  "assets/tegh-r119.css": "4cd2008fe664c779",
+  "assets/tegh-r120.css": "2048aa5d0c329f3c",
+  "assets/tegh-r157.css": "37d0126c6fc0f2c5",
+  "assets/tegh-r182.css": "e8b5d9a3f8cba21e",
+  "assets/tegh-r26.css": "97616f12f7cbb707",
+  "assets/tegh-r27.css": "8d7510c4d7ce9e02",
+  "assets/tegh-r27.js": "e91706b5d701cd6e",
+  "assets/tegh-reference-r19.css": "3859d868d1cad81a",
+  "assets/tegh-reference-r19.js": "4dedbacd861becff",
+  "assets/tegh-reference-r29.css": "be279b407a216fd7",
+  "assets/tegh-reference-r29.js": "55a69a6f46414b50",
+  "assets/tegh-registers-r23.css": "e8799c666585f290",
+  "assets/tegh-registers-r23.js": "3d2fc2633385e1fb",
+  "assets/tegh-registration-v5980.js": "74c0b357389c1d3d",
+  "assets/tegh-report-builder-r184.css": "7d183e2300bbf02d",
+  "assets/tegh-report-builder-r184.js": "1eaae811b6ee5652",
+  "assets/tegh-shell-v5950.css": "ce3bb02f67128ca8",
+  "assets/tegh-signin-r173.css": "eca56f441636d14d",
+  "assets/tegh-site-r174.js": "1abffd27bdc86d2f",
+  "assets/tegh-sites-shell-v5990.js": "49f08ec05380a27d",
+  "assets/tegh-skeleton-r177.js": "dd1f610d73703451",
+  "assets/tegh-statement-layout-r152.js": "6db0edf6dd8081b6",
+  "assets/tegh-theme-r203.css": "bed5e1715af5e66d",
+  "assets/tegh-upsert-polyfill-r145.js": "12b2a0916b45ab9a",
+  "assets/tegh-workflow-v5700.js": "854564c596eea8d0",
+  "assets/tegh-workspace-r17.css": "6443ce27729d1678",
+  "assets/tegh-workspace-r17.js": "8b33eed0e50bdd23",
+  "assets/tegh-workspace-r18.css": "04f18a9e72911ae7",
+  "assets/tegh-workspace-r18.js": "8e07631fee2a65da",
+  "assets/xlsx-Cl_0CZaL.js": "858e7eeb7d519419",
+  "api/account_capabilities_v5990.php": "1ebc6bad403ae029",
+  "api/accounting.php": "443e857da9298749",
+  "api/accounting_notes.php": "783c7e496539712d",
+  "api/activity_feed_r171.php": "d2b47d5be3c2d604",
+  "api/admin.php": "279486dcaf003503",
+  "api/advanced.php": "0871627bdb7c51c4",
+  "api/ai.php": "b55e34de1e38c362",
+  "api/ai_actions_v5600.php": "87504102d998a47b",
+  "api/ai_agent.php": "417dca85e16f2550",
+  "api/ai_connected.php": "a6e5168a81c1bd1f",
+  "api/ai_human_agent.php": "33b4a3b2f881c303",
+  "api/ai_learning.php": "54563573689ea801",
+  "api/ai_native.php": "ecc70fe678a0cf36",
+  "api/ai_provider.php": "534b361f0fd20d58",
+  "api/ai_research.php": "131bb100adb05bbf",
+  "api/ai_router.php": "f5a456d29c150033",
+  "api/assist_language_r123.php": "8923cd77f6f18186",
+  "api/auth.php": "4e229e3eee2e1028",
+  "api/authorized_reconciliation_v5500.php": "734b32b8cf83f880",
+  "api/backup.php": "6d7232decc8981ef",
+  "api/bank_categories_v5980.php": "6a72a54f0814766c",
+  "api/bank_operations_v5980.php": "adc82d5cc64e9f6d",
+  "api/bank_preview_output_v5980.php": "18eb31fd61207332",
+  "api/bank_register_v5910.php": "40ba3c425e8b0784",
+  "api/bank_safety_v5980.php": "0e6b7bba36deea51",
+  "api/bank_unpost_r186.php": "b8d2164afbe2e6a9",
+  "api/banking_entries_r182.php": "b2bd8e9c29af02d2",
+  "api/books.php": "60340441c9b06b30",
+  "api/bootstrap.php": "2e1711719417c3b9",
+  "api/captcha.php": "6b37f282a7a7fc4a",
+  "api/client_view_r133.php": "b4690b9c06385991",
+  "api/command_centre_v5600.php": "e241094360b16711",
+  "api/companies.php": "2217a30618093a84",
+  "api/company_lifecycle_r159.php": "af3628e517933970",
+  "api/company_profile_r153.php": "0ff7b3e50da77860",
+  "api/contextual_assistance_v5700.php": "057e1390f3f45e82",
+  "api/currencies_r181.php": "8f474c2edeabdfcf",
+  "api/currency_data_r181.php": "6379ac6c653666ab",
+  "api/dashboard_mappings_r141.php": "e53bb74c4c5ac584",
+  "api/dashboard_summary_r177.php": "301c7afb8d04c6e6",
+  "api/data_imports.php": "7c9fd1ee2ed9aff1",
+  "api/documents_r151.php": "68bd925271918e1e",
+  "api/edition_in1.php": "e9ee7a6eb054f440",
+  "api/entitlements_v5610.php": "fbd4523ef1794eb6",
+  "api/financial_analysis_v5600.php": "6a4efed40c660cbe",
+  "api/financial_forecast_v5300.php": "3e039ebb417accde",
+  "api/financial_presentation_r214.php": "78dc580d041118f6",
+  "api/fixed_assets_r214.php": "6e8f78bb03b6c0f2",
+  "api/guided_r163.php": "0f0c4b1d98c71933",
+  "api/imports.php": "47dbef3ff21bcf8f",
+  "api/index.php": "98fee669d8aa20a6",
+  "api/india_gst_in3.php": "b2d5ba6853910897",
+  "api/india_gst_returns_in4.php": "b5fe9f4d2b4743da",
+  "api/india_masters_in2.php": "8bab1853809327a2",
+  "api/india_payroll_in5.php": "9cc9922c5df58121",
+  "api/india_setup_r196.php": "8cdb57c93c359e09",
+  "api/india_tax_setup_r198.php": "2854ca0c44ed4db9",
+  "api/india_tds_in6.php": "714cd1b59a925c8c",
+  "api/insights_r144.php": "e9994ddbabd0892c",
+  "api/intake_r152.php": "ec9ebd831f707809",
+  "api/interbank_v5990.php": "28e12fe3781e9677",
+  "api/inventory_api_r214.php": "1d6149b4f52104d9",
+  "api/inventory_r214.php": "d74dfd569d2ed7e9",
+  "api/inventory_reports_r214.php": "53f26b05d4b4706d",
+  "api/invitations_r160.php": "c5f18700fece927c",
+  "api/invitations_v5980.php": "06f1b5f64ebdf847",
+  "api/invoice_correction_r182.php": "63cac56300295dfd",
+  "api/invoice_documents_r20.php": "4db26b19e2384bd7",
+  "api/invoice_intel_r170.php": "542a73567f864aa0",
+  "api/invoicing.php": "8499682b75223c50",
+  "api/ledger_currency_r211.php": "8203fb1e98126afd",
+  "api/legal_r156.php": "79e089b866e4ce7e",
+  "api/marketing.php": "b131ffedc15efa64",
+  "api/master_data.php": "e09a3de5122b0d0c",
+  "api/mfa_r164.php": "7881154c80204cf5",
+  "api/migration_recovery_v5600.php": "4bb2f8386ebe6838",
+  "api/migration_schema41_v5600.php": "67708a1886f01427",
+  "api/migration_schema42_v5900.php": "7f9939b33f8610c3",
+  "api/migration_schema43_v5930.php": "000a62f07b1f82d2",
+  "api/migration_schema44_v5980.php": "ae9ca8e0c73d8c55",
+  "api/migration_schema45_v5990.php": "bbf7ee3c982965c3",
+  "api/migration_schema46_notes_r67.php": "656d049314923f43",
+  "api/migration_schema46_r20.php": "8f39ada08d83cb17",
+  "api/migrations.php": "17ad53f9527480b6",
+  "api/monitor-cron.php": "a898c3006f5a44ed",
+  "api/monitoring_r164.php": "9c09a1ca045039d1",
+  "api/native-agent-cron.php": "b285b018f371bf7c",
+  "api/native_agents.php": "81bf02a97d9f7b86",
+  "api/native_ap_ar_v5600.php": "66d0ab7084841c3b",
+  "api/onboarding_r157.php": "b774da655a4da744",
+  "api/operations.php": "50ebd19ec36a1a89",
+  "api/orders_r216.php": "14adf064462dc48b",
+  "api/payments.php": "08c8e90812f8a7d6",
+  "api/payroll.php": "a92434abad3e679d",
+  "api/payroll_rate_updates_v5950.php": "a1de9e2756868f94",
+  "api/payroll_rates.php": "2df2d79b5bf2f47d",
+  "api/payroll_tax_agent.php": "c36e6a739c01ff3f",
+  "api/platform.php": "a6973b3c800d5075",
+  "api/portal.php": "748cc07b1c8bdae6",
+  "api/privacy_operations.php": "f9e75ba98812eeff",
+  "api/professional_output_v5710.php": "490044dfe2766df1",
+  "api/professional_output_v5800.php": "07808aef44c4d4d5",
+  "api/qa_guardian_v5820.php": "37f13f339794ce72",
+  "api/reconciliation_position_r122.php": "12346127e1e62311",
+  "api/regions_r141.php": "969d7bb3742b3f6f",
+  "api/release_v5980.php": "640e6b465b5db428",
+  "api/report_builder_r184.php": "e4757a6c81b28de6",
+  "api/report_comparison_r20.php": "8faaac7e1ff492c6",
+  "api/report_loaders_v5980.php": "7f8296be936de563",
+  "api/report_output_v5980.php": "cce13fa204562ea2",
+  "api/report_periods_v5600.php": "e0545886a2bc20c4",
+  "api/report_subledgers_v5980.php": "e62483eb460edc87",
+  "api/requested_downloads.php": "9d004215db025624",
+  "api/site_settings_r174.php": "0bc7a0af5f2faa84",
+  "api/startup_schema43_v5930.php": "0a970235aead297b",
+  "api/statement_xlsx_v5990.php": "fdcdbedbda60c878",
+  "api/tax_codes_r137.php": "e8cd97aae30ce45e",
+  "api/tax_presets.php": "50642d2b5c005d62",
+  "api/trade_documents_r213.php": "69cde567b53e4be0",
+  "api/voids.php": "985b74f75037d1bc",
+  "api/workspace_summary_v5610.php": "2afc989527d9578b",
+  "api/world_payroll_r220.php": "2085ed09ae6d60bc",
+  "404.html": "ad3977bc1a4dd29f",
+  "app.html": "a8dbdd4d34a52b05",
+  "ask-tegh.html": "805001c7534317c7",
+  "client-view.html": "a2563d4f14ba8021",
+  "company.html": "0b2239c786795d87",
+  "config.example.php": "50ff30d88a032ab4",
+  "contact.html": "2ada4aa5a24222d3",
+  "cookies.html": "a8bea9dc50cf336a",
+  "dpa.html": "768fc5ea497016b9",
+  "faq.html": "0582bc6b0773e40f",
+  "features.html": "f3e92a35c7eec2d2",
+  "index.html": "c2d8023880c3802e",
+  "migration.html": "a95d22c1d2382091",
+  "pricing.html": "d929b2c0a9b28d03",
+  "privacy.html": "0514e3e0869c7021",
+  "product.html": "36f7a1f122efb34f",
+  "resources.html": "80395f24a142006c",
+  "security.html": "321ada8fa37c9ed5",
+  "solutions.html": "0217b8ab0fca192a",
+  "startup-recovery.html": "4ca2df7895dfdb73",
+  "subprocessors.html": "6a072bb6dc0fb504",
+  "subscriptions.html": "0a5aa4362faf88e0",
+  "terms.html": "953c34d39342fabc",
+  "why-tegh.html": "ed81055fca385b50"
+ },
+ "counts": {
+  "screens": 106,
+  "menuItems": 127,
+  "reports": 37,
+  "dialogs": 12,
+  "routes": 21
+ },
+ "screens": [
+  {
+   "id": "SCR-inventory",
+   "key": "inventory",
+   "title": "Inventory",
+   "file": "assets/tegh-inventory-r214.js"
+  },
+  {
+   "id": "SCR-document-intake",
+   "key": "document-intake",
+   "title": "Document Intake",
+   "file": "assets/tegh-native-ap-ar-v5600.js"
+  },
+  {
+   "id": "SCR-collection-message-templates",
+   "key": "collection-message-templates",
+   "title": "Collection Message Templates",
+   "file": "assets/tegh-native-ap-ar-v5600.js"
+  },
+  {
+   "id": "SCR-collection-drafts",
+   "key": "collection-drafts",
+   "title": "Collection Drafts",
+   "file": "assets/tegh-native-ap-ar-v5600.js"
+  },
+  {
+   "id": "SCR-payroll-tax-center",
+   "key": "payroll-tax-center",
+   "title": "Payroll & Tax Center",
+   "file": "assets/tegh-payroll-tax-v5100.js"
+  },
+  {
+   "id": "SCR-onboarding",
+   "key": "onboarding",
+   "title": "Set up your company",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-guided-bookkeeping",
+   "key": "guided-bookkeeping",
+   "title": "Guided Home",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-guided-month-end",
+   "key": "guided-month-end",
+   "title": "Finish ${guidedMonthLabel()} Bookkeeping",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-guided-statements",
+   "key": "guided-statements",
+   "title": "Bank Statements",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-guided-financial-statements",
+   "key": "guided-financial-statements",
+   "title": "Your Financial Statements",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-guided-mapping",
+   "key": "guided-mapping",
+   "title": "Review and Post",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-bookkeeping-workspace",
+   "key": "bookkeeping-workspace",
+   "title": "Bookkeeping Workflow",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-client-dashboard-demo",
+   "key": "client-dashboard-demo",
+   "title": "Client Dashboard Demo",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-dashboard",
+   "key": "dashboard",
+   "title": "Dashboard",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-financial-analyst",
+   "key": "financial-analyst",
+   "title": "Financial Analyst",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-guided-cash-position",
+   "key": "guided-cash-position",
+   "title": "Cash Position",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-data-import",
+   "key": "data-import",
+   "title": "Data Import",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-day-book",
+   "key": "day-book",
+   "title": "Day Book",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-report-gl-account-ledger",
+   "key": "report-gl-account-ledger",
+   "title": "General Ledger Account Report",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-report-bank-reconciliation",
+   "key": "report-bank-reconciliation",
+   "title": "Bank Reconciliation Report",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-report-bank-general-ledger",
+   "key": "report-bank-general-ledger",
+   "title": "Bank General Ledger Report",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-report-document-register",
+   "key": "report-document-register",
+   "title": "Sales & Purchase Document Register",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-tegh-preferences",
+   "key": "tegh-preferences",
+   "title": "Appearance",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-tegh-connections",
+   "key": "tegh-connections",
+   "title": "Tegh Native Intelligence",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-tegh-ai-licences",
+   "key": "tegh-ai-licences",
+   "title": "Open Source / AI Licences",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-tegh-learned-rules",
+   "key": "tegh-learned-rules",
+   "title": "Tegh AI Learned Rules",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-tegh-improvement-lab",
+   "key": "tegh-improvement-lab",
+   "title": "Improve Tegh Assist",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-bookkeeping-mode-settings",
+   "key": "bookkeeping-mode-settings",
+   "title": "Bookkeeping Mode",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-dashboard-figures",
+   "key": "dashboard-figures",
+   "title": "Dashboard figures",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-insights",
+   "key": "insights",
+   "title": "Tegh Intelligence",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-company-setup",
+   "key": "company-setup",
+   "title": "Company Setup",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-company-details",
+   "key": "company-details",
+   "title": "Company details",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-gst-summary",
+   "key": "gst-summary",
+   "title": "GST Summary",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-gst-returns",
+   "key": "gst-returns",
+   "title": "GST Returns",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-india-tax-setup",
+   "key": "india-tax-setup",
+   "title": "Tax Set-up",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-india-payroll-setup",
+   "key": "india-payroll-setup",
+   "title": "Payroll Set-up",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-india-payroll",
+   "key": "india-payroll",
+   "title": "Payroll",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-india-tds",
+   "key": "india-tds",
+   "title": "TDS and TCS",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-india-home",
+   "key": "india-home",
+   "title": "India Home",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-india-help",
+   "key": "india-help",
+   "title": "India Help",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-india-masters",
+   "key": "india-masters",
+   "title": "India masters",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-company-create",
+   "key": "company-create",
+   "title": "Add company",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-release-administration",
+   "key": "release-administration",
+   "title": "Invitations & Access",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-company-delete",
+   "key": "company-delete",
+   "title": "Request permanent deletion",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-customers",
+   "key": "customers",
+   "title": "Customers",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-tax-code-report",
+   "key": "tax-code-report",
+   "title": "Tax Code Report",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-tax-codes",
+   "key": "tax-codes",
+   "title": "Tax codes",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-sales-tax-rates",
+   "key": "sales-tax-rates",
+   "title": "Sales tax rates",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-customer-invoice",
+   "key": "customer-invoice",
+   "title": "Create Customer Invoice",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-invoices",
+   "key": "invoices",
+   "title": "Invoices",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-invoice-detail",
+   "key": "invoice-detail",
+   "title": "Invoice details",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-vendors",
+   "key": "vendors",
+   "title": "Vendors",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-bills",
+   "key": "bills",
+   "title": "Vendor Invoice & Note Register",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-bank-category-workbook",
+   "key": "bank-category-workbook",
+   "title": "Upload Categorization Workbook",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-bank-transactions",
+   "key": "bank-transactions",
+   "title": "Bank Transactions",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-bank-statement-converter",
+   "key": "bank-statement-converter",
+   "title": "Bank Statement Converter",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-bank-imports",
+   "key": "bank-imports",
+   "title": "Upload Statement",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-financial-accounts",
+   "key": "financial-accounts",
+   "title": "Manage Bank Accounts",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-bank-reconciliation-complete",
+   "key": "bank-reconciliation-complete",
+   "title": "Reconcile Bank Account",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-bank-reconciliation",
+   "key": "bank-reconciliation",
+   "title": "Bank Reconciliation",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-bank-transfers",
+   "key": "bank-transfers",
+   "title": "Transfers",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-expense-vouchers",
+   "key": "expense-vouchers",
+   "title": "Journal Entry",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-interbank-journal",
+   "key": "interbank-journal",
+   "title": "Journal Entry",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-gl-journal-entry",
+   "key": "gl-journal-entry",
+   "title": "Journal Entry",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-sales-purchase-defaults",
+   "key": "sales-purchase-defaults",
+   "title": "Sales & Purchase Defaults",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-invoice-templates",
+   "key": "invoice-templates",
+   "title": "Invoice templates",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-payroll-quick-calculator",
+   "key": "payroll-quick-calculator",
+   "title": "Quick payroll calculation",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-payroll-remittance",
+   "key": "payroll-remittance",
+   "title": "Payroll remittance records",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-payroll-run-new",
+   "key": "payroll-run-new",
+   "title": "New Pay Run",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-payroll-run-edit",
+   "key": "payroll-run-edit",
+   "title": "Edit Draft Pay Run",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-gifi-mapping",
+   "key": "gifi-mapping",
+   "title": "GIFI Mapping",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-gifi-report",
+   "key": "gifi-report",
+   "title": "GIFI Report",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-opening-balances",
+   "key": "opening-balances",
+   "title": "Opening Trial Balance",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-chart-of-accounts",
+   "key": "chart-of-accounts",
+   "title": "Chart of Accounts",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-products",
+   "key": "products",
+   "title": "Products & services",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-report-inventory",
+   "key": "report-inventory",
+   "title": "Product Activity",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-payroll-history",
+   "key": "payroll-history",
+   "title": "Payroll History & Deletion",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-payroll-verification",
+   "key": "payroll-verification",
+   "title": "Payroll verification",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-backup",
+   "key": "backup",
+   "title": "Backup & restore",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-client-view-links",
+   "key": "client-view-links",
+   "title": "Client Dashboard",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-client-portal-manager",
+   "key": "client-portal-manager",
+   "title": "Client workspace",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-account-access",
+   "key": "account-access",
+   "title": "Account & Access",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-report-builder",
+   "key": "report-builder",
+   "title": "Report Builder",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-site-release-settings",
+   "key": "site-release-settings",
+   "title": "Site & Release Settings",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-platform-administration",
+   "key": "platform-administration",
+   "title": "Platform Owner Home",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-qa-guardian",
+   "key": "qa-guardian",
+   "title": "QA Centre",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-system-incidents",
+   "key": "system-incidents",
+   "title": "System Incident Audit",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-currencies",
+   "key": "currencies",
+   "title": "Currency exchange rates",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-period-locking",
+   "key": "period-locking",
+   "title": "Period locking",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-rates",
+   "key": "rates",
+   "title": "Payroll updates",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-support",
+   "key": "support",
+   "title": "Support centre",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-audit-history",
+   "key": "audit-history",
+   "title": "Audit History",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-tutorial-hub",
+   "key": "tutorial-hub",
+   "title": "Bookkeeping Guide",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-faq",
+   "key": "faq",
+   "title": "Help centre",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-cash-flow",
+   "key": "cash-flow",
+   "title": "Cash flow report",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-financial-profit-loss",
+   "key": "financial-profit-loss",
+   "title": "Profit and Loss",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-cash-forecast",
+   "key": "cash-forecast",
+   "title": "Cash Forecast",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-workspace-preferences",
+   "key": "workspace-preferences",
+   "title": "Dashboard & Reconciliation",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-requested-downloads",
+   "key": "requested-downloads",
+   "title": "Requested Downloads",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-invoice-intel",
+   "key": "invoice-intel",
+   "title": "Invoice Intelligence",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-agent-center",
+   "key": "agent-center",
+   "title": "Tegh Assist",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-month-end-close",
+   "key": "month-end-close",
+   "title": "Month-End Close",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-native-agent-settings",
+   "key": "native-agent-settings",
+   "title": "Tegh Agent Settings",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-modules-access",
+   "key": "modules-access",
+   "title": "Included native features",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-platform-feature-control",
+   "key": "platform-feature-control",
+   "title": "Platform Feature Control",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "SCR-command-centre",
+   "key": "command-centre",
+   "title": "Tegh Assist",
+   "file": "assets/tegh-portal-v5990.js"
+  }
+ ],
+ "menu": [
+  {
+   "id": "MNU-receivables--create-customer",
+   "module": "Receivables",
+   "item": "Create Customer"
+  },
+  {
+   "id": "MNU-receivables--products-and-services",
+   "module": "Receivables",
+   "item": "Products and Services"
+  },
+  {
+   "id": "MNU-receivables--sales-orders",
+   "module": "Receivables",
+   "item": "Sales Orders"
+  },
+  {
+   "id": "MNU-receivables--customer-invoices",
+   "module": "Receivables",
+   "item": "Customer Invoices"
+  },
+  {
+   "id": "MNU-receivables--customer-credit-notes",
+   "module": "Receivables",
+   "item": "Customer Credit Notes"
+  },
+  {
+   "id": "MNU-receivables--customer-debit-notes",
+   "module": "Receivables",
+   "item": "Customer Debit Notes"
+  },
+  {
+   "id": "MNU-receivables--customer-payments",
+   "module": "Receivables",
+   "item": "Customer Payments"
+  },
+  {
+   "id": "MNU-receivables--collection-drafts",
+   "module": "Receivables",
+   "item": "Collection Drafts"
+  },
+  {
+   "id": "MNU-receivables--customers",
+   "module": "Receivables",
+   "item": "Customers"
+  },
+  {
+   "id": "MNU-receivables--customer-invoice-and-note-register",
+   "module": "Receivables",
+   "item": "Customer Invoice & Note Register"
+  },
+  {
+   "id": "MNU-receivables--customer-ledgers",
+   "module": "Receivables",
+   "item": "Customer Ledgers"
+  },
+  {
+   "id": "MNU-receivables--receivable-ageing",
+   "module": "Receivables",
+   "item": "Receivable Ageing"
+  },
+  {
+   "id": "MNU-receivables--period-trial-balance",
+   "module": "Receivables",
+   "item": "Period Trial Balance"
+  },
+  {
+   "id": "MNU-payables--create-vendor",
+   "module": "Payables",
+   "item": "Create Vendor"
+  },
+  {
+   "id": "MNU-payables--products-and-services",
+   "module": "Payables",
+   "item": "Products and Services"
+  },
+  {
+   "id": "MNU-payables--purchase-orders",
+   "module": "Payables",
+   "item": "Purchase Orders"
+  },
+  {
+   "id": "MNU-payables--vendor-invoices",
+   "module": "Payables",
+   "item": "Vendor Invoices"
+  },
+  {
+   "id": "MNU-payables--supplier-credit-notes",
+   "module": "Payables",
+   "item": "Supplier Credit Notes"
+  },
+  {
+   "id": "MNU-payables--supplier-debit-notes",
+   "module": "Payables",
+   "item": "Supplier Debit Notes"
+  },
+  {
+   "id": "MNU-payables--vendor-payments",
+   "module": "Payables",
+   "item": "Vendor Payments"
+  },
+  {
+   "id": "MNU-payables--tds-and-tcs",
+   "module": "Payables",
+   "item": "TDS and TCS"
+  },
+  {
+   "id": "MNU-payables--document-intake",
+   "module": "Payables",
+   "item": "Document Intake"
+  },
+  {
+   "id": "MNU-payables--invoice-intelligence",
+   "module": "Payables",
+   "item": "Invoice Intelligence"
+  },
+  {
+   "id": "MNU-payables--vendors",
+   "module": "Payables",
+   "item": "Vendors"
+  },
+  {
+   "id": "MNU-payables--vendor-invoice-and-note-register",
+   "module": "Payables",
+   "item": "Vendor Invoice & Note Register"
+  },
+  {
+   "id": "MNU-payables--vendor-ledgers",
+   "module": "Payables",
+   "item": "Vendor Ledgers"
+  },
+  {
+   "id": "MNU-payables--payable-ageing",
+   "module": "Payables",
+   "item": "Payable Ageing"
+  },
+  {
+   "id": "MNU-payables--period-trial-balance",
+   "module": "Payables",
+   "item": "Period Trial Balance"
+  },
+  {
+   "id": "MNU-payroll--payroll-set-up",
+   "module": "Payroll",
+   "item": "Payroll Set-up"
+  },
+  {
+   "id": "MNU-payroll--salary-structures",
+   "module": "Payroll",
+   "item": "Salary Structures"
+  },
+  {
+   "id": "MNU-payroll--pay-runs",
+   "module": "Payroll",
+   "item": "Pay Runs"
+  },
+  {
+   "id": "MNU-payroll--payroll-registers",
+   "module": "Payroll",
+   "item": "Payroll Registers"
+  },
+  {
+   "id": "MNU-payroll--payroll-and-tax-center",
+   "module": "Payroll",
+   "item": "Payroll & Tax Center"
+  },
+  {
+   "id": "MNU-payroll--quick-calculation",
+   "module": "Payroll",
+   "item": "Quick Calculation"
+  },
+  {
+   "id": "MNU-payroll--employees",
+   "module": "Payroll",
+   "item": "Employees"
+  },
+  {
+   "id": "MNU-payroll--pay-run-register",
+   "module": "Payroll",
+   "item": "Pay Run Register"
+  },
+  {
+   "id": "MNU-payroll--payroll-verification",
+   "module": "Payroll",
+   "item": "Payroll Verification"
+  },
+  {
+   "id": "MNU-payroll--cra-remittance",
+   "module": "Payroll",
+   "item": "CRA Remittance"
+  },
+  {
+   "id": "MNU-payroll--payroll-history",
+   "module": "Payroll",
+   "item": "Payroll History"
+  },
+  {
+   "id": "MNU-banking--upload-statement",
+   "module": "Banking",
+   "item": "Upload Statement"
+  },
+  {
+   "id": "MNU-banking--match-and-post-transactions",
+   "module": "Banking",
+   "item": "Match And Post Transactions"
+  },
+  {
+   "id": "MNU-banking--reconcile-bank-account",
+   "module": "Banking",
+   "item": "Reconcile Bank Account"
+  },
+  {
+   "id": "MNU-banking--manage-bank-accounts",
+   "module": "Banking",
+   "item": "Manage Bank Accounts"
+  },
+  {
+   "id": "MNU-banking--bank-transaction-report",
+   "module": "Banking",
+   "item": "Bank Transaction Report"
+  },
+  {
+   "id": "MNU-banking--bank-general-ledger-report",
+   "module": "Banking",
+   "item": "Bank General Ledger Report"
+  },
+  {
+   "id": "MNU-banking--bank-reconciliation-report",
+   "module": "Banking",
+   "item": "Bank Reconciliation Report"
+  },
+  {
+   "id": "MNU-general-ledger--journal-entry",
+   "module": "General ledger",
+   "item": "Journal Entry"
+  },
+  {
+   "id": "MNU-general-ledger--day-book",
+   "module": "General ledger",
+   "item": "Day Book"
+  },
+  {
+   "id": "MNU-general-ledger--general-ledger-account-report",
+   "module": "General ledger",
+   "item": "General Ledger Account Report"
+  },
+  {
+   "id": "MNU-general-ledger--period-trial-balance",
+   "module": "General ledger",
+   "item": "Period Trial Balance"
+  },
+  {
+   "id": "MNU-inventory--stocked-items",
+   "module": "Inventory",
+   "item": "Stocked Items"
+  },
+  {
+   "id": "MNU-inventory--stock-counts",
+   "module": "Inventory",
+   "item": "Stock Counts"
+  },
+  {
+   "id": "MNU-inventory--stock-transfers",
+   "module": "Inventory",
+   "item": "Stock Transfers"
+  },
+  {
+   "id": "MNU-inventory--stock-adjustments",
+   "module": "Inventory",
+   "item": "Stock Adjustments"
+  },
+  {
+   "id": "MNU-inventory--inventory-write-downs",
+   "module": "Inventory",
+   "item": "Inventory Write-downs"
+  },
+  {
+   "id": "MNU-inventory--purchase-orders",
+   "module": "Inventory",
+   "item": "Purchase Orders"
+  },
+  {
+   "id": "MNU-inventory--sales-orders",
+   "module": "Inventory",
+   "item": "Sales Orders"
+  },
+  {
+   "id": "MNU-inventory--inventory-settings",
+   "module": "Inventory",
+   "item": "Inventory Settings"
+  },
+  {
+   "id": "MNU-inventory--inventory-valuation",
+   "module": "Inventory",
+   "item": "Inventory Valuation"
+  },
+  {
+   "id": "MNU-inventory--stock-movement-history",
+   "module": "Inventory",
+   "item": "Stock Movement History"
+  },
+  {
+   "id": "MNU-inventory--cost-of-goods-sold-and-gross-margin",
+   "module": "Inventory",
+   "item": "Cost of Goods Sold and Gross Margin"
+  },
+  {
+   "id": "MNU-inventory--stock-movements-log",
+   "module": "Inventory",
+   "item": "Stock Movements Log"
+  },
+  {
+   "id": "MNU-inventory--product-activity",
+   "module": "Inventory",
+   "item": "Product Activity"
+  },
+  {
+   "id": "MNU-advanced-accounting--budgets",
+   "module": "Advanced accounting",
+   "item": "Budgets"
+  },
+  {
+   "id": "MNU-advanced-accounting--fixed-assets",
+   "module": "Advanced accounting",
+   "item": "Fixed Assets"
+  },
+  {
+   "id": "MNU-advanced-accounting--recurring-transactions",
+   "module": "Advanced accounting",
+   "item": "Recurring Transactions"
+  },
+  {
+   "id": "MNU-advanced-accounting--analytics",
+   "module": "Advanced accounting",
+   "item": "Analytics"
+  },
+  {
+   "id": "MNU-advanced-accounting--collections",
+   "module": "Advanced accounting",
+   "item": "Collections"
+  },
+  {
+   "id": "MNU-reports--report-builder",
+   "module": "Reports",
+   "item": "Report Builder"
+  },
+  {
+   "id": "MNU-reports--financial-analyst",
+   "module": "Reports",
+   "item": "Financial Analyst"
+  },
+  {
+   "id": "MNU-reports--cash-forecast",
+   "module": "Reports",
+   "item": "Cash Forecast"
+  },
+  {
+   "id": "MNU-reports--profit-and-loss",
+   "module": "Reports",
+   "item": "Profit and Loss"
+  },
+  {
+   "id": "MNU-reports--balance-sheet",
+   "module": "Reports",
+   "item": "Balance Sheet"
+  },
+  {
+   "id": "MNU-reports--trial-balance",
+   "module": "Reports",
+   "item": "Trial Balance"
+  },
+  {
+   "id": "MNU-reports--cash-flow",
+   "module": "Reports",
+   "item": "Cash Flow"
+  },
+  {
+   "id": "MNU-reports--general-ledger-account-report",
+   "module": "Reports",
+   "item": "General Ledger Account Report"
+  },
+  {
+   "id": "MNU-reports--general-ledger-detail",
+   "module": "Reports",
+   "item": "General Ledger Detail"
+  },
+  {
+   "id": "MNU-reports--receivable-ageing",
+   "module": "Reports",
+   "item": "Receivable Ageing"
+  },
+  {
+   "id": "MNU-reports--payable-ageing",
+   "module": "Reports",
+   "item": "Payable Ageing"
+  },
+  {
+   "id": "MNU-reports--gifi-report",
+   "module": "Reports",
+   "item": "GIFI Report"
+  },
+  {
+   "id": "MNU-reports--gst-summary",
+   "module": "Reports",
+   "item": "GST Summary"
+  },
+  {
+   "id": "MNU-reports--gst-returns",
+   "module": "Reports",
+   "item": "GST Returns"
+  },
+  {
+   "id": "MNU-reports--customer-invoice-and-note-register",
+   "module": "Reports",
+   "item": "Customer Invoice & Note Register"
+  },
+  {
+   "id": "MNU-reports--vendor-invoice-and-note-register",
+   "module": "Reports",
+   "item": "Vendor Invoice & Note Register"
+  },
+  {
+   "id": "MNU-reports--expense-register",
+   "module": "Reports",
+   "item": "Expense Register"
+  },
+  {
+   "id": "MNU-reports--pay-run-register",
+   "module": "Reports",
+   "item": "Pay Run Register"
+  },
+  {
+   "id": "MNU-my-account--tegh-command-centre",
+   "module": "My account",
+   "item": "Tegh Command Centre"
+  },
+  {
+   "id": "MNU-my-account--modules-and-access",
+   "module": "My account",
+   "item": "Modules & Access"
+  },
+  {
+   "id": "MNU-my-account--agent-center",
+   "module": "My account",
+   "item": "Agent Center"
+  },
+  {
+   "id": "MNU-my-account--document-intake",
+   "module": "My account",
+   "item": "Document Intake"
+  },
+  {
+   "id": "MNU-my-account--collection-drafts",
+   "module": "My account",
+   "item": "Collection Drafts"
+  },
+  {
+   "id": "MNU-my-account--month-end-close",
+   "module": "My account",
+   "item": "Month-End Close"
+  },
+  {
+   "id": "MNU-my-account--native-agent-settings",
+   "module": "My account",
+   "item": "Native Agent Settings"
+  },
+  {
+   "id": "MNU-my-account--company-setup",
+   "module": "My account",
+   "item": "Company Setup"
+  },
+  {
+   "id": "MNU-my-account--bookkeeping-mode",
+   "module": "My account",
+   "item": "Bookkeeping Mode"
+  },
+  {
+   "id": "MNU-my-account--company-details",
+   "module": "My account",
+   "item": "Company Details"
+  },
+  {
+   "id": "MNU-my-account--tax-set-up",
+   "module": "My account",
+   "item": "Tax Set-up"
+  },
+  {
+   "id": "MNU-my-account--india-masters",
+   "module": "My account",
+   "item": "India Masters"
+  },
+  {
+   "id": "MNU-my-account--india-home",
+   "module": "My account",
+   "item": "India Home"
+  },
+  {
+   "id": "MNU-my-account--india-help",
+   "module": "My account",
+   "item": "India Help"
+  },
+  {
+   "id": "MNU-my-account--add-company-or-client-file",
+   "module": "My account",
+   "item": "Add Company or Client File"
+  },
+  {
+   "id": "MNU-my-account--invoice-templates",
+   "module": "My account",
+   "item": "Invoice Templates"
+  },
+  {
+   "id": "MNU-my-account--sales-and-purchase-defaults",
+   "module": "My account",
+   "item": "Sales & Purchase Defaults"
+  },
+  {
+   "id": "MNU-my-account--my-account",
+   "module": "My account",
+   "item": "My Account"
+  },
+  {
+   "id": "MNU-my-account--user-management",
+   "module": "My account",
+   "item": "User Management"
+  },
+  {
+   "id": "MNU-my-account--chart-of-accounts-and-opening-balances",
+   "module": "My account",
+   "item": "Chart of Accounts & Opening Balances"
+  },
+  {
+   "id": "MNU-my-account--period-locking",
+   "module": "My account",
+   "item": "Period Locking"
+  },
+  {
+   "id": "MNU-my-account--recurring-transactions",
+   "module": "My account",
+   "item": "Recurring Transactions"
+  },
+  {
+   "id": "MNU-my-account--payroll-rates",
+   "module": "My account",
+   "item": "Payroll Rates"
+  },
+  {
+   "id": "MNU-my-account--data-import",
+   "module": "My account",
+   "item": "Data Import"
+  },
+  {
+   "id": "MNU-my-account--backup-and-restore",
+   "module": "My account",
+   "item": "Backup and Restore"
+  },
+  {
+   "id": "MNU-my-account--currency-exchange-rates",
+   "module": "My account",
+   "item": "Currency Exchange Rates"
+  },
+  {
+   "id": "MNU-my-account--audit-history",
+   "module": "My account",
+   "item": "Audit History"
+  },
+  {
+   "id": "MNU-my-account--tegh-preferences",
+   "module": "My account",
+   "item": "Tegh Preferences"
+  },
+  {
+   "id": "MNU-my-account--open-source-ai-licences",
+   "module": "My account",
+   "item": "Open Source / AI Licences"
+  },
+  {
+   "id": "MNU-my-account--tegh-ai-learned-rules",
+   "module": "My account",
+   "item": "Tegh AI Learned Rules"
+  },
+  {
+   "id": "MNU-my-account--tegh-ai-improvement-lab",
+   "module": "My account",
+   "item": "Tegh AI Improvement Lab"
+  },
+  {
+   "id": "MNU-my-account--registration-and-invitations",
+   "module": "My account",
+   "item": "Registration & Invitations"
+  },
+  {
+   "id": "MNU-my-account--site-and-release-settings",
+   "module": "My account",
+   "item": "Site & Release Settings"
+  },
+  {
+   "id": "MNU-my-account--client-dashboard-demo",
+   "module": "My account",
+   "item": "Client Dashboard Demo"
+  },
+  {
+   "id": "MNU-my-account--platform-administration",
+   "module": "My account",
+   "item": "Platform Administration"
+  },
+  {
+   "id": "MNU-my-account--qa-centre",
+   "module": "My account",
+   "item": "QA Centre"
+  },
+  {
+   "id": "MNU-my-account--feature-control",
+   "module": "My account",
+   "item": "Feature Control"
+  },
+  {
+   "id": "MNU-my-account--system-incident-audit",
+   "module": "My account",
+   "item": "System Incident Audit"
+  },
+  {
+   "id": "MNU-my-account--bookkeeping-guide",
+   "module": "My account",
+   "item": "Bookkeeping Guide"
+  },
+  {
+   "id": "MNU-my-account--faq",
+   "module": "My account",
+   "item": "FAQ"
+  },
+  {
+   "id": "MNU-my-account--support",
+   "module": "My account",
+   "item": "Support"
+  }
+ ],
+ "reports": [
+  {
+   "id": "RPT-report-builder",
+   "group": "Management",
+   "name": "Report Builder"
+  },
+  {
+   "id": "RPT-tegh-intelligence",
+   "group": "Management",
+   "name": "Tegh Intelligence"
+  },
+  {
+   "id": "RPT-financial-analyst",
+   "group": "Management",
+   "name": "Financial Analyst"
+  },
+  {
+   "id": "RPT-cash-forecast",
+   "group": "Management",
+   "name": "Cash Forecast"
+  },
+  {
+   "id": "RPT-profit-and-loss",
+   "group": "Financial Statements",
+   "name": "Profit and Loss"
+  },
+  {
+   "id": "RPT-balance-sheet",
+   "group": "Financial Statements",
+   "name": "Balance Sheet"
+  },
+  {
+   "id": "RPT-trial-balance",
+   "group": "Financial Statements",
+   "name": "Trial Balance"
+  },
+  {
+   "id": "RPT-cash-flow",
+   "group": "Financial Statements",
+   "name": "Cash Flow"
+  },
+  {
+   "id": "RPT-general-ledger-account-report",
+   "group": "General Ledger and Audit",
+   "name": "General Ledger Account Report"
+  },
+  {
+   "id": "RPT-general-ledger-detail",
+   "group": "General Ledger and Audit",
+   "name": "General Ledger Detail"
+  },
+  {
+   "id": "RPT-product-activity",
+   "group": "Accounting",
+   "name": "Product Activity"
+  },
+  {
+   "id": "RPT-day-book",
+   "group": "General Ledger and Audit",
+   "name": "Day Book"
+  },
+  {
+   "id": "RPT-audit-history",
+   "group": "General Ledger and Audit",
+   "name": "Audit History"
+  },
+  {
+   "id": "RPT-receivable-ageing",
+   "group": "Receivables",
+   "name": "Receivable Ageing"
+  },
+  {
+   "id": "RPT-customer-balances",
+   "group": "Receivables",
+   "name": "Customer Balances"
+  },
+  {
+   "id": "RPT-customer-invoice-and-note-register",
+   "group": "Receivables",
+   "name": "Customer Invoice & Note Register"
+  },
+  {
+   "id": "RPT-sales-and-purchase-document-register",
+   "group": "Receivables",
+   "name": "Sales & Purchase Document Register"
+  },
+  {
+   "id": "RPT-inventory-valuation",
+   "group": "Inventory",
+   "name": "Inventory Valuation"
+  },
+  {
+   "id": "RPT-inventory-movement-history",
+   "group": "Inventory",
+   "name": "Inventory Movement History"
+  },
+  {
+   "id": "RPT-cost-of-goods-sold-and-gross-margin",
+   "group": "Inventory",
+   "name": "Cost of Goods Sold and Gross Margin"
+  },
+  {
+   "id": "RPT-payable-ageing",
+   "group": "Payables and Expenses",
+   "name": "Payable Ageing"
+  },
+  {
+   "id": "RPT-vendor-balances",
+   "group": "Payables and Expenses",
+   "name": "Vendor Balances"
+  },
+  {
+   "id": "RPT-vendor-invoice-and-note-register",
+   "group": "Payables and Expenses",
+   "name": "Vendor Invoice & Note Register"
+  },
+  {
+   "id": "RPT-expense-register",
+   "group": "Payables and Expenses",
+   "name": "Expense Register"
+  },
+  {
+   "id": "RPT-bank-reconciliation-summary",
+   "group": "Banking",
+   "name": "Bank Reconciliation Summary"
+  },
+  {
+   "id": "RPT-bank-transaction-report",
+   "group": "Banking",
+   "name": "Bank Transaction Report"
+  },
+  {
+   "id": "RPT-bank-general-ledger-report",
+   "group": "Banking",
+   "name": "Bank General Ledger Report"
+  },
+  {
+   "id": "RPT-gifi-report",
+   "group": "Tax Reports",
+   "name": "GIFI Report"
+  },
+  {
+   "id": "RPT-tax-code-report",
+   "group": "Tax Reports",
+   "name": "Tax Code Report"
+  },
+  {
+   "id": "RPT-gst-hst-pst-summary",
+   "group": "Tax Reports",
+   "name": "GST/HST/PST Summary"
+  },
+  {
+   "id": "RPT-tds-and-tcs-register",
+   "group": "TDS and TCS",
+   "name": "TDS and TCS Register"
+  },
+  {
+   "id": "RPT-gst-returns",
+   "group": "GST Reports",
+   "name": "GST Returns"
+  },
+  {
+   "id": "RPT-gst-summary",
+   "group": "GST Reports",
+   "name": "GST Summary"
+  },
+  {
+   "id": "RPT-pay-run-register",
+   "group": "Payroll",
+   "name": "Pay Run Register"
+  },
+  {
+   "id": "RPT-currency-exposure",
+   "group": "Management",
+   "name": "Currency Exposure"
+  },
+  {
+   "id": "RPT-budget-versus-actual",
+   "group": "Management",
+   "name": "Budget versus Actual"
+  },
+  {
+   "id": "RPT-fixed-asset-register",
+   "group": "Management",
+   "name": "Fixed Asset Register"
+  }
+ ],
+ "dialogs": [
+  {
+   "id": "DLG-check-linesalreadyinperiod-bank-line-check-linesalreadyinperiod-1",
+   "title": "${check.linesAlreadyInPeriod} bank line${check.linesAlreadyInPeriod===1?",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "DLG-note-edges-join",
+   "title": "Note: ${edges.join(",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "DLG-post-lines-line-lines-1",
+   "title": "Post ${lines} line${lines===1?",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "DLG-approve-this-rule-it-will-apply-from-its-effective-date",
+   "title": "Approve this rule? It will apply from its effective date.",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "DLG-restore-the-tegh-login-for-email-and-email-a-link-to-choose-a-new-password",
+   "title": "Restore the Tegh login for ${email} and email a link to choose a new password?",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "DLG-restore-r-name-its-pending-deletion-request-is-cancelled",
+   "title": "Restore ${r.name}? Its pending deletion request is cancelled.",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "DLG-turn-off-the-viewing-link-for-l-clientname",
+   "title": "Turn off the viewing link for ${l?.clientName||",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "DLG-make-a-new-link-for-l-clientname",
+   "title": "Make a new link for ${l?.clientName||",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "DLG-delete-request-companyname",
+   "title": "Delete ${request?.companyName||",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "DLG-replace-the-text-in-the-editor-with-the-text-of-the-current-public-page",
+   "title": "Replace the text in the editor with the text of the current public page?",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "DLG-delete-this-draft-published-versions-are-not-affected",
+   "title": "Delete this draft? Published versions are not affected.",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "DLG-show-the-built-in-page-again-the-published-versions-stay-in-the-history",
+   "title": "Show the built-in page again? The published versions stay in the history.",
+   "file": "assets/tegh-portal-v5990.js"
+  }
+ ],
+ "routes": [
+  {
+   "id": "RTE-dashboard",
+   "route": "dashboard",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "RTE-gifi-report",
+   "route": "gifi-report",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "RTE-tax-code-report",
+   "route": "tax-code-report",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "RTE-bookkeeping-workspace",
+   "route": "bookkeeping-workspace",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "RTE-agent-center",
+   "route": "agent-center",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "RTE-payroll-tax-center",
+   "route": "payroll-tax-center",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "RTE-month-end-close",
+   "route": "month-end-close",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "RTE-native-agent-settings",
+   "route": "native-agent-settings",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "RTE-document-intake",
+   "route": "document-intake",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "RTE-invoice-intel",
+   "route": "invoice-intel",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "RTE-collection-drafts",
+   "route": "collection-drafts",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "RTE-guided-bookkeeping",
+   "route": "guided-bookkeeping",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "RTE-guided-review",
+   "route": "guided-review",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "RTE-guided-month-end",
+   "route": "guided-month-end",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "RTE-guided-statements",
+   "route": "guided-statements",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "RTE-report-audit-trail",
+   "route": "report-audit-trail",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "RTE-report-bank-reconciliation-reports",
+   "route": "report-bank-reconciliation-reports",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "RTE-report-bank-reconciliation",
+   "route": "report-bank-reconciliation",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "RTE-report-bank-general-ledger",
+   "route": "report-bank-general-ledger",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "RTE-report-bank-transactions",
+   "route": "report-bank-transactions",
+   "file": "assets/tegh-portal-v5990.js"
+  },
+  {
+   "id": "RTE-core-audit",
+   "route": "core-audit",
+   "file": "assets/tegh-portal-v5990.js"
+  }
+ ]
+}

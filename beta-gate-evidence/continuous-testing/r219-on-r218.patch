@@ -1,0 +1,365 @@
+diff --git a/.htaccess b/.htaccess
+index ecbd133..cad9469 100644
+--- a/.htaccess
++++ b/.htaccess
+@@ -40,7 +40,7 @@ ErrorDocument 404 /404.html
+   # every release changes the token (here, in app.html, tegh-gate-v5990.js and tegh-preflight-v5990.js). Browsers
+   # keep such files instead of re-checking each one on every page load (see the Cache-Control rule below). Files
+   # requested with an older, fixed token keep the previous behaviour.
+-  RewriteCond %{QUERY_STRING} (^|&)v=5990-r218-continuous(&|$)
++  RewriteCond %{QUERY_STRING} (^|&)v=5990-r219-limits(&|$)
+   RewriteRule ^assets/ - [E=TEGH_RELEASE_ASSET:1]
+ 
+   # Existing files/directories are served normally. Unknown paths fall through to a real 404.
+diff --git a/R219-CHANGES.md b/R219-CHANGES.md
+new file mode 100644
+index 0000000..100ce1d
+--- /dev/null
++++ b/R219-CHANGES.md
+@@ -0,0 +1,28 @@
++# Tegh 5.9.9 — Build 5990 / Schema 46 — R219 limits-testing candidate
++
++**Date:** 22 December 2026. **Baseline:** R218 Continuous Testing. Release status: **staging acceptance required; not production approved**. No schema change, no migration, and existing records are not rewritten. Cache token `5990-r219-limits`.
++
++## What changed
++
++| ID | Area | Finding and change |
++|---|---|---|
++| LT-01 | Receivables and payables reports | A foreign-currency receipt or payment settled at an exchange loss showed as a false unapplied credit (for example AR −$50, AP −$20) in Ageing, Customer Balances and Vendor Balances. The excess is now measured against the documents' carrying value, so the exchange difference stays in the gain/loss account and the subledgers agree with the control accounts. On the 1,100-invoice test company the difference was $2,882.90 before the fix and $0.00 after. |
++| LT-02 | Ageing report | Cut-offs that are not increasing (for example 30, 10, 90) threw an uncaught error and left the screen on "Updating report…". The refusal is now shown as a toast ("Report not updated — Ageing cut-offs must be increasing positive day values."), the previous report and filter values are restored and the busy state is cleared. |
++| LT-03 | Zero-decimal currencies | A JPY invoice could total ¥9.99 and a JPY payment could be ¥0.50. Invoices, bills, credit/debit notes and payments in a currency with no minor unit must now be in whole units (422 `currency_whole_units`, with a plain message). Two-decimal currencies are unchanged. |
++| LT-04 | Chart of accounts for new companies | Every new company got Canadian names (GST/HST, PST, CPP/QPP, EI) and corporate equity whatever its country and business type. Outside Canada the tax and payroll accounts now have neutral names (Sales Tax / VAT, Payroll Tax Withholdings, Pension Contributions, Social Insurance), with no GIFI codes. Equity follows the business type: Owner's Capital/Drawings (sole proprietor), Partners' Capital/Drawings (partnership), Restricted, Internally Restricted and Unrestricted Net Assets (non-profit), Share Capital/Shareholder Advances (corporation). Account codes are unchanged. Existing companies keep their accounts. |
++| LT-05 | Company creation | A company outside Canada created without a province or state was placed in Ontario. The province now defaults to ON only for Canada. An India company created through the general route keeps its state and constitution (business type) instead of falling back to ON/corporation. |
++
++Files: `api/report_subledgers_v5980.php`, `api/companies.php`, `api/onboarding_r157.php`, `api/currencies_r181.php`, `api/accounting.php`, `api/documents_r151.php`, `api/payments.php`, `assets/tegh-portal-v5990.js`, `assets/tegh-professional-output-v5990.js`, plus the cache-token files (`app.html`, `.htaccess`, `assets/tegh-gate-v5990.js`, `assets/tegh-preflight-v5990.js`) and manifests.
++
++## Deployment
++
++Upload over R218 as usual. No migration. Purge any CDN/browser cache keyed on the old token if one is in front of the site.
++
++## Verification (isolated test server, not IONOS)
++
++- Limits tier: one company with 300 customers, 90 vendors, 1,100 invoices (up to 100 lines, 6 tax codes, 3 currencies), 39 credit notes, 27 voids, 811 receipts, 450 bills, 254 vendor payments, 120 journals and 2,500 bank lines, checked against figures computed independently: trial balance, subledgers against control accounts, tax, FX, bank and report speed (L-01..L-10). A stock company with weighted-average and FIFO items, orders, counts, transfers and write-downs (S-01..S-07). A crawl of every menu, module card, report and tab for each role, mode, layout, theme and width, plus edge values in every form.
++- Setups tier: Canadian sole proprietor (ON), partnership on cash basis (BC), corporation with a 30 June year-end (QC, GST + QST), non-profit (AB, unregistered); US corporation (USD), UK limited company (GBP), UAE sole proprietor (AED); each with foreign-currency sales and purchases, and checked for exact tax, FX, trial balance, subledgers and chart wording (SU-01..SU-06). India: proprietorship, partnership, LLP, private limited and Section 8 companies in different states, with GSTR-3B, the GST ledger and USD exports at different rates.
++- Regressions MR-05..MR-09: each fails on R218 and passes on R219.
++- Full gate result is recorded with the package evidence.
++
++Not done: acceptance on the IONOS deployment.
+diff --git a/api/accounting.php b/api/accounting.php
+index 1805080..2ed8fbb 100644
+--- a/api/accounting.php
++++ b/api/accounting.php
+@@ -1194,6 +1194,7 @@ foreach (array_values($sourceLines) as $index => $line) {
+ }
+ if ($codesMode) { $taxRows = array_values($taxRows); [, $pst] = tax_rows_buckets($companyId, $taxRows); $foreignPst = 0; }
+ $foreignTotal = $foreignSubtotal + $foreignTax;
++if (function_exists('tegh_r219_require_whole_units')) tegh_r219_require_whole_units($currency, array_merge([$foreignSubtotal, $foreignTax, $foreignTotal], array_column($calculatedLines, 'foreignAmountCents'), array_column($calculatedLines, 'foreignUnitPriceCents')), 'this invoice');
+ $total = $subtotal + $tax;
+ if ($foreignTotal <= 0 || $foreignTotal > 100_000_000_000 || $total > 100_000_000_000) {
+     fail('Invoice total is outside the supported range.');
+diff --git a/api/companies.php b/api/companies.php
+index 713dd37..3a78138 100644
+--- a/api/companies.php
++++ b/api/companies.php
+@@ -1,7 +1,35 @@
+ <?php
+ declare(strict_types=1);
+ 
+-function default_chart(): array
++function default_chart(string $country = 'Canada', string $businessType = 'corporation'): array
++{
++    return default_chart_names(default_chart_canada(), $country, $businessType);
++}
++
++/**
++ * R219: the same accounts and codes for every company, named for its country and business type. Canadian tax and
++ * payroll names (GST/HST, PST, QST, CPP/QPP, EI) only for Canada; equity named for a sole proprietor, partnership,
++ * corporation or non-profit. Codes never change, so everything that finds accounts by code is unaffected.
++ */
++function default_chart_names(array $rows, string $country, string $businessType): array
++{
++    $canada = in_array(strtolower(trim($country)), ['canada', 'ca', ''], true);
++    $names = [];
++    if (!$canada) $names += ['1100' => 'Sales Tax / VAT Recoverable', '1110' => 'Other Sales Tax Recoverable', '1115' => 'Second Sales Tax Recoverable',
++        '2100' => 'Sales Tax / VAT Payable', '2110' => 'Other Sales Tax Payable', '2115' => 'Second Sales Tax Payable',
++        '2310' => 'Payroll Tax Withholdings Payable', '2320' => 'Pension Contributions Payable', '2330' => 'Social Insurance Payable', '1000' => 'Business Bank Account'];
++    $names += match ($businessType) {
++        'sole_proprietor' => ['3000' => "Owner's Capital", '3100' => "Owner's Drawings"],
++        'partnership' => ['3000' => "Partners' Capital", '3100' => "Partners' Drawings"],
++        'non_profit' => ['3000' => 'Restricted Net Assets', '3100' => 'Internally Restricted Net Assets', '3200' => 'Unrestricted Net Assets'],
++        default => ['3000' => 'Share Capital', '3100' => 'Shareholder Advances'],
++    };
++    foreach ($rows as &$row) { if (isset($names[$row[0]])) $row[1] = $names[$row[0]]; if (!$canada) $row[5] = null; }
++    unset($row);
++    return $rows;
++}
++
++function default_chart_canada(): array
+ {
+     return [
+         ['1000', 'Business Chequing', 'asset', 'debit', 1, '1002'],
+@@ -101,6 +129,8 @@ function handle_companies(): never
+         $GLOBALS['tegh_session_edition'] = 'IN';
+         tegh_india_company_create($user, $input);
+     }
++    // R219: the business type an India constitution implies, read before the India-only fields are removed below.
++    $constitutionType = defined('TEGH_INDIA_CONSTITUTIONS') ? (TEGH_INDIA_CONSTITUTIONS[(string)($input['constitution'] ?? '')][1] ?? null) : null;
+     if ($wantsIndia) {
+         $input['country'] = 'India';
+         foreach (['pan', 'gstin', 'constitution', 'tan', 'cin'] as $inField) unset($input[$inField]);
+@@ -108,14 +138,18 @@ function handle_companies(): never
+     }
+     $name = clean_text($input['name'] ?? '', 'Company name', 160);
+     $legalName = clean_text($input['legalName'] ?? $name, 'Legal name', 200);
+-    $businessType = (string)($input['businessType'] ?? 'corporation');
++    // R219: an India request handled by the general set-up keeps the business type its constitution implies.
++    $businessType = (string)($input['businessType'] ?? ($constitutionType ?? 'corporation'));
+     if (!in_array($businessType, ['sole_proprietor', 'corporation', 'partnership', 'non_profit'], true)) {
+         fail('Business type is invalid.');
+     }
+     // R141: country and province/state. Canada needs one of its 13 provinces and
+     // territories; elsewhere the state/province code is optional.
+     tegh_regions_ready();
+-    $location = tegh_location($input['country'] ?? 'Canada', $input['province'] ?? 'ON', true, 'Province or state');
++    // R219: Ontario is the default only for a Canadian company; elsewhere the state sent (India sends `state`) or none.
++    $countryIn = $input['country'] ?? 'Canada';
++    $provinceIn = $input['province'] ?? ($input['state'] ?? ((function_exists('tegh_country_code') && tegh_country_code(trim((string)$countryIn) === '' ? 'Canada' : (string)$countryIn) !== 'CA') ? '' : 'ON'));
++    $location = tegh_location($countryIn, $provinceIn, true, 'Province or state');
+     $province = (string)($location['province'] ?? '');
+     $country = $location['country'];
+     $isCanada = $location['countryCode'] === 'CA';
+@@ -225,7 +259,7 @@ function handle_companies(): never
+         $accountStmt = db()->prepare("INSERT INTO accounts (id, company_id, code, name, account_type, normal_balance, is_control, gifi_code) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+         $chartRows = [];
+         if ($coaMode === 'default') {
+-            $chartRows = default_chart();
++            $chartRows = default_chart((string)$country, (string)$businessType);
+             if ($moduleMode === 'payroll') {
+                 $payrollCodes = ['1000','2000','2300','2310','2320','2330','2340','2350','3000','7000','7010','7020','9999'];
+                 $chartRows = array_values(array_filter($chartRows, static fn(array $row): bool => in_array($row[0], $payrollCodes, true)));
+diff --git a/api/currencies_r181.php b/api/currencies_r181.php
+index 95999aa..74b6e66 100644
+--- a/api/currencies_r181.php
++++ b/api/currencies_r181.php
+@@ -59,6 +59,17 @@ function tegh_r181_currency(string $code): ?array
+ }
+ 
+ /** Why a currency cannot be a company's base currency in R181, or null when it can. */
++/**
++ * R219: a currency with no minor unit (JPY, KRW, VND …) cannot carry fractions on a document or payment. Amounts are
++ * stored in hundredths for every currency, so each one must be a multiple of 100 here.
++ */
++function tegh_r219_require_whole_units(string $currency, array $amounts, string $what = 'This document'): void
++{
++    $c = function_exists('tegh_r181_currency') ? tegh_r181_currency(strtoupper($currency)) : null;
++    if (!$c || (int)$c['minorUnits'] !== 0) return;
++    foreach ($amounts as $a) if ((int)$a % 100 !== 0) fail($c['name'] . ' has no smaller unit than one ' . $c['code'] . ', so ' . $what . ' cannot include a fraction of one. Use prices, quantities and tax that give whole ' . $c['code'] . ' amounts.', 422, 'currency_whole_units');
++}
++
+ function tegh_r181_base_currency_problem(string $code): ?string
+ {
+     $c = tegh_r181_currency($code);
+diff --git a/api/documents_r151.php b/api/documents_r151.php
+index 71d99e0..f5d6e22 100644
+--- a/api/documents_r151.php
++++ b/api/documents_r151.php
+@@ -283,6 +283,7 @@ function r151_bill_input_values(array $company, array $input): array
+     // The header keeps the largest line's account and the first line's item so
+     // registers, approvals and older reports have a representative value.
+     $main = $v['lines'][0];
++    if (function_exists('tegh_r219_require_whole_units')) tegh_r219_require_whole_units($currency, [$v['foreignSubtotal'], $v['foreignTotal'], $v['foreignTotal'] - $v['foreignSubtotal']], 'this vendor invoice');
+     foreach ($v['lines'] as $l) if ($l['amountCents'] > $main['amountCents']) $main = $l;
+     $first = $v['lines'][0];
+     return [
+@@ -521,6 +522,7 @@ function r151_note_prepare_unlinked(array $company, array $input): array
+     }
+     $v = r151_compute_lines($company, $prepared, 'exclusive', $rate, $customer ? 'sales' : 'purchase');
+     if ($v['foreignSubtotal'] <= 0) fail('The note subtotal must be positive.', 422, 'note_amount_invalid');
++    if (function_exists('tegh_r219_require_whole_units')) tegh_r219_require_whole_units((string)$currency, [$v['foreignSubtotal'], $v['foreignTotal']], 'this note');
+     if ($v['subtotal'] <= 0) fail('The note subtotal rounds to zero in the company currency.', 422, 'note_amount_too_small');
+     if ($v['total'] > company_materiality_threshold_cents($companyId)) fail('This material note requires a separate approval workflow before posting.', 409, 'material_note_review_required');
+     return ['kind' => $kind, 'spec' => $spec, 'customer' => $customer, 'party' => $party, 'partyId' => $partyId, 'reference' => $reference, 'date' => $date, 'currency' => $currency, 'rate' => $rate,
+diff --git a/api/onboarding_r157.php b/api/onboarding_r157.php
+index 1d1c721..ac277b5 100644
+--- a/api/onboarding_r157.php
++++ b/api/onboarding_r157.php
+@@ -176,7 +176,7 @@ function handle_onboarding(string $action): never
+             $q = db()->prepare("SELECT code FROM accounts WHERE company_id=? AND code<>'9999'");
+             $q->execute([$companyId]);
+             if ($q->fetchColumn() !== false) fail('This company already has accounts. Add the accounts you need on the Chart of Accounts screen, or import them.', 409, 'chart_not_empty');
+-            $rows = default_chart();
++            $rows = default_chart((string)($company['country'] ?? 'Canada'), (string)($company['business_type'] ?? 'corporation'));
+             if (($company['module_mode'] ?? '') === 'payroll') {
+                 $payrollCodes = ['1000','2000','2300','2310','2320','2330','2340','2350','3000','7000','7010','7020','9999'];
+                 $rows = array_values(array_filter($rows, static fn(array $row): bool => in_array($row[0], $payrollCodes, true)));
+diff --git a/api/payments.php b/api/payments.php
+index 787a7a1..599fcf2 100644
+--- a/api/payments.php
++++ b/api/payments.php
+@@ -416,6 +416,7 @@ function post_party_payment(array $user, array $company, array $input): never
+         $currencyRow = company_currency($companyId,$currency);
+         if (!$currencyRow) fail('The payment currency is not active for this company.');
+         $rate = tegh_r181_document_rate($company, $currency, $paymentDate, $input['exchangeRateMicros'] ?? null, $currencyRow, $input, 'payment');
++        if (function_exists('tegh_r219_require_whole_units')) tegh_r219_require_whole_units($currency, [$foreignAmount], 'this payment');
+         $actualAmount = convert_to_base_cents($foreignAmount,$rate);
+         $carryingReduction = $unapplied ? $actualAmount : ($foreignAmount === (int)$document['foreign_balance_cents']
+             ? (int)$document['balance_cents']
+diff --git a/api/report_subledgers_v5980.php b/api/report_subledgers_v5980.php
+index 50e3af9..a9cecad 100644
+--- a/api/report_subledgers_v5980.php
++++ b/api/report_subledgers_v5980.php
+@@ -393,7 +393,9 @@ function tegh_subledger_events_5980(array $source, string $basis, bool $ar): arr
+             $byId=[];$reversals=[];foreach($normalized as $application){if(($application['reversalOfId']??null)!==null)$reversals[(string)$application['reversalOfId']][]=$application;else $byId[(string)$application['id']]=$application;}
+             foreach($byId as $applicationId=>$application){$applicationDoc='document:'.(string)$application['documentId'];if(!isset($items[$applicationDoc])){$exceptions[]=['code'=>'payment_document_outside_scope','reference'=>$applicationId,'message'=>'A retained application points to an unavailable document.'];continue;}$applicationDate=tegh_subledger_date_5980($application['applicationDate'],$applicationId);$paymentPart=tegh_report_integer_5980($application['paymentCarryingCents']);$documentPart=tegh_report_integer_5980($application['documentCarryingCents']);if($wasOriginallyOpen)$add($advanceKey,$applicationDate,$paymentPart,'Advance released to document',(string)$p['reference'],$application['recognitionJournalId']??null,25);$add($applicationDoc,$applicationDate,-$documentPart,$wasOriginallyOpen?'Advance applied':'Payment',(string)$p['reference'],$application['recognitionJournalId']??$p['journalId'],26);foreach($reversals[$applicationId]??[] as $reversal){$reversalDate=tegh_subledger_date_5980($reversal['applicationDate'],(string)$reversal['id']);if($wasOriginallyOpen)$add($advanceKey,$reversalDate,-$paymentPart,'Advance release reversed',(string)$p['reference'],$reversal['recognitionJournalId']??null,31);$add($applicationDoc,$reversalDate,$documentPart,'Payment application reversed',(string)$p['reference'],$reversal['recognitionJournalId']??null,32);}}
+             if(($p['status']??'')==='reversed'){if(($p['reversalStatus']??'')!=='posted')fail('A reversed payment has no active dated reversal journal.',409,'report_reversal_evidence_missing',false);$revDate=tegh_subledger_date_5980($p['reversalDate']??null,$id);if($wasOriginallyOpen)$add($advanceKey,$revDate,$actual,'Payment reversal',(string)$p['reference'],$p['reversalJournalId'],40);}
+-            if(!$wasOriginallyOpen)$addExcess($p,$id,$date,$carrying);
++            // R219: the control account was relieved by each document's carrying value, not the payment's. At an exchange
++            // loss the payment carrying value is lower, so measuring excess from it showed the loss as an unapplied credit.
++            if(!$wasOriginallyOpen){$documentApplied=0;foreach($byId as $applicationId=>$application){if((string)($application['status']??'')==='posted')$documentApplied=tegh_report_add_5980($documentApplied,tegh_report_integer_5980($application['documentCarryingCents']));}$addExcess($p,$id,$date,$documentApplied);}
+             continue;
+         }
+         $advanceKey='advance:'.$id;
+diff --git a/app.html b/app.html
+index 85c9d57..ce1ea64 100644
+--- a/app.html
++++ b/app.html
+@@ -16,7 +16,7 @@
+ 
+ <!-- R139: no third-party analytics or session recording in the signed-in app (accounting data stays in Tegh). -->
+ 
+-<script src="/assets/tegh-preflight-v5990.js?v=5990-r218-continuous"></script>
++<script src="/assets/tegh-preflight-v5990.js?v=5990-r219-limits"></script>
+ 
+ 
+ 
+@@ -37,9 +37,9 @@
+ 
+ 
+ 
+-<script defer="" src="/assets/tegh-motion-v5700.js?v=5990-r218-continuous"></script>
+-<script defer="" src="/assets/tegh-experience-v5700.js?v=5990-r218-continuous"></script>
+-<script defer="" src="/assets/tegh-gate-v5990.js?v=5990-r218-continuous"></script>
++<script defer="" src="/assets/tegh-motion-v5700.js?v=5990-r219-limits"></script>
++<script defer="" src="/assets/tegh-experience-v5700.js?v=5990-r219-limits"></script>
++<script defer="" src="/assets/tegh-gate-v5990.js?v=5990-r219-limits"></script>
+ <meta content="5.9.9 / Build 5990" name="tegh-release"/><style>[data-registration-cta][hidden]{display:none!important}
+ .sr-mfa-key{display:block;font:700 20px/1.4 Consolas,Menlo,monospace;letter-spacing:3px;word-break:break-all;padding:10px 12px;margin:8px 0;border-radius:8px;background:rgba(0,0,0,.06)}
+ @media (prefers-color-scheme:dark){.sr-mfa-key{background:rgba(255,255,255,.08)}}
+@@ -55,26 +55,26 @@
+ 
+ 
+ 
+-<link rel="stylesheet" href="/assets/tegh-foundation-r22.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-activity-r22.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-registers-r23.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-navigation-r24.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-audit-r25.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-r26.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-r27.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-reference-r29.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-mobile-r30.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-polish-r32.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-r119.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-r120.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-r157.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-invoice-intel-r170.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-feed-r171.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-dashboard-r177.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-r182.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-signin-r173.css?v=5990-r218-continuous">
+-<link rel="stylesheet" href="/assets/tegh-dark-r193.css?v=5990-r218-continuous">
+-<link rel="stylesheet" media="screen" href="/assets/tegh-theme-r203.css?v=5990-r218-continuous">
++<link rel="stylesheet" href="/assets/tegh-foundation-r22.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-activity-r22.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-registers-r23.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-navigation-r24.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-audit-r25.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-r26.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-r27.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-reference-r29.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-mobile-r30.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-polish-r32.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-r119.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-r120.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-r157.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-invoice-intel-r170.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-feed-r171.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-dashboard-r177.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-r182.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-signin-r173.css?v=5990-r219-limits">
++<link rel="stylesheet" href="/assets/tegh-dark-r193.css?v=5990-r219-limits">
++<link rel="stylesheet" media="screen" href="/assets/tegh-theme-r203.css?v=5990-r219-limits">
+ </head>
+ <body>
+ <section aria-label="Opening Your Workspace" aria-live="polite" class="sr-session-loader" id="sr-session-loader">
+diff --git a/assets/tegh-gate-v5990.js b/assets/tegh-gate-v5990.js
+index 4b40057..6eecad8 100644
+--- a/assets/tegh-gate-v5990.js
++++ b/assets/tegh-gate-v5990.js
+@@ -3,7 +3,7 @@
+ 
+   const VERSION = '5.9.9';
+   const BUILD = '5990';
+-  const ASSET_REVISION = '5990-r218-continuous';
++  const ASSET_REVISION = '5990-r219-limits';
+   const AUTH_CACHE_MS = 60000;
+   const POST_COMMIT_SESSION_GRACE_MS = 45000;
+   const RECOVERY_MARKER_KEY = 'tegh-session-recovery-v5990';
+diff --git a/assets/tegh-portal-v5990.js b/assets/tegh-portal-v5990.js
+index 0082503..ff0b908 100644
+--- a/assets/tegh-portal-v5990.js
++++ b/assets/tegh-portal-v5990.js
+@@ -3142,7 +3142,7 @@ const TeghPortal = (() => {
+   function openInventory(tab='items'){
+     const run=()=>window.TeghInventory.open({...nativeAPARAdapter(),setPageReportOutput},tab);
+     if(window.TeghInventory)return run();
+-    if(!inventoryModulePromise)inventoryModulePromise=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='/assets/tegh-inventory-r214.js?v=5990-r218-continuous';sc.async=true;sc.onload=()=>window.TeghInventory?resolve():reject(new Error('Inventory did not initialize.'));sc.onerror=()=>reject(new Error('Inventory could not be loaded.'));document.head.append(sc)}).catch(e=>{inventoryModulePromise=null;throw e});
++    if(!inventoryModulePromise)inventoryModulePromise=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='/assets/tegh-inventory-r214.js?v=5990-r219-limits';sc.async=true;sc.onload=()=>window.TeghInventory?resolve():reject(new Error('Inventory did not initialize.'));sc.onerror=()=>reject(new Error('Inventory could not be loaded.'));document.head.append(sc)}).catch(e=>{inventoryModulePromise=null;throw e});
+     inventoryModulePromise.then(run).catch(e=>toast('Inventory unavailable',userFacingError(e,'Reload and try again.'),'error'));
+   }
+   // R216: sales and purchase orders (loaded on demand).
+@@ -3150,7 +3150,7 @@ const TeghPortal = (() => {
+   function openOrders(kind='sales',id=''){
+     const run=()=>window.TeghOrders.open({...nativeAPARAdapter()},kind,id);
+     if(window.TeghOrders)return run();
+-    if(!ordersModulePromise)ordersModulePromise=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='/assets/tegh-orders-r216.js?v=5990-r218-continuous';sc.async=true;sc.onload=()=>window.TeghOrders?resolve():reject(new Error('Orders did not initialize.'));sc.onerror=()=>reject(new Error('Orders could not be loaded.'));document.head.append(sc)}).catch(e=>{ordersModulePromise=null;throw e});
++    if(!ordersModulePromise)ordersModulePromise=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='/assets/tegh-orders-r216.js?v=5990-r219-limits';sc.async=true;sc.onload=()=>window.TeghOrders?resolve():reject(new Error('Orders did not initialize.'));sc.onerror=()=>reject(new Error('Orders could not be loaded.'));document.head.append(sc)}).catch(e=>{ordersModulePromise=null;throw e});
+     ordersModulePromise.then(run).catch(e=>toast('Orders unavailable',userFacingError(e,'Reload and try again.'),'error'));
+   }
+   function inventoryModuleAllowed(access){return permissionAllowed('inventory.keep',access)||permissionAllowed('inventory.account',access)}
+@@ -7445,7 +7445,8 @@ const late=(r?.payments||[]).filter(x=>x.status==='posted'&&!x.bankTransactionId
+ 
+   function openAgeing(type,returnModule='',context={}){const title=type==='receivable'?'Receivable ageing':'Payable ageing',partyLabel=type==='receivable'?'Customer':'Vendor',reportKey=type==='receivable'?'receivable_aging':'payable_aging';let preference={...reportPeriodPreference(reportKey,'snapshot'),...context};showPage(`aging-${type}`,title,'',async body=>{
+     let reportGeneration=0;const reportCompany=companyId();
+-    const load=async(params={})=>{const generation=++reportGeneration,asOf=params.asOf||preference.asOf||todayIso(),partyId=params.partyId!==undefined?String(params.partyId):String(preference.partyId||'');setPageReportOutput(body,null);const r=await api('portal/aging',{params:{type,asOf,partyId,c1:params.c1,c2:params.c2,c3:params.c3}});if(generation!==reportGeneration||companyId()!==reportCompany||!body.isConnected)return;preference={...preference,mode:'as_of',asOf:r.asOf,partyId:String(r.partyId||'')};saveReportPeriodPreference(reportKey,preference);const partyName=(r.parties||[]).find(x=>String(x.id)===String(r.partyId||''))?.name||`All ${partyLabel.toLowerCase()}s`;body.innerHTML=`<section class="srp-card"><form class="srp-filter r26-inline-filter" id="srp-aging-filter"><label>${partyLabel}<select name="partyId"><option value="">All ${partyLabel.toLowerCase()}s</option>${(r.parties||[]).map(x=>`<option value="${esc(x.id)}" ${String(x.id)===String(r.partyId||'')?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label><label>As of <input name="asOf" type="date" value="${esc(r.asOf)}"></label><details class="r22-more-filters tegh-popover"><summary>Ageing periods</summary><div class="tegh-popover-panel"><label>First cut-off<input name="c1" type="number" min="1" max="365" value="${r.cutoffs[0]}"></label><label>Second cut-off<input name="c2" type="number" min="2" max="500" value="${r.cutoffs[1]}"></label><label>Third cut-off<input name="c3" type="number" min="3" max="730" value="${r.cutoffs[2]}"></label><button type="button" class="srp-btn secondary" data-standard>Use standard</button><button type="button" class="srp-btn secondary" data-save>Save company default</button></div></details><button class="srp-btn">Apply</button></form><div class="srp-report-period-caption"><b>${esc(title)}</b><span>${esc(partyName)} · As of ${date(r.asOf)}</span></div><div class="srp-kpis">${r.labels.map((l,i)=>`<div class="srp-kpi"><small>${esc(l)}</small><b>${money(r.totals[i])}</b></div>`).join('')}</div><div class="srp-table-wrap"><table class="srp-table"><thead><tr><th>${partyLabel}</th><th>Document</th><th>Due</th><th>Days overdue</th><th>Period</th><th class="srp-money">Open balance</th></tr></thead><tbody>${r.rows.length?r.rows.map(x=>`<tr><td>${esc(x.party)}</td><td><b>${esc(x.number)}</b></td><td>${date(x.dueDate)}</td><td>${x.daysOverdue}</td><td>${esc(x.bucketLabel)}</td><td class="srp-money">${money(x.balanceCents)}</td></tr>`).join(''):`<tr><td colspan="6" class="srp-empty">No open balances at this date.</td></tr>`}</tbody></table></div></section>`;setPageReportOutput(body,{route:`aging-${type}`,params:{type,asOf:r.asOf,partyId:r.partyId||'',c1:r.cutoffs[0],c2:r.cutoffs[1],c3:r.cutoffs[2]},model:screenReportOutput(title,{asOf:r.asOf},[{key:'party',label:partyLabel},{key:'number',label:'Document',type:'identifier'},{key:'dueDate',label:'Due date',type:'date'},{key:'daysOverdue',label:'Days overdue',type:'integer'},{key:'bucketLabel',label:'Ageing bucket'},{key:'balanceCents',label:'Open balance',type:'money'}],r.rows,Object.fromEntries(r.totals.map((value,index)=>[index===0?'currentCents':`overdue${r.labels[index].replaceAll('–','To').replaceAll('+','Plus')}Cents`,Number(value)])),r.currency||baseCur(),{parameters:{party:partyName,asOf:r.asOf,cutoffs:r.cutoffs.join(', '),bucketTotals:r.labels.map((label,index)=>`${label}: ${money(r.totals[index])}`).join('; ')},orientation:'landscape'})});const f=$('#srp-aging-filter',body);f.onsubmit=e=>{e.preventDefault();load(Object.fromEntries(new FormData(f)))};$('[data-standard]',body).onclick=()=>load({partyId:f.partyId.value,asOf:f.asOf.value,c1:30,c2:60,c3:90});$('[data-save]',body).onclick=async()=>{try{const cut=[f.c1.value,f.c2.value,f.c3.value].map(Number);await api('portal/aging',{method:'POST',params:{type},json:{cutoffs:cut}});toast('Ageing periods saved','These cut-offs are now the company default.','success')}catch(e){toast('Periods not saved',e.message,'error')}}};await load(preference);
++    let agingLastOutput=null; // R219: the last report shown, restored when an update is refused
++    const load=async(params={})=>{const generation=++reportGeneration,asOf=params.asOf||preference.asOf||todayIso(),partyId=params.partyId!==undefined?String(params.partyId):String(preference.partyId||'');setPageReportOutput(body,null);let r;try{r=await api('portal/aging',{params:{type,asOf,partyId,c1:params.c1,c2:params.c2,c3:params.c3}})}catch(error){if(generation!==reportGeneration||!body.isConnected)return;const kept=$('#srp-aging-filter',body);if(kept&&agingLastOutput)['c1','c2','c3','asOf','partyId'].forEach(k=>{if(kept[k]&&agingLastOutput.params[k]!==undefined)kept[k].value=agingLastOutput.params[k]});setPageReportOutput(body,agingLastOutput);toast('Report not updated',error.message||'The ageing report could not be updated.','error');const status=$('.srp-report-period-caption span',body);if(status)status.textContent=error.message||'Not updated';if(!agingLastOutput)throw error;return}if(generation!==reportGeneration||companyId()!==reportCompany||!body.isConnected)return;preference={...preference,mode:'as_of',asOf:r.asOf,partyId:String(r.partyId||'')};saveReportPeriodPreference(reportKey,preference);const partyName=(r.parties||[]).find(x=>String(x.id)===String(r.partyId||''))?.name||`All ${partyLabel.toLowerCase()}s`;body.innerHTML=`<section class="srp-card"><form class="srp-filter r26-inline-filter" id="srp-aging-filter"><label>${partyLabel}<select name="partyId"><option value="">All ${partyLabel.toLowerCase()}s</option>${(r.parties||[]).map(x=>`<option value="${esc(x.id)}" ${String(x.id)===String(r.partyId||'')?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label><label>As of <input name="asOf" type="date" value="${esc(r.asOf)}"></label><details class="r22-more-filters tegh-popover"><summary>Ageing periods</summary><div class="tegh-popover-panel"><label>First cut-off<input name="c1" type="number" min="1" max="365" value="${r.cutoffs[0]}"></label><label>Second cut-off<input name="c2" type="number" min="2" max="500" value="${r.cutoffs[1]}"></label><label>Third cut-off<input name="c3" type="number" min="3" max="730" value="${r.cutoffs[2]}"></label><button type="button" class="srp-btn secondary" data-standard>Use standard</button><button type="button" class="srp-btn secondary" data-save>Save company default</button></div></details><button class="srp-btn">Apply</button></form><div class="srp-report-period-caption"><b>${esc(title)}</b><span>${esc(partyName)} · As of ${date(r.asOf)}</span></div><div class="srp-kpis">${r.labels.map((l,i)=>`<div class="srp-kpi"><small>${esc(l)}</small><b>${money(r.totals[i])}</b></div>`).join('')}</div><div class="srp-table-wrap"><table class="srp-table"><thead><tr><th>${partyLabel}</th><th>Document</th><th>Due</th><th>Days overdue</th><th>Period</th><th class="srp-money">Open balance</th></tr></thead><tbody>${r.rows.length?r.rows.map(x=>`<tr><td>${esc(x.party)}</td><td><b>${esc(x.number)}</b></td><td>${date(x.dueDate)}</td><td>${x.daysOverdue}</td><td>${esc(x.bucketLabel)}</td><td class="srp-money">${money(x.balanceCents)}</td></tr>`).join(''):`<tr><td colspan="6" class="srp-empty">No open balances at this date.</td></tr>`}</tbody></table></div></section>`;setPageReportOutput(body,agingLastOutput={route:`aging-${type}`,params:{type,asOf:r.asOf,partyId:r.partyId||'',c1:r.cutoffs[0],c2:r.cutoffs[1],c3:r.cutoffs[2]},model:screenReportOutput(title,{asOf:r.asOf},[{key:'party',label:partyLabel},{key:'number',label:'Document',type:'identifier'},{key:'dueDate',label:'Due date',type:'date'},{key:'daysOverdue',label:'Days overdue',type:'integer'},{key:'bucketLabel',label:'Ageing bucket'},{key:'balanceCents',label:'Open balance',type:'money'}],r.rows,Object.fromEntries(r.totals.map((value,index)=>[index===0?'currentCents':`overdue${r.labels[index].replaceAll('–','To').replaceAll('+','Plus')}Cents`,Number(value)])),r.currency||baseCur(),{parameters:{party:partyName,asOf:r.asOf,cutoffs:r.cutoffs.join(', '),bucketTotals:r.labels.map((label,index)=>`${label}: ${money(r.totals[index])}`).join('; ')},orientation:'landscape'})});const f=$('#srp-aging-filter',body);f.onsubmit=e=>{e.preventDefault();load(Object.fromEntries(new FormData(f)))};$('[data-standard]',body).onclick=()=>load({partyId:f.partyId.value,asOf:f.asOf.value,c1:30,c2:60,c3:90});$('[data-save]',body).onclick=async()=>{try{const cut=[f.c1.value,f.c2.value,f.c3.value].map(Number);await api('portal/aging',{method:'POST',params:{type},json:{cutoffs:cut}});toast('Ageing periods saved','These cut-offs are now the company default.','success')}catch(e){toast('Periods not saved',e.message,'error')}}};await load(preference);
+   },returnModule?{module:returnModule}:{})}
+ 
+   function openPayrollHistory(returnModule=''){if(caOnly('Payroll History'))return;showPage('payroll-history','Payroll History & Deletion','Reverse a posted run to keep it visible, or permanently delete a run with protected confirmation and automatic GL reversals.',async body=>{
+diff --git a/assets/tegh-preflight-v5990.js b/assets/tegh-preflight-v5990.js
+index 9947d05..aa6d577 100644
+--- a/assets/tegh-preflight-v5990.js
++++ b/assets/tegh-preflight-v5990.js
+@@ -44,7 +44,7 @@
+     // R141: invitation and password-reset tokens arrive after '#'.
+     new URLSearchParams((location.hash || '').replace(/^#/, '')).forEach((value, key) => { if (['accountSetup','passwordReset'].includes(key) && !params.has(key)) params.set(key, value); });
+     const version = '5990';
+-    const assetRevision = '5990-r218-continuous';
++    const assetRevision = '5990-r219-limits';
+     const signedOut = params.get('signed-out') === '1';
+     if (signedOut) {
+       document.documentElement.dataset.signedOut = '1';
+diff --git a/assets/tegh-professional-output-v5990.js b/assets/tegh-professional-output-v5990.js
+index e118a16..d397d26 100644
+--- a/assets/tegh-professional-output-v5990.js
++++ b/assets/tegh-professional-output-v5990.js
+@@ -316,7 +316,7 @@
+   function reportHost(page){const body=q('.srp-page-body',page)||page;let host=q('[data-tegh-authoritative-report]',body);if(host)return host;host=document.createElement('section');host.dataset.teghAuthoritativeReport='';host.className='tegh-authoritative-report';
+     const old=q('.srp-table-wrap,.sra-table-wrap',body);if(old)old.before(host);else body.append(host);return host;
+   }
+-  function showOutputError(page,c,error){window.TeghRegistersR23?.invalidate(page);c.error=error;page.dataset.teghReportSurface='error';const host=reportHost(page);host.innerHTML=`<div class="srp-notice danger" role="alert"><b>Complete report unavailable</b><p>${esc(error.message)}</p><button type="button" class="srp-btn secondary" data-tegh-report-retry>Retry report</button></div>`;q('[data-tegh-report-retry]',host).onclick=()=>setReportContext(page,{route:c.route,params:c.params,preserveInteractive:c.preserveInteractive});renderOutputToolbar(page,c);
++  function showOutputError(page,c,error){window.TeghRegistersR23?.invalidate(page);c.error=error;page.dataset.teghReportSurface='error';const host=reportHost(page);/* R219: an error is not loading */for(const h of page.querySelectorAll('[data-tegh-authoritative-report],.r23-table-host'))h.removeAttribute('aria-busy');host.innerHTML=`<div class="srp-notice danger" role="alert"><b>Complete report unavailable</b><p>${esc(error.message)}</p><button type="button" class="srp-btn secondary" data-tegh-report-retry>Retry report</button></div>`;q('[data-tegh-report-retry]',host).onclick=()=>setReportContext(page,{route:c.route,params:c.params,preserveInteractive:c.preserveInteractive});renderOutputToolbar(page,c);
+     // R193: a report over the complete-row limit on a large company (for example the Day Book's default "All time", or
+     // the fiscal year to date) offers its latest month instead, so the page is not left on an error. The period fields
+     // change to that month and the complete report for it is requested; nothing is truncated.

@@ -1,0 +1,4 @@
+PASS     DEL-01     Refusals leave every row in place: wrong name, wrong password, no backup confirmation, and | {"name":[409,"company_name_mismatch"],"pw":[403,"password_incorrect"],"backup":[409,"company_backup_required"],"admin":[403,"permission_forbidden"],"rowsSame":true,"tables":23}
+PASS     DEL-02     The platform owner deletes the company: no row of it is left in any table that has a compa | {"status":200,"left":{},"orphans":{"invoice_lines":"0","bill_lines":"0","tax_code_components":"0"},"tablesBefore":23}
+PASS     DEL-03     The deletion log holds the record counts from before the deletion | {"recordsBeforeDeletion":{"accountant_requests":0,"asset_impairments":0,"client_portal_approval_history":0,"client_portal_documents":0,"client_portal_messages":0,"client_portal_requests":0,"company_ex
+PASS     DEL-04     Another company of the same owner is untouched | {"tables":15}

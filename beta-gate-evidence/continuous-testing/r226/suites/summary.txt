@@ -1,0 +1,18 @@
+regress rc=0 pass=32 fail=0 187s
+regress-r223 rc=0 pass=33 fail=0 73s
+regress-r224 rc=0 pass=16 fail=0 570s
+regress-r225 rc=0 pass=8 fail=0 129s
+regress-r226 rc=0 pass=8 fail=0 145s
+r158 rc=0 pass=4 fail=0 13s
+r159 rc=0 pass=10 fail=0 11s
+r157 rc=0 pass=21 fail=0 134s
+r145 rc=0 pass=45 fail=0 60s
+r166 rc=0 pass=10 fail=0 26s
+r172 rc=0 pass=16 fail=0 97s
+r183 rc=0 pass=5 fail=0 32s
+r200 rc=0 pass=2 fail=0 15s
+payroll-coverage rc=0 pass=0 fail=0 9s
+payroll-journey rc=0 pass=0 fail=0 58s
+create-again rc=1 pass=0 fail=0 39s
+ftux rc=0 pass=33 fail=0 76s
+DONE

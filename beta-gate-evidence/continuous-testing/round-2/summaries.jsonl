@@ -1,0 +1,6 @@
+{"seed":120567,"role":"owner","mode":"full","theme":"light","viewport":"1440x900","company":"company_01ed32712954aadf0cd737cbc73de586","steps":267,"minutes":11,"findings":[]}
+{"seed":225296,"role":"owner","mode":"guided","theme":"dark","viewport":"390x844","company":"company_e13e49ee0f586a7c9f91ba67f2cace99","steps":263,"minutes":9,"findings":[]}
+{"seed":330025,"role":"editor","mode":"full","theme":"dark","viewport":"768x1024","company":"company_ae7bdfe5a1925cab383e74249f859ec6","steps":276,"minutes":11,"findings":[]}
+{"seed":434754,"role":"viewer","mode":"full","theme":"light","viewport":"1920x1080","company":"company_2e34c810e85a8bcbd84924512580ee66","steps":257,"minutes":10,"findings":[{"kind":"read-only role wrote","detail":"200 POST command-centre/resolve&v=5990","step":74,"shot":"/srv/gate/monkey/run-434754-viewer-full-light-1920/f1.png"}]}
+{"seed":539483,"role":"stock_keeper","mode":"full","theme":"light","viewport":"1440x900","company":"company_642abd063385c5c9597d8e64afb8db28","steps":275,"minutes":10,"findings":[]}
+{"seed":644212,"role":"admin","mode":"guided","theme":"light","viewport":"1366x768","company":"company_8e65b3d72c95aa29c16d21996b8dc698","steps":272,"minutes":10,"findings":[]}

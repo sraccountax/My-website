@@ -1,0 +1,32 @@
+regress rc=0 pass=18 fail=14 334s
+FAIL     MR-01      Report with edited but unapplied dates: the column "⌄" filter button explains "Apply the d | page.waitForSelector: Timeout 30000ms exceeded.
+FAIL     MR-14      Create Customer and Create Vendor: choosing Custom terms and then switching back to a stan | page.waitForSelector: Timeout 30000ms exceeded.
+FAIL     MR-02      Create menu open while the screen crosses between phone and desktop layouts: the menu re-r | {"errs":[],"items":0}
+FAIL     MR-03      Profit and Loss run with From after To: it says "From must not be after To." and the repor | page.waitForSelector: Timeout 30000ms exceeded.
+FAIL     MR-04      A receipt recorded the day after its bank deposit (dated that day): the bank line warns th | locator.waitFor: Timeout 20000ms exceeded.
+FAIL     MR-06      Payable Ageing with cut-offs that are not increasing (30, 10, 90): the refusal is shown (" | page.waitForSelector: Timeout 30000ms exceeded.
+FAIL     MR-16      Screens that looked wrong to an accountant: an empty new journal is not shown in red as "D | {"journal":null,"downloads":0,"slots":1,"title":"Bank General Ledger Report","errs":[]}
+FAIL     MR-17      Layout an accountant noticed: the Bank Accounts frame ends after the last account instead  | {"bank":null,"rows":null,"opened":true,"scrim":[1440,900,1440,900],"errs":[]}
+FAIL     MR-18      Layout an accountant noticed: on Create Vendor the Payment & accounting boxes line up in e | page.waitForSelector: Timeout 30000ms exceeded.
+FAIL     MR-19      Stock keeper: the dashboard shows no refusal error (charts it may not read are left out);  | Command failed: mysql tegh_gate -N -B -e INSERT INTO company_members (company_id,user_id,role,status) SELEC
+FAIL     MR-20      Stock keeper sees no company money figures: the workspace and home summary carry no totals | Command failed: mysql tegh_gate -N -B -e INSERT INTO company_members (company_id,user_id,role,status) SELEC
+FAIL     MR-22      Payroll › Pay Runs: the New pay run form uses the page width (period from, to and pay date | page.waitForSelector: Timeout 20000ms exceeded.
+FAIL     MR-30      Payroll and Inventory pages have no tab strip repeating the sidebar menu, and Inventory ›  | {"Pay Runs":[],"Payroll Set-up":[],"Stocked Items":[],"addProduct":0}
+FAIL     MR-32      Products and Services: after saving an item, New item is still on the page and opens a bla | locator.click: Timeout 30000ms exceeded.
+regress-r223 rc=0 pass=33 fail=0 72s
+regress-r224 rc=0 pass=15 fail=1 567s
+FAIL     MR-77      V-39 A company outside Canada (UK) gets the Canada-only note on Sales tax rates and Payrol | {"sales-tax-rates":false,"rates":false,"companySetup":true,"taxCodes":true,"noAspe":true}
+regress-r225 rc=0 pass=8 fail=0 129s
+r158 rc=0 pass=4 fail=0 13s
+r159 rc=0 pass=10 fail=0 10s
+r157 rc=0 pass=21 fail=0 130s
+r145 rc=0 pass=45 fail=0 57s
+r166 rc=0 pass=10 fail=0 25s
+r172 rc=0 pass=16 fail=0 95s
+r183 rc=0 pass=5 fail=0 30s
+r200 rc=0 pass=2 fail=0 14s
+payroll-coverage rc=0 pass=0 fail=0 8s
+payroll-journey rc=0 pass=0 fail=0 58s
+create-again rc=1 pass=0 fail=0 38s
+ftux rc=0 pass=33 fail=0 76s
+DONE

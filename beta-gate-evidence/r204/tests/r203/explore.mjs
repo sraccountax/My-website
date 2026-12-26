@@ -1,0 +1,15 @@
+import {chromium} from '/opt/node22/lib/node_modules/playwright/index.mjs';
+const browser=await chromium.launch({executablePath:'/opt/pw-browsers/chromium',args:['--no-proxy-server','--host-resolver-rules=MAP gate.test 127.0.0.1']});
+const ctx=await browser.newContext({viewport:{width:1440,height:900},ignoreHTTPSErrors:true});
+await ctx.addInitScript(()=>{try{localStorage.setItem('tegh-shell-paint-preference-v1',JSON.stringify({theme:'dark'}))}catch{}});
+const p=await ctx.newPage();await p.route(/clarity\.ms|challenges\.cloudflare|googleapis|gstatic|bing\.com/,r=>r.abort());
+await p.goto('https://gate.test/app.html');await p.waitForSelector('#sr-login-form');await p.fill('#sr-login-form input[name=email]','owner@gate.test');await p.fill('#sr-login-form input[name=password]','Gate!Owner#2026pw');await p.click('#sr-login-form button[type=submit]');
+await p.waitForFunction(()=>window.TeghPortal&&document.querySelector('.sidebar,.topbar'),null,{timeout:60000});await p.waitForTimeout(1500);
+const mode=process.env.MODE||'dark';await p.evaluate(()=>TeghPortal.openTeghPreferences());await p.waitForSelector('[data-tegh-preferences]');await p.locator(`[data-tegh-preferences] input[name=theme][value=${mode}]`).check({force:true});await p.locator('[data-tegh-preferences] button[type=submit]').first().click();await p.waitForTimeout(1200);
+await p.evaluate(()=>TeghPortal.openDataImport('customers'));await p.waitForSelector('.srp-import-dropzone');await p.waitForTimeout(800);
+const probe=()=>p.evaluate(()=>{const g=s=>{const e=document.querySelector(s);if(!e)return null;const c=getComputedStyle(e);return {bg:c.backgroundColor,img:c.backgroundImage.slice(0,120),color:c.color}};return {theme:document.documentElement.dataset.teghTheme,dropzone:g('.srp-import-dropzone'),dzSmall:g('.srp-import-dropzone small'),sidebar:g('.sidebar'),activeNav:g('.sidebar .active, .srp-nav-direct.active'),primaryBtn:g('[data-import-form] button[type=submit]'),page:g('.srp-page-body')||g('main')}});
+const withTheme=await probe();
+await p.evaluate(()=>document.querySelector('link[href*="tegh-theme-r203"]').remove());await p.waitForTimeout(500);
+const without=await p.evaluate(()=>0)||await probe();
+console.log(JSON.stringify({withTheme,withoutThemeFile:without}));await p.evaluate(()=>TeghPortal.openTeghPreferences());await p.waitForSelector('[data-tegh-preferences]');await p.locator('[data-tegh-preferences] input[name=theme][value=light]').check({force:true});await p.locator('[data-tegh-preferences] button[type=submit]').first().click();await p.waitForTimeout(1000);
+await browser.close();

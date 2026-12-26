@@ -1,0 +1,72 @@
+[
+ {
+  "id": "IN-01",
+  "area": "IN1",
+  "title": "R210: there is no edition at sign-in. With the switch Off an \"India\" request at sign-in is ignored (a normal sign-in) and the India pack is not offered",
+  "status": "PASS",
+  "evidence": "{\"india\":[200,\"\"],\"edition\":\"CA\",\"pack\":false}"
+ },
+ {
+  "id": "IN-02",
+  "area": "IN1",
+  "title": "R210: switch \"Platform owner only\": the platform owner gets the India pack (India company form, states list); another person signs in normally without it",
+  "status": "PASS",
+  "evidence": "{\"owner\":true,\"states\":36,\"editor\":false}"
+ },
+ {
+  "id": "IN-03",
+  "area": "IN1",
+  "title": "India company: wrong PAN, wrong GSTIN check character and a GSTIN from another state are refused; a valid one creates INR books, April-March year, Asia/Kolkata",
+  "status": "PASS",
+  "evidence": "{\"badPan\":\"india_pan_invalid\",\"badCheck\":\"india_gstin_invalid\",\"otherState\":\"india_gstin_state\",\"row\":\"IN|India|INR|MH|03-31|2027-03-31|2026-04-01|Asia/Kolkata|accounting|none\",\"prof\":\"private_limited|AAACT8708F|27AAACT8708F1ZA|27|400001\",\"gstin\":\"27AAACT8708F1ZA\"}"
+ },
+ {
+  "id": "IN-04",
+  "area": "IN1",
+  "title": "India company set-up has nothing Canadian: no GST/HST, PST, QST or Canadian payroll accounts, no GIFI codes, no tax codes, no Canadian payroll rates; bank account is an INR current account",
+  "status": "PASS",
+  "evidence": "{\"codes\":\"1000,1010,1070,1200,1300,1310,1400,1500,1590,1600,2050,2200,2300,2500,2600,2700,3000,3100,3200,4000,4100,4500,4600,5000,5100,6000,6100,6200,6300,6400,6500,6600,6700,6800,6810,6850,6900,9999\",\"counts\":{\"gifi\":\"0\",\"taxCodes\":\"0\",\"levy\":\"0\",\"statutory\":\"0\"},\"bank\":\"Current Account|INR|bank\"}"
+ },
+ {
+  "id": "IN-05",
+  "area": "IN1",
+  "title": "R210: one sign-in lists Canadian and India companies, each with its own edition; each opens with its own rules (India pages only for the India company)",
+  "status": "PASS",
+  "evidence": "{\"editions\":[\"CA\",\"IN\"],\"canada\":[200,404],\"india\":[200,200]}"
+ },
+ {
+  "id": "IN-06",
+  "area": "IN1",
+  "title": "The accounting core works in the India company: a ₹2,500 journal posts at once, a ₹25,000 journal also posts at once (no approval limit, the same as Canada), and the trial balance balances",
+  "status": "PASS",
+  "evidence": "{\"small\":[201,\"posted\"],\"large\":[201,\"posted\"],\"tb\":\"0\"}"
+ },
+ {
+  "id": "UI-01",
+  "area": "IN1",
+  "title": "R210: the sign-in screen has no edition choice (plain link and the old ?edition=in link); choosing the India company opens it",
+  "status": "PASS",
+  "evidence": "{\"plain\":0,\"company\":\"company_0d5fcb34e7f0bbc6f639235af129d14f|IN\",\"errs\":[]}"
+ },
+ {
+  "id": "UI-02",
+  "area": "IN1",
+  "title": "India menus have no Canadian payroll items (IN-5 adds India payroll), GIFI, Tax Code Report, GST/HST/PST Summary or CRA items; Bank Transfers and the guided mode are not offered",
+  "status": "PASS",
+  "evidence": "{\"bad\":[],\"navCount\":9,\"errs\":[]}"
+ },
+ {
+  "id": "UI-03",
+  "area": "IN1",
+  "title": "Money and dates in the India edition: ₹ with Indian digit grouping and DD-MM-YYYY",
+  "status": "PASS",
+  "evidence": "{\"sample\":\"l Journal\\tOffice rent April\\t2 accounts\\t₹2,500.00\\t₹2,500\",\"date\":true,\"errs\":[]}"
+ },
+ {
+  "id": "UI-04",
+  "area": "IN1",
+  "title": "No Canadian wording, $ amounts or CAD on the India screens (Dashboard, chart, customers, invoices, Match and Post, journals, P&L, Balance Sheet, Trial Balance, Day Book, company details, add company)",
+  "status": "PASS",
+  "evidence": "{\"found\":{},\"errs\":[]}"
+ }
+]

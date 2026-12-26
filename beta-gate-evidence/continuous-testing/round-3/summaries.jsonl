@@ -1,0 +1,6 @@
+{"seed":128486,"role":"owner","mode":"full","theme":"light","viewport":"1440x900","company":"company_17efe51a06a75d48826e75500aea695e","steps":278,"minutes":8,"findings":[{"kind":"stuck loading","detail":"busy element for 21 s","step":21,"shot":"/srv/gate/monkey/run-128486-owner-full-light-1440/f1.png"}]}
+{"seed":233215,"role":"owner","mode":"guided","theme":"dark","viewport":"390x844","company":"company_358112adf231a1a159bde2d27a773797","steps":273,"minutes":15,"findings":[]}
+{"seed":337944,"role":"editor","mode":"full","theme":"dark","viewport":"768x1024","company":"company_fe6cd87627c8027b5117e9dc66c56d90","steps":262,"minutes":9,"findings":[]}
+{"seed":442673,"role":"viewer","mode":"full","theme":"light","viewport":"1920x1080","company":"company_ea3bb4ce903820d15ec0e46ac916fb3e","steps":269,"minutes":10,"findings":[{"kind":"stuck loading","detail":"busy element for 20 s","step":61,"shot":"/srv/gate/monkey/run-442673-viewer-full-light-1920/f1.png"}]}
+{"seed":547402,"role":"stock_keeper","mode":"full","theme":"light","viewport":"1440x900","company":"company_3cdae4ab44248abff170a7e1645cbba7","steps":256,"minutes":9,"findings":[]}
+{"seed":652131,"role":"admin","mode":"guided","theme":"light","viewport":"1366x768","company":"company_1906ef683f0ddf1a092e64983ef76ac5","steps":281,"minutes":14,"findings":[]}
