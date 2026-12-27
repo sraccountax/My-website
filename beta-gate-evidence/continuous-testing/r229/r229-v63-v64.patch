@@ -1,0 +1,26 @@
+--- r228/pkgc/api/world_payroll_r220.php	2026-12-25 04:06:49.569422760 +0000
++++ r229/pkg2/api/world_payroll_r220.php	2026-12-27 03:00:31.131189002 +0000
+@@ -910,11 +910,12 @@
+             // R223: a payment or posting matched in Bank Reconciliation is unmatched there before the run can be reversed.
+             foreach (array_filter([(string)$r['payment_journal_entry_id'], (string)$r['journal_entry_id']]) as $entryId) require_journal_unmatched_before_reversal($companyId, $entryId, 'pay run ' . $r['run_number']);
+             $ids = [];
++            // R229 V-63: a paid run has two entries to reverse; each reversal needs its own source type (journal_entries_source_uq), as the Canadian payroll does.
+             foreach (array_filter([(string)$r['payment_journal_entry_id'], (string)$r['journal_entry_id']]) as $entryId) {
+                 $l = db()->prepare('SELECT jl.account_id, jl.debit_cents, jl.credit_cents FROM journal_lines jl JOIN journal_entries je ON je.id=jl.journal_entry_id WHERE je.company_id=? AND je.id=?');
+                 $l->execute([$companyId, $entryId]);
+                 $lines = array_map(fn($x) => ['accountId' => (string)$x['account_id'], 'debitCents' => (int)$x['credit_cents'], 'creditCents' => (int)$x['debit_cents'], 'memo' => 'Reversal · ' . $r['run_number']], $l->fetchAll(PDO::FETCH_ASSOC));
+-                if (count($lines) >= 2) $ids[] = add_journal_entry($user, $companyId, $date, 'world_pay_run_reversal', $runId, 'Reversal of payroll ' . $r['run_number'] . ' · ' . $reason, $lines, $entryId);
++                if (count($lines) >= 2) $ids[] = add_journal_entry($user, $companyId, $date, $entryId === (string)$r['payment_journal_entry_id'] ? 'world_pay_run_payment_reversal' : 'world_pay_run_reversal', $runId, 'Reversal of payroll ' . $r['run_number'] . ' · ' . $reason, $lines, $entryId);
+             }
+             db()->prepare("UPDATE world_pay_runs SET status='reversed', reversal_json=? WHERE company_id=? AND id=?")->execute([json_encode(['date' => $date, 'reason' => $reason, 'journalEntryIds' => $ids, 'by' => $user['id']], JSON_UNESCAPED_UNICODE), $companyId, $runId]);
+             return ['reversalJournalEntryIds' => $ids];
+--- r228/pkgc/assets/tegh-report-builder-r184.js	2026-12-25 17:49:08.093635203 +0000
++++ r229/pkg2/assets/tegh-report-builder-r184.js	2026-12-27 03:00:31.133064128 +0000
+@@ -303,6 +303,7 @@
+   });
+   body.addEventListener('click', async e => {
+     const t = e.target.closest('button'); if (!t || !body.contains(t)) return;
++    if (!S.spec) return; /* R229 V-64: New, Save and Save as are shown before the catalogue loads; ignore them until it has (they read S.spec). */
+     if (t.matches('[data-rb-add-filter]')) { readForm(); const src = sourceOf(S.spec.source), f = src.fields.find(x => x.kind === 'dim' && x.type === 'text') || src.fields[0]; S.spec.filters.push({field: f.key, op: f.type === 'text' ? 'eq' : 'eq', value: null}); renderForm(); $$('[data-rb-filter]').at(-1)?.querySelector('input,select')?.focus(); }
+     else if (t.matches('[data-rb-remove-filter]')) { readForm(); S.spec.filters.splice(Number(t.closest('[data-rb-filter]').dataset.rbFilter), 1); renderForm(); }
+     else if (t.matches('[data-rb-pick]')) pickValues(Number(t.closest('[data-rb-filter]').dataset.rbFilter));

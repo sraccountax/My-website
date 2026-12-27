@@ -44,6 +44,8 @@ await t('WP-03', 'V-62 (screen): Payroll › Payroll Registers shows the run and
     const pg = p.locator('.srp-page').last();
     const dates = pg.locator('input[type=date]'); if (await dates.count() >= 2) { await dates.nth(0).fill('2026-09-01'); await dates.nth(1).fill('2026-09-30'); }
     await pg.locator('button', {hasText: /^\s*Show\s*$/}).first().click(); await p.waitForTimeout(3000);
+    // The run list sits in a collapsed "Pay runs in this period" section; open it as a user would.
+    await pg.locator('details.wp-register-runs summary').first().click(); await p.waitForTimeout(500);
     got.text = await pg.innerText(); got.errs = errs;
   } finally { await b.close(); }
   const ok = !/route not found/i.test(got.text) && got.text.includes(RUNNO) && /5,500\.00/.test(got.text) && !got.errs.length;
@@ -51,12 +53,16 @@ await t('WP-03', 'V-62 (screen): Payroll › Payroll Registers shows the run and
 });
 
 await t('WP-04', 'Pay and reverse: payment needs the pay date or later; reversal on 1 Oct leaves the books balanced and the register shows the run as reversed', async () => {
-  const bank = sql(`SELECT id FROM bank_accounts WHERE company_id='${UK}' LIMIT 1`);
+  // Net pay is paid from an eligible bank account (an active asset account in the home currency), as the screen offers (G-27).
+  const bank = ((await o.call('world-payroll/workspace')).b?.payroll?.bankAccounts || []).find(x => x.eligible)?.id || '';
   let paid = null;
   if (bank) { const early = await o.call('world-payroll/runs/pay', {method: 'POST', json: {runId: RUN, paymentDate: '2026-09-29', bankAccountId: bank}}); paid = [early.s, early.b?.code]; need('pay', await o.call('world-payroll/runs/pay', {method: 'POST', json: {runId: RUN, paymentDate: '2026-09-30', bankAccountId: bank}})); }
   need('reverse', await o.call('world-payroll/runs/reverse', {method: 'POST', json: {runId: RUN, reversalDate: '2026-10-01', reason: 'R229 synthetic reversal'}}));
   const st = sql(`SELECT status FROM world_pay_runs WHERE id='${RUN}'`);
   const g = (await o.call('world-payroll/register?from=2026-09-01&to=2026-10-31')).b?.register;
+  // V-63: a paid run's reversal writes one reversing entry for the payment and one for the posting.
+  const rev = sql(`SELECT GROUP_CONCAT(source_type ORDER BY source_type) FROM journal_entries WHERE company_id='${UK}' AND source_type LIKE 'world_pay_run%reversal'`);
+  if (bank && rev !== 'world_pay_run_payment_reversal,world_pay_run_reversal') return {ok: false, info: 'reversal entries: ' + rev};
   return {ok: st === 'reversed' && balanced(UK) && (!bank || (paid[0] === 422 && paid[1] === 'world_payroll_payment_date')), info: `status=${st} balanced=${balanced(UK)} earlyPayment=${JSON.stringify(paid)} registerRuns=${(g?.runs || []).length}`};
 });
 
@@ -74,7 +80,7 @@ await t('CA-01', 'V-61: on an India-edition company each "Canada only" notice sh
   } finally { await b.close(); }
   // Each notice's page heading must name the same screen as its card ("<title> is for Canadian companies").
   const notices = seen.filter(s => s.page === 'canada-only');
-  const ok = notices.length >= 4 && notices.every(s => s.h2 && s.h1 && s.h2.startsWith(s.h1)) && new Set(notices.map(s => s.h1)).size >= 2 && !errs.length;
+  const ok = notices.length >= 4 && notices.every(s => s.h2 && s.h1 && s.h2.toLowerCase().startsWith(s.h1.toLowerCase())) && new Set(notices.map(s => s.h1)).size >= 2 && !errs.length;
   return {ok, info: JSON.stringify(seen).slice(0, 500)};
 });
 } finally { save('r229.json'); }

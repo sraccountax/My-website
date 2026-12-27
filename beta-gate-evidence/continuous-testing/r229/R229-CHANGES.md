@@ -1,6 +1,6 @@
-# R229 (on R228): two fixes (V-61, V-62)
+# R229 (on R228): four fixes (V-61 to V-64)
 
-Both faults were found by the P2a checks on the test servers. Neither changes accounting figures.
+V-61 and V-62 were found by the P2a checks on the test servers. V-63 and V-64 were found by the first R229 gate and second-server round. None changes accounting figures that were already posted.
 
 # V-61: the "Canada only" notice showed the wrong heading in India-edition companies
 
@@ -26,5 +26,29 @@ Both faults were found by the P2a checks on the test servers. Neither changes ac
 - New gate suite `92-r229`. It sets up a UK company on the worldwide payroll with two employees, runs and posts a monthly pay run (checking the gross pay and that the journal balances), and reads the register through the API and on the screen. It then pays and reverses the run, and checks the V-61 notice headings in any order and after a refresh.
 - The crawl now reports any request for an API route that does not exist (G-26).
 
+# V-63: a paid worldwide pay run could not be reversed
+
+## Fault
+- **Symptom:** in a company on the worldwide payroll, reversing a pay run that had already been paid failed with "The server could not complete this request. No accounting changes were confirmed." Posted runs that were not yet paid could be reversed.
+- **Cause:** a paid run has two journal entries, the posting and the net pay payment, and the reversal writes one reversing entry for each. Both reversing entries were given the same source (`world_pay_run_reversal` and the run), and the books allow one entry per source. The second insert was refused, and the whole reversal was rolled back.
+- **Found by:** the new gate suite 92-r229 (WP-04). The server log recorded the duplicate-key error for request 6f28d6474e262f13.
+
+## Change (server, `api/world_payroll_r220.php`)
+- The reversal of the payment now has its own source type, `world_pay_run_payment_reversal`. The reversal of the posting keeps `world_pay_run_reversal`. The Canadian payroll already works this way (`payroll_payment_reversal`, `payroll_accrual_reversal`).
+- No stored data needs repair: before this fix, a paid run could never be reversed, so no partial reversals exist.
+
+## Checked on the test server
+- Pay on 30 Sep, then reverse on 1 Oct: the run is reversed, four entries exist (posting, payment and one reversal of each), and the books balance. A payment dated before the pay date is still refused.
+
+# V-64: Report Builder raised a browser error if New, Save or Save as was clicked while it was loading
+
+## Fault
+- **Symptom:** Reports › Report Builder shows its New, Save and Save as buttons before its report list has loaded. Clicking one in that moment raised a browser error ("Cannot read properties of null"). On a slow connection a user can do this.
+- **Found by:** the four-at-a-time crawl on the second test server, which is slower than a single crawl.
+- **Reproduced:** with the report list held back for 6 seconds, all three buttons raised the error on the R229 test build. With the fix: no errors, and New works once the list has loaded.
+
+## Change (browser, `assets/tegh-report-builder-r184.js`)
+- The buttons do nothing until the report list has loaded.
+
 ## Not changed
-- Schema stays 46. No data change and no change to accounting behaviour.
+- Schema stays 46. No data change. Accounting behaviour changes only in that a paid worldwide pay run can now be reversed (V-63).
