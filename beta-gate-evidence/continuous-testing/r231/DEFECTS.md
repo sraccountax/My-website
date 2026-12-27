@@ -5,8 +5,8 @@
 | V-66 | Light theme, the count badge on the open menu group | 1.66:1 contrast | Active-item text colour reached the badge | Badge text kept dark (10.17:1) | `../p2/q8-axe/` | Fixed in R231; round r231c pending |
 | V-67 | Amount fields | "0x10" = $16, "1e3" = $1,000, 1.005 → 1.00 | `Number()` and binary rounding | Decimal-text reading, half up | `tegh-src/tests/money.test.mjs` | Fixed in R231; round r231c pending |
 | V-68 | Payroll › Payroll Registers (any field-grid form with From / To) | Sometimes From and To beside their date fields while Employee and Quick Period sit under their labels (11 px offset; crawl r231a, dark, 1440 px; also G-25 in R228) | The R26 rule in `tegh-activity-r22.js` that puts From / To beside their field looks only at bare label text; the required-field dot wraps that text; which of the two ran first decided the layout | Required fields' labels stay stacked whichever runs first (first version, which stacked every field-grid label and read wrapped words, was withdrawn: crawl r231b showed it put the required From / To of India TDS and TCS beside their fields) | `v68-payroll-registers-r231a.png`; `v68-logic.mjs` (Payroll Registers and TDS and TCS; old rule, bare text: From/To INLINE; new rule: stacked in every case); `r231-v68.patch` | Fixed in R231; round r231c pending |
-
 | V-69 | Profile menu › Light / Dark / System | The previously chosen button stayed highlighted for 50–313 ms after a new choice (longer on a slow connection); gate r231b TH-01 read it after 400 ms | The click handler redrew the menu only after the server save returned | The chosen button is shown as selected at once and again after the save | `v69-pressed-probe.mjs`: before 53–313 ms, after 0 ms (10/10); TH-01 now reports the selected buttons | Fixed in R231; round r231c pending |
+
 ## Test gaps
 | ID | What happened | Fix |
 |---|---|---|
