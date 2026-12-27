@@ -51,6 +51,8 @@ export const layoutReview = () => {
     const r = vis(card); if (!r) continue; const visH = Math.min(r.bottom, vh) - Math.max(r.top, 0); const area = r.width * visH; if (area < vw * vh * 0.18) continue;
     const kids = [...card.querySelectorAll('h1,h2,h3,h4,p,li,td,th,label,input,select,textarea,button,img,svg,canvas,dt,dd,strong,small,span')].filter(k => !k.children.length || /^(INPUT|SELECT|TEXTAREA|IMG|SVG|CANVAS|BUTTON)$/.test(k.tagName));
     let filled = 0; for (const k of kids) { const kr = vis(k); if (!kr) continue; const w = Math.max(0, Math.min(kr.right, r.right) - Math.max(kr.left, r.left)), h = Math.max(0, Math.min(kr.bottom, r.bottom, vh) - Math.max(kr.top, r.top, 0)); filled += w * h; }
+    // G-39: a bordered tile with text inside (e.g. a grid of check tiles) is content, not empty space
+    for (const tile of card.querySelectorAll('div,article,li,section')) { if (tile === card) continue; const cs = getComputedStyle(tile); if (!(parseFloat(cs.borderTopWidth) > 0 && parseFloat(cs.borderLeftWidth) > 0) || !(tile.innerText || '').trim()) continue; if (tile.parentElement?.closest('div,article,li,section') !== card && [...card.querySelectorAll('div,article,li,section')].some(o => o !== tile && o !== card && o.contains(tile) && parseFloat(getComputedStyle(o).borderTopWidth) > 0)) continue; const tr = vis(tile); if (!tr) continue; const w = Math.max(0, Math.min(tr.right, r.right) - Math.max(tr.left, r.left)), h = Math.max(0, Math.min(tr.bottom, r.bottom, vh) - Math.max(tr.top, r.top, 0)); filled += w * h; }
     const ratio = filled / area;
     if (ratio < 0.3 && kids.length) {
       // Where is the empty part? Sample a grid inside the card and find the largest blank band.
