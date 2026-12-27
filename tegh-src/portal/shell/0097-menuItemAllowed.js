@@ -1,6 +1,5 @@
   function menuItemAllowed(module,name,access=companyAccess(authCache)){
     if(countryValue('hidesMenuItem',false,module,name))return false; // P2a: the active pack hides the items that do not apply
-    if((name==='GIFI Report'||name==='GIFI Mapping'||name==='CRA Remittance'||name==='GST/HST/PST Summary')&&!canadaCompany())return false; // R220 W-07; R222: the GST/HST/PST Summary is Canadian
     if(module==='Payroll'&&!INDIA_PAYROLL_ITEMS.has(name))return false; // R220: one payroll for every country (set-up, pay structures, pay runs, register)
     if(teghCountryPacks.itemOutsidePack(name))return false; // IN-2, IN-3, IN-4, IN-6 (P2a): a pack's own items only in that pack
     if(module==='Payroll'&&!permissionAllowed('payroll.view',access))return false;

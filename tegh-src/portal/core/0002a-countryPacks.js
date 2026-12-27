@@ -6,7 +6,10 @@
     active(){return packs.find(pack=>pack.matches())||null},
     list(){return packs.slice()},
     // a menu item that belongs to a pack is shown only while that pack is active
-    itemOutsidePack(name){const owner=packs.find(pack=>pack.items?.has(name));return !!owner&&owner!==this.active()}
+    itemOutsidePack(name){const owner=packs.find(pack=>pack.items?.has(name));return !!owner&&owner!==this.active()},
+    // P2b: a report that belongs to a pack is listed only while that pack is active
+    reportOutsidePack(name){const owner=packs.find(pack=>pack.reports?.has(name));return !!owner&&owner!==this.active()}
   }})();
   function countryHook(key){const pack=teghCountryPacks.active();return pack&&typeof pack[key]==='function'?pack[key]:null} // the pack's own function, for openers whose result is returned
+  function countryScreenBlocked(title){return !!countryValue('blocksScreen',false,title)} // P2b: the active pack may show its own note instead of a screen
   function countryValue(key,fallback,...args){const pack=teghCountryPacks.active();if(!pack||!(key in pack))return fallback;const value=pack[key];return typeof value==='function'?value(...args):value}

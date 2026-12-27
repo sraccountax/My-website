@@ -1,4 +1,4 @@
-  function openRates(){if(caOnly('Payroll updates'))return;showPage('rates','Payroll updates','Check CRA payroll updates once for every company. Review any supported update here before choosing to use it.',async body=>{
+  function openRates(){if(countryScreenBlocked('Payroll updates'))return;showPage('rates','Payroll updates','Check CRA payroll updates once for every company. Review any supported update here before choosing to use it.',async body=>{
     const a=await auth(true);if(a.user?.platformRole!=='platform_owner'){body.innerHTML='<section class="srp-card"><h2>Platform owner only</h2><p>Payroll updates are managed centrally by the Tegh Platform Owner. Each company automatically uses the approved rates for its pay date.</p></section>';return}
     let state=null,busy='',reviewedId='',errorMessage='',needsRefresh=false,notice='',cooldownWake=0,cooldownObserver=null,serverClockOffsetMs=0;
     const formatDate=value=>/^\d{4}-\d{2}-\d{2}/.test(String(value||''))?String(value).slice(0,10):'Date unavailable';

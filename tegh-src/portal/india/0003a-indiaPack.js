@@ -2,7 +2,7 @@
   teghCountryPacks.register({id:'IN',matches:()=>indiaEdition(),
     items:new Set(['Tax Set-up','India Masters','India Home','India Help','TDS and TCS','GST Summary','GST Returns']),
     edition:'IN',defaultCountry:'India',provinceLabel:'State',salesTaxName:'GST',yearWord:'financial year',YearWord:'Financial year',
-    ownTaxScreens:true,guidedBlocked:true,guidedBlockedWhere:'India companies',indiaReports:true,salesTaxTile:false,expensePstColumn:false,
+    ownTaxScreens:true,blocksScreen:title=>caOnly(title),guidedBlocked:true,guidedBlockedWhere:'India companies',indiaReports:true,salesTaxTile:false,expensePstColumn:false,
     expenseIntro:'Record an expense manually or book a pending imported withdrawal.',expenseTaxHeading:'GST',
     expenseTaxNote:'GST on an expense is recorded through a vendor invoice with its GST code; an expense here carries no input tax credit.',
     billTaxCodeHint:'Choose the GST code on this bill: CGST and SGST from a supplier in your state, IGST from another state.',

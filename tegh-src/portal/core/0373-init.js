@@ -86,7 +86,7 @@
     openOnboarding,openTeghTour,loadOnboarding,
     openReconciliation:()=>openBankReconciliation(),
     // R187.
-    salesTaxName:()=>canadaCompany()?'GST/HST':countryValue('salesTaxName','sales tax'),canadaCompany,openSourceRecord,openWorldPayroll,openJournalEntry,openInterbankJournal,openReportsDashboard,openBankReconciliationCompletion,openBankReconciliationReport,openDocumentEditor,openDocumentView,openGifiReport,openDayBook,openIndiaMasters,openGstSummary,openGstReturns,openIndiaPayroll,openIndiaGstSetup,openIndiaTaxSetup,openIndiaPayrollSetup,openIndiaTds,openIndiaHome,openIndiaHelp,openCompanyDetails,openCompanySetup,openCustomers,
+    salesTaxName:()=>countryValue('salesTaxName','sales tax'),canadaCompany,openSourceRecord,openWorldPayroll,openJournalEntry,openInterbankJournal,openReportsDashboard,openBankReconciliationCompletion,openBankReconciliationReport,openDocumentEditor,openDocumentView,openGifiReport,openDayBook,openIndiaMasters,openGstSummary,openGstReturns,openIndiaPayroll,openIndiaGstSetup,openIndiaTaxSetup,openIndiaPayrollSetup,openIndiaTds,openIndiaHome,openIndiaHelp,openCompanyDetails,openCompanySetup,openCustomers,
     openGuidedStatements,openGuidedMapping,openConnectAccountant,
     openTradeDocuments, // R213
     openInventory,openInventoryReport,openProductActivityReport, // R214 (R218: Product Activity has its own name)

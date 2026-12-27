@@ -1,6 +1,6 @@
   // R141: Tax Code report: every code with its taxes, rates, GL accounts, region,
   // status and use on saved documents. Select rows to edit them one after another.
-  function openTaxCodeReport(){if(caOnly('Tax Code Report'))return;showPage('tax-code-report','Tax Code Report','Every tax code with its taxes, rates, GL accounts, region and use on saved documents.',async body=>{
+  function openTaxCodeReport(){if(countryScreenBlocked('Tax Code Report'))return;showPage('tax-code-report','Tax Code Report','Every tax code with its taxes, rates, GL accounts, region and use on saved documents.',async body=>{
     const access=companyAccess(await auth(true)),canEdit=['owner','admin','bookkeeper'].includes(access?.role)&&!isConsolidated(),currency=(await workspace()).organization?.currency||baseCur();
     const data=await reportApi('tax-codes',{params:{usage:1},noCache:true},['taxCodes'],['usage']),codes=data.taxCodes||[],usage=data.usage||{};let status='all';const selected=new Set();
     const comp=c=>c.components.map(x=>`${x.name} ${taxRatePctText(x.rateMpct)}%`).join(' + ')||'No tax (exempt)';

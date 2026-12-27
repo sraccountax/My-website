@@ -51,6 +51,16 @@
    "declarations": []
   },
   {
+   "file": "canada/0003b-canadaPack.js",
+   "area": "canada",
+   "declarations": []
+  },
+  {
+   "file": "world/0003c-worldPack.js",
+   "area": "world",
+   "declarations": []
+  },
+  {
    "file": "core/0004-money.js",
    "area": "core",
    "declarations": [
