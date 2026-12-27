@@ -1,0 +1,9 @@
+  // P3.1: shared screen building blocks. Each one returns exactly the markup the screens wrote by hand (checked by
+  // tests/ui-blocks.test.mjs against the markup copied from the screens), so a screen that switches to a block draws the same
+  // thing. Values go through esc(); labels and option lists are markup made by the code.
+  /** @param {{start:unknown, end:unknown, required?:boolean, startName?:string, endName?:string}} o @returns {string} From / To date fields */
+  const uiDateRange=({start,end,required=true,startName='start',endName='end'})=>`<label>From<input name="${startName}" type="date" value="${esc(start)}"${required?' required':''}></label><label>To<input name="${endName}" type="date" value="${esc(end)}"${required?' required':''}></label>`;
+  /** @param {string} options option markup, e.g. periodOptions(fiscalEnd) @param {string} [label] @returns {string} the standard period list */
+  const uiPeriodSelect=(options,label='Standard period')=>`<label>${label}<select name="preset">${options}</select></label>`;
+  /** @param {string} [text] @returns {string} the submit button of a report filter */
+  const uiGenerateButton=(text='Generate Report')=>`<button class="srp-btn">${text}</button>`;

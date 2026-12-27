@@ -79,6 +79,15 @@
    ]
   },
   {
+   "file": "ui/0004b-uiBlocks.js",
+   "area": "ui",
+   "declarations": [
+    "uiDateRange",
+    "uiPeriodSelect",
+    "uiGenerateButton"
+   ]
+  },
+  {
    "file": "settings/0005-selectedCompanyIds.js",
    "area": "settings",
    "declarations": [

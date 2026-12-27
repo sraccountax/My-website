@@ -1,0 +1,38 @@
+// P3.1: the ui/ building blocks must return exactly the markup the screens write by hand. The hand-written fragments are
+// found in the screen sources, run as template literals with test values, and compared with the block output.
+// usage: node tests/ui-blocks.test.mjs
+import fs from 'fs'; import vm from 'vm'; import path from 'path'; import { fileURLToPath } from 'url';
+const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'portal');
+const read = f => fs.readFileSync(path.join(dir, f), 'utf8');
+const ctx = { String }; vm.createContext(ctx);
+vm.runInContext(`${read('core/0002-_.js').split('\n').find(l => /const esc =/.test(l))}\n${read('ui/0004b-uiBlocks.js')}\n;globalThis.__t={esc,uiDateRange,uiPeriodSelect,uiGenerateButton};`, ctx);
+const t = ctx.__t;
+const sources = []; (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else if (p.endsWith('.js') && !p.includes(`${path.sep}ui${path.sep}`)) sources.push(p); } })(dir);
+let n = 0, fails = 0;
+const eq = (label, got, want) => { n++; if (got !== want) { fails++; console.log(`FAIL ${label}\n  got  ${got}\n  want ${want}`); } };
+const values = [['2026-01-01', '2026-12-31'], ['', ''], ['a"b<c>&\'d', '2026-02-28'], [undefined, null]];
+const sites = { dateRange: 0, period: 0, button: 0 };
+const run = (tpl, scope) => vm.runInNewContext('`' + tpl + '`', { ...scope, esc: t.esc });
+for (const file of sources) {
+  const src = fs.readFileSync(file, 'utf8'), rel = path.relative(dir, file);
+  for (const m of src.matchAll(/<label>From<input name="(\w+)" type="date" value="\$\{esc\(([\w.]+)\)\}"( required)?><\/label><label>To<input name="(\w+)" type="date" value="\$\{esc\(([\w.]+)\)\}"( required)?><\/label>/g)) {
+    if (!!m[3] !== !!m[6]) continue; // a mixed pair is not a block case
+    sites.dateRange++;
+    for (const [a, b] of values) {
+      const scope = {}; const set = (expr, v) => { const k = expr.split('.'); let o = scope; for (const x of k.slice(0, -1)) o = o[x] ??= {}; o[k.at(-1)] = v; };
+      set(m[2], a); set(m[5], b);
+      eq(`${rel} date range ${JSON.stringify([a, b])}`, t.uiDateRange({ start: a, end: b, required: !!m[3], startName: m[1], endName: m[4] }), run(m[0], scope));
+    }
+  }
+  for (const m of src.matchAll(/<label>(Standard [Pp]eriod)<select name="preset">\$\{periodOptions\(fiscalEnd\)\}<\/select><\/label>/g)) {
+    sites.period++;
+    const opts = '<option value="this-month">This month</option><option value="q&amp;1">Q1</option>';
+    eq(`${rel} period list`, t.uiPeriodSelect(opts, m[1]), run(m[0], { periodOptions: () => opts, fiscalEnd: '12-31' }));
+  }
+  for (const m of src.matchAll(/<button class="srp-btn">(Generate Report|Update)<\/button>/g)) { sites.button++; eq(`${rel} button`, t.uiGenerateButton(m[1]), m[0]); }
+}
+eq('default label', t.uiPeriodSelect('x'), '<label>Standard period<select name="preset">x</select></label>');
+eq('default button', t.uiGenerateButton(), '<button class="srp-btn">Generate Report</button>');
+eq('not required', t.uiDateRange({ start: 'a', end: 'b', required: false }), '<label>From<input name="start" type="date" value="a"></label><label>To<input name="end" type="date" value="b"></label>');
+console.log(`screen sites: ${sites.dateRange} date ranges, ${sites.period} period lists, ${sites.button} buttons`);
+console.log(`${n} checks, ${fails} failures`); if (fails || !sites.dateRange || !sites.period) process.exitCode = 1;

@@ -7,3 +7,4 @@ declare const dateFormats: Map<string, Intl.DateTimeFormat>;
 declare const authCache: { user?: { id?: string } } | null | undefined;
 declare function companyId(): string;
 declare function countryCodeOf(country: unknown): string;
+declare function esc(v: unknown): string;
