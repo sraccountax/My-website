@@ -1,6 +1,6 @@
-# R229 (on R228): four fixes (V-61 to V-64)
+# R229 (on R228): five fixes (V-61 to V-65)
 
-V-61 and V-62 were found by the P2a checks on the test servers. V-63 and V-64 were found by the first R229 gate and second-server round. None changes accounting figures that were already posted.
+V-61 and V-62 were found by the P2a checks on the test servers. V-63 and V-64 were found by the first R229 gate and second-server round, V-65 by the second R229 gate. None changes accounting figures that were already posted.
 
 # V-61: the "Canada only" notice showed the wrong heading in India-edition companies
 
@@ -49,6 +49,19 @@ V-61 and V-62 were found by the P2a checks on the test servers. V-63 and V-64 we
 
 ## Change (browser, `assets/tegh-report-builder-r184.js`)
 - The buttons do nothing until the report list has loaded.
+
+# V-65: a screen reopened while a save was finishing showed "The workspace changed while this request was loading"
+
+## Fault
+- **Symptom:** saving something and then opening a screen straight away (for example saving a product's GST rate in Tax Set-up and opening Tax Set-up again, or switching to a phone-width layout) sometimes showed only "The workspace changed while this request was loading. Refresh the current screen." instead of the screen.
+- **Cause:** when a save finishes, Tegh marks every read that started before it as out of date, so no screen shows figures from before the save. A read that was running at that moment was ended with that message, even though the person was still in the same company and the right step was simply to read again.
+- **Found by:** the second R229 gate (suite 76-r198, UI-03). Reproduced: saving a product and reopening Tax Set-up at once failed 9 of 15 times.
+
+## Change (browser, `assets/tegh-portal-v5990.js`, the shared request function)
+- A read overtaken by a save is read again (at most twice) while the person is still in the same companies with the same access. A change of company or access still ends the read as before, so no screen can show another company's data.
+
+## Checked on the test server
+- Save and reopen: 15 of 15 and 15 of 15 show the full screen. A new test (76-r198 V65) repeats it 6 times in every gate.
 
 ## Not changed
 - Schema stays 46. No data change. Accounting behaviour changes only in that a paid worldwide pay run can now be reversed (V-63).
