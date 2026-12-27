@@ -18,3 +18,5 @@ jobs:
         run: node --check "$RUNNER_TEMP/portal.js"
       - name: Unit tests
         run: for t in tegh-src/tests/*.test.mjs; do echo "== $t"; node "$t" || exit 1; done
+      - name: Type check (Q4, files listed in tegh-src/types/typed-files.json)
+        run: node tegh-src/tools/typecheck.mjs
