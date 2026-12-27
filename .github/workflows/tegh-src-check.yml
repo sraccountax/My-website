@@ -1,0 +1,20 @@
+name: tegh-src check
+on:
+  push:
+    paths: ['tegh-src/**', '.github/workflows/tegh-src-check.yml']
+  pull_request:
+    paths: ['tegh-src/**']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build the portal from its source chunks
+        run: node tegh-src/tools/build_portal.mjs tegh-src/portal "$RUNNER_TEMP/portal.js"
+      - name: Syntax check of the built file
+        run: node --check "$RUNNER_TEMP/portal.js"
+      - name: Unit tests
+        run: for t in tegh-src/tests/*.test.mjs; do echo "== $t"; node "$t" || exit 1; done
