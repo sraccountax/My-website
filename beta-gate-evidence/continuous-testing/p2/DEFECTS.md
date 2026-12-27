@@ -21,3 +21,10 @@
 ## Q8 accessibility check (axe-core 4.10.2, WCAG 2.0/2.1 A and AA)
 - `tools/q8-axe.mjs` opens every menu screen (56–57 per company) on gate2 and runs axe on the screen as it first opens. It does not yet open dialogs, filled-in forms or every tab; those come with Q7 (visual regression) and the workflow tests.
 - Before the fix: 1 rule (color-contrast, the V-66 badge). With the fix: 0 violations in all 6 runs.
+
+## Q11 random entries and ledger invariants (gate2, after round p2g1)
+- Before any random data: all 2802 journal entries on gate2 balance; no company's trial balance is off; no line has both a debit and a credit, a negative amount, or an account of another company; no entry is without lines.
+- `tools/q11-fuzz.mjs` (seeded, so a failure can be replayed): 200 random balanced entries per company (2–6 lines, amounts from 1 cent to $10,000,000, memos with HTML, accents, ₹ € £, apostrophes and 200 characters, dates in open periods), then 13 invalid entries (unbalanced, all zero, negative, both sides on a line, fractional cents, amounts as text, one line, another company's account, unknown account, 9.3e18 cents, 30 February, no date, 2099).
+- Canada (seed 31): 151 posted, 49 refused because they used Accounts Receivable, Accounts Payable or the opening-balance control account, which take no manual journals (correct). UK (seed 42): 144 posted, 56 refused for the same reason. India edition (seed 53): 157 posted, 43 refused (Trade Receivables, Trade Payables, opening-balance control).
+- Every invalid entry: 400, nothing stored. Every posted entry is stored with exactly the lines sent. All five invariants 0 after the runs.
+- Test bug found and fixed (G-33): the first run looked up memos through the mysql client in latin1, so the 19 entries with accented memos seemed missing although they were stored correctly; the fuzz test now uses a UTF-8 client.
