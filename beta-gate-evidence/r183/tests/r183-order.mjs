@@ -1,6 +1,6 @@
 import {S, sql} from '../lib.mjs';
 import {open} from '../e2e/base.mjs';
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const cid = sql("SELECT id FROM companies WHERE name='Volume Northwind Ltd' LIMIT 1"); o.cid = cid;
 const bank = sql(`SELECT bank_account_id FROM bank_transactions WHERE company_id='${cid}' GROUP BY bank_account_id ORDER BY COUNT(*) DESC LIMIT 1`);
 const range = sql(`SELECT CONCAT(MIN(transaction_date),' ',MAX(transaction_date),' ',COUNT(*)) FROM bank_transactions WHERE company_id='${cid}' AND bank_account_id='${bank}'`);

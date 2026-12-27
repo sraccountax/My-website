@@ -1,6 +1,6 @@
 // R182 banking smoke (development): add by hand, repeat monthly, replay, future refusal, duplicate flag on import, description edit.
 import {S, sql, need} from '../lib.mjs';
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 o.cid = process.env.CID || sql("SELECT id FROM companies WHERE name LIKE 'Volume Northwind%' LIMIT 1");
 const bank = sql(`SELECT id FROM bank_accounts WHERE company_id='${o.cid}' AND account_type='bank' AND active=1 ORDER BY created_at LIMIT 1`);
 const log = (k, v) => console.log(k.padEnd(30), typeof v === 'string' ? v : JSON.stringify(v));

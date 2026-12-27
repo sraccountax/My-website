@@ -3,7 +3,7 @@
 import {S, sql, rec, save} from '../lib.mjs'; import {open} from '../e2e/base.mjs'; import fs from 'fs';
 const A = 'R224', ONLY = (process.env.ONLY || '').split(',').filter(Boolean);
 const t = async (id, title, fn) => { if (ONLY.length && !ONLY.includes(id)) return; try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', typeof r.info === 'string' ? r.info : JSON.stringify(r.info)); } catch (e) { rec(id, A, title, 'FAIL', String(e.message || e).split('\n')[0].slice(0, 400)); } };
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const stamp = Date.now().toString(36);
 const C = (await o.call('companies', {method: 'POST', company: false, json: {name: 'R224 Navigation Fit Corporation of Canada ' + stamp, province: 'ON', country: 'Canada', businessType: 'corporation', currency: 'CAD', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', taxRegistered: true, taxNumber: '123456789RT0001', coaMode: 'default'}})).b?.company?.id;
 try { sql(`INSERT INTO company_onboarding (company_id,required,steps_json,completed_at,tour_done_at) VALUES ('${C}',0,'{}',UTC_TIMESTAMP(),UTC_TIMESTAMP()) ON DUPLICATE KEY UPDATE completed_at=UTC_TIMESTAMP(),tour_done_at=UTC_TIMESTAMP()`); } catch {}
@@ -107,11 +107,11 @@ await t('MR-72', 'V-17/V-22 Day Book downloads the report once (R223: twice, 4 M
     out.heading = await p.evaluate(() => [...document.querySelectorAll('h1')].filter(h => h.getBoundingClientRect().width > 0).map(h => h.textContent.trim())[0] || '');
     out.partyName = name;
   } finally { await b.close(); }
-  const ow = new S(); await ow.login('owner@gate.test', 'Gate!Owner#2026pw'); ow.cid = L;
+  const ow = new S(); await ow.login('owner@gate.test', process.env.GATE_OWNER_PW); ow.cid = L;
   const ws = (await ow.call('workspace')).b, cu = (await ow.call('customers')).b, ve = (await ow.call('vendors')).b;
   out.partyListStatus = [Array.isArray(cu.customers), Array.isArray(ve.vendors)]; out.sameOrder = Array.isArray(cu.customers) && Array.isArray(ve.vendors) && JSON.stringify(cu.customers.map(x => x.id)) === JSON.stringify(ws.customers.map(x => x.id)) && JSON.stringify(ve.vendors.map(x => x.id)) === JSON.stringify(ws.vendors.map(x => x.id));
   const keeper = sql(`SELECT u.email FROM company_members m JOIN users u ON u.id=m.user_id WHERE m.company_id='${L}' AND m.role='stock_keeper' LIMIT 1`).trim();
-  if (keeper === 'editor@gate.test') { const ek = new S(); await ek.login('editor@gate.test', 'Gate!Member#2026pw'); ek.cid = L; const k = ((await ek.call('customers')).b || {}).customers || []; out.keeperKeys = [...new Set(k.flatMap(x => Object.keys(x)))].sort().join(','); } else out.keeperKeys = 'no stock keeper member (not checked)';
+  if (keeper === 'editor@gate.test') { const ek = new S(); await ek.login('editor@gate.test', process.env.GATE_MEMBER_PW); ek.cid = L; const k = ((await ek.call('customers')).b || {}).customers || []; out.keeperKeys = [...new Set(k.flatMap(x => Object.keys(x)))].sort().join(','); } else out.keeperKeys = 'no stock keeper member (not checked)';
   const other = sql(`SELECT c.id FROM companies c WHERE c.id NOT IN (SELECT company_id FROM company_members m JOIN users u ON u.id=m.user_id WHERE u.email='owner@gate.test') LIMIT 1`).trim();
   if (other) { ow.cid = other; out.otherCompany = (await ow.call('customers')).s; } else out.otherCompany = 'none available';
   return {ok: out.dayBook.length === 1 && out.ledgerCalls.includes('customers') && !out.ledgerCalls.includes('workspace') && out.ledgerRows > 0 && out.heading === out.partyName && /^Action/.test(out.actionOnScreen.label) && out.actionOnScreen.right <= out.actionOnScreen.viewport && out.sameOrder && (out.keeperKeys === 'id,name' || /not checked/.test(out.keeperKeys)) && (out.otherCompany === 403 || out.otherCompany === 'none available'), info: out};
@@ -188,7 +188,7 @@ await t('MR-78', 'V-37 A stock keeper opening a finance report by link sees "Thi
     const p = await ctx.newPage(); await p.route(/clarity|cloudflare|googleapis|gstatic|bing|turnstile/, r => r.abort());
     await p.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}); sql('DELETE FROM login_attempts');
     await p.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, L);
-    await p.fill('#sr-login-form input[name=email]', 'editor@gate.test'); await p.fill('#sr-login-form input[name=password]', 'Gate!Member#2026pw'); await p.click('#sr-login-form button[type=submit]');
+    await p.fill('#sr-login-form input[name=email]', 'editor@gate.test'); await p.fill('#sr-login-form input[name=password]', process.env.GATE_MEMBER_PW); await p.click('#sr-login-form button[type=submit]');
     await p.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar,.topbar'), null, {timeout: 60000}); await p.waitForTimeout(2500);
     for (const r of ['day-book', 'report-bank-general-ledger']) {
       await p.evaluate(k => { history.replaceState({...(history.state || {}), teghRoute: k}, '', location.pathname + location.search + '#tegh=' + encodeURIComponent(k)); window.dispatchEvent(new PopStateEvent('popstate', {state: {teghRoute: k}})); }, r); await p.waitForTimeout(5000);

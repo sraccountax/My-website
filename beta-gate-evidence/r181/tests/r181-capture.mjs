@@ -9,7 +9,7 @@ const OUT = process.argv[2]; fs.mkdirSync(OUT + '/api', {recursive: true}); fs.m
 const ids = JSON.parse(fs.readFileSync('/srv/gate/t/ids.json'));
 const companies = sql(`SELECT DISTINCT c.id FROM companies c JOIN company_members m ON m.company_id=c.id JOIN users u ON u.id=m.user_id
   WHERE u.email='owner@gate.test' AND c.country='Canada' AND c.archived_at IS NULL ORDER BY c.id`).split('\n').filter(Boolean);
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const routes = [
   ['workspace', ''], ['workspace-summary', 'workspace/summary'], ['dashboard-summary', 'dashboard/summary'],
   ['pl', 'portal/financial-report?kind=profit-loss&start=2026-01-01&end=2026-12-31'],

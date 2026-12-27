@@ -9,7 +9,7 @@ import fs from 'fs';
 const A = 'R178';
 const ids = JSON.parse(fs.readFileSync('/srv/gate/t/ids.json'));
 const t = async (id, title, fn) => { try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', r.info); return r.ok; } catch (e) { rec(id, A, title, 'FAIL', String(e.message || e).slice(0, 400)); return false; } };
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw'); o.cid = ids.BC;
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW); o.cid = ids.BC;
 const mode = need('state', await o.call('site-admin', {company: false})).groups.release.value.newDashboard;
 
 const openAs = async (email, password, cid, {w = 1440, h = 900} = {}) => {
@@ -76,7 +76,7 @@ await t('DM-05', 'Phone (390 wide): every panel loads and nothing scrolls sidewa
   return {ok: r.states.every(x => x === 'ready') && r.over <= 0, info: JSON.stringify(r)};
 });
 await t('DM-06', 'A company editor: no Platform Admin entry, and opening the demo directly shows only a notice', async () => {
-  const {b, p} = await openAs('editor@gate.test', 'Gate!Member#2026pw', ids.BC);
+  const {b, p} = await openAs('editor@gate.test', process.env.GATE_MEMBER_PW, ids.BC);
   await p.evaluate(() => { history.pushState(null, '', '#tegh=settings-category-platform-owner'); dispatchEvent(new PopStateEvent('popstate')); }); await p.waitForTimeout(2500);
   const listed = await p.evaluate(() => [...document.querySelectorAll('.srp-page:last-of-type [data-settings-item]')].some(x => /Client Dashboard Demo/.test(x.textContent)));
   await p.evaluate(() => TeghPortal.openClientDashboardDemo()); await p.waitForTimeout(2500);

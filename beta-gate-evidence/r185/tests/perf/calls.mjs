@@ -2,7 +2,7 @@
 // A route starting with "POST " is sent as POST with an empty JSON body.
 import {S} from '../lib.mjs';
 const [co, ...routes] = process.argv.slice(2);
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw'); o.cid = co;
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW); o.cid = co;
 if (process.env.MARK) { const fs = await import('fs'); fs.writeFileSync(process.env.MARK, String(Date.now())); }
 for (const r of routes) {
   const post = r.startsWith('POST ');

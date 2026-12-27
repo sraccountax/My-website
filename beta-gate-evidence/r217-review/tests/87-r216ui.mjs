@@ -7,7 +7,7 @@ const AXE = fs.readFileSync('/tmp/claude-0/-home-user-My-website/834fb1bf-17e8-5
 let CUR = null;
 const t = async (id, title, fn) => { try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', r.info); return r.ok; } catch (e) { let txt = ''; try { if (CUR) { await CUR.screenshot({path: `/srv/gate/ev/shots/r216-fail-${id}.png`}); txt = (await CUR.evaluate(() => [...document.querySelectorAll('.tegh-toast,[role=alert],[role=status]')].map(x => x.innerText).join(' | '))).slice(0, 300); } } catch (x) {} rec(id, A, title, 'FAIL', String(e.message || e).slice(0, 400) + ' | ' + txt); return false; } };
 const gl = (co, code) => Number(sql(`SELECT COALESCE(SUM(jl.debit_cents-jl.credit_cents),0) FROM journal_lines jl JOIN journal_entries je ON je.id=jl.journal_entry_id JOIN accounts a ON a.id=jl.account_id WHERE je.company_id='${co}' AND je.status='posted' AND a.code='${code}'`));
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const tag = Date.now().toString(36);
 const P = (r, j) => o.call(r, {method: 'POST', json: j});
 const C = need('co', await o.call('companies', {method: 'POST', company: false, json: {businessType: 'corporation', country: 'Canada', province: 'ON', taxRegistered: true, taxNumber: '123456789RT0001', moduleMode: 'accounting', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default', currency: 'CAD', name: 'R216 UI Orders ' + tag, accountingBasis: 'accrual'}})).company.id;
@@ -25,7 +25,7 @@ const session = async (scheme, width = 1440, height = 900) => {
   await p.route(/clarity|cloudflare|googleapis|gstatic|bing/, r => r.abort());
   await p.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}); sql('DELETE FROM login_attempts');
   await p.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, C);
-  await p.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await p.fill('#sr-login-form input[name=password]', 'Gate!Owner#2026pw'); await p.click('#sr-login-form button[type=submit]');
+  await p.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await p.fill('#sr-login-form input[name=password]', process.env.GATE_OWNER_PW); await p.click('#sr-login-form button[type=submit]');
   await p.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar,.topbar'), null, {timeout: 60000}); await p.waitForTimeout(1500);
   await p.evaluate(AXE);
   return {ctx, p, errs};

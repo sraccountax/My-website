@@ -1,5 +1,5 @@
 import {S, sql, need} from '../lib.mjs';
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw'); const tag = Date.now().toString(36);
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW); const tag = Date.now().toString(36);
 const co = need('co', await o.call('companies', {method: 'POST', company: false, json: {name: 'PayProbe ' + tag, country: 'Canada', province: 'ON', businessType: 'corporation', taxRegistered: true, taxNumber: '123456789RT0001', currency: 'CAD', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default'}}));
 o.cid = co.company?.id || co.id; console.log('co', o.cid);
 console.log('setup', JSON.stringify((await o.call('payroll/setup', {method: 'POST', json: {payrollAccountNumber: '123456789RP0001', remitterType: 'regular', defaultFrequency: 'biweekly'}})).b).slice(0, 300));

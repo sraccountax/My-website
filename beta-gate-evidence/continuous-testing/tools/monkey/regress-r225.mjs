@@ -5,12 +5,12 @@ import {S, sql, rec, save} from '../lib.mjs'; import fs from 'fs';
 const {chromium} = await import('/opt/node22/lib/node_modules/playwright/index.mjs');
 const A = 'R225', ONLY = (process.env.ONLY || '').split(',').filter(Boolean), OLD = process.env.OLD === '1';
 const t = async (id, title, fn) => { if (ONLY.length && !ONLY.includes(id)) return; try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', typeof r.info === 'string' ? r.info : JSON.stringify(r.info)); } catch (e) { rec(id, A, title, 'FAIL', String(e.message || e).split('\n')[0].slice(0, 300)); } };
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const stamp = Date.now().toString(36);
 const mk = async (name, country, currency, province = '') => { const r = await o.call('companies', {method: 'POST', company: false, json: {name: name + ' ' + stamp, province, country, businessType: 'corporation', currency, accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01'}}); const id = r.b?.company?.id; if (!id) throw Error('company ' + r.s + ' ' + JSON.stringify(r.b).slice(0, 200)); try { sql(`INSERT INTO company_onboarding (company_id,required,steps_json,completed_at,tour_done_at) VALUES ('${id}',0,'{}',UTC_TIMESTAMP(),UTC_TIMESTAMP()) ON DUPLICATE KEY UPDATE completed_at=UTC_TIMESTAMP(),tour_done_at=UTC_TIMESTAMP()`); } catch {} return id; };
 const UK = await mk('R225 Words Ltd', 'United Kingdom', 'GBP'), CA = await mk('R225 Maple Inc', 'Canada', 'CAD', 'ON');
 const OLDFILES = {'tegh-portal-v5990.js': 'application/javascript', 'tegh-professional-output-v5990.js': 'application/javascript', 'tegh-theme-r203.css': 'text/css'};
-async function open(cid, {email = 'owner@gate.test', pw = 'Gate!Owner#2026pw', w = 1440, h = 900, init = null} = {}) {
+async function open(cid, {email = 'owner@gate.test', pw = process.env.GATE_OWNER_PW, w = 1440, h = 900, init = null} = {}) {
   const b = await chromium.launch({executablePath: '/opt/pw-browsers/chromium', args: ['--no-proxy-server', '--host-resolver-rules=MAP gate.test 127.0.0.1']});
   const ctx = await b.newContext({viewport: {width: w, height: h}, ignoreHTTPSErrors: true});
   const sh = Number(process.env.GATE_CLOCK_SHIFT_SECONDS || 0) * 1000; if (sh > 0) { await ctx.clock.install({time: Date.now() - sh}); await ctx.clock.resume(); }
@@ -57,7 +57,7 @@ await t('MR-83', 'A stock keeper opening Customers, Invoices, Vendors or the Day
   const SK = await mk('R225 Stock Room Ltd', 'Canada', 'CAD', 'ON');
   const ed = sql("SELECT id FROM users WHERE email='editor@gate.test'").trim();
   sql(`INSERT INTO company_members (company_id,user_id,role,status) VALUES ('${SK}','${ed}','stock_keeper','active') ON DUPLICATE KEY UPDATE role='stock_keeper',status='active'`);
-  const {b, p} = await open(SK, {email: 'editor@gate.test', pw: 'Gate!Member#2026pw'}); const out = {};
+  const {b, p} = await open(SK, {email: 'editor@gate.test', pw: process.env.GATE_MEMBER_PW}); const out = {};
   try {
     for (const r of ['customers', 'invoices', 'vendors', 'day-book']) {
       await route(p, r, 4500);

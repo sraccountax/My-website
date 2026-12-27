@@ -1,6 +1,6 @@
 // R181 API smoke test (development): an INR company with USD/EUR documents at recorded rates.
 import {S, sql, need} from '../lib.mjs';
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const out = (k, v) => console.log(k.padEnd(28), typeof v === 'string' ? v : JSON.stringify(v));
 const st = (await o.call('site-admin', {company: false})).b.groups.release;
 const setMode = async m => { const cur = (await o.call('site-admin', {company: false})).b.groups.release; return o.call('site-admin/save', {method: 'POST', company: false, json: {groups: {release: {value: {...cur.value, worldCurrencies: m}, revision: cur.revision}}, reason: 'R181 smoke ' + m}}); };

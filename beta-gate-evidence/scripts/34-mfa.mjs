@@ -7,7 +7,7 @@ const A='MFA';
 const t=async(id,title,fn)=>{try{const r=await fn();rec(id,A,title,r.ok?'PASS':'FAIL',r.info)}catch(e){rec(id,A,title,'FAIL','error: '+String(e.message).slice(0,300))}};
 const q=v=>"'"+String(v).replace(/'/g,"''")+"'";
 const tag=Date.now().toString(36);
-const PW='R164!TwoStep#2026pw';
+const PW=process.env.TEST_PW_R164_TWOSTEP;
 let OFF=0;try{OFF=Number(execSync("grep -hE 'env\\[FAKETIME\\]' /etc/php/8.3/fpm/pool.d/*.conf 2>/dev/null | grep -oE '\\-?[0-9]+' | head -1",{encoding:'utf8'}).trim()||0)}catch{}
 function b32(s){const al='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';s=s.toUpperCase().replace(/[^A-Z2-7]/g,'');let bits=0,val=0,out=[];for(const ch of s){val=(val<<5)|al.indexOf(ch);bits+=5;if(bits>=8){bits-=8;out.push((val>>bits)&0xff)}}return Buffer.from(out)}
 const step=()=>Math.floor((Date.now()/1000+OFF)/30);
@@ -88,8 +88,8 @@ await t('T-03','Trust is withdrawn by a password change, an administrator MFA re
   const s=new S();s.c.tegh_td=td;s.csrf=(await s.call('auth/login',{method:'POST',json:{email:u.email,password:PW},company:false})).b.csrfToken;
   const ch=await s.call('auth/change-password',{method:'POST',json:{currentPassword:PW,newPassword:PW+'x'},company:false});
   const afterPw=(await loginWith(u,td,null,PW+'x')).mfaRequired;sql(`UPDATE users SET password_hash=${q(phpHash(PW))} WHERE id=${q(u.id)}`);
-  td=await trustedClient(u);const o=new S();await o.login('owner@gate.test','Gate!Owner#2026pw');
-  const reset=await o.call('admin/users',{method:'POST',json:{action:'reset_mfa',userId:u.id,password:'Gate!Owner#2026pw'},company:false});const afterReset=(await loginWith(u,td)).mfaRequired;
+  td=await trustedClient(u);const o=new S();await o.login('owner@gate.test',process.env.GATE_OWNER_PW);
+  const reset=await o.call('admin/users',{method:'POST',json:{action:'reset_mfa',userId:u.id,password:process.env.GATE_OWNER_PW},company:false});const afterReset=(await loginWith(u,td)).mfaRequired;
   td=await trustedClient(u);const w=new S();w.c.tegh_td=td;w.csrf=(await w.call('auth/login',{method:'POST',json:{email:u.email,password:PW},company:false})).b.csrfToken;
   const noPw=await w.call('auth/mfa/devices',{method:'POST',json:{},company:false}),forget=await w.call('auth/mfa/devices',{method:'POST',json:{password:PW},company:false});
   const afterForget=(await loginWith(u,td)).mfaRequired;

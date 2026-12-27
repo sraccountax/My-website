@@ -6,7 +6,7 @@
 import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';import fs from 'fs';import {execFileSync} from 'child_process';import {S,sql,rec,check,save,need} from './lib.mjs';
 const A='R152';const FX='/srv/gate/t/conv/fx152',IX='/srv/gate/t/conv/ix152';
 const XS=JSON.parse(fs.readFileSync(FX+'/expected.json')),XI=JSON.parse(fs.readFileSync(IX+'/expected.json')),X145=JSON.parse(fs.readFileSync('/srv/gate/t/conv/fx/expected.json'));
-const o=new S();await o.login('owner@gate.test','Gate!Owner#2026pw');const stamp=Date.now().toString(36);
+const o=new S();await o.login('owner@gate.test',process.env.GATE_OWNER_PW);const stamp=Date.now().toString(36);
 const co=need('co',await o.call('companies',{method:'POST',company:false,json:{name:'R152 Intake Inc '+stamp,province:'NS',country:'Canada',businessType:'corporation',currency:'CAD',accountingBasis:'accrual',moduleMode:'accounting',fiscalYearEnd:'12-31',booksStartDate:'2026-01-01',taxRegistered:true,taxNumber:'123456789RT0001',coaMode:'default'}}));
 const CID=co.company.id;o.cid=CID;
 const acct=code=>sql(`SELECT id FROM accounts WHERE company_id='${CID}' AND code='${code}'`);
@@ -20,7 +20,7 @@ const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium',args:[
 const ctx=await b.newContext({viewport:{width:1440,height:900},ignoreHTTPSErrors:true});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,160)));
 // Every request body the intake screen sends is kept, to show that no extracted text leaves the browser.
 const sent=[];p.on('request',r=>{if(/native-ap-ar\/document\/(memory|review)/.test(decodeURIComponent(r.url()))&&r.method()==='POST')sent.push({url:r.url(),body:r.postData()||''})});
-await p.goto('https://gate.test/app.html');await p.fill('#sr-login-form input[name=email]','owner@gate.test');await p.fill('#sr-login-form input[name=password]','Gate!Owner#2026pw');await p.click('#sr-login-form button[type=submit]');
+await p.goto('https://gate.test/app.html');await p.fill('#sr-login-form input[name=email]','owner@gate.test');await p.fill('#sr-login-form input[name=password]',process.env.GATE_OWNER_PW);await p.click('#sr-login-form button[type=submit]');
 await p.waitForFunction(()=>window.TeghPortal&&document.querySelector('.sidebar,.topbar'),null,{timeout:40000});
 await p.evaluate(id=>{localStorage.setItem('sr-accountax-company',id);localStorage.setItem('sr-accountax-companies',JSON.stringify([id]))},CID);await p.goto('https://gate.test/app.html');await p.waitForFunction(()=>window.TeghPortal&&document.querySelector('.sidebar,.topbar'),null,{timeout:40000});
 const t=async(id,title,fn)=>{try{const r=await fn();rec(id,A,title,r.ok?'PASS':'FAIL',r.info||'')}catch(e){await p.screenshot({path:`/srv/gate/ev/shots/r152-fail-${id}.png`}).catch(()=>{});rec(id,A,title,'FAIL',e.message.replace(/\s+/g,' ').slice(0,600))}};

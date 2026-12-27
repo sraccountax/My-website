@@ -1,5 +1,5 @@
 run(){ node ui-sweep.mjs "$@" 2>&1 | head -40; }
-setp(){ node ui-sweep.mjs 1440 900 1 $1 $2 $3 set owner@gate.test 'Gate!Owner#2026pw' 1; }
+setp(){ node ui-sweep.mjs 1440 900 1 $1 $2 $3 set owner@gate.test "$GATE_OWNER_PW" 1; }
 for theme in light dark; do
   setp $theme side full
   run 1920 1080 1 $theme side full $theme-1920 & run 1366 768 1 $theme side full $theme-1366 & run 1440 900 1 $theme side full $theme-1440 & wait

@@ -5,7 +5,7 @@ import fs from 'fs';
 const st = JSON.parse(fs.readFileSync('/srv/gate/t/.group-state.json', 'utf8'));
 const A = 'GROUP';
 const t = async (id, title, fn) => { try { const r = await fn(); rec(id, A, title, r.st || (r.ok ? 'PASS' : 'FAIL'), r.info); return r; } catch (e) { rec(id, A, title, 'FAIL', 'ERROR ' + String(e.message || e).slice(0, 400)); return {}; } };
-const PW = 'Gate!Owner#2026pw';
+const PW = process.env.GATE_OWNER_PW;
 const o = new S(); await o.login('owner@gate.test', PW);
 const oi = new S(); await oi.login('owner@gate.test', PW, {edition: 'IN'}); oi.cid = st.AIN;
 const as = id => { o.cid = id; return o; };
@@ -166,7 +166,7 @@ await t('CX-03', 'Partial, over- and cross-period payments on the IC fee: AWB pa
 await t('CX-04', 'Editor invited to the BC branch only cannot read the parent or Quebec books', async () => {
   const ED = `grp-ed-${st.tag}@gate.test`, EID = 'user_grp' + st.tag;
   sql(`CREATE TEMPORARY TABLE ge AS SELECT * FROM users WHERE email='otherowner@gate.test'; UPDATE ge SET id='${EID}', email='${ED}'; INSERT INTO users SELECT * FROM ge; INSERT INTO company_members (company_id,user_id,role,status,created_at) VALUES ('${AWB}','${EID}','editor','active',NOW())`);
-  const e = new S(); await e.login(ED, 'Gate!Member#2026pw');
+  const e = new S(); await e.login(ED, process.env.GATE_MEMBER_PW);
   e.cid = AWB; const own = await e.call('workspace/summary'); e.cid = AGH; const other = await e.call('workspace/summary'); e.cid = AQC; const other2 = await e.call('workspace');
   sql(`UPDATE users SET active=0 WHERE id='${EID}'`);
   return {ok: own.s === 200 && other.s >= 403 && other2.s >= 403, info: `own branch ${own.s}; parent ${other.s}; Quebec ${other2.s}`};

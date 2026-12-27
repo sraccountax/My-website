@@ -6,7 +6,7 @@
 // Usage: node payroll.mjs <tag> [indiaCompanyId]  -> JSON {checks, fail, all}
 import {S, sql, need} from '../lib.mjs';
 const [TAG = Date.now().toString(36), INDIA = ''] = process.argv.slice(2);
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const res = []; const rec = (id, title, ok, ev) => res.push({id, title, ok: !!ok, ev: String(ev).slice(0, 900)});
 const gl = (co, id) => Number(sql(`SELECT COALESCE(SUM(jl.debit_cents-jl.credit_cents),0) FROM journal_lines jl JOIN journal_entries je ON je.id=jl.journal_entry_id WHERE je.company_id='${co}' AND je.status='posted' AND jl.account_id='${id}'`));
 const tbAll = co => sql(`SELECT GROUP_CONCAT(CONCAT(a.code,'=',x.s) ORDER BY a.code) FROM (SELECT jl.account_id, SUM(jl.debit_cents-jl.credit_cents) s FROM journal_lines jl JOIN journal_entries je ON je.id=jl.journal_entry_id WHERE je.company_id='${co}' AND je.status='posted' GROUP BY jl.account_id HAVING s<>0) x JOIN accounts a ON a.id=x.account_id`);
@@ -80,7 +80,7 @@ try {
   const wsB = (await o.call('world-payroll/workspace')).b.payroll;
   rec('WP-ISO', 'Another company\'s pay run cannot be posted or reversed, and its employees are not listed', cross.s === 404 && crossRev.s === 404 && !JSON.stringify(wsB).includes(A.emps[0]), JSON.stringify([cross.s, crossRev.s]));
   sql(`INSERT INTO company_members (company_id,user_id,role,status) SELECT '${A.C}',id,'viewer','active' FROM users WHERE email='editor@gate.test' ON DUPLICATE KEY UPDATE role='viewer',status='active'`);
-  const v = new S(); await v.login('editor@gate.test', 'Gate!Member#2026pw'); v.cid = A.C;
+  const v = new S(); await v.login('editor@gate.test', process.env.GATE_MEMBER_PW); v.cid = A.C;
   const vr = await v.call('world-payroll/workspace'), vw = await v.call('world-payroll/runs', {method: 'POST', json: {periodStart: '2026-09-01', periodEnd: '2026-09-30', payDate: '2026-09-30', frequency: 'monthly'}});
   rec('WP-ROLE', 'A read-only user cannot create a pay run (and the change is refused by the server)', vw.s === 403, JSON.stringify({read: vr.s, write: [vw.s, vw.b?.code]}));
   o.cid = A.C; await o.call('period-close', {method: 'POST', json: {closedThroughDate: '2026-08-31'}});

@@ -6,8 +6,8 @@ import {chromium} from '/opt/node22/lib/node_modules/playwright/index.mjs';
 
 const A = 'R200';
 const t = async (id, title, fn) => { try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', r.info); return r.ok; } catch (e) { rec(id, A, title, 'FAIL', String(e.message || e).slice(0, 600)); return false; } };
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
-const tag = Date.now().toString(36), EMAIL = `r200-${tag}@gate.test`, UID = `user_r200${tag}`.padEnd(37, '0'), PW = 'Gate!Member#2026pw';
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
+const tag = Date.now().toString(36), EMAIL = `r200-${tag}@gate.test`, UID = `user_r200${tag}`.padEnd(37, '0'), PW = process.env.GATE_MEMBER_PW;
 sql(`CREATE TEMPORARY TABLE r200u AS SELECT * FROM users WHERE email='otherowner@gate.test'; UPDATE r200u SET id='${UID}', email='${EMAIL}'; INSERT INTO users SELECT * FROM r200u`);
 const company = async (name, province, bn) => need(name, await o.call('companies', {method: 'POST', company: false, json: {businessType: 'corporation', country: 'Canada', province, taxRegistered: true, taxNumber: bn + 'RT0001', moduleMode: 'accounting', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default', currency: 'CAD', name: name + ' ' + tag, accountingBasis: 'accrual'}})).company.id;
 let browser;

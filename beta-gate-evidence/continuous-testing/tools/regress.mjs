@@ -10,7 +10,7 @@ p.on('pageerror', e => errs.push(e.message.slice(0, 200)));
 await p.route(/clarity|cloudflare|googleapis|gstatic|bing|turnstile/, r => r.abort());
 await p.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}); sql('DELETE FROM login_attempts');
 await p.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, C);
-await p.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await p.fill('#sr-login-form input[name=password]', 'Gate!Owner#2026pw'); await p.click('#sr-login-form button[type=submit]');
+await p.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await p.fill('#sr-login-form input[name=password]', process.env.GATE_OWNER_PW); await p.click('#sr-login-form button[type=submit]');
 await p.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar,.topbar'), null, {timeout: 60000}); await p.waitForTimeout(1500);
 await t('MR-01', 'Report with edited but unapplied dates: the column "⌄" filter button explains "Apply the date/search filters…" instead of throwing an uncaught error', async () => {
   errs.length = 0;
@@ -57,7 +57,7 @@ await t('MR-03', 'Profit and Loss run with From after To: it says "From must not
 });
 await t('MR-04', 'A receipt recorded the day after its bank deposit (dated that day): the bank line warns that the payment is already recorded instead of silently offering a second posting', async () => {
   errs.length = 0;
-  const {S} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw'); o.cid = C;
+  const {S} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW); o.cid = C;
   const k = Date.now().toString(36), amt = 11300 + (Date.now() % 97);
   const bank = sql(`SELECT id FROM bank_accounts WHERE company_id='${C}' AND currency='CAD' AND active=1 ORDER BY name='Business Chequing' DESC, created_at LIMIT 1`), ledger = sql(`SELECT ledger_account_id FROM bank_accounts WHERE id='${bank}'`);
   const cu = sql(`SELECT id FROM customers WHERE company_id='${C}' LIMIT 1`), tm = (await o.call('invoice-templates')).b.templates?.[0]?.id;
@@ -82,7 +82,7 @@ await t('MR-06', 'Payable Ageing with cut-offs that are not increasing (30, 10, 
   st.toast = toastNow; return {ok: !errs.length && /Report not updated/.test(st.toast) && /increasing/.test(st.toast) && !st.busy && !st.updating, info: JSON.stringify({errs, ...st, toast: st.toast.slice(0, 200)})};
 });
 await t('MR-07', 'Company set-up wording: a UK company gets no Canadian GST/HST/PST names; a non-profit has net assets (not owner or share capital); a partnership has partners\' capital; a sole proprietor has owner\'s capital', async () => {
-  const {S, need} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw'); const tag = Date.now().toString(36); const got = {};
+  const {S, need} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW); const tag = Date.now().toString(36); const got = {};
   for (const [k, c] of [['uk', {country: 'United Kingdom', province: '', currency: 'GBP', businessType: 'corporation', taxNumber: 'GB123456789'}], ['np', {country: 'Canada', province: 'AB', currency: 'CAD', businessType: 'non_profit'}], ['pa', {country: 'Canada', province: 'BC', currency: 'CAD', businessType: 'partnership'}], ['sp', {country: 'Canada', province: 'ON', currency: 'CAD', businessType: 'sole_proprietor'}]]) {
     const r = need('co', await o.call('companies', {method: 'POST', company: false, json: {name: 'MR07 ' + k + ' ' + tag, taxRegistered: true, taxNumber: '123456789RT0001', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default', ...c}}));
     got[k] = sql(`SELECT GROUP_CONCAT(CONCAT(code,'=',name) ORDER BY code SEPARATOR '|') FROM accounts WHERE company_id='${r.company.id}' AND (code LIKE '3%' OR code IN ('1100','2100','2110','2320'))`);
@@ -91,7 +91,7 @@ await t('MR-07', 'Company set-up wording: a UK company gets no Canadian GST/HST/
   return {ok, info: JSON.stringify(got).slice(0, 700)};
 });
 await t('MR-08', 'A company outside Canada created without a province is not placed in Ontario; an India request handled by the general set-up keeps its state and the business type of its constitution', async () => {
-  const {S, need} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw'); const tag = Date.now().toString(36);
+  const {S, need} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW); const tag = Date.now().toString(36);
   const a = need('us', await o.call('companies', {method: 'POST', company: false, json: {name: 'MR08 us ' + tag, country: 'United States', currency: 'USD', businessType: 'corporation', taxRegistered: false, accountingBasis: 'accrual', moduleMode: 'accounting', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default'}}));
   const rel = sql(`SELECT value_json FROM site_settings WHERE setting_group='release'`); const indiaOn = /"indiaEdition":"(owner|everyone)"/.test(rel);
   const b = indiaOn ? null : need('in', await o.call('companies', {method: 'POST', company: false, json: {name: 'MR08 in ' + tag, country: 'India', state: 'KA', constitution: 'proprietorship', currency: 'INR', taxRegistered: false, accountingBasis: 'accrual', moduleMode: 'accounting', fiscalYearEnd: '03-31', booksStartDate: '2026-04-01', chartTemplate: 'default'}}));
@@ -99,7 +99,7 @@ await t('MR-08', 'A company outside Canada created without a province is not pla
   return {ok: !pa.startsWith('ON|') && (!b || pb === 'KA|sole_proprietor|INR'), info: JSON.stringify({us: pa, india: pb})};
 });
 await t('MR-09', 'Japanese yen (no minor unit): an invoice of 3 x ¥3.33 (¥9.99) or a ¥0.50 payment is refused with a clear message; whole-yen invoices and payments are accepted and convert exactly', async () => {
-  const {S, need} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw'); const tag = Date.now().toString(36);
+  const {S, need} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW); const tag = Date.now().toString(36);
   const co = need('co', await o.call('companies', {method: 'POST', company: false, json: {name: 'MR09 ' + tag, province: 'ON', businessType: 'corporation', taxRegistered: true, taxNumber: '123456789RT0001', currency: 'CAD', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default'}})); o.cid = co.company.id;
   const zero = sql(`SELECT id FROM tax_codes WHERE company_id='${o.cid}' AND code='ZERO'`), fx = {exchangeRateTyped: true, exchangeRateConfirmed: true};
   need('jpy', await o.call('currencies', {method: 'POST', json: {currency: 'JPY', rateToBaseMicros: 9500, rateDate: '2026-01-01'}}));
@@ -113,7 +113,7 @@ await t('MR-09', 'Japanese yen (no minor unit): an invoice of 3 x ¥3.33 (¥9.99
   return {ok: bad.s === 422 && bad.b?.code === 'currency_whole_units' && good.s === 201 && home === '1900' && p1.s === 422 && p1.b?.code === 'currency_whole_units' && [200, 201].includes(p2.s), info: JSON.stringify({bad: [bad.s, bad.b?.error], good: good.s, home, p1: [p1.s, p1.b?.code], p2: p2.s})};
 });
 await t('MR-10', 'Inventory: a negative net realisable value in a write-down, or a negative unit cost on a stock-in adjustment, is refused with a clear message (not a server error); stock value is unchanged; a valid write-down still posts', async () => {
-  const {S, need} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw'); const tag = Date.now().toString(36);
+  const {S, need} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW); const tag = Date.now().toString(36);
   const co10 = need('co', await o.call('companies', {method: 'POST', company: false, json: {name: 'MR10 ' + tag, province: 'ON', businessType: 'corporation', taxRegistered: true, taxNumber: '123456789RT0001', currency: 'CAD', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '2026-12-31', booksStartDate: '2026-01-01', testMode: true}})); o.cid = co10.company?.id || co10.id;
   const P = (r, j) => o.call(r, {method: 'POST', json: j});
   need('inv on', await P('inventory/settings', {enabled: true, method: 'weighted_average'}));
@@ -129,7 +129,7 @@ await t('MR-10', 'Inventory: a negative net realisable value in a write-down, or
   return {ok: negAdj.s === 422 && negWd.s === 422 && before === '10000|10000' && after === before && okWd.s === 201 && val() === '10000|6000', info: JSON.stringify({negAdj: [negAdj.s, negAdj.b?.error], negWd: [negWd.s, negWd.b?.error], before, after, okWd: okWd.s, final: val()})};
 });
 await t('MR-13', 'LIFO wording names only the standards that apply: a UAE company with no framework chosen is told IFRS (IAS 2), a Canadian one IFRS or ASPE, and neither mentions Ind AS', async () => {
-  const {S} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw'); const tag = Date.now().toString(36); const out = {};
+  const {S} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW); const tag = Date.now().toString(36); const out = {};
   for (const [k, country, prov, cur] of [['ae', 'United Arab Emirates', '', 'AED'], ['ca', 'Canada', 'ON', 'CAD']]) {
     const r = await o.call('companies', {method: 'POST', company: false, json: {name: `MR13 ${k} ${tag}`, country, province: prov, businessType: 'corporation', taxRegistered: false, taxNumber: '', currency: cur, accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default'}});
     o.cid = r.b?.company?.id || r.b?.id; const w = await o.call('inventory'); out[k] = [r.s, w.s, String(w.b?.lifoReason || '')];
@@ -138,7 +138,7 @@ await t('MR-13', 'LIFO wording names only the standards that apply: a UAE compan
   return {ok: /IFRS \(IAS 2\)/.test(ae) && !/Ind AS|ASPE/.test(ae) && /IFRS \(IAS 2\) or ASPE/.test(ca) && !/Ind AS/.test(ca), info: JSON.stringify(out)};
 });
 await t('MR-11', 'Companies outside Canada with 3-letter states (Australia NSW, VIC) are created without a server error, get no Canadian employer-levy rows, and payroll is refused with its plain message; a Canadian ON company still gets the Ontario EHT levy', async () => {
-  const {S} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw'); const tag = Date.now().toString(36); const out = {};
+  const {S} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW); const tag = Date.now().toString(36); const out = {};
   for (const [k, country, prov, cur] of [['au1', 'Australia', 'NSW', 'AUD'], ['au2', 'Australia', 'VIC', 'AUD'], ['ca', 'Canada', 'ON', 'CAD']]) {
     const r = await o.call('companies', {method: 'POST', company: false, json: {name: `MR11 ${k} ${tag}`, country, province: prov, businessType: 'corporation', taxRegistered: false, taxNumber: '', currency: cur, accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '06-30', booksStartDate: '2026-01-01', chartTemplate: 'default', reportingFramework: 'ifrs'}});
     const id = r.b?.company?.id || r.b?.id; let levy = '', pay = null;
@@ -154,7 +154,7 @@ await t('MR-12', 'Every input pattern in the app is a valid regular expression a
   return {ok: n > 3 && !bad.length, info: JSON.stringify({patterns: n, invalid: bad})};
 });
 await t('MR-05', 'Foreign-currency receipt at an exchange loss (EUR invoice at 1.50, paid at 1.45) and a foreign vendor payment at a lower rate: the AR and AP reports show no false "unapplied credit" and reconcile to the control accounts', async () => {
-  const {S, need} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+  const {S, need} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
   const tag = Date.now().toString(36); const co = need('co', await o.call('companies', {method: 'POST', company: false, json: {name: 'MR05 ' + tag, province: 'ON', businessType: 'corporation', taxRegistered: true, taxNumber: '123456789RT0001', currency: 'CAD', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default'}})); o.cid = co.company?.id || co.id;
   const acct = c => sql(`SELECT id FROM accounts WHERE company_id='${o.cid}' AND code='${c}'`), zero = sql(`SELECT id FROM tax_codes WHERE company_id='${o.cid}' AND code='ZERO'`);
   need('eur', await o.call('currencies', {method: 'POST', json: {currency: 'EUR', rateToBaseMicros: 1500000, rateDate: '2026-01-01'}}));
@@ -172,7 +172,7 @@ await t('MR-05', 'Foreign-currency receipt at an exchange loss (EUR invoice at 1
   return {ok, info: JSON.stringify({pay: [p1.s, p2.s, p1.b?.error, p2.b?.error], out})};
 });
 await t('MR-15', 'Column headings say "(Home)" only when a company has other currencies: a CAD-only company\'s General Ledger shows "Debit", the same company after adding EUR shows "Debit (Home)"', async () => {
-  const {S, need} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw'); const tag = Date.now().toString(36);
+  const {S, need} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW); const tag = Date.now().toString(36);
   o.cid = need('co', await o.call('companies', {method: 'POST', company: false, json: {name: 'MR15 ' + tag, province: 'ON', businessType: 'corporation', taxRegistered: false, taxNumber: '', currency: 'CAD', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default'}})).company.id;
   const labels = async () => { const r = await o.call('professional-output/v5990/general-ledger&start=2026-01-01&end=2026-09-30'); return [r.s, (r.b?.output?.columns || r.b?.model?.columns || []).map(c => c.label).filter(l => /Debit|Credit|Balance/.test(l))]; };
   const one = await labels(); need('eur', await o.call('currencies', {method: 'POST', json: {currency: 'EUR', rateToBaseMicros: 1500000, rateDate: '2026-01-01'}})); const two = await labels();
@@ -223,13 +223,13 @@ const resetLayout = async (email, pw, company) => { const u = new S(); await u.l
 await t('MR-19', 'Stock keeper: the dashboard shows no refusal error (charts it may not read are left out); clicking Inventory in the sidebar keeps its submenu open (it was rebuilt and closed again on every screen update), and Stock Counts shows the count form without a "Complete report unavailable" box (the Product Activity report was attached to the stock workspace)', async () => {
   const before = sql(`SELECT m.role FROM company_members m JOIN users u ON u.id=m.user_id WHERE u.email='editor@gate.test' AND m.company_id='${C}'`);
   sql(`INSERT INTO company_members (company_id,user_id,role,status) SELECT '${C}',id,'stock_keeper','active' FROM users WHERE email='editor@gate.test' ON DUPLICATE KEY UPDATE role='stock_keeper',status='active'`);
-  await resetLayout('editor@gate.test', 'Gate!Member#2026pw', C); sql('DELETE FROM login_attempts');
+  await resetLayout('editor@gate.test', process.env.GATE_MEMBER_PW, C); sql('DELETE FROM login_attempts');
   const c2 = await b.newContext({viewport: {width: 1440, height: 900}, ignoreHTTPSErrors: true}); const q = await c2.newPage(); const e2 = []; const out = {};
   try {
     q.on('pageerror', e => e2.push(e.message.slice(0, 200))); await q.route(/clarity|cloudflare|googleapis|gstatic|bing|turnstile/, r => r.abort());
     await q.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}); sql('DELETE FROM login_attempts');
     await q.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, C);
-    await q.fill('#sr-login-form input[name=email]', 'editor@gate.test'); await q.fill('#sr-login-form input[name=password]', 'Gate!Member#2026pw'); await q.click('#sr-login-form button[type=submit]');
+    await q.fill('#sr-login-form input[name=email]', 'editor@gate.test'); await q.fill('#sr-login-form input[name=password]', process.env.GATE_MEMBER_PW); await q.click('#sr-login-form button[type=submit]');
     await q.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar'), null, {timeout: 60000}); await q.waitForTimeout(2500);
     out.dashErr = await q.evaluate(() => /could not load|does not permit/i.test(document.querySelector('.stage')?.innerText || ''));
     // The random tester may have saved a minimized (icon-only) sidebar for this user; submenus only open in the full sidebar.
@@ -251,8 +251,8 @@ await t('MR-20', 'Stock keeper sees no company money figures: the workspace and 
   const c2 = await b.newContext({viewport: {width: 1440, height: 900}, ignoreHTTPSErrors: true}); const q = await c2.newPage(); const e2 = [];
   try {
     sql('DELETE FROM login_attempts');
-    const k = new S(); await k.login('editor@gate.test', 'Gate!Member#2026pw'); k.cid = C;
-    const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw'); o.cid = C;
+    const k = new S(); await k.login('editor@gate.test', process.env.GATE_MEMBER_PW); k.cid = C;
+    const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW); o.cid = C;
     const w = (await k.call('workspace')).b || {}, ws = (await k.call('workspace/summary')).b || {};
     const figures = (x, acc = []) => { if (Array.isArray(x)) x.forEach(v => figures(v, acc)); else if (x && typeof x === 'object') Object.entries(x).forEach(([key, v]) => { if (/cents/i.test(key) && key !== 'unitPriceCents' && typeof v === 'number' && v !== 0) acc.push(key); else figures(v, acc); }); return acc; };
     out.scope = [w.financialScope, ws.financialScope];
@@ -264,7 +264,7 @@ await t('MR-20', 'Stock keeper sees no company money figures: the workspace and 
     q.on('pageerror', e => e2.push(e.message.slice(0, 200))); await q.route(/clarity|cloudflare|googleapis|gstatic|bing|turnstile/, r => r.abort());
     await q.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}); sql('DELETE FROM login_attempts');
     await q.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, C);
-    await q.fill('#sr-login-form input[name=email]', 'editor@gate.test'); await q.fill('#sr-login-form input[name=password]', 'Gate!Member#2026pw'); await q.click('#sr-login-form button[type=submit]');
+    await q.fill('#sr-login-form input[name=email]', 'editor@gate.test'); await q.fill('#sr-login-form input[name=password]', process.env.GATE_MEMBER_PW); await q.click('#sr-login-form button[type=submit]');
     // Watch for the Company feed button from the moment the app starts, not only once at the end: it used to appear while its first request was on the way.
     await q.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar'), null, {timeout: 60000});
     out.feedSeen = 0; for (let i = 0; i < 24; i++) { if (await q.evaluate(() => [...document.querySelectorAll('button')].some(x => /Company feed/i.test(x.getAttribute('aria-label') || x.textContent || '') && x.getClientRects().length) || !!document.querySelector('.tf-root:not([hidden])'))) out.feedSeen++; await q.waitForTimeout(250); }
@@ -284,7 +284,7 @@ await t('MR-21', 'Module overview pages (e.g. General Ledger): the option count 
     q.on('pageerror', e => e2.push(e.message.slice(0, 200))); await q.route(/clarity|cloudflare|googleapis|gstatic|bing|turnstile/, r => r.abort());
     await q.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}); sql('DELETE FROM login_attempts');
     await q.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, C);
-    await q.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await q.fill('#sr-login-form input[name=password]', 'Gate!Owner#2026pw'); await q.click('#sr-login-form button[type=submit]');
+    await q.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await q.fill('#sr-login-form input[name=password]', process.env.GATE_OWNER_PW); await q.click('#sr-login-form button[type=submit]');
     await q.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar'), null, {timeout: 60000}); await q.waitForTimeout(2500);
     await q.locator('aside.sidebar nav .srp-nav-parent[data-srp-label="General ledger"]').click({timeout: 5000}); await q.waitForTimeout(1500);
     await q.waitForSelector('.r32-module-overview .srp-sites-section-count', {timeout: 15000});
@@ -303,7 +303,7 @@ await t('MR-22', 'Payroll › Pay Runs: the New pay run form uses the page width
     q.on('pageerror', e => e2.push(e.message.slice(0, 200))); await q.route(/clarity|cloudflare|googleapis|gstatic|bing|turnstile/, r => r.abort());
     await q.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}); sql('DELETE FROM login_attempts');
     await q.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, PC);
-    await q.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await q.fill('#sr-login-form input[name=password]', 'Gate!Owner#2026pw'); await q.click('#sr-login-form button[type=submit]');
+    await q.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await q.fill('#sr-login-form input[name=password]', process.env.GATE_OWNER_PW); await q.click('#sr-login-form button[type=submit]');
     await q.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar'), null, {timeout: 60000}); await q.waitForTimeout(2500);
     await q.evaluate(() => TeghPortal.invokeMenuAction('Payroll', 'Pay Runs')); await q.waitForSelector('[data-wp-run-form] input[name=periodEnd]', {timeout: 20000}); await q.waitForTimeout(1200);
     out = await q.evaluate(() => { const f = document.querySelector('[data-wp-run-form]'), h = f.querySelector('h3').getBoundingClientRect();
@@ -321,7 +321,7 @@ await t('MR-23', 'Receivables › Receivable Ageing at 1440×900 on a company wi
     q.on('pageerror', e => e2.push(e.message.slice(0, 200))); await q.route(/clarity|cloudflare|googleapis|gstatic|bing|turnstile/, r => r.abort());
     await q.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}); sql('DELETE FROM login_attempts');
     await q.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, AC);
-    await q.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await q.fill('#sr-login-form input[name=password]', 'Gate!Owner#2026pw'); await q.click('#sr-login-form button[type=submit]');
+    await q.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await q.fill('#sr-login-form input[name=password]', process.env.GATE_OWNER_PW); await q.click('#sr-login-form button[type=submit]');
     await q.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar'), null, {timeout: 60000}); await q.waitForTimeout(2500);
     await q.evaluate(() => TeghPortal.invokeMenuAction('Receivables', 'Receivable Ageing')); await q.waitForSelector('table.r23-table tbody tr', {timeout: 30000}); await q.waitForTimeout(2500);
     out = await q.evaluate(() => { const t = document.querySelector('table.r23-table'), sc = t.closest('.r23-scroll'), box = sc.getBoundingClientRect();
@@ -333,7 +333,7 @@ await t('MR-23', 'Receivables › Receivable Ageing at 1440×900 on a company wi
   return {ok, info: JSON.stringify({...out, company: AC, errs: e2})};
 });
 // ---- R222: the faults a person reported after round 18 (each fails on R221 and passes after the fix) ----
-const PA = new S(); await PA.login('owner@gate.test', 'Gate!Owner#2026pw');
+const PA = new S(); await PA.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const pco = await PA.call('companies', {method: 'POST', company: false, json: {name: 'MR Payroll ' + Date.now().toString(36), country: 'Canada', province: 'ON', businessType: 'corporation', taxRegistered: false, taxNumber: '', currency: 'CAD', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default'}});
 PA.cid = pco.b?.company?.id || pco.b?.id;
 const PP = (r, j) => PA.call('world-payroll/' + r, {method: 'POST', json: j});
@@ -343,7 +343,7 @@ await t('MR-24', 'Sign-in: after Sign in the sign-in page stays visible under th
     await q.route(/clarity|cloudflare|googleapis|gstatic|bing|turnstile/, r => r.abort());
     await q.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}); sql('DELETE FROM login_attempts');
     await q.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, C);
-    await q.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await q.fill('#sr-login-form input[name=password]', 'Gate!Owner#2026pw');
+    await q.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await q.fill('#sr-login-form input[name=password]', process.env.GATE_OWNER_PW);
     await q.evaluate(() => { window.__frames = []; const tick = () => { const h = document.documentElement, g = document.querySelector('.sr-gate'), l = document.getElementById('sr-session-loader'); window.__frames.push({pending: h.classList.contains('sr-gate-session-pending'), gate: g ? getComputedStyle(g).display : '', loader: l ? getComputedStyle(l).display : '', op: l ? +getComputedStyle(l).opacity : 0}); if (window.__frames.length < 400) requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
     await q.click('#sr-login-form button[type=submit]'); await q.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar'), null, {timeout: 60000}); await q.waitForTimeout(800);
     const f = await q.evaluate(() => window.__frames);
@@ -388,7 +388,7 @@ await t('MR-29', 'Payroll Set-up: after Add employee saves, the form closes and 
     await q.route(/clarity|cloudflare|googleapis|gstatic|bing|turnstile/, r => r.abort());
     await q.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}); sql('DELETE FROM login_attempts');
     await q.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, PA.cid);
-    await q.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await q.fill('#sr-login-form input[name=password]', 'Gate!Owner#2026pw'); await q.click('#sr-login-form button[type=submit]');
+    await q.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await q.fill('#sr-login-form input[name=password]', process.env.GATE_OWNER_PW); await q.click('#sr-login-form button[type=submit]');
     await q.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar'), null, {timeout: 60000}); await q.waitForTimeout(2000);
     await q.evaluate(() => TeghPortal.invokeMenuAction('Payroll', 'Payroll Set-up')); await q.waitForTimeout(2500);
     const addBtn = q.locator('[data-wp-add-employee], [data-wp-employee-form] button[type=submit]').first();
@@ -421,7 +421,7 @@ await t('MR-31', 'A United Kingdom company shows no Canadian tax or reporting te
     await q.route(/clarity|cloudflare|googleapis|gstatic|bing|turnstile/, r => r.abort());
     await q.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}); sql('DELETE FROM login_attempts');
     await q.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, UK);
-    await q.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await q.fill('#sr-login-form input[name=password]', 'Gate!Owner#2026pw'); await q.click('#sr-login-form button[type=submit]');
+    await q.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await q.fill('#sr-login-form input[name=password]', process.env.GATE_OWNER_PW); await q.click('#sr-login-form button[type=submit]');
     await q.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar'), null, {timeout: 60000}); await q.waitForTimeout(4000);
     out.Dashboard = (await q.evaluate(premiumReview, {country: 'United Kingdom'})).issues.filter(i => i.kind === 'wrong country wording').map(i => i.detail.slice(0, 90));
     for (const [m, i] of [['Reports', 'Expense Register'], ['Reports', 'Report Builder'], ['Inventory', 'Product Activity'], ['Advanced accounting', 'Recurring']]) {

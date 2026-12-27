@@ -9,7 +9,7 @@ import fs from 'node:fs';
 const [TAG = Date.now().toString(36), OUT = '/srv/gate/journeys/out'] = process.argv.slice(2);
 fs.mkdirSync(OUT, {recursive: true});
 const res = []; const rec = (id, title, ok, ev) => res.push({id, title, ok: !!ok, ev: String(ev).slice(0, 900)});
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const co = need('co', await o.call('companies', {method: 'POST', company: false, json: {name: `Journey Payroll ${TAG}`, country: 'Canada', province: 'ON', businessType: 'corporation', taxRegistered: false, taxNumber: '', currency: 'CAD', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default'}}));
 const C = co.company?.id || co.id; o.cid = C;
 const b = await chromium.launch({executablePath: '/opt/pw-browsers/chromium', args: ['--no-proxy-server', '--host-resolver-rules=MAP gate.test 127.0.0.1']});
@@ -18,7 +18,7 @@ const errs = []; p.on('pageerror', e => errs.push(e.message.slice(0, 200)));
 await p.route(/clarity|cloudflare|googleapis|gstatic|bing|turnstile/, r => r.abort());
 await p.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}); sql('DELETE FROM login_attempts');
 await p.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, C);
-await p.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await p.fill('#sr-login-form input[name=password]', 'Gate!Owner#2026pw'); await p.click('#sr-login-form button[type=submit]');
+await p.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await p.fill('#sr-login-form input[name=password]', process.env.GATE_OWNER_PW); await p.click('#sr-login-form button[type=submit]');
 await p.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar'), null, {timeout: 60000}); await p.waitForTimeout(2500);
 const shot = async n => p.screenshot({path: `${OUT}/${n}.png`, fullPage: true}).catch(() => {});
 // Navigate the way a person does: the sidebar parent, then the submenu item.

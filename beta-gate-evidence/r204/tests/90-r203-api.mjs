@@ -4,7 +4,7 @@ import {S, sql, rec, save, need} from './lib.mjs';
 import {rowsFromCsv} from './r203/client.mjs';
 const A='R203-API', tag=Date.now().toString(36);
 const t=async(id,title,fn)=>{try{const r=await fn();rec(id,A,title,r.ok?'PASS':'FAIL',r.info);}catch(e){rec(id,A,title,'FAIL',String(e.stack||e).slice(0,500))}};
-const o=new S(); await o.login('owner@gate.test','Gate!Owner#2026pw');
+const o=new S(); await o.login('owner@gate.test',process.env.GATE_OWNER_PW);
 const co=n=>sql(`SELECT c.id FROM companies c JOIN company_members m ON m.company_id=c.id JOIN users u ON u.id=m.user_id WHERE u.email='owner@gate.test' AND c.name='${n}' LIMIT 1`);
 const ON=co('Gate Test ON Corp'), BC=co('Gate Test BC Ltd') || sql(`SELECT c.id FROM companies c WHERE c.id<>'${ON}' AND c.name LIKE '%BC%' LIMIT 1`);
 const mkUser=(role)=>{const id=`user_r203${role}${tag}`.padEnd(37,'0').slice(0,37),email=`r203-${role}-${tag}@gate.test`;
@@ -16,8 +16,8 @@ const commit=async(s,previewId,extra={})=>s.call('data-imports/commit',{method:'
 o.cid=ON;
 const coaRows=rowsFromCsv('chart_of_accounts',csv([['Account Code','Account Name','Account Type'],[`7${String(Date.now()).slice(-3)}`,`R203 probe ${tag}`,'Expense']]));
 const eEmail=mkUser('editor'), vEmail=mkUser('viewer');
-const ed=new S(); await ed.login(eEmail,'Gate!Owner#2026pw'); ed.cid=ON;
-const vw=new S(); await vw.login(vEmail,'Gate!Owner#2026pw'); vw.cid=ON;
+const ed=new S(); await ed.login(eEmail,process.env.GATE_OWNER_PW); ed.cid=ON;
+const vw=new S(); await vw.login(vEmail,process.env.GATE_OWNER_PW); vw.cid=ON;
 
 if(!process.env.ONLY_DUP5)await t('PERM-01','Server refuses import types a role lacks: Viewer cannot validate customers; Editor cannot validate Chart of Accounts or Opening Balances (company.settings); Editor can validate customers',async()=>{
   const v1=await validate(vw,'customers',rowsFromCsv('customers',custCsv('R203 V '+tag)));
@@ -31,7 +31,7 @@ if(!process.env.ONLY_DUP5)await t('PERM-02','A preview cannot be committed by an
   const byEditor=await commit(ed,p.previewId);
   o.cid=BC; const otherCo=await commit(o,p.previewId); o.cid=ON;
   // Downgrade a fresh admin after validation, then commit.
-  const aEmail=mkUser('admin'); const ad=new S(); await ad.login(aEmail,'Gate!Owner#2026pw'); ad.cid=ON;
+  const aEmail=mkUser('admin'); const ad=new S(); await ad.login(aEmail,process.env.GATE_OWNER_PW); ad.cid=ON;
   const pa=need('admin preview',await validate(ad,'chart_of_accounts',rowsFromCsv('chart_of_accounts',csv([['Account Code','Account Name','Account Type'],[`8${String(Date.now()).slice(-3)}`,`R203 admin ${tag}`,'Expense']]))));
   sql(`UPDATE company_members m JOIN users u ON u.id=m.user_id SET m.role='editor' WHERE u.email='${aEmail}'`);
   const afterDowngrade=await commit(ad,pa.previewId);

@@ -16,7 +16,7 @@ const tag = Date.now().toString(36);
 const OWN = process.env.IN_STATE || 'MH', CONST = process.env.IN_CONST || 'private_limited';
 const SC = {MH: ['27', 'Mumbai', '400001'], KA: ['29', 'Bengaluru', '560001'], DL: ['07', 'New Delhi', '110001'], TN: ['33', 'Chennai', '600001'], GJ: ['24', 'Ahmedabad', '380001']}[OWN];
 const SUFFIX = {private_limited: ' Private Limited', public_limited: ' Limited', llp: ' LLP', opc: ' (OPC) Private Limited', partnership: ' & Co', proprietorship: '', huf: ' HUF', trust: ' Trust', society: ' Society', section8: ' Foundation'}[CONST] ?? '';
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw', {edition: 'IN'});
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW, {edition: 'IN'});
 const PAN = pan(ri(0, 9999), {proprietorship: 'P', partnership: 'F', llp: 'F', huf: 'H', trust: 'T', society: 'A', section8: 'C'}[CONST] || 'C');
 const co = need('company', await o.call('companies', {method: 'POST', company: false, json: {name: NAME, legalName: NAME + SUFFIX, constitution: CONST, state: OWN, pin: SC[2], city: SC[1], fiscalYearEnd: '03-31', booksStartDate: '2026-04-01', pan: PAN, gstin: gstin(SC[0] + PAN + '1Z')}}), [201]);
 const CID = co.company.id; o.cid = CID; console.log(NAME, CID);

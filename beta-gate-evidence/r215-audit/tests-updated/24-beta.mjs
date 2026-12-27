@@ -4,7 +4,7 @@
 // and multi-company with different currencies. Expected values are worked out here, never with Tegh's code.
 import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';import fs from 'fs';import crypto from 'crypto';import {execFileSync} from 'child_process';
 import {S,sql,rec,need,save,mails,waitMail} from './lib.mjs';
-const A='BETA';const o=new S();await o.login('owner@gate.test','Gate!Owner#2026pw');const stamp=Date.now().toString(36);
+const A='BETA';const o=new S();await o.login('owner@gate.test',process.env.GATE_OWNER_PW);const stamp=Date.now().toString(36);
 const t=async(id,title,fn)=>{try{const r=await fn();rec(id,A,title,r.ok?'PASS':'FAIL',r.info||'')}catch(e){rec(id,A,title,'FAIL',e.message.replace(/\s+/g,' ').slice(0,300))}};
 const as=id=>({headers:{'X-Company-Id':id},company:false});
 const sha=buf=>crypto.createHash('sha256').update(buf).digest('hex');
@@ -19,7 +19,7 @@ let inviteN=0;const invite=async(cid,role,email)=>{const before=mails().length;c
   const mail=await waitMail(m=>m.t.includes(email),before);const code=mail?.t.match(/invitation code:\s*([A-Z0-9]{5}-[A-Z0-9]{5})/)?.[1];return {r,code}};
 const accept=async(email,code,password)=>{const n=new S();const d=await n.call('platform/invite-details',{method:'POST',company:false,json:{email,code}});
   return {d,a:await n.call('platform/invite-accept',{method:'POST',company:false,json:{email,code,password,confirmPassword:password,acceptTerms:true,termsVersion:d.b?.invitation?.termsVersion,privacyVersion:d.b?.invitation?.privacyVersion}})}};
-const PW='Beta!Tester#2026pw',PW2='Beta!Reset#2026pw';
+const PW=process.env.BETA_TESTER_PW,PW2=process.env.BETA_RESET_PW;
 
 // ---------- Security ----------
 await t('BS-01','Public account creation is closed: registering without an invitation is refused',async()=>{const n=new S();
@@ -29,7 +29,7 @@ let DOC,INV;
 await t('BS-02','A Document Intake file of one company cannot be downloaded through another company or by a user without access; its own company gets the same bytes',async()=>{
   DOC=need('doc',await upload(o,CA.id,'native-ap-ar/document/upload',{documentType:'vendor_bill'},'beta-bill.pdf')).document.id;
   const own=await getBytes(o,CA.id,`native-ap-ar/document/file&documentId=${DOC}`),cross=await getBytes(o,CB.id,`native-ap-ar/document/file&documentId=${DOC}`);
-  const other=new S();await other.login('otherowner@gate.test','Gate!Member#2026pw');const outsider=await getBytes(other,CA.id,`native-ap-ar/document/file&documentId=${DOC}`);
+  const other=new S();await other.login('otherowner@gate.test',process.env.GATE_MEMBER_PW);const outsider=await getBytes(other,CA.id,`native-ap-ar/document/file&documentId=${DOC}`);
   return {ok:own.s===200&&sha(own.buf)===pdfSha&&cross.s>=400&&!cross.buf.includes(pdf.subarray(0,64))&&outsider.s>=400,info:`own ${own.s} same bytes ${sha(own.buf)===pdfSha}; via other company ${cross.s}; user without access ${outsider.s}`}});
 await t('BS-03','An invoice attachment of one company cannot be downloaded through another company',async()=>{
   const c=need('cust',await o.call('customers',{method:'POST',...as(CA.id),json:{name:'Attach Client '+stamp,province:'ON',country:'Canada',paymentTerms:30}})).customer.id;
@@ -70,7 +70,7 @@ await t('BS-07','Accepting an invitation records the terms and privacy versions 
 await t('BS-08','A deletion request ("Delete login"): the person can no longer sign in, and their email address is gone from the account, invitations, sent-email records and the platform log',async()=>{
   const email=`beta-erase-${stamp}@gate.test`;const {code}=await invite(CA.id,'viewer',email);need('accept',(await accept(email,code,PW)).a);
   const uid=sql(`SELECT id FROM users WHERE email='${email}'`);const before=sql(`SELECT (SELECT COUNT(*) FROM account_invitations WHERE email='${email}')+(SELECT COUNT(*) FROM outbound_emails WHERE recipient='${email}')+(SELECT COUNT(*) FROM platform_audit_log WHERE actor_email='${email}' OR metadata_json LIKE '%${email}%')`);
-  const del=await o.call('admin/users',{method:'POST',company:false,json:{action:'delete_login',userId:uid,confirmationText:email,password:'Gate!Owner#2026pw',reason:'Beta tester asked for account deletion',overrideConfirmed:true,dataLossAccepted:true}});
+  const del=await o.call('admin/users',{method:'POST',company:false,json:{action:'delete_login',userId:uid,confirmationText:email,password:process.env.GATE_OWNER_PW,reason:'Beta tester asked for account deletion',overrideConfirmed:true,dataLossAccepted:true}});
   const left=sql(`SELECT (SELECT COUNT(*) FROM users WHERE email='${email}')+(SELECT COUNT(*) FROM account_invitations WHERE email='${email}')+(SELECT COUNT(*) FROM company_invitations WHERE email='${email}')+(SELECT COUNT(*) FROM outbound_emails WHERE recipient='${email}')+(SELECT COUNT(*) FROM platform_audit_log WHERE actor_email='${email}' OR metadata_json LIKE '%${email}%')+(SELECT COUNT(*) FROM platform_incident_log WHERE user_email='${email}')`);
   const row=sql(`SELECT CONCAT(display_name,'|',active,'|',deleted_at IS NOT NULL) FROM users WHERE id='${uid}'`),record=sql(`SELECT COUNT(*) FROM platform_audit_log WHERE action LIKE 'platform.user_login_deleted%' AND target_id='${uid}' AND metadata_json LIKE '%previousEmailSha256%'`);
   let signIn='refused';try{await new S().login(email,PW);signIn='still works'}catch{}
@@ -105,7 +105,7 @@ await t('BA-02','Every posted journal entry on the gate database balances (debit
 // ---------- Browser checks ----------
 const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium',args:['--no-proxy-server','--host-resolver-rules=MAP gate.test 127.0.0.1']});
 const ctx=await b.newContext({viewport:{width:1440,height:900},ignoreHTTPSErrors:true});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,160)));
-await p.goto('https://gate.test/app.html');await p.fill('#sr-login-form input[name=email]','owner@gate.test');await p.fill('#sr-login-form input[name=password]','Gate!Owner#2026pw');await p.click('#sr-login-form button[type=submit]');
+await p.goto('https://gate.test/app.html');await p.fill('#sr-login-form input[name=email]','owner@gate.test');await p.fill('#sr-login-form input[name=password]',process.env.GATE_OWNER_PW);await p.click('#sr-login-form button[type=submit]');
 const ready=()=>p.waitForFunction(()=>window.TeghPortal&&document.querySelector('.sidebar,.topbar'),null,{timeout:40000});await ready();
 const select=async ids=>{await p.evaluate(ids=>{localStorage.setItem('sr-accountax-company',ids[0]);localStorage.setItem('sr-accountax-companies',JSON.stringify(ids))},ids);await p.goto('https://gate.test/app.html');await ready();await p.waitForTimeout(800)};
 await t('BA-03','Double-clicking Save and post on a new customer invoice creates one invoice',async()=>{await select([CB.id]);
@@ -155,7 +155,7 @@ await t('BD-01','Accounting date: a browser whose own date is already Oct 1 (UTC
   // 2026-10-01 00:30 UTC = Sep 30 20:30 in Toronto (Tegh's accounting date) = Oct 1 14:30 in Kiritimati (the browser's own date).
   const c2=await b.newContext({viewport:{width:1440,height:900},ignoreHTTPSErrors:true,timezoneId:'Pacific/Kiritimati'});await c2.clock.install({time:new Date('2026-10-01T00:30:00Z')});await c2.clock.resume();
   const q=await c2.newPage();const e2=[];q.on('pageerror',e=>e2.push(e.message.slice(0,160)));
-  await q.goto('https://gate.test/app.html');await q.fill('#sr-login-form input[name=email]','owner@gate.test');await q.fill('#sr-login-form input[name=password]','Gate!Owner#2026pw');await q.click('#sr-login-form button[type=submit]');
+  await q.goto('https://gate.test/app.html');await q.fill('#sr-login-form input[name=email]','owner@gate.test');await q.fill('#sr-login-form input[name=password]',process.env.GATE_OWNER_PW);await q.click('#sr-login-form button[type=submit]');
   await q.waitForFunction(()=>window.TeghPortal&&document.querySelector('.sidebar,.topbar'),null,{timeout:40000});
   // A company with imported bank lines, so Match and Post requests its workspace for a period.
   // Its own company with two imported bank lines; the newest is dated 2026-10-01: allowed (the server is on Oct 1) but after Toronto's date in this browser.

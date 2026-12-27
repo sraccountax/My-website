@@ -5,8 +5,8 @@ import {open, confirm} from './e2e/base.mjs';
 
 const A = 'R186';
 const t = async (id, title, fn) => { try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', r.info); return r.ok; } catch (e) { rec(id, A, title, 'FAIL', String(e.message || e).slice(0, 400)); return false; } };
-const PW = 'Gate!Member#2026pw';
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const PW = process.env.GATE_MEMBER_PW;
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const tag = Date.now().toString(36); let n = 0; const key = p => `r186-${p}-${tag}-${++n}`.padEnd(24, 'x');
 const CO = need('company', await o.call('companies', {method: 'POST', json: {businessType: 'corporation', country: 'Canada', province: 'ON', taxRegistered: false, moduleMode: 'accounting', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default', currency: 'CAD', accountingBasis: 'accrual', name: 'R186 Unpost ' + tag}})).company.id;
 o.cid = CO;

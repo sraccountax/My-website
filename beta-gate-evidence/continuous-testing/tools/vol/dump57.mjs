@@ -1,6 +1,6 @@
 // V-57: write the complete rows of the ledger report outputs for the volume company, to compare before and after a fix.
 import {S,sql} from '../lib.mjs';import fs from 'fs';
-const o=new S();await o.login('owner@gate.test','Gate!Owner#2026pw');
+const o=new S();await o.login('owner@gate.test',process.env.GATE_OWNER_PW);
 o.cid=sql(`SELECT id FROM companies WHERE name='${process.env.CO||'Volume Northwind Ltd'}' ORDER BY created_at DESC LIMIT 1`);
 const ar=sql(`SELECT id FROM accounts WHERE company_id='${o.cid}' AND code='1200'`),bank=sql(`SELECT id FROM bank_accounts WHERE company_id='${o.cid}' AND account_type='bank' ORDER BY created_at LIMIT 1`);
 const R='start=2026-01-01&end=2026-09-30',out={};

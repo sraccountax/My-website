@@ -7,7 +7,7 @@ import {chromium} from '/opt/node22/lib/node_modules/playwright/index.mjs';
 
 const A = 'R195';
 const t = async (id, title, fn) => { try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', r.info); return r.ok; } catch (e) { rec(id, A, title, 'FAIL', String(e.message || e).slice(0, 400)); return false; } };
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const release = async () => (await o.call('site-admin', {company: false})).b.groups.release;
 const setRelease = async (k, v) => { const cur = await release(); return o.call('site-admin/save', {method: 'POST', company: false, json: {groups: {release: {value: {...cur.value, [k]: v}, revision: cur.revision}}, reason: 'R195 gate: India set-up steps on the new dashboard'}}); };
 const start = (await release()).value;
@@ -36,7 +36,7 @@ try {
   await t('UI-01', 'India: a new user creates an India company with the India form and the dashboard lists the India set-up steps in order, TDS and payroll marked optional and not counted', async () => {
     await p.goto('https://gate.test/app.html?edition=in'); await p.waitForSelector('#sr-login-form');
     await p.selectOption('#sr-login-form [name=edition]', 'IN');
-    await p.fill('#sr-login-form input[name=email]', EMAIL); await p.fill('#sr-login-form input[name=password]', 'Gate!Member#2026pw'); await p.click('#sr-login-form button[type=submit]');
+    await p.fill('#sr-login-form input[name=email]', EMAIL); await p.fill('#sr-login-form input[name=password]', process.env.GATE_MEMBER_PW); await p.click('#sr-login-form button[type=submit]');
     const f = '[data-in7-first] [data-in7-company-form]'; await p.waitForSelector(f, {timeout: 45000});
     await p.fill(`${f} [name=name]`, 'R195 India ' + tag); await p.selectOption(`${f} [name=state]`, 'TN'); await p.fill(`${f} [name=city]`, 'Chennai'); await p.fill(`${f} [name=pin]`, '600001');
     await p.click(`${f} [data-in7-submit]`);
@@ -44,7 +44,7 @@ try {
     inCo = sql(`SELECT c.id FROM companies c JOIN company_members cm ON cm.company_id=c.id WHERE cm.user_id='${UID}' AND c.edition='IN' LIMIT 1`);
     const ui = await p.evaluate(() => ({head: document.querySelector('.r177-hero-main .r177-note')?.textContent || '', steps: [...document.querySelectorAll('.r177-steps > li')].map(li => ({t: li.querySelector('b')?.textContent || '', done: li.classList.contains('is-done'), next: li.classList.contains('is-next')}))}));
     await p.screenshot({path: '/srv/gate/ev/shots/r195-in-setup-1440.png'});
-    const s = new S(); await s.login(EMAIL, 'Gate!Member#2026pw', {edition: 'IN'}); s.cid = inCo;
+    const s = new S(); await s.login(EMAIL, process.env.GATE_MEMBER_PW, {edition: 'IN'}); s.cid = inCo;
     const d = await s.call('dashboard/summary');
     const ids = d.b?.setup?.steps?.map(x => x.id) || [];
     const optional = (d.b?.setup?.steps || []).filter(x => x.optional).map(x => x.id);

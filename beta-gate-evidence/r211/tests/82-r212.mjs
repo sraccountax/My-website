@@ -3,7 +3,7 @@ import {S, sql, rec, save, need} from './lib.mjs';
 
 const A = 'R212';
 const t = async (id, title, fn) => { try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', r.info); return r.ok; } catch (e) { rec(id, A, title, 'FAIL', String(e.message || e).slice(0, 600)); return false; } };
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const tag = Date.now().toString(36);
 let k = 0; const key = p => `r212-${p}-${tag}-${++k}`.padEnd(24, 'x');
 const acct = (co, code) => sql(`SELECT id FROM accounts WHERE company_id='${co}' AND code='${code}'`);

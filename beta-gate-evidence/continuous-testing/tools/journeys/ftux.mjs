@@ -3,9 +3,9 @@
 // the time, a screenshot and what the person saw, for the visual and usability review. Writes /srv/gate/ev/journey-ftux.json.
 import {chromium} from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import {S, sql, rec, save, mails, waitMail} from '../lib.mjs'; import fs from 'fs'; import {contrastReview} from '../inventory/capture.mjs';
-const A = 'FTUX', stamp = Date.now().toString(36), EMAIL = `ftux-${stamp}@gate.test`, PW = 'Ftux!Owner#2026pw', SH = process.env.FTUX_SHOTS || '/srv/gate/ev/shots/ftux'; fs.mkdirSync(SH, {recursive: true});
+const A = 'FTUX', stamp = Date.now().toString(36), EMAIL = `ftux-${stamp}@gate.test`, PW = process.env.FTUX_OWNER_PW, SH = process.env.FTUX_SHOTS || '/srv/gate/ev/shots/ftux'; fs.mkdirSync(SH, {recursive: true});
 const steps = []; let clicks = 0, n = 0;
-const owner = new S(); await owner.login('owner@gate.test', 'Gate!Owner#2026pw');
+const owner = new S(); await owner.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const b = await chromium.launch({executablePath: '/opt/pw-browsers/chromium', args: ['--no-proxy-server', '--host-resolver-rules=MAP gate.test 127.0.0.1']});
 const ctx = await b.newContext({viewport: {width: 1440, height: 900}, ignoreHTTPSErrors: true});
 const shift = Number(process.env.GATE_CLOCK_SHIFT_SECONDS || 0) * 1000; if (shift > 0) { await ctx.clock.install({time: Date.now() - shift}); await ctx.clock.resume(); }

@@ -5,7 +5,7 @@ const q = await (await b.newContext({viewport:{width:1440,height:900},ignoreHTTP
 await q.route(/clarity|cloudflare|googleapis|gstatic|bing|turnstile/, r => r.abort());
 await q.goto('https://gate.test/app.html',{waitUntil:'networkidle'}); sql('DELETE FROM login_attempts');
 await q.evaluate(id=>{localStorage.setItem('sr-accountax-company',id);localStorage.setItem('sr-accountax-companies',JSON.stringify([id]));},C);
-await q.fill('#sr-login-form input[name=email]','owner@gate.test'); await q.fill('#sr-login-form input[name=password]','Gate!Owner#2026pw'); await q.click('#sr-login-form button[type=submit]');
+await q.fill('#sr-login-form input[name=email]','owner@gate.test'); await q.fill('#sr-login-form input[name=password]',process.env.GATE_OWNER_PW); await q.click('#sr-login-form button[type=submit]');
 await q.waitForFunction(()=>window.TeghPortal&&document.querySelector('.sidebar'),null,{timeout:60000}); await q.waitForTimeout(2500);
 await q.evaluate(()=>TeghPortal.invokeMenuAction('Receivables','Receivable Ageing')); await q.waitForTimeout(9000);
 console.log(JSON.stringify(await q.evaluate(()=>[...document.querySelectorAll("table.r23-table thead th")].slice(1,11).map(th=>{const s=th.querySelector(".r23-column-sort"),cs=getComputedStyle(th),hc=th.querySelector(".r23-header-cell");return [th.textContent.trim().slice(2,20),Math.round(th.getBoundingClientRect().width),cs.paddingLeft,cs.paddingRight,hc?getComputedStyle(hc).gap:"-",s?s.clientWidth:0,s?s.scrollWidth:0,s?[getComputedStyle(s).fontWeight,getComputedStyle(s).fontSize,getComputedStyle(s).fontFamily,getComputedStyle(th.closest(".r23-scroll")).fontSize].join("|"):""]}))));

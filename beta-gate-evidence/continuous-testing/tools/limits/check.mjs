@@ -4,7 +4,7 @@
 import {S} from '../lib.mjs'; import {execFileSync} from 'child_process';
 const sql = q => execFileSync('mysql', ['--default-character-set=utf8mb4', 'tegh_gate', '-N', '-B', '-e', q], {encoding: 'utf8'}).trim(); import fs from 'fs';
 const TAG = process.argv[2]; const e = JSON.parse(fs.readFileSync(`/srv/gate/t/limits/expected-${TAG}.json`));
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw'); o.cid = e.id;
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW); o.cid = e.id;
 const res = []; const rec = (id, title, ok, ev) => res.push({id, title, ok: !!ok, ev: String(ev).slice(0, 900)});
 const timed = async route => { const t = Date.now(); const r = await o.call(route); return {...r, ms: Date.now() - t}; };
 const money = c => (c < 0 ? '-' : '') + '$' + (Math.abs(c) / 100).toLocaleString('en-CA', {minimumFractionDigits: 2});

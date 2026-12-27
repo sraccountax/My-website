@@ -1,5 +1,5 @@
 import {S,sql,rec,check,save,ORIGIN} from './lib.mjs';import fs from 'fs';const ids=JSON.parse(fs.readFileSync('ids.json'));const A='REC';
-const o=new S();await o.login('owner@gate.test','Gate!Owner#2026pw');o.cid=ids.BC;
+const o=new S();await o.login('owner@gate.test',process.env.GATE_OWNER_PW);o.cid=ids.BC;
 const tbOf=async cid=>{o.cid=cid;const r=await o.call('portal/trial-balance?start=2026-01-01&end=2026-09-30');return Object.fromEntries((r.b.rows||[]).map(x=>[x.code,x.closingDebitCents-x.closingCreditCents]).filter(([,v])=>v))};
 const counts=cid=>['invoices','bills','customers','vendors','journal_entries','bank_transactions','tax_codes','document_tax_lines','party_payments','accounting_notes'].map(t=>t+'='+sql(`SELECT COUNT(*) FROM ${t} WHERE company_id='${cid}'`)).join(' ');
 const src=await tbOf(ids.BC);const srcCounts=counts(ids.BC);

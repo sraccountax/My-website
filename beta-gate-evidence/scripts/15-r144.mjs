@@ -2,7 +2,7 @@
 // is worked out by hand from that activity (today = 2026-10-01), not by calling Tegh's insight code.
 import {S,sql,rec,check,save,need} from './lib.mjs';import fs from 'fs';
 const ids=JSON.parse(fs.readFileSync('/srv/gate/t/ids.json'));const A='R144';
-const o=new S();await o.login('owner@gate.test','Gate!Owner#2026pw');
+const o=new S();await o.login('owner@gate.test',process.env.GATE_OWNER_PW);
 let r={b:need('co',await o.call('companies',{method:'POST',company:false,json:{name:'R144 Insights Inc',province:'ON',country:'Canada',businessType:'corporation',currency:'CAD',accountingBasis:'accrual',moduleMode:'accounting',fiscalYearEnd:'12-31',booksStartDate:'2026-01-01',taxRegistered:true,taxNumber:'123456789RT0001',coaMode:'default'}}))};
 const CID=r.b.company.id;o.cid=CID;
 const acct=code=>sql(`SELECT id FROM accounts WHERE company_id='${CID}' AND code='${code}'`);
@@ -95,7 +95,7 @@ check('IN-52',A,'Dismissal recorded in the audit trail',sql(`SELECT COUNT(*) FRO
 // Read-only + permissions + isolation
 const before=sql(`SELECT COUNT(*) FROM journal_entries WHERE company_id='${CID}'`);await o.call('insights');await o.call('insights/ask',{method:'POST',json:{question:'sales this year'}});await o.call('insights/bank-suggestions',{method:'POST',json:{ids:[R3]}});
 check('IN-61',A,'Insights, questions and suggestions create no journal entries and change no bank line',[sql(`SELECT COUNT(*) FROM journal_entries WHERE company_id='${CID}'`),sql(`SELECT status FROM bank_transactions WHERE id='${R3}'`)],[before,'pending']);
-const other=new S();await other.login('owner@gate.test','Gate!Owner#2026pw');other.cid=ids.BC;
+const other=new S();await other.login('owner@gate.test',process.env.GATE_OWNER_PW);other.cid=ids.BC;
 r=await other.call('insights/bank-suggestions',{method:'POST',json:{ids:[R3]}});
 rec('IN-62',A,'Company isolation: another company cannot get suggestions for this company\'s bank line',r.s===200&&Object.keys(r.b?.suggestions||{}).length===0?'PASS':'FAIL',r.s+' '+JSON.stringify(r.b).slice(0,80));
 r=await o.call('insights/dismiss',{method:'POST',json:{key:'x'},headers:{'X-CSRF-Token':'bad'}});

@@ -7,7 +7,7 @@ const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.messag
 const shot=n=>p.screenshot({path:`/srv/gate/ev/shots/r144-${tag}-${n}.png`});
 const page=()=>p.locator('.srp-page').last();
 const confirm=async()=>{for(let i=0;i<12;i++){const c=p.locator('dialog[open] button, [role=dialog] button, .srp-modal button').filter({hasText:/^(Continue|Confirm|Yes|OK)\b/});if(await c.count()){await c.last().click();await p.waitForTimeout(1200);return}await p.waitForTimeout(250)}};
-await p.goto('https://gate.test/app.html');await p.fill('#sr-login-form input[name=email]','owner@gate.test');await p.fill('#sr-login-form input[name=password]','Gate!Owner#2026pw');await p.click('#sr-login-form button[type=submit]');
+await p.goto('https://gate.test/app.html');await p.fill('#sr-login-form input[name=email]','owner@gate.test');await p.fill('#sr-login-form input[name=password]',process.env.GATE_OWNER_PW);await p.click('#sr-login-form button[type=submit]');
 await p.waitForFunction(()=>window.TeghPortal&&document.querySelector('.sidebar,.topbar'),null,{timeout:40000});
 await p.evaluate(id=>{localStorage.setItem('sr-accountax-company',id);localStorage.setItem('sr-accountax-companies',JSON.stringify([id]))},CID);await p.goto('https://gate.test/app.html');await p.waitForFunction(()=>window.TeghPortal&&document.querySelector('.sidebar,.topbar'),null,{timeout:40000});await p.waitForTimeout(1500);
 const t=async(id,title,fn)=>{try{const r=await fn();rec(`${id}-${tag}`,A,title,r.ok?'PASS':'FAIL',r.info||'')}catch(e){rec(`${id}-${tag}`,A,title,'FAIL',e.message.split('\n')[0].slice(0,200));await shot('fail-'+id)}};

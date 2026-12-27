@@ -5,7 +5,7 @@
 import {chromium} from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import fs from 'fs';
 const [,, W = '1440', H = '900', theme = 'light', nav = 'side', mode = 'full', role = 'owner', tag = 'x', coKey = 'BC'] = process.argv;
-const users = {owner: ['owner@gate.test', 'Gate!Owner#2026pw'], editor: ['editor@gate.test', 'Gate!Member#2026pw'], viewer: ['viewer@gate.test', 'Gate!Member#2026pw'], admin: ['admin@gate.test', 'Gate!Member#2026pw']};
+const users = {owner: ['owner@gate.test', process.env.GATE_OWNER_PW], editor: ['editor@gate.test', process.env.GATE_MEMBER_PW], viewer: ['viewer@gate.test', process.env.GATE_MEMBER_PW], admin: ['admin@gate.test', process.env.GATE_MEMBER_PW]};
 const IDS = JSON.parse(fs.readFileSync('/srv/gate/t/ids.json'));
 const CID = IDS[coKey];
 const vw = Number(W), vh = Number(H), mobile = vw < 800;

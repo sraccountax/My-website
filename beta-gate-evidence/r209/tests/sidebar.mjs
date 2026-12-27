@@ -7,7 +7,7 @@ for(const theme of ['light','dark'])for(const w of [1440,390]){
  const ctx=await b.newContext({viewport:{width:w,height:w<800?844:900},isMobile:w<800,hasTouch:w<800,ignoreHTTPSErrors:true});const p=await ctx.newPage();
  await p.route(/clarity\.ms|challenges\.cloudflare|googleapis|gstatic|bing\.com/,r=>r.abort());
  await p.goto('https://gate.test/app.html');await p.waitForSelector('#sr-login-form');
- await p.fill('#sr-login-form input[name=email]','owner@gate.test');await p.fill('#sr-login-form input[name=password]','Gate!Owner#2026pw');await p.click('#sr-login-form button[type=submit]');
+ await p.fill('#sr-login-form input[name=email]','owner@gate.test');await p.fill('#sr-login-form input[name=password]',process.env.GATE_OWNER_PW);await p.click('#sr-login-form button[type=submit]');
  await p.waitForFunction(()=>window.TeghPortal&&document.querySelector('.sidebar,.topbar'),null,{timeout:60000});await p.waitForTimeout(1200);
  await p.evaluate(()=>TeghPortal.openTeghPreferences());await p.waitForSelector('[data-tegh-preferences]');await p.locator(`[data-tegh-preferences] input[name=theme][value=${theme}]`).check({force:true});await p.locator('[data-tegh-preferences] button[type=submit]').first().click();await p.waitForTimeout(1000);
  const clean=()=>p.evaluate(()=>document.querySelectorAll('.srp-toast,.toast,[class*=toast]').forEach(t=>t.remove()));

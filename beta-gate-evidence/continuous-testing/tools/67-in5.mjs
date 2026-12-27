@@ -6,7 +6,7 @@ import {chromium} from '/opt/node22/lib/node_modules/playwright/index.mjs';
 
 const A = 'IN5';
 const t = async (id, title, fn) => { try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', r.info); return r.ok; } catch (e) { rec(id, A, title, 'FAIL', String(e.message || e).slice(0, 400)); return false; } };
-const PW = 'Gate!Owner#2026pw', MPW = 'Gate!Member#2026pw';
+const PW = process.env.GATE_OWNER_PW, MPW = process.env.GATE_MEMBER_PW;
 const o = new S(); await o.login('owner@gate.test', PW);
 const release = async () => (await o.call('site-admin', {company: false})).b.groups.release;
 const setMode = async m => { const cur = await release(); return o.call('site-admin/save', {method: 'POST', company: false, json: {groups: {release: {value: {...cur.value, indiaEdition: m}, revision: cur.revision}}, reason: 'IN-5 gate ' + m}}); };

@@ -15,7 +15,7 @@ let s = SEED || 1; const rnd = () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^
 const pick = a => a[Math.floor(rnd() * a.length)];
 const OUT = `/srv/gate/monkey/run-${SEED}-${role}-${mode}-${theme}-${W}`; fs.mkdirSync(OUT, {recursive: true});
 const findings = [], log = [], seen = new Set();
-const PW = {owner: 'Gate!Owner#2026pw', member: 'Gate!Member#2026pw'};
+const PW = {owner: process.env.GATE_OWNER_PW, member: process.env.GATE_MEMBER_PW};
 const note = (kind, detail, extra = {}) => { const sig = kind + '|' + String(detail).replace(/[0-9a-f]{32}|\d+/g, '#').slice(0, 160); if (seen.has(sig)) return; seen.add(sig); findings.push({kind, detail: String(detail).slice(0, 800), sig, step: log.length, last: log.slice(-25), ...extra}); };
 
 // ---------- company ----------

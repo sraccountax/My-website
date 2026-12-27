@@ -12,7 +12,7 @@ const TOKEN = (fs.readFileSync(WWW + '/assets/tegh-gate-v5990.js', 'utf8').match
 const curlHeaders = url => execFileSync('curl', ['--noproxy', '*', '-s', '-o', '/dev/null', '-D', '-', '--cacert', '/srv/gate/pki/ca.crt', 'https://gate.test' + url], {encoding: 'utf8'});
 const cacheControl = url => (curlHeaders(url).match(/^cache-control:\s*(.+)$/im) || [])[1]?.trim() || '';
 
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const tag = Date.now().toString(36);
 const base = {businessType: 'corporation', country: 'Canada', province: 'ON', taxRegistered: true, taxNumber: '123456789RT0001', moduleMode: 'accounting', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default', currency: 'CAD', accountingBasis: 'accrual'};
 const CO = need('company', await o.call('companies', {method: 'POST', json: {...base, name: `R185 Speed ${tag}`}})).company.id;
@@ -39,7 +39,7 @@ async function browser({w = 1440, h = 900, log = null} = {}) {
 }
 async function signIn(p, company) {
   await p.goto('https://gate.test/app.html');
-  await p.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await p.fill('#sr-login-form input[name=password]', 'Gate!Owner#2026pw');
+  await p.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await p.fill('#sr-login-form input[name=password]', process.env.GATE_OWNER_PW);
   await p.click('#sr-login-form button[type=submit]');
   await p.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar,.topbar'), null, {timeout: 60000});
   if (company) {
@@ -95,7 +95,7 @@ await t('PF-04', 'startup/prepare and startup/status still report the same readi
     });
     log.length = 0;
     const t0 = Date.now();
-    await p.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await p.fill('#sr-login-form input[name=password]', 'Gate!Owner#2026pw');
+    await p.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await p.fill('#sr-login-form input[name=password]', process.env.GATE_OWNER_PW);
     await p.click('#sr-login-form button[type=submit]');
     await p.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar,.topbar') && document.documentElement.dataset.srStartup, null, {timeout: 60000});
     await p.waitForTimeout(2500);

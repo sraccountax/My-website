@@ -1,6 +1,6 @@
 // R186 dev check of bank-transactions/unpost for each kind of posting. Expected figures are worked out here.
 import {S, sql, need} from '../lib.mjs';
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const tag = Date.now().toString(36); let n = 0; const key = p => `r186-${p}-${tag}-${++n}`.padEnd(24, 'x');
 const CO = need('company', await o.call('companies', {method: 'POST', json: {businessType: 'corporation', country: 'Canada', province: 'ON', taxRegistered: false, moduleMode: 'accounting', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default', currency: 'CAD', accountingBasis: 'accrual', name: 'R186 dev ' + tag}})).company.id;
 o.cid = CO;

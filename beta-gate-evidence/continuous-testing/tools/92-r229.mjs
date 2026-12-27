@@ -6,7 +6,7 @@ import {S, sql, rec, save, need} from './lib.mjs';
 import {open} from './e2e/base.mjs';
 const A = 'R229', tag = Date.now().toString(36);
 const t = async (id, title, fn) => { try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', r.info); } catch (e) { rec(id, A, title, 'FAIL', String(e.stack || e).slice(0, 500)); } };
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const base = {businessType: 'corporation', taxRegistered: false, accountingBasis: 'accrual', moduleMode: 'accounting', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default'};
 const balanced = cid => Number(sql(`SELECT COALESCE(SUM(jl.debit_cents-jl.credit_cents),0) FROM journal_lines jl JOIN journal_entries je ON je.id=jl.journal_entry_id AND je.status='posted' WHERE je.company_id='${cid}'`)) === 0;
 let UK = '', EMP = '', RUN = '', RUNNO = '';

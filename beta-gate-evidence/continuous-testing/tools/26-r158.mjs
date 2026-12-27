@@ -4,7 +4,7 @@
 import {S, sql, rec, save, need} from './lib.mjs';
 const A = 'R158';
 const t = async (id, title, fn) => { try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', typeof r.info === 'string' ? r.info : JSON.stringify(r.info)); return r.ok; } catch (e) { rec(id, A, title, 'FAIL', String(e.message || e).slice(0, 400)); return false; } };
-const PW = 'Gate!Owner#2026pw', EPW = 'Gate!Member#2026pw';
+const PW = process.env.GATE_OWNER_PW, EPW = process.env.GATE_MEMBER_PW;
 const o = new S(); await o.login('owner@gate.test', PW);
 const ed = new S(); await ed.login('editor@gate.test', EPW);
 const stamp = Date.now().toString(36);

@@ -5,7 +5,7 @@ import {chromium} from '/opt/node22/lib/node_modules/playwright/index.mjs';
 
 const A = 'R210';
 const t = async (id, title, fn) => { try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', r.info); return r.ok; } catch (e) { rec(id, A, title, 'FAIL', String(e.message || e).slice(0, 600)); return false; } };
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const release = async () => (await o.call('site-admin', {company: false})).b.groups.release;
 const setRelease = async (k, v) => { const cur = await release(); return o.call('site-admin/save', {method: 'POST', company: false, json: {groups: {release: {value: {...cur.value, [k]: v}, revision: cur.revision}}, reason: 'R210 gate'}}); };
 const start = (await release()).value;
@@ -102,7 +102,7 @@ try {
   });
   sql(`DELETE FROM login_attempts`);
   await page.route(/clarity\.ms|challenges\.cloudflare|googleapis|gstatic|bing\.com/, r => r.abort());
-  await page.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await page.fill('#sr-login-form input[name=password]', 'Gate!Owner#2026pw');
+  await page.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await page.fill('#sr-login-form input[name=password]', process.env.GATE_OWNER_PW);
   await page.click('#sr-login-form button[type=submit]');
   await page.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar,.topbar'), null, {timeout: 60000}); await page.waitForTimeout(2500);
   const errText = () => page.evaluate(() => { const m = document.body.innerText.match(/[^\n]*(could not load|couldn.t load|unable to load|something went wrong)[^\n]*/gi); return m ? [...new Set(m)].slice(0, 3) : []; });

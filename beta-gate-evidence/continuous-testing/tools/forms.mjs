@@ -11,7 +11,7 @@ let sd = Number(seedArg) >>> 0 || 1; const rnd = () => { sd ^= sd << 13; sd >>>=
 fs.mkdirSync(OUT, {recursive: true}); const run = `${seedArg}-${role}-${mode}-${W}`;
 const findings = [], tried = []; const seen = new Set();
 const note = (kind, where, detail, extra = {}) => { const sig = kind + '|' + where + '|' + String(detail).replace(/\d+/g, '#').slice(0, 100); if (seen.has(sig)) return; seen.add(sig); findings.push({kind, where, detail: String(detail).slice(0, 600), ...extra}); };
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const tag = (Number(seedArg) >>> 0).toString(36);
 const C = need('co', await o.call('companies', {method: 'POST', company: false, json: {name: 'Limits Forms ' + tag + ' ' + role, province: 'ON', businessType: 'corporation', taxRegistered: true, taxNumber: '123456789RT0001', currency: 'CAD', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default'}})).company.id; o.cid = C;
 const P = (r, j) => o.call(r, {method: 'POST', json: j});
@@ -19,8 +19,8 @@ await P('inventory/settings', {enabled: true, method: 'fifo'});
 const pid = (r => r.b.item?.id || r.b.id || r.b.product?.id)(await P('portal/products', {kind: 'product', code: 'F' + tag, name: 'Form widget ' + tag, description: '', unitPriceCents: 1500})); await P('inventory/items', {productServiceId: pid, unit: 'each'});
 await P('customers', {name: 'Form Buyer ' + tag, email: '', phone: '', billingAddress: '1 Main', country: 'Canada', province: 'ON'});
 await P('vendors', {name: 'Form Seller ' + tag, email: '', address: '', defaultTermsDays: 30, currency: 'CAD', defaultExpenseAccountId: null});
-let email = 'owner@gate.test', pw = 'Gate!Owner#2026pw';
-if (role !== 'owner') { email = 'editor@gate.test'; pw = 'Gate!Member#2026pw'; sql(`INSERT INTO company_members (company_id,user_id,role,status) SELECT '${C}',id,'${role}','active' FROM users WHERE email='editor@gate.test' ON DUPLICATE KEY UPDATE role='${role}',status='active'`); }
+let email = 'owner@gate.test', pw = process.env.GATE_OWNER_PW;
+if (role !== 'owner') { email = 'editor@gate.test'; pw = process.env.GATE_MEMBER_PW; sql(`INSERT INTO company_members (company_id,user_id,role,status) SELECT '${C}',id,'${role}','active' FROM users WHERE email='editor@gate.test' ON DUPLICATE KEY UPDATE role='${role}',status='active'`); }
 const b = await chromium.launch({executablePath: '/opt/pw-browsers/chromium', args: ['--no-proxy-server', '--host-resolver-rules=MAP gate.test 127.0.0.1']});
 const ctx = await b.newContext({viewport: {width: +W, height: +H}, ignoreHTTPSErrors: true}); const p = await ctx.newPage();
 let cur = 'sign-in'; const net = [];

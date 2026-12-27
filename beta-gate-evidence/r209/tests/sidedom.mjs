@@ -3,7 +3,7 @@ const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium',args:[
 try{execSync(`mysql tegh_gate -e "DELETE FROM login_attempts"`)}catch{}
 const ctx=await b.newContext({viewport:{width:1440,height:900},ignoreHTTPSErrors:true});const p=await ctx.newPage();
 await p.goto('https://gate.test/app.html');await p.waitForSelector('#sr-login-form');
-await p.fill('#sr-login-form input[name=email]','owner@gate.test');await p.fill('#sr-login-form input[name=password]','Gate!Owner#2026pw');await p.click('#sr-login-form button[type=submit]');
+await p.fill('#sr-login-form input[name=email]','owner@gate.test');await p.fill('#sr-login-form input[name=password]',process.env.GATE_OWNER_PW);await p.click('#sr-login-form button[type=submit]');
 await p.waitForFunction(()=>window.TeghPortal&&document.querySelector('.sidebar,.topbar'),null,{timeout:60000});await p.waitForTimeout(1200);
 const dump=()=>p.evaluate(()=>[...document.querySelectorAll('.sidebar button, .sidebar a')].filter(e=>/active|current|open/.test(e.className)||e.getAttribute('aria-current')||e.getAttribute('aria-expanded')==='true').map(e=>`${e.textContent.trim().slice(0,22)} | class="${e.className}" | aria-current=${e.getAttribute('aria-current')} expanded=${e.getAttribute('aria-expanded')} | bg=${getComputedStyle(e).backgroundColor}`).join('\n'));
 await p.evaluate(()=>TeghPortal.openPayrollManager());await p.waitForTimeout(1500);console.log('--payroll\n'+await dump());

@@ -3,7 +3,7 @@
 import {S, sql, rec, save, need} from './lib.mjs';
 const A = 'R217BK';
 const t = async (id, title, fn) => { try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', r.info); return r.ok; } catch (e) { rec(id, A, title, 'FAIL', String(e.message || e).slice(0, 600)); return false; } };
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const SRC = sql(`SELECT c.id FROM companies c WHERE c.name LIKE 'R216 Orders %' ORDER BY c.created_at DESC LIMIT 1`);
 const tb = co => sql(`SELECT GROUP_CONCAT(CONCAT(a.code,':',x.n) ORDER BY a.code) FROM (SELECT jl.account_id, SUM(jl.debit_cents-jl.credit_cents) n FROM journal_lines jl JOIN journal_entries je ON je.id=jl.journal_entry_id WHERE je.company_id='${co}' AND je.status='posted' GROUP BY jl.account_id HAVING n<>0) x JOIN accounts a ON a.id=x.account_id`);
 const stock = co => sql(`SELECT GROUP_CONCAT(CONCAT(ps.name,':',i.qty_milli,':',i.value_cents) ORDER BY ps.name) FROM inventory_items i JOIN products_services ps ON ps.id=i.product_service_id WHERE i.company_id='${co}'`).replace(/ [a-z0-9]+:/g, ':');

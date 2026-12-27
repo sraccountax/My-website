@@ -3,7 +3,7 @@ import {S, sql} from '../lib.mjs';
 import {open} from '../e2e/base.mjs';
 import fs from 'fs';
 const ids = JSON.parse(fs.readFileSync('/srv/gate/t/ids.json'));
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const setMode = async m => { const cur = (await o.call('site-admin', {company: false})).b.groups.release; return (await o.call('site-admin/save', {method: 'POST', company: false, json: {groups: {release: {value: {...cur.value, worldCurrencies: m}, revision: cur.revision}}, reason: 'R181 ui ' + m}})).s; };
 const log = (k, v) => console.log(k.padEnd(30), typeof v === 'string' ? v : JSON.stringify(v));
 log('switch owner', await setMode('owner'));

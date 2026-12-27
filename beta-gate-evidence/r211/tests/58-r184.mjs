@@ -7,7 +7,7 @@ import fs from 'fs';
 
 const A = 'R184';
 const t = async (id, title, fn) => { try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', r.info); return r.ok; } catch (e) { rec(id, A, title, 'FAIL', String(e.message || e).slice(0, 400)); return false; } };
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const release = async () => (await o.call('site-admin', {company: false})).b.groups.release;
 const setMode = async m => { const cur = await release(); return o.call('site-admin/save', {method: 'POST', company: false, json: {groups: {release: {value: {...cur.value, reportBuilder: m}, revision: cur.revision}}, reason: 'R184 gate ' + m}}); };
 const startMode = (await release()).value.reportBuilder || 'off';
@@ -161,21 +161,21 @@ await t('RB-09', 'Editing: only its creator can change a report, and a stale rev
 
 await t('RB-10', 'Sharing in a company with several users: a viewer sees a shared report (not a private one), can run it but not change or delete it; an admin can delete it; another firm cannot reach it', async () => {
   const ids = JSON.parse((await import('fs')).readFileSync('/srv/gate/t/ids.json')); const BC = ids.BC;
-  const ob = new S(); await ob.login('owner@gate.test', 'Gate!Owner#2026pw'); ob.cid = BC;
+  const ob = new S(); await ob.login('owner@gate.test', process.env.GATE_OWNER_PW); ob.cid = BC;
   const def = {source: 'gl', mode: 'summary', rows: ['accountType'], values: ['debit', 'credit'], period: {start: '2026-01-01', end: '2026-12-31'}};
   const shared = need('shared', await ob.call('report-builder/reports', {method: 'POST', json: {name: 'R184 shared ' + tag, visibility: 'company', definition: def, operationKey: key('sh')}})).report;
   const priv = need('private', await ob.call('report-builder/reports', {method: 'POST', json: {name: 'R184 private ' + tag, visibility: 'private', definition: def, operationKey: key('pr')}})).report;
-  const v = new S(); await v.login('viewer@gate.test', 'Gate!Member#2026pw'); v.cid = BC;
+  const v = new S(); await v.login('viewer@gate.test', process.env.GATE_MEMBER_PW); v.cid = BC;
   const vl = need('viewer list', await v.call('report-builder/reports')).reports.map(x => x.name);
   const vr = await v.call('report-builder/run', {method: 'POST', json: {reportId: shared.id}});
   const vp = await v.call('report-builder/run', {method: 'POST', json: {reportId: priv.id}});
   const ve = await v.call('report-builder/reports/' + shared.id, {method: 'PUT', json: {name: 'Hijack', visibility: 'company', definition: def, revision: shared.revision}});
   const vd = await v.call('report-builder/reports/' + shared.id, {method: 'DELETE'});
-  const x = new S(); await x.login('otherowner@gate.test', 'Gate!Member#2026pw'); x.cid = ids.X || sql(`SELECT c.id FROM companies c JOIN company_members m ON m.company_id=c.id JOIN users u ON u.id=m.user_id WHERE u.email='otherowner@gate.test' LIMIT 1`);
+  const x = new S(); await x.login('otherowner@gate.test', process.env.GATE_MEMBER_PW); x.cid = ids.X || sql(`SELECT c.id FROM companies c JOIN company_members m ON m.company_id=c.id JOIN users u ON u.id=m.user_id WHERE u.email='otherowner@gate.test' LIMIT 1`);
   const xr = await x.call('report-builder/reports/' + shared.id);
-  const xBC = new S(); await xBC.login('otherowner@gate.test', 'Gate!Member#2026pw'); xBC.cid = BC;
+  const xBC = new S(); await xBC.login('otherowner@gate.test', process.env.GATE_MEMBER_PW); xBC.cid = BC;
   const xb = await xBC.call('report-builder/reports/' + shared.id);
-  const ad = new S(); await ad.login('admin@gate.test', 'Gate!Member#2026pw'); ad.cid = BC;
+  const ad = new S(); await ad.login('admin@gate.test', process.env.GATE_MEMBER_PW); ad.cid = BC;
   const adDel = await ad.call('report-builder/reports/' + shared.id, {method: 'DELETE'});
   const gone = await ob.call('report-builder/reports/' + shared.id);
   need('cleanup', await ob.call('report-builder/reports/' + priv.id, {method: 'DELETE'}));

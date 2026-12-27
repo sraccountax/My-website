@@ -5,7 +5,7 @@ import {chromium} from '/opt/node22/lib/node_modules/playwright/index.mjs';impor
 const A='R163';const DIR='/srv/gate/t/r163';fs.mkdirSync(DIR,{recursive:true});
 execFileSync('mysql',['tegh_gate','-e','DELETE FROM login_attempts']);
 const t=async(id,title,fn)=>{try{const r=await fn();rec(id,A,title,r.ok?'PASS':'FAIL',r.info)}catch(e){rec(id,A,title,'FAIL','error: '+String(e.message).replace(/\x1b\[[0-9;]*m/g,'').slice(0,400))}};
-const o=new S();await o.login('owner@gate.test','Gate!Owner#2026pw');
+const o=new S();await o.login('owner@gate.test',process.env.GATE_OWNER_PW);
 const tag=Date.now().toString(36);
 const mkCo=async(name,fye)=>{const co=need('company',await o.call('companies',{method:'POST',json:{name,province:'ON',businessType:'corporation',taxRegistered:true,taxNumber:'123456789RT0001',currency:'CAD',accountingBasis:'accrual',moduleMode:'both',fiscalYearEnd:fye,booksStartDate:'2026-01-01',chartTemplate:'default'},company:false}));const id=co.company?.id||co.id;return {id,bank:sql(`SELECT id FROM bank_accounts WHERE company_id='${id}' AND account_type='bank' ORDER BY created_at LIMIT 1`)}};
 const as=cid=>{o.cid=cid;return o};
@@ -175,7 +175,7 @@ const ctx=await b.newContext({viewport:{width:1440,height:900},ignoreHTTPSErrors
 await ctx.route(/^https:\/\/outlook\.office\.com\//,r=>r.fulfill({status:200,contentType:'text/html',body:'<title>Outlook (test stub)</title>'}));
 const okDialog=async()=>{await p.waitForSelector('.tegh-action-dialog button[type=submit]',{timeout:15000});const msg=(await p.locator('.tegh-action-dialog').innerText()).replace(/\s+/g,' ');await p.click('.tegh-action-dialog button[type=submit]');await p.waitForTimeout(300);return msg};
 execFileSync('mysql',['tegh_gate','-e','DELETE FROM login_attempts']);
-await p.goto('https://gate.test/app.html');await p.fill('#sr-login-form input[name=email]','owner@gate.test');await p.fill('#sr-login-form input[name=password]','Gate!Owner#2026pw');await p.click('#sr-login-form button[type=submit]');
+await p.goto('https://gate.test/app.html');await p.fill('#sr-login-form input[name=email]','owner@gate.test');await p.fill('#sr-login-form input[name=password]',process.env.GATE_OWNER_PW);await p.click('#sr-login-form button[type=submit]');
 const ready=()=>p.waitForFunction(()=>window.TeghPortal&&document.querySelector('.sidebar,.topbar'),null,{timeout:60000});await ready();
 await p.evaluate(id=>{localStorage.setItem('sr-accountax-company',id);localStorage.setItem('sr-accountax-companies',JSON.stringify([id]))},UC.id);await p.goto('https://gate.test/app.html');await ready();
 await p.evaluate(()=>TeghPortal.switchBookkeepingMode('owner'));

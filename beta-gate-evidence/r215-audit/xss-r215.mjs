@@ -3,7 +3,7 @@
 import {S, sql} from './lib.mjs';
 import {chromium} from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import fs from 'fs';
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const tag = Date.now().toString(36);
 const X = n => `X${n}<img src=x data-xss="${n}" onerror="window.__xss=(window.__xss||[]).concat('${n}')">`;
 const co = (await o.call('companies', {method: 'POST', company: false, json: {businessType: 'corporation', country: 'Canada', province: 'ON', taxRegistered: true, taxNumber: '123456789RT0001', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default', currency: 'CAD', name: 'R215 XSS ' + tag, accountingBasis: 'accrual'}})).b.company.id;
@@ -27,7 +27,7 @@ await p.route(/clarity|cloudflare|googleapis|gstatic|bing/, r => r.abort());
 await p.goto('https://gate.test/app.html', {waitUntil: 'networkidle'});
 await p.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, co);
 sql('DELETE FROM login_attempts');
-await p.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await p.fill('#sr-login-form input[name=password]', 'Gate!Owner#2026pw');
+await p.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await p.fill('#sr-login-form input[name=password]', process.env.GATE_OWNER_PW);
 await p.click('#sr-login-form button[type=submit]');
 await p.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar,.topbar'), null, {timeout: 60000}); await p.waitForTimeout(2500);
 const pages = ['openDashboard()', 'openCustomers()', 'openVendors&&TeghPortal.openVendors()', 'openInvoices()', 'openBills&&TeghPortal.openBills()', 'openDayBook()', 'openManualJournals&&TeghPortal.openManualJournals()', 'openTradeDocuments()', 'openInventory&&TeghPortal.openInventory()',

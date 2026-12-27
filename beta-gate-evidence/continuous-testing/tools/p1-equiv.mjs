@@ -10,7 +10,7 @@ if(process.env.OLD==='1')await ctx.route(/tegh-portal-v5990\.js/,r=>r.fulfill({c
 const p=await ctx.newPage();await p.route(/clarity|cloudflare|googleapis|gstatic|bing|turnstile/,r=>r.abort());const errs=[];p.on('pageerror',e=>errs.push(String(e.message).slice(0,160)));
 await p.goto('https://gate.test/app.html',{waitUntil:'networkidle'});sql('DELETE FROM login_attempts');
 await p.evaluate(id=>{localStorage.setItem('sr-accountax-company',id);localStorage.setItem('sr-accountax-companies',JSON.stringify([id]));},cid);
-await p.fill('#sr-login-form input[name=email]','owner@gate.test');await p.fill('#sr-login-form input[name=password]','Gate!Owner#2026pw');await p.click('#sr-login-form button[type=submit]');
+await p.fill('#sr-login-form input[name=email]','owner@gate.test');await p.fill('#sr-login-form input[name=password]',process.env.GATE_OWNER_PW);await p.click('#sr-login-form button[type=submit]');
 await p.waitForFunction(()=>window.TeghPortal&&document.querySelector('.sidebar,.topbar'),null,{timeout:60000});await p.waitForTimeout(2500);
 const out={menus:{},routes:{}};
 out.menus=await p.evaluate(()=>{const r={};for(const m of ['Dashboard','Receivables','Payables','Payroll','Banking','General ledger','Inventory','Advanced accounting','Reports','My account']){try{r[m]=JSON.parse(JSON.stringify(TeghPortal.getModuleNavigationSections(m)))}catch(e){r[m]='error: '+e.message}}return r});

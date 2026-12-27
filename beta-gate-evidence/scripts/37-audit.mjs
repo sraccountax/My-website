@@ -3,7 +3,7 @@
 import {S,sql,rec,save,need} from './lib.mjs';
 import {execFileSync} from 'child_process';
 const A='AUDIT';
-const OWNER='owner@gate.test',OPW='Gate!Owner#2026pw',MPW='R164!Audit#2026pw';
+const OWNER='owner@gate.test',OPW=process.env.GATE_OWNER_PW,MPW=process.env.TEST_PW_R164_AUDIT;
 const t=async(id,title,fn)=>{try{const r=await fn();rec(id,A,title,r.ok?'PASS':'FAIL',r.info)}catch(e){rec(id,A,title,'FAIL','error: '+String(e.message).slice(0,300))}};
 const q=v=>"'"+String(v).replace(/'/g,"''")+"'";
 const tag=Date.now().toString(36);
@@ -65,7 +65,7 @@ await t('AU-06','MFA changes are recorded at account level (enrolment, verificat
   return {ok:Number(rows)>0&&leak==='0',info:`MFA audit rows ${rows}; rows containing a secret or code ${leak}`}});
 
 await t('AU-07','No audit record (company or platform) contains a password, session token or reset token',async()=>{
-  const pw=[OPW,MPW,'Gate!Member#2026pw'];
+  const pw=[OPW,MPW,process.env.GATE_MEMBER_PW];
   const bad=[];
   for(const tbl of ['audit_log','platform_audit_log']){
     for(const p of pw){if(sql(`SELECT COUNT(*) FROM ${tbl} WHERE metadata_json LIKE ${q('%'+p+'%')}`)!=='0')bad.push(tbl+':password')}

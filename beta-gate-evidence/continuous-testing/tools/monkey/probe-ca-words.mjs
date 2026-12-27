@@ -2,7 +2,7 @@
 // node probe-ca-words.mjs [country] [currency]   Creates "R225 Words <country>" and opens every Payroll, Settings and Help menu item.
 import {S, sql} from '../lib.mjs'; import {open} from '../e2e/base.mjs';
 const [,, COUNTRY = 'United Kingdom', CUR = 'GBP'] = process.argv;
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const C = (await o.call('companies', {method: 'POST', company: false, json: {name: 'R225 Words ' + COUNTRY + ' ' + Date.now().toString(36), country: COUNTRY, province: '', businessType: 'corporation', currency: CUR, accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01'}})).b?.company?.id;
 if (!C) { console.log('company not created'); process.exit(1); }
 try { sql(`INSERT INTO company_onboarding (company_id,required,steps_json,completed_at,tour_done_at) VALUES ('${C}',0,'{}',UTC_TIMESTAMP(),UTC_TIMESTAMP()) ON DUPLICATE KEY UPDATE completed_at=UTC_TIMESTAMP(),tour_done_at=UTC_TIMESTAMP()`); } catch {}

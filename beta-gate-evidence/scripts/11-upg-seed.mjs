@@ -1,7 +1,7 @@
 import {S,sql,rec,need} from './lib.mjs';import fs from 'fs';
 const key=fs.readFileSync(process.env.GATE_SETUP_KEY_FILE,'utf8').trim();
-const s=new S();let r=await s.call('auth/setup',{method:'POST',json:{setupKey:key,email:'owner@gate.test',displayName:'Upgrade Owner',password:'Gate!Owner#2026pw'},company:false});console.log('setup',r.s);
-await s.login('owner@gate.test','Gate!Owner#2026pw');r=await s.call('startup/migrate',{method:'POST',json:{backupConfirmed:true},company:false});console.log('migrate',r.s,r.b?.schemaVersion);
+const s=new S();let r=await s.call('auth/setup',{method:'POST',json:{setupKey:key,email:'owner@gate.test',displayName:'Upgrade Owner',password:process.env.GATE_OWNER_PW},company:false});console.log('setup',r.s);
+await s.login('owner@gate.test',process.env.GATE_OWNER_PW);r=await s.call('startup/migrate',{method:'POST',json:{backupConfirmed:true},company:false});console.log('migrate',r.s,r.b?.schemaVersion);
 r=need('co',await s.call('companies',{method:'POST',json:{name:'Upgrade BC Ltd',province:'BC',businessType:'corporation',taxRegistered:true,taxNumber:'123456789RT0001',currency:'CAD',accountingBasis:'accrual',moduleMode:'both',fiscalYearEnd:'12-31',booksStartDate:'2026-01-01',pstRegistered:true,pstRate:'7'},company:false}));s.cid=r.company?.id||r.id;
 const c=need('c',await s.call('customers',{method:'POST',json:{name:'Old Customer',email:'',phone:'',billingAddress:'1 St',province:'BC'}}));const cid=c.customer?.id||c.id;
 const t=(await s.call('invoice-templates')).b;const tid=(t.templates||t.invoiceTemplates||[])[0]?.id;

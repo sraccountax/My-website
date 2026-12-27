@@ -11,8 +11,8 @@ const tagRun = `${role}-${mode}-${layout}-${theme}-${W}`; fs.mkdirSync(OUT, {rec
 const COUNTRY = sql(`SELECT country FROM companies WHERE id='${C}'`) || ''; // R222 premium review: wording must fit the company's country
 const findings = [], visited = []; const seen = new Set();
 const note = (kind, where, detail, extra = {}) => { const sig = kind + '|' + where + '|' + String(detail).replace(/\d+/g, '#').slice(0, 120); if (seen.has(sig)) return null; seen.add(sig); const f = {kind, where, detail: String(detail).slice(0, 600), ...extra}; findings.push(f); return f; };
-let email = 'owner@gate.test', pw = 'Gate!Owner#2026pw';
-if (role !== 'owner') { email = 'editor@gate.test'; pw = 'Gate!Member#2026pw'; sql(`INSERT INTO company_members (company_id,user_id,role,status) SELECT '${C}',id,'${role}','active' FROM users WHERE email='editor@gate.test' ON DUPLICATE KEY UPDATE role='${role}',status='active'`); }
+let email = 'owner@gate.test', pw = process.env.GATE_OWNER_PW;
+if (role !== 'owner') { email = 'editor@gate.test'; pw = process.env.GATE_MEMBER_PW; sql(`INSERT INTO company_members (company_id,user_id,role,status) SELECT '${C}',id,'${role}','active' FROM users WHERE email='editor@gate.test' ON DUPLICATE KEY UPDATE role='${role}',status='active'`); }
 const api = new S(); await api.login(email, pw); api.cid = C;
 await api.call('agent/interface-preferences', {method: 'PUT', json: {navigationLayout: layout}});
 const b = await chromium.launch({executablePath: '/opt/pw-browsers/chromium', args: ['--no-proxy-server', '--host-resolver-rules=MAP gate.test 127.0.0.1']});

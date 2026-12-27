@@ -4,7 +4,7 @@
 import {S, sql, need} from './lib.mjs';
 import fs from 'fs';
 const ST = '/srv/gate/t/.group-state.json';
-const PW = 'Gate!Owner#2026pw';
+const PW = process.env.GATE_OWNER_PW;
 const o = new S(); await o.login('owner@gate.test', PW);
 const release = async () => (await o.call('site-admin', {company: false})).b.groups.release;
 const cur = await release();

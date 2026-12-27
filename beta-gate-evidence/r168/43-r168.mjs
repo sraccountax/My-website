@@ -19,7 +19,7 @@ const useCompany=async(pg,id)=>{await pg.evaluate(id=>{localStorage.setItem('sr-
 const t=async(id,title,fn)=>{try{const r=await fn();rec(id,A,title,r.ok?'PASS':'FAIL',r.info)}catch(e){rec(id,A,title,'FAIL',e.message.slice(0,300))}};
 
 const p1=await ctx.newPage();
-await p1.goto('https://gate.test/app.html');await p1.fill('#sr-login-form input[name=email]','owner@gate.test');await p1.fill('#sr-login-form input[name=password]','Gate!Owner#2026pw');await p1.click('#sr-login-form button[type=submit]');
+await p1.goto('https://gate.test/app.html');await p1.fill('#sr-login-form input[name=email]','owner@gate.test');await p1.fill('#sr-login-form input[name=password]',process.env.GATE_OWNER_PW);await p1.click('#sr-login-form button[type=submit]');
 try{await p1.waitForFunction(()=>window.TeghPortal&&document.querySelector('.sidebar,.topbar'),null,{timeout:60000})}catch(e){await p1.screenshot({path:'/srv/gate/ev/shots/r168-login-fail.png'});console.log('LOGIN-FAIL',await p1.evaluate(()=>document.body.innerText.slice(0,400)));throw e}
 await useCompany(p1,C1);
 

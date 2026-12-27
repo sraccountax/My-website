@@ -7,11 +7,11 @@ import {chromium} from '/opt/node22/lib/node_modules/playwright/index.mjs';
 
 const A = 'R198';
 const t = async (id, title, fn) => { try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', r.info); return r.ok; } catch (e) { rec(id, A, title, 'FAIL', String(e.message || e).slice(0, 600)); return false; } };
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const release = async () => (await o.call('site-admin', {company: false})).b.groups.release;
 const setRelease = async (k, v) => { const cur = await release(); return o.call('site-admin/save', {method: 'POST', company: false, json: {groups: {release: {value: {...cur.value, [k]: v}, revision: cur.revision}}, reason: 'R198 gate: India tax set-up'}}); };
 const start = (await release()).value;
-const tag = Date.now().toString(36), EMAIL = `r198-${tag}@gate.test`, UID = `user_r198${tag}`.padEnd(37, '0'), PW = 'Gate!Member#2026pw';
+const tag = Date.now().toString(36), EMAIL = `r198-${tag}@gate.test`, UID = `user_r198${tag}`.padEnd(37, '0'), PW = process.env.GATE_MEMBER_PW;
 sql(`CREATE TEMPORARY TABLE r198u AS SELECT * FROM users WHERE email='otherowner@gate.test'; UPDATE r198u SET id='${UID}', email='${EMAIL}'; INSERT INTO users SELECT * FROM r198u`);
 const R = rupees => Math.round(rupees * 100);
 const CH = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -34,7 +34,7 @@ try {
     const sug = Object.fromEntries(s.tds.suggestions.map(x => [x.code, [x.rate, x.single, x.yearly]]));
     const unconfirmed = await P('sections', {kind: 'tds', effectiveFrom: '2026-04-01', rows: [{code: '194C', ratePercent: '2'}]});
     const n = Number(sql(`SELECT COUNT(*) FROM statutory_rates WHERE company_id='${CO}' AND person_type IN ('tds_section','tcs_section')`));
-    const ca = new S(); await ca.login('owner@gate.test', 'Gate!Owner#2026pw');
+    const ca = new S(); await ca.login('owner@gate.test', process.env.GATE_OWNER_PW);
     ca.cid = sql(`SELECT c.id FROM companies c JOIN company_members cm ON cm.company_id=c.id JOIN users u ON u.id=cm.user_id WHERE u.email='owner@gate.test' AND (c.edition IS NULL OR c.edition<>'IN') AND c.active=1 AND cm.role='owner' LIMIT 1`);
     const caR = await ca.call('india/setup/tax');
     const ok = s.tds.sections.length === 0 && s.tds.noPanPercent === '20' && JSON.stringify(sug['194C-IND']) === '["1",30000,100000]' && JSON.stringify(sug['194C']) === '["2",30000,100000]'

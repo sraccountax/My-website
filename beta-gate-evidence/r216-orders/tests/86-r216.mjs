@@ -3,7 +3,7 @@
 import {S, sql, rec, save, need} from './lib.mjs';
 const A = 'R216';
 const t = async (id, title, fn) => { try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', r.info); return r.ok; } catch (e) { rec(id, A, title, 'FAIL', String(e.message || e).slice(0, 600)); return false; } };
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const tag = Date.now().toString(36);
 const gl = (co, code) => Number(sql(`SELECT COALESCE(SUM(jl.debit_cents-jl.credit_cents),0) FROM journal_lines jl JOIN journal_entries je ON je.id=jl.journal_entry_id JOIN accounts a ON a.id=jl.account_id WHERE je.company_id='${co}' AND je.status='posted' AND a.code='${code}'`));
 const acct = (co, code) => sql(`SELECT id FROM accounts WHERE company_id='${co}' AND code='${code}'`);
@@ -95,12 +95,12 @@ try {
   });
 
   // ---- Controls ----
-  const ed = new S(); await ed.login('editor@gate.test', 'Gate!Member#2026pw'); ed.cid = C;
+  const ed = new S(); await ed.login('editor@gate.test', process.env.GATE_MEMBER_PW); ed.cid = C;
   sql(`INSERT INTO company_members (company_id,user_id,role,status) SELECT '${C}',id,'viewer','active' FROM users WHERE email='editor@gate.test' ON DUPLICATE KEY UPDATE role='viewer',status='active'`);
   const vNew = await ed.call('orders', {method: 'POST', json: {kind: 'sales', partyId: cu, orderDate: '2026-09-20', lines: [{description: 'x', quantity: 1, unitPriceCents: 100}]}});
   const vRec = await ed.call(`orders/${po.id}/receive`, {method: 'POST', json: {date: '2026-09-20', lines: [{orderLineId: po.lines[0].id, quantity: 1}]}});
   const vGet = await ed.call(`orders/${po.id}`);
-  const other = new S(); await other.login('otherowner@gate.test', 'Gate!Member#2026pw');
+  const other = new S(); await other.login('otherowner@gate.test', process.env.GATE_MEMBER_PW);
   const ocos = (await other.call('companies', {company: false})).b; other.cid = ((ocos.companies || ocos)[0] || {}).id;
   const xGet = await other.call(`orders/${po.id}`), xRec = await other.call(`orders/${po.id}/receive`, {method: 'POST', json: {date: '2026-09-20', lines: [{orderLineId: po.lines[0].id, quantity: 1}]}});
   await t('R216-15', 'Roles and company isolation: a viewer can read an order but not create one or receive goods (403); another company\'s owner gets 404 for this order', async () => ({ok: vNew.s === 403 && vRec.s === 403 && vGet.s === 200 && xGet.s === 404 && xRec.s === 404, info: JSON.stringify({viewerCreate: vNew.s, viewerReceive: vRec.s, viewerRead: vGet.s, otherRead: xGet.s, otherReceive: xRec.s})}));

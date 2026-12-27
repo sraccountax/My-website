@@ -4,7 +4,7 @@
 // Expected values are worked out here (rates, codes, dates from the pinned clock), never with Tegh's code.
 import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';import fs from 'fs';
 import {S,sql,rec,need,save,mails} from './lib.mjs';
-const A='R157';const o=new S();await o.login('owner@gate.test','Gate!Owner#2026pw');const stamp=Date.now().toString(36);
+const A='R157';const o=new S();await o.login('owner@gate.test',process.env.GATE_OWNER_PW);const stamp=Date.now().toString(36);
 const t=async(id,title,fn)=>{try{const r=await fn();rec(id,A,title,r.ok?'PASS':'FAIL',r.info||'')}catch(e){rec(id,A,title,'FAIL',e.message.replace(/\s+/g,' ').slice(0,300))}};
 const as=id=>({headers:{'X-Company-Id':id},company:false});
 const base={province:'ON',country:'Canada',businessType:'corporation',currency:'CAD',accountingBasis:'accrual',moduleMode:'accounting',fiscalYearEnd:'12-31',booksStartDate:'2026-01-01',taxRegistered:false};
@@ -15,7 +15,7 @@ const dateIn=(zone,d=serverNow())=>{const v=Object.fromEntries(new Intl.DateTime
 let inviteN=0;const invite=async(email,scope,assignments=[])=>{const before=mails().length;need('invite',await o.call('platform/invitations',{method:'POST',company:false,json:{action:'create_account',email,scope,assignments,operationKey:'gate-r157-'+stamp+'-'+(++inviteN)}}));
   const code=mails().slice(before).find(m=>m.t.includes(email))?.t.match(/invitation code:\s*([A-Z0-9]{5}-[A-Z0-9]{5})/)?.[1];const n=new S();const d=await n.call('platform/invite-details',{method:'POST',company:false,json:{email,code}});
   const a=await n.call('platform/invite-accept',{method:'POST',company:false,json:{email,code,password:PW,confirmPassword:PW,acceptTerms:true,termsVersion:d.b?.invitation?.termsVersion,privacyVersion:d.b?.invitation?.privacyVersion}});if(a.s!==200)throw new Error('accept '+a.s+' '+JSON.stringify(a.b).slice(0,120));return n};
-const PW='R157!Onboard#2026pw';
+const PW=process.env.TEST_PW_R157_ONBOARD;
 
 // ---------- Onboarding through the API ----------
 let OC;
@@ -132,7 +132,7 @@ await t('ON-13','Signing in after onboarding opens Home (not onboarding), nothin
 allErrs.push(...p.errs);await p.context().close();
 
 // Owner, existing books (not locked): accounting date in the browser, Quick Action keys, Beta labels, vendor invoice intake.
-p=await newPage();await signIn(p,'owner@gate.test','Gate!Owner#2026pw');await p.waitForFunction(()=>window.TeghPortal&&document.querySelector('.sidebar,.topbar'),null,{timeout:40000});await p.waitForTimeout(2500);
+p=await newPage();await signIn(p,'owner@gate.test',process.env.GATE_OWNER_PW);await p.waitForFunction(()=>window.TeghPortal&&document.querySelector('.sidebar,.topbar'),null,{timeout:40000});await p.waitForTimeout(2500);
 const select=async id=>{await p.evaluate(id=>{localStorage.setItem('sr-accountax-company',id);localStorage.setItem('sr-accountax-companies',JSON.stringify([id]))},id);await p.goto('https://gate.test/app.html');await p.waitForFunction(()=>window.TeghPortal&&document.querySelector('.sidebar,.topbar'),null,{timeout:40000});await p.waitForTimeout(2500)};
 await t('TZ-03','In the browser a company’s “today” (new invoice date) is its own date: the UTC+14 company shows its date, the Toronto company Toronto’s',async()=>{
   const want={k:dateIn('Pacific/Kiritimati'),t:dateIn('America/Toronto')};const read=async()=>{await p.evaluate(()=>TeghPortal.openDocumentEditor('customer',{kind:'invoice'}));await p.waitForSelector('[data-r151-form] [name=date]',{timeout:20000});await p.waitForTimeout(600);return p.inputValue('[data-r151-form] [name=date]')};

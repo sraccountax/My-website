@@ -8,7 +8,7 @@ import fs from 'fs';
 
 const A = 'R182';
 const t = async (id, title, fn) => { try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', r.info); return r.ok; } catch (e) { rec(id, A, title, 'FAIL', String(e.message || e).slice(0, 400)); return false; } };
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const release = async () => (await o.call('site-admin', {company: false})).b.groups.release;
 const setMode = async m => { const cur = await release(); return o.call('site-admin/save', {method: 'POST', company: false, json: {groups: {release: {value: {...cur.value, editIssuedInvoices: m}, revision: cur.revision}}, reason: 'R182 gate ' + m}}); };
 const startMode = (await release()).value.editIssuedInvoices || 'off';
@@ -174,7 +174,7 @@ await t('IE-10', 'History lists each correction with who, when, reason, before a
 });
 
 await t('IE-11', 'Permissions: a viewer and an editor (no reverse permission) are refused; another company cannot reach the invoice', async () => {
-  const pw = 'Gate!Member#2026pw'; const res = {}; need('everyone', await setMode('everyone'));
+  const pw = process.env.GATE_MEMBER_PW; const res = {}; need('everyone', await setMode('everyone'));
   for (const role of ['viewer', 'editor']) {
     const uid = sql(`SELECT id FROM users WHERE email='${role}@gate.test'`);
     sql(`INSERT INTO company_members(company_id,user_id,role,status) VALUES('${CO}','${uid}','${role}','active') ON DUPLICATE KEY UPDATE role='${role}',status='active'`);

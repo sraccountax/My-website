@@ -1,5 +1,5 @@
 import {S,sql,rec,check,save} from './lib.mjs';import fs from 'fs';const u=JSON.parse(fs.readFileSync('upg.json'));const A='UPG';
-const s=new S();await s.login('owner@gate.test','Gate!Owner#2026pw');s.cid=u.cid;
+const s=new S();await s.login('owner@gate.test',process.env.GATE_OWNER_PW);s.cid=u.cid;
 let r=await s.call('startup/status',{company:false});rec('UP-01',A,'After uploading the new release over R118: startup status not degraded, schema 46',r.b?.schemaVersion===46&&!r.b?.degraded?'PASS':'FAIL',`schema ${r.b?.schemaVersion} degraded ${r.b?.degraded} warning ${r.b?.warningCode}`);
 r=await s.call('workspace/summary');rec('UP-02',A,'Existing company opens (dashboard summary)',r.s===200?'PASS':'FAIL',String(r.s));
 await s.call('invoice-templates');

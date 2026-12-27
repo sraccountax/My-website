@@ -1,5 +1,5 @@
 import {S,sql,rec,check,save} from './lib.mjs';import fs from 'fs';const ids=JSON.parse(fs.readFileSync('ids.json'));const A='PAY';
-const o=new S();await o.login('owner@gate.test','Gate!Owner#2026pw');o.cid=ids.ON;
+const o=new S();await o.login('owner@gate.test',process.env.GATE_OWNER_PW);o.cid=ids.ON;
 const base={employeeNumber:'EMP-0001',firstName:'Test',lastName:'Employee',provinceOfEmployment:'ON',provinceOfResidence:'ON',hireDate:'2026-01-05',payFrequency:'biweekly',payType:'salary',annualSalaryCents:5200000,standardHours:80,vacationRateBps:400};
 let su=await o.call('payroll/setup',{method:'POST',json:{payrollAccountNumber:'123456789RP0001',remitterType:'regular',defaultFrequency:'biweekly'}});rec('PY-00',A,'Enable Payroll Support for the ON test company',su.s<300?'PASS':'FAIL',su.s+' '+JSON.stringify(su.b).slice(0,120));
 let r=await o.call('payroll/employees',{method:'POST',json:{...base,sin:'046 454 286',socialInsuranceNumber:'046454286',sinLastFour:'4286'}});

@@ -1,5 +1,5 @@
 import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';import fs from 'fs';
-const [,, W='1440', H='900', Z='1', theme='light', nav='side', mode='full', tag='x', user='owner@gate.test', pass='Gate!Owner#2026pw', setPrefs='0'] = process.argv;
+const [,, W='1440', H='900', Z='1', theme='light', nav='side', mode='full', tag='x', user='owner@gate.test', pass=process.env.GATE_OWNER_PW, setPrefs='0'] = process.argv;
 const z=Number(Z),vw=Math.round(Number(W)/z),vh=Math.round(Number(H)/z),mobile=vw<800;
 const browser=await chromium.launch({executablePath:'/opt/pw-browsers/chromium',args:['--no-proxy-server','--host-resolver-rules=MAP gate.test 127.0.0.1']});
 const ctx=await browser.newContext({viewport:{width:vw,height:vh},deviceScaleFactor:z,isMobile:mobile,hasTouch:mobile,ignoreHTTPSErrors:true});const IDS=JSON.parse(fs.readFileSync('/srv/gate/t/ids.json'));await ctx.addInitScript(id=>{try{if(!sessionStorage.getItem('gate-co')){localStorage.setItem('sr-accountax-company',id);localStorage.setItem('sr-accountax-companies',JSON.stringify([id]));sessionStorage.setItem('gate-co','1')}}catch{}},process.env.GATE_COMPANY?IDS[process.env.GATE_COMPANY]:IDS.BC);const page=await ctx.newPage();

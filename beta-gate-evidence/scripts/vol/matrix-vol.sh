@@ -2,7 +2,7 @@
 # Final functional test: every screen in each mode, navigation layout, theme and screen size, on the large companies.
 cd /srv/gate/t/vol; export NODE_EXTRA_CA_CERTS=/srv/gate/pki/ca.crt
 A=$(ls expected-company_*.json | xargs grep -l '"Volume Northwind' | sed 's/expected-//;s/.json//'); B=$(ls expected-company_*.json | xargs grep -l '"Volume Lakeshore' | sed 's/expected-//;s/.json//')
-R(){ GATE_COMPANY_IDS=$CO SCHEME=${SCHEME:-light} timeout 1500 node ui-sweep-vol.mjs "$@" owner@gate.test 'Gate!Owner#2026pw' 2>&1 | head -40; }
+R(){ GATE_COMPANY_IDS=$CO SCHEME=${SCHEME:-light} timeout 1500 node ui-sweep-vol.mjs "$@" owner@gate.test "$GATE_OWNER_PW" 2>&1 | head -40; }
 CO=$A
 R 1920 1080 1 light side full f-side-1920
 R 1440 900 1 light side full f-side-1440

@@ -6,10 +6,10 @@ const A='R149';const ids=JSON.parse(fs.readFileSync('/srv/gate/t/ids.json'));con
 sql(`DELETE FROM invitation_attempts`);
 // Test-only: earlier gate runs by the same owner count toward the 30-per-hour creation limit; age them so this run starts fresh.
 sql(`UPDATE account_invitations SET created_at=created_at-INTERVAL 2 HOUR WHERE created_at>UTC_TIMESTAMP()-INTERVAL 2 HOUR`);
-const o=new S();await o.login('owner@gate.test','Gate!Owner#2026pw');o.cid=CID;
+const o=new S();await o.login('owner@gate.test',process.env.GATE_OWNER_PW);o.cid=CID;
 const invite=async(email,role='viewer')=>{const before=mails().length;const r=await o.call('platform/invitations',{method:'POST',json:{action:'create_account',email,scope:'company',assignments:[{companyId:CID,role}],operationKey:'r149-'+email.replace(/[^a-z0-9]/gi,'')+'-'+Date.now()}});
   const mail=mails().slice(before).find(x=>x.t.includes(email));const code=mail?.t.match(/invitation code:\s*([A-Z0-9]{5}-[A-Z0-9]{5})/)?.[1];if(!code)throw new Error('no invitation code: '+r.s+' '+JSON.stringify(r.b).slice(0,200));return {email,code,mail:mail.t}};
-const stamp=Date.now().toString(36);const pw='R149!Invitee#2026pw';
+const stamp=Date.now().toString(36);const pw=process.env.TEST_PW_R149_INVITEE;
 const iNew=await invite(`newperson-${stamp}@gate.test`),iSecond=await invite(`second-${stamp}@gate.test`),iUsed=await invite(`used-${stamp}@gate.test`),iExisting=await invite('viewer@gate.test','editor').catch(()=>null);
 {const n=new S();const d=await n.call('platform/invite-details',{method:'POST',company:false,json:{email:iUsed.email,code:iUsed.code}});await n.call('platform/invite-accept',{method:'POST',company:false,json:{email:iUsed.email,code:iUsed.code,password:pw,confirmPassword:pw,acceptTerms:true,termsVersion:d.b.invitation?.termsVersion,privacyVersion:d.b.invitation?.privacyVersion}});}
 const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium',args:['--no-proxy-server','--host-resolver-rules=MAP gate.test 127.0.0.1']});

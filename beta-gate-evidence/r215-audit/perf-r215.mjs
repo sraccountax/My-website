@@ -4,7 +4,7 @@ import {S} from './lib.mjs';
 import {chromium} from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import fs from 'fs';
 const OUT = process.argv[2] || '/srv/gate/results/perf.json';
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const cos = (await o.call('companies', {company: false})).b.companies || [];
 // The company with the most journal entries gives the most realistic timings.
 let best = null, n = -1;
@@ -32,7 +32,7 @@ for (let i = 0; i < 3; i++) {
   await p.route(/clarity|cloudflare|googleapis|gstatic|bing/, r => r.abort());
   await p.goto('https://gate.test/app.html', {waitUntil: 'networkidle'});
   await p.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, best);
-  await p.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await p.fill('#sr-login-form input[name=password]', 'Gate!Owner#2026pw');
+  await p.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await p.fill('#sr-login-form input[name=password]', process.env.GATE_OWNER_PW);
   reqs = 0; bytes = 0; apiCalls = 0;
   const t0 = Date.now();
   await p.click('#sr-login-form button[type=submit]');

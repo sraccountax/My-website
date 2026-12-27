@@ -3,7 +3,7 @@
 // largest volume company with derived_with_keys switched off for the test database, which makes that case happen
 // every time, and restores the setting afterwards. Synthetic test server only.
 import {S,rec,save,sql} from '../lib.mjs';import fs from 'fs';import {execFileSync} from 'child_process';
-const A='R161';const o=new S();await o.login('owner@gate.test','Gate!Owner#2026pw');
+const A='R161';const o=new S();await o.login('owner@gate.test',process.env.GATE_OWNER_PW);
 const e=fs.readdirSync('/srv/gate/t/vol').filter(f=>/^expected-company_.*\.json$/.test(f)).map(f=>JSON.parse(fs.readFileSync('/srv/gate/t/vol/'+f))).filter(x=>/^Volume Northwind/.test(x.name)).sort((a,b)=>b.counts.invoices-a.counts.invoices)[0];
 o.cid=e.id;const ar=sql(`SELECT id FROM accounts WHERE company_id='${e.id}' AND code='1200'`),bank=sql(`SELECT id FROM bank_accounts WHERE company_id='${e.id}' AND account_type='bank' ORDER BY created_at LIMIT 1`);
 const R='start=2026-01-01&end=2026-09-30',defs=[['general-ledger','start=2026-09-01&end=2026-09-30'],['general-ledger','start=2026-01-01&end=2026-03-31'],['gl-account-ledger',`${R}&accountId=${ar}`],['audit-history',R],['tax-summary',R],['currency-exposure',''],['reconciliation-summary',R],['ar-ageing',R],['ap-ageing',R],['customer-balances',R],['vendor-balances',R],['ar-trial-balance',R],['ap-trial-balance',R],['customer-directory',''],['vendor-directory',''],['invoice-register',R],['bill-register',R],['expense-register',R],['bank-transactions',R],['bank-general-ledger',`${R}&bankAccountId=${bank}`],['payroll-runs',R],['payroll-remittances',R],['tax-mapping',R]];

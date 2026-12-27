@@ -5,7 +5,7 @@
 import {S,sql,rec,save,need} from './lib.mjs';
 import {execFileSync} from 'child_process';
 const A='SESSION';
-const OWNER='owner@gate.test',OPW='Gate!Owner#2026pw',MPW='R164!Member#2026pw';
+const OWNER='owner@gate.test',OPW=process.env.GATE_OWNER_PW,MPW=process.env.TEST_PW_R164_MEMBER;
 const t=async(id,title,fn)=>{try{const r=await fn();rec(id,A,title,r.ok?'PASS':'FAIL',r.info)}catch(e){rec(id,A,title,'FAIL','error: '+String(e.message).slice(0,300))}};
 const q=v=>"'"+String(v).replace(/'/g,"''")+"'";
 const tag=Date.now().toString(36);

@@ -3,7 +3,7 @@
 import {S, sql} from '../lib.mjs'; import fs from 'fs';
 const out = []; const today = sql('SELECT CURDATE()');
 for (const ed of ['CA', 'IN']) {
-  const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw', ed === 'IN' ? {edition: 'IN'} : {});
+  const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW, ed === 'IN' ? {edition: 'IN'} : {});
   const cos = sql(`SELECT c.id FROM companies c JOIN company_members cm ON cm.company_id=c.id JOIN users u ON u.id=cm.user_id WHERE u.email='owner@gate.test' AND cm.status='active' AND c.active=1 AND c.archived_at IS NULL AND ${ed === 'IN' ? "c.edition='IN'" : "(c.edition IS NULL OR c.edition<>'IN')"}`).split('\n').filter(Boolean);
   for (const id of cos) {
     o.cid = id; const basis = sql(`SELECT accounting_basis FROM companies WHERE id='${id}'`);

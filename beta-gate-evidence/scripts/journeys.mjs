@@ -7,7 +7,7 @@ await page.route(/challenges\.cloudflare|googleapis|gstatic/,r=>r.abort());
 const errs=[];page.on('pageerror',e=>errs.push(e.message.slice(0,140)));page.on('dialog',d=>{errs.push('DIALOG '+d.message().slice(0,60));d.dismiss()});
 const log=[];const shot=async(n,fn,check)=>{try{await fn();await page.waitForTimeout(2200);const info=check?await page.evaluate(check):'';await page.screenshot({path:`/srv/gate/ev/shots/journey-${tag}-${n}.png`});log.push({n,ok:true,info,errs:[...errs]})}catch(e){log.push({n,ok:false,err:e.message.slice(0,160)})}errs.length=0};
 await shot('01-signin',()=>page.goto('https://gate.test/app.html'));
-await page.fill('#sr-login-form input[name=email]','owner@gate.test');await page.fill('#sr-login-form input[name=password]','Gate!Owner#2026pw');await page.click('#sr-login-form button[type=submit]');
+await page.fill('#sr-login-form input[name=email]','owner@gate.test');await page.fill('#sr-login-form input[name=password]',process.env.GATE_OWNER_PW);await page.click('#sr-login-form button[type=submit]');
 await page.waitForFunction(()=>window.TeghPortal&&document.querySelector('.sidebar,.topbar'),null,{timeout:40000});
 const sw=async id=>{await page.evaluate(id=>{localStorage.setItem('sr-accountax-company',id);localStorage.setItem('sr-accountax-companies',JSON.stringify([id]))},id);await page.goto('https://gate.test/app.html');await page.waitForFunction(()=>window.TeghPortal&&document.querySelector('.sidebar,.topbar'),null,{timeout:40000});await page.waitForTimeout(2000)};
 await sw(ids.ON);

@@ -8,7 +8,7 @@
 import {S, sql, need} from '../lib.mjs'; import fs from 'fs';
 const [, , TAG = Date.now().toString(36), SC = '1'] = process.argv; const K = +SC;
 let seed = [...TAG].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 11); const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296; const ri = (a, b) => a + Math.floor(rnd() * (b - a + 1)); const pick = a => a[Math.floor(rnd() * a.length)];
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const NAME = 'Limits ' + TAG;
 const co = need('company', await o.call('companies', {method: 'POST', company: false, json: {name: NAME, province: 'ON', businessType: 'corporation', taxRegistered: true, taxNumber: '123456789RT0001', currency: 'CAD', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default'}}));
 const CID = co.company?.id || co.id; o.cid = CID; console.log(NAME, CID);

@@ -1,7 +1,7 @@
 // Seeds one synthetic "Perf Volume" company: 40 customers, 15 vendors, ~600 invoices, ~250 bills, ~200 payments,
 // 100 journals, 800 bank lines over 2026. Used only to measure speed on the test server.
 import {S, sql, need} from '../lib.mjs';
-const o=new S();await o.login('owner@gate.test','Gate!Owner#2026pw');
+const o=new S();await o.login('owner@gate.test',process.env.GATE_OWNER_PW);
 const tag=Date.now().toString(36);let n=0;const key=p=>`perf-${p}-${tag}-${++n}`.padEnd(20,'x');
 const base={businessType:'corporation',country:'Canada',province:'ON',taxRegistered:true,taxNumber:'123456789RT0001',moduleMode:'accounting',fiscalYearEnd:'12-31',booksStartDate:'2026-01-01',chartTemplate:'default',currency:'CAD',accountingBasis:'accrual'};
 const CO=need('company',await o.call('companies',{method:'POST',json:{...base,name:'Perf Volume '+tag}})).company.id;o.cid=CO;

@@ -9,7 +9,7 @@ await p.route('**/api/**', async r => { const q=r.request(); if(q.method()!=='GE
 await p.route(/clarity|cloudflare|googleapis|gstatic|bing|turnstile/, r=>r.abort());
 await p.goto('https://gate.test/app.html',{waitUntil:'networkidle'}); sql('DELETE FROM login_attempts');
 await p.evaluate(id=>{localStorage.setItem('sr-accountax-company',id);localStorage.setItem('sr-accountax-companies',JSON.stringify([id]));},C);
-await p.fill('#sr-login-form input[name=email]','owner@gate.test'); await p.fill('#sr-login-form input[name=password]','Gate!Owner#2026pw'); await p.click('#sr-login-form button[type=submit]');
+await p.fill('#sr-login-form input[name=email]','owner@gate.test'); await p.fill('#sr-login-form input[name=password]',process.env.GATE_OWNER_PW); await p.click('#sr-login-form button[type=submit]');
 await p.waitForFunction(()=>window.TeghPortal,null,{timeout:60000}); await p.waitForTimeout(1500);
 { const uid=sql(`SELECT id FROM users WHERE email='owner@gate.test'`); await p.evaluate(([k,v])=>localStorage.setItem(k,v),[`tegh-experience-mode-v2:${uid}:${C}`,'owner']); await p.reload(); }
 await p.waitForFunction(()=>window.TeghPortal&&document.querySelector('[data-utility-company]'),null,{timeout:60000}); await p.waitForTimeout(2000);

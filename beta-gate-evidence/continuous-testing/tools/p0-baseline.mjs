@@ -14,7 +14,7 @@ for(const [label,cid] of Object.entries(cos))for(const [dev,rate] of [['normal',
   await p.goto('https://gate.test/app.html',{waitUntil:'networkidle'});const formMs=Date.now()-tNav;sql('DELETE FROM login_attempts');
   await p.evaluate(id=>{localStorage.setItem('sr-accountax-company',id);localStorage.setItem('sr-accountax-companies',JSON.stringify([id]));},cid);
   const m0=Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(x=>[x.name,x.value]));
-  await p.fill('#sr-login-form input[name=email]','owner@gate.test');await p.fill('#sr-login-form input[name=password]','Gate!Owner#2026pw');
+  await p.fill('#sr-login-form input[name=email]','owner@gate.test');await p.fill('#sr-login-form input[name=password]',process.env.GATE_OWNER_PW);
   const t0=Date.now();await p.click('#sr-login-form button[type=submit]');
   await p.waitForFunction(()=>window.TeghPortal&&document.querySelector('.sidebar,.topbar')&&[...document.querySelectorAll('.srp-page')].some(x=>x.getClientRects().length&&x.dataset.teghRenderState==='ready'),null,{timeout:120000});
   const ready=Date.now()-t0;await p.waitForTimeout(1500);

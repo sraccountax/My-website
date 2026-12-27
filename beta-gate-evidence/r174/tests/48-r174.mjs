@@ -12,8 +12,8 @@ const A = 'R174';
 const ids = JSON.parse(fs.readFileSync('/srv/gate/t/ids.json'));
 const stamp = Date.now().toString(36);
 const t = async (id, title, fn) => { try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', r.info); return r.ok; } catch (e) { rec(id, A, title, 'FAIL', String(e.message || e).slice(0, 400)); return false; } };
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw'); o.cid = ids.BC;
-const ed = new S(); await ed.login('editor@gate.test', 'Gate!Member#2026pw'); ed.cid = ids.BC;
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW); o.cid = ids.BC;
+const ed = new S(); await ed.login('editor@gate.test', process.env.GATE_MEMBER_PW); ed.cid = ids.BC;
 const anon = new S();
 let st = need('state', await o.call('site-admin', {company: false}));
 const save1 = async (groups, reason = 'R174 gate check ' + stamp) => {
@@ -103,7 +103,7 @@ await t('SR-09', 'Publishing makes the version public with business details fill
 await t('SR-10', 'Publishing a new Terms version changes what invitees accept: the old version is refused, the new one is recorded', async () => {
   const d = need('terms draft', await o.call('site-admin/policy-draft', {method: 'POST', company: false, json: {key: 'terms', version: 'T-' + stamp, effectiveDate: '2026-11-01', title: 'Terms of Use', body: '## Agreement\nThese terms are supplied by {{legal_name}}.'}}));
   need('terms publish', await o.call('site-admin/policy-publish', {method: 'POST', company: false, json: {id: d.savedId, reason: 'R174 gate: publish terms'}}));
-  const email = `r174-${stamp}@gate.test`, pw = 'Gate!Member#2026pw', before = mails().length;
+  const email = `r174-${stamp}@gate.test`, pw = process.env.GATE_MEMBER_PW, before = mails().length;
   need('invite', await o.call('platform/invitations', {method: 'POST', json: {action: 'create_account', email, scope: 'company', assignments: [{companyId: ids.BC, role: 'viewer'}], operationKey: 'r174-invite-' + stamp + '-' + Date.now()}}));
   const code = mails().slice(before).map(m => m.t.match(/invitation code:\s*([A-Z0-9]{5}-[A-Z0-9]{5})/)?.[1]).find(Boolean);
   const n = new S(); const det = (await n.call('platform/invite-details', {method: 'POST', company: false, json: {email, code}})).b.invitation;
@@ -119,10 +119,10 @@ await t('SR-11', 'Sign-up: "Invitation or open sign-up" lets the public create a
   const on = await o.call('platform/registration', {method: 'POST', company: false, json: {enabled: true, revision: reg.revision, confirmation: 'CHANGE REGISTRATION', reason: 'R174 gate: open sign-up'}});
   const sec = (await anon.call('auth/security', {company: false})).b;
   const email = `public-${stamp}@gate.test`;
-  const r = await new S().call('auth/register', {method: 'POST', company: false, json: {email, displayName: 'Public Person', password: 'Gate!Public#2026pw', acceptTerms: true}});
+  const r = await new S().call('auth/register', {method: 'POST', company: false, json: {email, displayName: 'Public Person', password: process.env.GATE_PUBLIC_PW, acceptTerms: true}});
   const recd = sql(`SELECT CONCAT(u.signup_source,'|',t.terms_version) FROM users u JOIN terms_acceptances t ON t.user_id=u.id WHERE u.email='${email}'`);
   const off = await o.call('platform/registration', {method: 'POST', company: false, json: {enabled: false, revision: on.b.revision, confirmation: 'CHANGE REGISTRATION', reason: 'R174 gate: invitation only again'}});
-  const r2 = await new S().call('auth/register', {method: 'POST', company: false, json: {email: `public2-${stamp}@gate.test`, displayName: 'Second Person', password: 'Gate!Public#2026pw', acceptTerms: true}});
+  const r2 = await new S().call('auth/register', {method: 'POST', company: false, json: {email: `public2-${stamp}@gate.test`, displayName: 'Second Person', password: process.env.GATE_PUBLIC_PW, acceptTerms: true}});
   return {ok: on.s === 200 && sec.publicSignupEnabled === true && [200, 201].includes(r.s) && recd === `public_signup|T-${stamp}` && off.s === 200 && r2.s === 403,
     info: `on ${on.s}; profile ${sec.publicSignupEnabled}; register ${r.s} → ${recd}; off ${off.s}; register after ${r2.s}`};
 });
@@ -136,7 +136,7 @@ await t('SR-12', 'Emergency stop: public_signup_force_off in config.php override
     fs.writeFileSync(CFG, orig.replace("'public_signup_force_off' => false", "'public_signup_force_off' => true"));
     await new Promise(res => setTimeout(res, 3000));
     sec = (await anon.call('auth/security', {company: false})).b;
-    r = await new S().call('auth/register', {method: 'POST', company: false, json: {email: `forced-${stamp}@gate.test`, displayName: 'Forced Off', password: 'Gate!Public#2026pw', acceptTerms: true}});
+    r = await new S().call('auth/register', {method: 'POST', company: false, json: {email: `forced-${stamp}@gate.test`, displayName: 'Forced Off', password: process.env.GATE_PUBLIC_PW, acceptTerms: true}});
     st2 = (await o.call('site-admin', {company: false})).b.registration;
   } finally {
     fs.writeFileSync(CFG, orig); await new Promise(res => setTimeout(res, 3000));

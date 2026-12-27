@@ -8,7 +8,7 @@ const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium',args:[
 const ctx=await b.newContext({viewport:{width:1440,height:900},ignoreHTTPSErrors:true,acceptDownloads:true});const sh=Number(process.env.GATE_CLOCK_SHIFT_SECONDS||0)*1000;if(sh>0){await ctx.clock.install({time:Date.now()-sh});await ctx.clock.resume()}
 await ctx.addInitScript(id=>{try{localStorage.setItem('sr-accountax-company',id);localStorage.setItem('sr-accountax-companies',JSON.stringify([id]))}catch{}},CID);
 const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));p.on('dialog',d=>d.dismiss().catch(()=>{}));
-await p.goto('https://gate.test/app.html');await p.fill('#sr-login-form input[name=email]','owner@gate.test');await p.fill('#sr-login-form input[name=password]','Gate!Owner#2026pw');await p.click('#sr-login-form button[type=submit]');
+await p.goto('https://gate.test/app.html');await p.fill('#sr-login-form input[name=email]','owner@gate.test');await p.fill('#sr-login-form input[name=password]',process.env.GATE_OWNER_PW);await p.click('#sr-login-form button[type=submit]');
 await p.waitForFunction(()=>window.TeghPortal&&document.querySelector('[data-srp-page]'),null,{timeout:90000});await p.waitForTimeout(2000);
 const results=[];
 const state=()=>p.evaluate(()=>({page:[...document.querySelectorAll('[data-srp-page]')].map(x=>x.dataset.srpPage).pop()||'',title:(document.querySelector('.srp-page-head h1, .srp-page h1, main h1')?.textContent||'').trim(),

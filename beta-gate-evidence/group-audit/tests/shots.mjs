@@ -22,7 +22,7 @@ async function session({w = 1440, h = 900, theme = 'light', edition = 'CA', co =
   await p.goto('https://gate.test/app.html' + (edition === 'IN' ? '?edition=in' : '')); await p.waitForSelector('#sr-login-form');
   if (MODE === 'signin' && w > 800 && theme === 'light' && edition === 'CA') { await p.waitForTimeout(1200); await p.screenshot({path: `${OUT}/${PAL}-signin.png`}); }
   if (edition === 'IN') await p.selectOption('#sr-login-form [name=edition]', 'IN').catch(() => {});
-  await p.fill('#sr-login-form input[name=email]', EMAIL); await p.fill('#sr-login-form input[name=password]', 'Gate!Member#2026pw'); await p.click('#sr-login-form button[type=submit]');
+  await p.fill('#sr-login-form input[name=email]', EMAIL); await p.fill('#sr-login-form input[name=password]', process.env.GATE_MEMBER_PW); await p.click('#sr-login-form button[type=submit]');
   await p.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar,.topbar'), null, {timeout: 60000}); await p.waitForTimeout(2000);
   // Theme through the real Preferences page.
   await p.evaluate(() => window.TeghPortal.openTeghPreferences()); await p.waitForSelector('[data-tegh-preferences]'); await p.waitForTimeout(400);

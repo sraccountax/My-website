@@ -1,5 +1,5 @@
 import {S, sql} from '../lib.mjs';
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 o.cid = process.argv[2];
 const off = await o.call('report-builder/catalogue'); console.log('off:', off.s, off.b.code);
 sql(`UPDATE site_settings SET value_json=JSON_SET(value_json,'$.reportBuilder','everyone') WHERE setting_group='release'`);

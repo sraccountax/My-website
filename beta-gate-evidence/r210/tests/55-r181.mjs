@@ -9,7 +9,7 @@ import fs from 'fs';
 const A = 'R181';
 const ids = JSON.parse(fs.readFileSync('/srv/gate/t/ids.json'));
 const t = async (id, title, fn) => { try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', r.info); return r.ok; } catch (e) { rec(id, A, title, 'FAIL', String(e.message || e).slice(0, 400)); return false; } };
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const release = async () => (await o.call('site-admin', {company: false})).b.groups.release;
 const setMode = async m => { const cur = await release(); return o.call('site-admin/save', {method: 'POST', company: false, json: {groups: {release: {value: {...cur.value, worldCurrencies: m}, revision: cur.revision}}, reason: 'R181 gate ' + m}}); };
 const startMode = (await release()).value.worldCurrencies || 'off';
@@ -123,7 +123,7 @@ await t('FX-08', 'A Canadian company is unaffected with the switch on: its rule 
 });
 
 await t('FX-09', 'Another company\'s user cannot read or record this company\'s rates', async () => {
-  const e = new S(); await e.login('editor@gate.test', 'Gate!Member#2026pw'); e.cid = IN;
+  const e = new S(); await e.login('editor@gate.test', process.env.GATE_MEMBER_PW); e.cid = IN;
   const r1 = await e.call('currencies/rates'), r2 = await e.call('currencies/rates', {method: 'POST', json: {rates: [{currency: 'USD', rateDate: '2026-09-25', rateToBaseMicros: 1}]}});
   const n = Number(sql(`SELECT COUNT(*) FROM company_exchange_rates WHERE company_id='${IN}' AND rate_date='2026-09-25'`));
   return {ok: r1.s >= 400 && r2.s >= 400 && n === 0, info: `read ${r1.s}; write ${r2.s}; rows written ${n}`};

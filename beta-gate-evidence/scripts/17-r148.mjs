@@ -4,10 +4,10 @@ import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';imp
 const A='R148';const ids=JSON.parse(fs.readFileSync('/srv/gate/t/ids.json'));const CID=ids.R144||ids.BC;
 // Earlier gate suites accept many invitations from this test machine; start with a clean 15-minute attempt window.
 sql(`DELETE FROM invitation_attempts`);
-const o=new S();await o.login('owner@gate.test','Gate!Owner#2026pw');o.cid=CID;
+const o=new S();await o.login('owner@gate.test',process.env.GATE_OWNER_PW);o.cid=CID;
 const invite=async(email,role='viewer')=>{const before=mails().length;const r=await o.call('platform/invitations',{method:'POST',json:{action:'create_account',email,scope:'company',assignments:[{companyId:CID,role}],operationKey:'r148-'+email.replace(/[^a-z0-9]/gi,'')+'-'+Date.now()}});
   const all=mails();const mail=all.length>before?all.at(-1):null;const token=mail?.t.match(/accountSetup=([A-Za-z0-9_-]+)/)?.[1];if(!token)throw new Error('no invitation link: '+r.s+' '+JSON.stringify(r.b).slice(0,200));return token};
-const stamp=Date.now().toString(36);const newEmail=`newperson-${stamp}@gate.test`,pasteEmail=`pasted-${stamp}@gate.test`,pw='R148!Invitee#2026pw';
+const stamp=Date.now().toString(36);const newEmail=`newperson-${stamp}@gate.test`,pasteEmail=`pasted-${stamp}@gate.test`,pw=process.env.TEST_PW_R148_INVITEE;
 const tNew=await invite(newEmail),tPaste=await invite(pasteEmail),tExisting=await invite('viewer@gate.test','editor').catch(()=>null),tUsed=await invite(`used-${stamp}@gate.test`);
 {const n=new S();const d=await n.call('platform/invite-details?token='+tUsed,{company:false});await n.call('platform/invite-accept',{method:'POST',company:false,json:{token:tUsed,password:pw,confirmPassword:pw,acceptTerms:true,termsVersion:d.b.invitation?.termsVersion,privacyVersion:d.b.invitation?.privacyVersion}});}
 const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium',args:['--no-proxy-server','--host-resolver-rules=MAP gate.test 127.0.0.1']});

@@ -11,11 +11,11 @@ import {chromium} from '/opt/node22/lib/node_modules/playwright/index.mjs';
 
 const A = 'R199';
 const t = async (id, title, fn) => { try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', r.info); return r.ok; } catch (e) { rec(id, A, title, 'FAIL', String(e.message || e).slice(0, 600)); return false; } };
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const release = async () => (await o.call('site-admin', {company: false})).b.groups.release;
 const setRelease = async (k, v) => { const cur = await release(); return o.call('site-admin/save', {method: 'POST', company: false, json: {groups: {release: {value: {...cur.value, [k]: v}, revision: cur.revision}}, reason: 'R199 gate'}}); };
 const start = (await release()).value;
-const tag = Date.now().toString(36), EMAIL = `r199-${tag}@gate.test`, UID = `user_r199${tag}`.padEnd(37, '0'), PW = 'Gate!Member#2026pw';
+const tag = Date.now().toString(36), EMAIL = `r199-${tag}@gate.test`, UID = `user_r199${tag}`.padEnd(37, '0'), PW = process.env.GATE_MEMBER_PW;
 sql(`CREATE TEMPORARY TABLE r199u AS SELECT * FROM users WHERE email='otherowner@gate.test'; UPDATE r199u SET id='${UID}', email='${EMAIL}'; INSERT INTO users SELECT * FROM r199u`);
 const R = d => Math.round(d * 100);
 let k = 0; const key = p => `r199-${p}-${tag}-${++k}`.padEnd(24, 'x');
@@ -80,7 +80,7 @@ try {
 
   await t('R199-05', 'The Users page offers only the signed-in edition\'s companies (Canada sign-in: no India companies; India sign-in: India only)', async () => {
     const ca = need('inv', await o.call('platform/invitations', {company: false}));
-    const oi = new S(); await oi.login('owner@gate.test', 'Gate!Owner#2026pw', {edition: 'IN'});
+    const oi = new S(); await oi.login('owner@gate.test', process.env.GATE_OWNER_PW, {edition: 'IN'});
     const ind = need('inv', await oi.call('platform/invitations', {company: false}));
     const ed = ids => ids.length ? sql(`SELECT GROUP_CONCAT(DISTINCT IFNULL(edition,'CA')) FROM companies WHERE id IN (${ids.map(i => `'${i}'`).join(',')})`) : '';
     const caEd = ed((ca.companies || []).map(c => c.id)), inEd = ed((ind.companies || []).map(c => c.id));

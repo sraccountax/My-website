@@ -12,7 +12,7 @@ const gstin = b => { let s = 0; for (let i = 0; i < 14; i++) { const p = CH.inde
 const L = n => String.fromCharCode(65 + n % 26);
 const pan = (k, t) => L(k) + L(k * 7 + 3) + L(k * 3 + 11) + t + L(k * 5 + 1) + String(1000 + k % 9000).padStart(4, '0') + L(k * 13 + 2);
 const tag = Date.now().toString(36);
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw', {edition: 'IN'});
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW, {edition: 'IN'});
 const PAN = pan(ri(0, 9999), 'C');
 const co = need('company', await o.call('companies', {method: 'POST', company: false, json: {name: NAME, legalName: NAME + ' Private Limited', constitution: 'private_limited', state: 'MH', pin: '400001', city: 'Mumbai', fiscalYearEnd: '03-31', booksStartDate: '2026-04-01', pan: PAN, gstin: gstin('27' + PAN + '1Z')}}), [201]);
 const CID = co.company.id; o.cid = CID; console.log(NAME, CID);

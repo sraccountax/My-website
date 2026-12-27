@@ -6,11 +6,11 @@ import {chromium} from '/opt/node22/lib/node_modules/playwright/index.mjs';
 
 const A = 'R197';
 const t = async (id, title, fn) => { try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', r.info); return r.ok; } catch (e) { rec(id, A, title, 'FAIL', String(e.message || e).slice(0, 600)); return false; } };
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const release = async () => (await o.call('site-admin', {company: false})).b.groups.release;
 const setRelease = async (k, v) => { const cur = await release(); return o.call('site-admin/save', {method: 'POST', company: false, json: {groups: {release: {value: {...cur.value, [k]: v}, revision: cur.revision}}, reason: 'R197 gate: India payroll'}}); };
 const start = (await release()).value;
-const tag = Date.now().toString(36), EMAIL = `r197-${tag}@gate.test`, UID = `user_r197${tag}`.padEnd(37, '0'), PW = 'Gate!Member#2026pw';
+const tag = Date.now().toString(36), EMAIL = `r197-${tag}@gate.test`, UID = `user_r197${tag}`.padEnd(37, '0'), PW = process.env.GATE_MEMBER_PW;
 sql(`CREATE TEMPORARY TABLE r197u AS SELECT * FROM users WHERE email='otherowner@gate.test'; UPDATE r197u SET id='${UID}', email='${EMAIL}'; INSERT INTO users SELECT * FROM r197u`);
 
 // ---------- independent model ----------

@@ -1,7 +1,7 @@
 // R217 review: two sessions invoice the same remaining sales-order quantity at the same moment; only one may succeed.
 import {S, sql, rec, save, need} from './lib.mjs';
 const A='R217RACE';
-const o=new S();await o.login('owner@gate.test','Gate!Owner#2026pw');const o2=new S();await o2.login('owner@gate.test','Gate!Owner#2026pw');
+const o=new S();await o.login('owner@gate.test',process.env.GATE_OWNER_PW);const o2=new S();await o2.login('owner@gate.test',process.env.GATE_OWNER_PW);
 const C=sql(`SELECT id FROM companies WHERE name LIKE 'R216 Orders %' AND name NOT LIKE '%Restored%' ORDER BY created_at DESC LIMIT 1`);o.cid=C;o2.cid=C;
 const cu=sql(`SELECT party_id FROM trade_orders WHERE company_id='${C}' AND order_kind='sales' LIMIT 1`),pid=sql(`SELECT product_service_id FROM inventory_items WHERE company_id='${C}' LIMIT 1`);
 const ven=sql(`SELECT party_id FROM trade_orders WHERE company_id='${C}' AND order_kind='purchase' LIMIT 1`);const po=need('po',await o.call('orders',{method:'POST',json:{kind:'purchase',partyId:ven,orderDate:'2026-09-24',lines:[{productServiceId:pid,description:'Widgets',quantity:4,unitPriceCents:500}],confirm:true}}),[201]).order;need('rc',await o.call(`orders/${po.id}/receive`,{method:'POST',json:{date:'2026-09-24',lines:[{orderLineId:po.lines[0].id,quantity:4}]}}),[201]);

@@ -7,7 +7,7 @@ import {S, sql, rec, need, save} from './lib.mjs';
 
 const A = 'R189';
 const t = async (id, title, fn) => { try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', r.info); return r.ok; } catch (e) { rec(id, A, title, 'FAIL', String(e.message || e).slice(0, 400)); return false; } };
-const PW = 'Gate!Member#2026pw';
+const PW = process.env.GATE_MEMBER_PW;
 const CFG = '/srv/gate/sr-accountax-private/config.php';
 const ORIGINAL = readFileSync(CFG, 'utf8');
 const MARK = "'accounting' => [";
@@ -15,7 +15,7 @@ if (!ORIGINAL.includes(MARK)) throw new Error('test config has no accounting sec
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const limits = async on => { writeFileSync(CFG, on ? ORIGINAL.replace(MARK, MARK + "'approval_limits_enabled' => true, ") : ORIGINAL); await wait(3500); };
 
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const tag = Date.now().toString(36); let n = 0; const key = p => `r189-${p}-${tag}-${++n}`.padEnd(24, 'x');
 const CO = need('company', await o.call('companies', {method: 'POST', json: {businessType: 'corporation', country: 'Canada', province: 'ON', taxRegistered: false, moduleMode: 'accounting', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default', currency: 'CAD', accountingBasis: 'accrual', name: 'R189 Limits ' + tag}})).company.id;
 o.cid = CO;

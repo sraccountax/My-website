@@ -3,7 +3,7 @@
 import {S,sql,rec,check,save,need} from './lib.mjs';import fs from 'fs';
 const ids=JSON.parse(fs.readFileSync('/srv/gate/t/ids.json'));const A='R142';const www='/srv/gate/www/';
 const read=f=>fs.readFileSync(www+f,'utf8');
-const o=new S();await o.login('owner@gate.test','Gate!Owner#2026pw');
+const o=new S();await o.login('owner@gate.test',process.env.GATE_OWNER_PW);
 // ---------- starter-code note ----------
 let r={b:need('co',await o.call('companies',{method:'POST',company:false,json:{name:'R142 Ontario Ltd',province:'ON',country:'Canada',businessType:'corporation',currency:'CAD',accountingBasis:'accrual',moduleMode:'both',fiscalYearEnd:'12-31',booksStartDate:'2026-01-01',taxRegistered:true,taxNumber:'123456789RT0001',coaMode:'default'}}))};
 const ON=r.b?.company?.id;

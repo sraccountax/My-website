@@ -12,7 +12,7 @@ const errs = []; p.on('pageerror', e => errs.push(e.message.slice(0, 200)));
 await p.route(/clarity|cloudflare|googleapis|gstatic|bing|turnstile/, r => r.abort());
 await p.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}); sql('DELETE FROM login_attempts');
 await p.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, C);
-await p.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await p.fill('#sr-login-form input[name=password]', 'Gate!Owner#2026pw'); await p.click('#sr-login-form button[type=submit]');
+await p.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await p.fill('#sr-login-form input[name=password]', process.env.GATE_OWNER_PW); await p.click('#sr-login-form button[type=submit]');
 await p.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar,.topbar'), null, {timeout: 90000}); await p.waitForTimeout(2500);
 const look = () => p.evaluate(() => {
   const lum = c => { let m = (c.match(/[\d.]+/g) || [255, 255, 255]).map(Number); if (/^color\(srgb/.test(c)) m = m.map(v => v * 255); const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(m[0]) + 0.7152 * f(m[1]) + 0.0722 * f(m[2]); };
@@ -46,7 +46,7 @@ await choose('dark'); await p.emulateMedia({colorScheme: 'light'}); await p.relo
 rec('TH-keep', 'A Dark choice survives a reload on a light device', r1.theme === 'dark' && r1.choice === 'dark', JSON.stringify(r1));
 await choose('auto');
 // Invoice accent colour: set a template colour, build a real invoice PDF in the app and find the colour in it.
-{ const {S} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw'); o.cid = C;
+{ const {S} = await import('../lib.mjs'); const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW); o.cid = C;
   const inv = sql(`SELECT id FROM invoices WHERE company_id='${C}' AND status NOT IN ('void','draft') AND template_id IS NOT NULL ORDER BY issue_date DESC LIMIT 1`) || sql(`SELECT id FROM invoices WHERE company_id='${C}' AND status NOT IN ('void','draft') ORDER BY issue_date DESC LIMIT 1`);
   const tid = sql(`SELECT COALESCE(template_id,'') FROM invoices WHERE id='${inv}'`);
   const tpl = (await o.call('workspace')).b?.invoiceTemplates || []; const t0 = tpl.find(t => t.id === tid) || tpl.find(t => t.isDefault) || tpl[0];

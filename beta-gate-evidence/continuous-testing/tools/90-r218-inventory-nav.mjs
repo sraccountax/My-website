@@ -29,7 +29,7 @@ const sideItems = async p => {
 const norm = a => a.map(x => x.replace(/\s+/g, ' ').trim());
 try {
   // Owner: full list, each item opens its screen.
-  const o = await session('owner@gate.test', 'Gate!Owner#2026pw');
+  const o = await session('owner@gate.test', process.env.GATE_OWNER_PW);
   const s = await sideItems(o.p);
   await t('NAV-01', 'Owner, full mode, sidebar: Inventory is its own module (after Payables) with Activity and Reports submenus listing all 13 inventory items; it is no longer under Advanced Accounting', async () => {
     const adv = await o.p.evaluate(() => { const par = document.querySelector('aside.sidebar nav .srp-nav-parent[data-srp-label="Advanced accounting"]'); return par ? [...(par.nextElementSibling?.querySelectorAll('button') || [])].map(x => x.textContent.trim()) : []; });
@@ -49,7 +49,7 @@ try {
   // Roles.
   const roleCase = async (role, expect) => {
     sql(`INSERT INTO company_members (company_id,user_id,role,status) SELECT '${C}',id,'${role}','active' FROM users WHERE email='editor@gate.test' ON DUPLICATE KEY UPDATE role='${role}',status='active'`);
-    const x = await session('editor@gate.test', 'Gate!Member#2026pw'); const r = await sideItems(x.p);
+    const x = await session('editor@gate.test', process.env.GATE_MEMBER_PW); const r = await sideItems(x.p);
     const mod = {stock_keeper: 'Inventory', viewer: 'General ledger'}[role]; let page = null;
     if (mod) { await x.p.locator(`aside.sidebar nav .srp-nav-parent[data-srp-label="${mod}"]`).first().click(); await x.p.waitForTimeout(3000); page = await x.p.evaluate(() => ({sections: [...document.querySelectorAll('[data-module-section-card]')].map(s => s.dataset.moduleSectionCard + ':' + s.querySelectorAll('.srp-sites-module-menu-grid > *:not(.srp-sites-empty)').length), empty: /No options are available/.test(document.querySelector('.stage')?.innerText || '')})); }
     await x.ctx.close();
@@ -61,13 +61,13 @@ try {
     await t('NAV-R-' + role, expect ? `${role}: Inventory shows exactly the items the role may use (${expect.length})${role === 'stock_keeper' ? ', and no module the role cannot open (R220 R-01)' : ''}` : 'viewer: no Inventory module (viewers have no inventory access)', async () => ({ok: expect ? r.parents.includes('Inventory') && expect.every(n => got.some(g => g.includes(n))) && got.length === expect.length && (role !== 'stock_keeper' || JSON.stringify(r.parents) === JSON.stringify(['Dashboard', 'Inventory'])) : !r.parents.includes('Inventory'), info: JSON.stringify({parents: r.parents, items: got})}));
   }
   // Guided mode and top bar.
-  const g = await session('owner@gate.test', 'Gate!Owner#2026pw', {guided: true}); const gs = await sideItems(g.p);
+  const g = await session('owner@gate.test', process.env.GATE_OWNER_PW, {guided: true}); const gs = await sideItems(g.p);
   await t('NAV-03', 'Owner, Guided mode: Inventory is in the sidebar with its submenu', async () => ({ok: gs.parents.includes('Inventory') && gs.items.length === ALL.length && !g.errs.length, info: JSON.stringify({parents: gs.parents, n: gs.items.length, errs: g.errs})}));
   await g.ctx.close();
-  const {S} = await import('./lib.mjs'); const api = new S(); await api.login('owner@gate.test', 'Gate!Owner#2026pw'); api.cid = C;
+  const {S} = await import('./lib.mjs'); const api = new S(); await api.login('owner@gate.test', process.env.GATE_OWNER_PW); api.cid = C;
   const setLayout = l => api.call('agent/interface-preferences', {method: 'PUT', json: {navigationLayout: l}});
   const put = await setLayout('top');
-  const tb = await session('owner@gate.test', 'Gate!Owner#2026pw', {top: true});
+  const tb = await session('owner@gate.test', process.env.GATE_OWNER_PW, {top: true});
   await tb.p.evaluate(() => TeghPortal.refreshNavigation?.()); await tb.p.waitForTimeout(1500);
   const top = await tb.p.evaluate(() => ({layout: document.documentElement.dataset.teghNavigationLayout, labels: [...document.querySelectorAll('.tegh-top-menubar button, .tegh-top-menubar [role=menuitem]')].filter(x => x.getBoundingClientRect().width > 0).map(x => x.textContent.trim().replace(/\s+/g, ' '))}));
   let topItems = [];

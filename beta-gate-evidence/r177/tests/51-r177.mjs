@@ -12,8 +12,8 @@ const A = 'R177';
 const ids = JSON.parse(fs.readFileSync('/srv/gate/t/ids.json'));
 const stamp = Date.now().toString(36);
 const t = async (id, title, fn) => { try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', r.info); return r.ok; } catch (e) { rec(id, A, title, 'FAIL', String(e.message || e).slice(0, 400)); return false; } };
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw'); o.cid = ids.BC;
-const ed = new S(); await ed.login('editor@gate.test', 'Gate!Member#2026pw'); ed.cid = ids.BC;
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW); o.cid = ids.BC;
+const ed = new S(); await ed.login('editor@gate.test', process.env.GATE_MEMBER_PW); ed.cid = ids.BC;
 let st = need('state', await o.call('site-admin', {company: false}));
 const setMode = async mode => {
   st = need('state', await o.call('site-admin', {company: false}));
@@ -144,7 +144,7 @@ const openAs = async (email, password, cid, {w = 1440, h = 900} = {}) => {
   return {b, p, errs};
 };
 const page = async (who, cid, w = 1440, h = 900, theme) => {
-  const s = who === 'editor' ? await openAs('editor@gate.test', 'Gate!Member#2026pw', cid, {w, h}) : await open(cid, {w, h});
+  const s = who === 'editor' ? await openAs('editor@gate.test', process.env.GATE_MEMBER_PW, cid, {w, h}) : await open(cid, {w, h});
   await s.p.evaluate(() => { try { localStorage.removeItem('tegh.dashboard.choice'); } catch {} TeghPortal.openDashboard?.(true); });
   await s.p.waitForFunction(() => document.querySelector('.r177-dash') ? [...document.querySelectorAll('.r177-dash .sk-region')].every(r => ['ready', 'error'].includes(r.dataset.state)) : !!document.querySelector('.r17-dashboard, .r19-dashboard'), null, {timeout: 20000}).catch(() => {});
   await s.p.waitForTimeout(1200);

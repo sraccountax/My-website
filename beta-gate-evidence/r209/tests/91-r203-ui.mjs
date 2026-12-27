@@ -3,7 +3,7 @@
 import {S, sql, rec, save} from './lib.mjs';
 import fs from 'fs';
 import {chromium} from '/opt/node22/lib/node_modules/playwright/index.mjs';
-const A='R203-UI', tag=Date.now().toString(36), SHOTS='/srv/gate/ev/shots/', PW='Gate!Owner#2026pw', REL=process.env.R203_REL||'in';
+const A='R203-UI', tag=Date.now().toString(36), SHOTS='/srv/gate/ev/shots/', PW=process.env.GATE_OWNER_PW, REL=process.env.R203_REL||'in';
 const t=async(id,title,fn)=>{try{const r=await fn();rec(id,A,title,r.ok?'PASS':'FAIL',r.info);}catch(e){rec(id,A,title,'FAIL',String(e.stack||e).slice(0,500))}};
 const co=n=>sql(`SELECT c.id FROM companies c JOIN company_members m ON m.company_id=c.id JOIN users u ON u.id=m.user_id WHERE u.email='owner@gate.test' AND c.name='${n}' LIMIT 1`);
 const ON=co('Gate Test ON Corp'), BC=sql(`SELECT c.id FROM companies c JOIN company_members m ON m.company_id=c.id JOIN users u ON u.id=m.user_id WHERE u.email='owner@gate.test' AND c.id<>'${ON}' AND c.name LIKE '%BC%' LIMIT 1`);

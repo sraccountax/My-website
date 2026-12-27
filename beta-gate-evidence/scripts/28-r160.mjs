@@ -3,7 +3,7 @@
 // emails a password link. And the Invitations & Access page in the browser. Results read from the database and mail.
 import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import {S,sql,rec,need,save,mails} from './lib.mjs';
-const A='R160';const OWNER='owner@gate.test',OPW='Gate!Owner#2026pw',PW='R160!Person#2026pw',PW2='R160!Restored#2026pw';const o=new S();await o.login(OWNER,OPW);const stamp=Date.now().toString(36);
+const A='R160';const OWNER='owner@gate.test',OPW=process.env.GATE_OWNER_PW,PW=process.env.TEST_PW_R160_PERSON,PW2=process.env.TEST_PW_R160_RESTORED;const o=new S();await o.login(OWNER,OPW);const stamp=Date.now().toString(36);
 const t=async(id,title,fn)=>{try{const r=await fn();rec(id,A,title,r.ok?'PASS':'FAIL',r.info||'')}catch(e){rec(id,A,title,'FAIL',e.message.replace(/\s+/g,' ').slice(0,300))}};
 sql(`UPDATE account_invitations SET created_at=created_at-INTERVAL 3 HOUR`);sql('DELETE FROM invitation_attempts');
 let n=0;const call=(json,s=o)=>s.call('platform/invitations',{method:'POST',company:false,json});

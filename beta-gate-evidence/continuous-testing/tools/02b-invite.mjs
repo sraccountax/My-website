@@ -1,6 +1,6 @@
 import {S,sql,rec,check,save,need,mails} from './lib.mjs';import fs from 'fs';
-const A='H-MAIL';const o=new S();await o.login('owner@gate.test','Gate!Owner#2026pw');const ids=JSON.parse(fs.readFileSync(process.env.GATE_IDS||'ids.json'));o.cid=ids.BC;
-const users={editor:'editor@gate.test',viewer:'viewer@gate.test',admin:'admin@gate.test',other:'otherowner@gate.test'};const pw='Gate!Member#2026pw';
+const A='H-MAIL';const o=new S();await o.login('owner@gate.test',process.env.GATE_OWNER_PW);const ids=JSON.parse(fs.readFileSync(process.env.GATE_IDS||'ids.json'));o.cid=ids.BC;
+const users={editor:'editor@gate.test',viewer:'viewer@gate.test',admin:'admin@gate.test',other:'otherowner@gate.test'};const pw=process.env.GATE_MEMBER_PW;
 for(const [role,email] of Object.entries(users)){
  const cid=role==='other'?ids.X:ids.BC;const rr=role==='other'?'admin':role;const before=mails().length;
  const r=await o.call('platform/invitations',{method:'POST',json:{action:'create_account',email,scope:'company',assignments:[{companyId:cid,role:rr}],operationKey:'gate-'+role+'-'+Date.now()}});

@@ -8,7 +8,7 @@ const only = process.env.ONLY ? process.env.ONLY.split(',') : null;
 const t = async (id, title, fn) => { if (only && !only.includes(id)) return; try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', r.info); } catch (e) { rec(id, A, title, 'FAIL', String(e.stack || e.message || e).slice(0, 500)); } };
 const TAG = Date.now().toString(36);
 sql('DELETE FROM login_attempts');
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const company = async (name, extra = {}) => { const r = await o.call('companies', {method: 'POST', company: false, json: {name: `${name} ${TAG}`, country: 'Canada', province: 'ON', businessType: 'corporation', taxRegistered: false, taxNumber: '', currency: 'CAD', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default', ...extra}}); if (r.s >= 300) throw Error('company ' + r.s + ' ' + JSON.stringify(r.b).slice(0, 300)); o.cid = r.b?.company?.id || r.b?.id; return o.cid; };
 const P = (r, j) => o.call('world-payroll/' + r, {method: 'POST', json: j});
 const need = (label, r, codes = [200, 201]) => { if (!codes.includes(r.s)) throw Error(label + ' ' + r.s + ' ' + JSON.stringify(r.b).slice(0, 400)); return r.b; };
@@ -90,7 +90,7 @@ await t('MR-39', 'P0-07 India: turning inventory on does not post cost of goods 
   const CH = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ', L = n => String.fromCharCode(65 + n % 26);
   const gstin = b => { let s = 0; for (let i = 0; i < 14; i++) { const p = CH.indexOf(b[i]) * (i % 2 === 0 ? 1 : 2); s += Math.floor(p / 36) + p % 36; } return b + CH[(36 - s % 36) % 36]; };
   const k = Date.now() % 9000, PAN = L(k) + L(k * 7 + 3) + L(k * 3 + 11) + 'C' + L(k * 5 + 1) + String(1000 + k % 9000).padStart(4, '0') + L(k * 13 + 2);
-  const oi = new S(); await oi.login('owner@gate.test', 'Gate!Owner#2026pw', {edition: 'IN'});
+  const oi = new S(); await oi.login('owner@gate.test', process.env.GATE_OWNER_PW, {edition: 'IN'});
   const co = await oi.call('companies', {method: 'POST', company: false, json: {name: 'R223 India Stock ' + TAG, legalName: 'R223 India Stock ' + TAG + ' Private Limited', constitution: 'private_limited', state: 'MH', pin: '400001', city: 'Mumbai', fiscalYearEnd: '03-31', booksStartDate: '2026-04-01', pan: PAN, gstin: gstin('27' + PAN + '1Z')}});
   if (co.s >= 300) throw Error('india company ' + co.s + ' ' + JSON.stringify(co.b).slice(0, 300));
   oi.cid = co.b?.company?.id || co.b?.id;
@@ -243,7 +243,7 @@ const page = async cid => {
   await p.route(/clarity|cloudflare|googleapis|gstatic|bing|turnstile/, r => r.abort());
   await p.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}); sql('DELETE FROM login_attempts');
   await p.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, cid);
-  await p.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await p.fill('#sr-login-form input[name=password]', 'Gate!Owner#2026pw'); await p.click('#sr-login-form button[type=submit]');
+  await p.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await p.fill('#sr-login-form input[name=password]', process.env.GATE_OWNER_PW); await p.click('#sr-login-form button[type=submit]');
   await p.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar,.topbar'), null, {timeout: 60000}); await p.waitForTimeout(1500);
   return p;
 };

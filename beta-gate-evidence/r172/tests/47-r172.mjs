@@ -5,7 +5,7 @@ import fs from 'fs';
 import {S, sql, rec, save, need} from './lib.mjs';
 import {open} from './e2e/base.mjs';
 const A = 'R172';
-const pw = 'Gate!Owner#2026pw';
+const pw = process.env.GATE_OWNER_PW;
 const stamp = Date.now().toString(36);
 const t = async (id, title, fn) => { try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', r.info); return r.ok; } catch (e) { rec(id, A, title, 'FAIL', e.message.slice(0, 400)); return false; } };
 const o = new S(); await o.login('owner@gate.test', pw);

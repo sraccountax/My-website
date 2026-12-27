@@ -22,7 +22,7 @@ page.on('dialog', d => { ev.push('DIALOG ' + d.message().slice(0, 80)); d.dismis
 await page.goto('https://gate.test/app.html' + (IN ? '?edition=in' : ''));
 await page.waitForSelector('#sr-login-form', {timeout: 30000});
 if (IN) await page.selectOption('#sr-login-form [name=edition]', 'IN').catch(() => {});
-await page.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await page.fill('#sr-login-form input[name=password]', 'Gate!Owner#2026pw');
+await page.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await page.fill('#sr-login-form input[name=password]', process.env.GATE_OWNER_PW);
 await page.click('#sr-login-form button[type=submit]');
 await page.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar,.topbar'), null, {timeout: 60000}); await page.waitForTimeout(2500);
 const setupErrs = [];

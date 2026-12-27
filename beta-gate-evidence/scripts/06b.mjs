@@ -1,4 +1,4 @@
-import {S,sql,rec,save} from './lib.mjs';import fs from 'fs';const ids=JSON.parse(fs.readFileSync('ids.json'));const A='SEC';const pw='Gate!Member#2026pw';
+import {S,sql,rec,save} from './lib.mjs';import fs from 'fs';const ids=JSON.parse(fs.readFileSync('ids.json'));const A='SEC';const pw=process.env.GATE_MEMBER_PW;
 const other=new S();await other.login('otherowner@gate.test',pw);
 let r=await other.call('workspace/summary',{headers:{'X-Company-Id':ids.BC},company:false});
 rec('SI-01',A,'Other-company admin: workspace summary with X-Company-Id of BC refused',r.s===403&&!/Gate Test BC/.test(JSON.stringify(r.b))?'PASS':'FAIL',r.s+' '+JSON.stringify(r.b).slice(0,100));

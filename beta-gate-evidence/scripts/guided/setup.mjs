@@ -1,6 +1,6 @@
 // Small company with a known statement for the Guided-mode suite.
 import {S,sql,need} from '../lib.mjs';import fs from 'fs';
-const o=new S();await o.login('owner@gate.test','Gate!Owner#2026pw');
+const o=new S();await o.login('owner@gate.test',process.env.GATE_OWNER_PW);
 const name='Guided Test Co '+Date.now().toString(36);
 const co=need('co',await o.call('companies',{method:'POST',json:{name,province:'ON',businessType:'corporation',taxRegistered:true,taxNumber:'123456789RT0001',currency:'CAD',accountingBasis:'accrual',moduleMode:'both',fiscalYearEnd:'12-31',booksStartDate:'2026-01-01',chartTemplate:'default'},company:false}));
 const CID=co.company?.id||co.id;o.cid=CID;const BANK=sql(`SELECT id FROM bank_accounts WHERE company_id='${CID}' AND account_type='bank' ORDER BY created_at LIMIT 1`);

@@ -9,7 +9,7 @@ const p = await ctx.newPage(); const errs = [];
 p.on('pageerror', e => errs.push(e.message.slice(0, 200))); p.on('response', r => { if (r.status() >= 400 && /\/api\//.test(r.url()) && !/auth%2Fme/.test(r.url())) errs.push('api ' + r.status() + ' ' + r.url().replace(/^.*route=/, '').slice(0, 60)); });
 await p.goto('https://gate.test/app.html?edition=in'); await p.waitForSelector('#sr-login-form');
 await p.selectOption('#sr-login-form [name=edition]', 'IN');
-await p.fill('#sr-login-form input[name=email]', EMAIL); await p.fill('#sr-login-form input[name=password]', 'Gate!Member#2026pw'); await p.click('#sr-login-form button[type=submit]');
+await p.fill('#sr-login-form input[name=email]', EMAIL); await p.fill('#sr-login-form input[name=password]', process.env.GATE_MEMBER_PW); await p.click('#sr-login-form button[type=submit]');
 const f = '[data-in7-first] [data-in7-company-form]'; await p.waitForSelector(f, {timeout: 45000});
 await p.fill(`${f} [name=name]`, 'R197 India ' + tag); await p.selectOption(`${f} [name=state]`, 'MH'); await p.fill(`${f} [name=city]`, 'Pune'); await p.fill(`${f} [name=pin]`, '411001');
 await p.click(`${f} [data-in7-submit]`); await p.waitForFunction(() => window.TeghPortal?.openIndiaPayrollSetup && document.querySelector('.srp-page[data-srp-page]'), null, {timeout: 60000});

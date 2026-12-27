@@ -1,7 +1,7 @@
 // Round 21 crawl matrix companies (synthetic): India country (general pack, INR), India edition, United Kingdom.
 // Prints shell assignments IN=..., INE=..., UK=...
 import {S, sql, need} from './lib.mjs';
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const tag = Date.now().toString(36).slice(-5).toUpperCase();
 const done = id => { try { sql(`INSERT INTO company_onboarding (company_id,required,steps_json,completed_at,tour_done_at) VALUES ('${id}',0,'{}',UTC_TIMESTAMP(),UTC_TIMESTAMP()) ON DUPLICATE KEY UPDATE completed_at=UTC_TIMESTAMP(),tour_done_at=UTC_TIMESTAMP()`); } catch {} return id; };
 const base = {businessType: 'corporation', accountingBasis: 'accrual', moduleMode: 'both', booksStartDate: '2026-01-01', coaMode: 'default'};

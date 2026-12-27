@@ -5,7 +5,7 @@ import {execFileSync} from 'child_process';
 const A='SEC2';
 execFileSync('mysql',['tegh_gate','-e','DELETE FROM login_attempts']);
 const t=async(id,title,fn)=>{try{const r=await fn();rec(id,A,title,r.ok?'PASS':'FAIL',r.info)}catch(e){rec(id,A,title,'FAIL','error: '+String(e.message).slice(0,300))}};
-const PW='Gate!Owner#2026pw',EMAIL='owner@gate.test';
+const PW=process.env.GATE_OWNER_PW,EMAIL='owner@gate.test';
 
 /* ---------------- auth / session ---------------- */
 await t('AS-01','The session cookie is set HttpOnly + Secure + SameSite=Strict (not stealable by JS, not sent cross-site)',async()=>{
@@ -36,7 +36,7 @@ await t('AS-05','Session and CSRF tokens are stored hashed at rest: the raw cook
   return {ok:hit==='0'&&!!raw,info:`raw cookie present ${!!raw}; rows matching raw value in sessions ${hit} (0 = stored hashed)`}});
 
 await t('AS-06','Login reveals nothing about whether an account exists: a wrong password and a nonexistent email return identical status+code+message, and comparable timing (user-enumeration oracle closed)',async()=>{
-  const call=async email=>{const t0=Date.now();const r=await new S().call('auth/login',{method:'POST',json:{email,password:'DefinitelyWrong#1'},company:false});return {s:r.s,code:r.b?.code,msg:r.b?.error,ms:Date.now()-t0}};
+  const call=async email=>{const t0=Date.now();const r=await new S().call('auth/login',{method:'POST',json:{email,password:'DefinitelyWrong#1'},company:false});return {s:r.s,code:r.b?.code,msg:r.b?.error,ms:Date.now()-t0}}; // secret-scan: allow (a deliberately wrong password for the failed sign-in check)
   const real=[],fake=[];for(let i=0;i<4;i++){real.push(await call('owner@gate.test'));fake.push(await call('ghost-'+Date.now()+Math.random()+'@gate.test'))}
   const same=real.every(x=>x.s===401&&x.code==='invalid_credentials')&&fake.every(x=>x.s===401&&x.code==='invalid_credentials')&&real[0].msg===fake[0].msg;
   const med=a=>a.map(x=>x.ms).sort((p,q)=>p-q)[Math.floor(a.length/2)];

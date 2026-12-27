@@ -1,6 +1,6 @@
 // Final functional test, part V: the large companies' reports against figures summed independently by seed.mjs.
 import {S,rec,save,sql} from '../lib.mjs';import fs from 'fs';
-const A='R161';const o=new S();await o.login('owner@gate.test','Gate!Owner#2026pw');
+const A='R161';const o=new S();await o.login('owner@gate.test',process.env.GATE_OWNER_PW);
 const exps=fs.readdirSync('/srv/gate/t/vol').filter(f=>/^expected-company_.*\.json$/.test(f)).map(f=>JSON.parse(fs.readFileSync('/srv/gate/t/vol/'+f))).filter(e=>/^Volume (Northwind|Lakeshore)/.test(e.name));
 const timed=async(route)=>{const t=Date.now();const r=await o.call(route);return {...r,ms:Date.now()-t}};
 const money=c=>(c<0?'-':'')+'$'+(Math.abs(c)/100).toLocaleString('en-CA',{minimumFractionDigits:2});

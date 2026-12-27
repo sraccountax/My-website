@@ -5,7 +5,7 @@ const ctx=await b.newContext({viewport:{width:vw,height:900},isMobile:vw<800,has
 await ctx.addInitScript(m=>{try{localStorage.setItem('tegh-shell-paint-preference-v1',JSON.stringify({theme:m}))}catch{}},mode);
 const p=await ctx.newPage();await p.route(/clarity\.ms|challenges\.cloudflare|googleapis|gstatic|bing\.com/,r=>r.abort());
 await p.goto('https://gate.test/app.html');await p.waitForSelector('#sr-login-form');
-await p.fill('#sr-login-form input[name=email]','owner@gate.test');await p.fill('#sr-login-form input[name=password]','Gate!Owner#2026pw');await p.click('#sr-login-form button[type=submit]');
+await p.fill('#sr-login-form input[name=email]','owner@gate.test');await p.fill('#sr-login-form input[name=password]',process.env.GATE_OWNER_PW);await p.click('#sr-login-form button[type=submit]');
 await p.waitForFunction(()=>window.TeghPortal&&document.querySelector('.sidebar,.topbar'),null,{timeout:60000});await p.waitForTimeout(1500);
 await p.evaluate(()=>TeghPortal.openTeghPreferences());await p.waitForSelector('[data-tegh-preferences]');await p.locator(`[data-tegh-preferences] input[name=theme][value=${mode}]`).check({force:true});await p.locator('[data-tegh-preferences] button[type=submit]').first().click();await p.waitForTimeout(1200);
 console.log('theme',await p.evaluate(()=>document.documentElement.dataset.teghTheme));

@@ -3,7 +3,7 @@
 import {S, sql, need, mails} from '/srv/gate/t/lib.mjs';
 import fs from 'fs';
 const key = fs.readFileSync('/srv/gate/t/.setup-key', 'utf8').trim();
-const EMAIL = 'demo-owner@gate.test', PW = 'Demo!Owner#2026pw';
+const EMAIL = 'demo-owner@gate.test', PW = process.env.DEMO_OWNER_PW;
 const o = new S();
 let r = await o.call('auth/setup', {method: 'POST', company: false, json: {setupKey: key, email: EMAIL, displayName: 'Synthetic Demo', password: PW}});
 console.log('setup', r.s);

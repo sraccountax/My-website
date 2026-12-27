@@ -28,7 +28,7 @@ const gcd = (a, b) => b ? gcd(b, a % b) : a;
 const lcm = (a, b) => a / gcd(a, b) * b;
 const SPLIT = {QC: [['2100', '1100', 5], ['2115', '1115', 9.975]]}; const parts = (code, pct) => SPLIT[code] || [['2100', '1100', pct]]; const pc = (amt, pct) => amt * Math.round(pct * 1000) / 100000;
 const taxStep = pct => { const m = Math.round(pct * 1000); for (let p = 100; p <= 1000000; p += 100) if ((p * m) % 100000 === 0) return p; return 100; }; // tax = p * pct / 100 in whole cents
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const fyStart = PF.fy === '12-31' ? '2026-01-01' : PF.fy === '06-30' ? '2025-07-01' : PF.fy === '02-28' ? '2026-03-01' : '2025-04-01';
 const co = need('company', await o.call('companies', {method: 'POST', company: false, json: {name: `Setup ${KEY} ${TAG}`, country: PF.country, province: PF.province, businessType: PF.businessType, taxRegistered: !PF.untaxed, taxNumber: PF.untaxed ? '' : (PF.taxNumber || '123456789RT0001'), currency: PF.currency, accountingBasis: PF.basis, moduleMode: 'both', fiscalYearEnd: PF.fy, booksStartDate: '2026-01-01', chartTemplate: 'default', reportingFramework: PF.framework || 'not_set'}}));
 const C = co.company?.id || co.id; o.cid = C; console.error(KEY, C);

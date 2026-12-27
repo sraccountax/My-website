@@ -8,7 +8,7 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   const p = await ctx.newPage();
   await p.goto('https://gate.test/app.html?edition=in'); await p.waitForSelector('#sr-login-form');
   await p.selectOption('#sr-login-form [name=edition]', 'IN');
-  await p.fill('#sr-login-form input[name=email]', EMAIL); await p.fill('#sr-login-form input[name=password]', 'Gate!Member#2026pw'); await p.click('#sr-login-form button[type=submit]');
+  await p.fill('#sr-login-form input[name=email]', EMAIL); await p.fill('#sr-login-form input[name=password]', process.env.GATE_MEMBER_PW); await p.click('#sr-login-form button[type=submit]');
   await p.waitForFunction(() => window.TeghPortal?.openIndiaPayrollSetup && document.querySelector('.srp-page[data-srp-page]'), null, {timeout: 60000});
   await p.evaluate(() => TeghPortal.openIndiaPayrollSetup()); await p.waitForSelector('.r196-employees', {timeout: 20000});
   await p.locator('.r196-employees').screenshot({path: `/srv/gate/ev/shots/r197-list-${w}.png`});

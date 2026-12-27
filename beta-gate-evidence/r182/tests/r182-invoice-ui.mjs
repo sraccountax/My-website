@@ -2,7 +2,7 @@
 import {S, sql, need} from '../lib.mjs';
 import {open} from '../e2e/base.mjs';
 const W = Number(process.env.W || 1440);
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const rel = (await o.call('site-admin', {company: false})).b.groups.release;
 await o.call('site-admin/save', {method: 'POST', company: false, json: {groups: {release: {value: {...rel.value, editIssuedInvoices: 'owner'}, revision: rel.revision}}, reason: 'R182 development check of invoice corrections'}});
 const cid = sql("SELECT id FROM companies WHERE name LIKE 'R182 Ontario%' ORDER BY created_at DESC LIMIT 1"); o.cid = cid;

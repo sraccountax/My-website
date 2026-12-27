@@ -1,5 +1,5 @@
 import {S,sql,rec,check,save,mails} from './lib.mjs';import fs from 'fs';const ids=JSON.parse(fs.readFileSync('ids.json'));const A='CVL';
-const o=new S();await o.login('owner@gate.test','Gate!Owner#2026pw');o.cid=ids.BC;
+const o=new S();await o.login('owner@gate.test',process.env.GATE_OWNER_PW);o.cid=ids.BC;
 let r=await o.call('client-view/links',{method:'POST',json:{clientName:'Test Client Person',clientEmail:'client@gate.test',reports:['profit-loss','balance-sheet'],expiresInDays:7,sendEmail:true}});
 const url=r.b?.link?.url||'';const token=url.split('#')[1]?.replace(/^.*?=/,'')||url.split('#')[1];const linkId=r.b?.link?.id;
 const lm=mails().at(-1);

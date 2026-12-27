@@ -3,7 +3,7 @@
 import {S,sql,need} from '../lib.mjs';import fs from 'fs';
 const [,,NAME,NC,NV,NI,NB,NJ,NBANK]=process.argv;const N={c:+NC,v:+NV,i:+NI,b:+NB,j:+NJ,bank:+NBANK};
 let seed=[...NAME].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;const ri=(a,b)=>a+Math.floor(rnd()*(b-a+1));
-const o=new S();await o.login('owner@gate.test','Gate!Owner#2026pw');
+const o=new S();await o.login('owner@gate.test',process.env.GATE_OWNER_PW);
 const co=need('company',await o.call('companies',{method:'POST',json:{name:NAME,province:'ON',businessType:'corporation',taxRegistered:true,taxNumber:'123456789RT0001',currency:'CAD',accountingBasis:'accrual',moduleMode:'both',fiscalYearEnd:'12-31',booksStartDate:'2026-01-01',chartTemplate:'default'},company:false}));
 const CID=co.company?.id||co.companyId||co.id;o.cid=CID;console.log(NAME,CID);
 const acct=c=>sql(`SELECT id FROM accounts WHERE company_id='${CID}' AND code='${c}'`);const ON=sql(`SELECT id FROM tax_codes WHERE company_id='${CID}' AND code='ON' AND status='active'`);

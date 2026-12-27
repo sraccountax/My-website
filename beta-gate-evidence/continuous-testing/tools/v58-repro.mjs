@@ -2,7 +2,7 @@
 // Each cycle drops accounting_note_lines (as on a fresh install) and sends 8 credit notes at once.
 import {S, sql} from './lib.mjs';
 if (process.env.GATE_DB !== 'tegh_gate2') throw new Error('gate2 only');
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const cid = sql("SELECT id FROM companies WHERE name='Limits L1' ORDER BY created_at DESC LIMIT 1"); o.cid = cid;
 const inv = sql(`SELECT id,issue_date,foreign_subtotal_cents,foreign_tax_cents FROM invoices WHERE company_id='${cid}' AND status IN ('sent','paid') AND foreign_subtotal_cents>1000 ORDER BY id LIMIT 200`).split('\n').map(l => l.split('\t'));
 let used = 0, tot = {ok: 0, fail: 0, codes: {}};

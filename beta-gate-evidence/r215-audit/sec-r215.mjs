@@ -9,7 +9,7 @@ const exact = [...src.matchAll(/\$route === '([^']+)'/g)].map(m => m[1]);
 const prefix = [...src.matchAll(/str_starts_with\(\$route, '([^']+)'\)/g)].map(m => m[1] + 'probe');
 const routes = [...new Set([...exact, ...prefix])].sort();
 const preSession = /^(auth\/(login|register|setup|password-reset|client-incident|mfa\/verify|mfa\/email-send|logout)|client-view\/|public\/|site\/|marketing|health|startup\/)/;
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const cos = (await o.call('companies', {company: false})).b.companies || [];
 o.cid = cos.find(c => c.role === 'owner' && !/India|IN /.test(c.name))?.id || cos[0].id;
 const out = {csrf: [], viewer: [], idor: []};
@@ -24,7 +24,7 @@ for (const r of routes) {
 // Viewer: the second gate user becomes a Viewer of a synthetic company owned by the owner.
 const vid = sql(`SELECT id FROM users WHERE email='otherowner@gate.test'`);
 sql(`INSERT INTO company_members (company_id,user_id,role,status) VALUES ('${o.cid}','${vid}','viewer','active') ON DUPLICATE KEY UPDATE role='viewer',status='active'`);
-const v = new S(); await v.login('otherowner@gate.test', 'Gate!Member#2026pw'); v.cid = o.cid;
+const v = new S(); await v.login('otherowner@gate.test', process.env.GATE_MEMBER_PW); v.cid = o.cid;
 for (const r of routes) {
   if (preSession.test(r) || /^auth\//.test(r) || r === 'companies' || r.startsWith('companies/')) continue;
   for (const m of ['POST', 'PATCH', 'DELETE']) {
@@ -35,7 +35,7 @@ for (const r of routes) {
 sql(`DELETE FROM company_members WHERE company_id='${o.cid}' AND user_id='${vid}'`);
 // Cross-company: ids from companies the owner is not a member of.
 // A company owned by the second user, with real records, that the owner is not a member of.
-const v2 = new S(); await v2.login('otherowner@gate.test', 'Gate!Member#2026pw');
+const v2 = new S(); await v2.login('otherowner@gate.test', process.env.GATE_MEMBER_PW);
 const fc = await v2.call('companies', {method: 'POST', company: false, json: {businessType: 'corporation', country: 'Canada', province: 'ON', taxRegistered: false, moduleMode: 'accounting', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default', currency: 'CAD', name: 'R215 Foreign ' + Date.now().toString(36), accountingBasis: 'accrual'}});
 const foreign = fc.b.company.id; v2.cid = foreign;
 const fcust = (await v2.call('customers', {method: 'POST', json: {name: 'Foreign customer', email: '', phone: '', billingAddress: '1 Ave', country: 'Canada', province: 'ON'}})).b.customer.id;

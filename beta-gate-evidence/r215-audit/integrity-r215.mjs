@@ -2,7 +2,7 @@
 // Independent SQL (not the app's report code) is compared with the app's own reports.
 import {S, sql} from './lib.mjs';
 import fs from 'fs';
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const cos = (await o.call('companies', {company: false})).b.companies || [];
 const q = s => { const v = sql(s); return v === 'NULL' ? '' : v; };
 const n = s => Number(q(s) || 0);

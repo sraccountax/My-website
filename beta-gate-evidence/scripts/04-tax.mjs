@@ -2,7 +2,7 @@
 // Expected amounts are hand-computed and written as literals.
 import {S,sql,rec,check,save,need} from './lib.mjs';import fs from 'fs';
 const ids=JSON.parse(fs.readFileSync('/srv/gate/t/ids.json'));
-const o=new S();await o.login('owner@gate.test','Gate!Owner#2026pw');
+const o=new S();await o.login('owner@gate.test',process.env.GATE_OWNER_PW);
 let CID='';const use=c=>{CID=c;o.cid=c};const A='TAX';
 const acct=code=>sql(`SELECT id FROM accounts WHERE company_id='${CID}' AND code='${code}'`);
 const bal=code=>+sql(`SELECT COALESCE(SUM(jl.debit_cents)-SUM(jl.credit_cents),0) FROM journal_entries je JOIN journal_lines jl ON jl.journal_entry_id=je.id JOIN accounts a ON a.id=jl.account_id WHERE je.company_id='${CID}' AND a.code='${code}' AND je.status='posted'`);

@@ -36,7 +36,7 @@ for(const w of widths)for(const m of modes){
  let key=`${PAGE}-${w}-${m}`;
  try{
  if(PAGE==='signin'){await p.waitForTimeout(800)}else{
-  await p.fill('#sr-login-form input[name=email]',process.env.EMAIL||'owner@gate.test');await p.fill('#sr-login-form input[name=password]',process.env.PW||'Gate!Owner#2026pw');await p.click('#sr-login-form button[type=submit]');
+  await p.fill('#sr-login-form input[name=email]',process.env.EMAIL||'owner@gate.test');await p.fill('#sr-login-form input[name=password]',process.env.PW||process.env.GATE_OWNER_PW);await p.click('#sr-login-form button[type=submit]');
   await p.waitForFunction(()=>window.TeghPortal&&document.querySelector('.sidebar,.topbar'),null,{timeout:60000});await p.waitForTimeout(1200);
   const tv=m.startsWith('auto')?'auto':m;
   await p.evaluate(()=>TeghPortal.openTeghPreferences());await p.waitForSelector('[data-tegh-preferences]');await p.locator(`[data-tegh-preferences] input[name=theme][value=${tv}]`).check({force:true});await p.locator('[data-tegh-preferences] button[type=submit]').first().click();await p.waitForTimeout(1000);

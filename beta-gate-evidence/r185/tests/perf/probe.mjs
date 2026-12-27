@@ -27,7 +27,7 @@ const BUSY='[aria-busy=true],.srp-table-skeleton,.srp-report-loading,.srp-kpi-sk
 async function settle(){let quiet=0;const t0=Date.now();while(Date.now()-t0<90000){const busy=await p.evaluate(B=>!!document.querySelector(B),BUSY).catch(()=>true);if(inflight<=0&&!busy){quiet+=25;if(quiet>=300)return}else quiet=0;await new Promise(r=>setTimeout(r,25))}}
 const ready=async()=>{await p.waitForFunction(()=>window.TeghPortal&&document.querySelector('.sidebar,.topbar'),null,{timeout:90000});await settle()};
 let t=Date.now();await p.goto('https://gate.test/app.html',{waitUntil:'load'});await p.waitForSelector('#sr-login-form input[name=email]',{state:'visible',timeout:60000});await take('1 sign-in page (cold)',Date.now()-t);
-await p.fill('#sr-login-form input[name=email]','owner@gate.test');await p.fill('#sr-login-form input[name=password]','Gate!Owner#2026pw');
+await p.fill('#sr-login-form input[name=email]','owner@gate.test');await p.fill('#sr-login-form input[name=password]',process.env.GATE_OWNER_PW);
 t=Date.now();await p.click('#sr-login-form button[type=submit]');await ready();await take('2 sign-in to dashboard',Date.now()-t-300);
 await p.evaluate(id=>{localStorage.setItem('sr-accountax-company',id);localStorage.setItem('sr-accountax-companies',JSON.stringify([id]))},CO);
 t=Date.now();await p.goto('https://gate.test/app.html',{waitUntil:'load'});await ready();await take('3 reload (warm cache)',Date.now()-t-300);

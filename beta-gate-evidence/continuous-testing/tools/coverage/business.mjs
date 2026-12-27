@@ -15,7 +15,7 @@
 // Usage: node business.mjs <tag>  -> JSON {checks, fail, all}
 import {S, sql, need} from '../lib.mjs';
 const TAG = process.argv[2] || Date.now().toString(36);
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const res = []; const rec = (id, title, ok, ev) => res.push({id, title, ok: !!ok, ev: String(ev).slice(0, 900)});
 const acct = (co, c) => sql(`SELECT id FROM accounts WHERE company_id='${co}' AND code='${c}'`);
 const gl = (co, code, from = '1900-01-01', to = '2026-12-31') => Number(sql(`SELECT COALESCE(SUM(jl.debit_cents-jl.credit_cents),0) FROM journal_lines jl JOIN journal_entries je ON je.id=jl.journal_entry_id JOIN accounts a ON a.id=jl.account_id WHERE je.company_id='${co}' AND je.status='posted' AND a.code='${code}' AND je.entry_date BETWEEN '${from}' AND '${to}'`));

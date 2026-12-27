@@ -4,7 +4,7 @@ import {chromium} from '/opt/node22/lib/node_modules/playwright/index.mjs';
 
 const A = 'R213';
 const t = async (id, title, fn) => { try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', r.info); return r.ok; } catch (e) { rec(id, A, title, 'FAIL', String(e.message || e).slice(0, 600)); return false; } };
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const tag = Date.now().toString(36);
 const acct = (co, code) => sql(`SELECT id FROM accounts WHERE company_id='${co}' AND code='${code}'`);
 const out = async (k, q) => need(k, await o.call(`professional-output/v5980/${k}?${q}`)).output;
@@ -90,7 +90,7 @@ try {
   sql(`DELETE FROM login_attempts`);
   await page.goto('https://gate.test/app.html', {waitUntil: 'networkidle'});
   await page.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, CO);
-  await page.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await page.fill('#sr-login-form input[name=password]', 'Gate!Owner#2026pw');
+  await page.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await page.fill('#sr-login-form input[name=password]', process.env.GATE_OWNER_PW);
   await page.click('#sr-login-form button[type=submit]');
   await page.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar,.topbar'), null, {timeout: 60000}); await page.waitForTimeout(2000);
   await t('R213-07', 'Screen: the Sales & Purchase Document Register lists the five documents, Check postings reports every posted document matching, and a number opens that document', async () => {

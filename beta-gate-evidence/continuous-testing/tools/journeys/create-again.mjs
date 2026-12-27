@@ -11,7 +11,7 @@ const errs = []; p.on('pageerror', e => errs.push(e.message.slice(0, 200))); p.o
 await p.route(/clarity|cloudflare|googleapis|gstatic|bing|turnstile/, r => r.abort());
 await p.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}); sql('DELETE FROM login_attempts');
 await p.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, C);
-await p.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await p.fill('#sr-login-form input[name=password]', 'Gate!Owner#2026pw'); await p.click('#sr-login-form button[type=submit]');
+await p.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await p.fill('#sr-login-form input[name=password]', process.env.GATE_OWNER_PW); await p.click('#sr-login-form button[type=submit]');
 await p.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar'), null, {timeout: 60000}); await p.waitForTimeout(2500);
 const tag = Date.now().toString(36);
 const menu = async (m, i) => { await p.evaluate(([m, i]) => TeghPortal.invokeMenuAction(m, i), [m, i]); await p.waitForTimeout(2500); };

@@ -3,7 +3,7 @@ import {S, sql, rec, save, need} from './lib.mjs';
 
 const A = 'R214';
 const t = async (id, title, fn) => { try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', r.info); return r.ok; } catch (e) { rec(id, A, title, 'FAIL', String(e.message || e).slice(0, 600)); return false; } };
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const tag = Date.now().toString(36);
 let k = 0; const key = p => `r214-${p}-${tag}-${++k}`.padEnd(24, 'x');
 const acct = (co, code) => sql(`SELECT id FROM accounts WHERE company_id='${co}' AND code='${code}'`);
@@ -144,7 +144,7 @@ try {
   await t('R214-13', 'Stock keeper role: counts and transfers are allowed, costs are hidden, and valuation reports and adjustments are refused', async () => {
     const other = sql(`SELECT id FROM users WHERE email='otherowner@gate.test'`);
     sql(`INSERT INTO company_members (company_id,user_id,role,status) VALUES ('${FI}','${other}','stock_keeper','active') ON DUPLICATE KEY UPDATE role='stock_keeper',status='active'`);
-    const kp = new S(); await kp.login('otherowner@gate.test', 'Gate!Member#2026pw'); kp.cid = FI;
+    const kp = new S(); await kp.login('otherowner@gate.test', process.env.GATE_MEMBER_PW); kp.cid = FI;
     const ws = await kp.call('inventory');
     const adj = await kp.call('inventory/adjustments', {method: 'POST', json: {itemId: ws.b.items?.[0]?.id, direction: 'out', quantity: 1, reasonCode: 'damage', date: '2026-09-30'}});
     const rep = await kp.call('professional-output/v5980/inventory-valuation?asOf=2026-09-30');

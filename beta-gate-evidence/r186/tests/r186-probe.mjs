@@ -1,6 +1,6 @@
 // R186 probe: what does the existing Void do to a bank line that was posted as an invoice payment?
 import {S, sql, need} from '../lib.mjs';
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const tag = Date.now().toString(36); let n = 0; const key = p => `r186p-${p}-${tag}-${++n}`.padEnd(20, 'x');
 const CO = need('company', await o.call('companies', {method: 'POST', json: {businessType: 'corporation', country: 'Canada', province: 'ON', taxRegistered: false, moduleMode: 'accounting', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default', currency: 'CAD', accountingBasis: 'accrual', name: 'R186 probe ' + tag}})).company.id;
 o.cid = CO;

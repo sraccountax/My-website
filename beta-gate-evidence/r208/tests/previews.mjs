@@ -6,7 +6,7 @@ const ctx=await b.newContext({viewport:{width:1600,height:900},ignoreHTTPSErrors
 await p.route(/clarity\.ms|challenges\.cloudflare|googleapis|gstatic|bing\.com/,r=>r.abort());
 try{execSync(`mysql tegh_gate -e "DELETE FROM login_attempts"`)}catch{}
 await p.goto('https://gate.test/app.html');await p.waitForSelector('#sr-login-form');
-await p.fill('#sr-login-form input[name=email]','owner@gate.test');await p.fill('#sr-login-form input[name=password]','Gate!Owner#2026pw');await p.click('#sr-login-form button[type=submit]');
+await p.fill('#sr-login-form input[name=email]','owner@gate.test');await p.fill('#sr-login-form input[name=password]',process.env.GATE_OWNER_PW);await p.click('#sr-login-form button[type=submit]');
 await p.waitForFunction(()=>window.TeghPortal&&document.querySelector('.sidebar,.topbar'),null,{timeout:60000});await p.waitForTimeout(1500);
 for(const layout of ['side','top'])for(const theme of ['light','dark'])for(const text of ['comfortable','large'])for(const density of ['comfortable','compact']){
  await p.evaluate(()=>TeghPortal.openTeghPreferences());await p.waitForSelector('[data-tegh-preferences]');const f='[data-tegh-preferences]';

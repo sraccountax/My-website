@@ -3,12 +3,12 @@
 // no column headings. Expected figures come from the generator's own integer-cent arithmetic, not from Tegh code.
 import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';import fs from 'fs';import {S,sql,rec,check,save,need} from './lib.mjs';
 const A='R145';const FX='/srv/gate/t/conv/fx';const X=JSON.parse(fs.readFileSync(FX+'/expected.json'));
-const o=new S();await o.login('owner@gate.test','Gate!Owner#2026pw');
+const o=new S();await o.login('owner@gate.test',process.env.GATE_OWNER_PW);
 const co=need('co',await o.call('companies',{method:'POST',company:false,json:{name:'R145 Statements Inc',province:'ON',country:'Canada',businessType:'corporation',currency:'CAD',accountingBasis:'accrual',moduleMode:'accounting',fiscalYearEnd:'12-31',booksStartDate:'2025-01-01',taxRegistered:true,taxNumber:'123456789RT0001',coaMode:'default'}}));
 const CID=co.company.id;const ids=JSON.parse(fs.readFileSync('/srv/gate/t/ids.json'));ids.R145=CID;fs.writeFileSync('/srv/gate/t/ids.json',JSON.stringify(ids));
 const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium',args:['--no-proxy-server','--host-resolver-rules=MAP gate.test 127.0.0.1']});
 const p=await (await b.newContext({viewport:{width:1440,height:900},ignoreHTTPSErrors:true})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,160)));
-await p.goto('https://gate.test/app.html');await p.fill('#sr-login-form input[name=email]','owner@gate.test');await p.fill('#sr-login-form input[name=password]','Gate!Owner#2026pw');await p.click('#sr-login-form button[type=submit]');
+await p.goto('https://gate.test/app.html');await p.fill('#sr-login-form input[name=email]','owner@gate.test');await p.fill('#sr-login-form input[name=password]',process.env.GATE_OWNER_PW);await p.click('#sr-login-form button[type=submit]');
 await p.waitForFunction(()=>window.TeghPortal&&document.querySelector('.sidebar,.topbar'),null,{timeout:40000});
 await p.evaluate(id=>{localStorage.setItem('sr-accountax-company',id);localStorage.setItem('sr-accountax-companies',JSON.stringify([id]))},CID);await p.goto('https://gate.test/app.html');await p.waitForFunction(()=>window.TeghPortal&&document.querySelector('.sidebar,.topbar'),null,{timeout:40000});
 const t=async(id,title,fn)=>{try{const r=await fn();rec(id,A,title,r.ok?'PASS':'FAIL',r.info||'')}catch(e){rec(id,A,title,'FAIL',e.message.split('\n')[0].slice(0,200))}};

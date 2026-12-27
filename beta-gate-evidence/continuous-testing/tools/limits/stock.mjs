@@ -6,7 +6,7 @@
 import {S, sql, need} from '../lib.mjs'; import fs from 'fs';
 const TAG = process.argv[2] || Date.now().toString(36);
 let seed = [...TAG].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 5); const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296; const ri = (a, b) => a + Math.floor(rnd() * (b - a + 1)); const pick = a => a[Math.floor(rnd() * a.length)];
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const co = need('co', await o.call('companies', {method: 'POST', company: false, json: {name: 'Limits Stock ' + TAG, province: 'ON', businessType: 'corporation', taxRegistered: true, taxNumber: '123456789RT0001', currency: 'CAD', accountingBasis: 'accrual', moduleMode: 'both', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', chartTemplate: 'default'}}));
 const C = co.company?.id || co.id; o.cid = C; console.error('Limits Stock', TAG, C);
 const P = (r, j) => o.call(r, {method: 'POST', json: j}); const probes = []; const tally = (k, r) => { const key = k + ' ' + r.s; probes[key] = (probes[key] || 0) + 1; if (r.s >= 500) probes.push(`${k} ${r.s} ${JSON.stringify(r.b).slice(0, 200)}`); return r; };

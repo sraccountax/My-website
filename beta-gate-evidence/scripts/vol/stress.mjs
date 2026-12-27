@@ -1,7 +1,7 @@
 // Concurrent saves in one company: bills, invoices, payments and expenses at the same moment.
 import {S,sql,need} from '../lib.mjs';
 const W=+(process.argv[2]||16),N=+(process.argv[3]||160);
-const o=new S();await o.login('owner@gate.test','Gate!Owner#2026pw');
+const o=new S();await o.login('owner@gate.test',process.env.GATE_OWNER_PW);
 const co=need('co',await o.call('companies',{method:'POST',json:{name:'Concurrency '+Date.now(),province:'ON',businessType:'corporation',taxRegistered:true,taxNumber:'123456789RT0001',currency:'CAD',accountingBasis:'accrual',moduleMode:'both',fiscalYearEnd:'12-31',booksStartDate:'2026-01-01',chartTemplate:'default'},company:false}));
 const CID=co.company?.id||co.id;o.cid=CID;const acct=c=>sql(`SELECT id FROM accounts WHERE company_id='${CID}' AND code='${c}'`);const ON=sql(`SELECT id FROM tax_codes WHERE company_id='${CID}' AND code='ON' AND status='active'`);
 const c=need('c',await o.call('customers',{method:'POST',json:{name:'C',email:'',phone:'',billingAddress:'1',province:'ON'}})).customer.id;const v=need('v',await o.call('vendors',{method:'POST',json:{name:'V',email:'',address:'',defaultTermsDays:30,currency:'CAD',province:'ON'}})).vendor.id;

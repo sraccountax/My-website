@@ -3,7 +3,7 @@
 // never produced by Tegh's own calculation functions.
 import {S,sql,rec,check,save,need} from './lib.mjs';import fs from 'fs';
 const ids=JSON.parse(fs.readFileSync('/srv/gate/t/ids.json'));
-const o=new S();await o.login('owner@gate.test','Gate!Owner#2026pw');
+const o=new S();await o.login('owner@gate.test',process.env.GATE_OWNER_PW);
 let CID='';const use=c=>{CID=c;o.cid=c};
 const acct=code=>sql(`SELECT id FROM accounts WHERE company_id='${CID}' AND code='${code}'`);
 const gl=()=>{const o2={};for(const l of sql(`SELECT a.code,SUM(jl.debit_cents)-SUM(jl.credit_cents) FROM journal_entries je JOIN journal_lines jl ON jl.journal_entry_id=je.id JOIN accounts a ON a.id=jl.account_id WHERE je.company_id='${CID}' GROUP BY a.code HAVING SUM(jl.debit_cents)-SUM(jl.credit_cents)<>0 ORDER BY a.code`).split('\n').filter(Boolean)){const [c,v]=l.split('\t');o2[c]=+v}return o2};

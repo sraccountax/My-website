@@ -3,7 +3,7 @@
 // Every expected figure is worked out by hand in the comments below; none is computed with Tegh's code.
 import {S,sql,check,rec,save,need} from './lib.mjs';
 const A='R151';
-const o=new S();await o.login('owner@gate.test','Gate!Owner#2026pw');
+const o=new S();await o.login('owner@gate.test',process.env.GATE_OWNER_PW);
 const stamp=Date.now().toString(36);
 const mkCo=async(name,basis)=>need('co',await o.call('companies',{method:'POST',company:false,json:{name,province:'ON',country:'Canada',businessType:'corporation',currency:'CAD',accountingBasis:basis,moduleMode:'accounting',fiscalYearEnd:'12-31',booksStartDate:'2026-01-01',taxRegistered:true,taxNumber:'123456789RT0001',coaMode:'default'}})).company.id;
 const CID=await mkCo('R151 Documents Inc '+stamp,'accrual');o.cid=CID;

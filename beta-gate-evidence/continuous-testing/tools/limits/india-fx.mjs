@@ -3,7 +3,7 @@
 // Usage: node india-fx.mjs <companyId>
 import {S, sql, need} from '../lib.mjs'; import fs from 'fs';
 const CID = process.argv[2]; const F = `/srv/gate/t/limits/expected-in-${CID}.json`; const e = JSON.parse(fs.readFileSync(F));
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw', {edition: 'IN'}); o.cid = CID;
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW, {edition: 'IN'}); o.cid = CID;
 const add = (c, v) => { if (v) e.gl[c] = (e.gl[c] || 0) + v; };
 const jl = id => Object.fromEntries(sql(`SELECT a.code,SUM(jl.debit_cents-jl.credit_cents) FROM journal_lines jl JOIN journal_entries je ON je.id=jl.journal_entry_id JOIN accounts a ON a.id=jl.account_id WHERE je.company_id='${CID}' AND (je.source_id='${id}' OR je.id='${id}') AND je.status='posted' GROUP BY a.code HAVING SUM(jl.debit_cents-jl.credit_cents)<>0`).split('\n').filter(Boolean).map(l => { const [c, v] = l.split('\t'); return [c, +v]; }));
 const R1 = 83250000, R2 = 84000000; const problems = [];

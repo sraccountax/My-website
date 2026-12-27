@@ -2,7 +2,7 @@
 // tax code report usage, dashboard figure mapping, payroll Canada-only, Clarity removal.
 import {S,sql,rec,check,save,need,mails,waitMail} from './lib.mjs';import fs from 'fs';
 const ids=JSON.parse(fs.readFileSync('/srv/gate/t/ids.json'));const A='R141';
-const o=new S();await o.login('owner@gate.test','Gate!Owner#2026pw');
+const o=new S();await o.login('owner@gate.test',process.env.GATE_OWNER_PW);
 const mk=async(json)=>o.call('companies',{method:'POST',company:false,json:{businessType:'corporation',currency:'CAD',accountingBasis:'accrual',moduleMode:'both',fiscalYearEnd:'12-31',booksStartDate:'2026-01-01',...json}});
 const comps=(cid,code)=>sql(`SELECT GROUP_CONCAT(CONCAT(c.name,' ',c.rate_mpct) ORDER BY c.sort_order SEPARATOR ' + ') FROM tax_codes t JOIN tax_code_components c ON c.tax_code_id=t.id WHERE t.company_id='${cid}' AND t.code='${code}'`);
 // ---------- DEF-08 ----------
@@ -69,9 +69,9 @@ const gl=code=>+sql(`SELECT COALESCE(SUM(jl.debit_cents)-SUM(jl.credit_cents),0)
 check('DM-03',A,'Dashboard bank figure = GL 1000 balance (SQL)',ws1.bankBalanceCents,gl('1000'));
 check('DM-04',A,'Dashboard profit = −(4000) − 6000 (SQL), mapped cards listed',[ws1.netIncomeYtdCents,ws1.customMappedCards],[-gl('4000')-gl('6000'),['bank','profit']]);
 r=await o.call('dashboard-mappings',{method:'PUT',json:{card:'profit',plus:[exp],minus:[inc]}});check('DM-05',A,'Wrong account types for profit refused',[r.s,r.b?.code],[422,'dashboard_account_type']);
-const vw=new S();await vw.login('viewer@gate.test','Gate!Member#2026pw').catch(()=>{});vw.cid=ids.BC;r=await vw.call('dashboard-mappings',{method:'PUT',json:{card:'bank',reset:true}});
+const vw=new S();await vw.login('viewer@gate.test',process.env.GATE_MEMBER_PW).catch(()=>{});vw.cid=ids.BC;r=await vw.call('dashboard-mappings',{method:'PUT',json:{card:'bank',reset:true}});
 rec('DM-06',A,'Viewer cannot change dashboard figures',r.s>=400?'PASS':'FAIL',String(r.s));
-const x=new S();await x.login('otherowner@gate.test','Gate!Member#2026pw');x.cid=ids.X;r=await x.call('dashboard-mappings',{method:'PUT',json:{card:'bank',plus:[bankId]}});
+const x=new S();await x.login('otherowner@gate.test',process.env.GATE_MEMBER_PW);x.cid=ids.X;r=await x.call('dashboard-mappings',{method:'PUT',json:{card:'bank',plus:[bankId]}});
 check('DM-07',A,'Another company\'s GL account refused',[r.s,r.b?.code],[422,'dashboard_account_unavailable']);
 await o.call('dashboard-mappings',{method:'PUT',json:{card:'bank',reset:true}});await o.call('dashboard-mappings',{method:'PUT',json:{card:'profit',reset:true}});
 const ws2=(await o.call('workspace/summary')).b.summary;check('DM-08',A,'Reset: dashboard figures back to the standard calculation',[ws2.bankBalanceCents,ws2.netIncomeYtdCents,(ws2.customMappedCards||[]).length],[ws0.bankBalanceCents,ws0.netIncomeYtdCents,0]);

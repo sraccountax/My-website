@@ -3,7 +3,7 @@ import {S, sql} from './lib.mjs';
 import {chromium} from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import fs from 'fs';
 const OUT = process.argv[2] || '/srv/gate/results/perf2.json';
-const o = new S(); await o.login('owner@gate.test', 'Gate!Owner#2026pw');
+const o = new S(); await o.login('owner@gate.test', process.env.GATE_OWNER_PW);
 const NW = sql(`SELECT id FROM companies WHERE name='Volume Northwind Ltd' ORDER BY created_at DESC LIMIT 1`);
 o.cid = NW;
 const med = a => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
@@ -24,7 +24,7 @@ const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push
 await p.route(/clarity|cloudflare|googleapis|gstatic|bing/, r => r.abort());
 await p.goto('https://gate.test/app.html', {waitUntil: 'networkidle'}); sql('DELETE FROM login_attempts');
 await p.evaluate(id => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); }, NW);
-await p.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await p.fill('#sr-login-form input[name=password]', 'Gate!Owner#2026pw');
+await p.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await p.fill('#sr-login-form input[name=password]', process.env.GATE_OWNER_PW);
 let t0 = Date.now(); await p.click('#sr-login-form button[type=submit]');
 await p.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar,.topbar'), null, {timeout: 90000});
 await p.waitForLoadState('networkidle'); const ui = {signInToDashboardMs: Date.now() - t0};

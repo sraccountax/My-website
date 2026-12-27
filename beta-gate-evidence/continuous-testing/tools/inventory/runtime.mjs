@@ -14,8 +14,8 @@ const tagRun = `${role}-${mode}-${layout}-${theme}-${W}-${(sql(`SELECT country F
 const COUNTRY = sql(`SELECT country FROM companies WHERE id='${C}'`) || ''; const EDITION = (sql(`SELECT edition FROM companies WHERE id='${C}'`) || '').trim(); const COUNTRY_TAG = COUNTRY.trim() + (EDITION === 'IN' ? ' (India edition)' : ''); // R225: the India edition is its own matrix value // R222 premium review: wording must fit the company's country
 const findings = [], visited = []; const seen = new Set();
 const note = (kind, where, detail, extra = {}) => { const sig = kind + '|' + where + '|' + String(detail).replace(/\d+/g, '#').slice(0, 120); if (seen.has(sig)) return null; seen.add(sig); const f = {kind, where, detail: String(detail).slice(0, 600), ...extra}; findings.push(f); return f; };
-let email = 'owner@gate.test', pw = 'Gate!Owner#2026pw';
-if (role !== 'owner') { pw = 'Gate!Member#2026pw';
+let email = 'owner@gate.test', pw = process.env.GATE_OWNER_PW;
+if (role !== 'owner') { pw = process.env.GATE_MEMBER_PW;
   // G-21 (R228): each member role signs in as its own synthetic user, so configurations crawled at the same time never change
   // each other's role (the stock keeper run had turned the editor's run into a stock keeper's). Same password as the editor.
   email = role === 'editor' ? 'editor@gate.test' : `${role.replace(/_/g, '-')}@gate.test`;
@@ -23,7 +23,7 @@ if (role !== 'owner') { pw = 'Gate!Member#2026pw';
   // G-18 (R228): the stock-keeper role is added to the role column by the app the first time it is assigned. On a newly
   // installed database the direct insert is refused, so the owner assigns it through the app (Change role), as a person would.
   const direct = role !== 'stock_keeper'; sql(`INSERT INTO company_members (company_id,user_id,role,status) SELECT '${C}',id,'${direct ? role : 'editor'}','active' FROM users WHERE email='${email}' ON DUPLICATE KEY UPDATE role='${direct ? role : 'editor'}',status='active'`);
-  if (!direct) { const own = new S(); await own.login('owner@gate.test', 'Gate!Owner#2026pw'); own.cid = C; const mid = sql(`SELECT id FROM users WHERE email='${email}'`);
+  if (!direct) { const own = new S(); await own.login('owner@gate.test', process.env.GATE_OWNER_PW); own.cid = C; const mid = sql(`SELECT id FROM users WHERE email='${email}'`);
     const r = await own.call('platform/members', {method: 'POST', json: {action: 'change_role', memberId: mid, role: 'stock_keeper'}}); if (r.s !== 200) throw new Error('change_role ' + r.s + ' ' + JSON.stringify(r.b).slice(0, 200)); } }
 const api = new S(); await api.login(email, pw); api.cid = C;
 await api.call('agent/interface-preferences', {method: 'PUT', json: {navigationLayout: layout}});

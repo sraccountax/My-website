@@ -13,7 +13,7 @@ const sqlRaw = q => execFileSync('mysql', [process.env.GATE_DB || 'tegh_gate', '
 const A = 'R170';
 const FX = '/srv/gate/t/r170/fx';
 const X = JSON.parse(fs.readFileSync(FX + '/expected.json'));
-const pw = 'Gate!Owner#2026pw';
+const pw = process.env.GATE_OWNER_PW;
 const stamp = Date.now().toString(36);
 const o = new S(); await o.login('owner@gate.test', pw);
 const CID = need('co', await o.call('companies', {method: 'POST', company: false, json: {name: 'R170 Intelligence Test Ltd ' + stamp, province: 'ON', country: 'Canada', businessType: 'corporation', currency: 'CAD', accountingBasis: 'accrual', moduleMode: 'accounting', fiscalYearEnd: '12-31', booksStartDate: '2026-01-01', taxRegistered: true, taxNumber: '123456789RT0001', coaMode: 'default'}})).company.id;
@@ -255,7 +255,7 @@ await t('II-25', 'The invoice follows the bill: Invoice Intelligence shows it as
 await t('II-26', 'A probable duplicate can be overridden only by an owner or admin, with a reason, and the override is audited; the bill service still refuses a second invoice number', async () => {
   const k = jobs().find(x => x.file === 'F01b.pdf');
   const dup = (JSON.parse(k.analysis).duplicates || []).find(x => x.class === 'probable');
-  const ed = new S(); await ed.login('editor@gate.test', 'Gate!Member#2026pw'); ed.cid = CID;
+  const ed = new S(); await ed.login('editor@gate.test', process.env.GATE_MEMBER_PW); ed.cid = CID;
   const denied = await ed.call('invoice-intel/override', {method: 'POST', json: {jobId: k.id, duplicate: dup.kind + ':' + dup.id, reason: 'Supplier reissued the invoice'}});
   const short = await o.call('invoice-intel/override', {method: 'POST', json: {jobId: k.id, duplicate: dup.kind + ':' + dup.id, reason: 'dup'}});
   const ok = await o.call('invoice-intel/override', {method: 'POST', json: {jobId: k.id, duplicate: dup.kind + ':' + dup.id, reason: 'Checked with the supplier: separate delivery'}});
@@ -285,7 +285,7 @@ await t('II-28', 'Locked period: the date is flagged, a draft can be saved, issu
 
 // ---------------- permissions, isolation, leases ----------------
 await t('II-29', 'A viewer can list invoices but cannot upload, correct, draft or read files as a worker', async () => {
-  const v = new S(); await v.login('viewer@gate.test', 'Gate!Member#2026pw'); v.cid = CID;
+  const v = new S(); await v.login('viewer@gate.test', process.env.GATE_MEMBER_PW); v.cid = CID;
   const list = await v.call('invoice-intel/jobs');
   const fd = new FormData(); fd.append('file', new Blob([fs.readFileSync(`${FX}/F15.pdf`)], {type: 'application/pdf'}), 'x.pdf');
   const up = await v.call('invoice-intel/upload', {method: 'POST', body: fd});

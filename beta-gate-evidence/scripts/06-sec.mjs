@@ -1,8 +1,8 @@
 // Beta gate: security, company isolation, roles, CSRF, throttling, uploads, error leakage, client viewing links.
 import {S,sql,rec,check,save,need,mails,ORIGIN} from './lib.mjs';import fs from 'fs';
 const ids=JSON.parse(fs.readFileSync('/srv/gate/t/ids.json'));const st=JSON.parse(fs.readFileSync('/srv/gate/t/state-bc.json'));
-const A='SEC';const pw='Gate!Member#2026pw';
-const owner=new S();await owner.login('owner@gate.test','Gate!Owner#2026pw');owner.cid=ids.BC;
+const A='SEC';const pw=process.env.GATE_MEMBER_PW;
+const owner=new S();await owner.login('owner@gate.test',process.env.GATE_OWNER_PW);owner.cid=ids.BC;
 const other=new S();await other.login('otherowner@gate.test',pw);other.cid=ids.X;
 const viewer=new S();await viewer.login('viewer@gate.test',pw);viewer.cid=ids.BC;
 const editor=new S();await editor.login('editor@gate.test',pw);editor.cid=ids.BC;
