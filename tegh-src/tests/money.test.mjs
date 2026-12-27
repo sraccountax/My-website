@@ -5,8 +5,14 @@ const read = f => fs.readFileSync(path.join(dir, f), 'utf8');
 function load(locale) {
   const ctx = { Intl, Number, String, Math, BigInt, Map, WeakMap, Array, Object, JSON, Error, isNaN, localStorage: { getItem: () => null }, authCache: {}, companyId: () => '' };
   ctx.numberLocale = () => locale; ctx.baseCur = () => 'CAD';
+  // R232 V-70: browser stand-ins for the number-field check and the refusal message
+  class HTMLInputElement { constructor(type, value) { this.type = type; this.value = value; this.dataset = {}; this.validity = ''; } setCustomValidity(m) { this.validity = m; } }
+  ctx.HTMLInputElement = HTMLInputElement; ctx.handlers = {}; ctx.toasts = [];
+  ctx.document = { addEventListener: (type, fn) => { ctx.handlers['document:' + type] = fn; } };
+  ctx.window = { addEventListener: (type, fn) => { ctx.handlers['window:' + type] = fn; } };
+  ctx.toast = (...a) => ctx.toasts.push(a);
   vm.createContext(ctx);
-  vm.runInContext(`const moneyFormats=new Map();\n${read('core/0004-money.js')}\n${read('core/0220-addDaysIso.js')}\n;globalThis.__t={money,formatCanadianAmount,parseCanadianAmountCents,centsFromInput,decimalTextToCents};`, ctx);
+  vm.runInContext(`const moneyFormats=new Map();\n${read('core/0004-money.js')}\n${read('core/0220-addDaysIso.js')}\n;globalThis.__t={ctx:globalThis,money,formatCanadianAmount,parseCanadianAmountCents,centsFromInput,decimalTextToCents};`, ctx);
   return ctx.__t;
 }
 let fails = 0, n = 0;
@@ -35,4 +41,18 @@ eq('money JPY keeps 2 decimals', /1,234\.56/.test(ca.money(123456, 'JPY')), true
 eq('money INR in en-IN', inr.money(12345678, 'INR'), '₹1,23,456.78');
 // round trip: every cent value from -10.00 to 10.00 survives format -> parse
 for (let c = -1000; c <= 1000; c++) eq(`round trip ${c}`, ca.parseCanadianAmountCents(ca.formatCanadianAmount(c)), c);
+// R232 V-70: a number field holding "1e3" is marked invalid with a message (so the form check stops it), cleared when fixed;
+// other fields and other validity messages are left alone; a refusal nobody caught becomes a visible message
+{
+  const g = ca.ctx, onInput = g.handlers['document:input'], onReject = g.handlers['window:unhandledrejection'];
+  const field = new g.HTMLInputElement('number', '1e3'); onInput({ target: field });
+  eq('V-70 1e3 marked', field.validity, 'Enter the amount as digits, for example 1000.00.');
+  field.value = '1000'; onInput({ target: field }); eq('V-70 cleared when fixed', field.validity, '');
+  const hours = new g.HTMLInputElement('number', '800'); hours.setCustomValidity('Hours must be a number from 0 to 744.'); onInput({ target: hours });
+  eq('V-70 leaves other messages', hours.validity, 'Hours must be a number from 0 to 744.');
+  const text = new g.HTMLInputElement('text', 'e-mail'); onInput({ target: text }); eq('V-70 text fields untouched', text.validity, '');
+  let prevented = 0; onReject({ reason: new Error('Enter a valid amount.'), preventDefault: () => prevented++ });
+  eq('V-70 refusal shown', JSON.stringify(g.toasts.at(-1)), JSON.stringify(['Amount not accepted', 'Enter the amount as digits, for example 1000.00.', 'error'])); eq('V-70 refusal handled', prevented, 1);
+  onReject({ reason: new Error('Network down'), preventDefault: () => prevented++ }); eq('V-70 other errors untouched', prevented, 1);
+}
 console.log(`${n} checks, ${fails} failures`); process.exit(fails ? 1 : 0);
