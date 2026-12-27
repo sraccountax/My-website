@@ -3,7 +3,10 @@
   const byIdIndex=new WeakMap();
   const findById=(list,id)=>{if(!Array.isArray(list))return undefined;let index=byIdIndex.get(list);if(!index||index.size>list.length||index.source!==list.length){index=new Map();index.source=list.length;for(const item of list)if(item&&!index.has(item.id))index.set(item.id,item);byIdIndex.set(list,index)}return index.get(id)};
   const formatCanadianAmount = cents => new Intl.NumberFormat(numberLocale(),{minimumFractionDigits:2,maximumFractionDigits:2}).format((Number(cents)||0)/100);
-  const parseCanadianAmountCents = value => { const text=String(value??'').trim().replace(/[$\s,]/g,''); if(!text)return 0; const amount=Number(text); return Number.isFinite(amount)?Math.round(amount*100):NaN };
+  // R231 V-67: amounts are read as decimal text, not through Number(): '0x10' and '1e3' are not amounts, and a half cent
+  // rounds up (1.005 -> 1.01, -1.005 -> -1.01) instead of following the binary value (1.005*100 = 100.4999…).
+  const decimalTextToCents = text => { const t=String(text??'').trim().replace(/[$\s,]/g,''); if(!t)return 0; if(!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t))return NaN; const negative=t[0]==='-',[whole,fraction='']=t.replace(/^[-+]/,'').split('.'); const cents=BigInt(whole||'0')*100n+BigInt((fraction+'00').slice(0,2))+((fraction[2]||'0')>='5'?1n:0n); return Number(negative?-cents:cents)||0 };
+  const parseCanadianAmountCents = value => decimalTextToCents(value);
   const workflowProgressKey = stepId => `tegh-bookkeeping-done:${authCache?.user?.id||'user'}:${companyId()||'company'}:${stepId}`;
   const workflowManuallyDone = stepId => { try{return localStorage.getItem(workflowProgressKey(stepId))==='1'}catch{return false} };
   const setWorkflowManuallyDone = (stepId,done=true) => { try{ if(done)localStorage.setItem(workflowProgressKey(stepId),'1'); else localStorage.removeItem(workflowProgressKey(stepId)); }catch{} };
