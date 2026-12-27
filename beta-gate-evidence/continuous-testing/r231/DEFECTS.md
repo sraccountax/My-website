@@ -13,6 +13,7 @@
 |---|---|---|
 | G-25 | (R228) one crawl showed Payroll Registers dates beside their labels; not reproduced in 14 opens | Explained by V-68 (a timing race between two scripts); fixed in R231 |
 | G-35 | Gate r231a, 76-r198 UI-03: forcing a click on the hidden Dark radio of Preferences, at the moment the form first appeared, did not change it. Not reproduced in 3 reruns of the suite or 50 forced and real-mouse probes (the app keeps a choice made right after opening). Root cause not proven; the test acted before the page reported it had finished loading, which a person cannot do. | The test waits until the Preferences page is no longer busy, clicks the visible label as a person does, and checks the choice; 5 runs of the suite: 11/11 each. |
+| G-36 | (My error, 27 Dec 22:17 IST) While building R232 I ran `mv R231-CHANGES.md /dev/null` as root, which replaced the /dev/null device with a regular file for a few seconds. | Device recreated at once (`mknod -m 666 /dev/null c 1 3`, checked with a write and a read). The Q7 screenshot run on gate2 continued normally; no gate or gate2 round was running. Files are deleted with `rm`, never moved to /dev/null. |
 
 ## Round r231a (first R231 ZIP, sha c6db5c6c, without V-68)
 - Gate: 1399 PASS, 1 FAIL (UI-03, G-35), 14 INFO. Gate2: 0 server errors, v58 80/80 201, 2458 screens; findings: V-68 (new), two "slow screen" notes gone. Superseded by r231b on the final R231 ZIP.

@@ -7,3 +7,7 @@
   const uiPeriodSelect=(options,label='Standard period')=>`<label>${label}<select name="preset">${options}</select></label>`;
   /** @param {string} [text] @returns {string} the submit button of a report filter */
   const uiGenerateButton=(text='Generate Report')=>`<button class="srp-btn">${text}</button>`;
+  // P3 (Q6): Site & Release Settings › Shared screen parts decides who sees screens drawn with these blocks. Off = every screen
+  // uses its old drawing, without a new package. A server that does not send the setting means everyone.
+  /** @returns {boolean} */
+  const uiBlocksOn=()=>{const mode=authCache?.site?.screenBlocks??'everyone';return mode==='everyone'||(mode==='owner'&&authCache?.user?.platformRole==='platform_owner')};

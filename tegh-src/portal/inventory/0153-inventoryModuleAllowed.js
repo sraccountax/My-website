@@ -7,7 +7,7 @@
       const a=await auth(),company=companyAccess(a)||{},period=standardPeriod('fiscal-ytd',String(company.fiscalYearEnd||'12-31'));
       const st={start:period.start,end:period.end,asOf:todayIso()};
       const render=()=>{
-        body.innerHTML=`<section class="srp-card"><form class="srp-report-period" data-r214-inv-report>${meta[2]?`<label>As of<input name="asOf" type="date" value="${esc(st.asOf)}" required></label>`:`<label>From<input name="start" type="date" value="${esc(st.start)}" required></label><label>To<input name="end" type="date" value="${esc(st.end)}" required></label>`}<button class="srp-btn">Show</button></form><div class="srp-table-wrap"><p>Loading…</p></div></section>`;
+        body.innerHTML=`<section class="srp-card"><form class="srp-report-period" data-r214-inv-report>${meta[2]?`<label>As of<input name="asOf" type="date" value="${esc(st.asOf)}" required></label>`:`${uiBlocksOn()?uiDateRange({start:st.start,end:st.end}):`<label>From<input name="start" type="date" value="${esc(st.start)}" required></label><label>To<input name="end" type="date" value="${esc(st.end)}" required></label>`}`}<button class="srp-btn">Show</button></form><div class="srp-table-wrap"><p>Loading…</p></div></section>`;
         $('[data-r214-inv-report]',body).onsubmit=e=>{e.preventDefault();const f=e.currentTarget;['start','end','asOf'].forEach(k=>{if(f.elements[k])st[k]=f.elements[k].value});render()};
         setPageReportOutput(body,{route:`report-${key}`,params:meta[2]?{asOf:st.asOf}:{start:st.start,end:st.end}});
       };

@@ -135,8 +135,8 @@
       const load=async()=>{
         const result=await consolidatedFinancialReport(kind,start,end),currency=result.currency||company.currency||baseCur(),rows=result.rows||[],totals=result.totals||{};
         const filter=kind==='profit-loss'
-          ?`<form class="srp-report-period" data-financial-filter><label>Standard period<select name="preset">${periodOptions(fiscalEnd)}</select></label><label>From<input name="start" type="date" value="${esc(start)}" required></label><label>To<input name="end" type="date" value="${esc(end)}" required></label><button class="srp-btn">Generate Report</button></form>`
-          :`<form class="srp-report-period" data-financial-filter><label>Standard period<select name="preset">${periodOptions(fiscalEnd)}</select></label><input name="start" type="hidden" value="${esc(start)}"><label>As of<input name="end" type="date" value="${esc(end)}" required></label><button class="srp-btn">Generate Report</button></form>`;
+          ?`<form class="srp-report-period" data-financial-filter>${uiBlocksOn()?uiPeriodSelect(periodOptions(fiscalEnd)):`<label>Standard period<select name="preset">${periodOptions(fiscalEnd)}</select></label>`}${uiBlocksOn()?uiDateRange({start:start,end:end}):`<label>From<input name="start" type="date" value="${esc(start)}" required></label><label>To<input name="end" type="date" value="${esc(end)}" required></label>`}<button class="srp-btn">Generate Report</button></form>`
+          :`<form class="srp-report-period" data-financial-filter>${uiBlocksOn()?uiPeriodSelect(periodOptions(fiscalEnd)):`<label>Standard period<select name="preset">${periodOptions(fiscalEnd)}</select></label>`}<input name="start" type="hidden" value="${esc(start)}"><label>As of<input name="end" type="date" value="${esc(end)}" required></label><button class="srp-btn">Generate Report</button></form>`;
         let headers=[],tableRows=[],kpis=[];
         if(kind==='profit-loss'){
           headers=['Code','Account','Type','Amount'];tableRows=rows.map(r=>[r.code,r.name,titleCasePhrase(r.type),money(r.amountCents,currency)]);

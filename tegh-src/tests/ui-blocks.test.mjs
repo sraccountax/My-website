@@ -31,6 +31,23 @@ for (const file of sources) {
   }
   for (const m of src.matchAll(/<button class="srp-btn">(Generate Report|Update)<\/button>/g)) { sites.button++; eq(`${rel} button`, t.uiGenerateButton(m[1]), m[0]); }
 }
+// P3.2: every switched site gives the same markup with the shared parts on and off
+const switched = { n: 0 };
+for (const file of sources) {
+  const src = fs.readFileSync(file, 'utf8'), rel = path.relative(dir, file);
+  for (const m of src.matchAll(/\$\{uiBlocksOn\(\)\?(ui(?:DateRange|PeriodSelect)\([^`]*?\)):`([^`]*)`\}/g)) {
+    switched.n++;
+    for (const [a, b] of values) {
+      const scope = { periodOptions: () => '<option value="ytd">Year to date</option>', fiscalEnd: '12-31', uiDateRange: t.uiDateRange, uiPeriodSelect: t.uiPeriodSelect };
+      const names = [...m[2].matchAll(/esc\(([\w.]+)\)/g)].map(x => x[1]);
+      names.forEach((expr, i) => { const k = expr.split('.'); let o = scope; for (const x of k.slice(0, -1)) o = o[x] ??= {}; o[k.at(-1)] = i ? b : a; });
+      const on = vm.runInNewContext(m[1], { ...scope, esc: t.esc }), off = run(m[2], scope);
+      eq(`${rel} switched site ${m[1]} ${JSON.stringify([a, b])}`, on, off);
+    }
+  }
+}
+console.log(`switched sites: ${switched.n}`);
+if (!switched.n) { fails++; console.log('FAIL no switched sites found'); }
 eq('default label', t.uiPeriodSelect('x'), '<label>Standard period<select name="preset">x</select></label>');
 eq('default button', t.uiGenerateButton(), '<button class="srp-btn">Generate Report</button>');
 eq('not required', t.uiDateRange({ start: 'a', end: 'b', required: false }), '<label>From<input name="start" type="date" value="a"></label><label>To<input name="end" type="date" value="b"></label>');
