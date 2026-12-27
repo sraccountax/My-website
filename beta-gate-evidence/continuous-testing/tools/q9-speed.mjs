@@ -9,6 +9,7 @@ import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
 const [cid, menuFile, outFile, baseFile] = process.argv.slice(2);
 const B = 'https://gate.test:8445', REPEAT = +(process.env.REPEAT || 3);
 const menu = JSON.parse(fs.readFileSync(menuFile, 'utf8')).filter(([m, a]) => a);
+const label = a => typeof a === 'object' ? (a.tab ? a.tab + ' › ' : '') + String(a.card).replace(/([a-z])([A-Z])/, '$1 ¦ $2').split(' ¦ ')[0] : a;
 const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-proxy-server', '--host-resolver-rules=MAP gate.test 127.0.0.1'] });
 const W = +(process.env.WIDTH || 1440), H = W < 600 ? 844 : 900;
 const p = await (await b.newContext({ viewport: { width: W, height: H }, ignoreHTTPSErrors: true, colorScheme: process.env.SCHEME || 'light', ...(W < 600 ? { isMobile: true, hasTouch: true } : {}) })).newPage();
@@ -23,10 +24,9 @@ const times = {};
 for (let pass = 0; pass < REPEAT; pass++) for (const [m, a] of menu) {
   // the item is opened by a sidebar click (G-40); the time runs from the click to the first frame where the newest page is
   // new or has new content, with no busy marker and no "Loading…" text
-  await p.evaluate(() => { const pages = [...document.querySelectorAll('.srp-page')]; pages.forEach(pg => pg.dataset.q9old = '1'); window.__q9before = pages.at(-1)?.innerHTML ?? ''; });
-  const t0 = Date.now(); const opened = await openItem(p, m, a).catch(() => false);
+  let t0 = 0; const opened = await openItem(p, m, a, { beforeClick: async () => { await p.evaluate(() => { const pages = [...document.querySelectorAll('.srp-page')]; pages.forEach(pg => pg.dataset.q9old = '1'); window.__q9before = pages.at(-1)?.innerHTML ?? ''; }); t0 = Date.now(); } }).catch(() => false);
   const ms = !opened ? -1 : await p.waitForFunction(() => { const pg = [...document.querySelectorAll('.srp-page')].pop(); return pg && (!pg.dataset.q9old || pg.innerHTML !== window.__q9before) && !pg.querySelector('[aria-busy=true],.srp-loading,.srp-report-loading') && pg.getAttribute('aria-busy') !== 'true' && !/Loading…/.test(pg.innerText); }, null, { timeout: 20000, polling: 'raf' }).then(() => Date.now() - t0, () => null);
-  (times[`${m} › ${a}`] ??= []).push(ms);
+  (times[`${m} › ${label(a)}`] ??= []).push(ms);
   await p.waitForTimeout(300);
 }
 const med = v => { const s = v.filter(x => typeof x === 'number' && x >= 0).sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : null };

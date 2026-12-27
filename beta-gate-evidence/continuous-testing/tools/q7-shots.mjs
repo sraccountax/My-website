@@ -7,6 +7,7 @@ const [cid, menuFile, outDir, scheme = 'light', width = '1440'] = process.argv.s
 const B = 'https://gate.test:8445', W = +width, H = W < 600 ? 844 : 900;
 fs.mkdirSync(outDir, { recursive: true });
 const menu = JSON.parse(fs.readFileSync(menuFile, 'utf8')).filter(([m, a]) => a);
+const label = a => typeof a === 'object' ? (a.tab ? a.tab + ' › ' : '') + String(a.card).replace(/([a-z])([A-Z])/, '$1 ¦ $2').split(' ¦ ')[0] : a;
 const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-proxy-server', '--host-resolver-rules=MAP gate.test 127.0.0.1', '--font-render-hinting=none', '--disable-lcd-text'] });
 const ctx = await b.newContext({ viewport: { width: W, height: H }, ignoreHTTPSErrors: true, colorScheme: scheme, reducedMotion: 'reduce', ...(W < 600 ? { isMobile: true, hasTouch: true } : {}) });
 const p = await ctx.newPage();
@@ -23,14 +24,14 @@ const list = [];
 for (const [i, [m, a]] of menu.entries()) {
   const name = `${String(i).padStart(3, '0')}-${(m + '-' + a).replace(/[^A-Za-z0-9]+/g, '-').slice(0, 60)}.png`;
   await p.evaluate(() => document.querySelectorAll('.srp-page').forEach(pg => pg.dataset.q7old = '1'));
-  if (!(await openItem(p, m, a).catch(() => false))) { list.push({ name, where: `${m} › ${a}`, skipped: true, reason: 'item did not open' }); continue; }
+  if (!(await openItem(p, m, a).catch(() => false))) { list.push({ name, where: `${m} › ${label(a)}`, skipped: true, reason: 'item did not open' }); continue; }
   await p.waitForFunction(() => { const pg = [...document.querySelectorAll('.srp-page')].pop(); return pg && !pg.querySelector('[aria-busy=true],.srp-loading,.srp-report-loading') && !/Loading…/.test(pg.innerText) }, null, { timeout: 20000 }).catch(() => {});
   await p.waitForTimeout(700);
   await p.evaluate(() => { document.activeElement?.blur?.(); window.scrollTo(0, 0); });
   // G-34: a field can take focus after the screen settles (Upload Statement); clear focus again just before the picture
   await p.waitForTimeout(300); await p.evaluate(() => document.activeElement?.blur?.());
   await p.screenshot({ path: `${outDir}/${name}`, fullPage: false });
-  list.push({ name, where: `${m} › ${a}` });
+  list.push({ name, where: `${m} › ${label(a)}` });
 }
 fs.writeFileSync(`${outDir}/index.json`, JSON.stringify(list, null, 1));
 console.log(`${list.length} screens to ${outDir}`);
