@@ -1,7 +1,7 @@
 {
- "source": "r227-portal.js",
- "sha256": "478618f021525f5b4fe046a2734ffc8f52c1cc4c0b5e50c2530fb46fe2c4c5c4",
- "bytes": 2247739,
+ "source": "R228 tegh-portal-v5990.js with the release token 5990-r227-p1 (the package step sets the real token)",
+ "sha256": "8528fabac3656e3896afda8dc8ed9125dc34661042b2c77b7f7b8c05a7352e52",
+ "bytes": 2248775,
  "chunks": [
   {
    "file": "core/0000-TeghPortal.js",
@@ -30,11 +30,25 @@
    ]
   },
   {
+   "file": "core/0002a-countryPacks.js",
+   "area": "core",
+   "declarations": [
+    "teghCountryPacks",
+    "countryHook",
+    "countryValue"
+   ]
+  },
+  {
    "file": "india/0003-indiaEdition.js",
    "area": "india",
    "declarations": [
     "indiaEdition"
    ]
+  },
+  {
+   "file": "india/0003a-indiaPack.js",
+   "area": "india",
+   "declarations": []
   },
   {
    "file": "core/0004-money.js",
@@ -1619,8 +1633,8 @@
    ]
   },
   {
-   "file": "core/0187-openGstSummary.js",
-   "area": "core",
+   "file": "india/0187-openGstSummary.js",
+   "area": "india",
    "declarations": [
     "openGstSummary",
     "openGstReturns"
@@ -1655,8 +1669,8 @@
    ]
   },
   {
-   "file": "core/0191-IN_TERMS.js",
-   "area": "core",
+   "file": "india/0191-IN_TERMS.js",
+   "area": "india",
    "declarations": [
     "IN_TERMS",
     "inTerm",

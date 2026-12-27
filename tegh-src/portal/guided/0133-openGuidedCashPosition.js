@@ -11,7 +11,7 @@
       {icon:'$',name:'Cash Position',desc:'Where your cash stands',note:'Current book balances across your financial accounts.',action:()=>openGuidedCashPosition()},
       {icon:'AR',name:'Money Owed To Me',desc:'What customers still owe you',note:'Open customer invoices and ageing.',action:()=>openAgeing('receivable','Reports')},
       {icon:'AP',name:'Money I Owe',desc:'What you still owe suppliers',note:'Open vendor invoices and ageing.',action:()=>openAgeing('payable','Reports')},
-      {icon:'%',name:'Tax Summary',desc:canadaCompany()?'Your GST/HST/PST position':indiaEdition()?'Your GST position':'Your sales tax position',note:'Tax-control balances from the same accounting records.',action:()=>openWorkspaceReport('tax-summary','Reports')}
+      {icon:'%',name:'Tax Summary',desc:canadaCompany()?'Your GST/HST/PST position':countryValue('taxSummaryDesc','Your sales tax position'),note:'Tax-control balances from the same accounting records.',action:()=>openWorkspaceReport('tax-summary','Reports')}
     ];
     const hiddenNames=new Set(['Financial Analyst','Profit and Loss','Receivable Ageing','Payable Ageing','GST/HST/PST Summary']);
     const more=visibleReportCatalog().filter(item=>!hiddenNames.has(item.name));

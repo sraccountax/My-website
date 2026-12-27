@@ -12,7 +12,8 @@ export L=$(python3 -c "import json;print(json.load(open('/srv/gate2/expected-L1.
 eval "$(grep -o 'IN=[^;]*; INE=[^;]*; UK=[^;]*' $O/p0-setup.log | tr -d ' ' | tr ';' '\n' | sed 's/^/export /')"
 echo "L=$L IN=$IN INE=$INE UK=$UK"
 E0=$(wc -l < /srv/gate2/apache-error.log)
-bash crawl-par.sh $O/crawl-seq $ROUND 1; echo "sequential crawl done $(date -u +%H:%M)"
+# Speed-up 1 proved in r228c: the sequential crawl runs only when CRAWL_SEQ=1.
+[ "${CRAWL_SEQ:-0}" = 1 ] && { bash crawl-par.sh $O/crawl-seq $ROUND 1; echo "sequential crawl done $(date -u +%H:%M)"; }
 bash crawl-par.sh $O/crawl-par4 $ROUND 4; echo "parallel-4 crawl done $(date -u +%H:%M)"
 echo "server errors during crawls: $(tail -n +$((E0+1)) /srv/gate2/apache-error.log | grep -c 'Tegh API error')"
 CYCLES=10 timeout 900 node v58-repro.mjs > $O/v58-repro.log 2>&1; echo "v58 rc=$?"; tail -1 $O/v58-repro.log

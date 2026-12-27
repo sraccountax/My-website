@@ -27,7 +27,7 @@
     const b=await r.json().catch(()=>({}));
     if(requestGeneration!==authRequestGeneration||selection!==JSON.stringify(selectedCompanyIds()))throw staleClientRead();
     if(!r.ok){if(r.status===401||r.status===403){authCache=null;authLoadedAt=0;clearClientScope()}throw Object.assign(Error(userFacingError(b.error||'Sign in is required.','Sign in is required.')),{status:r.status,code:'authentication_required'})}
-    authCache=reconcileCompanySelection(b);document.documentElement.dataset.teghEdition=indiaEdition()?'IN':'CA';authLoadedAt=Date.now();applySiteFlags();installBetaNotice();window.TeghReferenceUI?.setIdentity?.(authCache.user||{});window.TeghRegistersR23?.setUser(authCache.user?.id||'');observeClientScope();return authCache;
+    authCache=reconcileCompanySelection(b);document.documentElement.dataset.teghEdition=countryValue('edition','CA');authLoadedAt=Date.now();applySiteFlags();installBetaNotice();window.TeghReferenceUI?.setIdentity?.(authCache.user||{});window.TeghRegistersR23?.setUser(authCache.user?.id||'');observeClientScope();return authCache;
   }
   function confirmedAccountingCommit(route,method,input,result){
     if(['GET','HEAD','OPTIONS'].includes(method))return null;

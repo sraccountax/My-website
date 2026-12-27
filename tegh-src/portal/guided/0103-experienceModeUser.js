@@ -6,8 +6,8 @@
   function experienceModeKey(targetCompanyId=companyId()||'new-company'){return `tegh-experience-mode-v2:${experienceModeUser()}:${targetCompanyId||'new-company'}`}
   /* R225 (owner): Guided mode is for Canadian companies only. Its screens and words follow Canadian rules (GST/HST, CRA, GIFI).
      A company in any other country, or on the India edition, always uses Full Accounting. A company with no country yet is treated as Canadian (older companies). */
-  function guidedAllowed(){if(indiaEdition())return false;let co=null;try{co=companyAccess(authCache)}catch{}const country=co?.country;return !country||countryIsCanada(country)}
-  function guidedBlockedNote(){let co=null;try{co=companyAccess(authCache)}catch{}const where=indiaEdition()?'India companies':(co?.country?`Companies in ${co.country}`:'Companies outside Canada');return `Guided mode is for Canadian companies. ${where} use Full Accounting.`}
+  function guidedAllowed(){if(countryValue('guidedBlocked',false))return false;let co=null;try{co=companyAccess(authCache)}catch{}const country=co?.country;return !country||countryIsCanada(country)}
+  function guidedBlockedNote(){let co=null;try{co=companyAccess(authCache)}catch{}const where=countryValue('guidedBlockedWhere','')||(co?.country?`Companies in ${co.country}`:'Companies outside Canada');return `Guided mode is for Canadian companies. ${where} use Full Accounting.`}
   function normalizeExperienceMode(mode){return mode==='self'?'accountant':(['owner','accountant'].includes(mode)?mode:'')}
   function experienceMode(){
     // IN-1: guided (owner) mode's screens and words are Canadian (GST/HST, CRA). The India edition uses the full

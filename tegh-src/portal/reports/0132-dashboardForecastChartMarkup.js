@@ -164,4 +164,4 @@
     const access=companyAccess(authCache),permissions=Array.isArray(access?.permissions)?access.permissions:[];
     return permissions.includes('*')||permissions.includes(item.permission);
   }
-  function visibleReportCatalog(){return reportCatalog.filter(item=>reportPermissionAllowed(item)&&!((item.name==='GIFI Report'||item.name==='GST/HST/PST Summary')&&!canadaCompany())&&!(item.india&&!indiaEdition())&&!(indiaEdition()&&(INDIA_HIDDEN_ITEMS.has(item.name)||item.group==='Payroll'||item.group==='Tax Reports')))}
+  function visibleReportCatalog(){return reportCatalog.filter(item=>reportPermissionAllowed(item)&&!((item.name==='GIFI Report'||item.name==='GST/HST/PST Summary')&&!canadaCompany())&&!(item.india&&!countryValue('indiaReports',false))&&!countryValue('hidesReport',false,item))}

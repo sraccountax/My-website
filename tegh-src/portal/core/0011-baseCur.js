@@ -21,10 +21,10 @@
   };
   const r157Icon=(name,cls='')=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${R157_ICON[name]||''}</svg>`;
   const R157_STEPS={
-    company:{title:'Your company',short:'Company',get lead(){return indiaEdition()?'Name, address, financial year, GST registration and time zone. This step is complete once the company exists.':'Name, address, fiscal year, sales tax registration and time zone. This step is complete once the company exists; you can review the details at any time.'}},
+    company:{title:'Your company',short:'Company',get lead(){return countryValue('setupLead_company','Name, address, fiscal year, sales tax registration and time zone. This step is complete once the company exists; you can review the details at any time.')}},
     chart:{title:'Chart of accounts',short:'Chart of accounts',lead:'The list of general ledger accounts every transaction is posted to. Bring yours from another system, start from Tegh’s standard chart, or build it yourself.'},
-    tax:{title:'Sales tax codes',short:'Tax codes',get lead(){return indiaEdition()?'GST codes (CGST + SGST or IGST) made from the GST rate rules you approve in India Masters, each linked to its GL accounts.':'The GST/HST, PST or QST codes on your invoices and bills, each linked to the GL accounts it posts to. Import them, start from Tegh’s Canadian codes, or create your own.'}},
-    banks:{title:'Bank and card accounts',short:'Bank accounts',get lead(){return indiaEdition()?'The current, savings, cash credit and credit card accounts you will import statements for. Each one is linked to its own GL account.':'The chequing, savings and credit card accounts you will import statements for. Each one is linked to its own GL account.'}},
+    tax:{title:'Sales tax codes',short:'Tax codes',get lead(){return countryValue('setupLead_tax','The GST/HST, PST or QST codes on your invoices and bills, each linked to the GL accounts it posts to. Import them, start from Tegh’s Canadian codes, or create your own.')}},
+    banks:{title:'Bank and card accounts',short:'Bank accounts',get lead(){return countryValue('setupLead_banks','The chequing, savings and credit card accounts you will import statements for. Each one is linked to its own GL account.')}},
     imports:{title:'Bring in your data',short:'Data import',lead:'Customers, vendors, products, unpaid invoices and opening balances from your previous system. Import what you have; skip anything you will enter as you go.'},
     team:{title:'Team and invoices',short:'Team & invoices',lead:'Invite your bookkeeper or accountant and choose how your invoices look. If you work alone, mark this step complete.'}
   };

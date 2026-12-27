@@ -22,7 +22,7 @@
     [...nav.querySelectorAll(':scope > button')].forEach(button=>{const label=navigationLabelFromButton(button)||button.dataset.srpLabel;if(label==='My account'){const sub=button.nextElementSibling;if(sub?.classList.contains('srp-subnav'))sub.remove();button.remove()}});
     installAgentCenterUtility();installSettingsUtility();installSideUtilityControls();installSidebarSearch();
     const accessSnapshot=companyAccess(authCache)||{};
-    const navSignature=JSON.stringify([mode,indiaEdition()?'IN':'CA',companyId()||'',String(accessSnapshot.role||''),...(Array.isArray(accessSnapshot.permissions)?[...accessSnapshot.permissions].sort():[])]);
+    const navSignature=JSON.stringify([mode,countryValue('edition','CA'),companyId()||'',String(accessSnapshot.role||''),...(Array.isArray(accessSnapshot.permissions)?[...accessSnapshot.permissions].sort():[])]);
     const renderedParents=[...nav.querySelectorAll(':scope > button.srp-nav-parent[data-srp-nav="1"]')];
     const renderedLabels=new Set(renderedParents.map(button=>button.dataset.srpLabel).filter(Boolean));
     // R221 L-24: rows a role may not see are removed after rendering (R220 R-01); they do not make the navigation stale.

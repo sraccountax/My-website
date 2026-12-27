@@ -38,7 +38,7 @@
       const access=companyAccess(session),org=w.organization||{},base=org.currency||baseCur(),codesMode=org.taxSetupMode==='codes',taxCodes=(w.taxCodes||[]).filter(c=>c.status!=='inactive');
       const parties=((customer?w.customers:w.vendors)||[]).filter(p=>p.status!=='inactive'&&p.active!==false);
       // IN-3: GST in an India company: place of supply, the GST codes of the current supply type, and "Auto" = the item's GST rate rule.
-      const gst=codesMode&&indiaEdition()?await api('india/gst/context',{noCache:true}).catch(()=>null):null;
+      const gst=codesMode&&countryHook('noteTaxContext')?await countryHook('noteTaxContext')():null;
       const gstOn=!!gst;
       const products=(productList||[]).filter(p=>p.active!==false),templates=w.invoiceTemplates||[];
       const glAccounts=(w.accounts||[]).filter(a=>a.active!==false&&!a.isControl&&!a.systemControl&&String(a.code||'')!=='9999'&&(customer?a.type==='income':['expense','asset'].includes(a.type)));

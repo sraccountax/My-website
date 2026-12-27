@@ -49,7 +49,7 @@
     bind();document.addEventListener('DOMContentLoaded',bind);setInterval(bind,2000);
   })();
   return {
-    isIndiaEdition:()=>indiaEdition(), // R192: read by the advanced screens
+    isIndiaEdition:()=>countryValue('edition','CA')==='IN', // R192: read by the advanced screens
     listReports:()=>visibleReportCatalog().map(item=>item.name), // R192: the reports this user can open here
     baseCurrency: baseCur, // R181: base currency of the open company (CAD for Canadian companies)
     openDocumentEditor,openInvoiceDetails,openDocumentView,editInvoice:id=>openDocumentEditor('customer',{editId:id,editType:'invoice'}),
@@ -86,7 +86,7 @@
     openOnboarding,openTeghTour,loadOnboarding,
     openReconciliation:()=>openBankReconciliation(),
     // R187.
-    salesTaxName:()=>canadaCompany()?'GST/HST':indiaEdition()?'GST':'sales tax',canadaCompany,openSourceRecord,openWorldPayroll,openJournalEntry,openInterbankJournal,openReportsDashboard,openBankReconciliationCompletion,openBankReconciliationReport,openDocumentEditor,openDocumentView,openGifiReport,openDayBook,openIndiaMasters,openGstSummary,openGstReturns,openIndiaPayroll,openIndiaGstSetup,openIndiaTaxSetup,openIndiaPayrollSetup,openIndiaTds,openIndiaHome,openIndiaHelp,openCompanyDetails,openCompanySetup,openCustomers,
+    salesTaxName:()=>canadaCompany()?'GST/HST':countryValue('salesTaxName','sales tax'),canadaCompany,openSourceRecord,openWorldPayroll,openJournalEntry,openInterbankJournal,openReportsDashboard,openBankReconciliationCompletion,openBankReconciliationReport,openDocumentEditor,openDocumentView,openGifiReport,openDayBook,openIndiaMasters,openGstSummary,openGstReturns,openIndiaPayroll,openIndiaGstSetup,openIndiaTaxSetup,openIndiaPayrollSetup,openIndiaTds,openIndiaHome,openIndiaHelp,openCompanyDetails,openCompanySetup,openCustomers,
     openGuidedStatements,openGuidedMapping,openConnectAccountant,
     openTradeDocuments, // R213
     openInventory,openInventoryReport,openProductActivityReport, // R214 (R218: Product Activity has its own name)

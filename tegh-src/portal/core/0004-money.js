@@ -16,6 +16,6 @@
     if(!f){const o={...(options||{})};if(!o.dateStyle&&!o.timeStyle&&!('weekday' in o||'year' in o||'month' in o||'day' in o))Object.assign(o,{year:'numeric',month:'numeric',day:'numeric'});f=new Intl.DateTimeFormat(loc,o);dateFormats.set(key,f)}
     return f.format(parsed);
   };
-  const date = value => {if(indiaEdition()){const raw=String(value??'').trim().slice(0,10);if(/^\d{4}-\d{2}-\d{2}$/.test(raw))return `${raw.slice(8,10)}-${raw.slice(5,7)}-${raw.slice(0,4)}`}return displayDate(value,{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})};
+  const date = value => {const packDate=countryValue('shortDate',undefined,value);if(packDate!==undefined)return packDate;return displayDate(value,{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})};
   const longDate = value => displayDate(value,{month:'long',day:'numeric',year:'numeric'});
   const formatDateTime = value => { try { if(!value)return '—'; const raw=String(value).replace(' ','T'), normalized=/(?:Z|[+-]\d{2}:?\d{2})$/i.test(raw)?raw:`${raw}Z`; const parsed=new Date(normalized); return Number.isNaN(parsed.getTime())?String(value):parsed.toLocaleString('en-CA'); } catch { return String(value||'—'); } };

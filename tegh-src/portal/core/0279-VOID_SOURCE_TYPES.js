@@ -103,7 +103,7 @@
     if(type.includes('vendor_payment'))return openPayments('vendor');
     if(type.includes('expense'))return openExpenseVouchers();
     if(type.startsWith('world_pay_run'))return openWorldPayroll('runs',String(sourceId||'')); // R223: the exact pay run of the payroll for every country
-    if(type.startsWith('india_pay_run'))return indiaEdition()?openIndiaPayroll('registers'):openWorldPayroll('register');
+    if(type.startsWith('india_pay_run')){const packOpen=countryHook('openPayrollRegister');return packOpen?packOpen():openWorldPayroll('register')}
     if(type.includes('payroll'))return canadaCompany()?openPayrollHistory():openWorldPayroll('register');
     if(type.includes('journal'))return openManualJournals();
     toast('Source workspace unavailable','Open the module shown in the Source column and locate the voucher there.','error');

@@ -15,7 +15,7 @@
     return{start:`${year}-01-01`,end:today};
   }
   function periodOptions(fiscalYearEnd='12-31'){
-    const fy=indiaEdition()?'financial year':'fiscal year',F=indiaEdition()?'Financial year':'Fiscal year',d=v=>indiaEdition()?`${v.slice(8,10)}-${v.slice(5,7)}-${v.slice(0,4)}`:v;
+    const fy=countryValue('yearWord','fiscal year'),F=countryValue('YearWord','Fiscal year'),d=v=>countryValue('periodDate',v,v);
     const items=[['fiscal-ytd',`${F} to date`],['this-month','This month'],['last-month','Last month'],['this-quarter','This quarter'],['last-quarter','Last quarter'],['this-year','This calendar year'],['last-year','Last calendar year'],['previous-fiscal',`Previous ${fy}`]];
     return items.map(([key,label])=>{const range=standardPeriod(key,fiscalYearEnd);return `<option value="${key}">${label} (${d(range.start)} to ${d(range.end)})</option>`}).join('')+'<option value="custom">Custom date range</option>';
   }

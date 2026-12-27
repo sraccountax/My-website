@@ -1,5 +1,5 @@
   function homeOpenedAway(mark){return (showPage.awaySeq||0)>mark} // R228 V-60: a screen other than home was shown after `mark`
-  function showPage(id,title,description,render,options={}){if(indiaEdition()&&!showPage.inSwept){showPage.inSwept=true;queueMicrotask(()=>inRewrite(document.body))} // R192: wording already on the page before the India observer saw it
+  function showPage(id,title,description,render,options={}){countryValue('beforePageShown',null); // R192 (P2a: in the India pack): wording already on the page before the India observer saw it
 
     // R157: while onboarding is incomplete only the setup screens open; anything else shows the onboarding page.
     if(r157Locked()&&!r157Allowed(id)){openOnboarding({blocked:title});return}

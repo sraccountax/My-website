@@ -1,4 +1,4 @@
-  function openCompanyDetails(targetCompanyId=companyId()){if(indiaEdition())return openIndiaCompanyDetails(targetCompanyId);showPage('company-details','Company details','Edit company identity, accounting calendar, tax configuration and Start of books date.',async body=>{
+  function openCompanyDetails(targetCompanyId=companyId()){{const packOpen=countryHook('openCompanyDetails');if(packOpen)return packOpen(targetCompanyId)}showPage('company-details','Company details','Edit company identity, accounting calendar, tax configuration and Start of books date.',async body=>{
     const a=await auth(true),access=(a.companies||[]).find(c=>c.id===targetCompanyId);if(!access)throw Error('The selected company is unavailable.');
     const w=await workspace(targetCompanyId),c=w.organization||access,canEdit=['owner','admin'].includes(access.role),canDelete=access.role==='owner',provinces=['AB','BC','MB','NB','NL','NS','NT','NU','ON','PE','QC','SK','YT'];
     const fiscalDate=c.fiscalYearEndDate||`${new Date().getFullYear()}-${c.fiscalYearEnd||'12-31'}`,booksStart=c.booksStartDate||`${new Date().getFullYear()}-01-01`;
