@@ -22,7 +22,7 @@ const list = [];
 for (const [i, [m, a]] of menu.entries()) {
   const name = `${String(i).padStart(3, '0')}-${(m + '-' + a).replace(/[^A-Za-z0-9]+/g, '-').slice(0, 60)}.png`;
   try { await p.evaluate(([m, a]) => TeghPortal.invokeMenuAction(m, a), [m, a]); } catch { list.push({ name, where: `${m} › ${a}`, skipped: true }); continue; }
-  await p.waitForFunction(() => { const pg = [...document.querySelectorAll('.srp-page')].pop(); return pg && !pg.querySelector('[aria-busy=true],.srp-loading') && !/Loading…/.test(pg.innerText) }, null, { timeout: 20000 }).catch(() => {});
+  await p.waitForFunction(() => { const pg = [...document.querySelectorAll('.srp-page')].pop(); return pg && !pg.querySelector('[aria-busy=true],.srp-loading,.srp-report-loading') && !/Loading…/.test(pg.innerText) }, null, { timeout: 20000 }).catch(() => {});
   await p.waitForTimeout(700);
   await p.evaluate(() => { document.activeElement?.blur?.(); window.scrollTo(0, 0); });
   // G-34: a field can take focus after the screen settles (Upload Statement); clear focus again just before the picture

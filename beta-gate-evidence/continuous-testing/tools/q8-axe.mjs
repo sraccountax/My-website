@@ -19,7 +19,7 @@ const rules = {}, screens = [];
 for (const [m, a] of menu) {
   const ok = await p.evaluate(([m, a]) => { try { TeghPortal.invokeMenuAction(m, a); return true } catch { return false } }, [m, a]);
   if (!ok) { screens.push({ where: `${m} › ${a}`, skipped: true }); continue; }
-  await p.waitForFunction(() => { const pg = [...document.querySelectorAll('.srp-page')].pop(); return pg && !pg.querySelector('[aria-busy=true],.srp-loading') && !/Loading…/.test(pg.innerText) }, null, { timeout: 20000 }).catch(() => {});
+  await p.waitForFunction(() => { const pg = [...document.querySelectorAll('.srp-page')].pop(); return pg && !pg.querySelector('[aria-busy=true],.srp-loading,.srp-report-loading') && !/Loading…/.test(pg.innerText) }, null, { timeout: 20000 }).catch(() => {});
   await p.waitForTimeout(400);
   if (!(await p.evaluate(() => !!window.axe))) await p.addScriptTag({ content: axe });
   const r = await p.evaluate(async () => {

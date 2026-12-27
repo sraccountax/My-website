@@ -26,7 +26,7 @@ for (let pass = 0; pass < REPEAT; pass++) for (const [m, a] of menu) {
     try { TeghPortal.invokeMenuAction(m, a) } catch { return done(-1) }
     const tick = () => {
       const pg = [...document.querySelectorAll('.srp-page')].pop();
-      if (pg && !pg.dataset.q9old && !pg.querySelector('[aria-busy=true],.srp-loading') && pg.getAttribute('aria-busy') !== 'true' && !/Loading…/.test(pg.innerText)) return done(Math.round(performance.now() - t0));
+      if (pg && !pg.dataset.q9old && !pg.querySelector('[aria-busy=true],.srp-loading,.srp-report-loading') && pg.getAttribute('aria-busy') !== 'true' && !/Loading…/.test(pg.innerText)) return done(Math.round(performance.now() - t0));
       if (performance.now() - t0 > 20000) return done(null);
       requestAnimationFrame(tick);
     };
