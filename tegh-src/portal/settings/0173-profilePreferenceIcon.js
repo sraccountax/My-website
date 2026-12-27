@@ -18,7 +18,7 @@
       profile.classList.add('r31-has-profile-preferences');
       $$('[data-profile-mode]',section).forEach(button=>button.onclick=async event=>{event.preventDefault();event.stopPropagation();await switchBookkeepingMode(button.dataset.profileMode);syncProfilePreferences(profile)});
       // R157: light, dark and system appearance live here (the top-bar icons were removed).
-      $$('[data-theme-choice]',section).forEach(button=>button.onclick=async event=>{event.preventDefault();event.stopPropagation();await setThemeChoice(button.dataset.themeChoice);syncProfilePreferences(profile)});
+      $$('[data-theme-choice]',section).forEach(button=>button.onclick=async event=>{event.preventDefault();event.stopPropagation();const saving=setThemeChoice(button.dataset.themeChoice);syncProfilePreferences(profile);await saving;syncProfilePreferences(profile)}); // R231 V-69: the chosen button shows as selected at once, not after the save returns
       $$('[data-profile-navigation]',section).forEach(button=>button.onclick=event=>{event.preventDefault();event.stopPropagation();const navigationLayout=button.dataset.profileNavigation==='top'?'top':'side';saveTeghPreferenceCache({navigationLayout});applyTeghPreferences();syncProfilePreferences(profile);api('agent/interface-preferences',{method:'PUT',json:{navigationLayout}}).catch(()=>toast('Navigation saved on this device','Tegh could not sync this display preference to another browser yet.','warning'))});
     }
     const prefs=teghPreferences(),mode=experienceMode(),systemDark=matchMedia('(prefers-color-scheme: dark)').matches,effectiveTheme=prefs.theme==='dark'||(prefs.theme==='auto'&&systemDark)?'dark':'light';

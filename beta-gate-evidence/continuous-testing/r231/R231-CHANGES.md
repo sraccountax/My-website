@@ -1,4 +1,4 @@
-# R231 (fixes) on R230: V-66, V-67, V-68
+# R231 (fixes) on R230: V-66, V-67, V-68, V-69
 
 ## V-66 Menu badge unreadable in the light theme
 - **Where:** the count badge on the open menu group in the sidebar or top menu, for example Banking "2500", light theme.
@@ -16,7 +16,13 @@
 ## V-68 From and To sometimes beside their date fields while the other fields sat under their labels
 - **Where:** forms with a field grid, seen on Payroll › Payroll Registers (From, To beside the date; Employee and Quick Period above their field). Seen twice in four-at-a-time crawls (G-25 in R228, again in R231a); not in single openings.
 - **Cause:** `assets/tegh-activity-r22.js` puts the words From / To / Bank account beside their field (an R26 rule) only when the label text is still bare. The required-field dot wraps that text in a span. Which of the two ran first decided the layout.
-- **Fix:** labels inside a field grid are left stacked like their neighbours, and the label words are read the same way before or after the dot wraps them, so the result no longer depends on timing.
-- **Test:** the old and new rule run on the real Payroll Registers labels in both states: old, bare text → From/To beside the field (the bug); new → stacked in both states.
+- **Fix:** a required field's label is left under its words, whichever of the two runs first (required labels are the ones the dot wraps, and they normally stayed stacked). Labels of optional fields are unchanged. A first version (stack every label in a field grid and read wrapped words) was withdrawn after crawl r231b showed it moved the required From / To on India TDS and TCS screens beside their fields.
+- **Test:** the old and new rule on the real Payroll Registers (Canada) and TDS and TCS (India edition) labels, with the dot wrapper present and absent: old rule, bare text → From/To beside the field; new rule → stacked in every case.
+
+## V-69 Theme buttons in the profile menu showed the old choice for a moment
+- **Where:** profile menu › Light / Dark / System.
+- **Before:** the theme changed at once, but the highlighted button changed only after the choice had been saved on the server (50–313 ms on the test server, longer on a slow connection), so the previous button stayed highlighted.
+- **Fix:** the chosen button is shown as selected immediately, and again after the save.
+- **Found by:** gate r231b TH-01; the delay was measured and is now 0 ms (10 of 10).
 
 Release token `5990-r231-fixes`. No schema, server or data change.
