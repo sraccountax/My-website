@@ -16,8 +16,8 @@ for (const x of ia) {
   const n = pixelmatch(a.data, b.data, d.data, a.width, a.height, { threshold: 0.1 });
   const share = n / (a.width * a.height);
   if (share > THRESHOLD) fs.writeFileSync(`${out}/${x.name}`, PNG.sync.write(d));
-  rows.push({ where: x.where, pixels: n, share: +share.toFixed(5), result: share > THRESHOLD ? 'DIFFERS' : 'same' });
+  rows.push({ where: x.where, pixels: n, share: +share.toFixed(5), result: share > THRESHOLD ? 'DIFFERS' : n > 0 ? 'small' : 'same' });
 }
 fs.writeFileSync(`${out}/report.json`, JSON.stringify(rows, null, 1));
 const c = rows.reduce((m, r) => (m[r.result] = (m[r.result] || 0) + 1, m), {});
-console.log(JSON.stringify(c)); for (const r of rows.filter(r => r.result !== 'same')) console.log(r.result, r.where, r.share ?? '');
+console.log(JSON.stringify(c)); for (const r of rows.filter(r => r.result !== 'same')) console.log(r.result, r.where, r.share ?? '', r.pixels ?? '', 'px');
