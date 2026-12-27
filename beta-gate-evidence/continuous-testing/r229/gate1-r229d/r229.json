@@ -1,0 +1,44 @@
+[
+ {
+  "id": "WP-00",
+  "area": "R229",
+  "title": "Set-up: a UK company with two employees on the worldwide payroll (monthly salary and hourly)",
+  "status": "PASS",
+  "evidence": "company_37dbee5fbfaa693a7b7e6e7968d0b038 employees ok"
+ },
+ {
+  "id": "WP-01",
+  "area": "R229",
+  "title": "Monthly pay run for September: drafted, then posted; the journal balances; gross is 42,000/12 + 100 h × 20.00 = 5,500.00",
+  "status": "PASS",
+  "evidence": "PAY-0001|posted|550000 balanced=true {\"journalEntryId\":\"journal_fdce5a9d137dff4720d8f77f73b65244\",\"gross\":550000,\"deductions\":0,\"employer\":0,\"net\":550000}"
+ },
+ {
+  "id": "WP-02",
+  "area": "R229",
+  "title": "V-62: the register request the screen sends (dates inside the route) is answered with that period and lists the posted run",
+  "status": "PASS",
+  "evidence": "200 2026-09-01..2026-09-30 runs=1 gross=550000 reversed-dates=422"
+ },
+ {
+  "id": "WP-03",
+  "area": "R229",
+  "title": "V-62 (screen): Payroll › Payroll Registers shows the run and its totals, with no \"route not found\" message and no page errors",
+  "status": "PASS",
+  "evidence": "{\"run\":true,\"total\":true,\"notFound\":false,\"errs\":[]}"
+ },
+ {
+  "id": "WP-04",
+  "area": "R229",
+  "title": "Pay and reverse: payment needs the pay date or later; reversal on 1 Oct leaves the books balanced and the register shows the run as reversed",
+  "status": "PASS",
+  "evidence": "status=reversed balanced=true earlyPayment=[422,\"world_payroll_payment_date\"] registerRuns=0"
+ },
+ {
+  "id": "CA-01",
+  "area": "R229",
+  "title": "V-61: on an India-edition company each \"Canada only\" notice shows its own heading, in any order and after a refresh",
+  "status": "PASS",
+  "evidence": "[{\"page\":\"canada-only\",\"h1\":\"Payroll Center\",\"h2\":\"Payroll Center is for Canadian companies\"},{\"page\":\"canada-only\",\"h1\":\"Tax Codes\",\"h2\":\"Tax codes is for Canadian companies\"},{\"page\":\"canada-only\",\"h1\":\"Payroll Updates\",\"h2\":\"Payroll updates is for Canadian companies\"},{\"page\":\"canada-only\",\"h1\":\"Payroll Center\",\"h2\":\"Payroll Center is for Canadian companies\"},{\"page\":\"canada-only\",\"h1\":\"Payroll Updates\",\"h2\":\"Payroll updates is for Canadian companies\"},{\"page\":\"canada-only\",\"h1\":\"Payroll Upda"
+ }
+]
