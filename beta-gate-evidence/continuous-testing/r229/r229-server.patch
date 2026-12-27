@@ -1,0 +1,21 @@
+diff --git a/api/index.php b/api/index.php
+index 1ebf678..0826a5e 100644
+--- a/api/index.php
++++ b/api/index.php
+@@ -8,6 +8,16 @@ try {
+     if ($route === '' && isset($_SERVER['PATH_INFO'])) {
+         $route = trim((string)$_SERVER['PATH_INFO'], '/');
+     }
++    // R229 V-62: a route that carries its own query string (world-payroll/register?from=...&to=...) is split, so the
++    // action matches and its parameters reach $_GET. A parameter that was also sent on its own keeps that value.
++    if (str_contains($route, '?')) {
++        [$route, $routeQuery] = explode('?', $route, 2);
++        $route = trim($route, '/');
++        parse_str($routeQuery, $routeParams);
++        foreach ($routeParams as $key => $value) {
++            if (is_string($key) && $key !== 'route' && !array_key_exists($key, $_GET)) $_GET[$key] = $value;
++        }
++    }
+ 
+     // R202: retired group routes are rejected before session checks, monitoring and lazy DDL.
+     if ($route === 'group' || str_starts_with($route, 'group/')) {

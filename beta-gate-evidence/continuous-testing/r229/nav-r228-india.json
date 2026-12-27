@@ -1,0 +1,5119 @@
+{
+ "forward": {
+  "customers": {
+   "page": "customers",
+   "h1": "Customers",
+   "hash": "customers"
+  },
+  "customer-invoice": {
+   "page": "customer-document",
+   "h1": "New Customer Document",
+   "hash": "customer-invoice"
+  },
+  "invoices": {
+   "page": "invoices",
+   "h1": "Customer Invoice & Note Register",
+   "hash": "invoices"
+  },
+  "customer-notes": {
+   "page": "customer-notes",
+   "h1": "Customer Credit & Debit Notes",
+   "hash": "customer-notes"
+  },
+  "customer-payments": {
+   "page": "customer-payments",
+   "h1": "New Customer Receipt",
+   "hash": "customer-payments"
+  },
+  "products": {
+   "page": "products",
+   "h1": "Products & services",
+   "hash": "products"
+  },
+  "ledger-customer": {
+   "page": "ledger-customer",
+   "h1": "Customer Ledgers",
+   "hash": "ledger-customer"
+  },
+  "aging-receivable": {
+   "page": "aging-receivable",
+   "h1": "Receivable Ageing",
+   "hash": "aging-receivable"
+  },
+  "vendors": {
+   "page": "vendors",
+   "h1": "Vendors",
+   "hash": "vendors"
+  },
+  "bills": {
+   "page": "bills",
+   "h1": "Vendor Invoice & Note Register",
+   "hash": "bills"
+  },
+  "vendor-notes": {
+   "page": "vendor-notes",
+   "h1": "Supplier Credit & Debit Notes",
+   "hash": "vendor-notes"
+  },
+  "vendor-payments": {
+   "page": "vendor-payments",
+   "h1": "New Vendor Payment",
+   "hash": "vendor-payments"
+  },
+  "ledger-vendor": {
+   "page": "ledger-vendor",
+   "h1": "Vendor Ledgers",
+   "hash": "ledger-vendor"
+  },
+  "aging-payable": {
+   "page": "aging-payable",
+   "h1": "Payable Ageing",
+   "hash": "aging-payable"
+  },
+  "expense-register": {
+   "page": "expense-vouchers",
+   "h1": "New Expense Voucher",
+   "hash": "expense-register"
+  },
+  "expense-vouchers": {
+   "page": "expense-vouchers",
+   "h1": "New Expense Voucher",
+   "hash": "expense-vouchers"
+  },
+  "report-invoice-register": {
+   "page": "invoices",
+   "h1": "Customer Invoice & Note Register",
+   "hash": "report-invoice-register"
+  },
+  "report-document-register": {
+   "page": "report-document-register",
+   "h1": "Sales & Purchase Document Register",
+   "hash": "report-document-register"
+  },
+  "report-bill-register": {
+   "page": "bills",
+   "h1": "Vendor Invoice & Note Register",
+   "hash": "report-bill-register"
+  },
+  "bank-review": {
+   "page": "bank-reconciliation",
+   "h1": "Match and Post Transactions",
+   "hash": "bank-review"
+  },
+  "bank-transactions": {
+   "page": "bank-transactions",
+   "h1": "Bank Transactions",
+   "hash": "bank-transactions"
+  },
+  "financial-accounts": {
+   "page": "financial-accounts",
+   "h1": "Manage Bank Accounts",
+   "hash": "financial-accounts"
+  },
+  "bank-reconciliation": {
+   "page": "bank-reconciliation",
+   "h1": "Match and Post Transactions",
+   "hash": "bank-reconciliation"
+  },
+  "bank-reconciliation-complete": {
+   "page": "bank-reconciliation-complete",
+   "h1": "Reconcile Bank Account",
+   "hash": "bank-reconciliation-complete"
+  },
+  "bank-imports": {
+   "page": "bank-imports",
+   "h1": "Upload StatementBeta",
+   "hash": "bank-imports"
+  },
+  "bank-transfers": {
+   "page": "bank-transfers",
+   "h1": "Transfers",
+   "hash": "bank-transfers"
+  },
+  "gl-journal-entry": {
+   "page": "gl-journal-entry",
+   "h1": "Journal Entry",
+   "hash": "gl-journal-entry"
+  },
+  "opening-balances": {
+   "page": "opening-balances",
+   "h1": "Opening Trial Balance",
+   "hash": "opening-balances"
+  },
+  "data-import": {
+   "page": "data-import",
+   "h1": "Data Import",
+   "hash": "data-import"
+  },
+  "day-book": {
+   "page": "day-book",
+   "h1": "Day Book",
+   "hash": "day-book"
+  },
+  "trial-balance-general-ledger": {
+   "page": "trial-balance-general-ledger",
+   "h1": "Trial Balance",
+   "hash": "trial-balance-general-ledger"
+  },
+  "trial-balance-receivables": {
+   "page": "trial-balance-receivables",
+   "h1": "Customer Trial Balance",
+   "hash": "trial-balance-receivables"
+  },
+  "trial-balance-payables": {
+   "page": "trial-balance-payables",
+   "h1": "Vendor Trial Balance",
+   "hash": "trial-balance-payables"
+  },
+  "payroll-quick-calculator": {
+   "page": "world-payroll",
+   "h1": "Pay Runs",
+   "hash": "payroll-quick-calculator"
+  },
+  "payroll-employees": {
+   "page": "world-payroll",
+   "h1": "Payroll Set-up",
+   "hash": "payroll-employees"
+  },
+  "payroll-runs": {
+   "page": "world-payroll",
+   "h1": "Pay Runs",
+   "hash": "payroll-runs"
+  },
+  "payroll-run-edit": {
+   "page": "world-payroll",
+   "h1": "Pay Runs",
+   "hash": "payroll-run-edit"
+  },
+  "payroll-history": {
+   "page": "canada-only",
+   "h1": "Payroll History",
+   "hash": "payroll-history"
+  },
+  "payroll-verification": {
+   "page": "canada-only",
+   "h1": "Payroll History",
+   "hash": "payroll-verification"
+  },
+  "payroll-remittance": {
+   "page": "canada-only",
+   "h1": "Payroll History",
+   "hash": "payroll-remittance"
+  },
+  "bookkeeping-workspace": {
+   "page": "bookkeeping-workspace",
+   "h1": "Bookkeeping Workflow",
+   "hash": "bookkeeping-workspace"
+  },
+  "guided-bookkeeping": {
+   "page": "dashboard",
+   "h1": "Good Evening, Gate",
+   "hash": "guided-bookkeeping"
+  },
+  "guided-review": {
+   "page": "bank-reconciliation",
+   "h1": "Match and Post Transactions",
+   "hash": "guided-review"
+  },
+  "guided-month-end": {
+   "page": "guided-month-end",
+   "h1": "Finish October 2026 Bookkeeping",
+   "hash": "guided-month-end"
+  },
+  "guided-statements": {
+   "page": "guided-statements",
+   "h1": "Bank Statements",
+   "hash": "guided-statements"
+  },
+  "guided-financial-statements": {
+   "page": "guided-financial-statements",
+   "h1": "Your Financial Statements",
+   "hash": "guided-financial-statements"
+  },
+  "agent-center": {
+   "page": "agent-center",
+   "h1": "Tegh Assist",
+   "hash": "agent-center"
+  },
+  "payroll-tax-center": {
+   "page": "canada-only",
+   "h1": "Payroll History",
+   "hash": "payroll-tax-center"
+  },
+  "document-intake": {
+   "page": "document-intake",
+   "h1": "Document IntakeBeta",
+   "hash": "document-intake"
+  },
+  "collection-drafts": {
+   "page": "collection-drafts",
+   "h1": "Collection Drafts",
+   "hash": "collection-drafts"
+  },
+  "month-end-close": {
+   "page": "month-end-close",
+   "h1": "Month-End Review & Lock",
+   "hash": "month-end-close"
+  },
+  "native-agent-settings": {
+   "page": "native-agent-settings",
+   "h1": "Tegh Agent Settings",
+   "hash": "native-agent-settings"
+  },
+  "reports-centre": {
+   "page": "reports-centre",
+   "h1": "Professional Reports",
+   "hash": "reports-centre"
+  },
+  "financial-analyst": {
+   "page": "financial-analyst",
+   "h1": "Financial Analyst",
+   "hash": "financial-analyst"
+  },
+  "financial-trial-balance": {
+   "page": "trial-balance-general-ledger",
+   "h1": "Trial Balance",
+   "hash": "financial-trial-balance"
+  },
+  "cash-flow": {
+   "page": "cash-flow",
+   "h1": "Cash Flow Statement",
+   "hash": "cash-flow"
+  },
+  "cash-forecast": {
+   "page": "cash-forecast",
+   "h1": "Cash Forecast",
+   "hash": "cash-forecast"
+  },
+  "report-gl-account-ledger": {
+   "page": "report-gl-account-ledger",
+   "h1": "General Ledger Account Report",
+   "hash": "report-gl-account-ledger"
+  },
+  "report-inventory": {
+   "page": "report-inventory",
+   "h1": "Product Activity",
+   "hash": "report-inventory"
+  },
+  "account-access": {
+   "page": "account-access",
+   "h1": "Account & Access",
+   "hash": "account-access"
+  },
+  "bookkeeping-mode-settings": {
+   "page": "bookkeeping-mode-settings",
+   "h1": "Bookkeeping Mode",
+   "hash": "bookkeeping-mode-settings"
+  },
+  "requested-downloads": {
+   "page": "requested-downloads",
+   "h1": "Requested Downloads",
+   "hash": "requested-downloads"
+  },
+  "workspace-preferences": {
+   "page": "workspace-preferences",
+   "h1": "Dashboard & Reconciliation",
+   "hash": "workspace-preferences"
+  },
+  "tegh-preferences": {
+   "page": "tegh-preferences",
+   "h1": "Appearance",
+   "hash": "tegh-preferences"
+  },
+  "tegh-connections": {
+   "page": "tegh-connections",
+   "h1": "Tegh Native Intelligence",
+   "hash": "tegh-connections"
+  },
+  "tegh-ai-licences": {
+   "page": "tegh-ai-licences",
+   "h1": "Open Source / AI Licences",
+   "hash": "tegh-ai-licences"
+  },
+  "tegh-learned-rules": {
+   "page": "tegh-learned-rules",
+   "h1": "Tegh AI Learned Rules",
+   "hash": "tegh-learned-rules"
+  },
+  "tegh-improvement-lab": {
+   "page": "tegh-improvement-lab",
+   "h1": "Improve Tegh Assist",
+   "hash": "tegh-improvement-lab"
+  },
+  "sales-purchase-defaults": {
+   "page": "sales-purchase-defaults",
+   "h1": "Sales & Purchase Defaults",
+   "hash": "sales-purchase-defaults"
+  },
+  "company-setup": {
+   "page": "company-setup",
+   "h1": "Company Setup",
+   "hash": "company-setup"
+  },
+  "insights": {
+   "page": "insights",
+   "h1": "Tegh Intelligence",
+   "hash": "insights"
+  },
+  "company-details": {
+   "page": "company-details",
+   "h1": "Company Details",
+   "hash": "company-details"
+  },
+  "india-masters": {
+   "page": "india-masters",
+   "h1": "India Masters",
+   "hash": "india-masters"
+  },
+  "gst-summary": {
+   "page": "gst-summary",
+   "h1": "GST Summary",
+   "hash": "gst-summary"
+  },
+  "gst-returns": {
+   "page": "gst-returns",
+   "h1": "GST Returns",
+   "hash": "gst-returns"
+  },
+  "india-payroll": {
+   "page": "india-payroll-runs",
+   "h1": "Pay Runs",
+   "hash": "india-payroll"
+  },
+  "india-tds": {
+   "page": "india-tds",
+   "h1": "TDS and TCS",
+   "hash": "india-tds"
+  },
+  "india-home": {
+   "page": "india-home",
+   "h1": "India Home",
+   "hash": "india-home"
+  },
+  "india-help": {
+   "page": "india-help",
+   "h1": "India Help",
+   "hash": "india-help"
+  },
+  "sales-tax-rates": {
+   "page": "canada-only",
+   "h1": "Sales Tax Rates",
+   "hash": "sales-tax-rates"
+  },
+  "tax-codes": {
+   "page": "canada-only",
+   "h1": "Payroll Center",
+   "hash": "tax-codes"
+  },
+  "invoice-templates": {
+   "page": "invoice-templates",
+   "h1": "Invoice Templates",
+   "hash": "invoice-templates"
+  },
+  "company-create": {
+   "page": "company-create",
+   "h1": "Add Company or Client File",
+   "hash": "company-create"
+  },
+  "company-delete": {
+   "page": "account-access",
+   "h1": "Account & Access",
+   "hash": "company-delete"
+  },
+  "backup": {
+   "page": "backup",
+   "h1": "Backup & Restore",
+   "hash": "backup"
+  },
+  "users": {
+   "page": "account-access",
+   "h1": "Account & Access",
+   "hash": "users"
+  },
+  "rates": {
+   "page": "canada-only",
+   "h1": "Payroll Center",
+   "hash": "rates"
+  },
+  "currencies": {
+   "page": "currencies",
+   "h1": "Currency Exchange Rates",
+   "hash": "currencies"
+  },
+  "period-locking": {
+   "page": "period-locking",
+   "h1": "Period Locking",
+   "hash": "period-locking"
+  },
+  "support": {
+   "page": "support",
+   "h1": "Support Centre",
+   "hash": "support"
+  },
+  "faq": {
+   "page": "faq",
+   "h1": "Help Centre",
+   "hash": "faq"
+  },
+  "tutorial-hub": {
+   "page": "tutorial-hub",
+   "h1": "Bookkeeping Guide",
+   "hash": "tutorial-hub"
+  },
+  "audit-history": {
+   "page": "audit-history",
+   "h1": "Audit History",
+   "hash": "audit-history"
+  },
+  "advanced-budgets": {
+   "page": "advanced-budgets",
+   "h1": "Budgets",
+   "hash": "advanced-budgets"
+  },
+  "advanced-assets": {
+   "page": "advanced-assets",
+   "h1": "Fixed Assets",
+   "hash": "advanced-assets"
+  },
+  "advanced-analytics": {
+   "page": "advanced-analytics",
+   "h1": "Analytics",
+   "hash": "advanced-analytics"
+  },
+  "advanced-collections": {
+   "page": "advanced-collections",
+   "h1": "Collections",
+   "hash": "advanced-collections"
+  },
+  "recurring-transactions": {
+   "page": "recurring-transactions",
+   "h1": "Recurring Transactions",
+   "hash": "recurring-transactions"
+  },
+  "release-administration": {
+   "page": "release-administration",
+   "h1": "Invitations & Access",
+   "hash": "release-administration"
+  },
+  "site-release-settings": {
+   "page": "site-release-settings",
+   "h1": "Site & Release Settings",
+   "hash": "site-release-settings"
+  },
+  "client-dashboard-demo": {
+   "page": "client-dashboard-demo",
+   "h1": "Client Dashboard Demo",
+   "hash": "client-dashboard-demo"
+  },
+  "platform-administration": {
+   "page": "platform-administration",
+   "h1": "Platform Owner Home",
+   "hash": "platform-administration"
+  },
+  "qa-guardian": {
+   "page": "qa-guardian",
+   "h1": "QA Centre",
+   "hash": "qa-guardian"
+  },
+  "system-incidents": {
+   "page": "system-incidents",
+   "h1": "System Incident Audit",
+   "hash": "system-incidents"
+  },
+  "modules-access": {
+   "page": "modules-access",
+   "h1": "Included Native Features",
+   "hash": "modules-access"
+  },
+  "platform-feature-control": {
+   "page": "platform-feature-control",
+   "h1": "Requests & Access",
+   "hash": "platform-feature-control"
+  }
+ },
+ "back": [
+  {
+   "from": "payroll-remittance",
+   "expect": "payroll-verification",
+   "refused": true,
+   "ok": true,
+   "got": {
+    "page": "canada-only",
+    "h1": "Payroll History",
+    "hash": "payroll-verification"
+   },
+   "want": {
+    "page": "canada-only",
+    "h1": "Payroll History",
+    "hash": "payroll-remittance"
+   }
+  },
+  {
+   "from": "payroll-verification",
+   "expect": "payroll-history",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "canada-only",
+    "h1": "Payroll History",
+    "hash": "payroll-history"
+   },
+   "want": {
+    "page": "canada-only",
+    "h1": "Payroll History",
+    "hash": "payroll-history"
+   }
+  },
+  {
+   "from": "payroll-history",
+   "expect": "payroll-run-edit",
+   "refused": true,
+   "ok": true,
+   "got": {
+    "page": "world-payroll",
+    "h1": "Pay Runs",
+    "hash": "payroll-run-edit"
+   },
+   "want": {
+    "page": "canada-only",
+    "h1": "Payroll History",
+    "hash": "payroll-history"
+   }
+  },
+  {
+   "from": "payroll-run-edit",
+   "expect": "payroll-runs",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "world-payroll",
+    "h1": "Pay Runs",
+    "hash": "payroll-runs"
+   },
+   "want": {
+    "page": "world-payroll",
+    "h1": "Pay Runs",
+    "hash": "payroll-runs"
+   }
+  },
+  {
+   "from": "payroll-runs",
+   "expect": "payroll-employees",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "world-payroll",
+    "h1": "Payroll Set-up",
+    "hash": "payroll-employees"
+   },
+   "want": {
+    "page": "world-payroll",
+    "h1": "Payroll Set-up",
+    "hash": "payroll-employees"
+   }
+  },
+  {
+   "from": "payroll-employees",
+   "expect": "payroll-quick-calculator",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "world-payroll",
+    "h1": "Pay Runs",
+    "hash": "payroll-quick-calculator"
+   },
+   "want": {
+    "page": "world-payroll",
+    "h1": "Pay Runs",
+    "hash": "payroll-quick-calculator"
+   }
+  },
+  {
+   "from": "payroll-quick-calculator",
+   "expect": "trial-balance-payables",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "trial-balance-payables",
+    "h1": "Vendor Trial Balance",
+    "hash": "trial-balance-payables"
+   },
+   "want": {
+    "page": "trial-balance-payables",
+    "h1": "Vendor Trial Balance",
+    "hash": "trial-balance-payables"
+   }
+  },
+  {
+   "from": "trial-balance-payables",
+   "expect": "trial-balance-receivables",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "trial-balance-receivables",
+    "h1": "Customer Trial Balance",
+    "hash": "trial-balance-receivables"
+   },
+   "want": {
+    "page": "trial-balance-receivables",
+    "h1": "Customer Trial Balance",
+    "hash": "trial-balance-receivables"
+   }
+  },
+  {
+   "from": "trial-balance-receivables",
+   "expect": "trial-balance-general-ledger",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "trial-balance-general-ledger",
+    "h1": "Trial Balance",
+    "hash": "trial-balance-general-ledger"
+   },
+   "want": {
+    "page": "trial-balance-general-ledger",
+    "h1": "Trial Balance",
+    "hash": "trial-balance-general-ledger"
+   }
+  },
+  {
+   "from": "trial-balance-general-ledger",
+   "expect": "day-book",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "day-book",
+    "h1": "Day Book",
+    "hash": "day-book"
+   },
+   "want": {
+    "page": "day-book",
+    "h1": "Day Book",
+    "hash": "day-book"
+   }
+  },
+  {
+   "from": "day-book",
+   "expect": "data-import",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "data-import",
+    "h1": "Data Import",
+    "hash": "data-import"
+   },
+   "want": {
+    "page": "data-import",
+    "h1": "Data Import",
+    "hash": "data-import"
+   }
+  },
+  {
+   "from": "data-import",
+   "expect": "opening-balances",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "opening-balances",
+    "h1": "Opening Trial Balance",
+    "hash": "opening-balances"
+   },
+   "want": {
+    "page": "opening-balances",
+    "h1": "Opening Trial Balance",
+    "hash": "opening-balances"
+   }
+  },
+  {
+   "from": "opening-balances",
+   "expect": "gl-journal-entry",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "gl-journal-entry",
+    "h1": "Journal Entry",
+    "hash": "gl-journal-entry"
+   },
+   "want": {
+    "page": "gl-journal-entry",
+    "h1": "Journal Entry",
+    "hash": "gl-journal-entry"
+   }
+  },
+  {
+   "from": "gl-journal-entry",
+   "expect": "bank-transfers",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "bank-transfers",
+    "h1": "Transfers",
+    "hash": "bank-transfers"
+   },
+   "want": {
+    "page": "bank-transfers",
+    "h1": "Transfers",
+    "hash": "bank-transfers"
+   }
+  },
+  {
+   "from": "bank-transfers",
+   "expect": "bank-imports",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "bank-imports",
+    "h1": "Upload StatementBeta",
+    "hash": "bank-imports"
+   },
+   "want": {
+    "page": "bank-imports",
+    "h1": "Upload StatementBeta",
+    "hash": "bank-imports"
+   }
+  },
+  {
+   "from": "bank-imports",
+   "expect": "bank-reconciliation-complete",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "bank-reconciliation-complete",
+    "h1": "Reconcile Bank Account",
+    "hash": "bank-reconciliation-complete"
+   },
+   "want": {
+    "page": "bank-reconciliation-complete",
+    "h1": "Reconcile Bank Account",
+    "hash": "bank-reconciliation-complete"
+   }
+  },
+  {
+   "from": "bank-reconciliation-complete",
+   "expect": "bank-reconciliation",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "bank-reconciliation",
+    "h1": "Match and Post Transactions",
+    "hash": "bank-reconciliation"
+   },
+   "want": {
+    "page": "bank-reconciliation",
+    "h1": "Match and Post Transactions",
+    "hash": "bank-reconciliation"
+   }
+  },
+  {
+   "from": "bank-reconciliation",
+   "expect": "financial-accounts",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "financial-accounts",
+    "h1": "Manage Bank Accounts",
+    "hash": "financial-accounts"
+   },
+   "want": {
+    "page": "financial-accounts",
+    "h1": "Manage Bank Accounts",
+    "hash": "financial-accounts"
+   }
+  },
+  {
+   "from": "financial-accounts",
+   "expect": "bank-transactions",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "bank-transactions",
+    "h1": "Bank Transactions",
+    "hash": "bank-transactions"
+   },
+   "want": {
+    "page": "bank-transactions",
+    "h1": "Bank Transactions",
+    "hash": "bank-transactions"
+   }
+  },
+  {
+   "from": "bank-transactions",
+   "expect": "bank-review",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "bank-reconciliation",
+    "h1": "Match and Post Transactions",
+    "hash": "bank-review"
+   },
+   "want": {
+    "page": "bank-reconciliation",
+    "h1": "Match and Post Transactions",
+    "hash": "bank-review"
+   }
+  },
+  {
+   "from": "bank-review",
+   "expect": "report-bill-register",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "bills",
+    "h1": "Vendor Invoice & Note Register",
+    "hash": "report-bill-register"
+   },
+   "want": {
+    "page": "bills",
+    "h1": "Vendor Invoice & Note Register",
+    "hash": "report-bill-register"
+   }
+  },
+  {
+   "from": "report-bill-register",
+   "expect": "report-document-register",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "report-document-register",
+    "h1": "Sales & Purchase Document Register",
+    "hash": "report-document-register"
+   },
+   "want": {
+    "page": "report-document-register",
+    "h1": "Sales & Purchase Document Register",
+    "hash": "report-document-register"
+   }
+  },
+  {
+   "from": "report-document-register",
+   "expect": "report-invoice-register",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "invoices",
+    "h1": "Customer Invoice & Note Register",
+    "hash": "report-invoice-register"
+   },
+   "want": {
+    "page": "invoices",
+    "h1": "Customer Invoice & Note Register",
+    "hash": "report-invoice-register"
+   }
+  },
+  {
+   "from": "report-invoice-register",
+   "expect": "expense-vouchers",
+   "refused": true,
+   "ok": true,
+   "got": {
+    "page": "expense-vouchers",
+    "h1": "New Expense Voucher",
+    "hash": "expense-vouchers"
+   },
+   "want": {
+    "page": "invoices",
+    "h1": "Customer Invoice & Note Register",
+    "hash": "report-invoice-register"
+   }
+  },
+  {
+   "from": "expense-vouchers",
+   "expect": "expense-register",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "expense-vouchers",
+    "h1": "New Expense Voucher",
+    "hash": "expense-register"
+   },
+   "want": {
+    "page": "expense-vouchers",
+    "h1": "New Expense Voucher",
+    "hash": "expense-register"
+   }
+  },
+  {
+   "from": "expense-register",
+   "expect": "aging-payable",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "aging-payable",
+    "h1": "Payable Ageing",
+    "hash": "aging-payable"
+   },
+   "want": {
+    "page": "aging-payable",
+    "h1": "Payable Ageing",
+    "hash": "aging-payable"
+   }
+  },
+  {
+   "from": "aging-payable",
+   "expect": "ledger-vendor",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "ledger-vendor",
+    "h1": "Vendor Ledgers",
+    "hash": "ledger-vendor"
+   },
+   "want": {
+    "page": "ledger-vendor",
+    "h1": "Vendor Ledgers",
+    "hash": "ledger-vendor"
+   }
+  },
+  {
+   "from": "ledger-vendor",
+   "expect": "vendor-payments",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "vendor-payments",
+    "h1": "New Vendor Payment",
+    "hash": "vendor-payments"
+   },
+   "want": {
+    "page": "vendor-payments",
+    "h1": "New Vendor Payment",
+    "hash": "vendor-payments"
+   }
+  },
+  {
+   "from": "vendor-payments",
+   "expect": "vendor-notes",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "vendor-notes",
+    "h1": "Supplier Credit & Debit Notes",
+    "hash": "vendor-notes"
+   },
+   "want": {
+    "page": "vendor-notes",
+    "h1": "Supplier Credit & Debit Notes",
+    "hash": "vendor-notes"
+   }
+  },
+  {
+   "from": "vendor-notes",
+   "expect": "bills",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "bills",
+    "h1": "Vendor Invoice & Note Register",
+    "hash": "bills"
+   },
+   "want": {
+    "page": "bills",
+    "h1": "Vendor Invoice & Note Register",
+    "hash": "bills"
+   }
+  },
+  {
+   "from": "bills",
+   "expect": "vendors",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "vendors",
+    "h1": "Vendors",
+    "hash": "vendors"
+   },
+   "want": {
+    "page": "vendors",
+    "h1": "Vendors",
+    "hash": "vendors"
+   }
+  },
+  {
+   "from": "vendors",
+   "expect": "aging-receivable",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "aging-receivable",
+    "h1": "Receivable Ageing",
+    "hash": "aging-receivable"
+   },
+   "want": {
+    "page": "aging-receivable",
+    "h1": "Receivable Ageing",
+    "hash": "aging-receivable"
+   }
+  },
+  {
+   "from": "aging-receivable",
+   "expect": "ledger-customer",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "ledger-customer",
+    "h1": "Customer Ledgers",
+    "hash": "ledger-customer"
+   },
+   "want": {
+    "page": "ledger-customer",
+    "h1": "Customer Ledgers",
+    "hash": "ledger-customer"
+   }
+  },
+  {
+   "from": "ledger-customer",
+   "expect": "products",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "products",
+    "h1": "Products & services",
+    "hash": "products"
+   },
+   "want": {
+    "page": "products",
+    "h1": "Products & services",
+    "hash": "products"
+   }
+  },
+  {
+   "from": "products",
+   "expect": "customer-payments",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "customer-payments",
+    "h1": "New Customer Receipt",
+    "hash": "customer-payments"
+   },
+   "want": {
+    "page": "customer-payments",
+    "h1": "New Customer Receipt",
+    "hash": "customer-payments"
+   }
+  },
+  {
+   "from": "customer-payments",
+   "expect": "customer-notes",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "customer-notes",
+    "h1": "Customer Credit & Debit Notes",
+    "hash": "customer-notes"
+   },
+   "want": {
+    "page": "customer-notes",
+    "h1": "Customer Credit & Debit Notes",
+    "hash": "customer-notes"
+   }
+  },
+  {
+   "from": "customer-notes",
+   "expect": "invoices",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "invoices",
+    "h1": "Customer Invoice & Note Register",
+    "hash": "invoices"
+   },
+   "want": {
+    "page": "invoices",
+    "h1": "Customer Invoice & Note Register",
+    "hash": "invoices"
+   }
+  },
+  {
+   "from": "invoices",
+   "expect": "customer-invoice",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "customer-document",
+    "h1": "New Customer Document",
+    "hash": "customer-invoice"
+   },
+   "want": {
+    "page": "customer-document",
+    "h1": "New Customer Document",
+    "hash": "customer-invoice"
+   }
+  },
+  {
+   "from": "customer-invoice",
+   "expect": "customers",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "customers",
+    "h1": "Customers",
+    "hash": "customers"
+   },
+   "want": {
+    "page": "customers",
+    "h1": "Customers",
+    "hash": "customers"
+   }
+  },
+  {
+   "from": "sales-tax-rates",
+   "expect": "india-help",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "india-help",
+    "h1": "India Help",
+    "hash": "india-help"
+   },
+   "want": {
+    "page": "india-help",
+    "h1": "India Help",
+    "hash": "india-help"
+   }
+  },
+  {
+   "from": "india-help",
+   "expect": "india-home",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "india-home",
+    "h1": "India Home",
+    "hash": "india-home"
+   },
+   "want": {
+    "page": "india-home",
+    "h1": "India Home",
+    "hash": "india-home"
+   }
+  },
+  {
+   "from": "india-home",
+   "expect": "india-tds",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "india-tds",
+    "h1": "TDS and TCS",
+    "hash": "india-tds"
+   },
+   "want": {
+    "page": "india-tds",
+    "h1": "TDS and TCS",
+    "hash": "india-tds"
+   }
+  },
+  {
+   "from": "india-tds",
+   "expect": "india-payroll",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "india-payroll-runs",
+    "h1": "Pay Runs",
+    "hash": "india-payroll"
+   },
+   "want": {
+    "page": "india-payroll-runs",
+    "h1": "Pay Runs",
+    "hash": "india-payroll"
+   }
+  },
+  {
+   "from": "india-payroll",
+   "expect": "gst-returns",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "gst-returns",
+    "h1": "GST Returns",
+    "hash": "gst-returns"
+   },
+   "want": {
+    "page": "gst-returns",
+    "h1": "GST Returns",
+    "hash": "gst-returns"
+   }
+  },
+  {
+   "from": "gst-returns",
+   "expect": "gst-summary",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "gst-summary",
+    "h1": "GST Summary",
+    "hash": "gst-summary"
+   },
+   "want": {
+    "page": "gst-summary",
+    "h1": "GST Summary",
+    "hash": "gst-summary"
+   }
+  },
+  {
+   "from": "gst-summary",
+   "expect": "india-masters",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "india-masters",
+    "h1": "India Masters",
+    "hash": "india-masters"
+   },
+   "want": {
+    "page": "india-masters",
+    "h1": "India Masters",
+    "hash": "india-masters"
+   }
+  },
+  {
+   "from": "india-masters",
+   "expect": "company-details",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "company-details",
+    "h1": "Company Details",
+    "hash": "company-details"
+   },
+   "want": {
+    "page": "company-details",
+    "h1": "Company Details",
+    "hash": "company-details"
+   }
+  },
+  {
+   "from": "company-details",
+   "expect": "insights",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "insights",
+    "h1": "Tegh Intelligence",
+    "hash": "insights"
+   },
+   "want": {
+    "page": "insights",
+    "h1": "Tegh Intelligence",
+    "hash": "insights"
+   }
+  },
+  {
+   "from": "insights",
+   "expect": "company-setup",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "company-setup",
+    "h1": "Company Setup",
+    "hash": "company-setup"
+   },
+   "want": {
+    "page": "company-setup",
+    "h1": "Company Setup",
+    "hash": "company-setup"
+   }
+  },
+  {
+   "from": "company-setup",
+   "expect": "sales-purchase-defaults",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "sales-purchase-defaults",
+    "h1": "Sales & Purchase Defaults",
+    "hash": "sales-purchase-defaults"
+   },
+   "want": {
+    "page": "sales-purchase-defaults",
+    "h1": "Sales & Purchase Defaults",
+    "hash": "sales-purchase-defaults"
+   }
+  },
+  {
+   "from": "sales-purchase-defaults",
+   "expect": "tegh-improvement-lab",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "tegh-improvement-lab",
+    "h1": "Improve Tegh Assist",
+    "hash": "tegh-improvement-lab"
+   },
+   "want": {
+    "page": "tegh-improvement-lab",
+    "h1": "Improve Tegh Assist",
+    "hash": "tegh-improvement-lab"
+   }
+  },
+  {
+   "from": "tegh-improvement-lab",
+   "expect": "tegh-learned-rules",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "tegh-learned-rules",
+    "h1": "Tegh AI Learned Rules",
+    "hash": "tegh-learned-rules"
+   },
+   "want": {
+    "page": "tegh-learned-rules",
+    "h1": "Tegh AI Learned Rules",
+    "hash": "tegh-learned-rules"
+   }
+  },
+  {
+   "from": "tegh-learned-rules",
+   "expect": "tegh-ai-licences",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "tegh-ai-licences",
+    "h1": "Open Source / AI Licences",
+    "hash": "tegh-ai-licences"
+   },
+   "want": {
+    "page": "tegh-ai-licences",
+    "h1": "Open Source / AI Licences",
+    "hash": "tegh-ai-licences"
+   }
+  },
+  {
+   "from": "tegh-ai-licences",
+   "expect": "tegh-connections",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "tegh-connections",
+    "h1": "Tegh Native Intelligence",
+    "hash": "tegh-connections"
+   },
+   "want": {
+    "page": "tegh-connections",
+    "h1": "Tegh Native Intelligence",
+    "hash": "tegh-connections"
+   }
+  },
+  {
+   "from": "tegh-connections",
+   "expect": "tegh-preferences",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "tegh-preferences",
+    "h1": "Appearance",
+    "hash": "tegh-preferences"
+   },
+   "want": {
+    "page": "tegh-preferences",
+    "h1": "Appearance",
+    "hash": "tegh-preferences"
+   }
+  },
+  {
+   "from": "tegh-preferences",
+   "expect": "workspace-preferences",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "workspace-preferences",
+    "h1": "Dashboard & Reconciliation",
+    "hash": "workspace-preferences"
+   },
+   "want": {
+    "page": "workspace-preferences",
+    "h1": "Dashboard & Reconciliation",
+    "hash": "workspace-preferences"
+   }
+  },
+  {
+   "from": "workspace-preferences",
+   "expect": "requested-downloads",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "requested-downloads",
+    "h1": "Requested Downloads",
+    "hash": "requested-downloads"
+   },
+   "want": {
+    "page": "requested-downloads",
+    "h1": "Requested Downloads",
+    "hash": "requested-downloads"
+   }
+  },
+  {
+   "from": "requested-downloads",
+   "expect": "bookkeeping-mode-settings",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "bookkeeping-mode-settings",
+    "h1": "Bookkeeping Mode",
+    "hash": "bookkeeping-mode-settings"
+   },
+   "want": {
+    "page": "bookkeeping-mode-settings",
+    "h1": "Bookkeeping Mode",
+    "hash": "bookkeeping-mode-settings"
+   }
+  },
+  {
+   "from": "bookkeeping-mode-settings",
+   "expect": "account-access",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "account-access",
+    "h1": "Account & Access",
+    "hash": "account-access"
+   },
+   "want": {
+    "page": "account-access",
+    "h1": "Account & Access",
+    "hash": "account-access"
+   }
+  },
+  {
+   "from": "account-access",
+   "expect": "report-inventory",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "report-inventory",
+    "h1": "Product Activity",
+    "hash": "report-inventory"
+   },
+   "want": {
+    "page": "report-inventory",
+    "h1": "Product Activity",
+    "hash": "report-inventory"
+   }
+  },
+  {
+   "from": "report-inventory",
+   "expect": "report-gl-account-ledger",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "report-gl-account-ledger",
+    "h1": "General Ledger Account Report",
+    "hash": "report-gl-account-ledger"
+   },
+   "want": {
+    "page": "report-gl-account-ledger",
+    "h1": "General Ledger Account Report",
+    "hash": "report-gl-account-ledger"
+   }
+  },
+  {
+   "from": "report-gl-account-ledger",
+   "expect": "cash-forecast",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "cash-forecast",
+    "h1": "Cash Forecast",
+    "hash": "cash-forecast"
+   },
+   "want": {
+    "page": "cash-forecast",
+    "h1": "Cash Forecast",
+    "hash": "cash-forecast"
+   }
+  },
+  {
+   "from": "cash-forecast",
+   "expect": "cash-flow",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "cash-flow",
+    "h1": "Cash Flow Statement",
+    "hash": "cash-flow"
+   },
+   "want": {
+    "page": "cash-flow",
+    "h1": "Cash Flow Statement",
+    "hash": "cash-flow"
+   }
+  },
+  {
+   "from": "cash-flow",
+   "expect": "financial-trial-balance",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "trial-balance-general-ledger",
+    "h1": "Trial Balance",
+    "hash": "financial-trial-balance"
+   },
+   "want": {
+    "page": "trial-balance-general-ledger",
+    "h1": "Trial Balance",
+    "hash": "financial-trial-balance"
+   }
+  },
+  {
+   "from": "financial-trial-balance",
+   "expect": "financial-analyst",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "financial-analyst",
+    "h1": "Financial Analyst",
+    "hash": "financial-analyst"
+   },
+   "want": {
+    "page": "financial-analyst",
+    "h1": "Financial Analyst",
+    "hash": "financial-analyst"
+   }
+  },
+  {
+   "from": "financial-analyst",
+   "expect": "reports-centre",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "reports-centre",
+    "h1": "Professional Reports",
+    "hash": "reports-centre"
+   },
+   "want": {
+    "page": "reports-centre",
+    "h1": "Professional Reports",
+    "hash": "reports-centre"
+   }
+  },
+  {
+   "from": "reports-centre",
+   "expect": "native-agent-settings",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "native-agent-settings",
+    "h1": "Tegh Agent Settings",
+    "hash": "native-agent-settings"
+   },
+   "want": {
+    "page": "native-agent-settings",
+    "h1": "Tegh Agent Settings",
+    "hash": "native-agent-settings"
+   }
+  },
+  {
+   "from": "native-agent-settings",
+   "expect": "month-end-close",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "month-end-close",
+    "h1": "Month-End Review & Lock",
+    "hash": "month-end-close"
+   },
+   "want": {
+    "page": "month-end-close",
+    "h1": "Month-End Review & Lock",
+    "hash": "month-end-close"
+   }
+  },
+  {
+   "from": "month-end-close",
+   "expect": "collection-drafts",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "collection-drafts",
+    "h1": "Collection Drafts",
+    "hash": "collection-drafts"
+   },
+   "want": {
+    "page": "collection-drafts",
+    "h1": "Collection Drafts",
+    "hash": "collection-drafts"
+   }
+  },
+  {
+   "from": "collection-drafts",
+   "expect": "document-intake",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "document-intake",
+    "h1": "Document IntakeBeta",
+    "hash": "document-intake"
+   },
+   "want": {
+    "page": "document-intake",
+    "h1": "Document IntakeBeta",
+    "hash": "document-intake"
+   }
+  },
+  {
+   "from": "document-intake",
+   "expect": "payroll-tax-center",
+   "refused": false,
+   "ok": false,
+   "got": {
+    "page": "canada-only",
+    "h1": "Payroll Center",
+    "hash": "payroll-tax-center"
+   },
+   "want": {
+    "page": "canada-only",
+    "h1": "Payroll History",
+    "hash": "payroll-tax-center"
+   }
+  },
+  {
+   "from": "payroll-tax-center",
+   "expect": "agent-center",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "agent-center",
+    "h1": "Tegh Assist",
+    "hash": "agent-center"
+   },
+   "want": {
+    "page": "agent-center",
+    "h1": "Tegh Assist",
+    "hash": "agent-center"
+   }
+  },
+  {
+   "from": "agent-center",
+   "expect": "guided-financial-statements",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "guided-financial-statements",
+    "h1": "Your Financial Statements",
+    "hash": "guided-financial-statements"
+   },
+   "want": {
+    "page": "guided-financial-statements",
+    "h1": "Your Financial Statements",
+    "hash": "guided-financial-statements"
+   }
+  },
+  {
+   "from": "guided-financial-statements",
+   "expect": "guided-statements",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "guided-statements",
+    "h1": "Bank Statements",
+    "hash": "guided-statements"
+   },
+   "want": {
+    "page": "guided-statements",
+    "h1": "Bank Statements",
+    "hash": "guided-statements"
+   }
+  },
+  {
+   "from": "guided-statements",
+   "expect": "guided-month-end",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "guided-month-end",
+    "h1": "Finish October 2026 Bookkeeping",
+    "hash": "guided-month-end"
+   },
+   "want": {
+    "page": "guided-month-end",
+    "h1": "Finish October 2026 Bookkeeping",
+    "hash": "guided-month-end"
+   }
+  },
+  {
+   "from": "guided-month-end",
+   "expect": "guided-review",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "bank-reconciliation",
+    "h1": "Match and Post Transactions",
+    "hash": "guided-review"
+   },
+   "want": {
+    "page": "bank-reconciliation",
+    "h1": "Match and Post Transactions",
+    "hash": "guided-review"
+   }
+  },
+  {
+   "from": "guided-review",
+   "expect": "guided-bookkeeping",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "dashboard",
+    "h1": "Good Evening, Gate",
+    "hash": "guided-bookkeeping"
+   },
+   "want": {
+    "page": "dashboard",
+    "h1": "Good Evening, Gate",
+    "hash": "guided-bookkeeping"
+   }
+  },
+  {
+   "from": "guided-bookkeeping",
+   "expect": "bookkeeping-workspace",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "bookkeeping-workspace",
+    "h1": "Bookkeeping Workflow",
+    "hash": "bookkeeping-workspace"
+   },
+   "want": {
+    "page": "bookkeeping-workspace",
+    "h1": "Bookkeeping Workflow",
+    "hash": "bookkeeping-workspace"
+   }
+  },
+  {
+   "from": "platform-feature-control",
+   "expect": "modules-access",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "modules-access",
+    "h1": "Included Native Features",
+    "hash": "modules-access"
+   },
+   "want": {
+    "page": "modules-access",
+    "h1": "Included Native Features",
+    "hash": "modules-access"
+   }
+  },
+  {
+   "from": "modules-access",
+   "expect": "system-incidents",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "system-incidents",
+    "h1": "System Incident Audit",
+    "hash": "system-incidents"
+   },
+   "want": {
+    "page": "system-incidents",
+    "h1": "System Incident Audit",
+    "hash": "system-incidents"
+   }
+  },
+  {
+   "from": "system-incidents",
+   "expect": "qa-guardian",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "qa-guardian",
+    "h1": "QA Centre",
+    "hash": "qa-guardian"
+   },
+   "want": {
+    "page": "qa-guardian",
+    "h1": "QA Centre",
+    "hash": "qa-guardian"
+   }
+  },
+  {
+   "from": "qa-guardian",
+   "expect": "platform-administration",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "platform-administration",
+    "h1": "Platform Owner Home",
+    "hash": "platform-administration"
+   },
+   "want": {
+    "page": "platform-administration",
+    "h1": "Platform Owner Home",
+    "hash": "platform-administration"
+   }
+  },
+  {
+   "from": "platform-administration",
+   "expect": "client-dashboard-demo",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "client-dashboard-demo",
+    "h1": "Client Dashboard Demo",
+    "hash": "client-dashboard-demo"
+   },
+   "want": {
+    "page": "client-dashboard-demo",
+    "h1": "Client Dashboard Demo",
+    "hash": "client-dashboard-demo"
+   }
+  },
+  {
+   "from": "client-dashboard-demo",
+   "expect": "site-release-settings",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "site-release-settings",
+    "h1": "Site & Release Settings",
+    "hash": "site-release-settings"
+   },
+   "want": {
+    "page": "site-release-settings",
+    "h1": "Site & Release Settings",
+    "hash": "site-release-settings"
+   }
+  },
+  {
+   "from": "site-release-settings",
+   "expect": "release-administration",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "release-administration",
+    "h1": "Invitations & Access",
+    "hash": "release-administration"
+   },
+   "want": {
+    "page": "release-administration",
+    "h1": "Invitations & Access",
+    "hash": "release-administration"
+   }
+  },
+  {
+   "from": "release-administration",
+   "expect": "recurring-transactions",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "recurring-transactions",
+    "h1": "Recurring Transactions",
+    "hash": "recurring-transactions"
+   },
+   "want": {
+    "page": "recurring-transactions",
+    "h1": "Recurring Transactions",
+    "hash": "recurring-transactions"
+   }
+  },
+  {
+   "from": "recurring-transactions",
+   "expect": "advanced-collections",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "advanced-collections",
+    "h1": "Collections",
+    "hash": "advanced-collections"
+   },
+   "want": {
+    "page": "advanced-collections",
+    "h1": "Collections",
+    "hash": "advanced-collections"
+   }
+  },
+  {
+   "from": "advanced-collections",
+   "expect": "advanced-analytics",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "advanced-analytics",
+    "h1": "Analytics",
+    "hash": "advanced-analytics"
+   },
+   "want": {
+    "page": "advanced-analytics",
+    "h1": "Analytics",
+    "hash": "advanced-analytics"
+   }
+  },
+  {
+   "from": "advanced-analytics",
+   "expect": "advanced-assets",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "advanced-assets",
+    "h1": "Fixed Assets",
+    "hash": "advanced-assets"
+   },
+   "want": {
+    "page": "advanced-assets",
+    "h1": "Fixed Assets",
+    "hash": "advanced-assets"
+   }
+  },
+  {
+   "from": "advanced-assets",
+   "expect": "advanced-budgets",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "advanced-budgets",
+    "h1": "Budgets",
+    "hash": "advanced-budgets"
+   },
+   "want": {
+    "page": "advanced-budgets",
+    "h1": "Budgets",
+    "hash": "advanced-budgets"
+   }
+  },
+  {
+   "from": "advanced-budgets",
+   "expect": "audit-history",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "audit-history",
+    "h1": "Audit History",
+    "hash": "audit-history"
+   },
+   "want": {
+    "page": "audit-history",
+    "h1": "Audit History",
+    "hash": "audit-history"
+   }
+  },
+  {
+   "from": "audit-history",
+   "expect": "tutorial-hub",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "tutorial-hub",
+    "h1": "Bookkeeping Guide",
+    "hash": "tutorial-hub"
+   },
+   "want": {
+    "page": "tutorial-hub",
+    "h1": "Bookkeeping Guide",
+    "hash": "tutorial-hub"
+   }
+  },
+  {
+   "from": "tutorial-hub",
+   "expect": "faq",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "faq",
+    "h1": "Help Centre",
+    "hash": "faq"
+   },
+   "want": {
+    "page": "faq",
+    "h1": "Help Centre",
+    "hash": "faq"
+   }
+  },
+  {
+   "from": "faq",
+   "expect": "support",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "support",
+    "h1": "Support Centre",
+    "hash": "support"
+   },
+   "want": {
+    "page": "support",
+    "h1": "Support Centre",
+    "hash": "support"
+   }
+  },
+  {
+   "from": "support",
+   "expect": "period-locking",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "period-locking",
+    "h1": "Period Locking",
+    "hash": "period-locking"
+   },
+   "want": {
+    "page": "period-locking",
+    "h1": "Period Locking",
+    "hash": "period-locking"
+   }
+  },
+  {
+   "from": "period-locking",
+   "expect": "currencies",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "currencies",
+    "h1": "Currency Exchange Rates",
+    "hash": "currencies"
+   },
+   "want": {
+    "page": "currencies",
+    "h1": "Currency Exchange Rates",
+    "hash": "currencies"
+   }
+  },
+  {
+   "from": "currencies",
+   "expect": "rates",
+   "refused": false,
+   "ok": false,
+   "got": {
+    "page": "canada-only",
+    "h1": "Payroll Updates",
+    "hash": "rates"
+   },
+   "want": {
+    "page": "canada-only",
+    "h1": "Payroll Center",
+    "hash": "rates"
+   }
+  },
+  {
+   "from": "rates",
+   "expect": "users",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "account-access",
+    "h1": "Account & Access",
+    "hash": "users"
+   },
+   "want": {
+    "page": "account-access",
+    "h1": "Account & Access",
+    "hash": "users"
+   }
+  },
+  {
+   "from": "users",
+   "expect": "backup",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "backup",
+    "h1": "Backup & Restore",
+    "hash": "backup"
+   },
+   "want": {
+    "page": "backup",
+    "h1": "Backup & Restore",
+    "hash": "backup"
+   }
+  },
+  {
+   "from": "backup",
+   "expect": "company-delete",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "account-access",
+    "h1": "Account & Access",
+    "hash": "company-delete"
+   },
+   "want": {
+    "page": "account-access",
+    "h1": "Account & Access",
+    "hash": "company-delete"
+   }
+  },
+  {
+   "from": "company-delete",
+   "expect": "company-create",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "company-create",
+    "h1": "Add Company or Client File",
+    "hash": "company-create"
+   },
+   "want": {
+    "page": "company-create",
+    "h1": "Add Company or Client File",
+    "hash": "company-create"
+   }
+  },
+  {
+   "from": "company-create",
+   "expect": "invoice-templates",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "invoice-templates",
+    "h1": "Invoice Templates",
+    "hash": "invoice-templates"
+   },
+   "want": {
+    "page": "invoice-templates",
+    "h1": "Invoice Templates",
+    "hash": "invoice-templates"
+   }
+  },
+  {
+   "from": "invoice-templates",
+   "expect": "tax-codes",
+   "refused": false,
+   "ok": false,
+   "got": {
+    "page": "canada-only",
+    "h1": "Payroll Updates",
+    "hash": "tax-codes"
+   },
+   "want": {
+    "page": "canada-only",
+    "h1": "Payroll Center",
+    "hash": "tax-codes"
+   }
+  }
+ ],
+ "forwardAgain": [
+  {
+   "expect": "customer-invoice",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "customer-document",
+    "h1": "New Customer Document",
+    "hash": "customer-invoice"
+   },
+   "want": {
+    "page": "customer-document",
+    "h1": "New Customer Document",
+    "hash": "customer-invoice"
+   }
+  },
+  {
+   "expect": "invoices",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "invoices",
+    "h1": "Customer Invoice & Note Register",
+    "hash": "invoices"
+   },
+   "want": {
+    "page": "invoices",
+    "h1": "Customer Invoice & Note Register",
+    "hash": "invoices"
+   }
+  },
+  {
+   "expect": "customer-notes",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "customer-notes",
+    "h1": "Customer Credit & Debit Notes",
+    "hash": "customer-notes"
+   },
+   "want": {
+    "page": "customer-notes",
+    "h1": "Customer Credit & Debit Notes",
+    "hash": "customer-notes"
+   }
+  },
+  {
+   "expect": "customer-payments",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "customer-payments",
+    "h1": "New Customer Receipt",
+    "hash": "customer-payments"
+   },
+   "want": {
+    "page": "customer-payments",
+    "h1": "New Customer Receipt",
+    "hash": "customer-payments"
+   }
+  },
+  {
+   "expect": "products",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "products",
+    "h1": "Products & services",
+    "hash": "products"
+   },
+   "want": {
+    "page": "products",
+    "h1": "Products & services",
+    "hash": "products"
+   }
+  },
+  {
+   "expect": "ledger-customer",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "ledger-customer",
+    "h1": "Customer Ledgers",
+    "hash": "ledger-customer"
+   },
+   "want": {
+    "page": "ledger-customer",
+    "h1": "Customer Ledgers",
+    "hash": "ledger-customer"
+   }
+  },
+  {
+   "expect": "aging-receivable",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "aging-receivable",
+    "h1": "Receivable Ageing",
+    "hash": "aging-receivable"
+   },
+   "want": {
+    "page": "aging-receivable",
+    "h1": "Receivable Ageing",
+    "hash": "aging-receivable"
+   }
+  },
+  {
+   "expect": "vendors",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "vendors",
+    "h1": "Vendors",
+    "hash": "vendors"
+   },
+   "want": {
+    "page": "vendors",
+    "h1": "Vendors",
+    "hash": "vendors"
+   }
+  },
+  {
+   "expect": "bills",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "bills",
+    "h1": "Vendor Invoice & Note Register",
+    "hash": "bills"
+   },
+   "want": {
+    "page": "bills",
+    "h1": "Vendor Invoice & Note Register",
+    "hash": "bills"
+   }
+  },
+  {
+   "expect": "vendor-notes",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "vendor-notes",
+    "h1": "Supplier Credit & Debit Notes",
+    "hash": "vendor-notes"
+   },
+   "want": {
+    "page": "vendor-notes",
+    "h1": "Supplier Credit & Debit Notes",
+    "hash": "vendor-notes"
+   }
+  },
+  {
+   "expect": "vendor-payments",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "vendor-payments",
+    "h1": "New Vendor Payment",
+    "hash": "vendor-payments"
+   },
+   "want": {
+    "page": "vendor-payments",
+    "h1": "New Vendor Payment",
+    "hash": "vendor-payments"
+   }
+  },
+  {
+   "expect": "ledger-vendor",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "ledger-vendor",
+    "h1": "Vendor Ledgers",
+    "hash": "ledger-vendor"
+   },
+   "want": {
+    "page": "ledger-vendor",
+    "h1": "Vendor Ledgers",
+    "hash": "ledger-vendor"
+   }
+  },
+  {
+   "expect": "aging-payable",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "aging-payable",
+    "h1": "Payable Ageing",
+    "hash": "aging-payable"
+   },
+   "want": {
+    "page": "aging-payable",
+    "h1": "Payable Ageing",
+    "hash": "aging-payable"
+   }
+  },
+  {
+   "expect": "expense-register",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "expense-vouchers",
+    "h1": "New Expense Voucher",
+    "hash": "expense-register"
+   },
+   "want": {
+    "page": "expense-vouchers",
+    "h1": "New Expense Voucher",
+    "hash": "expense-register"
+   }
+  },
+  {
+   "expect": "expense-vouchers",
+   "refused": true,
+   "ok": true,
+   "got": {
+    "page": "expense-vouchers",
+    "h1": "New Expense Voucher",
+    "hash": "expense-vouchers"
+   },
+   "want": {
+    "page": "expense-vouchers",
+    "h1": "New Expense Voucher",
+    "hash": "expense-register"
+   }
+  },
+  {
+   "expect": "report-invoice-register",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "invoices",
+    "h1": "Customer Invoice & Note Register",
+    "hash": "report-invoice-register"
+   },
+   "want": {
+    "page": "invoices",
+    "h1": "Customer Invoice & Note Register",
+    "hash": "report-invoice-register"
+   }
+  },
+  {
+   "expect": "report-document-register",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "report-document-register",
+    "h1": "Sales & Purchase Document Register",
+    "hash": "report-document-register"
+   },
+   "want": {
+    "page": "report-document-register",
+    "h1": "Sales & Purchase Document Register",
+    "hash": "report-document-register"
+   }
+  },
+  {
+   "expect": "report-bill-register",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "bills",
+    "h1": "Vendor Invoice & Note Register",
+    "hash": "report-bill-register"
+   },
+   "want": {
+    "page": "bills",
+    "h1": "Vendor Invoice & Note Register",
+    "hash": "report-bill-register"
+   }
+  },
+  {
+   "expect": "bank-review",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "bank-reconciliation",
+    "h1": "Match and Post Transactions",
+    "hash": "bank-review"
+   },
+   "want": {
+    "page": "bank-reconciliation",
+    "h1": "Match and Post Transactions",
+    "hash": "bank-review"
+   }
+  },
+  {
+   "expect": "bank-transactions",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "bank-transactions",
+    "h1": "Bank Transactions",
+    "hash": "bank-transactions"
+   },
+   "want": {
+    "page": "bank-transactions",
+    "h1": "Bank Transactions",
+    "hash": "bank-transactions"
+   }
+  },
+  {
+   "expect": "financial-accounts",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "financial-accounts",
+    "h1": "Manage Bank Accounts",
+    "hash": "financial-accounts"
+   },
+   "want": {
+    "page": "financial-accounts",
+    "h1": "Manage Bank Accounts",
+    "hash": "financial-accounts"
+   }
+  },
+  {
+   "expect": "bank-reconciliation",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "bank-reconciliation",
+    "h1": "Match and Post Transactions",
+    "hash": "bank-reconciliation"
+   },
+   "want": {
+    "page": "bank-reconciliation",
+    "h1": "Match and Post Transactions",
+    "hash": "bank-reconciliation"
+   }
+  },
+  {
+   "expect": "bank-reconciliation-complete",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "bank-reconciliation-complete",
+    "h1": "Reconcile Bank Account",
+    "hash": "bank-reconciliation-complete"
+   },
+   "want": {
+    "page": "bank-reconciliation-complete",
+    "h1": "Reconcile Bank Account",
+    "hash": "bank-reconciliation-complete"
+   }
+  },
+  {
+   "expect": "bank-imports",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "bank-imports",
+    "h1": "Upload StatementBeta",
+    "hash": "bank-imports"
+   },
+   "want": {
+    "page": "bank-imports",
+    "h1": "Upload StatementBeta",
+    "hash": "bank-imports"
+   }
+  },
+  {
+   "expect": "bank-transfers",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "bank-transfers",
+    "h1": "Transfers",
+    "hash": "bank-transfers"
+   },
+   "want": {
+    "page": "bank-transfers",
+    "h1": "Transfers",
+    "hash": "bank-transfers"
+   }
+  },
+  {
+   "expect": "gl-journal-entry",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "gl-journal-entry",
+    "h1": "Journal Entry",
+    "hash": "gl-journal-entry"
+   },
+   "want": {
+    "page": "gl-journal-entry",
+    "h1": "Journal Entry",
+    "hash": "gl-journal-entry"
+   }
+  },
+  {
+   "expect": "opening-balances",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "opening-balances",
+    "h1": "Opening Trial Balance",
+    "hash": "opening-balances"
+   },
+   "want": {
+    "page": "opening-balances",
+    "h1": "Opening Trial Balance",
+    "hash": "opening-balances"
+   }
+  },
+  {
+   "expect": "data-import",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "data-import",
+    "h1": "Data Import",
+    "hash": "data-import"
+   },
+   "want": {
+    "page": "data-import",
+    "h1": "Data Import",
+    "hash": "data-import"
+   }
+  },
+  {
+   "expect": "day-book",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "day-book",
+    "h1": "Day Book",
+    "hash": "day-book"
+   },
+   "want": {
+    "page": "day-book",
+    "h1": "Day Book",
+    "hash": "day-book"
+   }
+  },
+  {
+   "expect": "trial-balance-general-ledger",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "trial-balance-general-ledger",
+    "h1": "Trial Balance",
+    "hash": "trial-balance-general-ledger"
+   },
+   "want": {
+    "page": "trial-balance-general-ledger",
+    "h1": "Trial Balance",
+    "hash": "trial-balance-general-ledger"
+   }
+  },
+  {
+   "expect": "trial-balance-receivables",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "trial-balance-receivables",
+    "h1": "Customer Trial Balance",
+    "hash": "trial-balance-receivables"
+   },
+   "want": {
+    "page": "trial-balance-receivables",
+    "h1": "Customer Trial Balance",
+    "hash": "trial-balance-receivables"
+   }
+  },
+  {
+   "expect": "trial-balance-payables",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "trial-balance-payables",
+    "h1": "Vendor Trial Balance",
+    "hash": "trial-balance-payables"
+   },
+   "want": {
+    "page": "trial-balance-payables",
+    "h1": "Vendor Trial Balance",
+    "hash": "trial-balance-payables"
+   }
+  },
+  {
+   "expect": "payroll-quick-calculator",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "world-payroll",
+    "h1": "Pay Runs",
+    "hash": "payroll-quick-calculator"
+   },
+   "want": {
+    "page": "world-payroll",
+    "h1": "Pay Runs",
+    "hash": "payroll-quick-calculator"
+   }
+  },
+  {
+   "expect": "payroll-employees",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "world-payroll",
+    "h1": "Payroll Set-up",
+    "hash": "payroll-employees"
+   },
+   "want": {
+    "page": "world-payroll",
+    "h1": "Payroll Set-up",
+    "hash": "payroll-employees"
+   }
+  },
+  {
+   "expect": "payroll-runs",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "world-payroll",
+    "h1": "Pay Runs",
+    "hash": "payroll-runs"
+   },
+   "want": {
+    "page": "world-payroll",
+    "h1": "Pay Runs",
+    "hash": "payroll-runs"
+   }
+  },
+  {
+   "expect": "payroll-run-edit",
+   "refused": true,
+   "ok": true,
+   "got": {
+    "page": "world-payroll",
+    "h1": "Pay Runs",
+    "hash": "payroll-run-edit"
+   },
+   "want": {
+    "page": "world-payroll",
+    "h1": "Pay Runs",
+    "hash": "payroll-runs"
+   }
+  },
+  {
+   "expect": "payroll-history",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "canada-only",
+    "h1": "Payroll History",
+    "hash": "payroll-history"
+   },
+   "want": {
+    "page": "canada-only",
+    "h1": "Payroll History",
+    "hash": "payroll-history"
+   }
+  },
+  {
+   "expect": "payroll-verification",
+   "refused": true,
+   "ok": true,
+   "got": {
+    "page": "canada-only",
+    "h1": "Payroll History",
+    "hash": "payroll-verification"
+   },
+   "want": {
+    "page": "canada-only",
+    "h1": "Payroll History",
+    "hash": "payroll-history"
+   }
+  },
+  {
+   "expect": "payroll-remittance",
+   "refused": true,
+   "ok": true,
+   "got": {
+    "page": "canada-only",
+    "h1": "Payroll History",
+    "hash": "payroll-remittance"
+   },
+   "want": {
+    "page": "canada-only",
+    "h1": "Payroll History",
+    "hash": "payroll-verification"
+   }
+  },
+  {
+   "expect": "guided-bookkeeping",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "dashboard",
+    "h1": "Good Evening, Gate",
+    "hash": "guided-bookkeeping"
+   },
+   "want": {
+    "page": "dashboard",
+    "h1": "Good Evening, Gate",
+    "hash": "guided-bookkeeping"
+   }
+  },
+  {
+   "expect": "guided-review",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "bank-reconciliation",
+    "h1": "Match and Post Transactions",
+    "hash": "guided-review"
+   },
+   "want": {
+    "page": "bank-reconciliation",
+    "h1": "Match and Post Transactions",
+    "hash": "guided-review"
+   }
+  },
+  {
+   "expect": "guided-month-end",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "guided-month-end",
+    "h1": "Finish October 2026 Bookkeeping",
+    "hash": "guided-month-end"
+   },
+   "want": {
+    "page": "guided-month-end",
+    "h1": "Finish October 2026 Bookkeeping",
+    "hash": "guided-month-end"
+   }
+  },
+  {
+   "expect": "guided-statements",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "guided-statements",
+    "h1": "Bank Statements",
+    "hash": "guided-statements"
+   },
+   "want": {
+    "page": "guided-statements",
+    "h1": "Bank Statements",
+    "hash": "guided-statements"
+   }
+  },
+  {
+   "expect": "guided-financial-statements",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "guided-financial-statements",
+    "h1": "Your Financial Statements",
+    "hash": "guided-financial-statements"
+   },
+   "want": {
+    "page": "guided-financial-statements",
+    "h1": "Your Financial Statements",
+    "hash": "guided-financial-statements"
+   }
+  },
+  {
+   "expect": "agent-center",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "agent-center",
+    "h1": "Tegh Assist",
+    "hash": "agent-center"
+   },
+   "want": {
+    "page": "agent-center",
+    "h1": "Tegh Assist",
+    "hash": "agent-center"
+   }
+  },
+  {
+   "expect": "payroll-tax-center",
+   "refused": false,
+   "ok": false,
+   "got": {
+    "page": "canada-only",
+    "h1": "Payroll Center",
+    "hash": "payroll-tax-center"
+   },
+   "want": {
+    "page": "canada-only",
+    "h1": "Payroll History",
+    "hash": "payroll-tax-center"
+   }
+  },
+  {
+   "expect": "document-intake",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "document-intake",
+    "h1": "Document IntakeBeta",
+    "hash": "document-intake"
+   },
+   "want": {
+    "page": "document-intake",
+    "h1": "Document IntakeBeta",
+    "hash": "document-intake"
+   }
+  },
+  {
+   "expect": "collection-drafts",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "collection-drafts",
+    "h1": "Collection Drafts",
+    "hash": "collection-drafts"
+   },
+   "want": {
+    "page": "collection-drafts",
+    "h1": "Collection Drafts",
+    "hash": "collection-drafts"
+   }
+  },
+  {
+   "expect": "month-end-close",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "month-end-close",
+    "h1": "Month-End Review & Lock",
+    "hash": "month-end-close"
+   },
+   "want": {
+    "page": "month-end-close",
+    "h1": "Month-End Review & Lock",
+    "hash": "month-end-close"
+   }
+  },
+  {
+   "expect": "native-agent-settings",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "native-agent-settings",
+    "h1": "Tegh Agent Settings",
+    "hash": "native-agent-settings"
+   },
+   "want": {
+    "page": "native-agent-settings",
+    "h1": "Tegh Agent Settings",
+    "hash": "native-agent-settings"
+   }
+  },
+  {
+   "expect": "reports-centre",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "reports-centre",
+    "h1": "Professional Reports",
+    "hash": "reports-centre"
+   },
+   "want": {
+    "page": "reports-centre",
+    "h1": "Professional Reports",
+    "hash": "reports-centre"
+   }
+  },
+  {
+   "expect": "financial-analyst",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "financial-analyst",
+    "h1": "Financial Analyst",
+    "hash": "financial-analyst"
+   },
+   "want": {
+    "page": "financial-analyst",
+    "h1": "Financial Analyst",
+    "hash": "financial-analyst"
+   }
+  },
+  {
+   "expect": "financial-trial-balance",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "trial-balance-general-ledger",
+    "h1": "Trial Balance",
+    "hash": "financial-trial-balance"
+   },
+   "want": {
+    "page": "trial-balance-general-ledger",
+    "h1": "Trial Balance",
+    "hash": "financial-trial-balance"
+   }
+  },
+  {
+   "expect": "cash-flow",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "cash-flow",
+    "h1": "Cash Flow Statement",
+    "hash": "cash-flow"
+   },
+   "want": {
+    "page": "cash-flow",
+    "h1": "Cash Flow Statement",
+    "hash": "cash-flow"
+   }
+  },
+  {
+   "expect": "cash-forecast",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "cash-forecast",
+    "h1": "Cash Forecast",
+    "hash": "cash-forecast"
+   },
+   "want": {
+    "page": "cash-forecast",
+    "h1": "Cash Forecast",
+    "hash": "cash-forecast"
+   }
+  },
+  {
+   "expect": "report-gl-account-ledger",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "report-gl-account-ledger",
+    "h1": "General Ledger Account Report",
+    "hash": "report-gl-account-ledger"
+   },
+   "want": {
+    "page": "report-gl-account-ledger",
+    "h1": "General Ledger Account Report",
+    "hash": "report-gl-account-ledger"
+   }
+  },
+  {
+   "expect": "report-inventory",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "report-inventory",
+    "h1": "Product Activity",
+    "hash": "report-inventory"
+   },
+   "want": {
+    "page": "report-inventory",
+    "h1": "Product Activity",
+    "hash": "report-inventory"
+   }
+  },
+  {
+   "expect": "account-access",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "account-access",
+    "h1": "Account & Access",
+    "hash": "account-access"
+   },
+   "want": {
+    "page": "account-access",
+    "h1": "Account & Access",
+    "hash": "account-access"
+   }
+  },
+  {
+   "expect": "bookkeeping-mode-settings",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "bookkeeping-mode-settings",
+    "h1": "Bookkeeping Mode",
+    "hash": "bookkeeping-mode-settings"
+   },
+   "want": {
+    "page": "bookkeeping-mode-settings",
+    "h1": "Bookkeeping Mode",
+    "hash": "bookkeeping-mode-settings"
+   }
+  },
+  {
+   "expect": "requested-downloads",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "requested-downloads",
+    "h1": "Requested Downloads",
+    "hash": "requested-downloads"
+   },
+   "want": {
+    "page": "requested-downloads",
+    "h1": "Requested Downloads",
+    "hash": "requested-downloads"
+   }
+  },
+  {
+   "expect": "workspace-preferences",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "workspace-preferences",
+    "h1": "Dashboard & Reconciliation",
+    "hash": "workspace-preferences"
+   },
+   "want": {
+    "page": "workspace-preferences",
+    "h1": "Dashboard & Reconciliation",
+    "hash": "workspace-preferences"
+   }
+  },
+  {
+   "expect": "tegh-preferences",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "tegh-preferences",
+    "h1": "Appearance",
+    "hash": "tegh-preferences"
+   },
+   "want": {
+    "page": "tegh-preferences",
+    "h1": "Appearance",
+    "hash": "tegh-preferences"
+   }
+  },
+  {
+   "expect": "tegh-connections",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "tegh-connections",
+    "h1": "Tegh Native Intelligence",
+    "hash": "tegh-connections"
+   },
+   "want": {
+    "page": "tegh-connections",
+    "h1": "Tegh Native Intelligence",
+    "hash": "tegh-connections"
+   }
+  },
+  {
+   "expect": "tegh-ai-licences",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "tegh-ai-licences",
+    "h1": "Open Source / AI Licences",
+    "hash": "tegh-ai-licences"
+   },
+   "want": {
+    "page": "tegh-ai-licences",
+    "h1": "Open Source / AI Licences",
+    "hash": "tegh-ai-licences"
+   }
+  },
+  {
+   "expect": "tegh-learned-rules",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "tegh-learned-rules",
+    "h1": "Tegh AI Learned Rules",
+    "hash": "tegh-learned-rules"
+   },
+   "want": {
+    "page": "tegh-learned-rules",
+    "h1": "Tegh AI Learned Rules",
+    "hash": "tegh-learned-rules"
+   }
+  },
+  {
+   "expect": "tegh-improvement-lab",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "tegh-improvement-lab",
+    "h1": "Improve Tegh Assist",
+    "hash": "tegh-improvement-lab"
+   },
+   "want": {
+    "page": "tegh-improvement-lab",
+    "h1": "Improve Tegh Assist",
+    "hash": "tegh-improvement-lab"
+   }
+  },
+  {
+   "expect": "sales-purchase-defaults",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "sales-purchase-defaults",
+    "h1": "Sales & Purchase Defaults",
+    "hash": "sales-purchase-defaults"
+   },
+   "want": {
+    "page": "sales-purchase-defaults",
+    "h1": "Sales & Purchase Defaults",
+    "hash": "sales-purchase-defaults"
+   }
+  },
+  {
+   "expect": "company-setup",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "company-setup",
+    "h1": "Company Setup",
+    "hash": "company-setup"
+   },
+   "want": {
+    "page": "company-setup",
+    "h1": "Company Setup",
+    "hash": "company-setup"
+   }
+  },
+  {
+   "expect": "insights",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "insights",
+    "h1": "Tegh Intelligence",
+    "hash": "insights"
+   },
+   "want": {
+    "page": "insights",
+    "h1": "Tegh Intelligence",
+    "hash": "insights"
+   }
+  },
+  {
+   "expect": "company-details",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "company-details",
+    "h1": "Company Details",
+    "hash": "company-details"
+   },
+   "want": {
+    "page": "company-details",
+    "h1": "Company Details",
+    "hash": "company-details"
+   }
+  },
+  {
+   "expect": "india-masters",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "india-masters",
+    "h1": "India Masters",
+    "hash": "india-masters"
+   },
+   "want": {
+    "page": "india-masters",
+    "h1": "India Masters",
+    "hash": "india-masters"
+   }
+  },
+  {
+   "expect": "gst-summary",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "gst-summary",
+    "h1": "GST Summary",
+    "hash": "gst-summary"
+   },
+   "want": {
+    "page": "gst-summary",
+    "h1": "GST Summary",
+    "hash": "gst-summary"
+   }
+  },
+  {
+   "expect": "gst-returns",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "gst-returns",
+    "h1": "GST Returns",
+    "hash": "gst-returns"
+   },
+   "want": {
+    "page": "gst-returns",
+    "h1": "GST Returns",
+    "hash": "gst-returns"
+   }
+  },
+  {
+   "expect": "india-payroll",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "india-payroll-runs",
+    "h1": "Pay Runs",
+    "hash": "india-payroll"
+   },
+   "want": {
+    "page": "india-payroll-runs",
+    "h1": "Pay Runs",
+    "hash": "india-payroll"
+   }
+  },
+  {
+   "expect": "india-tds",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "india-tds",
+    "h1": "TDS and TCS",
+    "hash": "india-tds"
+   },
+   "want": {
+    "page": "india-tds",
+    "h1": "TDS and TCS",
+    "hash": "india-tds"
+   }
+  },
+  {
+   "expect": "india-home",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "india-home",
+    "h1": "India Home",
+    "hash": "india-home"
+   },
+   "want": {
+    "page": "india-home",
+    "h1": "India Home",
+    "hash": "india-home"
+   }
+  },
+  {
+   "expect": "india-help",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "india-help",
+    "h1": "India Help",
+    "hash": "india-help"
+   },
+   "want": {
+    "page": "india-help",
+    "h1": "India Help",
+    "hash": "india-help"
+   }
+  },
+  {
+   "expect": "sales-tax-rates",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "canada-only",
+    "h1": "Sales Tax Rates",
+    "hash": "sales-tax-rates"
+   },
+   "want": {
+    "page": "canada-only",
+    "h1": "Sales Tax Rates",
+    "hash": "sales-tax-rates"
+   }
+  },
+  {
+   "expect": "invoice-templates",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "invoice-templates",
+    "h1": "Invoice Templates",
+    "hash": "invoice-templates"
+   },
+   "want": {
+    "page": "invoice-templates",
+    "h1": "Invoice Templates",
+    "hash": "invoice-templates"
+   }
+  },
+  {
+   "expect": "company-create",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "company-create",
+    "h1": "Add Company or Client File",
+    "hash": "company-create"
+   },
+   "want": {
+    "page": "company-create",
+    "h1": "Add Company or Client File",
+    "hash": "company-create"
+   }
+  },
+  {
+   "expect": "company-delete",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "account-access",
+    "h1": "Account & Access",
+    "hash": "company-delete"
+   },
+   "want": {
+    "page": "account-access",
+    "h1": "Account & Access",
+    "hash": "company-delete"
+   }
+  },
+  {
+   "expect": "backup",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "backup",
+    "h1": "Backup & Restore",
+    "hash": "backup"
+   },
+   "want": {
+    "page": "backup",
+    "h1": "Backup & Restore",
+    "hash": "backup"
+   }
+  },
+  {
+   "expect": "users",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "account-access",
+    "h1": "Account & Access",
+    "hash": "users"
+   },
+   "want": {
+    "page": "account-access",
+    "h1": "Account & Access",
+    "hash": "users"
+   }
+  },
+  {
+   "expect": "rates",
+   "refused": false,
+   "ok": false,
+   "got": {
+    "page": "canada-only",
+    "h1": "Payroll Updates",
+    "hash": "rates"
+   },
+   "want": {
+    "page": "canada-only",
+    "h1": "Payroll Center",
+    "hash": "rates"
+   }
+  },
+  {
+   "expect": "currencies",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "currencies",
+    "h1": "Currency Exchange Rates",
+    "hash": "currencies"
+   },
+   "want": {
+    "page": "currencies",
+    "h1": "Currency Exchange Rates",
+    "hash": "currencies"
+   }
+  },
+  {
+   "expect": "period-locking",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "period-locking",
+    "h1": "Period Locking",
+    "hash": "period-locking"
+   },
+   "want": {
+    "page": "period-locking",
+    "h1": "Period Locking",
+    "hash": "period-locking"
+   }
+  },
+  {
+   "expect": "support",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "support",
+    "h1": "Support Centre",
+    "hash": "support"
+   },
+   "want": {
+    "page": "support",
+    "h1": "Support Centre",
+    "hash": "support"
+   }
+  },
+  {
+   "expect": "faq",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "faq",
+    "h1": "Help Centre",
+    "hash": "faq"
+   },
+   "want": {
+    "page": "faq",
+    "h1": "Help Centre",
+    "hash": "faq"
+   }
+  },
+  {
+   "expect": "tutorial-hub",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "tutorial-hub",
+    "h1": "Bookkeeping Guide",
+    "hash": "tutorial-hub"
+   },
+   "want": {
+    "page": "tutorial-hub",
+    "h1": "Bookkeeping Guide",
+    "hash": "tutorial-hub"
+   }
+  },
+  {
+   "expect": "audit-history",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "audit-history",
+    "h1": "Audit History",
+    "hash": "audit-history"
+   },
+   "want": {
+    "page": "audit-history",
+    "h1": "Audit History",
+    "hash": "audit-history"
+   }
+  },
+  {
+   "expect": "advanced-budgets",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "advanced-budgets",
+    "h1": "Budgets",
+    "hash": "advanced-budgets"
+   },
+   "want": {
+    "page": "advanced-budgets",
+    "h1": "Budgets",
+    "hash": "advanced-budgets"
+   }
+  },
+  {
+   "expect": "advanced-assets",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "advanced-assets",
+    "h1": "Fixed Assets",
+    "hash": "advanced-assets"
+   },
+   "want": {
+    "page": "advanced-assets",
+    "h1": "Fixed Assets",
+    "hash": "advanced-assets"
+   }
+  },
+  {
+   "expect": "advanced-analytics",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "advanced-analytics",
+    "h1": "Analytics",
+    "hash": "advanced-analytics"
+   },
+   "want": {
+    "page": "advanced-analytics",
+    "h1": "Analytics",
+    "hash": "advanced-analytics"
+   }
+  },
+  {
+   "expect": "advanced-collections",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "advanced-collections",
+    "h1": "Collections",
+    "hash": "advanced-collections"
+   },
+   "want": {
+    "page": "advanced-collections",
+    "h1": "Collections",
+    "hash": "advanced-collections"
+   }
+  },
+  {
+   "expect": "recurring-transactions",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "recurring-transactions",
+    "h1": "Recurring Transactions",
+    "hash": "recurring-transactions"
+   },
+   "want": {
+    "page": "recurring-transactions",
+    "h1": "Recurring Transactions",
+    "hash": "recurring-transactions"
+   }
+  },
+  {
+   "expect": "release-administration",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "release-administration",
+    "h1": "Invitations & Access",
+    "hash": "release-administration"
+   },
+   "want": {
+    "page": "release-administration",
+    "h1": "Invitations & Access",
+    "hash": "release-administration"
+   }
+  },
+  {
+   "expect": "site-release-settings",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "site-release-settings",
+    "h1": "Site & Release Settings",
+    "hash": "site-release-settings"
+   },
+   "want": {
+    "page": "site-release-settings",
+    "h1": "Site & Release Settings",
+    "hash": "site-release-settings"
+   }
+  },
+  {
+   "expect": "client-dashboard-demo",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "client-dashboard-demo",
+    "h1": "Client Dashboard Demo",
+    "hash": "client-dashboard-demo"
+   },
+   "want": {
+    "page": "client-dashboard-demo",
+    "h1": "Client Dashboard Demo",
+    "hash": "client-dashboard-demo"
+   }
+  },
+  {
+   "expect": "platform-administration",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "platform-administration",
+    "h1": "Platform Owner Home",
+    "hash": "platform-administration"
+   },
+   "want": {
+    "page": "platform-administration",
+    "h1": "Platform Owner Home",
+    "hash": "platform-administration"
+   }
+  },
+  {
+   "expect": "qa-guardian",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "qa-guardian",
+    "h1": "QA Centre",
+    "hash": "qa-guardian"
+   },
+   "want": {
+    "page": "qa-guardian",
+    "h1": "QA Centre",
+    "hash": "qa-guardian"
+   }
+  },
+  {
+   "expect": "system-incidents",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "system-incidents",
+    "h1": "System Incident Audit",
+    "hash": "system-incidents"
+   },
+   "want": {
+    "page": "system-incidents",
+    "h1": "System Incident Audit",
+    "hash": "system-incidents"
+   }
+  },
+  {
+   "expect": "modules-access",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "modules-access",
+    "h1": "Included Native Features",
+    "hash": "modules-access"
+   },
+   "want": {
+    "page": "modules-access",
+    "h1": "Included Native Features",
+    "hash": "modules-access"
+   }
+  },
+  {
+   "expect": "platform-feature-control",
+   "refused": false,
+   "ok": true,
+   "got": {
+    "page": "platform-feature-control",
+    "h1": "Requests & Access",
+    "hash": "platform-feature-control"
+   },
+   "want": {
+    "page": "platform-feature-control",
+    "h1": "Requests & Access",
+    "hash": "platform-feature-control"
+   }
+  }
+ ],
+ "reload": {
+  "customers": {
+   "ok": true,
+   "got": {
+    "page": "customers",
+    "h1": "Customers",
+    "hash": "customers"
+   },
+   "want": {
+    "page": "customers",
+    "h1": "Customers",
+    "hash": "customers"
+   }
+  },
+  "customer-invoice": {
+   "ok": true,
+   "got": {
+    "page": "customer-document",
+    "h1": "New Customer Document",
+    "hash": "customer-invoice"
+   },
+   "want": {
+    "page": "customer-document",
+    "h1": "New Customer Document",
+    "hash": "customer-invoice"
+   }
+  },
+  "invoices": {
+   "ok": true,
+   "got": {
+    "page": "invoices",
+    "h1": "Customer Invoice & Note Register",
+    "hash": "invoices"
+   },
+   "want": {
+    "page": "invoices",
+    "h1": "Customer Invoice & Note Register",
+    "hash": "invoices"
+   }
+  },
+  "customer-notes": {
+   "ok": true,
+   "got": {
+    "page": "customer-notes",
+    "h1": "Customer Credit & Debit Notes",
+    "hash": "customer-notes"
+   },
+   "want": {
+    "page": "customer-notes",
+    "h1": "Customer Credit & Debit Notes",
+    "hash": "customer-notes"
+   }
+  },
+  "customer-payments": {
+   "ok": true,
+   "got": {
+    "page": "customer-payments",
+    "h1": "New Customer Receipt",
+    "hash": "customer-payments"
+   },
+   "want": {
+    "page": "customer-payments",
+    "h1": "New Customer Receipt",
+    "hash": "customer-payments"
+   }
+  },
+  "products": {
+   "ok": true,
+   "got": {
+    "page": "products",
+    "h1": "Products & services",
+    "hash": "products"
+   },
+   "want": {
+    "page": "products",
+    "h1": "Products & services",
+    "hash": "products"
+   }
+  },
+  "ledger-customer": {
+   "ok": true,
+   "got": {
+    "page": "ledger-customer",
+    "h1": "Customer Ledgers",
+    "hash": "ledger-customer"
+   },
+   "want": {
+    "page": "ledger-customer",
+    "h1": "Customer Ledgers",
+    "hash": "ledger-customer"
+   }
+  },
+  "aging-receivable": {
+   "ok": true,
+   "got": {
+    "page": "aging-receivable",
+    "h1": "Receivable Ageing",
+    "hash": "aging-receivable"
+   },
+   "want": {
+    "page": "aging-receivable",
+    "h1": "Receivable Ageing",
+    "hash": "aging-receivable"
+   }
+  },
+  "vendors": {
+   "ok": true,
+   "got": {
+    "page": "vendors",
+    "h1": "Vendors",
+    "hash": "vendors"
+   },
+   "want": {
+    "page": "vendors",
+    "h1": "Vendors",
+    "hash": "vendors"
+   }
+  },
+  "bills": {
+   "ok": true,
+   "got": {
+    "page": "bills",
+    "h1": "Vendor Invoice & Note Register",
+    "hash": "bills"
+   },
+   "want": {
+    "page": "bills",
+    "h1": "Vendor Invoice & Note Register",
+    "hash": "bills"
+   }
+  },
+  "vendor-notes": {
+   "ok": true,
+   "got": {
+    "page": "vendor-notes",
+    "h1": "Supplier Credit & Debit Notes",
+    "hash": "vendor-notes"
+   },
+   "want": {
+    "page": "vendor-notes",
+    "h1": "Supplier Credit & Debit Notes",
+    "hash": "vendor-notes"
+   }
+  },
+  "vendor-payments": {
+   "ok": true,
+   "got": {
+    "page": "vendor-payments",
+    "h1": "New Vendor Payment",
+    "hash": "vendor-payments"
+   },
+   "want": {
+    "page": "vendor-payments",
+    "h1": "New Vendor Payment",
+    "hash": "vendor-payments"
+   }
+  },
+  "ledger-vendor": {
+   "ok": true,
+   "got": {
+    "page": "ledger-vendor",
+    "h1": "Vendor Ledgers",
+    "hash": "ledger-vendor"
+   },
+   "want": {
+    "page": "ledger-vendor",
+    "h1": "Vendor Ledgers",
+    "hash": "ledger-vendor"
+   }
+  },
+  "aging-payable": {
+   "ok": true,
+   "got": {
+    "page": "aging-payable",
+    "h1": "Payable Ageing",
+    "hash": "aging-payable"
+   },
+   "want": {
+    "page": "aging-payable",
+    "h1": "Payable Ageing",
+    "hash": "aging-payable"
+   }
+  },
+  "expense-register": {
+   "ok": true,
+   "got": {
+    "page": "expense-vouchers",
+    "h1": "New Expense Voucher",
+    "hash": "expense-register"
+   },
+   "want": {
+    "page": "expense-vouchers",
+    "h1": "New Expense Voucher",
+    "hash": "expense-register"
+   }
+  },
+  "expense-vouchers": {
+   "ok": true,
+   "got": {
+    "page": "expense-vouchers",
+    "h1": "New Expense Voucher",
+    "hash": "expense-vouchers"
+   },
+   "want": {
+    "page": "expense-vouchers",
+    "h1": "New Expense Voucher",
+    "hash": "expense-vouchers"
+   }
+  },
+  "report-invoice-register": {
+   "ok": true,
+   "got": {
+    "page": "invoices",
+    "h1": "Customer Invoice & Note Register",
+    "hash": "report-invoice-register"
+   },
+   "want": {
+    "page": "invoices",
+    "h1": "Customer Invoice & Note Register",
+    "hash": "report-invoice-register"
+   }
+  },
+  "report-document-register": {
+   "ok": true,
+   "got": {
+    "page": "report-document-register",
+    "h1": "Sales & Purchase Document Register",
+    "hash": "report-document-register"
+   },
+   "want": {
+    "page": "report-document-register",
+    "h1": "Sales & Purchase Document Register",
+    "hash": "report-document-register"
+   }
+  },
+  "report-bill-register": {
+   "ok": true,
+   "got": {
+    "page": "bills",
+    "h1": "Vendor Invoice & Note Register",
+    "hash": "report-bill-register"
+   },
+   "want": {
+    "page": "bills",
+    "h1": "Vendor Invoice & Note Register",
+    "hash": "report-bill-register"
+   }
+  },
+  "bank-review": {
+   "ok": true,
+   "got": {
+    "page": "bank-reconciliation",
+    "h1": "Match and Post Transactions",
+    "hash": "bank-review"
+   },
+   "want": {
+    "page": "bank-reconciliation",
+    "h1": "Match and Post Transactions",
+    "hash": "bank-review"
+   }
+  },
+  "bank-transactions": {
+   "ok": true,
+   "got": {
+    "page": "bank-transactions",
+    "h1": "Bank Transactions",
+    "hash": "bank-transactions"
+   },
+   "want": {
+    "page": "bank-transactions",
+    "h1": "Bank Transactions",
+    "hash": "bank-transactions"
+   }
+  },
+  "financial-accounts": {
+   "ok": true,
+   "got": {
+    "page": "financial-accounts",
+    "h1": "Manage Bank Accounts",
+    "hash": "financial-accounts"
+   },
+   "want": {
+    "page": "financial-accounts",
+    "h1": "Manage Bank Accounts",
+    "hash": "financial-accounts"
+   }
+  },
+  "bank-reconciliation": {
+   "ok": true,
+   "got": {
+    "page": "bank-reconciliation",
+    "h1": "Match and Post Transactions",
+    "hash": "bank-reconciliation"
+   },
+   "want": {
+    "page": "bank-reconciliation",
+    "h1": "Match and Post Transactions",
+    "hash": "bank-reconciliation"
+   }
+  },
+  "bank-reconciliation-complete": {
+   "ok": true,
+   "got": {
+    "page": "bank-reconciliation-complete",
+    "h1": "Reconcile Bank Account",
+    "hash": "bank-reconciliation-complete"
+   },
+   "want": {
+    "page": "bank-reconciliation-complete",
+    "h1": "Reconcile Bank Account",
+    "hash": "bank-reconciliation-complete"
+   }
+  },
+  "bank-imports": {
+   "ok": true,
+   "got": {
+    "page": "bank-imports",
+    "h1": "Upload StatementBeta",
+    "hash": "bank-imports"
+   },
+   "want": {
+    "page": "bank-imports",
+    "h1": "Upload StatementBeta",
+    "hash": "bank-imports"
+   }
+  },
+  "bank-transfers": {
+   "ok": true,
+   "got": {
+    "page": "bank-transfers",
+    "h1": "Transfers",
+    "hash": "bank-transfers"
+   },
+   "want": {
+    "page": "bank-transfers",
+    "h1": "Transfers",
+    "hash": "bank-transfers"
+   }
+  },
+  "gl-journal-entry": {
+   "ok": true,
+   "got": {
+    "page": "gl-journal-entry",
+    "h1": "Journal Entry",
+    "hash": "gl-journal-entry"
+   },
+   "want": {
+    "page": "gl-journal-entry",
+    "h1": "Journal Entry",
+    "hash": "gl-journal-entry"
+   }
+  },
+  "opening-balances": {
+   "ok": true,
+   "got": {
+    "page": "opening-balances",
+    "h1": "Opening Trial Balance",
+    "hash": "opening-balances"
+   },
+   "want": {
+    "page": "opening-balances",
+    "h1": "Opening Trial Balance",
+    "hash": "opening-balances"
+   }
+  },
+  "data-import": {
+   "ok": true,
+   "got": {
+    "page": "data-import",
+    "h1": "Data Import",
+    "hash": "data-import"
+   },
+   "want": {
+    "page": "data-import",
+    "h1": "Data Import",
+    "hash": "data-import"
+   }
+  },
+  "day-book": {
+   "ok": true,
+   "got": {
+    "page": "day-book",
+    "h1": "Day Book",
+    "hash": "day-book"
+   },
+   "want": {
+    "page": "day-book",
+    "h1": "Day Book",
+    "hash": "day-book"
+   }
+  },
+  "trial-balance-general-ledger": {
+   "ok": true,
+   "got": {
+    "page": "trial-balance-general-ledger",
+    "h1": "Trial Balance",
+    "hash": "trial-balance-general-ledger"
+   },
+   "want": {
+    "page": "trial-balance-general-ledger",
+    "h1": "Trial Balance",
+    "hash": "trial-balance-general-ledger"
+   }
+  },
+  "trial-balance-receivables": {
+   "ok": true,
+   "got": {
+    "page": "trial-balance-receivables",
+    "h1": "Customer Trial Balance",
+    "hash": "trial-balance-receivables"
+   },
+   "want": {
+    "page": "trial-balance-receivables",
+    "h1": "Customer Trial Balance",
+    "hash": "trial-balance-receivables"
+   }
+  },
+  "trial-balance-payables": {
+   "ok": true,
+   "got": {
+    "page": "trial-balance-payables",
+    "h1": "Vendor Trial Balance",
+    "hash": "trial-balance-payables"
+   },
+   "want": {
+    "page": "trial-balance-payables",
+    "h1": "Vendor Trial Balance",
+    "hash": "trial-balance-payables"
+   }
+  },
+  "payroll-quick-calculator": {
+   "ok": true,
+   "got": {
+    "page": "world-payroll",
+    "h1": "Pay Runs",
+    "hash": "payroll-quick-calculator"
+   },
+   "want": {
+    "page": "world-payroll",
+    "h1": "Pay Runs",
+    "hash": "payroll-quick-calculator"
+   }
+  },
+  "payroll-employees": {
+   "ok": true,
+   "got": {
+    "page": "world-payroll",
+    "h1": "Payroll Set-up",
+    "hash": "payroll-employees"
+   },
+   "want": {
+    "page": "world-payroll",
+    "h1": "Payroll Set-up",
+    "hash": "payroll-employees"
+   }
+  },
+  "payroll-runs": {
+   "ok": true,
+   "got": {
+    "page": "world-payroll",
+    "h1": "Pay Runs",
+    "hash": "payroll-runs"
+   },
+   "want": {
+    "page": "world-payroll",
+    "h1": "Pay Runs",
+    "hash": "payroll-runs"
+   }
+  },
+  "payroll-run-edit": {
+   "ok": true,
+   "got": {
+    "page": "world-payroll",
+    "h1": "Pay Runs",
+    "hash": "payroll-run-edit"
+   },
+   "want": {
+    "page": "world-payroll",
+    "h1": "Pay Runs",
+    "hash": "payroll-run-edit"
+   }
+  },
+  "payroll-history": {
+   "ok": true,
+   "got": {
+    "page": "canada-only",
+    "h1": "Payroll History",
+    "hash": "payroll-history"
+   },
+   "want": {
+    "page": "canada-only",
+    "h1": "Payroll History",
+    "hash": "payroll-history"
+   }
+  },
+  "payroll-verification": {
+   "ok": true,
+   "got": {
+    "page": "canada-only",
+    "h1": "Payroll History",
+    "hash": "payroll-verification"
+   },
+   "want": {
+    "page": "canada-only",
+    "h1": "Payroll History",
+    "hash": "payroll-verification"
+   }
+  },
+  "payroll-remittance": {
+   "ok": true,
+   "got": {
+    "page": "canada-only",
+    "h1": "Payroll History",
+    "hash": "payroll-remittance"
+   },
+   "want": {
+    "page": "canada-only",
+    "h1": "Payroll History",
+    "hash": "payroll-remittance"
+   }
+  },
+  "bookkeeping-workspace": {
+   "ok": true,
+   "got": {
+    "page": "bookkeeping-workspace",
+    "h1": "Bookkeeping Workflow",
+    "hash": "bookkeeping-workspace"
+   },
+   "want": {
+    "page": "bookkeeping-workspace",
+    "h1": "Bookkeeping Workflow",
+    "hash": "bookkeeping-workspace"
+   }
+  },
+  "guided-bookkeeping": {
+   "ok": true,
+   "got": {
+    "page": "dashboard",
+    "h1": "Good Evening, Gate",
+    "hash": "guided-bookkeeping"
+   },
+   "want": {
+    "page": "dashboard",
+    "h1": "Good Evening, Gate",
+    "hash": "guided-bookkeeping"
+   }
+  },
+  "guided-review": {
+   "ok": true,
+   "got": {
+    "page": "bank-reconciliation",
+    "h1": "Match and Post Transactions",
+    "hash": "guided-review"
+   },
+   "want": {
+    "page": "bank-reconciliation",
+    "h1": "Match and Post Transactions",
+    "hash": "guided-review"
+   }
+  },
+  "guided-month-end": {
+   "ok": true,
+   "got": {
+    "page": "guided-month-end",
+    "h1": "Finish October 2026 Bookkeeping",
+    "hash": "guided-month-end"
+   },
+   "want": {
+    "page": "guided-month-end",
+    "h1": "Finish October 2026 Bookkeeping",
+    "hash": "guided-month-end"
+   }
+  },
+  "guided-statements": {
+   "ok": true,
+   "got": {
+    "page": "guided-statements",
+    "h1": "Bank Statements",
+    "hash": "guided-statements"
+   },
+   "want": {
+    "page": "guided-statements",
+    "h1": "Bank Statements",
+    "hash": "guided-statements"
+   }
+  },
+  "guided-financial-statements": {
+   "ok": true,
+   "got": {
+    "page": "guided-financial-statements",
+    "h1": "Your Financial Statements",
+    "hash": "guided-financial-statements"
+   },
+   "want": {
+    "page": "guided-financial-statements",
+    "h1": "Your Financial Statements",
+    "hash": "guided-financial-statements"
+   }
+  },
+  "agent-center": {
+   "ok": true,
+   "got": {
+    "page": "agent-center",
+    "h1": "Tegh Assist",
+    "hash": "agent-center"
+   },
+   "want": {
+    "page": "agent-center",
+    "h1": "Tegh Assist",
+    "hash": "agent-center"
+   }
+  },
+  "payroll-tax-center": {
+   "ok": true,
+   "got": {
+    "page": "canada-only",
+    "h1": "Payroll History",
+    "hash": "payroll-tax-center"
+   },
+   "want": {
+    "page": "canada-only",
+    "h1": "Payroll History",
+    "hash": "payroll-tax-center"
+   }
+  },
+  "document-intake": {
+   "ok": true,
+   "got": {
+    "page": "document-intake",
+    "h1": "Document IntakeBeta",
+    "hash": "document-intake"
+   },
+   "want": {
+    "page": "document-intake",
+    "h1": "Document IntakeBeta",
+    "hash": "document-intake"
+   }
+  },
+  "collection-drafts": {
+   "ok": true,
+   "got": {
+    "page": "collection-drafts",
+    "h1": "Collection Drafts",
+    "hash": "collection-drafts"
+   },
+   "want": {
+    "page": "collection-drafts",
+    "h1": "Collection Drafts",
+    "hash": "collection-drafts"
+   }
+  },
+  "month-end-close": {
+   "ok": true,
+   "got": {
+    "page": "month-end-close",
+    "h1": "Month-End Review & Lock",
+    "hash": "month-end-close"
+   },
+   "want": {
+    "page": "month-end-close",
+    "h1": "Month-End Review & Lock",
+    "hash": "month-end-close"
+   }
+  },
+  "native-agent-settings": {
+   "ok": true,
+   "got": {
+    "page": "native-agent-settings",
+    "h1": "Tegh Agent Settings",
+    "hash": "native-agent-settings"
+   },
+   "want": {
+    "page": "native-agent-settings",
+    "h1": "Tegh Agent Settings",
+    "hash": "native-agent-settings"
+   }
+  },
+  "reports-centre": {
+   "ok": true,
+   "got": {
+    "page": "reports-centre",
+    "h1": "Professional Reports",
+    "hash": "reports-centre"
+   },
+   "want": {
+    "page": "reports-centre",
+    "h1": "Professional Reports",
+    "hash": "reports-centre"
+   }
+  },
+  "financial-analyst": {
+   "ok": true,
+   "got": {
+    "page": "financial-analyst",
+    "h1": "Financial Analyst",
+    "hash": "financial-analyst"
+   },
+   "want": {
+    "page": "financial-analyst",
+    "h1": "Financial Analyst",
+    "hash": "financial-analyst"
+   }
+  },
+  "financial-trial-balance": {
+   "ok": true,
+   "got": {
+    "page": "trial-balance-general-ledger",
+    "h1": "Trial Balance",
+    "hash": "financial-trial-balance"
+   },
+   "want": {
+    "page": "trial-balance-general-ledger",
+    "h1": "Trial Balance",
+    "hash": "financial-trial-balance"
+   }
+  },
+  "cash-flow": {
+   "ok": true,
+   "got": {
+    "page": "cash-flow",
+    "h1": "Cash Flow Statement",
+    "hash": "cash-flow"
+   },
+   "want": {
+    "page": "cash-flow",
+    "h1": "Cash Flow Statement",
+    "hash": "cash-flow"
+   }
+  },
+  "cash-forecast": {
+   "ok": true,
+   "got": {
+    "page": "cash-forecast",
+    "h1": "Cash Forecast",
+    "hash": "cash-forecast"
+   },
+   "want": {
+    "page": "cash-forecast",
+    "h1": "Cash Forecast",
+    "hash": "cash-forecast"
+   }
+  },
+  "report-gl-account-ledger": {
+   "ok": true,
+   "got": {
+    "page": "report-gl-account-ledger",
+    "h1": "General Ledger Account Report",
+    "hash": "report-gl-account-ledger"
+   },
+   "want": {
+    "page": "report-gl-account-ledger",
+    "h1": "General Ledger Account Report",
+    "hash": "report-gl-account-ledger"
+   }
+  },
+  "report-inventory": {
+   "ok": true,
+   "got": {
+    "page": "report-inventory",
+    "h1": "Product Activity",
+    "hash": "report-inventory"
+   },
+   "want": {
+    "page": "report-inventory",
+    "h1": "Product Activity",
+    "hash": "report-inventory"
+   }
+  },
+  "account-access": {
+   "ok": true,
+   "got": {
+    "page": "account-access",
+    "h1": "Account & Access",
+    "hash": "account-access"
+   },
+   "want": {
+    "page": "account-access",
+    "h1": "Account & Access",
+    "hash": "account-access"
+   }
+  },
+  "bookkeeping-mode-settings": {
+   "ok": true,
+   "got": {
+    "page": "bookkeeping-mode-settings",
+    "h1": "Bookkeeping Mode",
+    "hash": "bookkeeping-mode-settings"
+   },
+   "want": {
+    "page": "bookkeeping-mode-settings",
+    "h1": "Bookkeeping Mode",
+    "hash": "bookkeeping-mode-settings"
+   }
+  },
+  "requested-downloads": {
+   "ok": true,
+   "got": {
+    "page": "requested-downloads",
+    "h1": "Requested Downloads",
+    "hash": "requested-downloads"
+   },
+   "want": {
+    "page": "requested-downloads",
+    "h1": "Requested Downloads",
+    "hash": "requested-downloads"
+   }
+  },
+  "workspace-preferences": {
+   "ok": true,
+   "got": {
+    "page": "workspace-preferences",
+    "h1": "Dashboard & Reconciliation",
+    "hash": "workspace-preferences"
+   },
+   "want": {
+    "page": "workspace-preferences",
+    "h1": "Dashboard & Reconciliation",
+    "hash": "workspace-preferences"
+   }
+  },
+  "tegh-preferences": {
+   "ok": true,
+   "got": {
+    "page": "tegh-preferences",
+    "h1": "Appearance",
+    "hash": "tegh-preferences"
+   },
+   "want": {
+    "page": "tegh-preferences",
+    "h1": "Appearance",
+    "hash": "tegh-preferences"
+   }
+  },
+  "tegh-connections": {
+   "ok": true,
+   "got": {
+    "page": "tegh-connections",
+    "h1": "Tegh Native Intelligence",
+    "hash": "tegh-connections"
+   },
+   "want": {
+    "page": "tegh-connections",
+    "h1": "Tegh Native Intelligence",
+    "hash": "tegh-connections"
+   }
+  },
+  "tegh-ai-licences": {
+   "ok": true,
+   "got": {
+    "page": "tegh-ai-licences",
+    "h1": "Open Source / AI Licences",
+    "hash": "tegh-ai-licences"
+   },
+   "want": {
+    "page": "tegh-ai-licences",
+    "h1": "Open Source / AI Licences",
+    "hash": "tegh-ai-licences"
+   }
+  },
+  "tegh-learned-rules": {
+   "ok": true,
+   "got": {
+    "page": "tegh-learned-rules",
+    "h1": "Tegh AI Learned Rules",
+    "hash": "tegh-learned-rules"
+   },
+   "want": {
+    "page": "tegh-learned-rules",
+    "h1": "Tegh AI Learned Rules",
+    "hash": "tegh-learned-rules"
+   }
+  },
+  "tegh-improvement-lab": {
+   "ok": true,
+   "got": {
+    "page": "tegh-improvement-lab",
+    "h1": "Improve Tegh Assist",
+    "hash": "tegh-improvement-lab"
+   },
+   "want": {
+    "page": "tegh-improvement-lab",
+    "h1": "Improve Tegh Assist",
+    "hash": "tegh-improvement-lab"
+   }
+  },
+  "sales-purchase-defaults": {
+   "ok": true,
+   "got": {
+    "page": "sales-purchase-defaults",
+    "h1": "Sales & Purchase Defaults",
+    "hash": "sales-purchase-defaults"
+   },
+   "want": {
+    "page": "sales-purchase-defaults",
+    "h1": "Sales & Purchase Defaults",
+    "hash": "sales-purchase-defaults"
+   }
+  },
+  "company-setup": {
+   "ok": true,
+   "got": {
+    "page": "company-setup",
+    "h1": "Company Setup",
+    "hash": "company-setup"
+   },
+   "want": {
+    "page": "company-setup",
+    "h1": "Company Setup",
+    "hash": "company-setup"
+   }
+  },
+  "insights": {
+   "ok": true,
+   "got": {
+    "page": "insights",
+    "h1": "Tegh Intelligence",
+    "hash": "insights"
+   },
+   "want": {
+    "page": "insights",
+    "h1": "Tegh Intelligence",
+    "hash": "insights"
+   }
+  },
+  "company-details": {
+   "ok": true,
+   "got": {
+    "page": "company-details",
+    "h1": "Company Details",
+    "hash": "company-details"
+   },
+   "want": {
+    "page": "company-details",
+    "h1": "Company Details",
+    "hash": "company-details"
+   }
+  },
+  "india-masters": {
+   "ok": true,
+   "got": {
+    "page": "india-masters",
+    "h1": "India Masters",
+    "hash": "india-masters"
+   },
+   "want": {
+    "page": "india-masters",
+    "h1": "India Masters",
+    "hash": "india-masters"
+   }
+  },
+  "gst-summary": {
+   "ok": true,
+   "got": {
+    "page": "gst-summary",
+    "h1": "GST Summary",
+    "hash": "gst-summary"
+   },
+   "want": {
+    "page": "gst-summary",
+    "h1": "GST Summary",
+    "hash": "gst-summary"
+   }
+  },
+  "gst-returns": {
+   "ok": true,
+   "got": {
+    "page": "gst-returns",
+    "h1": "GST Returns",
+    "hash": "gst-returns"
+   },
+   "want": {
+    "page": "gst-returns",
+    "h1": "GST Returns",
+    "hash": "gst-returns"
+   }
+  },
+  "india-payroll": {
+   "ok": true,
+   "got": {
+    "page": "india-payroll-runs",
+    "h1": "Pay Runs",
+    "hash": "india-payroll"
+   },
+   "want": {
+    "page": "india-payroll-runs",
+    "h1": "Pay Runs",
+    "hash": "india-payroll"
+   }
+  },
+  "india-tds": {
+   "ok": true,
+   "got": {
+    "page": "india-tds",
+    "h1": "TDS and TCS",
+    "hash": "india-tds"
+   },
+   "want": {
+    "page": "india-tds",
+    "h1": "TDS and TCS",
+    "hash": "india-tds"
+   }
+  },
+  "india-home": {
+   "ok": true,
+   "got": {
+    "page": "india-home",
+    "h1": "India Home",
+    "hash": "india-home"
+   },
+   "want": {
+    "page": "india-home",
+    "h1": "India Home",
+    "hash": "india-home"
+   }
+  },
+  "india-help": {
+   "ok": true,
+   "got": {
+    "page": "india-help",
+    "h1": "India Help",
+    "hash": "india-help"
+   },
+   "want": {
+    "page": "india-help",
+    "h1": "India Help",
+    "hash": "india-help"
+   }
+  },
+  "sales-tax-rates": {
+   "ok": true,
+   "got": {
+    "page": "canada-only",
+    "h1": "Sales Tax Rates",
+    "hash": "sales-tax-rates"
+   },
+   "want": {
+    "page": "canada-only",
+    "h1": "Sales Tax Rates",
+    "hash": "sales-tax-rates"
+   }
+  },
+  "tax-codes": {
+   "ok": false,
+   "got": {
+    "page": "canada-only",
+    "h1": "Sales Tax Rates",
+    "hash": "tax-codes"
+   },
+   "want": {
+    "page": "canada-only",
+    "h1": "Payroll Center",
+    "hash": "tax-codes"
+   }
+  },
+  "invoice-templates": {
+   "ok": true,
+   "got": {
+    "page": "invoice-templates",
+    "h1": "Invoice Templates",
+    "hash": "invoice-templates"
+   },
+   "want": {
+    "page": "invoice-templates",
+    "h1": "Invoice Templates",
+    "hash": "invoice-templates"
+   }
+  },
+  "company-create": {
+   "ok": true,
+   "got": {
+    "page": "company-create",
+    "h1": "Add Company or Client File",
+    "hash": "company-create"
+   },
+   "want": {
+    "page": "company-create",
+    "h1": "Add Company or Client File",
+    "hash": "company-create"
+   }
+  },
+  "company-delete": {
+   "ok": true,
+   "got": {
+    "page": "account-access",
+    "h1": "Account & Access",
+    "hash": "company-delete"
+   },
+   "want": {
+    "page": "account-access",
+    "h1": "Account & Access",
+    "hash": "company-delete"
+   }
+  },
+  "backup": {
+   "ok": true,
+   "got": {
+    "page": "backup",
+    "h1": "Backup & Restore",
+    "hash": "backup"
+   },
+   "want": {
+    "page": "backup",
+    "h1": "Backup & Restore",
+    "hash": "backup"
+   }
+  },
+  "users": {
+   "ok": true,
+   "got": {
+    "page": "account-access",
+    "h1": "Account & Access",
+    "hash": "users"
+   },
+   "want": {
+    "page": "account-access",
+    "h1": "Account & Access",
+    "hash": "users"
+   }
+  },
+  "rates": {
+   "ok": false,
+   "got": {
+    "page": "canada-only",
+    "h1": "Sales Tax Rates",
+    "hash": "rates"
+   },
+   "want": {
+    "page": "canada-only",
+    "h1": "Payroll Center",
+    "hash": "rates"
+   }
+  },
+  "currencies": {
+   "ok": true,
+   "got": {
+    "page": "currencies",
+    "h1": "Currency Exchange Rates",
+    "hash": "currencies"
+   },
+   "want": {
+    "page": "currencies",
+    "h1": "Currency Exchange Rates",
+    "hash": "currencies"
+   }
+  },
+  "period-locking": {
+   "ok": true,
+   "got": {
+    "page": "period-locking",
+    "h1": "Period Locking",
+    "hash": "period-locking"
+   },
+   "want": {
+    "page": "period-locking",
+    "h1": "Period Locking",
+    "hash": "period-locking"
+   }
+  },
+  "support": {
+   "ok": true,
+   "got": {
+    "page": "support",
+    "h1": "Support Centre",
+    "hash": "support"
+   },
+   "want": {
+    "page": "support",
+    "h1": "Support Centre",
+    "hash": "support"
+   }
+  },
+  "faq": {
+   "ok": true,
+   "got": {
+    "page": "faq",
+    "h1": "Help Centre",
+    "hash": "faq"
+   },
+   "want": {
+    "page": "faq",
+    "h1": "Help Centre",
+    "hash": "faq"
+   }
+  },
+  "tutorial-hub": {
+   "ok": true,
+   "got": {
+    "page": "tutorial-hub",
+    "h1": "Bookkeeping Guide",
+    "hash": "tutorial-hub"
+   },
+   "want": {
+    "page": "tutorial-hub",
+    "h1": "Bookkeeping Guide",
+    "hash": "tutorial-hub"
+   }
+  },
+  "audit-history": {
+   "ok": true,
+   "got": {
+    "page": "audit-history",
+    "h1": "Audit History",
+    "hash": "audit-history"
+   },
+   "want": {
+    "page": "audit-history",
+    "h1": "Audit History",
+    "hash": "audit-history"
+   }
+  },
+  "advanced-budgets": {
+   "ok": true,
+   "got": {
+    "page": "advanced-budgets",
+    "h1": "Budgets",
+    "hash": "advanced-budgets"
+   },
+   "want": {
+    "page": "advanced-budgets",
+    "h1": "Budgets",
+    "hash": "advanced-budgets"
+   }
+  },
+  "advanced-assets": {
+   "ok": true,
+   "got": {
+    "page": "advanced-assets",
+    "h1": "Fixed Assets",
+    "hash": "advanced-assets"
+   },
+   "want": {
+    "page": "advanced-assets",
+    "h1": "Fixed Assets",
+    "hash": "advanced-assets"
+   }
+  },
+  "advanced-analytics": {
+   "ok": true,
+   "got": {
+    "page": "advanced-analytics",
+    "h1": "Analytics",
+    "hash": "advanced-analytics"
+   },
+   "want": {
+    "page": "advanced-analytics",
+    "h1": "Analytics",
+    "hash": "advanced-analytics"
+   }
+  },
+  "advanced-collections": {
+   "ok": true,
+   "got": {
+    "page": "advanced-collections",
+    "h1": "Collections",
+    "hash": "advanced-collections"
+   },
+   "want": {
+    "page": "advanced-collections",
+    "h1": "Collections",
+    "hash": "advanced-collections"
+   }
+  },
+  "recurring-transactions": {
+   "ok": true,
+   "got": {
+    "page": "recurring-transactions",
+    "h1": "Recurring Transactions",
+    "hash": "recurring-transactions"
+   },
+   "want": {
+    "page": "recurring-transactions",
+    "h1": "Recurring Transactions",
+    "hash": "recurring-transactions"
+   }
+  },
+  "release-administration": {
+   "ok": true,
+   "got": {
+    "page": "release-administration",
+    "h1": "Invitations & Access",
+    "hash": "release-administration"
+   },
+   "want": {
+    "page": "release-administration",
+    "h1": "Invitations & Access",
+    "hash": "release-administration"
+   }
+  },
+  "site-release-settings": {
+   "ok": true,
+   "got": {
+    "page": "site-release-settings",
+    "h1": "Site & Release Settings",
+    "hash": "site-release-settings"
+   },
+   "want": {
+    "page": "site-release-settings",
+    "h1": "Site & Release Settings",
+    "hash": "site-release-settings"
+   }
+  },
+  "client-dashboard-demo": {
+   "ok": true,
+   "got": {
+    "page": "client-dashboard-demo",
+    "h1": "Client Dashboard Demo",
+    "hash": "client-dashboard-demo"
+   },
+   "want": {
+    "page": "client-dashboard-demo",
+    "h1": "Client Dashboard Demo",
+    "hash": "client-dashboard-demo"
+   }
+  },
+  "platform-administration": {
+   "ok": true,
+   "got": {
+    "page": "platform-administration",
+    "h1": "Platform Owner Home",
+    "hash": "platform-administration"
+   },
+   "want": {
+    "page": "platform-administration",
+    "h1": "Platform Owner Home",
+    "hash": "platform-administration"
+   }
+  },
+  "qa-guardian": {
+   "ok": true,
+   "got": {
+    "page": "qa-guardian",
+    "h1": "QA Centre",
+    "hash": "qa-guardian"
+   },
+   "want": {
+    "page": "qa-guardian",
+    "h1": "QA Centre",
+    "hash": "qa-guardian"
+   }
+  },
+  "system-incidents": {
+   "ok": true,
+   "got": {
+    "page": "system-incidents",
+    "h1": "System Incident Audit",
+    "hash": "system-incidents"
+   },
+   "want": {
+    "page": "system-incidents",
+    "h1": "System Incident Audit",
+    "hash": "system-incidents"
+   }
+  },
+  "modules-access": {
+   "ok": true,
+   "got": {
+    "page": "modules-access",
+    "h1": "Included Native Features",
+    "hash": "modules-access"
+   },
+   "want": {
+    "page": "modules-access",
+    "h1": "Included Native Features",
+    "hash": "modules-access"
+   }
+  },
+  "platform-feature-control": {
+   "ok": true,
+   "got": {
+    "page": "platform-feature-control",
+    "h1": "Requests & Access",
+    "hash": "platform-feature-control"
+   },
+   "want": {
+    "page": "platform-feature-control",
+    "h1": "Requests & Access",
+    "hash": "platform-feature-control"
+   }
+  }
+ },
+ "errors": [],
+ "summary": {
+  "routes": 106,
+  "back": "100/103",
+  "forwardAgain": "101/103",
+  "reload": "104/106",
+  "errors": 0
+ }
+}
