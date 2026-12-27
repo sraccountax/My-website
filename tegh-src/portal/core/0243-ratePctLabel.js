@@ -12,7 +12,7 @@
   function provinceFieldHtml(country,province,required=true,disabled=false){
     // IN-1: an Indian address chooses from the states and union territories (codes as on the India company form).
     if(/^(india|in)$/i.test(String(country||'').trim())&&authCache?.indiaReference?.states?.length)return `State or union territory<select name="province" ${required?'required':''} ${disabled?'disabled':''}><option value="">Choose state or union territory</option>${authCache.indiaReference.states.map(st=>`<option value="${esc(st.code)}" ${st.code===String(province||'').toUpperCase()?'selected':''}>${esc(st.name)}</option>`).join('')}</select>`;
-    if(countryIsCanada(country))return `Province or Territory<select name="province" ${required?'required':''} ${disabled?'disabled':''}><option value="">Select province or territory</option>${CA_PROVINCE_CODES.map(c=>`<option value="${c}" ${c===String(province||'').toUpperCase()?'selected':''}>${c}</option>`).join('')}</select>`;
+    {const own=countryRule(country,'provinceFieldHtml',null,province,required,disabled);if(own)return own} // P2b: Canada's provinces come from the Canada pack
     const value=CA_PROVINCE_CODES.includes(String(province||'').toUpperCase())?'':String(province||'');
     return `State or region<input name="province" title="Short code for the state, province or region, for example NY, MH or ENG" value="${esc(value)}" maxlength="10" pattern="[A-Za-z0-9][A-Za-z0-9\\-]{0,9}" placeholder="Optional · e.g. NY, MH, ENG" autocapitalize="characters" ${disabled?'disabled':''}>`;
   }

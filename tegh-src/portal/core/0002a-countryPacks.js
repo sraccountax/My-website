@@ -12,4 +12,7 @@
   }})();
   function countryHook(key){const pack=teghCountryPacks.active();return pack&&typeof pack[key]==='function'?pack[key]:null} // the pack's own function, for openers whose result is returned
   function countryScreenBlocked(title){return !!countryValue('blocksScreen',false,title)} // P2b: the active pack may show its own note instead of a screen
+  // P2b: rules for an address or form country (not the active company): the pack registered for that country code
+  function countryRule(country,key,fallback,...args){const code=countryCodeOf(country);const pack=teghCountryPacks.list().find(p=>p.countryCode===code);if(!pack||!(key in pack))return fallback;const value=pack[key];return typeof value==='function'?value(...args):value}
+  function countryCodeRule(code,key,fallback){const pack=teghCountryPacks.list().find(p=>p.countryCode===code);return pack&&key in pack?pack[key]:fallback} // P2b: the same, for an exact country code ('' matches no pack)
   function countryValue(key,fallback,...args){const pack=teghCountryPacks.active();if(!pack||!(key in pack))return fallback;const value=pack[key];return typeof value==='function'?value(...args):value}

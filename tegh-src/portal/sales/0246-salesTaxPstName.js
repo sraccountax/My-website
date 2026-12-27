@@ -32,7 +32,7 @@
       // R137: in tax-code mode each line carries a tax code (default: the code
       // linked to the customer's province); the code's taxes are listed in totals.
       const codesMode=w.organization?.taxSetupMode==='codes',taxCodes=(w.taxCodes||[]).filter(c=>c.status!=='inactive');
-      const regionCandidates=()=>{const cu=customer(),country=cu?.country||'Canada',cc=countryCodeOf(country);let prov=String(cu?.province||'').toUpperCase();if(!prov&&cc===countryCodeOf(w.organization?.country||'Canada'))prov=String(w.organization?.province||'').toUpperCase();return cc==='CA'?(prov?[prov]:[]):(prov?[`${cc}-${prov}`,cc]:[cc])};
+      const regionCandidates=()=>{const cu=customer(),country=cu?.country||'Canada',cc=countryCodeOf(country);let prov=String(cu?.province||'').toUpperCase();if(!prov&&cc===countryCodeOf(w.organization?.country||'Canada'))prov=String(w.organization?.province||'').toUpperCase();return countryCodeRule(cc,'provincialTax',false)?(prov?[prov]:[]):(prov?[`${cc}-${prov}`,cc]:[cc])};
       const regionCode=()=>w.organization?.taxRegistered===false?null:(regionCandidates().map(r=>taxCodes.find(c=>c.region===r)).find(Boolean)||null);
       const lineCode=line=>line.taxCodeId===null||line.taxCodeId===undefined?regionCode():(line.taxCodeId?taxCodes.find(c=>c.id===line.taxCodeId)||null:null);
       const codeCalc=line=>{const quantity=Math.max(0,Number(line.quantity)||0),unit=Math.max(0,Number(line.unitPrice)||0),amount=Math.round(quantity*unit*100),code=lineCode(line),parts=(code?.components||[]).map(c=>({label:`${c.name} ${taxRatePctText(c.rateMpct)}%`,cents:Math.round(amount*Number(c.rateMpct||0)/100000)})),tax=parts.reduce((a,b)=>a+b.cents,0);return{amount,tax,gst:0,pst:0,rate:0,pstBps:0,parts,code}};
