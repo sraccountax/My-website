@@ -2,7 +2,7 @@
 # R229: like round-both.sh, but the first-server gate runs with gate-resume.sh, so it can be resumed after a container restart
 # (bash gate-resume.sh <zip> <tag> again, without clearing /srv/gate/.gate-resume-state). Usage: round-both-resume.sh <zip> <tag> <round>
 ZIP=$1; TAG=$2; ROUND=$3
-pgrep -f "^(/bin/)?bash (/srv/gate/t/)?(gate-run|gate-resume|gate2-round|run-all|crawl-par)\.sh" >/dev/null && { echo "refused: a gate or gate2 round is still running"; exit 2; }
+pgrep -f "^(/bin/)?bash (/srv/gate/t/)?(gate-run|gate-resume|gate-tail|gate2-round|run-all|crawl-par|e2e/run-e2e)\.sh" >/dev/null && { echo "refused: a gate or gate2 round is still running"; exit 2; }
 # G-31: a restored container can come back without the gate.test hosts entry or the mail helpers; check before starting.
 grep -q gate.test /etc/hosts || echo "127.0.0.1 gate.test" >> /etc/hosts
 getent hosts gate.test >/dev/null || { echo "refused: gate.test does not resolve"; exit 3; }
