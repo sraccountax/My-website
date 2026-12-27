@@ -1,0 +1,7 @@
+/* R233 V-71: Reports › Audit History filters in one row with their labels above them, like the other report filters
+   (they were one per row across the full width, with From / To labels beside their fields and Period / Activity above). */
+html[data-tegh-shell] body .srp-audit-filters{display:flex!important;flex-wrap:wrap;align-items:flex-end;gap:12px}
+html[data-tegh-shell] body .srp-audit-filters>label,html[data-tegh-shell] body .srp-audit-filters>label.r26-inline-field{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:6px;flex:0 1 200px!important;min-width:160px;width:auto!important;max-width:none!important;margin:0;white-space:normal!important}
+html[data-tegh-shell] body .srp-audit-filters>label>:is(input,select),html[data-tegh-shell] body .srp-audit-filters>label.r26-inline-field>input[type="date"]{width:100%!important;min-width:0!important;max-width:none!important}
+html[data-tegh-shell] body .srp-audit-filters>button{flex:0 0 auto!important;width:auto!important}
+@media(max-width:600px){html[data-tegh-shell] body .srp-audit-filters>label,html[data-tegh-shell] body .srp-audit-filters>label.r26-inline-field{flex:1 1 100%!important}html[data-tegh-shell] body .srp-audit-filters>button{flex:1 1 100%!important;width:100%!important}}

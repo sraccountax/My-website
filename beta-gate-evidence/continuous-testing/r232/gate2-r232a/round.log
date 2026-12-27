@@ -1,0 +1,22 @@
+zip: /tmp/claude-0/-home-user-My-website/834fb1bf-17e8-5e8f-899f-8d592ddf4b34/scratchpad/r232/Tegh-5_9_9-Build-5990-Schema-46-R232-Fixes.zip
+b1b788a72f2cacfd829fa24e51a5c1541a4d6c09d30748a6ddd7d3c4cdba86b6  /tmp/claude-0/-home-user-My-website/834fb1bf-17e8-5e8f-899f-8d592ddf4b34/scratchpad/r232/Tegh-5_9_9-Build-5990-Schema-46-R232-Fixes.zip
+tag: r232a
+FILE-MANIFEST: all 517 entries OK
+=== 01-install
+=== 02-setup
+{
+  BC: 'company_bf72ec750524a767cd98585a74972d6e',
+  QC: 'company_37297be992a94b62f7487055f3863c7d',
+  ON: 'company_634d77495c01b060147130485c0c8a94',
+  X: 'company_90e54319623fd809a25fe76dc18575a3'
+}
+=== 02b-invite
+seed L1 rc=0
+p0-setup rc=0
+server errors after seeding: 0
+L=company_15fee6b2056720ecb3c9cfdf07ba95b4 IN=company_994c5e968ebf6db19ec63a5649ab64bc INE=company_c1deb6024e55e2b56c11118a58bb5d54 UK=company_8668616dd886ed57a022852f93e10d4c
+parallel-4 crawl done 17:41
+server errors during crawls: 0
+v58 rc=0
+{"ok":80,"fail":0,"codes":{"201":80}}
+GATE2 ROUND DONE
