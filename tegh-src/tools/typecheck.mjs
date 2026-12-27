@@ -13,8 +13,8 @@ fs.copyFileSync(path.join(root, 'types/globals.d.ts'), path.join(dir, 'globals.d
 fs.writeFileSync(path.join(dir, 'tsconfig.json'), JSON.stringify({ compilerOptions: { allowJs: true, checkJs: true, noEmit: true,
   target: 'es2022', lib: ['es2022', 'dom'], strict: true, skipLibCheck: true },
   files: ['globals.d.ts', 'typed.js'] }));
-const [cmd, args] = process.env.TSC ? [process.env.TSC, []] : ['npx', ['-y', 'typescript@5.6.3', 'tsc']];
+const [cmd, args] = process.env.TSC ? [process.env.TSC, []] : ['npx', ['-y', '-p', 'typescript@5.6.3', 'tsc']];
 try { execFileSync(cmd, [...args, '-p', dir], { stdio: 'pipe' }); console.log(`typecheck: ${files.length} files, 0 errors`); }
 catch (e) { const out = String(e.stdout || '') + String(e.stderr || ''); console.log(out.replaceAll(dir + path.sep, '').replaceAll(dir, ''));
-  console.log(`typecheck: ${(out.match(/error TS/g) || []).length} errors`); process.exitCode = 1; }
+  const count = (out.match(/error TS/g) || []).length; console.log(count ? `typecheck: ${count} errors` : 'typecheck: the compiler could not run'); process.exitCode = 1; }
 finally { fs.rmSync(dir, { recursive: true, force: true }); }
