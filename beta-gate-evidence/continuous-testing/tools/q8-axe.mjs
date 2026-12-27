@@ -1,6 +1,7 @@
 // Q8: axe-core accessibility check (WCAG 2.0/2.1 A and AA) of every menu screen on gate2, at 1440 px, light theme.
 // usage: node q8-axe.mjs <companyId> <menu.json> <out.json>   (needs . /srv/gate/t/gate2-env.sh for the MFA code)
 import fs from 'fs';
+import { openItem } from '/srv/gate/t/open-item.mjs';
 import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
 const [cid, menuFile, outFile] = process.argv.slice(2);
 const B = 'https://gate.test:8445', axe = fs.readFileSync('/srv/gate/tools-q/node_modules/axe-core/axe.min.js', 'utf8');
@@ -17,7 +18,7 @@ await p.goto(B + '/app.html'); await p.waitForFunction(() => window.TeghPortal &
 await p.waitForTimeout(1500);
 const rules = {}, screens = [];
 for (const [m, a] of menu) {
-  const ok = await p.evaluate(([m, a]) => { try { TeghPortal.invokeMenuAction(m, a); return true } catch { return false } }, [m, a]);
+  const ok = await openItem(p, m, a).catch(() => false);
   if (!ok) { screens.push({ where: `${m} › ${a}`, skipped: true }); continue; }
   await p.waitForFunction(() => { const pg = [...document.querySelectorAll('.srp-page')].pop(); return pg && !pg.querySelector('[aria-busy=true],.srp-loading,.srp-report-loading') && !/Loading…/.test(pg.innerText) }, null, { timeout: 20000 }).catch(() => {});
   await p.waitForTimeout(400);

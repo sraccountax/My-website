@@ -1,9 +1,10 @@
 // Q9 (P3.0): time to usable for every menu screen on gate2, measured alone (no other run on the server).
-// "Usable" = the newest .srp-page is a new page with no busy marker and no "Loading…" text. Each screen is opened
+// "Usable" = the newest .srp-page is new or has new content, with no busy marker or "Loading…" text. Each screen is opened
 // REPEAT times (default 3, in separate passes through the menu) and the median is kept.
 // usage: node q9-speed.mjs <companyId> <menu.json> <out.json> [baseline.json]   (WIDTH, SCHEME, REPEAT env)
 // With a baseline: budget per screen = max(1500 ms, baseline × 1.25); a screen over budget is listed and exit code is 1.
 import fs from 'fs';
+import { openItem } from '/srv/gate/t/open-item.mjs';
 import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
 const [cid, menuFile, outFile, baseFile] = process.argv.slice(2);
 const B = 'https://gate.test:8445', REPEAT = +(process.env.REPEAT || 3);
@@ -20,18 +21,11 @@ await p.goto(B + '/app.html'); await p.waitForFunction(() => window.TeghPortal &
 await p.waitForTimeout(1500);
 const times = {};
 for (let pass = 0; pass < REPEAT; pass++) for (const [m, a] of menu) {
-  const ms = await p.evaluate(([m, a]) => new Promise(done => {
-    document.querySelectorAll('.srp-page').forEach(pg => pg.dataset.q9old = '1');
-    const t0 = performance.now();
-    try { TeghPortal.invokeMenuAction(m, a) } catch { return done(-1) }
-    const tick = () => {
-      const pg = [...document.querySelectorAll('.srp-page')].pop();
-      if (pg && !pg.dataset.q9old && !pg.querySelector('[aria-busy=true],.srp-loading,.srp-report-loading') && pg.getAttribute('aria-busy') !== 'true' && !/Loading…/.test(pg.innerText)) return done(Math.round(performance.now() - t0));
-      if (performance.now() - t0 > 20000) return done(null);
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }), [m, a]);
+  // the item is opened by a sidebar click (G-40); the time runs from the click to the first frame where the newest page is
+  // new or has new content, with no busy marker and no "Loading…" text
+  await p.evaluate(() => { const pages = [...document.querySelectorAll('.srp-page')]; pages.forEach(pg => pg.dataset.q9old = '1'); window.__q9before = pages.at(-1)?.innerHTML ?? ''; });
+  const t0 = Date.now(); const opened = await openItem(p, m, a).catch(() => false);
+  const ms = !opened ? -1 : await p.waitForFunction(() => { const pg = [...document.querySelectorAll('.srp-page')].pop(); return pg && (!pg.dataset.q9old || pg.innerHTML !== window.__q9before) && !pg.querySelector('[aria-busy=true],.srp-loading,.srp-report-loading') && pg.getAttribute('aria-busy') !== 'true' && !/Loading…/.test(pg.innerText); }, null, { timeout: 20000, polling: 'raf' }).then(() => Date.now() - t0, () => null);
   (times[`${m} › ${a}`] ??= []).push(ms);
   await p.waitForTimeout(300);
 }

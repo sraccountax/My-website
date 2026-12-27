@@ -1,6 +1,7 @@
 // Q7: screenshot every menu screen on gate2 (same data, same clock) so two portal builds can be compared pixel by pixel.
 // usage: . gate2-env.sh; . test-creds.env; node q7-shots.mjs <companyId> <menu.json> <outDir> [light|dark] [width]
 import fs from 'fs';
+import { openItem } from '/srv/gate/t/open-item.mjs';
 import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
 const [cid, menuFile, outDir, scheme = 'light', width = '1440'] = process.argv.slice(2);
 const B = 'https://gate.test:8445', W = +width, H = W < 600 ? 844 : 900;
@@ -21,7 +22,8 @@ await p.addStyleTag({ content: '*,*::before,*::after{animation:none!important;tr
 const list = [];
 for (const [i, [m, a]] of menu.entries()) {
   const name = `${String(i).padStart(3, '0')}-${(m + '-' + a).replace(/[^A-Za-z0-9]+/g, '-').slice(0, 60)}.png`;
-  try { await p.evaluate(([m, a]) => TeghPortal.invokeMenuAction(m, a), [m, a]); } catch { list.push({ name, where: `${m} › ${a}`, skipped: true }); continue; }
+  await p.evaluate(() => document.querySelectorAll('.srp-page').forEach(pg => pg.dataset.q7old = '1'));
+  if (!(await openItem(p, m, a).catch(() => false))) { list.push({ name, where: `${m} › ${a}`, skipped: true, reason: 'item did not open' }); continue; }
   await p.waitForFunction(() => { const pg = [...document.querySelectorAll('.srp-page')].pop(); return pg && !pg.querySelector('[aria-busy=true],.srp-loading,.srp-report-loading') && !/Loading…/.test(pg.innerText) }, null, { timeout: 20000 }).catch(() => {});
   await p.waitForTimeout(700);
   await p.evaluate(() => { document.activeElement?.blur?.(); window.scrollTo(0, 0); });
