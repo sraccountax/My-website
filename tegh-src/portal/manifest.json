@@ -1678,22 +1678,22 @@
    ]
   },
   {
-   "file": "settings/0192-canadaCompany.js",
-   "area": "settings",
+   "file": "canada/0192-canadaCompany.js",
+   "area": "canada",
    "declarations": [
     "canadaCompany"
    ]
   },
   {
-   "file": "reports/0193-gifiCanadaOnly.js",
-   "area": "reports",
+   "file": "canada/0193-gifiCanadaOnly.js",
+   "area": "canada",
    "declarations": [
     "gifiCanadaOnly"
    ]
   },
   {
-   "file": "core/0194-outsideCanada.js",
-   "area": "core",
+   "file": "canada/0194-outsideCanada.js",
+   "area": "canada",
    "declarations": [
     "outsideCanada",
     "caOnly"
@@ -1889,8 +1889,8 @@
    ]
   },
   {
-   "file": "reports/0219-standardGifiByGlCode.js",
-   "area": "reports",
+   "file": "canada/0219-standardGifiByGlCode.js",
+   "area": "canada",
    "declarations": [
     "standardGifiByGlCode",
     "gifiNames",
@@ -2062,8 +2062,8 @@
    ]
   },
   {
-   "file": "sales/0241-openSalesTaxRates.js",
-   "area": "sales",
+   "file": "canada/0241-openSalesTaxRates.js",
+   "area": "canada",
    "declarations": [
     "openSalesTaxRates",
     "SALES_TAX_PROVINCES",
@@ -2343,8 +2343,8 @@
    ]
   },
   {
-   "file": "reports/0274-gifiWholeDollars.js",
-   "area": "reports",
+   "file": "canada/0274-gifiWholeDollars.js",
+   "area": "canada",
    "declarations": [
     "gifiWholeDollars",
     "gifiDownloadRows",
