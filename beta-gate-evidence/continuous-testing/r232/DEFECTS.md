@@ -17,3 +17,4 @@
 - Gate (first server): 1400 PASS, 0 FAIL, 14 INFO; per suite equal to round r231c (118 suites); no ENOTFOUND. `gate1-r232a/`
 - R232 is verified on the test servers and ready on request.
 - Q7 R230 vs R232: only the V-66 badge pixels differ (`q7/`).
+- Q8 axe on gate2 with R232, items opened by sidebar or phone card (G-40 fix): 0 violations, 0 skipped, in 6 setups (337 screens, including the 17 the earlier runs missed). `q8-axe/`
