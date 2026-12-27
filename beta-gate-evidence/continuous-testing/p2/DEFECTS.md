@@ -28,3 +28,13 @@
 - Canada (seed 31): 151 posted, 49 refused because they used Accounts Receivable, Accounts Payable or the opening-balance control account, which take no manual journals (correct). UK (seed 42): 144 posted, 56 refused for the same reason. India edition (seed 53): 157 posted, 43 refused (Trade Receivables, Trade Payables, opening-balance control).
 - Every invalid entry: 400, nothing stored. Every posted entry is stored with exactly the lines sent. All five invariants 0 after the runs.
 - Test bug found and fixed (G-33): the first run looked up memos through the mysql client in latin1, so the 19 entries with accented memos seemed missing although they were stored correctly; the fuzz test now uses a UTF-8 client.
+
+## Q7 visual regression: R229 portal against the P2 portal on gate2 (same data, same clock)
+- `tools/q7-shots.mjs` photographs every menu screen; `tools/q7-diff.mjs` compares two sets pixel by pixel (pixelmatch, anti-aliasing ignored; a screen "differs" above 0.1 % of its pixels).
+- Noise check: the P2 portal photographed twice: 56/56 screens identical.
+- R229 against P2, 282 screens: Canada light 1440 px 55/56 identical, Canada dark 56/56, Canada 390 px 56/56, United Kingdom 56/56, India edition 57/57. The one difference (Banking › Upload Statement, 0.28 % of pixels) is a focus ring on the file field (`q7/crop-r229.png`, `q7/crop-p2.png`). Repeated three times with each portal, it appeared once with R229 and never with P2: a timing effect of the field taking focus late, not a P2 change (G-34). The tool now clears focus again just before each picture.
+- So P2 (the country packs) changes no menu screen, in either theme, at desktop or phone width, for Canada, the UK or the India edition.
+
+| ID | What happened | Fix |
+|---|---|---|
+| G-34 | The Upload Statement file field sometimes takes focus after the screen has settled, so one screenshot showed a focus ring the other did not. | `q7-shots.mjs` clears focus again 300 ms later, just before the picture. |
