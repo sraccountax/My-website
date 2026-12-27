@@ -1,0 +1,424 @@
+{
+ "errors": [],
+ "screens": {
+  "Banking › Upload Statement": [
+   "<label><span class=\"srp-label-text\">Bank or Credit Account<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><select name=\"bankAccountId\" required=\"\" aria-required=\"true\"></select></label>",
+   "<label class=\"r29-dropzone\"><span class=\"srp-label-text\">Statement File<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"file\" type=\"file\" accept=\".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv\" required=\"\" aria-required=\"true\"><small>Excel or CSV · maximum 10 MB.</small></label>",
+   "<label><span class=\"srp-label-text\">Bank or Credit Account<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><select name=\"bankAccountId\" required=\"\" aria-required=\"true\"></select></label>",
+   "<label class=\"r29-dropzone\"><span class=\"srp-label-text\">PDF Statement<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input type=\"file\" name=\"file\" accept=\".pdf,application/pdf\" required=\"\" aria-required=\"true\"><small>OCR runs locally only when needed.</small></label>"
+  ],
+  "Banking › Match and Post": [
+   "<label class=\"r26-inline-field\">Bank Account<select name=\"bankAccountId\"></select></label>",
+   "<label><span class=\"srp-label-text\">From<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input type=\"date\" name=\"start\" required=\"\" aria-required=\"true\"></label>",
+   "<label><span class=\"srp-label-text\">To<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input type=\"date\" name=\"end\" required=\"\" aria-required=\"true\"></label>",
+   "<label><span class=\"r27-sr-only\">Search bank transactions</span><input type=\"search\" data-r28-bank-search=\"\" placeholder=\"Search bank transactions\" aria-label=\"Search bank transactions\" aria-keyshortcuts=\"Control+K Meta+K\"></label>",
+   "<label>Status<select data-r28-bank-status=\"\"></select></label>",
+   "<label data-column-option=\"\" data-column-search=\"select\"><input type=\"checkbox\" checked=\"\" disabled=\"\"><span>Select</span><small>Required</small></label>",
+   "<label data-column-option=\"\" data-column-search=\"date\"><input type=\"checkbox\" checked=\"\"><span>Date</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"description / reference\"><input type=\"checkbox\" checked=\"\"><span>Description / Reference</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"inr\"><input type=\"checkbox\" checked=\"\"><span>INR</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"status\"><input type=\"checkbox\" checked=\"\"><span>Status</span></label>"
+  ],
+  "Banking › Reconcile Account": [
+   "<label>Financial Account<select name=\"bankAccountId\"></select></label>",
+   "<label><span class=\"srp-label-text\">Period Start<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input type=\"date\" name=\"start\" required=\"\" aria-required=\"true\"></label>",
+   "<label><span class=\"srp-label-text\">Period End<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input type=\"date\" name=\"end\" required=\"\" aria-required=\"true\"></label>",
+   "<label>Notes<textarea name=\"notes\" maxlength=\"1000\" rows=\"3\" placeholder=\"Optional notes, for example the reason for timing items\"></textarea></label>"
+  ],
+  "Banking › Bank Accounts": [
+   "<label class=\"r26-inline-field\">Bank Account<select data-bank-account-picker=\"\"></select></label>",
+   "<label class=\"grow r28-bank-directory-search\"><span class=\"r23-sr-only\">Search Bank Accounts</span><input type=\"search\" data-bank-account-search=\"\" aria-label=\"Search Bank Accounts\" placeholder=\"Search By Account Or Institution\" aria-keyshortcuts=\"Control+K Meta+K\"></label>"
+  ],
+  "Banking › Transactions Report": [
+   "<label class=\"r28-bank-account-field r26-inline-field\">Bank Account<select name=\"bankAccountId\"></select></label>",
+   "<label class=\"r28-currency-field r26-inline-field\"><span class=\"srp-label-text\">Currency</span><select name=\"currency\" aria-label=\"Currency\"></select></label>",
+   "<label><span class=\"srp-label-text\">From<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"start\" type=\"date\" required=\"\" aria-required=\"true\"></label>",
+   "<label><span class=\"srp-label-text\">To<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"end\" type=\"date\" required=\"\" aria-required=\"true\"></label>",
+   "<label class=\"r28-bank-report-search r23-search-field\" style=\"order: 2;\"><span class=\"r27-sr-only\">Search</span><input name=\"q\" type=\"search\" placeholder=\"Search transactions\" aria-label=\"Search\" aria-keyshortcuts=\"Control+K Meta+K\"></label>"
+  ],
+  "Banking › Bank General Ledger": [
+   "<label class=\"r28-bank-account-field\"><span class=\"srp-label-text\">Bank Account<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><select name=\"bankAccountId\" required=\"\" aria-required=\"true\"></select></label>",
+   "<label class=\"r28-currency-field r26-inline-field\"><span class=\"srp-label-text\">Currency<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><select name=\"currency\" required=\"\" aria-label=\"Currency\" aria-required=\"true\"></select></label>",
+   "<label><span class=\"srp-label-text\">From<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"start\" type=\"date\" required=\"\" aria-required=\"true\"></label>",
+   "<label><span class=\"srp-label-text\">To<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"end\" type=\"date\" required=\"\" aria-required=\"true\"></label>",
+   "<label class=\"grow\">Find in Complete Ledger<input type=\"search\" data-ledger-find=\"\" placeholder=\"Entry Number, Description Or Amount\" aria-label=\"Entry Number, Description Or Amount\" aria-keyshortcuts=\"Control+K Meta+K\"></label>"
+  ],
+  "Banking › Bank Reconciliation": [
+   "<label class=\"grow\"><span class=\"srp-label-text\">Financial Account<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><select name=\"bankAccountId\" required=\"\" aria-required=\"true\"></select></label>",
+   "<label><span class=\"srp-label-text\">From<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input type=\"date\" name=\"start\" required=\"\" aria-required=\"true\"></label>",
+   "<label><span class=\"srp-label-text\">To<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input type=\"date\" name=\"end\" required=\"\" aria-required=\"true\"></label>",
+   "<label class=\"grow\"><span class=\"r27-sr-only\">Search</span><input type=\"search\" name=\"q\" placeholder=\"Account or note\" aria-keyshortcuts=\"Control+K Meta+K\" aria-label=\"Account or note\"></label>",
+   "<label>Status<select name=\"status\"></select></label>",
+   "<label class=\"srp-columns-search\">Find a Column<input type=\"search\" data-columns-search=\"\" placeholder=\"Search column names\" aria-label=\"Search column names\" aria-keyshortcuts=\"Control+K Meta+K\"></label>",
+   "<label data-column-option=\"\" data-column-search=\"period end\"><input type=\"checkbox\" checked=\"\"><span>Period end</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"financial account\"><input type=\"checkbox\" checked=\"\"><span>Financial account</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"statement balance\"><input type=\"checkbox\" checked=\"\"><span>Statement balance</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"book balance\"><input type=\"checkbox\" checked=\"\"><span>Book balance</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"difference\"><input type=\"checkbox\" checked=\"\"><span>Difference</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"status\"><input type=\"checkbox\" checked=\"\"><span>Status</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"prepared / reviewed\"><input type=\"checkbox\" checked=\"\"><span>Prepared / reviewed</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"completed\"><input type=\"checkbox\" checked=\"\"><span>Completed</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"action\"><input type=\"checkbox\" checked=\"\" disabled=\"\"><span>Action</span><small>Required</small></label>"
+  ],
+  "Receivables › Create Customer": [
+   "<label>Rows<select aria-label=\"Rows per page\"></select></label>",
+   "<label><span class=\"srp-label-text\">Customer Name<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"name\" required=\"\" maxlength=\"160\" aria-required=\"true\"></label>",
+   "<label>Contact Name<input name=\"contactName\" maxlength=\"160\"></label>",
+   "<label>Email Address<input name=\"email\" type=\"email\" maxlength=\"254\"></label>",
+   "<label>Phone<input name=\"phone\" maxlength=\"60\"></label>",
+   "<label data-in7-part=\"indiaBuilding\">Flat, Door or Building<input name=\"indiaBuilding\" maxlength=\"150\"></label>",
+   "<label data-in7-part=\"indiaStreet\">Street or Road<input name=\"indiaStreet\" maxlength=\"150\"></label>",
+   "<label data-in7-part=\"indiaLocality\">Area or Locality<input name=\"indiaLocality\" maxlength=\"120\"></label>",
+   "<label data-in7-part=\"indiaLandmark\">Landmark<input name=\"indiaLandmark\" maxlength=\"120\"></label>",
+   "<label hidden=\"\">Address Line 1<input name=\"addressLine1\" maxlength=\"180\"></label>",
+   "<label hidden=\"\">Address Line 2<input name=\"addressLine2\" maxlength=\"180\"></label>",
+   "<label>City or Town<input name=\"city\" maxlength=\"100\"></label>",
+   "<label data-in7-part=\"indiaDistrict\">District<input name=\"indiaDistrict\" maxlength=\"100\"></label>",
+   "<label>PIN Code<input name=\"postalCode\" maxlength=\"6\" inputmode=\"numeric\" pattern=\"[1-9][0-9]{5}\" title=\"6 digits, not starting with 0\"></label>",
+   "<label>Country<select name=\"country\" data-location-country=\"\" data-location-wired=\"1\"></select></label>",
+   "<label data-location-province=\"\" data-required=\"1\"><span class=\"srp-label-text\">State or Union Territory<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><select name=\"province\" required=\"\" aria-required=\"true\"></select></label>",
+   "<label>Payment Terms<select name=\"paymentTerms\"></select></label>",
+   "<label data-custom-terms=\"\" hidden=\"\">Custom Terms (Days)<input name=\"customTermsDays\" type=\"number\" min=\"0\" max=\"3650\" disabled=\"\"></label>",
+   "<label>Customer Status<select name=\"status\"></select></label>",
+   "<label data-hold-remarks=\"\" hidden=\"\">Hold Remarks<textarea name=\"holdRemarks\" rows=\"2\" maxlength=\"1000\"></textarea></label>",
+   "<label>Opening Balance<input name=\"openingBalance\" inputmode=\"decimal\" placeholder=\"0.00\"></label>",
+   "<label>Opening Balance Date<input name=\"openingBalanceDate\" type=\"date\"></label>",
+   "<label class=\"full\">Note<textarea name=\"notes\" rows=\"3\" maxlength=\"2000\" placeholder=\"Internal only; does not print on invoices.\"></textarea></label>"
+  ],
+  "Receivables › Products": [
+   "<label>Type<select name=\"kind\"></select></label>",
+   "<label>Code<input name=\"code\" maxlength=\"60\"></label>",
+   "<label class=\"full\">Name<input name=\"name\" required=\"\" maxlength=\"180\"></label>",
+   "<label class=\"full\">Description<textarea name=\"description\" maxlength=\"500\"></textarea></label>",
+   "<label>Unit Price (INR)<input name=\"unitPrice\" type=\"number\" min=\"0\" step=\"0.01\" required=\"\"></label>",
+   "<label>Sales Income GL Account<select name=\"incomeAccountId\" data-cga-wired=\"1\"></select><small>Customer invoices use this account for this item. Vendor invoice expense or asset accounts are chosen on the vendor invoice.</small></label>",
+   "<label class=\"full srp-check\"><input type=\"checkbox\" name=\"taxable\" checked=\"\"> Taxable by Default</label>",
+   "<label data-column-option=\"\" data-column-search=\"code\"><input type=\"checkbox\" checked=\"\"><span>Code</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"name\"><input type=\"checkbox\" checked=\"\"><span>Name</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"type\"><input type=\"checkbox\" checked=\"\"><span>Type</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"income gl\"><input type=\"checkbox\" checked=\"\"><span>Income GL</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"price\"><input type=\"checkbox\" checked=\"\"><span>Price</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"status\"><input type=\"checkbox\" checked=\"\"><span>Status</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"action\"><input type=\"checkbox\" checked=\"\" disabled=\"\"><span>Action</span><small>Required</small></label>"
+  ],
+  "Receivables › Sales Orders": [],
+  "Receivables › Customer Invoices": [
+   "<label class=\"r151-type\">Document Type<select name=\"docType\" data-r151-type=\"\"></select></label>",
+   "<label><span class=\"srp-label-text\">Customer<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><select name=\"partyId\" required=\"\" data-quick-entity-wired=\"customer\" aria-required=\"true\"></select></label>",
+   "<label>Invoice Number<input readonly=\"\"></label>",
+   "<label><span class=\"srp-label-text\">Invoice date<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"date\" type=\"date\" max=\"\" required=\"\" aria-required=\"true\"></label>",
+   "<label><span class=\"srp-label-text\">Due date<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"dueDate\" type=\"date\" min=\"2026-12-28\" required=\"\" aria-required=\"true\"></label>",
+   "<label>Template<select name=\"templateId\"></select></label>",
+   "<label>Purchase Order<input name=\"purchaseOrder\" maxlength=\"80\"></label>",
+   "<label>Place of Supply<select name=\"placeOfSupply\" data-in3-pos=\"\"></select><small data-in3-supply=\"\">Intra-state: CGST + SGST</small></label>",
+   "<label>Currency<select name=\"currency\"></select></label>",
+   "<label hidden=\"\" data-r151-rate=\"\">1 INR in INR<input name=\"exchangeRate\" type=\"number\" min=\"0.000001\" step=\"0.000001\"></label>",
+   "<label class=\"r151-memo\"><span data-r151-memo-label=\"\">Message to customer</span><textarea name=\"message\" rows=\"2\" maxlength=\"1000\"></textarea></label>"
+  ],
+  "Receivables › Payments": [
+   "<label class=\"srp-columns-search\">Find a Column<input type=\"search\" data-columns-search=\"\" placeholder=\"Search column names\" aria-label=\"Search column names\" aria-keyshortcuts=\"Control+K Meta+K\"></label>",
+   "<label data-column-option=\"\" data-column-search=\"date\"><input type=\"checkbox\" checked=\"\"><span>Date</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"transaction\"><input type=\"checkbox\" checked=\"\"><span>Transaction</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"customer\"><input type=\"checkbox\" checked=\"\"><span>Customer</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"flow / reference\"><input type=\"checkbox\" checked=\"\"><span>Flow / Reference</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"payment account\"><input type=\"checkbox\" checked=\"\"><span>Payment Account</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"original\"><input type=\"checkbox\" checked=\"\"><span>Original</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"applied\"><input type=\"checkbox\" checked=\"\"><span>Applied</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"remaining\"><input type=\"checkbox\" checked=\"\"><span>Remaining</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"bank / status\"><input type=\"checkbox\" checked=\"\"><span>Bank / Status</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"action\"><input type=\"checkbox\" checked=\"\" disabled=\"\"><span>Action</span><small>Required</small></label>",
+   "<label data-column-option=\"\" data-column-search=\"application date\"><input type=\"checkbox\" checked=\"\"><span>Application date</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"payment\"><input type=\"checkbox\" checked=\"\"><span>Payment</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"customer invoice\"><input type=\"checkbox\" checked=\"\"><span>Customer Invoice</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"amount\"><input type=\"checkbox\" checked=\"\"><span>Amount</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"status\"><input type=\"checkbox\" checked=\"\"><span>Status</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"action\"><input type=\"checkbox\" checked=\"\" disabled=\"\"><span>Action</span><small>Required</small></label>"
+  ],
+  "Receivables › Collection Drafts": [
+   "<label class=\"grow\"><span class=\"srp-label-text\">Overdue Customer Invoice<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><select name=\"invoiceId\" required=\"\" aria-required=\"true\"></select></label>",
+   "<label>Tone<select name=\"level\"></select></label>",
+   "<label>Length<select name=\"messageLength\"></select></label>"
+  ],
+  "Receivables › Customers": [
+   "<label><span class=\"r27-sr-only\">Search</span><input type=\"search\" data-customer-search=\"\" placeholder=\"Name, contact, email or phone\" aria-label=\"Name, contact, email, phone, address or notes\" aria-keyshortcuts=\"Control+K Meta+K\"></label>",
+   "<label>Rows<select aria-label=\"Rows per page\"></select></label>"
+  ],
+  "Receivables › Invoice Register": [
+   "<label class=\"r26-inline-field\" style=\"order: 0;\">From<input name=\"from\" type=\"date\" aria-label=\"From Date\"></label>",
+   "<label class=\"r26-inline-field\" style=\"order: 1;\">To<input name=\"to\" type=\"date\" aria-label=\"To Date\"></label>",
+   "<label class=\"grow r23-search-field\" style=\"order: 2;\"><span class=\"r27-sr-only\">Search</span><input name=\"q\" type=\"search\" placeholder=\"Search Invoices Or Customers…\" aria-label=\"Search Invoices\" aria-keyshortcuts=\"Control+K Meta+K\"></label>",
+   "<label>Status<select name=\"status\"></select></label>",
+   "<label>Rows<select aria-label=\"Rows per page\"></select></label>"
+  ],
+  "Receivables › Customer Ledgers": [
+   "<label data-column-option=\"\" data-column-search=\"customer\"><input type=\"checkbox\" checked=\"\"><span>Customer</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"email\"><input type=\"checkbox\" checked=\"\"><span>Email</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"reference\"><input type=\"checkbox\" checked=\"\"><span>Reference</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"action\"><input type=\"checkbox\" checked=\"\" disabled=\"\"><span>Action</span><small>Required</small></label>"
+  ],
+  "Receivables › Receivable Ageing": [
+   "<label>Customer<select name=\"partyId\" data-r187-prev=\"\"></select></label>",
+   "<label>As Of <input name=\"asOf\" type=\"date\"></label>",
+   "<label>First Cut-off<input name=\"c1\" type=\"number\" min=\"1\" max=\"365\"></label>",
+   "<label>Second Cut-off<input name=\"c2\" type=\"number\" min=\"2\" max=\"500\"></label>",
+   "<label>Third Cut-off<input name=\"c3\" type=\"number\" min=\"3\" max=\"730\"></label>",
+   "<label>Rows<select aria-label=\"Rows per page\"></select></label>"
+  ],
+  "Receivables › AR Trial Balance": [
+   "<label>Standard Period<select name=\"preset\"></select></label>",
+   "<label><span class=\"srp-label-text\">From<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"start\" type=\"date\" required=\"\" aria-required=\"true\"></label>",
+   "<label><span class=\"srp-label-text\">To<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"end\" type=\"date\" required=\"\" aria-required=\"true\"></label>",
+   "<label>Rows<select aria-label=\"Rows per page\"></select></label>"
+  ],
+  "Payables › Create Vendor": [
+   "<label>Rows<select aria-label=\"Rows per page\"></select></label>",
+   "<label><span class=\"srp-label-text\">Vendor Name<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"name\" required=\"\" maxlength=\"200\" aria-required=\"true\"></label>",
+   "<label>Contact Name<input name=\"contactName\" maxlength=\"160\"></label>",
+   "<label>Email Address<input name=\"email\" type=\"email\" maxlength=\"254\"></label>",
+   "<label>Phone<input name=\"phone\" maxlength=\"60\"></label>",
+   "<label data-in7-part=\"indiaBuilding\">Flat, Door or Building<input name=\"indiaBuilding\" maxlength=\"150\"></label>",
+   "<label data-in7-part=\"indiaStreet\">Street or Road<input name=\"indiaStreet\" maxlength=\"150\"></label>",
+   "<label data-in7-part=\"indiaLocality\">Area or Locality<input name=\"indiaLocality\" maxlength=\"120\"></label>",
+   "<label data-in7-part=\"indiaLandmark\">Landmark<input name=\"indiaLandmark\" maxlength=\"120\"></label>",
+   "<label hidden=\"\">Address Line 1<input name=\"addressLine1\" maxlength=\"180\"></label>",
+   "<label hidden=\"\">Address Line 2<input name=\"addressLine2\" maxlength=\"180\"></label>",
+   "<label>City or Town<input name=\"city\" maxlength=\"100\"></label>",
+   "<label data-in7-part=\"indiaDistrict\">District<input name=\"indiaDistrict\" maxlength=\"100\"></label>",
+   "<label>PIN Code<input name=\"postalCode\" maxlength=\"6\" inputmode=\"numeric\" pattern=\"[1-9][0-9]{5}\" title=\"6 digits, not starting with 0\"></label>",
+   "<label>Country<select name=\"country\" data-location-country=\"\" data-location-wired=\"1\"></select></label>",
+   "<label data-location-province=\"\" data-required=\"0\">State or Union Territory<select name=\"province\"></select></label>",
+   "<label>Payment Terms<select name=\"paymentTerms\"></select></label>",
+   "<label data-custom-terms=\"\" hidden=\"\">Custom Terms (Days)<input name=\"customTermsDays\" type=\"number\" min=\"0\" max=\"3650\" disabled=\"\"></label>",
+   "<label>Default Currency<select name=\"currency\"></select></label>",
+   "<label>Default Expense or Asset Account<select name=\"defaultExpenseAccountId\" data-r187-prev=\"\"></select></label>",
+   "<label>Status<select name=\"status\"></select></label>",
+   "<label>Opening Balance<input name=\"openingBalance\" inputmode=\"decimal\" placeholder=\"0.00\"></label>",
+   "<label>Opening Balance Date<input name=\"openingBalanceDate\" type=\"date\"></label>",
+   "<label class=\"full\">Note<textarea name=\"notes\" rows=\"3\" maxlength=\"2000\"></textarea></label>"
+  ],
+  "Payables › Products": [
+   "<label>Type<select name=\"kind\"></select></label>",
+   "<label>Code<input name=\"code\" maxlength=\"60\"></label>",
+   "<label class=\"full\">Name<input name=\"name\" required=\"\" maxlength=\"180\"></label>",
+   "<label class=\"full\">Description<textarea name=\"description\" maxlength=\"500\"></textarea></label>",
+   "<label>Unit Price (INR)<input name=\"unitPrice\" type=\"number\" min=\"0\" step=\"0.01\" required=\"\"></label>",
+   "<label>Sales Income GL Account<select name=\"incomeAccountId\" data-cga-wired=\"1\"></select><small>Customer invoices use this account for this item. Vendor invoice expense or asset accounts are chosen on the vendor invoice.</small></label>",
+   "<label class=\"full srp-check\"><input type=\"checkbox\" name=\"taxable\" checked=\"\"> Taxable by Default</label>",
+   "<label data-column-option=\"\" data-column-search=\"code\"><input type=\"checkbox\" checked=\"\"><span>Code</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"name\"><input type=\"checkbox\" checked=\"\"><span>Name</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"type\"><input type=\"checkbox\" checked=\"\"><span>Type</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"income gl\"><input type=\"checkbox\" checked=\"\"><span>Income GL</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"price\"><input type=\"checkbox\" checked=\"\"><span>Price</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"status\"><input type=\"checkbox\" checked=\"\"><span>Status</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"action\"><input type=\"checkbox\" checked=\"\" disabled=\"\"><span>Action</span><small>Required</small></label>"
+  ],
+  "Payables › Purchase Orders": [],
+  "Payables › Vendor Invoices": [
+   "<label class=\"r151-type\">Document Type<select name=\"docType\" data-r151-type=\"\"></select></label>",
+   "<label class=\"srp-btn secondary r157-intake-pick\">Choose a File<input type=\"file\" accept=\".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp\" hidden=\"\" data-r157-intake-file=\"\"></label>",
+   "<label><span class=\"srp-label-text\">Vendor<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><select name=\"partyId\" required=\"\" data-quick-entity-wired=\"vendor\" aria-required=\"true\"></select></label>",
+   "<label><span class=\"srp-label-text\">Vendor invoice number<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"number\" maxlength=\"60\" required=\"\" aria-required=\"true\"></label>",
+   "<label><span class=\"srp-label-text\">Vendor invoice date<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"date\" type=\"date\" max=\"2026-12-28\" required=\"\" aria-required=\"true\"></label>",
+   "<label><span class=\"srp-label-text\">Due date<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"dueDate\" type=\"date\" min=\"2026-12-28\" required=\"\" aria-required=\"true\"></label>",
+   "<label>Line Amounts Are<select name=\"taxMode\"></select></label>",
+   "<label>Place of Supply<select name=\"placeOfSupply\" data-in3-pos=\"\"></select><small data-in3-supply=\"\">Intra-state: CGST + SGST</small></label>",
+   "<label>Supplier's State<select name=\"supplierState\" data-in3-supplier=\"\" data-r187-prev=\"27\"></select></label>",
+   "<label>Currency<select name=\"currency\"></select></label>",
+   "<label hidden=\"\" data-r151-rate=\"\">1 INR in INR<input name=\"exchangeRate\" type=\"number\" min=\"0.000001\" step=\"0.000001\"></label>",
+   "<label class=\"r151-memo\"><span data-r151-memo-label=\"\">Memo</span><textarea name=\"message\" rows=\"2\" maxlength=\"400\"></textarea></label>",
+   "<label class=\"srp-check\"><input type=\"checkbox\" data-recurring-bill=\"\"> Make This a Recurring Vendor Invoice</label>",
+   "<label>Frequency<select data-recurring-frequency=\"\"></select></label>",
+   "<label>Next Vendor Invoice Date<input data-recurring-next=\"\" type=\"date\"></label>",
+   "<label>Schedule Name<input data-recurring-name=\"\" maxlength=\"160\" placeholder=\"e.g. Monthly rent\"></label>",
+   "<label class=\"srp-check\"><input type=\"checkbox\" data-recurring-auto=\"\"> Post Automatically When Run</label>"
+  ],
+  "Payables › Invoice Intelligence": [
+   "<label>Supplier<select name=\"vendorId\" data-r187-prev=\"\"></select></label>",
+   "<label><span class=\"r27-sr-only\">Search</span><input name=\"q\" type=\"search\" placeholder=\"Invoice number or file\" aria-label=\"Invoice number or file\" aria-keyshortcuts=\"Control+K Meta+K\"></label>",
+   "<label class=\"ii-check\"><input type=\"checkbox\" name=\"duplicates\"> Possible Duplicates Only</label>"
+  ],
+  "Payables › Payments": [
+   "<label class=\"srp-columns-search\">Find a Column<input type=\"search\" data-columns-search=\"\" placeholder=\"Search column names\" aria-label=\"Search column names\" aria-keyshortcuts=\"Control+K Meta+K\"></label>",
+   "<label data-column-option=\"\" data-column-search=\"date\"><input type=\"checkbox\" checked=\"\"><span>Date</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"transaction\"><input type=\"checkbox\" checked=\"\"><span>Transaction</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"vendor\"><input type=\"checkbox\" checked=\"\"><span>Vendor</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"flow / reference\"><input type=\"checkbox\" checked=\"\"><span>Flow / Reference</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"payment account\"><input type=\"checkbox\" checked=\"\"><span>Payment Account</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"original\"><input type=\"checkbox\" checked=\"\"><span>Original</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"applied\"><input type=\"checkbox\" checked=\"\"><span>Applied</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"remaining\"><input type=\"checkbox\" checked=\"\"><span>Remaining</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"bank / status\"><input type=\"checkbox\" checked=\"\"><span>Bank / Status</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"action\"><input type=\"checkbox\" checked=\"\" disabled=\"\"><span>Action</span><small>Required</small></label>",
+   "<label data-column-option=\"\" data-column-search=\"application date\"><input type=\"checkbox\" checked=\"\"><span>Application date</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"payment\"><input type=\"checkbox\" checked=\"\"><span>Payment</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"vendor invoice\"><input type=\"checkbox\" checked=\"\"><span>Vendor Invoice</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"amount\"><input type=\"checkbox\" checked=\"\"><span>Amount</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"status\"><input type=\"checkbox\" checked=\"\"><span>Status</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"action\"><input type=\"checkbox\" checked=\"\" disabled=\"\"><span>Action</span><small>Required</small></label>"
+  ],
+  "Payables › TDS and TCS": [
+   "<label>Type<select name=\"kind\"></select></label>",
+   "<label><span class=\"srp-label-text\">From<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input type=\"date\" name=\"from\" required=\"\" aria-required=\"true\"></label>",
+   "<label><span class=\"srp-label-text\">To<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input type=\"date\" name=\"to\" required=\"\" aria-required=\"true\"></label>"
+  ],
+  "Payables › Document Intake": [
+   "<label><span class=\"srp-label-text\">Document Type<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><select name=\"documentType\" required=\"\" aria-required=\"true\"></select></label>",
+   "<label class=\"grow\"><span class=\"srp-label-text\">Source File<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"file\" type=\"file\" accept=\".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp\" required=\"\" aria-required=\"true\"></label>"
+  ],
+  "Payables › Vendors": [
+   "<label><span class=\"r27-sr-only\">Search</span><input type=\"search\" data-vendor-search=\"\" placeholder=\"Name, contact, email or phone\" aria-label=\"Name, contact, email, address or notes\" aria-keyshortcuts=\"Control+K Meta+K\"></label>",
+   "<label>Rows<select aria-label=\"Rows per page\"></select></label>"
+  ],
+  "Payables › Invoice Register": [
+   "<label class=\"r26-inline-field\" style=\"order: 0;\">From<input name=\"from\" type=\"date\" aria-label=\"From Date\"></label>",
+   "<label class=\"r26-inline-field\" style=\"order: 1;\">To<input name=\"to\" type=\"date\" aria-label=\"To Date\"></label>",
+   "<label class=\"grow r23-search-field\" style=\"order: 2;\"><span class=\"r27-sr-only\">Search</span><input name=\"q\" type=\"search\" placeholder=\"Search Invoices Or Vendors…\" aria-label=\"Search Invoices\" aria-keyshortcuts=\"Control+K Meta+K\"></label>",
+   "<label>Status<select name=\"status\"></select></label>",
+   "<label>Rows<select aria-label=\"Rows per page\"></select></label>"
+  ],
+  "Payables › Vendor Ledgers": [
+   "<label data-column-option=\"\" data-column-search=\"vendor\"><input type=\"checkbox\" checked=\"\"><span>Vendor</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"email\"><input type=\"checkbox\" checked=\"\"><span>Email</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"reference\"><input type=\"checkbox\" checked=\"\"><span>Reference</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"action\"><input type=\"checkbox\" checked=\"\" disabled=\"\"><span>Action</span><small>Required</small></label>"
+  ],
+  "Payables › Payable Ageing": [
+   "<label>Vendor<select name=\"partyId\" data-r187-prev=\"\"></select></label>",
+   "<label>As Of <input name=\"asOf\" type=\"date\"></label>",
+   "<label>First Cut-off<input name=\"c1\" type=\"number\" min=\"1\" max=\"365\"></label>",
+   "<label>Second Cut-off<input name=\"c2\" type=\"number\" min=\"2\" max=\"500\"></label>",
+   "<label>Third Cut-off<input name=\"c3\" type=\"number\" min=\"3\" max=\"730\"></label>",
+   "<label>Rows<select aria-label=\"Rows per page\"></select></label>"
+  ],
+  "Payables › AP Trial Balance": [
+   "<label>Standard Period<select name=\"preset\"></select></label>",
+   "<label><span class=\"srp-label-text\">From<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"start\" type=\"date\" required=\"\" aria-required=\"true\"></label>",
+   "<label><span class=\"srp-label-text\">To<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"end\" type=\"date\" required=\"\" aria-required=\"true\"></label>",
+   "<label>Rows<select aria-label=\"Rows per page\"></select></label>"
+  ],
+  "Inventory › Stocked Items": [
+   "<label>Type<select name=\"kind\"></select></label>",
+   "<label><span class=\"srp-label-text\">Name<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"name\" required=\"\" maxlength=\"180\" placeholder=\"e.g. Steel bracket 40 mm\" aria-required=\"true\"></label>",
+   "<label>Code<input name=\"code\" maxlength=\"60\" placeholder=\"Optional, e.g. SB-40\"></label>",
+   "<label><span class=\"srp-label-text\">Sales Price<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"unitPrice\" inputmode=\"decimal\" required=\"\" placeholder=\"0.00\" aria-required=\"true\"></label>",
+   "<label data-inv-new-stock=\"\">Unit<input name=\"unit\" maxlength=\"20\"></label>",
+   "<label class=\"srp-check\" data-inv-new-stock=\"\"><input type=\"checkbox\" name=\"track\" disabled=\"\"> <span>Track stock (turn inventory on first)</span></label>",
+   "<label class=\"srp-check\"><input type=\"checkbox\" name=\"taxable\" checked=\"\"> <span>Taxable by default</span></label>"
+  ],
+  "Inventory › Stock Counts": [
+   "<label>Location<select name=\"locationId\"></select></label>",
+   "<label><span class=\"srp-label-text\">Count Date<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"date\" type=\"date\" required=\"\" aria-required=\"true\"></label>"
+  ],
+  "Inventory › Stock Transfers": [],
+  "Inventory › Stock Adjustments": [
+   "<label>Item<select name=\"itemId\"></select></label>",
+   "<label>Location<select name=\"locationId\"></select></label>",
+   "<label>Direction<select name=\"direction\"></select></label>",
+   "<label><span class=\"srp-label-text\">Quantity<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"quantity\" type=\"number\" min=\"0.001\" step=\"0.001\" required=\"\" aria-required=\"true\"></label>",
+   "<label>Unit Cost (Stock in Only)<input name=\"unitCost\" type=\"number\" min=\"0\" step=\"0.01\"></label>",
+   "<label>Reason<select name=\"reasonCode\"></select></label>",
+   "<label><span class=\"srp-label-text\">Date<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"date\" type=\"date\" required=\"\" aria-required=\"true\"></label>",
+   "<label>Memo<input name=\"memo\" maxlength=\"500\"></label>"
+  ],
+  "Inventory › Inventory Write-downs": [
+   "<label>Item<select name=\"itemId\"></select></label>",
+   "<label><span class=\"srp-label-text\">Net Realisable Value per Unit<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"nrv\" type=\"number\" min=\"0\" step=\"0.01\" required=\"\" aria-required=\"true\"></label>",
+   "<label><span class=\"srp-label-text\">Date<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"date\" type=\"date\" required=\"\" aria-required=\"true\"></label>",
+   "<label><span class=\"srp-label-text\">How the Value Was Estimated<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"reason\" minlength=\"12\" maxlength=\"500\" required=\"\" aria-required=\"true\"></label>"
+  ],
+  "Inventory › Purchase Orders": [],
+  "Inventory › Sales Orders": [],
+  "Inventory › Inventory Settings": [
+   "<label>Cost Method<select name=\"method\"></select> <small>LIFO is not allowed under Ind AS 2. It is offered only to companies reporting under US GAAP.</small></label>",
+   "<label class=\"srp-check\"><input type=\"checkbox\" name=\"usGaap\"> <span>This company reports under US GAAP (sets the reporting framework, so LIFO can be chosen)</span></label>",
+   "<label class=\"srp-check\"><input type=\"checkbox\" name=\"enabled\"> <span>Inventory is on</span></label>"
+  ],
+  "Inventory › Inventory Valuation": [
+   "<label><span class=\"srp-label-text\">As Of<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"asOf\" type=\"date\" required=\"\" aria-required=\"true\"></label>"
+  ],
+  "Inventory › Stock Movement History": [
+   "<label><span class=\"srp-label-text\">From<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"start\" type=\"date\" required=\"\" aria-required=\"true\"></label>",
+   "<label><span class=\"srp-label-text\">To<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"end\" type=\"date\" required=\"\" aria-required=\"true\"></label>"
+  ],
+  "Inventory › Cost of Goods Sold and Gross Margin": [
+   "<label><span class=\"srp-label-text\">From<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"start\" type=\"date\" required=\"\" aria-required=\"true\"></label>",
+   "<label><span class=\"srp-label-text\">To<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"end\" type=\"date\" required=\"\" aria-required=\"true\"></label>"
+  ],
+  "Inventory › Stock Movements Log": [],
+  "Inventory › Product Activity": [
+   "<label>Rows<select aria-label=\"Rows per page\"></select></label>"
+  ],
+  "General ledger › Journal Entry": [
+   "<label data-column-option=\"\" data-column-search=\"date\"><input type=\"checkbox\" checked=\"\"><span>Date</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"voucher\"><input type=\"checkbox\" checked=\"\"><span>Voucher</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"memo\"><input type=\"checkbox\" checked=\"\"><span>Memo</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"debits\"><input type=\"checkbox\" checked=\"\"><span>Debits</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"actions\"><input type=\"checkbox\" checked=\"\" disabled=\"\"><span>Actions</span><small>Required</small></label>",
+   "<label data-column-option=\"\" data-column-search=\"date\"><input type=\"checkbox\" checked=\"\"><span>Date</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"transaction\"><input type=\"checkbox\" checked=\"\"><span>Transaction</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"memo\"><input type=\"checkbox\" checked=\"\"><span>Memo</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"status\"><input type=\"checkbox\" checked=\"\"><span>Status</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"debits\"><input type=\"checkbox\" checked=\"\"><span>Debits</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"accounting\"><input type=\"checkbox\" checked=\"\"><span>Accounting</span></label>",
+   "<label data-column-option=\"\" data-column-search=\"action\"><input type=\"checkbox\" checked=\"\" disabled=\"\"><span>Action</span><small>Required</small></label>",
+   "<label><span class=\"srp-label-text\">Journal Date<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"date\" type=\"date\" required=\"\" aria-required=\"true\"></label>",
+   "<label><span class=\"srp-label-text\">Memo<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"memo\" required=\"\" maxlength=\"500\" aria-required=\"true\"></label>",
+   "<label class=\"srp-check\"><input type=\"checkbox\" data-recurring-journal=\"\"> Make This a Recurring Manual Journal</label>",
+   "<label>Frequency<select data-recurring-frequency=\"\"></select></label>",
+   "<label>Next Run Date<input data-recurring-next=\"\" type=\"date\"></label>",
+   "<label>Schedule Name<input data-recurring-name=\"\" maxlength=\"160\" placeholder=\"e.g. Monthly accrual\"></label>"
+  ],
+  "General ledger › Day Book": [
+   "<label>Standard Period<select name=\"preset\"></select></label>",
+   "<label><span class=\"srp-label-text\">From<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"start\" type=\"date\" required=\"\" aria-required=\"true\"></label>",
+   "<label><span class=\"srp-label-text\">To<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"end\" type=\"date\" required=\"\" aria-required=\"true\"></label>",
+   "<label>Module<select name=\"module\"></select></label>",
+   "<label>Status<select name=\"status\"></select></label>",
+   "<label>Rows<select aria-label=\"Transactions per page\"></select></label>"
+  ],
+  "General ledger › General Ledger": [
+   "<label class=\"grow\"><span class=\"srp-label-text\">General Ledger Account<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><select name=\"accountId\" required=\"\" data-r187-prev=\"\" aria-required=\"true\"></select></label>",
+   "<label>Standard Period<select name=\"preset\"></select></label>",
+   "<label><span class=\"srp-label-text\">From<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"start\" type=\"date\" required=\"\" aria-required=\"true\"></label>",
+   "<label><span class=\"srp-label-text\">To<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"end\" type=\"date\" required=\"\" aria-required=\"true\"></label>"
+  ],
+  "General ledger › Trial Balance": [
+   "<label>Standard Period<select name=\"preset\"></select></label>",
+   "<label><span class=\"srp-label-text\">From<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"start\" type=\"date\" required=\"\" aria-required=\"true\"></label>",
+   "<label><span class=\"srp-label-text\">To<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input name=\"end\" type=\"date\" required=\"\" aria-required=\"true\"></label>",
+   "<label>Rows<select aria-label=\"Rows per page\"></select></label>"
+  ],
+  "Payroll › Payroll Set-up": [],
+  "Payroll › Salary Structures": [],
+  "Payroll › Pay Runs": [
+   "<label>How Often<select name=\"frequency\"></select></label>",
+   "<label><span class=\"srp-label-text\">Pay Period From<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input type=\"date\" name=\"periodStart\" required=\"\" aria-required=\"true\"></label>",
+   "<label><span class=\"srp-label-text\">Pay Period To<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input type=\"date\" name=\"periodEnd\" required=\"\" aria-required=\"true\"></label>",
+   "<label><span class=\"srp-label-text\">Pay Date<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input type=\"date\" name=\"payDate\" required=\"\" aria-required=\"true\"></label>",
+   "<label>Start From<select name=\"copyFrom\"></select></label>",
+   "<label class=\"srp-check\" data-wp-carry-label=\"\" hidden=\"\"><input type=\"checkbox\" name=\"carryOneOffs\"> <span>Also repeat one-off amounts and overrides from that run</span></label>"
+  ],
+  "Payroll › Payroll Registers": [
+   "<label><span class=\"srp-label-text\">From<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input type=\"date\" name=\"from\" required=\"\" aria-required=\"true\"></label>",
+   "<label><span class=\"srp-label-text\">To<span class=\"srp-required-marker\" title=\"Mandatory field\" aria-label=\"Mandatory field\">•</span></span><input type=\"date\" name=\"to\" required=\"\" aria-required=\"true\"></label>",
+   "<label>Employee<select name=\"employeeId\"></select></label>",
+   "<label>Quick Period<select name=\"quick\"></select></label>"
+  ],
+  "Advanced accounting › Budgets": [
+   "<label class=\"sra-budget-search\" data-r22-hoisted=\"advanced\"><span>Find a budget</span><input type=\"search\" placeholder=\"Name, status or period\" data-budget-search=\"\" aria-label=\"Name, status or period\" aria-keyshortcuts=\"Control+K Meta+K\"></label>",
+   "<label><span>Budget name</span><input name=\"name\" required=\"\" maxlength=\"160\" placeholder=\"2027 Operating Budget\"></label>",
+   "<label><span>Start date</span><input name=\"periodStart\" type=\"date\" required=\"\"></label>",
+   "<label><span>End date</span><input name=\"periodEnd\" type=\"date\" required=\"\"></label>",
+   "<label><span>Account</span><select data-budget-account=\"\" required=\"\" data-r187-prev=\"\"></select></label>",
+   "<label><span>Analytic dimension <small>Optional</small></span><select data-budget-analytic=\"\"></select></label>",
+   "<label><span>Planned amount</span><input data-budget-amount=\"\" type=\"number\" min=\"0\" step=\"0.01\" inputmode=\"decimal\" placeholder=\"0.00\" required=\"\"></label>"
+  ],
+  "Advanced accounting › Fixed Assets": [],
+  "Advanced accounting › Recurring": [
+   "<label class=\"sra-check\"><input name=\"issueAutomatically\" type=\"checkbox\">Issue When Run</label>",
+   "<label class=\"sra-check\"><input name=\"issueAutomatically\" type=\"checkbox\">Post When Run</label>"
+  ],
+  "Advanced accounting › Analytics": [],
+  "Advanced accounting › Collections": []
+ }
+}

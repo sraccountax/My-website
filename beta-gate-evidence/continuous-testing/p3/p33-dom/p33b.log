@@ -1,0 +1,19 @@
+56 screens, 325 labels, 0 page errors
+57 screens, 316 labels, 0 page errors
+restored
+ca page errors 0 0 []
+  DIFF Receivables › Customer Invoices 10 10
+    r233: <label><span class="srp-label-text">Invoice date<span class="srp-required-marker" title="Mandatory field" aria-label="Mandatory field">•</span></span><input name="date" type="date" max="" required="" aria-required="true"
+    p3:   <label><span class="srp-label-text">Invoice Date<span class="srp-required-marker" title="Mandatory field" aria-label="Mandatory field">•</span></span><input name="date" type="date" max="" required="" aria-required="true"
+  DIFF Payables › Vendor Invoices 15 15
+    r233: <label><span class="srp-label-text">Vendor invoice number<span class="srp-required-marker" title="Mandatory field" aria-label="Mandatory field">•</span></span><input name="number" maxlength="60" required="" aria-required
+    p3:   <label><span class="srp-label-text">Vendor Invoice Number<span class="srp-required-marker" title="Mandatory field" aria-label="Mandatory field">•</span></span><input name="number" maxlength="60" required="" aria-required
+ca labels compared 325 screens differing 2
+ine page errors 0 0 []
+  DIFF Receivables › Customer Invoices 11 11
+    r233: <label><span class="srp-label-text">Invoice date<span class="srp-required-marker" title="Mandatory field" aria-label="Mandatory field">•</span></span><input name="date" type="date" max="" required="" aria-required="true"
+    p3:   <label><span class="srp-label-text">Invoice Date<span class="srp-required-marker" title="Mandatory field" aria-label="Mandatory field">•</span></span><input name="date" type="date" max="" required="" aria-required="true"
+  DIFF Payables › Vendor Invoices 17 17
+    r233: <label><span class="srp-label-text">Vendor invoice number<span class="srp-required-marker" title="Mandatory field" aria-label="Mandatory field">•</span></span><input name="number" maxlength="60" required="" aria-required
+    p3:   <label><span class="srp-label-text">Vendor Invoice Number<span class="srp-required-marker" title="Mandatory field" aria-label="Mandatory field">•</span></span><input name="number" maxlength="60" required="" aria-required
+ine labels compared 316 screens differing 2
