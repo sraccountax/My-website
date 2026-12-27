@@ -11,3 +11,8 @@
   // uses its old drawing, without a new package. A server that does not send the setting means everyone.
   /** @returns {boolean} */
   const uiBlocksOn=()=>{const mode=authCache?.site?.screenBlocks??'everyone';return mode==='everyone'||(mode==='owner'&&authCache?.user?.platformRole==='platform_owner')};
+  // P3.3: a form field: label text, then the control markup. A required control gets its mandatory dot drawn with the field,
+  // exactly as applyRequiredMarkers (core/0049) adds it after drawing (text and dot in one .srp-label-text wrapper), so the
+  // label is final from the first paint and later passes find nothing to change (the V-68 race came from such passes). A disabled control gets no dot, as there.
+  /** @param {string} label label text (markup made by the code) @param {string} control the input, select or textarea markup @param {string} [cls] label class @returns {string} */
+  const uiField=(label,control,cls='')=>{const tag=(control.match(/^<(?:input|select|textarea)\b[^>]*>/)||[''])[0],required=/\srequired\b/.test(tag)&&!/\sdisabled\b/.test(tag);return `<label${cls?` class="${cls}"`:''}>${required?`<span class="srp-label-text">${label}<span class="srp-required-marker" title="Mandatory field" aria-label="Mandatory field">•</span></span>`:label}${control}</label>`};

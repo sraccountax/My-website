@@ -85,7 +85,8 @@
     "uiDateRange",
     "uiPeriodSelect",
     "uiGenerateButton",
-    "uiBlocksOn"
+    "uiBlocksOn",
+    "uiField"
    ]
   },
   {

@@ -5,7 +5,7 @@ import fs from 'fs'; import vm from 'vm'; import path from 'path'; import { file
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'portal');
 const read = f => fs.readFileSync(path.join(dir, f), 'utf8');
 const ctx = { String }; vm.createContext(ctx);
-vm.runInContext(`${read('core/0002-_.js').split('\n').find(l => /const esc =/.test(l))}\n${read('ui/0004b-uiBlocks.js')}\n;globalThis.__t={esc,uiDateRange,uiPeriodSelect,uiGenerateButton};`, ctx);
+vm.runInContext(`${read('core/0002-_.js').split('\n').find(l => /const esc =/.test(l))}\n${read('ui/0004b-uiBlocks.js')}\n;globalThis.__t={esc,uiDateRange,uiPeriodSelect,uiGenerateButton,uiField};`, ctx);
 const t = ctx.__t;
 const sources = []; (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else if (p.endsWith('.js') && !p.includes(`${path.sep}ui${path.sep}`)) sources.push(p); } })(dir);
 let n = 0, fails = 0;
@@ -47,6 +47,25 @@ for (const file of sources) {
   }
 }
 console.log(`switched sites: ${switched.n}`);
+// P3.3: each switched field draws what applyRequiredMarkers (core/0049) makes of the old markup: the label text and the
+// dot in one .srp-label-text wrapper, unless the control is disabled
+const marker = '<span class="srp-required-marker" title="Mandatory field" aria-label="Mandatory field">•</span>';
+const afterMarkers = html => html.replace(/^(<label(?: class="[^"]*")?>)([^<]+)(<(input|select|textarea)\b[^>]*>)/, (all, open, text, tag) => /\srequired\b/.test(tag) && !/\sdisabled\b/.test(tag) ? `${open}<span class="srp-label-text">${text}${marker}</span>${tag}` : all);
+let fields = 0;
+for (const file of sources) {
+  const src = fs.readFileSync(file, 'utf8'), rel = path.relative(dir, file);
+  for (const m of src.matchAll(/\$\{uiBlocksOn\(\)\?(uiField\((?:"[^"]*"),`(?:[^`])*?`(?:,"[^"]*")?\)):`([^`]*)`\}/g)) {
+    fields++;
+    for (const v of values) {
+      const scope = new Proxy({ esc: t.esc, uiField: t.uiField, todayIso: () => '2026-12-27', index: 1, editing: null, catOptions: () => '<option>x</option>', fy: () => '2026-27' }, { has: () => true, get: (o, k) => k in o ? o[k] : k === Symbol.unscopables ? undefined : new Proxy(() => v[0], { get: (f, kk) => kk === Symbol.toPrimitive ? () => String(v[0] ?? '') : f }) });
+      let on, off; try { on = vm.runInNewContext(`with(scope){${m[1]}}`, { scope }); off = vm.runInNewContext('with(scope){`' + m[2] + '`}', { scope }); } catch (e) { eq(`${rel} field ${m[1].slice(0, 40)} evaluates`, String(e), ''); continue; }
+      eq(`${rel} field ${m[1].slice(0, 50)} ${JSON.stringify(v)}`, on, afterMarkers(off));
+    }
+  }
+}
+console.log(`switched fields: ${fields}`);
+if (!fields) { fails++; console.log('FAIL no switched fields found'); }
+
 if (!switched.n) { fails++; console.log('FAIL no switched sites found'); }
 eq('default label', t.uiPeriodSelect('x'), '<label>Standard period<select name="preset">x</select></label>');
 eq('default button', t.uiGenerateButton(), '<button class="srp-btn">Generate Report</button>');
