@@ -208,7 +208,7 @@ try {
     const over = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
     await p.locator('[data-r198-card="tds"]').screenshot({path: '/srv/gate/ev/shots/r198-tds-390.png'});
     await p.setViewportSize({width: 1440, height: 900});
-    const pref = async v => { await p.evaluate(() => TeghPortal.openTeghPreferences()); await p.waitForSelector('[data-tegh-preferences]', {timeout: 20000}); await p.locator(`[data-tegh-preferences] input[name=theme][value=${v}]`).check({force: true}); await p.locator('[data-tegh-preferences] button[type=submit]').first().click(); await p.waitForTimeout(1500); };
+    const pref = async v => { await p.evaluate(() => TeghPortal.openTeghPreferences()); await p.waitForSelector('.srp-page[data-srp-page="tegh-preferences"]:not([aria-busy="true"]) [data-tegh-preferences]', {timeout: 20000}); /* G-35: wait until the page has finished loading, then choose by clicking the visible label, as a person does */ await p.locator(`[data-tegh-preferences] label:has(input[name=theme][value=${v}])`).click(); await p.waitForFunction(v => document.querySelector(`[data-tegh-preferences] input[name=theme][value=${v}]`)?.checked, v, {timeout: 5000}); await p.locator('[data-tegh-preferences] button[type=submit]').first().click(); await p.waitForTimeout(1500); };
     await pref('dark'); await open();
     await p.locator('[data-r198-card="tds"]').screenshot({path: '/srv/gate/ev/shots/r198-tds-dark.png'});
     const dark = await p.evaluate(() => {
