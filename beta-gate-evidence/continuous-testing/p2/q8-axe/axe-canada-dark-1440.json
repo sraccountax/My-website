@@ -1,0 +1,231 @@
+{
+ "company": "company_03a5613782a5c06c90aa51f337f8db31",
+ "screens": 56,
+ "rules": {},
+ "perScreen": [
+  {
+   "where": "Banking › Upload Statement",
+   "violations": []
+  },
+  {
+   "where": "Banking › Match and Post",
+   "violations": []
+  },
+  {
+   "where": "Banking › Reconcile Account",
+   "violations": []
+  },
+  {
+   "where": "Banking › Bank Accounts",
+   "violations": []
+  },
+  {
+   "where": "Banking › Transactions Report",
+   "violations": []
+  },
+  {
+   "where": "Banking › Bank General Ledger",
+   "violations": []
+  },
+  {
+   "where": "Banking › Bank Reconciliation",
+   "violations": []
+  },
+  {
+   "where": "Receivables › Create Customer",
+   "violations": []
+  },
+  {
+   "where": "Receivables › Products",
+   "violations": []
+  },
+  {
+   "where": "Receivables › Sales Orders",
+   "violations": []
+  },
+  {
+   "where": "Receivables › Customer Invoices",
+   "violations": []
+  },
+  {
+   "where": "Receivables › Payments",
+   "violations": []
+  },
+  {
+   "where": "Receivables › Collection Drafts",
+   "violations": []
+  },
+  {
+   "where": "Receivables › Customers",
+   "violations": []
+  },
+  {
+   "where": "Receivables › Invoice Register",
+   "violations": []
+  },
+  {
+   "where": "Receivables › Customer Ledgers",
+   "violations": []
+  },
+  {
+   "where": "Receivables › Receivable Ageing",
+   "violations": []
+  },
+  {
+   "where": "Receivables › AR Trial Balance",
+   "violations": []
+  },
+  {
+   "where": "Payables › Create Vendor",
+   "violations": []
+  },
+  {
+   "where": "Payables › Products",
+   "violations": []
+  },
+  {
+   "where": "Payables › Purchase Orders",
+   "violations": []
+  },
+  {
+   "where": "Payables › Vendor Invoices",
+   "violations": []
+  },
+  {
+   "where": "Payables › Invoice Intelligence",
+   "violations": []
+  },
+  {
+   "where": "Payables › Payments",
+   "violations": []
+  },
+  {
+   "where": "Payables › Document Intake",
+   "violations": []
+  },
+  {
+   "where": "Payables › Vendors",
+   "violations": []
+  },
+  {
+   "where": "Payables › Invoice Register",
+   "violations": []
+  },
+  {
+   "where": "Payables › Vendor Ledgers",
+   "violations": []
+  },
+  {
+   "where": "Payables › Payable Ageing",
+   "violations": []
+  },
+  {
+   "where": "Payables › AP Trial Balance",
+   "violations": []
+  },
+  {
+   "where": "Inventory › Stocked Items",
+   "violations": []
+  },
+  {
+   "where": "Inventory › Stock Counts",
+   "violations": []
+  },
+  {
+   "where": "Inventory › Stock Transfers",
+   "violations": []
+  },
+  {
+   "where": "Inventory › Stock Adjustments",
+   "violations": []
+  },
+  {
+   "where": "Inventory › Inventory Write-downs",
+   "violations": []
+  },
+  {
+   "where": "Inventory › Purchase Orders",
+   "violations": []
+  },
+  {
+   "where": "Inventory › Sales Orders",
+   "violations": []
+  },
+  {
+   "where": "Inventory › Inventory Settings",
+   "violations": []
+  },
+  {
+   "where": "Inventory › Inventory Valuation",
+   "violations": []
+  },
+  {
+   "where": "Inventory › Stock Movement History",
+   "violations": []
+  },
+  {
+   "where": "Inventory › Cost of Goods Sold and Gross Margin",
+   "violations": []
+  },
+  {
+   "where": "Inventory › Stock Movements Log",
+   "violations": []
+  },
+  {
+   "where": "Inventory › Product Activity",
+   "violations": []
+  },
+  {
+   "where": "General ledger › Journal Entry",
+   "violations": []
+  },
+  {
+   "where": "General ledger › Day Book",
+   "violations": []
+  },
+  {
+   "where": "General ledger › General Ledger",
+   "violations": []
+  },
+  {
+   "where": "General ledger › Trial Balance",
+   "violations": []
+  },
+  {
+   "where": "Payroll › Payroll Set-up",
+   "violations": []
+  },
+  {
+   "where": "Payroll › Salary Structures",
+   "violations": []
+  },
+  {
+   "where": "Payroll › Pay Runs",
+   "violations": []
+  },
+  {
+   "where": "Payroll › Payroll Registers",
+   "violations": []
+  },
+  {
+   "where": "Advanced accounting › Budgets",
+   "violations": []
+  },
+  {
+   "where": "Advanced accounting › Fixed Assets",
+   "violations": []
+  },
+  {
+   "where": "Advanced accounting › Recurring",
+   "violations": []
+  },
+  {
+   "where": "Advanced accounting › Analytics",
+   "violations": []
+  },
+  {
+   "where": "Advanced accounting › Collections",
+   "violations": []
+  }
+ ]
+}

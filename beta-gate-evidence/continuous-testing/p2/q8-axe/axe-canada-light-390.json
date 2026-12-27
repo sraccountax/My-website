@@ -1,0 +1,231 @@
+{
+ "company": "company_03a5613782a5c06c90aa51f337f8db31",
+ "screens": 56,
+ "rules": {},
+ "perScreen": [
+  {
+   "where": "Banking › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Banking › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Banking › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Banking › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Banking › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Banking › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Banking › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Receivables › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Receivables › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Receivables › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Receivables › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Receivables › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Receivables › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Receivables › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Receivables › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Receivables › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Receivables › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Receivables › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Payables › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Payables › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Payables › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Payables › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Payables › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Payables › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Payables › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Payables › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Payables › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Payables › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Payables › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Payables › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Inventory › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Inventory › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Inventory › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Inventory › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Inventory › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Inventory › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Inventory › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Inventory › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Inventory › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Inventory › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Inventory › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Inventory › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Inventory › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "General ledger › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "General ledger › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "General ledger › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "General ledger › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Payroll › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Payroll › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Payroll › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Payroll › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Advanced accounting › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Advanced accounting › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Advanced accounting › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Advanced accounting › [object Object]",
+   "violations": []
+  },
+  {
+   "where": "Advanced accounting › [object Object]",
+   "violations": []
+  }
+ ]
+}

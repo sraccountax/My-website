@@ -12,3 +12,12 @@
 
 ## Suggestions
 - The demo dashboard ("Cedar & Co. (Sample)") is a Canadian sample business in CAD, so it says "GST/HST you owe" for every viewer. A UK or India company could see a sample in its own country, currency and tax name. For the feature release after P2, with Q3.
+
+## App defects found in P2 testing
+| ID | Where | Expected | Actual | Cause | Fix | Evidence | Status |
+|---|---|---|---|---|---|---|---|
+| V-66 | Sidebar, light theme: the count badge on the open menu group (e.g. Banking "2500") | Badge text readable (WCAG AA 4.5:1) | Near-white #fffdfa on amber #f7bd62, 1.66:1 (found by the new axe check, Q8). Dark theme was fine (dark text). | `tegh-theme-r203.css` gives every element inside the active menu item `color: var(--on-copper) !important`, which reaches the badge. | R230: a more specific rule keeps the badge text dark (#231913, 10.17:1) on an active item in both themes. | `q8-axe/axe-canada.json` (before: 1 rule, 7 screens); with the fix on gate2: 0 violations in 6 runs (Canada light/dark/390 px, UK, India, India edition), `q8-axe/axe-*-*.json`. Already present in R229, so not caused by P2. | Fixed for R230 (in test) |
+
+## Q8 accessibility check (axe-core 4.10.2, WCAG 2.0/2.1 A and AA)
+- `tools/q8-axe.mjs` opens every menu screen (56–57 per company) on gate2 and runs axe on the screen as it first opens. It does not yet open dialogs, filled-in forms or every tab; those come with Q7 (visual regression) and the workflow tests.
+- Before the fix: 1 rule (color-contrast, the V-66 badge). With the fix: 0 violations in all 6 runs.
