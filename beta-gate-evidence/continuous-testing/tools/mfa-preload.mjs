@@ -10,6 +10,9 @@
 import {chromium} from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import {execFileSync} from 'child_process';
 import crypto from 'crypto';
+// Q10: the synthetic test-server passwords live in /srv/gate/t/test-creds.env (not committed); every suite reads them
+// from process.env (GATE_OWNER_PW, GATE_MEMBER_PW, ...). Values already set in the environment win.
+try { for (const line of fs.readFileSync('/srv/gate/t/test-creds.env', 'utf8').split('\n')) { const m = line.match(/^export ([A-Z0-9_]+)='([^']*)'$/); if (m && process.env[m[1]] === undefined) process.env[m[1]] = m[2]; } } catch { console.error('Q10: /srv/gate/t/test-creds.env not readable; test passwords are not set'); }
 
 const DB = process.env.GATE_DB || 'tegh_gate';
 const sql = q => execFileSync('mysql', [DB, '-N', '-B', '-e', q], {encoding: 'utf8'}).trim();
