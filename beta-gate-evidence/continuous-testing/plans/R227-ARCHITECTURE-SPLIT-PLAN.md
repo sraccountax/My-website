@@ -112,3 +112,23 @@ Order: P0 → P1 → P2 (India edition) → P2 (Canada, worldwide) → P3 → P4
 3. **Gate and crawl in parallel:** the gate on the first server, the crawl on gate2, on the exact same ZIP.
 4. **Milestone packages only:** P2 complete, P3 with P4, P5, P6. Every shipped package still gets the full gate and crawl. The steps between milestones get the fast checks: identical-build proof, menu and route comparison, Back/Forward/refresh, and the crawl.
 5. **P4 merged into P3**, and each phase starts as soon as the previous one passes.
+
+## Premium practices added to the schedule (owner, 27 Dec 2026)
+The owner asked for all of the practices below to be added. Test tooling goes in as soon as it is ready. App changes keep the existing rule: moves in the architecture phases, and features and fixes in their own releases.
+
+| # | Practice | When | What is delivered |
+|---|---|---|---|
+| Q1 | Unit tests and an automatic check on every push | Starts with P2b | Fast unit tests for tax, rounding, posting and payroll calculations. A GitHub Actions check on each push runs syntax, lint, unit tests and the build identity check. |
+| Q2 | Database changes only at install or upgrade | P6 | Every column or table added during ordinary requests moves into versioned migrations run under the upgrade lock. This removes the cause of V-58 and V-59. |
+| Q3 | Error monitoring with alerts | Feature release after the P2 package | Default without an outside service: Tegh's own incident log sends an email alert to the platform owner for server errors, and browser errors are reported to the same log. An outside service such as Sentry only if the owner chooses one, because it sends error data outside. |
+| Q4 | Type checking | P3 (browser), P6 (server) | Typed JavaScript checked with `tsc --checkJs`, file by file, once the code is in modules. PHPStan starts at a low level in the push check and is raised in P6. |
+| Q5 | IONOS staging (books-test.sraccountax.ca, cleared by the owner on 27 Dec) | After the owner sets up access | The host checks and the gate suites run against staging, with synthetic companies and a test mailbox, for every milestone package. Results are reported as "checked on IONOS staging". Production stays off-limits. |
+| Q6 | Gradual rollout and quick rollback | From P3 | Risky changes ship behind Feature Control switches, so they can be switched off without a redeploy. |
+| Q7 | Visual regression | With P2b (tooling) | The crawl keeps a screenshot of every screen, compares it pixel by pixel with the previous release, and reports screens that changed. |
+| Q8 | Accessibility checks | With P2b (tooling) | axe runs on every crawled screen: contrast, labels and roles. |
+| Q9 | Performance budgets | P3 | Maximum script size and sign-in time per country, checked in the build and the crawl. |
+| Q10 | Secret scanning | With P2b (tooling) | The synthetic test-server passwords in about 274 committed tool files move to an untracked settings file. A secret scanner runs in the push check. |
+| Q11 | Invariant and fuzz testing | With P2b (tooling, gate2) | Thousands of random synthetic transactions per round on gate2. Checks: debits equal credits, AR and AP controls equal their sub-ledgers, the trial balance balances, and restore gives the same books. |
+| Q12 | Post-mortems | Already done, continues | Every defect keeps its cause, reproduction and fix in DEFECTS.md. |
+
+**Effect on the timetable:** this adds about one to two days. P2–P6 now finish around 30–31 Dec instead of 29 Dec. The tooling items run on the test servers alongside the phases where possible.
