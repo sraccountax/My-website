@@ -153,7 +153,7 @@
       <section class="srp-card third">
         <h2>Profile</h2>
         <form class="srp-form" data-profile>
-          <label class="full">Display name<input name="displayName" value="${esc(a.user?.displayName||'')}" autocomplete="name" required maxlength="160"></label>
+          ${uiBlocksOn()?uiField("Display name",`<input name="displayName" value="${esc(a.user?.displayName||'')}" autocomplete="name" required maxlength="160">`,"full"):`<label class="full">Display name<input name="displayName" value="${esc(a.user?.displayName||'')}" autocomplete="name" required maxlength="160"></label>`}
           <label class="full">Email address<input value="${esc(a.user?.email||'')}" disabled></label>
           <div class="full"><button class="srp-btn">Save profile</button></div>
         </form>
@@ -169,9 +169,9 @@
       <section class="srp-card half">
         <h2>Password & security</h2>
         <form class="srp-form" data-password>
-          <label class="full">Current password<input name="currentPassword" type="password" autocomplete="current-password" required></label>
-          <label>New password<input name="newPassword" type="password" autocomplete="new-password" minlength="12" required></label>
-          <label>Confirm new password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="12" required></label>
+          ${uiBlocksOn()?uiField("Current password",`<input name="currentPassword" type="password" autocomplete="current-password" required>`,"full"):`<label class="full">Current password<input name="currentPassword" type="password" autocomplete="current-password" required></label>`}
+          ${uiBlocksOn()?uiField("New password",`<input name="newPassword" type="password" autocomplete="new-password" minlength="12" required>`):`<label>New password<input name="newPassword" type="password" autocomplete="new-password" minlength="12" required></label>`}
+          ${uiBlocksOn()?uiField("Confirm new password",`<input name="confirmPassword" type="password" autocomplete="new-password" minlength="12" required>`):`<label>Confirm new password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="12" required></label>`}
           <div class="full"><button class="srp-btn">Change password</button></div>
         </form>
       </section>
