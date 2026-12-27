@@ -39,3 +39,7 @@
 | ID | What happened | Fix |
 |---|---|---|
 | G-34 | The Upload Statement file field sometimes takes focus after the screen has settled, so one screenshot showed a focus ring the other did not. | `q7-shots.mjs` clears focus again 300 ms later, just before the picture. |
+
+## P2 test build: first-server gate p2g2 (rerun after G-32), 15:59–17:23 IST
+- 1400 PASS, 14 INFO, 0 FAIL, 0 BLOCKED; every suite's counts equal gate r229d on R229 (0 differences, E2E 53); 45 path/header checks pass; no ENOTFOUND. Evidence `gate1-p2g2/`.
+- With gate2 round p2g1 (clean) and the screenshot comparison (no change), the P2 country packs are verified on the test servers.
