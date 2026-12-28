@@ -980,8 +980,8 @@
    ]
   },
   {
-   "file": "core/0109-openConnectAccountant.js",
-   "area": "core",
+   "file": "settings/0109-openConnectAccountant.js",
+   "area": "settings",
    "declarations": [
     "openConnectAccountant",
     "bookkeepingWorkflowSteps",
@@ -1134,8 +1134,8 @@
    ]
   },
   {
-   "file": "core/0127-r181FillBase.js",
-   "area": "core",
+   "file": "settings/0127-r181FillBase.js",
+   "area": "settings",
    "declarations": [
     "r181FillBase"
    ]
@@ -1158,8 +1158,8 @@
    ]
   },
   {
-   "file": "core/0130-R178_DEMO_LABELS.js",
-   "area": "core",
+   "file": "dashboard/0130-R178_DEMO_LABELS.js",
+   "area": "dashboard",
    "declarations": [
     "R178_DEMO_LABELS"
    ]
@@ -1601,8 +1601,8 @@
    ]
   },
   {
-   "file": "core/0179-r144OpenLink.js",
-   "area": "core",
+   "file": "dashboard/0179-r144OpenLink.js",
+   "area": "dashboard",
    "declarations": [
     "r144OpenLink"
    ]
@@ -1629,8 +1629,8 @@
    ]
   },
   {
-   "file": "core/0183-r144CashChart.js",
-   "area": "core",
+   "file": "dashboard/0183-r144CashChart.js",
+   "area": "dashboard",
    "declarations": [
     "r144CashChart"
    ]
@@ -1745,8 +1745,8 @@
    ]
   },
   {
-   "file": "core/0198-R182_PROVINCE_ZONE.js",
-   "area": "core",
+   "file": "settings/0198-R182_PROVINCE_ZONE.js",
+   "area": "settings",
    "declarations": [
     "R182_PROVINCE_ZONE",
     "R182_COUNTRY_ZONE"
@@ -1776,8 +1776,8 @@
    ]
   },
   {
-   "file": "core/0202-collectInvitationAssignments.js",
-   "area": "core",
+   "file": "settings/0202-collectInvitationAssignments.js",
+   "area": "settings",
    "declarations": [
     "collectInvitationAssignments"
    ]
@@ -1790,8 +1790,8 @@
    ]
   },
   {
-   "file": "core/0204-invitationDeliveryText.js",
-   "area": "core",
+   "file": "settings/0204-invitationDeliveryText.js",
+   "area": "settings",
    "declarations": [
     "invitationDeliveryText",
     "invitationErrorText"
@@ -1808,8 +1808,8 @@
    ]
   },
   {
-   "file": "core/0206-r159AfterRemoval.js",
-   "area": "core",
+   "file": "settings/0206-r159AfterRemoval.js",
+   "area": "settings",
    "declarations": [
     "r159AfterRemoval",
     "r159ArchivedCard"
@@ -2144,8 +2144,8 @@
    ]
   },
   {
-   "file": "core/0247-accountingNotePdf.js",
-   "area": "core",
+   "file": "ledger/0247-accountingNotePdf.js",
+   "area": "ledger",
    "declarations": [
     "accountingNotePdf",
     "openDocumentEditor",
@@ -2162,8 +2162,8 @@
    ]
   },
   {
-   "file": "core/0249-openDocumentView.js",
-   "area": "core",
+   "file": "purchases/0249-openDocumentView.js",
+   "area": "purchases",
    "declarations": [
     "openDocumentView"
    ]
@@ -2565,8 +2565,8 @@
    ]
   },
   {
-   "file": "core/0299-r182EntryTable.js",
-   "area": "core",
+   "file": "sales/0299-r182EntryTable.js",
+   "area": "sales",
    "declarations": [
     "r182EntryTable",
     "r182CorrectionReview"
@@ -2708,8 +2708,8 @@
    ]
   },
   {
-   "file": "core/0314-r182ModeReviewItems.js",
-   "area": "core",
+   "file": "guided/0314-r182ModeReviewItems.js",
+   "area": "guided",
    "declarations": [
     "r182ModeReviewItems",
     "r182ShowModeReview"
