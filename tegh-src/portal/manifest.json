@@ -157,8 +157,8 @@
    ]
   },
   {
-   "file": "core/0013-r157Cache.js",
-   "area": "core",
+   "file": "guided/0013-r157Cache.js",
+   "area": "guided",
    "declarations": [
     "r157Cache",
     "r157Allowed",
@@ -176,8 +176,8 @@
    ]
   },
   {
-   "file": "core/0015-r157StepIndex.js",
-   "area": "core",
+   "file": "guided/0015-r157StepIndex.js",
+   "area": "guided",
    "declarations": [
     "r157StepIndex",
     "r157SetStep",
@@ -193,8 +193,8 @@
    ]
   },
   {
-   "file": "core/0017-r157ParseCsv.js",
-   "area": "core",
+   "file": "tax/0017-r157ParseCsv.js",
+   "area": "tax",
    "declarations": [
     "r157ParseCsv"
    ]
@@ -214,8 +214,8 @@
    ]
   },
   {
-   "file": "core/0020-r157StepPanel.js",
-   "area": "core",
+   "file": "guided/0020-r157StepPanel.js",
+   "area": "guided",
    "declarations": [
     "r157StepPanel",
     "r157FinishedPanel",
@@ -240,8 +240,8 @@
    ]
   },
   {
-   "file": "core/0023-r157ModifierKeys.js",
-   "area": "core",
+   "file": "dashboard/0023-r157ModifierKeys.js",
+   "area": "dashboard",
    "declarations": [
     "r157ModifierKeys"
    ]
@@ -254,8 +254,8 @@
    ]
   },
   {
-   "file": "core/0025-r157TourStops.js",
-   "area": "core",
+   "file": "guided/0025-r157TourStops.js",
+   "area": "guided",
    "declarations": [
     "r157TourStops",
     "openTeghTour",
@@ -336,8 +336,8 @@
    ]
   },
   {
-   "file": "core/0035-screenContextCatalog.js",
-   "area": "core",
+   "file": "shell/0035-screenContextCatalog.js",
+   "area": "shell",
    "declarations": [
     "screenContextCatalog",
     "coreScreenContextCatalog"
@@ -351,8 +351,8 @@
    ]
   },
   {
-   "file": "core/0037-slug.js",
-   "area": "core",
+   "file": "shell/0037-slug.js",
+   "area": "shell",
    "declarations": [
     "slug"
    ]
@@ -606,8 +606,8 @@
    ]
   },
   {
-   "file": "core/0067-openAdvancedTab.js",
-   "area": "core",
+   "file": "advanced/0067-openAdvancedTab.js",
+   "area": "advanced",
    "declarations": [
     "openAdvancedTab",
     "returnFromAdvanced",
@@ -775,8 +775,8 @@
    ]
   },
   {
-   "file": "core/0089-sideUtilityIconMarkup.js",
-   "area": "core",
+   "file": "shell/0089-sideUtilityIconMarkup.js",
+   "area": "shell",
    "declarations": [
     "sideUtilityIconMarkup",
     "ensureSideUtilityVisual"
@@ -1014,8 +1014,8 @@
    ]
   },
   {
-   "file": "core/0113-quickActionCatalogueCache.js",
-   "area": "core",
+   "file": "shell/0113-quickActionCatalogueCache.js",
+   "area": "shell",
    "declarations": [
     "quickActionCatalogueCache",
     "quickActionAuthoritative",
@@ -1040,8 +1040,8 @@
    ]
   },
   {
-   "file": "core/0115-resolveQuickActionMetadata.js",
-   "area": "core",
+   "file": "shell/0115-resolveQuickActionMetadata.js",
+   "area": "shell",
    "declarations": [
     "resolveQuickActionMetadata",
     "quickActionRegistryFilter"
@@ -1055,8 +1055,8 @@
    ]
   },
   {
-   "file": "core/0117-quickActionCatalogueKey.js",
-   "area": "core",
+   "file": "shell/0117-quickActionCatalogueKey.js",
+   "area": "shell",
    "declarations": [
     "quickActionCatalogueKey",
     "peekQuickActionCatalogue",
@@ -1072,8 +1072,8 @@
    ]
   },
   {
-   "file": "core/0119-selectedQuickActions.js",
-   "area": "core",
+   "file": "shell/0119-selectedQuickActions.js",
+   "area": "shell",
    "declarations": [
     "selectedQuickActions",
     "quickActionTone"
@@ -1087,8 +1087,8 @@
    ]
   },
   {
-   "file": "core/0121-canonicalGuidanceAction.js",
-   "area": "core",
+   "file": "shell/0121-canonicalGuidanceAction.js",
+   "area": "shell",
    "declarations": [
     "canonicalGuidanceAction"
    ]
@@ -1102,8 +1102,8 @@
    ]
   },
   {
-   "file": "core/0123-invokeQuickAction.js",
-   "area": "core",
+   "file": "shell/0123-invokeQuickAction.js",
+   "area": "shell",
    "declarations": [
     "invokeQuickAction"
    ]
@@ -1116,8 +1116,8 @@
    ]
   },
   {
-   "file": "core/0125-openQuickActionPicker.js",
-   "area": "core",
+   "file": "shell/0125-openQuickActionPicker.js",
+   "area": "shell",
    "declarations": [
     "openQuickActionPicker",
     "quickActionService",
@@ -1249,8 +1249,8 @@
    ]
   },
   {
-   "file": "core/0140-parseSpreadsheetRows.js",
-   "area": "core",
+   "file": "banking/0140-parseSpreadsheetRows.js",
+   "area": "banking",
    "declarations": [
     "parseSpreadsheetRows"
    ]
@@ -1391,8 +1391,8 @@
    ]
   },
   {
-   "file": "core/0155-tableExportRows.js",
-   "area": "core",
+   "file": "reports/0155-tableExportRows.js",
+   "area": "reports",
    "declarations": [
     "tableExportRows"
    ]
@@ -1482,8 +1482,8 @@
    ]
   },
   {
-   "file": "core/0166-signOutPending.js",
-   "area": "core",
+   "file": "shell/0166-signOutPending.js",
+   "area": "shell",
    "declarations": [
     "signOutPending",
     "notifySignedOutTabs",
@@ -1498,8 +1498,8 @@
    ]
   },
   {
-   "file": "core/0168-workspaceUtilityIcon.js",
-   "area": "core",
+   "file": "shell/0168-workspaceUtilityIcon.js",
+   "area": "shell",
    "declarations": [
     "workspaceUtilityIcon",
     "installPersistentUtilityActions"
@@ -1517,8 +1517,8 @@
    ]
   },
   {
-   "file": "core/0170-buildTopUtilityRail.js",
-   "area": "core",
+   "file": "shell/0170-buildTopUtilityRail.js",
+   "area": "shell",
    "declarations": [
     "buildTopUtilityRail"
    ]
@@ -1575,8 +1575,8 @@
    ]
   },
   {
-   "file": "core/0176-openTeghPreferences.js",
-   "area": "core",
+   "file": "settings/0176-openTeghPreferences.js",
+   "area": "settings",
    "declarations": [
     "openTeghPreferences",
     "openTeghConnections",
@@ -1616,8 +1616,8 @@
    ]
   },
   {
-   "file": "core/0181-wireR144Links.js",
-   "area": "core",
+   "file": "dashboard/0181-wireR144Links.js",
+   "area": "dashboard",
    "declarations": [
     "wireR144Links"
    ]
@@ -1845,8 +1845,8 @@
    ]
   },
   {
-   "file": "core/0211-installSideUtilityControls.js",
-   "area": "core",
+   "file": "shell/0211-installSideUtilityControls.js",
+   "area": "shell",
    "declarations": [
     "installSideUtilityControls"
    ]
@@ -1863,8 +1863,8 @@
    ]
   },
   {
-   "file": "core/0213-installCoreBack.js",
-   "area": "core",
+   "file": "shell/0213-installCoreBack.js",
+   "area": "shell",
    "declarations": [
     "installCoreBack"
    ]
@@ -1885,8 +1885,8 @@
    ]
   },
   {
-   "file": "core/0216-installFind.js",
-   "area": "core",
+   "file": "shell/0216-installFind.js",
+   "area": "shell",
    "declarations": [
     "installFind",
     "installFindInteractiveLegacy5530",
@@ -2193,8 +2193,8 @@
    ]
   },
   {
-   "file": "core/0253-reviewWorkspaceStates.js",
-   "area": "core",
+   "file": "settings/0253-reviewWorkspaceStates.js",
+   "area": "settings",
    "declarations": [
     "reviewWorkspaceStates"
    ]
@@ -2215,8 +2215,8 @@
    ]
   },
   {
-   "file": "core/0255-converterSafeText.js",
-   "area": "core",
+   "file": "banking/0255-converterSafeText.js",
+   "area": "banking",
    "declarations": [
     "converterSafeText",
     "converterCsvBlob"
@@ -2261,8 +2261,8 @@
    ]
   },
   {
-   "file": "core/0261-late.js",
-   "area": "core",
+   "file": "banking/0261-late.js",
+   "area": "banking",
    "declarations": [
     "late"
    ]
@@ -2724,8 +2724,8 @@
    ]
   },
   {
-   "file": "core/0316-installBookkeepingTopButton.js",
-   "area": "core",
+   "file": "shell/0316-installBookkeepingTopButton.js",
+   "area": "shell",
    "declarations": [
     "installBookkeepingTopButton"
    ]
@@ -2738,8 +2738,8 @@
    ]
   },
   {
-   "file": "core/0318-installBell.js",
-   "area": "core",
+   "file": "shell/0318-installBell.js",
+   "area": "shell",
    "declarations": [
     "installBell"
    ]
@@ -3058,8 +3058,8 @@
    ]
   },
   {
-   "file": "core/0355-removeLegacyTopQuickActions.js",
-   "area": "core",
+   "file": "shell/0355-removeLegacyTopQuickActions.js",
+   "area": "shell",
    "declarations": [
     "removeLegacyTopQuickActions"
    ]
@@ -3072,8 +3072,8 @@
    ]
   },
   {
-   "file": "core/0357-installQuickKeys.js",
-   "area": "core",
+   "file": "shell/0357-installQuickKeys.js",
+   "area": "shell",
    "declarations": [
     "installQuickKeys"
    ]
