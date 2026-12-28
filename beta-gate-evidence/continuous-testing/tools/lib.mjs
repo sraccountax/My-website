@@ -22,7 +22,10 @@ export function forgetTrustedDevice(email){delete _tdCache[email]}
 export class S{constructor(){this.c={};this.csrf='';this.cid=''}
  ck(){return Object.entries(this.c).map(([k,v])=>k+'='+v).join('; ')}
  async call(route,{method='GET',json,company=true,headers={},origin=ORIGIN,raw=false,body}={}){const h={'Cookie':this.ck(),...headers};if(origin)h.Origin=origin;if(company&&this.cid)h['X-Company-Id']=this.cid;if(json)h['Content-Type']='application/json';if(this.csrf&&method!=='GET'&&!('X-CSRF-Token' in headers))h['X-CSRF-Token']=this.csrf;
-  const r=await fetch(B+route,{method,headers:h,body:json?JSON.stringify(json):body,redirect:'manual'});for(const s of r.headers.getSetCookie?.()||[]){const [kv]=s.split(';');const i=kv.indexOf('=');const k=kv.slice(0,i),v=kv.slice(i+1);if(v===''||/Max-Age=0|expires=Thu, 01 Jan 1970/i.test(s))delete this.c[k];else this.c[k]=v}
+  // G-45: a kept-alive connection the server closed after its 5 s idle timeout fails the next request before it is sent
+  // ("other side closed" / ECONNRESET). Browsers retry that once; so does the gate, and each retry is logged.
+  const go=()=>fetch(B+route,{method,headers:h,body:json?JSON.stringify(json):body,redirect:'manual'});let r;
+  try{r=await go()}catch(e){const c=e?.cause||{},why=String(c.code||'')+' '+String(c.message||'');if(e?.message!=='fetch failed'||!/UND_ERR_SOCKET|ECONNRESET|EPIPE|other side closed|socket hang up/i.test(why))throw e;console.error('G-45 retry once:',method,route,why.trim());r=await go()}for(const s of r.headers.getSetCookie?.()||[]){const [kv]=s.split(';');const i=kv.indexOf('=');const k=kv.slice(0,i),v=kv.slice(i+1);if(v===''||/Max-Age=0|expires=Thu, 01 Jan 1970/i.test(s))delete this.c[k];else this.c[k]=v}
   if(raw)return r;const t=await r.text();let b;try{b=JSON.parse(t)}catch{b=t}
   return {s:r.status,b,h:r.headers}}
  async _enrolNow(password){

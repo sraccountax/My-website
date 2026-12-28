@@ -1,0 +1,22 @@
+{
+ "company": "company_80a09d094e27783a8445dc188f05c16a",
+ "width": 1440,
+ "scheme": "light",
+ "repeat": 7,
+ "screens": {
+  "Receivables › Customer Ledgers": {
+   "median": 1823,
+   "runs": [
+    2093,
+    1725,
+    1846,
+    1716,
+    1823,
+    1788,
+    1832
+   ],
+   "budget": 2345
+  }
+ },
+ "overBudget": []
+}
