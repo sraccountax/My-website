@@ -214,7 +214,7 @@ function in4_documents(string $companyId, string $from, string $to): array
         $credit = in_array((string)$n['note_kind'], ['customer_credit', 'vendor_credit'], true);
         $nl->execute([$n['id']]);
         $rate = max(1, (int)$n['exchange_rate_micros']);
-        $lines = array_map(static fn($l) => ['tax_code_id' => $l['tax_code_id'], 'amount' => (int)round((int)$l['foreign_amount_cents'] * $rate / 1000000), 'qty' => (int)$l['qty'], 'item' => $l['item']], $nl->fetchAll(PDO::FETCH_ASSOC));
+        $lines = array_map(static fn($l) => ['tax_code_id' => $l['tax_code_id'], 'amount' => function_exists('tegh_r181_convert_exact') ? tegh_r181_convert_exact((int)$l['foreign_amount_cents'], (int)$rate) : (int)round((int)$l['foreign_amount_cents'] * $rate / 1000000) /* R236 V-74: exact for large amounts */, 'qty' => (int)$l['qty'], 'item' => $l['item']], $nl->fetchAll(PDO::FETCH_ASSOC));
         if (!$lines) $lines = [['tax_code_id' => null, 'amount' => (int)$n['subtotal_cents'], 'qty' => 0, 'item' => null]];
         // A note's tax is not stored per component: posting splits it across the GST components of its invoice
         // (tax_rows_portion), so the report splits it the same way and agrees with the GST accounts.

@@ -41,7 +41,9 @@ function convert_to_base_cents(int $foreignCents, int $rateMicros): int
     // R181: amount × rate can exceed the largest PHP integer for large amounts at large rates (for example KWD into
     // INR); PHP would then silently use an approximate float. Those cases use exact integer arithmetic. Every
     // product that fits keeps the R180 calculation, so existing results are unchanged.
-    $converted = ($foreignCents !== 0 && abs($rateMicros) > intdiv(PHP_INT_MAX, abs($foreignCents)))
+    // R236 V-74: a float holds whole numbers exactly only up to 2^53, so a product above that (it can be, well inside the
+    // supported range) was divided inexactly and could round one cent too high. Those products use the exact arithmetic too.
+    $converted = ($foreignCents !== 0 && abs($rateMicros) > intdiv(9_007_199_254_740_992, abs($foreignCents)))
         ? tegh_r181_convert_exact($foreignCents, $rateMicros)
         : (int)round(($foreignCents * $rateMicros) / 1_000_000);
     if ($foreignCents !== 0 && $converted === 0) {
