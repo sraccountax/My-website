@@ -43,3 +43,12 @@ button that opened the dialog (R234: the page). Void and the held-customer notic
 an invoice edge case; they are covered by the P3 package round (crawl and workflow tests) before the package is called ready.
 My error on the way: one probe run used company ids from the previous round (the R234 round had reinstalled gate2), which
 looked like a P3 start-up fault ("Choose a company first") until the same probe failed the same way on R234.
+- Also moved (behind the switch): `r182Modal` (invoice correction and history dialogs) onto uiModal (adds focus return);
+  Transfer Ownership (settings/0284) onto uiModal (adds Escape and focus return; it had neither); `teghDialog` (all
+  confirmations), the payroll support notice and the agent settings dialogs now release the scroll lock only when no
+  other dialog is open. Audit of the other dialogs: all release the lock safely; the few whose Escape does not check for a
+  dialog on top (search, keyboard shortcuts, quick actions, advanced reconciliation) do not open over another dialog.
+- Browser-checked so far: Add Vendor / Create New Account (stacked). Not yet browser-checked (no opener in the test data
+  or only behind row-action menus): Void, held-customer notice, Transfer Ownership, invoice correction / history,
+  confirmations. They are on the P3 package round's list (crawl with row menus, workflow tests) before the package is ready.
+- Container restarts at 07:14 and 11:13 IST (G-42); services restored each time before any check.
