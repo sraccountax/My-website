@@ -33,4 +33,4 @@ copied unchanged so that server changes can be reviewed, type-checked and unit-t
   - a step whose definition changed in a later release is refused, through its checksum;
   - the ledger only grows.
   It needs `TEGH_TEST_MYSQL_DSN`; CI starts the MySQL that comes with the runner.
-- `runtime-schema-inventory.md` lists the 33 add-on files that still change the database structure during ordinary requests. Stage 4 moves them into numbered migrations.
+- `runtime-schema-inventory.md` lists the 32 add-on files that still change the database structure during ordinary requests. Stage 4 moves them into numbered migrations.
