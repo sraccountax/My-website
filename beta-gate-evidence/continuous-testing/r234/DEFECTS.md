@@ -2,7 +2,7 @@
 
 | ID | Where | Actual (R233) | Cause | Fix | Evidence | Status |
 |---|---|---|---|---|---|---|
-| V-73 | A dialog opened from another dialog: "+ Create New Account…" in Add Vendor (and in Add Product or Service, and any wired account list inside a dialog); the bank match picker | One Escape closed both dialogs, losing what was typed in the dialog underneath, and focus went to the page; closing the top dialog with × left the dialog underneath open but released the page scroll lock | Each dialog listened for Escape on the whole page and closed itself whether or not it was on top; their close functions removed the scroll lock without checking for another open dialog | R234: Escape closes only the top dialog; close releases the lock only when no dialog is left (repairScrollLock); the create-account dialog puts focus back where it was | `v73-stack-probe.mjs` on gate2 (writes blocked by the probe): `v73-r233.txt` vs `v73-r234.txt` (after one Escape: R233 0 dialogs, unlocked, focus on page; R234 1 dialog, locked, focus in Vendor Name; close button, backdrop and second Escape still close) | Fixed for R234 (in test) |
+| V-73 | A dialog opened from another dialog: "+ Create New Account…" in Add Vendor (and in Add Product or Service, and any wired account list inside a dialog); the bank match picker | One Escape closed both dialogs, losing what was typed in the dialog underneath, and focus went to the page; closing the top dialog with × left the dialog underneath open but released the page scroll lock | Each dialog listened for Escape on the whole page and closed itself whether or not it was on top; their close functions removed the scroll lock without checking for another open dialog | R234: Escape closes only the top dialog; close releases the lock only when no dialog is left (repairScrollLock); the create-account dialog puts focus back where it was | `v73-stack-probe.mjs` on gate2 (writes blocked by the probe): `v73-r233.txt` vs `v73-r234.txt` (after one Escape: R233 0 dialogs, unlocked, focus on page; R234 1 dialog, locked, focus in Vendor Name; close button, backdrop and second Escape still close) | Fixed in R234; verified in round r234 |
 
 ## Test gaps
 | ID | What happened | Fix |
@@ -15,3 +15,5 @@
 - Gate2: 0 server errors after seeding and during crawls, v58 80/80 201, 2458 screens; findings 102 (the 9 Audit History notes of r233a are gone with the G-39 check fix; load notes only otherwise). `gate2-r234a/`
 - Gate (first server): invalid (G-43, clock not re-pinned); rerun as r234b.
 
+- Gate rerun r234b (first server, clock pinned to 2026-10-01): 1400 PASS, 0 FAIL, 14 INFO; per suite equal to round r233a (118 suites); no ENOTFOUND. `gate1-r234b/`
+- R234 is verified on the test servers and ready on request.
