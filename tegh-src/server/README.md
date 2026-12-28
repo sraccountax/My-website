@@ -8,3 +8,21 @@ copied unchanged so that server changes can be reviewed, type-checked and unit-t
 - A package is still built from the previous package plus the changed files; from P6 on, a changed server file is changed
   here first and copied into the package, and the package step checks that every `api/` file equals this folder.
 - `tegh-app/` in the repository root is an older copy (R201) and is not used for packages.
+
+## Unit tests (`tests/`, run on every push)
+- `load.php` loads named functions from an `api/` file without running the server.
+- `fx-convert`, `tax-components` and `tax-code-compute`: exact currency conversion and tax splits (V-74, V-75). Each has a Python script that checks random cases with exact integer arithmetic.
+- `posting.test.php`: runs the real `add_journal_entry` and `assert_period_open` against an in-memory SQLite database with synthetic companies. It covers:
+  - balance and line-shape rules;
+  - accounts of another company, inactive accounts and the protected 9999 account;
+  - locked periods, both ends inclusive, and the legacy close-through date;
+  - invoice line references and large amounts;
+  - 2,000 random entries, each also tried one cent off, after which the company ledger must sum to zero;
+  - fiscal year start.
+- `payroll.test.php`: worldwide gross-to-net (`world_payroll_r220.php`). It covers:
+  - regular pay for every frequency and basis;
+  - fixed, percentage and employer lines, and overrides;
+  - chained and circular bases, and input limits;
+  - the pay-period rules;
+  - 3,000 random pay structures, which must give net = gross − deductions with each percentage line rounded from its base.
+- Each new test was checked against copies of the code with a deliberate bug: no balance check, inactive accounts allowed, the wrong lock boundary, wrong rounding, employer contributions taken out of net, the wrong weekly period. Each bug was caught.
