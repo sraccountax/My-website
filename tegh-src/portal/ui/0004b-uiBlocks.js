@@ -22,15 +22,18 @@
   const uiTableHead=(headings,tableClass='')=>`<div class="srp-table-wrap"><table class="srp-table${tableClass?' '+tableClass:''}"><thead><tr>${headings.map(h=>Array.isArray(h)?`<th class="${h[1]}">${h[0]}</th>`:`<th>${h}</th>`).join('')}</tr></thead><tbody>`;
   /** @param {number} columns @param {string} text @returns {string} */
   const uiEmptyRow=(columns,text)=>`<tr><td colspan="${columns}" class="srp-empty">${text}</td></tr>`;
+  // P3.4: the last button, link or menu summary clicked; a dialog opened from a menu that closes on click puts the focus back there.
+  /** @type {HTMLElement|null} */
+  let uiLastActivated=null;if(typeof document!=='undefined')document.addEventListener('click',event=>{const t=/** @type {HTMLElement|null} */(event.target instanceof Element?event.target.closest('button,a,summary,[role=button]'):null);if(t)uiLastActivated=t},true);
   // P3.4: dialog behaviour in one place (it was written by hand in 24 dialogs, in at least four versions). Shows the scrim,
   // locks page scrolling, closes on Escape (only the top dialog) and on a click on the backdrop, focuses the first field,
   // and on close removes the listener, releases the scroll lock only when no other dialog is open (repairScrollLock), and
-  // puts the focus back where it was. Returns close().
+  // puts the focus back where it was (or on the summary of the closed menu that held the button). Returns close().
   /** @param {HTMLElement} scrim @param {{onClose?:()=>void, initialFocus?:string, backdrop?:boolean}} [options] @returns {()=>void} */
   const uiModal=(scrim,{onClose,initialFocus,backdrop=true}={})=>{
-    const prior=/** @type {HTMLElement|null} */(document.activeElement);let closed=false;
+    const active=/** @type {HTMLElement|null} */(document.activeElement),prior=active&&active!==document.body?active:uiLastActivated;let closed=false; /* a menu that closes on click leaves the focus on the page: use the button that was clicked */
     const onKey=(/** @type {KeyboardEvent} */event)=>{if(event.key==='Escape'&&[...document.querySelectorAll('.srp-modal-scrim')].pop()===scrim){event.preventDefault();close()}};
-    const close=()=>{if(closed)return;closed=true;scrim.remove();document.removeEventListener('keydown',onKey);repairScrollLock();onClose?.();if(prior?.isConnected)prior.focus?.()};
+    const close=()=>{if(closed)return;closed=true;scrim.remove();document.removeEventListener('keydown',onKey);repairScrollLock();onClose?.();const back=prior?.isConnected?(prior.offsetParent?prior:prior.closest('details')?.querySelector(':scope > summary')):null;/** @type {HTMLElement|null|undefined} */(back)?.focus?.()}; /* a button inside a closed menu cannot take focus: use the menu's summary */
     document.body.append(scrim);document.body.classList.add('srp-modal-open');document.addEventListener('keydown',onKey);
     if(backdrop)scrim.addEventListener('click',event=>{if(event.target===scrim)close()});
     requestAnimationFrame(()=>/** @type {HTMLElement|null} */(scrim.querySelector(initialFocus||'[autofocus],input:not([type=hidden]),select,textarea,button'))?.focus?.());

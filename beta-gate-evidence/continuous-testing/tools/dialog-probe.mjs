@@ -11,11 +11,15 @@ await p.goto(B+'/app.html');await p.fill('#sr-login-form input[name=email]','own
 await p.waitForFunction(()=>window.TeghPortal&&document.querySelector('.sidebar,.topbar'),null,{timeout:60000});
 await p.evaluate(id=>{localStorage.setItem('sr-accountax-company',id);localStorage.setItem('sr-accountax-companies',JSON.stringify([id]))},cid);
 if(route.startsWith('menu:')){await p.goto(B+'/app.html');await p.waitForFunction(()=>window.TeghPortal&&document.querySelector('.sidebar,.topbar'),null,{timeout:60000});await p.waitForTimeout(1500);const [m,a]=route.slice(5).split('|');await openItem(p,m,a);await p.waitForTimeout(5000)}else{await p.goto(B+'/app.html#tegh='+route);await p.waitForTimeout(5000)}
-const st=()=>p.evaluate(()=>({scrims:document.querySelectorAll('.srp-modal-scrim').length,locked:document.body.classList.contains('srp-modal-open'),focus:(document.activeElement?.tagName||'')+' '+(document.activeElement?.dataset?JSON.stringify(Object.keys(document.activeElement.dataset)):'')}));
+const st=()=>p.evaluate(()=>({btn:(()=>{const v=document.querySelector('[data-void-journal]');return v?{connected:v.isConnected,detailsOpen:v.closest('details')?.open,visible:!!v.offsetParent}:null})(),scrims:document.querySelectorAll('.srp-modal-scrim').length,locked:document.body.classList.contains('srp-modal-open'),focus:(document.activeElement?.tagName||'')+' '+(document.activeElement?.dataset?JSON.stringify(Object.keys(document.activeElement.dataset)):'')}));
 const res={};
 for(const how of ['Escape','backdrop','close button']){
   const btn=p.locator(opener).first(); if(!(await btn.count())){res.error='opener not found';break}
-  await btn.scrollIntoViewIfNeeded();await btn.focus();await btn.click();await p.waitForTimeout(1200);const open=await st();
+  if(!(await btn.isVisible())){ // inside a row's ⋯ menu: open that menu first
+    const toggled=await btn.evaluate(b=>{const d=b.closest('details');if(d&&!d.open){d.querySelector(':scope > summary')?.click();return true}const panel=b.closest('.r22-menu-panel');const t=panel&&(panel.previousElementSibling?.matches('button')?panel.previousElementSibling:panel.parentElement?.querySelector(':scope > button'));if(t){t.click();return true}return false});
+    await p.waitForTimeout(400); if(!toggled){res.error='opener hidden and no row menu found';break}
+  }
+  await btn.scrollIntoViewIfNeeded();await btn.focus();res.before=await st();await btn.click();await p.waitForTimeout(1200);const open=await st();
   if(how==='Escape')await p.keyboard.press('Escape');else if(how==='backdrop')await p.mouse.click(4,450);else await p.locator('.srp-modal-scrim').last().locator(closer).first().click();
   await p.waitForTimeout(600);res[how]={open,after:await st()};
 }

@@ -9,3 +9,15 @@ ZIP d1f5fc5f (scratchpad/r235), browser file built from tegh-src at faf0472, ser
   Receivables › Customer Invoices and Payables › Vendor Invoices (200–560 px each, every setup): the required labels in Title
   Case ("Vendor Invoice Number", "Due Date") instead of R234's sentence case = V-72, the expected change (`q7/v72-*.png`, R234 top,
   R235 bottom). None skipped.
+- Q8 axe on gate2 with R235: 0 violations, 0 skipped, in 6 setups (337 screens).
+- Q9 speed against the baseline (p3/q9-baseline): 0 screens over budget in all 3 sets (Canada 1440 and 390, India edition).
+- Switch (Site & Release Settings › Shared screen parts, set through the screen as the platform owner; auth/me then reports
+  the value): Off gives the R234 behaviour (stacked dialogs: focus ends on the page; Vendor Invoices labels "Vendor invoice
+  number", "Due date"), Everyone gives P3 (focus back on the Vendors button; "Vendor Invoice Number", "Due Date").
+  `sw-off.txt`, `sw-on.txt`; the setting was put back to Everyone.
+- Void dialog (General Ledger › Journal Entry › Records › Void, writes blocked): opens locked; Escape, backdrop and × close
+  and release the lock. Found: the focus then went to the page, because the Records menu closes on the click before the
+  dialog opens. Fixed in tegh-src (uiModal falls back to the last clicked control, and to the summary of a closed menu): the
+  focus now returns to "Records". This changes the browser file, so the package is rebuilt as R235b and tested again.
+- Not reached in a browser (no opener in the test data): held-customer notice, Transfer Ownership, invoice correction and
+  history, confirmations. Their change is limited to the scroll-lock release and uiModal, which the dialogs above exercise.
