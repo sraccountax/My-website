@@ -76,3 +76,17 @@ Each new defect adds about half a day. After Stage C: speed work on the six slow
 - Nothing is shipped unless the owner asks.
 - No release goes out with an open defect.
 - No production changes.
+
+## Progress (29 Dec, IST)
+- **P4 step 3** (b04d402): 34 more files moved out of `core/`, which now holds 45 files. The build equals R237 apart from the token.
+- **P6 reduced:**
+  - Posting and payroll unit tests (871cccb). Each was checked against deliberately broken copies of the code, and each bug was caught.
+  - PHPStan triage (5fc092a): 0 real defects, 1 dead read, 51 false positives or harmless items.
+  - Migration runner: the server already has one (the `database_migration_events` ledger, since schema 39), so no second runner was built. It is now tested on a throwaway database in CI (e1eb6d8).
+  - `runtime-schema-inventory.md` lists the 32 files Stage 4 moves into numbered migrations.
+- **P7 reduced:**
+  - Every add-on script is still loaded by the gate, so none could be deleted.
+  - Tracing the assets found **V-76**, a real defect: a Scotiabank PDF upload started an R211 copy of the app. It is fixed in R238.
+  - The R211 main module was the one truly unused file once the fix was in, so it is removed.
+  - New check `tools/asset-imports-check.py` runs on every package. It flags R237 and passes R238.
+- **R238** (V-76 only, ZIP dd3ea8f1): round r238a started 23:52 IST, 28 Dec.
