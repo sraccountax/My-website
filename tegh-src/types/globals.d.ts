@@ -8,3 +8,4 @@ declare const authCache: { user?: { id?: string, platformRole?: string }, site?:
 declare function companyId(): string;
 declare function countryCodeOf(country: unknown): string;
 declare function esc(v: unknown): string;
+declare function repairScrollLock(): void;

@@ -4,7 +4,7 @@
   // stylesheet defines renders as a plain block, not an overlay).
   function openCreateAccountPopup(defaultType,onCreated,existingAccount=null){
     const editing=!!existingAccount;
-    const scrim=document.createElement('div');scrim.className='srp-modal-scrim srp-create-account-scrim';
+    const prior=document.activeElement,scrim=document.createElement('div');scrim.className='srp-modal-scrim srp-create-account-scrim'; /* R234 V-73: focus goes back here on close */
     scrim.innerHTML=`<section class="srp-modal srp-create-account">
       <header><h2>${editing?'Edit Account':'Create New Account'}</h2><button type="button" data-cga-close aria-label="Close">&times;</button></header>
       <form id="srp-cga-form" class="srp-form">
@@ -23,8 +23,8 @@
       </form>
     </section>`;
     document.body.append(scrim);document.body.classList.add('srp-modal-open');
-    const close=()=>{scrim.remove();document.body.classList.remove('srp-modal-open');document.removeEventListener('keydown',onKey)};
-    const onKey=event=>{if(event.key==='Escape')close()};
+    const close=()=>{scrim.remove();document.removeEventListener('keydown',onKey);repairScrollLock();if(prior?.isConnected)prior.focus?.()}; /* R234 V-73: keep the scroll lock while a dialog underneath is open */
+    const onKey=event=>{if(event.key==='Escape'&&[...document.querySelectorAll('.srp-modal-scrim')].pop()===scrim)close()}; /* R234 V-73: Escape closes only the top dialog */
     document.addEventListener('keydown',onKey);
     scrim.addEventListener('click',event=>{if(event.target===scrim)close()});
     $$('[data-cga-close]',scrim).forEach(button=>button.onclick=close);

@@ -11,7 +11,7 @@ for (const f of files) body += `// ---- ${f}\n` + fs.readFileSync(path.join(root
 fs.writeFileSync(path.join(dir, 'typed.js'), body + '})();\n');
 fs.copyFileSync(path.join(root, 'types/globals.d.ts'), path.join(dir, 'globals.d.ts'));
 fs.writeFileSync(path.join(dir, 'tsconfig.json'), JSON.stringify({ compilerOptions: { allowJs: true, checkJs: true, noEmit: true,
-  target: 'es2022', lib: ['es2022', 'dom'], strict: true, skipLibCheck: true },
+  target: 'es2022', lib: ['es2022', 'dom', 'dom.iterable'], strict: true, skipLibCheck: true },
   files: ['globals.d.ts', 'typed.js'] }));
 const [cmd, args] = process.env.TSC ? [process.env.TSC, []] : ['npx', ['-y', '-p', 'typescript@5.6.3', 'tsc']];
 try { execFileSync(cmd, [...args, '-p', dir], { stdio: 'pipe' }); console.log(`typecheck: ${files.length} files, 0 errors`); }

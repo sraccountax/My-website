@@ -22,3 +22,17 @@
   const uiTableHead=(headings,tableClass='')=>`<div class="srp-table-wrap"><table class="srp-table${tableClass?' '+tableClass:''}"><thead><tr>${headings.map(h=>Array.isArray(h)?`<th class="${h[1]}">${h[0]}</th>`:`<th>${h}</th>`).join('')}</tr></thead><tbody>`;
   /** @param {number} columns @param {string} text @returns {string} */
   const uiEmptyRow=(columns,text)=>`<tr><td colspan="${columns}" class="srp-empty">${text}</td></tr>`;
+  // P3.4: dialog behaviour in one place (it was written by hand in 24 dialogs, in at least four versions). Shows the scrim,
+  // locks page scrolling, closes on Escape (only the top dialog) and on a click on the backdrop, focuses the first field,
+  // and on close removes the listener, releases the scroll lock only when no other dialog is open (repairScrollLock), and
+  // puts the focus back where it was. Returns close().
+  /** @param {HTMLElement} scrim @param {{onClose?:()=>void, initialFocus?:string, backdrop?:boolean}} [options] @returns {()=>void} */
+  const uiModal=(scrim,{onClose,initialFocus,backdrop=true}={})=>{
+    const prior=/** @type {HTMLElement|null} */(document.activeElement);let closed=false;
+    const onKey=(/** @type {KeyboardEvent} */event)=>{if(event.key==='Escape'&&[...document.querySelectorAll('.srp-modal-scrim')].pop()===scrim){event.preventDefault();close()}};
+    const close=()=>{if(closed)return;closed=true;scrim.remove();document.removeEventListener('keydown',onKey);repairScrollLock();onClose?.();if(prior?.isConnected)prior.focus?.()};
+    document.body.append(scrim);document.body.classList.add('srp-modal-open');document.addEventListener('keydown',onKey);
+    if(backdrop)scrim.addEventListener('click',event=>{if(event.target===scrim)close()});
+    requestAnimationFrame(()=>/** @type {HTMLElement|null} */(scrim.querySelector(initialFocus||'[autofocus],input:not([type=hidden]),select,textarea,button'))?.focus?.());
+    return close;
+  };
