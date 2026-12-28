@@ -16,3 +16,20 @@ runs first on the screen: if `applyTitleCase` runs first the label is Title Case
 every screen), if `applyRequiredMarkers` runs first its text moves into the dot wrapper and keeps the case it was written
 in ("Invoice date"). P3 removes the race: every required label is Title Case. With the shared parts switched off the old
 drawing and the old passes run unchanged. Status: fixed in P3 (behind the switch); goes out with the P3 package.
+
+## P3.4 tables (done)
+75 table starts and "no rows" lines in 35 files are drawn with `uiTableHead` / `uiEmptyRow`. Their output is byte-identical,
+so they are used directly (the switch is kept for blocks that change behaviour). Proof: `tests/ui-tables.test.mjs` runs all
+75 calls and, with `UI_TABLES_BASE=<previous commit>`, puts their output back into the source: all 35 files equal the
+previous commit byte for byte. Browser file 2,278,022 bytes (smaller than before the step).
+
+## P3.4 dialogs (next): behaviour, not markup
+Dialog markup differs per dialog, so a markup block saves little. What repeats is the behaviour, written 24 times by hand
+with at least four different close functions:
+- some release the page scroll lock (`srp-modal-open`) even when another dialog is still open underneath;
+- some never remove their Escape-key listener;
+- only some put the keyboard focus back where it was before the dialog opened.
+Plan: one `uiModal(scrim, {onClose})` (open, Escape, backdrop click, first focus, focus return, scroll lock released only
+when the last dialog closes), moved to dialog by dialog behind the shared-parts switch, each with a browser check of
+Escape, backdrop, focus return and scroll lock (stacked dialogs included). Findings from those checks are recorded as
+defects of R233 where the old code gets them wrong.
