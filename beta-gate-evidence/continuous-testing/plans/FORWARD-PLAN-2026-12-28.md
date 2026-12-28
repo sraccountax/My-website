@@ -38,6 +38,21 @@ Each new defect adds about half a day.
   - Tax rates that take effect on a future date.
   - The demo dashboard in the viewer's country.
 
+## Naming note (added 28 Dec, 23:10 IST)
+- In the R227 architecture plan, P4 is the add-on merge, P5 the design system, P6 server modules with a job queue, and P7 reporting summaries.
+- The schedule above used P4–P7 for different work, so three original phases were missing from it. The owner approved adding them as their own stages after the sign-off round, without changing the four days above.
+
+## Stages after the sign-off round (owner approved 28 Dec)
+Each stage is implemented, gets quick checks after each piece, and ends with its own full round.
+
+| When (IST) | Stage | Work | Proof |
+|---|---|---|---|
+| 1 Jan afternoon – 4 Jan | **A: Design system** (original P5) | Tokens, base styles and components. Module styles move next to their modules. The 31 stacked style files are retired one at a time. | `!important` count falls from 6,904 to under 200 (print and accessibility only). Q7 screenshots: no unexplained differences in light and dark, phone, tablet and wide. Q8: 0 accessibility violations. |
+| 4 – 6 Jan | **B: Server modules and job queue** (original P6) | Group the PHP by area under one route map and split the largest files. A job queue runs imports, bank matching, backfills and recalculations, with progress shown on screen. | Requests stay under 2 s while a large import runs. Gate and crawl show no change otherwise. |
+| 6 – 8 Jan | **C: Reporting summaries** (original P7, optional) | Monthly account balances kept current as entries post. The trial balance, ledgers and statements use them for large companies. | The volume company's reports answer in under 1 s and match the recomputed figures exactly. |
+
+Each new defect adds about half a day. After Stage C: speed work on the six slow screens (Stage C may already cover some), the remaining dialog checks, and IONOS staging once access exists.
+
 ## Afterwards
 - Continuous six-hourly rounds; each defect gets its own fix release.
 - Speed work on six slow screens: Collections, Day Book, Reconcile Account, Customer Ledgers, Customer Invoice & Note Register, and Payments.
