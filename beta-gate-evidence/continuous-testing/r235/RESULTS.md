@@ -21,3 +21,11 @@ ZIP d1f5fc5f (scratchpad/r235), browser file built from tegh-src at faf0472, ser
   focus now returns to "Records". This changes the browser file, so the package is rebuilt as R235b and tested again.
 - Not reached in a browser (no opener in the test data): held-customer notice, Transfer Ownership, invoice correction and
   history, confirmations. Their change is limited to the scroll-lock release and uiModal, which the dialogs above exercise.
+
+## R235b (ZIP 5ff71839: R235 + the uiModal focus fix, tegh-src 7f2905b)
+- Gate r235b (clock pinned 2026-10-01): 1400 PASS, 0 FAIL, 14 INFO; per suite equal to r235a. `gate1-r235b/`
+- Gate2 r235b: 0 server errors, v58 80/80 201, 2458 screens; findings 101 vs 100: one "slow screen" note on Advanced
+  accounting › Collections at 390 px (a known slow screen on the stress company, within its Q9 budget), none gone. `gate2-r235b/`
+- Installed R235b: Void dialog closes with Escape, backdrop and ×, releases the lock, focus back on "Records"; stacked dialogs as before.
+- R235b is verified on the test servers and ready on request. The only browser-file change from R235 is the focus fix, so the
+  R235 Q7, Q8, Q9 and switch results stand.
