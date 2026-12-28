@@ -6,7 +6,8 @@ for s in mariadb php8.3-fpm apache2; do service $s status >/dev/null 2>&1 || ser
 cd /srv/gate/t
 if ! grep -qx reset $ST; then
   # Pin the clock afresh for each new run: the shift is computed from the current time (2026-10-01 12:00 Toronto).
-  bash /srv/gate/t/clock-pin.sh > /srv/gate/clock-pin.txt 2>&1
+  # G-43: the database is reset right after, so the pin may move back past the previous run's audit entries (as gate-run.sh does)
+  PIN_ALLOW_BACK=1 bash /srv/gate/t/clock-pin.sh > /srv/gate/clock-pin.txt 2>&1
   rm -f /srv/gate/ev/tail-run.log /srv/gate/ev/.tail-state  # G-32: a new gate starts its tail steps afresh
   bad=$(zipinfo "$ZIP" | awk 'NR>2 && $1 ~ /^-/ && $1 !~ /^-rw-r--r--/' | wc -l); echo "ZIP-PERMS: $bad file entries not 0644" > /srv/gate/zip-perms.txt
   bash /srv/gate/t/reset.sh "$ZIP" "$TAG" && cp /srv/gate/zip-perms.txt /srv/gate/ev/ && bash /srv/gate/t/paths.sh > /dev/null 2>&1; echo reset >> $ST
