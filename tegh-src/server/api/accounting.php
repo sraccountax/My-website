@@ -81,7 +81,9 @@ function calculate_tax_components(int $inputCents, string $mode, int $gstHstRate
         return ['netCents'=>$inputCents,'gstHstCents'=>$gst,'pstCents'=>$pst,'taxCents'=>$gst+$pst,'grossCents'=>$inputCents+$gst+$pst,'mode'=>'exclusive'];
     }
     $totalRate=$g+$p;
-    $net=(int)round(($inputCents*100000)/(100000+$totalRate));
+    // R237 V-75: amount x 100000 can pass 2^53 (amounts over about 90 million), where a float division is no longer exact and
+    // the net could be one cent off. Whole-number division rounds half up exactly; below 2^53 the result is the same as before.
+    $net=intdiv(2*$inputCents*100000+(100000+$totalRate),2*(100000+$totalRate));
     $totalTax=$inputCents-$net;
     // Allocate the exact included tax total by rate, assigning the final
     // cent to PST so net + GST/HST + PST always equals the entered gross.

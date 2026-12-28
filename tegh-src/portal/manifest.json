@@ -75,7 +75,8 @@
     "displayDate",
     "date",
     "longDate",
-    "formatDateTime"
+    "formatDateTime",
+    "inclusiveNetCents"
    ]
   },
   {

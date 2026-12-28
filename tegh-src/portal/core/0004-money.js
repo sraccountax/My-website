@@ -12,6 +12,10 @@
   const decimalTextToCents = text => { const t=String(text??'').trim().replace(/[$\s,]/g,''); if(!t)return 0; if(!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t))return NaN; const negative=t[0]==='-',[whole,fraction='']=t.replace(/^[-+]/,'').split('.'); const cents=BigInt(whole||'0')*100n+BigInt((fraction+'00').slice(0,2))+((fraction[2]||'0')>='5'?1n:0n); return Number(negative?-cents:cents)||0 };
   /** @param {unknown} value @returns {number} */
   const parseCanadianAmountCents = value => decimalTextToCents(value);
+  // R237 V-75: the net of a tax-inclusive amount, exactly (amount x 100000 / (100000 + total rate in milli-percent), half away
+  // from zero, as the server rounds); a float is not exact for amounts over about 90 million.
+  /** @param {unknown} amountCents @param {unknown} totalMpct @returns {number} */
+  const inclusiveNetCents = (amountCents,totalMpct) => { const a=BigInt(Math.trunc(Number(amountCents)||0)),d=100000n+BigInt(Math.trunc(Number(totalMpct)||0)),n=(a<0n?-a:a)*100000n,q=n/d+((n%d)*2n>=d?1n:0n); return Number(a<0n?-q:q) };
   /** @param {string} stepId */
   const workflowProgressKey = stepId => `tegh-bookkeeping-done:${authCache?.user?.id||'user'}:${companyId()||'company'}:${stepId}`;
   /** @param {string} stepId @returns {boolean} */

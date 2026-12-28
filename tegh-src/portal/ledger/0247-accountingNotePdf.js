@@ -74,7 +74,7 @@
       const lineNet=line=>Math.round(Math.round(Number(line.qty||0)*1000)*Math.round(Number(line.rate||0)*100)/1000);
       const lineTax=line=>{const amount=lineNet(line);if(amount<=0)return 0;const src=linked();if(src)return 0;
         if(codesMode){const code=line.taxKey==='__auto'?(gst?gstAuto(line):regionCode()):(line.taxKey?(gst?.codes||taxCodes).find(c=>c.id===line.taxKey):null);if(!code)return 0;const total=(code.components||[]).reduce((a,c)=>a+Number(c.rateMpct||0),0);
-          if(!customer&&state.kind==='invoice'&&state.taxMode==='inclusive')return amount-Math.round(amount*100000/(100000+total));return (code.components||[]).reduce((a,c)=>a+Math.round(amount*Number(c.rateMpct||0)/100000),0)}
+          if(!customer&&state.kind==='invoice'&&state.taxMode==='inclusive')return amount-inclusiveNetCents(amount,total);return (code.components||[]).reduce((a,c)=>a+Math.round(amount*Number(c.rateMpct||0)/100000),0)}
         const k=line.taxKey,g=k==='gst'||k==='gstpst'?gstBps():k.startsWith('custom:')?Number(k.slice(7)):0,p=k==='gstpst'||k==='pst'?pstBps():0;
         if(!customer&&state.kind==='invoice'&&state.taxMode==='inclusive'){const t=g+p;return t?amount-Math.round(amount*10000/(10000+t)):0}
         return Math.round(amount*g/10000)+Math.round(amount*p/10000)};

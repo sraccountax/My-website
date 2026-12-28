@@ -180,7 +180,8 @@ function tax_code_compute(array $code, int $amountCents, string $mode = 'exclusi
     $total = array_sum(array_map(static fn(array $c): int => (int)$c['rateMpct'], $comps));
     if ($mode === 'none' || $total === 0 || !$comps) return ['net' => $amountCents, 'gross' => $amountCents, 'tax' => 0, 'parts' => array_map(static fn(array $c): int => 0, $comps)];
     if ($mode === 'inclusive') {
-        $net = (int)round(($amountCents * 100000) / (100000 + $total));
+        // R237 V-75: exact whole-number division (a float is not exact past 2^53); the same result below that
+        $net = $amountCents >= 0 ? intdiv(2 * $amountCents * 100000 + (100000 + $total), 2 * (100000 + $total)) : -intdiv(2 * -$amountCents * 100000 + (100000 + $total), 2 * (100000 + $total));
         $tax = $amountCents - $net;
         // Allocate rounded cents without making the final component negative or
         // assigning a rounding residue to a zero-rate component.

@@ -35,3 +35,5 @@ jobs:
         run: |
           for t in tegh-src/server/tests/*.test.php; do echo "== $t"; php "$t" || exit 1; done
           python3 tegh-src/server/tests/fx-convert-exact.py
+          python3 tegh-src/server/tests/tax-components-exact.py
+          python3 tegh-src/server/tests/tax-code-compute-exact.py

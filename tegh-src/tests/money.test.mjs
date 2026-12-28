@@ -12,7 +12,7 @@ function load(locale) {
   ctx.window = { addEventListener: (type, fn) => { ctx.handlers['window:' + type] = fn; } };
   ctx.toast = (...a) => ctx.toasts.push(a);
   vm.createContext(ctx);
-  vm.runInContext(`const moneyFormats=new Map();\n${read('core/0004-money.js')}\n${read('core/0220-addDaysIso.js')}\n;globalThis.__t={ctx:globalThis,money,formatCanadianAmount,parseCanadianAmountCents,centsFromInput,decimalTextToCents};`, ctx);
+  vm.runInContext(`const moneyFormats=new Map();\n${read('core/0004-money.js')}\n${read('core/0220-addDaysIso.js')}\n;globalThis.__t={ctx:globalThis,inclusiveNetCents,money,formatCanadianAmount,parseCanadianAmountCents,centsFromInput,decimalTextToCents};`, ctx);
   return ctx.__t;
 }
 let fails = 0, n = 0;
@@ -54,5 +54,13 @@ for (let c = -1000; c <= 1000; c++) eq(`round trip ${c}`, ca.parseCanadianAmount
   let prevented = 0; onReject({ reason: new Error('Enter a valid amount.'), preventDefault: () => prevented++ });
   eq('V-70 refusal shown', JSON.stringify(g.toasts.at(-1)), JSON.stringify(['Amount not accepted', 'Enter the amount as digits, for example 1000.00.', 'error'])); eq('V-70 refusal handled', prevented, 1);
   onReject({ reason: new Error('Network down'), preventDefault: () => prevented++ }); eq('V-70 other errors untouched', prevented, 1);
+}
+// R237 V-75: tax-inclusive net, exact and half away from zero (the server's rounding), including amounts past 2^53 / 100000
+{
+  const f = ca.inclusiveNetCents, rh = (n, d) => { const s = n < 0n ? -1n : 1n, a = n < 0n ? -n : n, q = a / d + ((a % d) * 2n >= d ? 1n : 0n); return Number(s * q); };
+  eq('V-75 113.00 at 13 %', f(11300, 13000), 10000); eq('V-75 credit -113.00', f(-11300, 13000), -10000); eq('V-75 zero', f(0, 13000), 0);
+  eq('V-75 large case from the server test', f(29669143897, 6047), 27977353340);
+  let seed = 7; const rnd = m => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % m; };
+  for (let i = 0; i < 20000; i++) { const a = (rnd(2) ? -1 : 1) * (rnd(100000) * 1000000 + rnd(1000000)), t = rnd(28001); eq(`V-75 random ${a} ${t}`, f(a, t), rh(BigInt(a) * 100000n, 100000n + BigInt(t))); }
 }
 console.log(`${n} checks, ${fails} failures`); process.exit(fails ? 1 : 0);
