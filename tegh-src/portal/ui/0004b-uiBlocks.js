@@ -16,3 +16,9 @@
   // label is final from the first paint and later passes find nothing to change (the V-68 race came from such passes). A disabled control gets no dot, as there.
   /** @param {string} label label text (markup made by the code) @param {string} control the input, select or textarea markup @param {string} [cls] label class @returns {string} */
   const uiField=(label,control,cls='')=>{const tag=(control.match(/^<(?:input|select|textarea)\b[^>]*>/)||[''])[0],required=/\srequired\b/.test(tag)&&!/\sdisabled\b/.test(tag);return `<label${cls?` class="${cls}"`:''}>${required?`<span class="srp-label-text">${label}<span class="srp-required-marker" title="Mandatory field" aria-label="Mandatory field">•</span></span>`:label}${control}</label>`};
+  // P3.4: the start of a data table and its "no rows" line, exactly as the screens wrote them. Headings are markup made by the
+  // code; a heading given as [text, class] gets that class (e.g. srp-money for an amount column).
+  /** @param {(string|[string,string])[]} headings @param {string} [tableClass] classes after srp-table @returns {string} */
+  const uiTableHead=(headings,tableClass='')=>`<div class="srp-table-wrap"><table class="srp-table${tableClass?' '+tableClass:''}"><thead><tr>${headings.map(h=>Array.isArray(h)?`<th class="${h[1]}">${h[0]}</th>`:`<th>${h}</th>`).join('')}</tr></thead><tbody>`;
+  /** @param {number} columns @param {string} text @returns {string} */
+  const uiEmptyRow=(columns,text)=>`<tr><td colspan="${columns}" class="srp-empty">${text}</td></tr>`;

@@ -86,7 +86,9 @@
     "uiPeriodSelect",
     "uiGenerateButton",
     "uiBlocksOn",
-    "uiField"
+    "uiField",
+    "uiTableHead",
+    "uiEmptyRow"
    ]
   },
   {
