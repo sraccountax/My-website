@@ -1,0 +1,206 @@
+parameters:
+	ignoreErrors:
+		-
+			message: "#^Offset '1100' on array\\<string, array\\{id\\: string, code\\: string, name\\: string, description\\: string\\|null, systemControl\\: bool, type\\: string, normalBalance\\: string, isControl\\: bool, \\.\\.\\.\\}\\> on left side of \\?\\? does not exist\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Offset '1200' on array\\<string, array\\{id\\: string, code\\: string, name\\: string, description\\: string\\|null, systemControl\\: bool, type\\: string, normalBalance\\: string, isControl\\: bool, \\.\\.\\.\\}\\> on left side of \\?\\? does not exist\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Offset '2050' on array\\<string, array\\{id\\: string, code\\: string, name\\: string, description\\: string\\|null, systemControl\\: bool, type\\: string, normalBalance\\: string, isControl\\: bool, \\.\\.\\.\\}\\> on left side of \\?\\? does not exist\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Offset '2100' on array\\<string, array\\{id\\: string, code\\: string, name\\: string, description\\: string\\|null, systemControl\\: bool, type\\: string, normalBalance\\: string, isControl\\: bool, \\.\\.\\.\\}\\> on left side of \\?\\? does not exist\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Variable \\$calculatedLines might not be defined\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Variable \\$codesMode might not be defined\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Variable \\$companyId might not be defined\\.$#"
+			count: 4
+			path: api/accounting.php
+
+		-
+			message: "#^Variable \\$currency might not be defined\\.$#"
+			count: 2
+			path: api/accounting.php
+
+		-
+			message: "#^Variable \\$customer might not be defined\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Variable \\$customerId might not be defined\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Variable \\$customerSnapshot might not be defined\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Variable \\$dueDate might not be defined\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Variable \\$exchangeRateMicros might not be defined\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Variable \\$foreignSubtotal might not be defined\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Variable \\$foreignTax might not be defined\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Variable \\$foreignTotal might not be defined\\.$#"
+			count: 2
+			path: api/accounting.php
+
+		-
+			message: "#^Variable \\$importReference might not be defined\\.$#"
+			count: 2
+			path: api/accounting.php
+
+		-
+			message: "#^Variable \\$indiaGst might not be defined\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Variable \\$issue might not be defined\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Variable \\$issueDate might not be defined\\.$#"
+			count: 2
+			path: api/accounting.php
+
+		-
+			message: "#^Variable \\$periodEnd might not be defined\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Variable \\$pst might not be defined\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Variable \\$purchaseOrder might not be defined\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Variable \\$subtotal might not be defined\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Variable \\$tax might not be defined\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Variable \\$taxOverrides might not be defined\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Variable \\$taxRows might not be defined\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Variable \\$template might not be defined\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Variable \\$templateSnapshot might not be defined\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Variable \\$total might not be defined\\.$#"
+			count: 2
+			path: api/accounting.php
+
+		-
+			message: "#^Anonymous function has an unused use \\$action\\.$#"
+			count: 1
+			path: api/admin.php
+
+		-
+			message: "#^Variable \\$receipt on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/advanced.php
+
+		-
+			message: "#^Variable \\$single on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/india_tds_in6.php
+
+		-
+			message: "#^Anonymous function has an unused use \\$payload\\.$#"
+			count: 2
+			path: api/interbank_v5990.php
+
+		-
+			message: "#^Variable \\$input on left side of \\?\\? is never defined\\.$#"
+			count: 1
+			path: api/interbank_v5990.php
+
+		-
+			message: "#^Variable \\$to on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/operations.php
+
+		-
+			message: "#^Variable \\$acct might not be defined\\.$#"
+			count: 1
+			path: api/orders_r216.php
+
+		-
+			message: "#^Variable \\$http_response_header on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/platform.php
+
+		-
+			message: "#^Array has 2 duplicate keys with value 'presentationStatus' \\('presentationStatus', 'presentationStatus'\\)\\.$#"
+			count: 1
+			path: api/professional_output_v5800.php
+
+		-
+			message: "#^Array has 2 duplicate keys with value 'reportingFramework' \\('reportingFramework', 'reportingFramework'\\)\\.$#"
+			count: 1
+			path: api/professional_output_v5800.php
+
+		-
+			message: "#^Variable \\$advanceKey might not be defined\\.$#"
+			count: 3
+			path: api/report_subledgers_v5980.php

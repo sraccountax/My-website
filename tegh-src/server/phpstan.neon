@@ -1,0 +1,9 @@
+# P6 (Q2): PHPStan on the server code. Level 1 with a baseline of the findings present in R235b (phpstan-baseline.neon);
+# a new finding fails the check. Findings are removed from the baseline as they are fixed or explained.
+includes:
+  - phpstan-baseline.neon
+parameters:
+  level: 1
+  paths:
+    - api
+  reportUnmatchedIgnoredErrors: false
