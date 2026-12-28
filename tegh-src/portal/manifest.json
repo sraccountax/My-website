@@ -1341,8 +1341,8 @@
    ]
   },
   {
-   "file": "core/0149-openTradeDocuments.js",
-   "area": "core",
+   "file": "sales/0149-openTradeDocuments.js",
+   "area": "sales",
    "declarations": [
     "openTradeDocuments"
    ]
@@ -1363,8 +1363,8 @@
    ]
   },
   {
-   "file": "core/0152-openOrders.js",
-   "area": "core",
+   "file": "sales/0152-openOrders.js",
+   "area": "sales",
    "declarations": [
     "openOrders"
    ]
@@ -2008,8 +2008,8 @@
    ]
   },
   {
-   "file": "core/0231-openingBalancePostMarkup.js",
-   "area": "core",
+   "file": "ledger/0231-openingBalancePostMarkup.js",
+   "area": "ledger",
    "declarations": [
     "openingBalancePostMarkup"
    ]
@@ -2288,8 +2288,8 @@
    ]
   },
   {
-   "file": "core/0265-journalEntryTabs.js",
-   "area": "core",
+   "file": "ledger/0265-journalEntryTabs.js",
+   "area": "ledger",
    "declarations": [
     "journalEntryTabs",
     "openJournalEntry"
@@ -2303,8 +2303,8 @@
    ]
   },
   {
-   "file": "core/0267-R187_ADD.js",
-   "area": "core",
+   "file": "ledger/0267-R187_ADD.js",
+   "area": "ledger",
    "declarations": [
     "R187_ADD",
     "R187_SKIP",
@@ -2322,8 +2322,8 @@
    ]
   },
   {
-   "file": "core/0269-r187InstallQuickAdd.js",
-   "area": "core",
+   "file": "ledger/0269-r187InstallQuickAdd.js",
+   "area": "ledger",
    "declarations": [
     "r187InstallQuickAdd",
     "openManualJournals"
@@ -2377,8 +2377,8 @@
    ]
   },
   {
-   "file": "core/0275-openOpeningBalances.js",
-   "area": "core",
+   "file": "ledger/0275-openOpeningBalances.js",
+   "area": "ledger",
    "declarations": [
     "openOpeningBalances",
     "openChartOfAccounts"
@@ -2407,8 +2407,8 @@
    ]
   },
   {
-   "file": "core/0279-VOID_SOURCE_TYPES.js",
-   "area": "core",
+   "file": "ledger/0279-VOID_SOURCE_TYPES.js",
+   "area": "ledger",
    "declarations": [
     "VOID_SOURCE_TYPES",
     "voidTargetForEntry",
@@ -2441,8 +2441,8 @@
    ]
   },
   {
-   "file": "core/0283-openClientViewLinks.js",
-   "area": "core",
+   "file": "settings/0283-openClientViewLinks.js",
+   "area": "settings",
    "declarations": [
     "openClientViewLinks",
     "openClientPortalManager"
@@ -2456,8 +2456,8 @@
    ]
   },
   {
-   "file": "core/0285-r159DeletionRequestsHtml.js",
-   "area": "core",
+   "file": "settings/0285-r159DeletionRequestsHtml.js",
+   "area": "settings",
    "declarations": [
     "r159DeletionRequestsHtml",
     "r159BindDeletionRequests",
@@ -2488,8 +2488,8 @@
    ]
   },
   {
-   "file": "core/0289-openQaGuardian.js",
-   "area": "core",
+   "file": "settings/0289-openQaGuardian.js",
+   "area": "settings",
    "declarations": [
     "openQaGuardian",
     "openSystemIncidents"
@@ -2595,8 +2595,8 @@
    ]
   },
   {
-   "file": "core/0303-openRates.js",
-   "area": "core",
+   "file": "settings/0303-openRates.js",
+   "area": "settings",
    "declarations": [
     "openRates",
     "openSupport",
@@ -2617,8 +2617,8 @@
    ]
   },
   {
-   "file": "core/0305-openIntegrity.js",
-   "area": "core",
+   "file": "reports/0305-openIntegrity.js",
+   "area": "reports",
    "declarations": [
     "openIntegrity"
    ]
@@ -2638,8 +2638,8 @@
    ]
   },
   {
-   "file": "core/0307-faqs.js",
-   "area": "core",
+   "file": "shell/0307-faqs.js",
+   "area": "shell",
    "declarations": [
     "faqs",
     "openFaq"
@@ -2665,8 +2665,8 @@
    ]
   },
   {
-   "file": "core/0309-openWorkspacePreferences.js",
-   "area": "core",
+   "file": "settings/0309-openWorkspacePreferences.js",
+   "area": "settings",
    "declarations": [
     "openWorkspacePreferences",
     "openRequestedDownloads"
@@ -2845,8 +2845,8 @@
    ]
   },
   {
-   "file": "core/0331-openDocumentIntake.js",
-   "area": "core",
+   "file": "purchases/0331-openDocumentIntake.js",
+   "area": "purchases",
    "declarations": [
     "openDocumentIntake",
     "openCollectionDrafts"
@@ -2900,8 +2900,8 @@
    ]
   },
   {
-   "file": "core/0336-openMonthEndClose.js",
-   "area": "core",
+   "file": "reports/0336-openMonthEndClose.js",
+   "area": "reports",
    "declarations": [
     "openMonthEndClose"
    ]
@@ -2925,8 +2925,8 @@
    ]
   },
   {
-   "file": "core/0338-commandExecutionParameters.js",
-   "area": "core",
+   "file": "ai/0338-commandExecutionParameters.js",
+   "area": "ai",
    "declarations": [
     "commandExecutionParameters"
    ]
@@ -2981,8 +2981,8 @@
    ]
   },
   {
-   "file": "core/0345-commandParameterForm.js",
-   "area": "core",
+   "file": "ai/0345-commandParameterForm.js",
+   "area": "ai",
    "declarations": [
     "commandParameterForm"
    ]
@@ -3035,8 +3035,8 @@
    ]
   },
   {
-   "file": "core/0352-openCommandCentre.js",
-   "area": "core",
+   "file": "ai/0352-openCommandCentre.js",
+   "area": "ai",
    "declarations": [
     "openCommandCentre"
    ]
