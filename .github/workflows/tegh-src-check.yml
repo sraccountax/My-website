@@ -31,7 +31,13 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/phpstan" && cd "$RUNNER_TEMP/phpstan" && composer require --no-interaction --quiet phpstan/phpstan:1.12.7
           cd "$GITHUB_WORKSPACE/tegh-src/server" && "$RUNNER_TEMP/phpstan/vendor/bin/phpstan" analyse --no-progress --memory-limit=1G -c phpstan.neon
+      - name: Start MySQL for the migration runner test (preinstalled on the runner, root/root)
+        run: sudo systemctl start mysql.service
       - name: Server unit tests (P6 / Q1)
+        env:
+          TEGH_TEST_MYSQL_DSN: 'mysql:host=127.0.0.1;port=3306'
+          TEGH_TEST_MYSQL_USER: root
+          TEGH_TEST_MYSQL_PASSWORD: root
         run: |
           for t in tegh-src/server/tests/*.test.php; do echo "== $t"; php "$t" || exit 1; done
           python3 tegh-src/server/tests/fx-convert-exact.py

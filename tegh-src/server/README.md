@@ -26,3 +26,11 @@ copied unchanged so that server changes can be reviewed, type-checked and unit-t
   - the pay-period rules;
   - 3,000 random pay structures, which must give net = gross − deductions with each percentage line rounded from its base.
 - Each new test was checked against copies of the code with a deliberate bug: no balance check, inactive accounts allowed, the wrong lock boundary, wrong rounding, employer contributions taken out of net, the wrong weekly period. Each bug was caught.
+- `migration-runner.test.php` tests the existing migration ledger and step runner (`migration_recovery_v5600.php`, in use since schema 39) on a throwaway MariaDB or MySQL database that it creates and drops. It covers:
+  - each step runs once and the next run only verifies it;
+  - a step whose check fails, or that throws, is recorded as failed and runs again next time;
+  - a database changed by hand after a step is refused;
+  - a step whose definition changed in a later release is refused, through its checksum;
+  - the ledger only grows.
+  It needs `TEGH_TEST_MYSQL_DSN`; CI starts the MySQL that comes with the runner.
+- `runtime-schema-inventory.md` lists the 33 add-on files that still change the database structure during ordinary requests. Stage 4 moves them into numbered migrations.
