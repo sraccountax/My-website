@@ -33,3 +33,13 @@ Plan: one `uiModal(scrim, {onClose})` (open, Escape, backdrop click, first focus
 when the last dialog closes), moved to dialog by dialog behind the shared-parts switch, each with a browser check of
 Escape, backdrop, focus return and scroll lock (stacked dialogs included). Findings from those checks are recorded as
 defects of R233 where the old code gets them wrong.
+
+## P3.4 dialogs (in progress)
+`uiModal` (ui/0004b) is in place. With the shared parts on, these dialogs use it (old code kept for switch-off): Add Customer /
+Vendor / Product (core/0226), Create New Account (core/0224), Void (core/0279), the held-customer notice (sales/0246).
+Browser check on gate2 (`v73-stack-probe.mjs`, same data, R234 vs P3; `p34-dialogs/`): every step equal (one Escape closes only
+the top dialog, the dialog underneath stays locked, × / backdrop / second Escape close), and P3 also returns the focus to the
+button that opened the dialog (R234: the page). Void and the held-customer notice are reached only from row-action menus and
+an invoice edge case; they are covered by the P3 package round (crawl and workflow tests) before the package is called ready.
+My error on the way: one probe run used company ids from the previous round (the R234 round had reinstalled gate2), which
+looked like a P3 start-up fault ("Choose a company first") until the same probe failed the same way on R234.
