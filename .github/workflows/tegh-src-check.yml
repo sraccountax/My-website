@@ -20,6 +20,11 @@ jobs:
         run: for t in tegh-src/tests/*.test.mjs; do echo "== $t"; node "$t" || exit 1; done
       - name: Type check (Q4, files listed in tegh-src/types/typed-files.json)
         run: node tegh-src/tools/typecheck.mjs
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+          coverage: none
       - name: PHP syntax check of the server code
         run: for f in $(find tegh-src/server -name '*.php'); do php -l "$f" > /dev/null || exit 1; done
       - name: PHPStan level 1 on the server code (Q2; new findings fail, baseline in tegh-src/server)
