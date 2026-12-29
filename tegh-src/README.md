@@ -32,3 +32,7 @@ The assignment is by name, so some files are filed approximately. For example, s
 ## Not yet done
 - Real ES modules and a Vite build, moved to P2. The files are still one shared scope, and `TeghPortal` is a top-level global that other scripts read, so a bundler would hide it.
 - CSS, the add-on scripts and the server, which are later phases.
+
+## Add-on scripts (`addons/`)
+Shipped scripts outside the portal file are imported here, byte for byte from the last release, when one is first changed.
+The package step copies them into `assets/` and sets the release token. `tegh-activity-r22.js`: imported from R241, V-78 fix in R242.
