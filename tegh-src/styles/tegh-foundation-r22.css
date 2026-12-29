@@ -8746,3 +8746,7 @@ html[data-tegh-activity-shell="r22"] .r22-form-grid>label.full.srp-bank-source{g
 /* V-85: Tax Code Report for a company with no tax codes explains what to add instead of one short line. */
 .srp-empty.r246-tcr-empty{display:grid;justify-items:center;gap:8px;max-width:560px;margin:12px auto;padding:28px 20px;text-align:center}
 .srp-empty.r246-tcr-empty p{margin:0;line-height:1.55}
+/* V-85: on module pages a lone option (or the odd one out in a two-column list) spans the row instead of leaving half
+   the card blank, e.g. General ledger › Activity and Payroll › Reports at tablet width. */
+.srp-sites-module-menu-grid>.srp-sites-menu-card:only-child{grid-column:1/-1}
+@media (max-width:1099px){.srp-sites-module-menu-grid>.srp-sites-menu-card:last-child:nth-child(odd){grid-column:1/-1}}
