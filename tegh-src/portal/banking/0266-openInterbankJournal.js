@@ -10,8 +10,8 @@
           <label>Date<input type="date" name="date" value="${esc(todayIso())}" max="${esc(todayIso())}" required></label>
           <label>Amount (${esc(currency)})<input name="amount" type="number" step="0.01" min="0.01" inputmode="decimal" required></label>
           <label>From (money leaves)<select name="from" required><option value="">Choose the account</option>${opts('')}</select></label>
-          ${uiBlocksOn()?uiField("To (money arrives)",`<select name="to" required><option value="">Choose the account</option>${opts('')}</select>`):`<label>To (money arrives)<select name="to" required><option value="">Choose the account</option>${opts('')}</select></label>`}
-          ${uiBlocksOn()?uiField("Memo",`<input name="memo" maxlength="400" placeholder="For example: Move funds to savings" required>`,"full"):`<label class="full">Memo<input name="memo" maxlength="400" placeholder="For example: Move funds to savings" required></label>`}
+          ${uiField("To (money arrives)",`<select name="to" required><option value="">Choose the account</option>${opts('')}</select>`)}
+          ${uiField("Memo",`<input name="memo" maxlength="400" placeholder="For example: Move funds to savings" required>`,"full")}
           <div class="full srp-note" data-r187-transfer-preview aria-live="polite"></div>
           <div class="full srp-actions"><button type="submit" class="srp-btn" data-r187-transfer-post>Post transfer</button></div></form>`}</section>`;
       $$('[data-journal-view]',body).forEach(b=>b.onclick=()=>openJournalEntry(b.dataset.journalView));

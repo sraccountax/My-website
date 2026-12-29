@@ -31,10 +31,14 @@ for (const file of sources) {
   }
   for (const m of src.matchAll(/<button class="srp-btn">(Generate Report|Update)<\/button>/g)) { sites.button++; eq(`${rel} button`, t.uiGenerateButton(m[1]), m[0]); }
 }
+// Stage 4: the screenBlocks switch is gone; the shared parts are the only path. The switched sites as they were before the
+// removal (tests/fixtures/p3-switched-sites.json) keep proving that each shared part draws exactly the old markup.
+const fixture = JSON.parse(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'fixtures', 'p3-switched-sites.json'), 'utf8'));
+for (const file of sources) { const left = (fs.readFileSync(file, 'utf8').match(/uiBlocksOn\(\)/g) || []).length; eq(`${path.relative(dir, file)} has no switch left`, left, 0); }
 // P3.2: every switched site gives the same markup with the shared parts on and off
 const switched = { n: 0 };
-for (const file of sources) {
-  const src = fs.readFileSync(file, 'utf8'), rel = path.relative(dir, file);
+for (const site of fixture.sites) {
+  const src = site.text, rel = site.file;
   for (const m of src.matchAll(/\$\{uiBlocksOn\(\)\?(ui(?:DateRange|PeriodSelect)\([^`]*?\)):`([^`]*)`\}/g)) {
     switched.n++;
     for (const [a, b] of values) {
@@ -52,8 +56,8 @@ console.log(`switched sites: ${switched.n}`);
 const marker = '<span class="srp-required-marker" title="Mandatory field" aria-label="Mandatory field">•</span>';
 const afterMarkers = html => html.replace(/^(<label(?: class="[^"]*")?>)([^<]+)(<(input|select|textarea)\b[^>]*>)/, (all, open, text, tag) => /\srequired\b/.test(tag) && !/\sdisabled\b/.test(tag) ? `${open}<span class="srp-label-text">${text}${marker}</span>${tag}` : all);
 let fields = 0;
-for (const file of sources) {
-  const src = fs.readFileSync(file, 'utf8'), rel = path.relative(dir, file);
+for (const site of fixture.sites) {
+  const src = site.text, rel = site.file;
   for (const m of src.matchAll(/\$\{uiBlocksOn\(\)\?(uiField\((?:"[^"]*"),`(?:[^`])*?`(?:,"[^"]*")?\)):`([^`]*)`\}/g)) {
     fields++;
     for (const v of values) {
@@ -71,4 +75,4 @@ eq('default label', t.uiPeriodSelect('x'), '<label>Standard period<select name="
 eq('default button', t.uiGenerateButton(), '<button class="srp-btn">Generate Report</button>');
 eq('not required', t.uiDateRange({ start: 'a', end: 'b', required: false }), '<label>From<input name="start" type="date" value="a"></label><label>To<input name="end" type="date" value="b"></label>');
 console.log(`screen sites: ${sites.dateRange} date ranges, ${sites.period} period lists, ${sites.button} buttons`);
-console.log(`${n} checks, ${fails} failures`); if (fails || !sites.dateRange || !sites.period) process.exitCode = 1;
+console.log(`${n} checks, ${fails} failures`); if (fails) process.exitCode = 1; // Stage 4: hand-written date ranges and period lists were only in the old branches; 0 now means every screen draws them with the shared parts

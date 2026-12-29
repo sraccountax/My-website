@@ -4,7 +4,7 @@
     form.dataset.srpDates='1';
     if(legacy)legacy.hidden=true;
     const fiscalDate=active.fiscalYearEndDate||`${year}-${legacyValue}`,booksStart=active.booksStartDate||`${year}-01-01`;
-    const fields=document.createElement('div');fields.className='srp-company-date-fields';fields.innerHTML=`${uiBlocksOn()?uiField("Fiscal year-end",`<input type="date" data-srp-create-fiscal value="${esc(fiscalDate)}" required>`):`<label>Fiscal year-end<input type="date" data-srp-create-fiscal value="${esc(fiscalDate)}" required></label>`}${uiBlocksOn()?uiField("Start of books",`<input type="date" data-srp-create-start value="${esc(booksStart)}" required>`):`<label>Start of books<input type="date" data-srp-create-start value="${esc(booksStart)}" required></label>`}<small>Start of books becomes the effective date for the opening trial balance.</small>`;
+    const fields=document.createElement('div');fields.className='srp-company-date-fields';fields.innerHTML=`${uiField("Fiscal year-end",`<input type="date" data-srp-create-fiscal value="${esc(fiscalDate)}" required>`)}${uiField("Start of books",`<input type="date" data-srp-create-start value="${esc(booksStart)}" required>`)}<small>Start of books becomes the effective date for the opening trial balance.</small>`;
     (legacy||$('button[type="submit"]',form))?.insertAdjacentElement(legacy?'afterend':'beforebegin',fields);
   }
   // Add selected product/service IDs to the React invoice request without modifying the core bundle.

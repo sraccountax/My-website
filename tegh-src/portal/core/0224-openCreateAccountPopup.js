@@ -22,11 +22,7 @@
         </div>
       </form>
     </section>`;
-    let close;if(uiBlocksOn())close=uiModal(scrim,{backdrop:false});/* P3.4: shared dialog behaviour; this dialog's own backdrop handling stays below */else{
-    document.body.append(scrim);document.body.classList.add('srp-modal-open');
-    close=()=>{scrim.remove();document.removeEventListener('keydown',onKey);repairScrollLock();if(prior?.isConnected)prior.focus?.()}; /* R234 V-73: keep the scroll lock while a dialog underneath is open */
-    const onKey=event=>{if(event.key==='Escape'&&[...document.querySelectorAll('.srp-modal-scrim')].pop()===scrim)close()}; /* R234 V-73: Escape closes only the top dialog */
-    document.addEventListener('keydown',onKey);}
+    let close;close=uiModal(scrim,{backdrop:false});
     scrim.addEventListener('click',event=>{if(event.target===scrim)close()});
     $$('[data-cga-close]',scrim).forEach(button=>button.onclick=close);
     const form=$('#srp-cga-form',scrim),typeSelect=form.elements.namedItem('type'),codeInput=form.elements.namedItem('code'),gifiInput=form.elements.namedItem('gifiCode'),normalOut=$('[data-cga-normal]',scrim);

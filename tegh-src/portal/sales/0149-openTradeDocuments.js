@@ -11,7 +11,7 @@
         body.innerHTML=`<section class="srp-card r213-documents"><form class="srp-report-period" data-r213-filter>
           <label>Direction<select name="direction"><option value="all">Sales and purchases</option><option value="sale">Sales (customers)</option><option value="purchase">Purchases (vendors)</option></select></label>
           <label>Status<select name="status"><option value="all">All</option><option value="draft">Draft</option><option value="paid">Paid</option><option value="void">Void</option></select></label>
-          ${uiBlocksOn()?uiField("From",`<input name="start" type="date" required>`):`<label>From<input name="start" type="date" required></label>`}${uiBlocksOn()?uiField("To",`<input name="end" type="date" required>`):`<label>To<input name="end" type="date" required></label>`}
+          ${uiField("From",`<input name="start" type="date" required>`)}${uiField("To",`<input name="end" type="date" required>`)}
           <label>Search<input name="q" type="search" maxlength="200" placeholder="Number, customer or vendor"></label>
           <button class="srp-btn">Show</button><button type="button" class="srp-btn secondary" data-r213-check>Check postings</button></form>
           <div data-r213-check-result hidden></div><div class="srp-kpis" data-r213-kpis></div><div class="srp-table-wrap" data-r213-table><p>Loading…</p></div></section>`;

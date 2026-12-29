@@ -67,7 +67,7 @@
             </div>
           </form>`}
     </section>`;
-    let closeVoid;if(uiBlocksOn())closeVoid=uiModal(scrim);/* P3.4: shared dialog behaviour */else{document.body.append(scrim);document.body.classList.add('srp-modal-open');closeVoid=()=>{scrim.remove();document.body.classList.remove('srp-modal-open');document.removeEventListener('keydown',onVoidKey)};const onVoidKey=event=>{if(event.key==='Escape')closeVoid()};document.addEventListener('keydown',onVoidKey);scrim.addEventListener('click',event=>{if(event.target===scrim)closeVoid()})}$$('[data-void-close]',scrim).forEach(button=>button.onclick=closeVoid);
+    let closeVoid;closeVoid=uiModal(scrim);$$('[data-void-close]',scrim).forEach(button=>button.onclick=closeVoid);
     const form=$('#srp-void-form',scrim);
     if(form)form.onsubmit=async event=>{
       event.preventDefault();
