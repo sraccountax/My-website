@@ -47,3 +47,7 @@ Every other currency keeps its exact earlier text.
 - API: IN4 insights say "INR 2,48,500.00"; Canadian insights unchanged.
 
 Remaining: full round r241a.
+
+### V-77 verified (29 Dec 2026, 11:56 IST)
+Round r241a on R241: 1,414 PASS / 0 FAIL, every suite identical to R240, crawl 0 new findings, 37 runtime steps in both DBs.
+See RESULT.md. Status: closed.
