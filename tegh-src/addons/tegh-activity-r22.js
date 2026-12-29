@@ -208,9 +208,15 @@
         document.querySelectorAll('aside.sidebar .srp-subnav button[data-srp-action-id]').forEach(item => {
           const on = !!current && navKey(item) === current;
           item.classList.toggle('tegh-subnav-current', on);
+          // V-80: this marker owns the highlight of a page it has filed, so '.active' (the white bar) follows the same item;
+          // before, the register add-on re-marked 'Vendors' over 'Create Vendor' (both open the vendors page).
+          if (current) item.classList.toggle('active', on);
           if (on) item.setAttribute('aria-current', 'page'); else if (item.getAttribute('aria-current') === 'page') item.removeAttribute('aria-current');
         });
       };
+      // V-80: other scripts that mark the sidebar by page name ask first, and stand back while a click is waiting to be filed
+      // or this marker already knows which entry opened the page.
+      window.TeghSubnavMarker = { owns: page => !!pending || !!map[page] };
       window.addEventListener('tegh:page-rendered', () => { const seq = ++renders; requestAnimationFrame(() => mark(seq)); setTimeout(() => mark(seq), 400); });
     })();
     // R166: a <details> menu is opened by the browser and placed by its 'toggle' handlers, which run after the first
