@@ -51,3 +51,16 @@ Remaining: full round r241a.
 ### V-77 verified (29 Dec 2026, 11:56 IST)
 Round r241a on R241: 1,414 PASS / 0 FAIL, every suite identical to R240, crawl 0 new findings, 37 runtime steps in both DBs.
 See RESULT.md. Status: closed.
+
+## CI-1: the secret-scan push check has failed since Stage 5 (found 29 Dec 2026, 12:05 IST, while checking CI for R241)
+Stage 5 (commit f533ea6) rewrote tools/secret-scan.py to take a directory argument for release packages. The workflow
+(.github/workflows/secret-scan.yml) runs it with no argument, so every push since then crashed with IndexError and the check
+was red (f533ea6 through badb02d). The rewrite also dropped the test-server password and mail-helper rules, the
+`secret-scan: allow` marker and the non-zero exit on a finding, so it could not have failed a push even when it ran.
+I missed it because I ran the scanner only on packages and did not read the CI result for the Stage 5 commits.
+Not in any release package: tooling only, the app is unchanged.
+
+Fix: one script with both modes. With no argument it scans the files git tracks (CI); with a directory it scans a package.
+It keeps every rule from both versions and the allow marker, and exits 1 on any finding.
+Checks: repository 4,162 files, 0 findings, exit 0; R241 package 445 files, 0 findings; a planted file with a test-style
+password, a config secret and a GitHub-style token gives 3 findings and exit 1, and its `secret-scan: allow` line is skipped.
