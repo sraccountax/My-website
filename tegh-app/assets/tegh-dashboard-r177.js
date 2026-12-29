@@ -62,10 +62,13 @@
     const charts = [];
     const keep = c => { charts.push(c); return c; };
     let summary = null, cashflow = null;
-    let period = Number(store.get('tegh.dashboard177.period')) || 12;
+    const savedPeriod = Number(store.get('tegh.dashboard177.period'));
+    let period = [3, 6, 12].includes(savedPeriod) ? savedPeriod : 12;
     const fmt = currency => {
-      const nf = new Intl.NumberFormat('en-CA', { style: 'currency', currency: currency || 'CAD', maximumFractionDigits: 0 });
-      const nf2 = new Intl.NumberFormat('en-CA', { style: 'currency', currency: currency || 'CAD' });
+      // R241 V-77: rupees use the Indian grouping (₹28,92,600), as the rest of Tegh does for India-edition companies.
+      const loc = currency === 'INR' ? 'en-IN' : 'en-CA';
+      const nf = new Intl.NumberFormat(loc, { style: 'currency', currency: currency || 'CAD', maximumFractionDigits: 0 });
+      const nf2 = new Intl.NumberFormat(loc, { style: 'currency', currency: currency || 'CAD' });
       return { whole: v => (v < 0 ? '−' : '') + nf.format(Math.abs(v)), cents: c => (c < 0 ? '−' : '') + nf2.format(Math.abs(c) / 100) };
     };
     let money = fmt('CAD');

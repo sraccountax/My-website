@@ -26,6 +26,11 @@
   const money = v => (v < 0 ? '−' : '') + (chartCurrency === 'CAD' ? cad.format(Math.abs(v)).replace('CA', '').replace('-', '') : cad.format(Math.abs(v)));
   const moneyShort = v => {
     const a = Math.abs(v), s = v < 0 ? '−' : '';
+    // R241 V-77: rupee axis labels use lakh (L) and crore (Cr), as Indian readers expect.
+    if (chartCurrency === 'INR') {
+      if (a >= 1e7) return s + sym + (a / 1e7).toFixed(a >= 1e8 ? 0 : 1).replace(/\.0$/, '') + 'Cr';
+      if (a >= 1e5) return s + sym + (a / 1e5).toFixed(a >= 1e6 ? 0 : 1).replace(/\.0$/, '') + 'L';
+    }
     if (a >= 1e6) return s + sym + (a / 1e6).toFixed(a >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'M';
     if (a >= 1e3) return s + sym + (a / 1e3).toFixed(a >= 1e4 ? 0 : 1).replace(/\.0$/, '') + 'k';
     return s + sym + Math.round(a);
@@ -34,7 +39,7 @@
     const c = String(code || 'CAD').toUpperCase();
     if (c === chartCurrency) return;
     try {
-      const f = new Intl.NumberFormat('en-CA', { style: 'currency', currency: c, currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 });
+      const f = new Intl.NumberFormat(c === 'INR' ? 'en-IN' : 'en-CA', { style: 'currency', currency: c, currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 }); // R241 V-77
       cad = c === 'CAD' ? new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 }) : f;
       sym = c === 'CAD' ? '$' : (f.formatToParts(0).find(p => p.type === 'currency') || {}).value || (c + ' ');
       chartCurrency = c;
