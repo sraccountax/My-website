@@ -38,3 +38,11 @@ Count = schema-changing statements in the file. The `migration_*` files and `mig
 | 1 | `company_profile_r153.php` |
 | 1 | `bootstrap.php` |
 | 1 | `accounting_notes.php` |
+
+## Stage 4 status (29 Dec 2026)
+All of these, plus `tegh_r214_inv_schema` (inventory), `tegh_r216_schema` (orders) and the `journal_lines_txn_currency_idx` index that the first report added, are now recorded steps: 36 in all, in `api/migration_runtime_p6.php`.
+- **When they run:** at first install (`auth/setup`, right after `schema.sql`; a failing step is recorded and the install still finishes), and in the protected upgrade (`startup/migrate`: Platform Owner, backup confirmed, upgrade lock, maintenance mode).
+- **Ledger:** each runs once and is recorded in `database_migration_events`. A step's id carries a hash of its function's source, so a changed function runs again in a later release.
+- **First-use calls:** they stay as a fallback. Once the steps have run, they find everything in place and change nothing.
+- **Status:** `startup/status` reports `runtimeSchemaPending`.
+- **Guard:** `tests/runtime-schema-registry.test.php` fails CI if a new set-up function is not registered.

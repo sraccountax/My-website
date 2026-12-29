@@ -246,6 +246,8 @@ function handle_tegh_notes_r67_upgrade(): never
         tegh_run_migration_step('schema46.5990.invoice_note_tax_columns_r69',static function():void{tegh_notes_r69_repair_invoice_tax_columns();},static fn():bool=>tegh_notes_r69_invoice_tax_columns_ready(),$steps);
         tegh_run_migration_step('schema46.5990.accounting_note_settlements_r70',static function():void{db()->exec(tegh_notes_r70_settlement_sql());},static fn():bool=>tegh_notes_r70_settlements_ready(),$steps);
         tegh_run_migration_step('schema46.5990.company_invoice_tax_presets_r71',static function():void{db()->exec(tegh_tax_r71_preset_sql());},static fn():bool=>tegh_tax_r71_presets_ready(),$steps);
+        // Stage 4: the add-on schema steps, recorded in the same ledger under the same lock.
+        require_once __DIR__.'/migration_runtime_p6.php';tegh_runtime_schema_run($steps);
         // Recheck legacy tax allocations even if the structural migration was already recorded.
         tegh_notes_r69_repair_invoice_tax_columns();
         $preflight=tegh_notes_r67_preflight();

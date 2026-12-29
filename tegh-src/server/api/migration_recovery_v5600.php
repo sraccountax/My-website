@@ -447,6 +447,8 @@ function tegh_migration_ledger_ensure(): void
 
 function tegh_migration_checksum(string $migrationId): string
 {
+    // Stage 4: a runtime step's id carries the hash of its function's source; its checksum material is fixed.
+    if(str_starts_with($migrationId,'runtime.p6.'))return hash('sha256',json_encode(['migrationId'=>$migrationId,'contractVersion'=>'runtime-p6-v1'],JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR));
     $material=['migrationId'=>$migrationId,'contractVersion'=>'schema39-recovery-5310-v3',
         'columns'=>tegh_schema39_column_contract(),'indexes'=>tegh_schema39_index_contract(),'foreignKeys'=>tegh_schema39_foreign_key_contract()];
     if(str_starts_with($migrationId,'schema40.')&&function_exists('tegh_schema40_column_ddl')){

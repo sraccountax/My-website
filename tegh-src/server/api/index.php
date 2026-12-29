@@ -149,6 +149,7 @@ try {
             'accountingNotesReady'=>$notesReady,
             'companyTaxPresetsReady'=>$taxPresetsReady,
             'accountingAvailable' => true,
+            'runtimeSchemaPending' => (static function (): ?int { try { require_once __DIR__ . '/migration_runtime_p6.php'; return count(tegh_runtime_schema_pending()); } catch (Throwable) { return null; } })(),
             'degraded' => $degraded,
             'warningCode' => $warningCode,
         ]);

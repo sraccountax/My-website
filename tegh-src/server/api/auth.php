@@ -178,6 +178,10 @@ function handle_setup(): never
     if (!setup_required()) {
         fail('Initial setup is already complete.', 409, 'setup_locked');
     }
+    // Stage 4: the add-on tables are created at install, not on their first use during ordinary requests.
+    require_once __DIR__ . '/migration_runtime_p6.php';
+    $runtimeSteps = [];
+    tegh_runtime_schema_run($runtimeSteps, true);
     $email = safe_email($input['email'] ?? '');
     $displayName = clean_text($input['displayName'] ?? '', 'Owner name', 160);
     $password = (string)($input['password'] ?? '');

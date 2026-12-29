@@ -34,3 +34,4 @@ copied unchanged so that server changes can be reviewed, type-checked and unit-t
   - the ledger only grows.
   It needs `TEGH_TEST_MYSQL_DSN`; CI starts the MySQL that comes with the runner.
 - `runtime-schema-inventory.md` lists the 32 add-on files that still change the database structure during ordinary requests. Stage 4 moves them into numbered migrations.
+- `runtime-schema-registry.test.php` checks that every function outside the migration files that creates or alters a table, and takes no arguments, is a recorded step in `api/migration_runtime_p6.php` (Stage 4).
