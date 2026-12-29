@@ -1,0 +1,32 @@
+start 12:00
+q8 canada-light-1440 rc=0 56 screens; rules violated: 0
+q8 canada-dark-1440 rc=0 56 screens; rules violated: 0
+q8 canada-light-390 rc=0 56 screens; rules violated: 0
+q8 uk-light-1440 rc=0 56 screens; rules violated: 0
+q8 india-light-1440 rc=0 56 screens; rules violated: 0
+q8 india-edition-light-1440 rc=0 57 screens; rules violated: 0
+q9 canada-1440 rc=0   1072 ms  Receivables › Payments over budget: 0 
+q9 canada-390 rc=1 over budget: 1   Advanced accounting › Collections: 3700 ms > 3408 ms (baseline 2726) 
+q9 india-edition-1440 rc=0   415 ms  Payables › Payments over budget: 0 
+s241 shots done 12:33
+s235 shots done 12:44
+restored
+== ca
+{"same":56}
+skipped []
+== ca-dark
+{"same":56}
+skipped []
+== ca-390
+{"same":56}
+skipped []
+== uk
+{"same":56}
+skipped []
+== ine
+{"same":57}
+skipped []
+== in
+{"same":56}
+skipped []
+signoff-done 12:45
