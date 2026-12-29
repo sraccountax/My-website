@@ -23,6 +23,7 @@ const TEGH_MONITOR_KINDS = [
     'security_config' => 'Security settings changed',
     'deleted_reappeared' => 'Deleted logins or companies are present again',
     'login_email_failed' => 'Sign-in codes could not be emailed',
+    'secret_exposure' => 'The private configuration file is readable by others',
 ];
 
 // Settings whose change is security relevant. Only the names of changed settings are recorded and sent, never values;
@@ -260,6 +261,40 @@ function tegh_monitor_check_config(): array
     return $report;
 }
 
+/**
+ * Q10: the private configuration file holds the database password, mail password and app.secret, which encrypts stored
+ * MFA secrets, payroll SINs, invitations and document evidence and signs backups. It must be readable only by its owner
+ * (600) or owner and group (640). This check only reads the file mode; it never changes the file or any secret. It
+ * alerts when the set of findings changes, not every sweep, so a lasting condition does not send an email every hour.
+ */
+function tegh_monitor_check_secrets(): array
+{
+    $path = (string)($GLOBALS['tegh_loaded_config_path'] ?? '');
+    $report = ['checked' => false, 'findings' => [], 'alerts' => []];
+    if ($path === '' || !is_file($path)) return $report;
+    clearstatcache(true, $path);
+    $mode = @fileperms($path);
+    if ($mode === false) return $report;
+    $report['checked'] = true;
+    $report['mode'] = sprintf('%o', $mode & 0777);
+    if ($mode & 0004) $report['findings'][] = 'readable by every account on the server';
+    if ($mode & 0002) $report['findings'][] = 'writable by every account on the server';
+    if ($mode & 0020) $report['findings'][] = 'writable by the group';
+    $fingerprint = implode('|', $report['findings']);
+    $changed = tegh_monitor_state(static function (array &$state) use ($fingerprint): bool {
+        $previous = $state['secretExposure'] ?? '';
+        $state['secretExposure'] = $fingerprint;
+        return $previous !== $fingerprint;
+    });
+    if ($report['findings'] && $changed) {
+        $report['alerts'][] = 'secret_exposure';
+        tegh_monitor_alert('secret_exposure', 'Restrict the private configuration file to its owner (chmod 600, or 640 when the web server reads it through its group). Do not change app.secret: it encrypts stored data.', [
+            'File permissions' => $report['mode'], 'Findings' => implode('; ', $report['findings']), 'Detected (UTC)' => gmdate('Y-m-d H:i'),
+        ]);
+    }
+    return $report;
+}
+
 /** After a restore of an older backup: logins or companies on the deletion register exist again in the database. */
 function tegh_monitor_check_deletions(): array
 {
@@ -284,7 +319,7 @@ function tegh_monitor_check_deletions(): array
 function tegh_monitor_sweep(string $trigger): array
 {
     $report = ['trigger' => $trigger, 'ranAt' => gmdate('c'), 'recipientConfigured' => tegh_monitor_recipient() !== ''];
-    foreach (['backups' => 'tegh_monitor_check_backups', 'auth' => 'tegh_monitor_check_auth', 'config' => 'tegh_monitor_check_config', 'deletions' => 'tegh_monitor_check_deletions'] as $name => $check) {
+    foreach (['backups' => 'tegh_monitor_check_backups', 'auth' => 'tegh_monitor_check_auth', 'config' => 'tegh_monitor_check_config', 'deletions' => 'tegh_monitor_check_deletions', 'secrets' => 'tegh_monitor_check_secrets'] as $name => $check) {
         try { $report[$name] = $check(); }
         catch (Throwable $error) { $report[$name] = ['error' => $error::class]; error_log('Tegh monitor ' . $name . ' check failed: ' . $error::class); }
     }

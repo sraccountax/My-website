@@ -95,5 +95,21 @@ await t('MO-10','A change to a security setting in the private config file is au
   const ok=after===before+1&&/"changedSettings":\["app.session_hours"\]/.test(meta)&&!/\b11\b/.test(meta)&&n.length===1&&/Changed settings: app.session_hours/.test(txt);
   return {ok,info:`sweep: ${c?.out.trim()}; audit rows +${after-before}; metadata ${meta.slice(0,160)}; emails ${n.length}`}});
 
+// Q10 (R240): the private config file must not be readable by every account on the server. The sweep only reads its
+// mode, alerts once when the finding appears (not every sweep), and never changes the file or any secret.
+await t('MO-11','Private config readable by others: one alert naming the mode, no secret values; no repeat; quiet once restricted',async()=>{
+  const CFG='/srv/gate/sr-accountax-private/config.php';const mode=fs.statSync(CFG).mode&0o777;
+  const vals=[...fs.readFileSync(CFG,'utf8').matchAll(/'(?:secret|password|smtp_password|secret_key|api_key|setup_key)'\s*=>\s*'([^']{8,})'/g)].map(m=>m[1]);
+  let n1,n2,n3,c1;
+  try{
+    resetState();cron();
+    fs.chmodSync(CFG,0o644);let b=seen();c1=cron();n1=newAlerts(b).filter(m=>/readable by others/.test(m.t));
+    b=seen();cron();n2=newAlerts(b).filter(m=>/readable by others/.test(m.t));
+  }finally{fs.chmodSync(CFG,mode)}
+  const b=seen();cron();n3=newAlerts(b);
+  const txt=n1.map(body).join('\n');const leaked=vals.filter(v=>txt.includes(v)).length;
+  const ok=n1.length===1&&/File permissions: 644/.test(txt)&&/readable by every account/.test(txt)&&/Do not change app.secret/.test(txt)&&leaked===0&&vals.length>0&&n2.length===0&&n3.length===0&&(fs.statSync(CFG).mode&0o777)===mode;
+  return {ok,info:`mode restored ${(fs.statSync(CFG).mode&0o777).toString(8)}; first sweep alerts ${n1.length}, repeat ${n2.length}, after restrict ${n3.length}; secret values in mail ${leaked} of ${vals.length}`}});
+
 fs.rmSync(OUT,{recursive:true,force:true});resetState();
 save('monitor.json');

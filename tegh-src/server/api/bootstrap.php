@@ -21,6 +21,8 @@ function load_config(): array
     ]));
     foreach ($paths as $path) {
         if (is_file($path)) {
+            // Q10: remembered so the monitoring sweep can check who can read the private file (no value is kept here).
+            $GLOBALS['tegh_loaded_config_path'] = $path;
             $config = require $path;
             if (!is_array($config)) {
                 throw new RuntimeException('The secure configuration file is invalid.');
