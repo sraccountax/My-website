@@ -1,0 +1,30 @@
+[
+ {
+  "id": "Q11-04",
+  "area": "Q11",
+  "title": "Tamper control: an invariant catches each deliberate corruption, and the books are clean again after undo",
+  "status": "PASS",
+  "evidence": "invoice balance -1 cent: caught (I3); journal line debit +1 cent: caught (I1,I2,I7,I11); vendor invoice balance -1 cent: caught (I4); after undo clean"
+ },
+ {
+  "id": "Q11-01",
+  "area": "Q11",
+  "title": "120 random operations (seed 5): every invariant holds after each of 5 batches (I1 balanced entries, I2 TB = SQL ledger, I3/I4 AR/AP control = subledger, I5 balances in range, I6 ageing = subledger, I7 balance sheet, I8 no cross-company lines, I11 voids net to zero)",
+  "status": "PASS",
+  "evidence": "29 invoices, 31 vendor invoices, 20 payments, 111 journal entries; ops {\"journal\":{\"ok\":14,\"refused\":0},\"bill\":{\"ok\":31,\"refused\":0},\"invoice\":{\"ok\":29,\"refused\":0},\"vendPay\":{\"ok\":9,\"refused\":0},\"voidInv\":{\"ok\":5,\"refused\":0},\"credit\":{\"ok\":12,\"refused\":0},\"badJournal(refusal expected)\":{\"ok\":0,\"refused\":3},\"custPay\":{\"ok\":11,\"refused\":0},\"overPay(refusal expected)\":{\"ok\":0,\"refused\":4}}; refusals {}"
+ },
+ {
+  "id": "Q11-02",
+  "area": "Q11",
+  "title": "Every overpayment and every unbalanced journal is refused; no server error (5xx) in any operation",
+  "status": "PASS",
+  "evidence": "none"
+ },
+ {
+  "id": "Q11-03",
+  "area": "Q11",
+  "title": "No other company's ledger changed (hash of every other company's journal lines before and after)",
+  "status": "PASS",
+  "evidence": "before ca30ee184065 after ca30ee184065"
+ }
+]
