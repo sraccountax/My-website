@@ -46,6 +46,8 @@ and id). Findings are grouped into one card per customer and tax code, listing u
 invoice. An invoice already marked "Not a problem" under the old per-invoice card stays out of its group. Every other limited query in
 the file gets a tie-break, so the same data always gives the same list. Read-only change.
 
+**Closed 29 Dec 2026, 19:10 IST, after round r243a (r243/RESULT.md).**
+
 **Checked with the fix on the test servers (file swapped in while no round ran, then R242 restored byte for byte):** 393 tax-code
 cards, 406 in total, matching the database count; gate suite R144 35/35. Full round r243a started 17:24 IST.
 
