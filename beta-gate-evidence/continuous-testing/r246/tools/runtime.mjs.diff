@@ -1,0 +1,7 @@
+48c48,51
+< if ((mode === 'guided') !== (gotMode === 'guided')) note('mode not applied', 'start', `wanted ${mode}, page ${gotMode}`);
+---
+> // R246: Guided mode is for Canadian companies only, so on any other company a guided request must give full accounting.
+> const wantGuided = mode === 'guided' && /^canada$/i.test(COUNTRY.trim());
+> if (mode === 'guided' && !wantGuided && gotMode === 'guided') note('guided mode on a non-Canadian company', 'start', `${COUNTRY} company opened in Guided mode`);
+> else if (wantGuided !== (gotMode === 'guided') && !(mode === 'guided' && !wantGuided)) note('mode not applied', 'start', `wanted ${mode}, page ${gotMode}`);

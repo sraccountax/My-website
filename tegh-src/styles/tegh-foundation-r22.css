@@ -8723,3 +8723,16 @@ html.sr-signin-opened #root>.app{animation:srSigninShellIn .26s ease-out both}
 /* V-81 (R244): Collections shows overdue invoices 50 at a time; the count and "Show more" sit on one tidy row. */
 .sra-more{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:12px;padding:4px 2px}
 .sra-more>span{flex:1 1 14rem}
+
+/* R246 bug fixes (crawl warnings logged as defects).
+   V-83: the shell's 39 px minimum height for form inputs also stretched radio buttons and checkboxes (18×39 px). */
+html[data-tegh-shell="sites-v12"] :is(.srp-form,.srp-filter,.srp-report-period) input:is([type="checkbox"],[type="radio"]){min-height:0}
+/* V-82: Password & security sits in a half-width card; three fields in one row left 171 px each and "Confirm new password"
+   wrapped, pushing its box 18 px lower. One field per row. */
+html[data-tegh-activity-shell="r22"] [data-password].r22-form-grid{grid-template-columns:minmax(0,1fr)}
+/* V-82: Opening Balances "Show" filter was squeezed to 134 px beside the search box. */
+html[data-tegh-viewport="r17"] .r18-opening-filter label:not(.grow)>select{min-width:12rem}
+/* V-85: Help Centre lists its questions in two columns on wide screens instead of one long, mostly empty column. */
+@media (min-width:1100px){.srp-card.srp-faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;align-items:start}.srp-card.srp-faq>:not(details){grid-column:1/-1}}
+/* V-85: Tegh Assist's "No findings" message is a compact, centred note rather than a full-width empty card. */
+html .srp-page section.srp-card.tegh-agent-empty{justify-items:center;text-align:center;max-width:640px;width:100%;margin-left:auto;margin-right:auto}

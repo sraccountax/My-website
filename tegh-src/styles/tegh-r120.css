@@ -181,7 +181,7 @@ html[data-tegh-shell] .sra-grid.r22-fill-path>.sra-card{width:100%!important;max
 
 /* Dark hero banners (Document Intake, Collection Drafts, Payroll): body copy
    was grey on dark green. */
-html[data-tegh-shell] :is(.tegh-native-boundary,.tegh-agent-hero) p{color:rgba(255,255,255,.82)!important}
+html[data-tegh-shell] .tegh-native-boundary p{color:rgba(255,255,255,.82)!important} /* V-86 (R246): .tegh-agent-hero is light now; white text on it was unreadable */
 
 /* 7. Invoice line item: even columns, bottoms aligned, rate preset readable. */
 @media (min-width:1101px){
