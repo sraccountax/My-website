@@ -15,3 +15,25 @@ Every finding was read in the source. **None of the 52 changes what a user sees 
 | 2 × duplicate array key | `professional_output_v5800.php` 99 | Harmless | Both copies of each key hold the same value. |
 
 Result: 0 real defects, 1 piece of dead code to tidy later, and 51 false positives or harmless items.
+
+## Levels 2 to 4 (Stage 4, 29 Dec 2026)
+CI now runs **level 4**. All 211 findings at that level (levels 1 to 4) are in `phpstan-baseline.neon`, so only a new finding fails the check. Every finding added by levels 2 to 4 was read in the source.
+
+| Level | New findings | Verdict |
+|---|---|---|
+| 2 | 5 | Documentation comments that do not match the native types (`ai_provider`, `operations`, `workspace_summary`). `++` on a counter whose key is always set first (`guided_r163` 630). In `report_builder_r184` 496, `$y.'-Q'.intdiv(..)+1`: PHP 8 applies `+` before `.`, so it gives `2026-Q2` (checked). No defects. |
+| 3 | 23 | Array shapes PHPStan infers from documentation comments, narrower than the real arrays (`books`, `imports`, `insights`, `entitlements`). Account-code maps keyed by numeric strings (`payroll.php` 668: the keys are built from the same list). No defects. |
+| 4 | 131 | Conditions that look always true or false, unreachable code, `??` on keys that always exist. All read; none is a real defect. The causes: |
+
+Level-4 causes:
+- Rows filled through PHP references (`$row = &$by[...]`, `$p = &$per[...]`), which PHPStan does not follow. This covers `report_subledgers_v5980` 536 and 592, `world_payroll_r220` 549, `guided_r163` 645–662 and `india_payroll_in5` 284. PHPStan therefore believes the totals stay 0.
+- `if($pdo->inTransaction())$pdo->rollBack()` in a `catch` after a commit inside the `try` (backup, operations, reports, forecast, bootstrap).
+- Defensive `??` and `isset` on keys that documentation comments declare as always present (journal lines in `accounting`, `books` and `imports`).
+- Regex match arrays and `getimagesize()` results.
+- Redundant conditions:
+  - `payments` 437: `!$unapplied` inside an `elseif` that already excludes it;
+  - `voids` 557 and 563: the sum is 0 when the list is empty;
+  - `interbank` 88: the count was checked just before.
+- `report_builder_r184` 480 and 494: a `match` with no default arm, but its value is first checked against the four period keys (line 410).
+
+Result: 0 real defects across levels 2 to 4.

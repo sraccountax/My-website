@@ -27,10 +27,10 @@ jobs:
           coverage: none
       - name: PHP syntax check of the server code
         run: for f in $(find tegh-src/server -name '*.php'); do php -l "$f" > /dev/null || exit 1; done
-      - name: PHPStan level 1 on the server code (Q2; new findings fail, baseline in tegh-src/server)
+      - name: PHPStan level 4 on the server code (Stage 4; new findings fail, baseline in tegh-src/server)
         run: |
           mkdir -p "$RUNNER_TEMP/phpstan" && cd "$RUNNER_TEMP/phpstan" && composer require --no-interaction --quiet phpstan/phpstan:1.12.7
-          cd "$GITHUB_WORKSPACE/tegh-src/server" && "$RUNNER_TEMP/phpstan/vendor/bin/phpstan" analyse --no-progress --memory-limit=1G -c phpstan.neon
+          cd "$GITHUB_WORKSPACE/tegh-src/server" && "$RUNNER_TEMP/phpstan/vendor/bin/phpstan" analyse --no-progress --memory-limit=3G -c phpstan.neon
       - name: Start MySQL for the migration runner test (preinstalled on the runner, root/root)
         run: sudo systemctl start mysql.service
       - name: Server unit tests (P6 / Q1)
