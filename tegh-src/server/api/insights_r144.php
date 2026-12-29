@@ -112,7 +112,7 @@ function tegh_ins_anomalies(array $company, bool $includeDismissed = false): arr
         FROM bills a JOIN bills b ON b.company_id=a.company_id AND b.vendor_id=a.vendor_id AND b.id>a.id
           AND ((b.total_cents=a.total_cents AND ABS(DATEDIFF(b.bill_date,a.bill_date))<=14) OR (a.number<>'' AND b.number=a.number))
         JOIN vendors v ON v.id=a.vendor_id
-        WHERE a.company_id=? AND a.status NOT IN ('void','draft') AND b.status NOT IN ('void','draft') AND a.bill_date>=? ORDER BY b.bill_date DESC LIMIT 20", [$cid, tegh_ins_add_days($today, -365)]) as $r) {
+        WHERE a.company_id=? AND a.status NOT IN ('void','draft') AND b.status NOT IN ('void','draft') AND a.bill_date>=? ORDER BY b.bill_date DESC, b.id DESC, a.id DESC LIMIT 20", [$cid, tegh_ins_add_days($today, -365)]) as $r) {
         $same = $r['a_no'] !== '' && $r['a_no'] === $r['b_no'];
         $add('dup_bill:' . $r['a_id'] . ':' . $r['b_id'], 'duplicate_bill', 'high', 'Possible duplicate vendor invoice from ' . $r['vendor'],
             $same ? "Two vendor invoices from {$r['vendor']} have the same number {$r['a_no']}."
@@ -123,16 +123,16 @@ function tegh_ins_anomalies(array $company, bool $includeDismissed = false): arr
     foreach (tegh_ins_rows("SELECT a.id a_id,b.id b_id,a.number a_no,b.number b_no,a.total_cents t,a.issue_date d,c.name customer
         FROM invoices a JOIN invoices b ON b.company_id=a.company_id AND b.customer_id=a.customer_id AND b.id>a.id AND b.total_cents=a.total_cents AND b.issue_date=a.issue_date
         JOIN customers c ON c.id=a.customer_id
-        WHERE a.company_id=? AND a.status NOT IN ('void','draft') AND b.status NOT IN ('void','draft') AND a.issue_date>=? LIMIT 20", [$cid, tegh_ins_add_days($today, -365)]) as $r) {
+        WHERE a.company_id=? AND a.status NOT IN ('void','draft') AND b.status NOT IN ('void','draft') AND a.issue_date>=? ORDER BY b.issue_date DESC, b.id DESC, a.id DESC LIMIT 20", [$cid, tegh_ins_add_days($today, -365)]) as $r) {
         $add('dup_invoice:' . $r['a_id'] . ':' . $r['b_id'], 'duplicate_invoice', 'high', 'Possible duplicate invoice to ' . $r['customer'],
             "{$r['a_no']} and {$r['b_no']} are both " . tegh_ins_money((int)$r['t']) . " to {$r['customer']} on {$r['d']}.",
             ['menu' => ['Receivables', 'Customer Invoice Register']], (int)$r['t']);
     }
     // A vendor invoice far above that vendor's usual amount.
     $recent = tegh_ins_rows("SELECT b.id,b.number,b.total_cents,b.bill_date,b.vendor_id,v.name vendor FROM bills b JOIN vendors v ON v.id=b.vendor_id
-        WHERE b.company_id=? AND b.status NOT IN ('void','draft') AND b.bill_date>=? ORDER BY b.bill_date DESC LIMIT 200", [$cid, tegh_ins_add_days($today, -90)]);
+        WHERE b.company_id=? AND b.status NOT IN ('void','draft') AND b.bill_date>=? ORDER BY b.bill_date DESC, b.id DESC LIMIT 200", [$cid, tegh_ins_add_days($today, -90)]);
     foreach ($recent as $r) {
-        $hist = array_map('intval', array_column(tegh_ins_rows("SELECT total_cents FROM bills WHERE company_id=? AND vendor_id=? AND id<>? AND status NOT IN ('void','draft') ORDER BY bill_date DESC LIMIT 24", [$cid, $r['vendor_id'], $r['id']]), 'total_cents'));
+        $hist = array_map('intval', array_column(tegh_ins_rows("SELECT total_cents FROM bills WHERE company_id=? AND vendor_id=? AND id<>? AND status NOT IN ('void','draft') ORDER BY bill_date DESC, id DESC LIMIT 24", [$cid, $r['vendor_id'], $r['id']]), 'total_cents'));
         if (count($hist) < 3) continue;
         sort($hist); $mid = intdiv(count($hist), 2); $median = count($hist) % 2 ? $hist[$mid] : intdiv($hist[$mid - 1] + $hist[$mid], 2);
         $t = (int)$r['total_cents'];
@@ -144,16 +144,29 @@ function tegh_ins_anomalies(array $company, bool $includeDismissed = false): arr
     }
     // A tax code for one region used for a customer in another.
     if (schema_table_exists('tax_codes') && function_exists('tegh_tax_region_candidates')) {
-        $seen = [];
-        foreach (tegh_ins_rows("SELECT i.id,i.number,c.name customer,c.country,c.province,t.code,t.region FROM invoice_lines il JOIN invoices i ON i.id=il.invoice_id
+        // R243 V-79: every invoice in the window is checked, in a fixed order. The old query took LIMIT 500 raw lines with no
+        // ORDER BY, so a busy company had only an arbitrary part of its invoices checked: mismatches were missed and the count
+        // changed from one load of the same data to the next. Findings are grouped per customer and tax code (one card for
+        // "HST-ON on 12 invoices to X in BC" instead of 12 cards). An invoice already marked "Not a problem" under the old
+        // per-invoice key stays out of its group, so earlier decisions are kept. The cap only bounds very large companies.
+        $prevDismissed = tegh_ins_dismissed($cid); $groups = [];
+        foreach (tegh_ins_rows("SELECT i.id,i.number,i.issue_date,i.customer_id,c.name customer,c.country,c.province,t.code,t.region FROM invoice_lines il JOIN invoices i ON i.id=il.invoice_id
             JOIN customers c ON c.id=i.customer_id JOIN tax_codes t ON t.id=il.tax_code_id
-            WHERE i.company_id=? AND i.status NOT IN ('void','draft') AND i.issue_date>=? AND t.region IS NOT NULL AND t.region<>'' LIMIT 500", [$cid, tegh_ins_add_days($today, -180)]) as $r) {
-            if (isset($seen[$r['id']])) continue;
+            WHERE i.company_id=? AND i.status NOT IN ('void','draft') AND i.issue_date>=? AND t.region IS NOT NULL AND t.region<>''
+            GROUP BY i.id,i.number,i.issue_date,i.customer_id,c.name,c.country,c.province,t.code,t.region ORDER BY i.issue_date DESC, i.number, i.id, t.code LIMIT 20000", [$cid, tegh_ins_add_days($today, -180)]) as $r) {
+            if (isset($prevDismissed['tax_region:' . $r['id']])) continue;
             $cands = tegh_tax_region_candidates((string)($r['country'] ?? 'Canada'), (string)($r['province'] ?? ''));
             if (!$cands || in_array((string)$r['region'], $cands, true)) continue;
-            $seen[$r['id']] = true;
-            $add('tax_region:' . $r['id'], 'tax_code_region', 'medium', "Tax code {$r['code']} on {$r['number']} doesn't match the customer's region",
-                "{$r['customer']} is in " . ($r['province'] ?: $r['country']) . ", but {$r['number']} uses the {$r['code']} code (region {$r['region']}). Check the sales tax charged.",
+            $g = (string)$r['customer_id'] . ':' . (string)$r['code'];
+            $groups[$g] ??= ['r' => $r, 'numbers' => []];
+            $groups[$g]['numbers'][(string)$r['id']] = (string)$r['number'];
+        }
+        foreach ($groups as $g => $x) {
+            $r = $x['r']; $nums = array_values($x['numbers']); $n = count($nums); $where = $r['province'] ?: $r['country'];
+            $list = implode(', ', array_slice($nums, 0, 5)) . ($n > 5 ? ' and ' . ($n - 5) . ' more' : '');
+            $add('tax_region:' . $g, 'tax_code_region', 'medium',
+                $n === 1 ? "Tax code {$r['code']} on {$nums[0]} doesn't match the customer's region" : "Tax code {$r['code']} on $n invoices to {$r['customer']} doesn't match the customer's region",
+                "{$r['customer']} is in $where, but " . ($n === 1 ? "{$nums[0]} uses" : "$list use") . " the {$r['code']} code (region {$r['region']}). Check the sales tax charged.",
                 ['menu' => ['Receivables', 'Customer Invoice Register']]);
         }
     }
@@ -199,7 +212,7 @@ function tegh_ins_chase(array $company, int $limit = 5): array
         $days = tegh_ins_days((string)$r['oldest_due'], $today);
         // Habit: of this customer's paid invoices, how many were settled after the due date.
         $paid = tegh_ins_rows("SELECT i.due_date, MAX(pa.application_date) paid_on FROM invoices i JOIN party_payment_applications pa ON pa.document_id=i.id AND pa.company_id=i.company_id AND pa.status='posted'
-            WHERE i.company_id=? AND i.customer_id=? AND i.status='paid' GROUP BY i.id,i.due_date ORDER BY i.due_date DESC LIMIT 12", [$cid, $r['id']]);
+            WHERE i.company_id=? AND i.customer_id=? AND i.status='paid' GROUP BY i.id,i.due_date ORDER BY i.due_date DESC, i.id DESC LIMIT 12", [$cid, $r['id']]);
         $late = count(array_filter($paid, static fn(array $p): bool => (string)$p['paid_on'] > (string)$p['due_date']));
         $habit = $paid ? ($late === 0 ? 'usually pays on time' : "paid late $late of the last " . count($paid) . ' times') : 'no payment history yet';
         $score = (int)$r['owed'] * (1 + $days / 30) * ($paid ? 1 + $late / max(1, count($paid)) : 1.2);
@@ -279,7 +292,7 @@ function tegh_ins_bank_suggestions(array $company, array $ids): array
     if (!$pending) return [];
     $merchant = static fn(string $d): string => function_exists('normalize_merchant') ? mb_strtoupper(trim(normalize_merchant($d))) : mb_strtoupper(trim($d));
     $history = tegh_ins_rows("SELECT bt.description,bt.amount_cents,bt.decided_account_id,bt.tax_code,a.code,a.name FROM bank_transactions bt JOIN accounts a ON a.id=bt.decided_account_id
-        WHERE bt.company_id=? AND bt.status='posted' AND bt.decided_account_id IS NOT NULL ORDER BY bt.transaction_date DESC LIMIT 3000", [$cid]);
+        WHERE bt.company_id=? AND bt.status='posted' AND bt.decided_account_id IS NOT NULL ORDER BY bt.transaction_date DESC, bt.id DESC LIMIT 3000", [$cid]);
     $byMerchant = [];
     foreach ($history as $h) { $m = $merchant((string)$h['description']); if ($m === '') continue; $byMerchant[$m][] = $h; }
     $out = [];
@@ -413,14 +426,14 @@ function tegh_ins_ask(array $company, string $question): array
     // Biggest expenses.
     if (preg_match('/\b(biggest|largest|top|main|highest)\b.{0,20}\b(expenses?|costs?|spending)\b|\bwhere (?:does|did|is) (?:my|our|the) money go\b/', $q)) {
         $rows = tegh_ins_rows("SELECT a.code,a.name,SUM(jl.debit_cents-jl.credit_cents) n FROM journal_lines jl JOIN journal_entries je ON je.id=jl.journal_entry_id JOIN accounts a ON a.id=jl.account_id
-            WHERE je.company_id=? AND je.status='posted' AND je.entry_date BETWEEN ? AND ? AND a.account_type='expense' GROUP BY a.id,a.code,a.name HAVING n>0 ORDER BY n DESC LIMIT 5", [$cid, $from, $to]);
+            WHERE je.company_id=? AND je.status='posted' AND je.entry_date BETWEEN ? AND ? AND a.account_type='expense' GROUP BY a.id,a.code,a.name HAVING n>0 ORDER BY n DESC, a.code LIMIT 5", [$cid, $from, $to]);
         if (!$rows) return ['answered' => true, 'kind' => 'top_expenses', 'text' => "No expenses are recorded for $label.", 'period' => ['from' => $from, 'to' => $to, 'label' => $label], 'rows' => [], 'link' => ['menu' => ['Reports', 'Profit and Loss']]];
         return ['answered' => true, 'kind' => 'top_expenses', 'text' => "Your biggest expense in $label was {$rows[0]['name']} (" . tegh_ins_money((int)$rows[0]['n']) . ').', 'period' => ['from' => $from, 'to' => $to, 'label' => $label],
             'rows' => array_map(static fn(array $r): array => ['label' => $r['code'] . ' ' . $r['name'], 'amountCents' => (int)$r['n']], $rows), 'link' => ['menu' => ['Reports', 'Profit and Loss']]];
     }
     // Best customers.
     if (preg_match('/\b(top|best|biggest|largest|main)\b.{0,15}\b(customers?|clients?)\b|\bwho (?:are|is) my (?:best|biggest|top) (?:customers?|clients?)\b/', $q)) {
-        $rows = tegh_ins_rows("SELECT c.name,SUM(i.subtotal_cents) n,COUNT(*) k FROM invoices i JOIN customers c ON c.id=i.customer_id WHERE i.company_id=? AND i.status NOT IN ('void','draft') AND i.issue_date BETWEEN ? AND ? GROUP BY c.id,c.name ORDER BY n DESC LIMIT 5", [$cid, $from, $to]);
+        $rows = tegh_ins_rows("SELECT c.name,SUM(i.subtotal_cents) n,COUNT(*) k FROM invoices i JOIN customers c ON c.id=i.customer_id WHERE i.company_id=? AND i.status NOT IN ('void','draft') AND i.issue_date BETWEEN ? AND ? GROUP BY c.id,c.name ORDER BY n DESC, c.name, c.id LIMIT 5", [$cid, $from, $to]);
         if (!$rows) return ['answered' => true, 'kind' => 'top_customers', 'text' => "No customer invoices were issued in $label.", 'period' => ['from' => $from, 'to' => $to, 'label' => $label], 'rows' => [], 'link' => ['menu' => ['Receivables', 'Customers']]];
         return ['answered' => true, 'kind' => 'top_customers', 'text' => "Your biggest customer in $label was {$rows[0]['name']} (" . tegh_ins_money((int)$rows[0]['n']) . ' before tax, ' . $rows[0]['k'] . ' invoice' . ($rows[0]['k'] == 1 ? '' : 's') . ').', 'period' => ['from' => $from, 'to' => $to, 'label' => $label],
             'rows' => array_map(static fn(array $r): array => ['label' => $r['name'], 'amountCents' => (int)$r['n']], $rows), 'link' => ['menu' => ['Receivables', 'Customers']]];

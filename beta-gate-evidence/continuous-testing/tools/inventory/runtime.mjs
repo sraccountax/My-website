@@ -52,7 +52,8 @@ async function settle(t0) {
   let quiet = 0;
   for (let i = 0; i < 100; i++) {
     // R224: also wait while a screen still says it is loading (V-08 was captured before the dashboard chart finished).
-    const busy = await p.evaluate(() => [...document.querySelectorAll('[aria-busy="true"],.is-loading,.srp-loading,.r23-loading')].some(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight; }) || /Loading posted period|Generating current report|Preparing the complete report|Loading the complete/i.test(document.querySelector('.srp-page:last-of-type,.stage')?.innerText || '')).catch(() => false);
+    // R242: Report Builder's "Loading what you can report on" too (round r242a captured it mid-load at 1920).
+    const busy = await p.evaluate(() => [...document.querySelectorAll('[aria-busy="true"],.is-loading,.srp-loading,.r23-loading,.rb-loading')].some(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight; }) || /Loading posted period|Generating current report|Preparing the complete report|Loading the complete|Loading what you can report on/i.test(document.querySelector('.srp-page:last-of-type,.stage')?.innerText || '')).catch(() => false);
     quiet = busy ? 0 : quiet + 1; if (quiet >= 3 && Date.now() - t0 > 700) return {ms: Date.now() - t0, stuck: false};
     await p.waitForTimeout(250);
   }
