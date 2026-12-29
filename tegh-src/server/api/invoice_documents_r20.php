@@ -213,7 +213,7 @@ function tegh_invoice_send_fields_r20(array $input): array
 function tegh_invoice_email_body_r20(array $m,string $message): array
 {
     $e=static fn($v)=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
-    $money=static fn($c)=>$m['currency'].' '.number_format((int)$c/100,2,'.',',');$d=$m['document'];$lines='';$text=[];
+    $money=static fn($c)=>$m['currency'].' '.tegh_amount_text((int)$c,(string)$m['currency']);$d=$m['document'];$lines='';$text=[];
     foreach($m['rows'] as $l){$lines.='<tr><td style="padding:9px;border-bottom:1px solid #ddd">'.$e($l['description']).'</td><td style="padding:9px;text-align:right">'.$e($l['quantity']).'</td><td style="padding:9px;text-align:right">'.$e($money($l['unitPriceCents'])).'</td><td style="padding:9px;text-align:right">'.$e($money($l['lineTotalCents'])).'</td></tr>';$text[]=$l['description'].' | Qty '.$l['quantity'].' | '.$money($l['lineTotalCents']);}
     $plain=$m['issuer']['businessName']."\nInvoice ".$d['number']."\nBill to: ".$m['billTo']['name']."\nInvoice date: ".$d['issueDate']."\nDue: ".$d['dueDate']."\n\n".$message."\n\n".implode("\n",$text)."\nSubtotal: ".$money($m['totals']['subtotalCents'])."\nTax: ".$money($m['totals']['taxCents'])."\nTotal: ".$money($m['totals']['totalCents'])."\nPaid / credited: ".$money($m['totals']['paymentsCreditsCents'])."\nBalance due: ".$money($m['totals']['balanceDueCents'])."\n\n".($d['message']??'')."\n".($m['terms']??'');
     $identity=implode(' · ',array_filter([$m['issuer']['address']??null,$m['issuer']['email']??null,$m['issuer']['taxNumber']??null]));

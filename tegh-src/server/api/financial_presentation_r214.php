@@ -67,7 +67,7 @@ function tegh_r214_equity_rows(array $company, array $rows, string $end): array
             $row['amountCents'] = (int)$row['amountCents'] + $prior;
             $row['postedAmountCents'] = (int)$row['amountCents'] - $prior;
             $row['priorYearsProfitCents'] = $prior;
-            $row['presentationNotice'] = 'Includes profit of earlier fiscal years (' . number_format($prior / 100, 2) . ') not yet closed by an entry.';
+            $row['presentationNotice'] = 'Includes profit of earlier fiscal years (' . tegh_amount_text($prior) . ') not yet closed by an entry.';
             $done = true;
         }
         unset($row);

@@ -19,3 +19,31 @@
 - **Verified so far:**
   - The same test now passes 13 of 13 (CAD and EUR unchanged).
   - A browser check after the R241 install and the R241 round are still to come.
+
+### V-77 widened (29 Dec 2026, 10:40 IST, browser check on the gate before the R241 round)
+The first fix covered only the new dashboard's own files. The browser check on an Indian company (IN4, INR) with the new
+dashboard on still showed ₹288,500.00 on the cards and in the activity feed. The rest of the app had the same fault:
+- the portal used Indian grouping only when `numberLocale()` said India Edition;
+- the dashboard cards (Vite bundle `index-BsxPiq85-v2817.js`), feed, Client Viewing Link page, cash forecast and PDF
+  statement review hard-coded `en-CA` (the statement review also always showed "$");
+- server-written text (invoice emails, Tegh noticed, collection reminders, TDS and validation messages, Report Builder
+  filters) used `number_format`, so it read "INR 288,500.00";
+- the invoice reader only looked for Western-grouped amounts on the page.
+
+**Fix:** every rupee amount now uses Indian grouping: portal `money()`, the forecast axis, all six assets, a new server
+helper `tegh_amount_text()` used at each server call site, and an extra Indian-grouped match in the invoice reader.
+Every other currency keeps its exact earlier text.
+
+**Tests:**
+- `tegh-src/tests/v77-inr-format.test.mjs`: 32 checks, all pass; 9 fail on the R240 files.
+- `tegh-src/server/tests/amount-text.test.php`: 1,045 checks. Two mutations (INR branch removed, groups of 3) each fail 6.
+- PHPStan level 4: no errors. Portal tests and typecheck: clean.
+
+**Checked on the gate with the R241 files** (local test server, not IONOS):
+- IN4 dashboard at 1440 and 390 px: ₹2,88,500.00, ₹2,48,500.00 and ₹3,39,890.00; axes ₹1L–₹4L; no Western-grouped
+  rupee text left; 0 script errors.
+- India demo: ₹28,92,600 with ₹24L–₹32L axes.
+- Canadian company unchanged: $53,596,820.06 with $M axes.
+- API: IN4 insights say "INR 2,48,500.00"; Canadian insights unchanged.
+
+Remaining: full round r241a.

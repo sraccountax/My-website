@@ -63,7 +63,9 @@
   const moneyStrings = cents => {
     const abs = Math.abs(cents), whole = Math.floor(abs / 100), frac = String(abs % 100).padStart(2, '0');
     const grouped = (sep) => String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
-    return [`${grouped(',')}.${frac}`, `${whole}.${frac}`, `${grouped(' ')},${frac}`, `${whole},${frac}`, `${grouped('.')},${frac}`, `${grouped(' ')},${frac}`];
+    // R241 V-77: also the Indian grouping (2,88,500.00), so a rupee invoice's amounts are found on the page.
+    const indian = String(whole).replace(/(\d)(?=(\d\d)+\d(?!\d))/g, '$1,');
+    return [`${grouped(',')}.${frac}`, `${indian}.${frac}`, `${whole}.${frac}`, `${grouped(' ')},${frac}`, `${whole},${frac}`, `${grouped('.')},${frac}`, `${grouped(' ')},${frac}`];
   };
 
   // The row that holds a value, preferring one whose text (or the row above) carries the field's label.

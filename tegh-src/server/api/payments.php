@@ -392,7 +392,7 @@ function post_party_payment(array $user, array $company, array $input): never
             // R199 (group audit G-17): say how much is open and how much is extra, so the form can offer to record the
             // extra as an advance (an unapplied payment to the same party) in a second step.
             $openF = (int)$document['foreign_balance_cents'];
-            fail('Payment cannot exceed the document balance of ' . number_format($openF / 100, 2) . '. Record ' . number_format(($foreignAmount - $openF) / 100, 2) . ' as an advance to the ' . ($type === 'customer' ? 'customer' : 'vendor') . ' instead.', 422, 'payment_exceeds_balance');
+            fail('Payment cannot exceed the document balance of ' . tegh_amount_text($openF, (string)($document['currency'] ?? '')) . '. Record ' . tegh_amount_text($foreignAmount - $openF, (string)($document['currency'] ?? '')) . ' as an advance to the ' . ($type === 'customer' ? 'customer' : 'vendor') . ' instead.', 422, 'payment_exceeds_balance');
         }
 
         $account = company_account($companyId, $paymentAccountId);

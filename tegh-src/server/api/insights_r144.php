@@ -28,7 +28,7 @@ function tegh_ins_money(int $cents, string $currency = ''): string
     $sign = $cents < 0 ? '-' : '';
     // R181: amounts are in the company's base currency; CAD keeps the R180 "$" form.
     if ($currency === '') $currency = (string)($GLOBALS['tegh_company_currency'] ?? 'CAD');
-    return $sign . ($currency === 'CAD' ? '$' : $currency . ' ') . number_format(abs($cents) / 100, 2);
+    return $sign . ($currency === 'CAD' ? '$' : $currency . ' ') . tegh_amount_text(abs($cents), $currency);
 }
 
 function tegh_ins_col(string $sql, array $params = []): mixed

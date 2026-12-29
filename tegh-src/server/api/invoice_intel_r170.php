@@ -247,7 +247,7 @@ function r170_words(string $text): array
 function r170_money(int $cents, string $currency = ''): string
 {
     $sign = $cents < 0 ? '-' : '';
-    $value = number_format(abs($cents) / 100, 2, '.', ',');
+    $value = tegh_amount_text(abs($cents), $currency !== '' ? $currency : 'CAD');
     return $sign . ($currency !== '' && $currency !== 'CAD' ? $currency . ' ' : '$') . $value;
 }
 

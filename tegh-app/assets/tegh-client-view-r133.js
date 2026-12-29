@@ -8,7 +8,7 @@
   const token=(()=>{const m=/[#&]t=([^&]+)/.exec(location.hash);return m?decodeURIComponent(m[1]):''})();
   let me=null,currency='CAD';
   const today=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
-  const money=(cents,cur=currency)=>{const n=Number(cents||0)/100;try{return new Intl.NumberFormat('en-CA',{style:'currency',currency:cur||'CAD'}).format(n)}catch{return (n<0?'-':'')+'$'+Math.abs(n).toFixed(2)}};
+  const money=(cents,cur=currency)=>{const n=Number(cents||0)/100;try{return new Intl.NumberFormat(cur==='INR'?'en-IN':'en-CA',{style:'currency',currency:cur||'CAD'})/* R241 V-77 */.format(n)}catch{return (n<0?'-':'')+'$'+Math.abs(n).toFixed(2)}};
   const dateText=v=>{if(!/^\d{4}-\d{2}-\d{2}/.test(String(v||'')))return String(v??'');const [y,m,d]=String(v).slice(0,10).split('-').map(Number);return new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(y,m-1,d)))};
   async function api(route,{method='GET',json,params}={}){
     const url=new URL('/api/index.php',location.origin);url.searchParams.set('route',route);url.searchParams.set('v','5990');

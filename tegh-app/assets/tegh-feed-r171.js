@@ -44,7 +44,7 @@
 
   const money = amount => {
     if (!amount || typeof amount.cents !== 'number') return '';
-    try { return new Intl.NumberFormat('en-CA', {style: 'currency', currency: amount.currency || 'CAD'}).format(Math.abs(amount.cents) / 100); } catch (_) { return (Math.abs(amount.cents) / 100).toFixed(2); }
+    try { return new Intl.NumberFormat(amount.currency === 'INR' ? 'en-IN' : 'en-CA', {style: 'currency', currency: amount.currency || 'CAD'}) /* R241 V-77 */.format(Math.abs(amount.cents) / 100); } catch (_) { return (Math.abs(amount.cents) / 100).toFixed(2); }
   };
   const when = iso => {
     const at = new Date(iso), diff = (Date.now() - at.getTime()) / 1000;
@@ -101,7 +101,7 @@
     const link = !many && post.link ? ` data-feed-open="${esc(post.link.type)}" data-feed-id="${esc(post.link.id)}"` : '';
     const amount = !many && post.amount ? `<span class="tf-amount${post.amount.cents < 0 ? ' is-out' : ''}">${post.amount.cents < 0 ? '−' : ''}${esc(money(post.amount))}</span>` : '';
     const list = many ? `<details class="tf-more"><summary>Show all ${post.members.length}</summary><ul>${post.members.map(m => `<li>${m.link ? `<button type="button" class="tf-sub" data-feed-open="${esc(m.link.type)}" data-feed-id="${esc(m.link.id)}">` : '<span class="tf-sub">'}${esc(m.text.replace(/^posted a bank transaction: /, ''))}${m.amount ? ` <b>${m.amount.cents < 0 ? '−' : ''}${esc(money(m.amount))}</b>` : ''}${m.link ? '</button>' : '</span>'}</li>`).join('')}</ul></details>` : '';
-    return `<article class="tf-post${fresh ? ' is-new' : ''}${link ? ' is-link' : ''}" aria-posinset="${index + 1}" aria-setsize="${total}" data-feed-post="${esc(post.id)}"${link} ${link ? 'tabindex="0" role="button"' : 'tabindex="-1"'}>
+    return `<article class="tf-post${fresh ? ' is-new' : ''}${link ? ' is-link' : ''}" aria-posinset="${index + 1}" aria-setsize="${total}" data-feed-post="${esc(post.id)}"${link} ${link ? 'tabindex="0" aria-keyshortcuts="Enter"' : 'tabindex="-1"'}>
       <span class="tf-avatar tf-tone-${tone(post.actor.name)}" aria-hidden="true">${esc(initials(post.actor.name))}</span>
       <div class="tf-body">
         <p class="tf-line"><b>${post.actor.you ? 'You' : esc(post.actor.name)}</b> ${esc(text)}${fresh ? '<span class="tf-new">New</span>' : ''}</p>
@@ -120,7 +120,7 @@
     let day = '', html = '';
     posts.forEach((post, i) => {
       const label = dayLabel(post.at);
-      if (label !== day) { day = label; html += `<h4 class="tf-day">${esc(label)}</h4>`; }
+      if (label !== day) { day = label; html += `<div class="tf-day" role="none">${esc(label)}</div>`; /* R215: no heading inside role=feed */ }
       html += postMarkup(post, i, posts.length);
     });
     return html + (state.next ? `<button type="button" class="tf-older" data-feed-older${loading ? ' disabled' : ''}>${loading ? 'Loading…' : 'Show older activity'}</button>` : '<p class="tf-end">That’s everything.</p>');
@@ -142,7 +142,7 @@
     if (phone && root.dataset.userOpened !== '1') root.dataset.open = '0';
     const open = root.dataset.open === '1';
     root.classList.toggle('is-phone', phone);
-    root.hidden = !onHome();
+    root.hidden = !onHome() || barred();
     const docked = !root.hidden && open && !phone && fits();
     root.classList.toggle('is-docked', docked);
     root.classList.toggle('is-floating', !root.hidden && open && !phone && !docked);
@@ -199,6 +199,8 @@
         if (mode === 'reset' && !lastSeen() && state.latest) savePref({[lastSeenKey()]: state.latest});
       }
     } catch (error) {
+      // R221 F-05: a role that may not read the audit history (stock keeper) gets no feed at all, not a refusal message.
+      if (['permission_forbidden', 'role_forbidden'].includes(error?.code)) state.forbiddenCompany = state.company;
       state.error = error?.message || 'The feed could not be loaded.';
     } finally {
       loading = false; render(); markSeen();
@@ -224,9 +226,13 @@
     timer = setInterval(() => { if (root && !root.hidden && document.visibilityState === 'visible') load('newer'); }, POLL_MS);
   }
 
+  // R221 L-29: a role without audit.view (stock keeper) never sees the feed. Decided from the role first, so the feed button
+  // does not appear while the first request is on its way; a refusal from the server also hides it.
+  function barred() { return ctx?.canSeeFeed?.() === false || (!!state.company && state.forbiddenCompany === state.company); }
+
   function sync() {
     if (!root) return;
-    const show = onHome();
+    const show = onHome() && !barred();
     const company = companyFromHash() || ctx?.companyId?.() || '';
     root.hidden = !show;
     if (!show) { root.dataset.userOpened = ''; document.documentElement.classList.remove('tf-sheet-open', 'tf-docked'); if (pill) pill.hidden = true; return; }
@@ -281,7 +287,7 @@
     // The portal redraws pages without always changing the address; watch the page stack as well.
     const stage = document.querySelector('.stage') || document.body;
     new MutationObserver(() => {
-      const hidden = !onHome();
+      const hidden = !onHome() || barred();
       if (hidden !== root.hidden) { sync(); return; }
       if (!hidden && pill && !pill.isConnected) render();
     }).observe(stage, {childList: true, subtree: true});
@@ -289,7 +295,7 @@
   }
 
   window.TeghCompanyFeed = {
-    // ctx: {api, openRecord(type,id), companyId(), companyName(), canSeePayroll()}
+    // ctx: {api, openRecord(type,id), companyId(), companyName(), canSeePayroll(), canSeeFeed()}
     mount(context) {
       ctx = context;
       if (!root) { build(); schedule(); }

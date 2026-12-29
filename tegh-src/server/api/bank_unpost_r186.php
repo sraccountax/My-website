@@ -152,7 +152,7 @@ function r186_unpost_lookup(string $companyId, string $transactionId, bool $lock
 function r186_unpost_effects(array $info): array
 {
     $tx = $info['tx']; $p = $info['payment']; $customer = $p !== null && (string)$p['payment_type'] === 'customer';
-    $money = static fn(int $c): string => '$' . number_format($c / 100, 2);
+    $money = static fn(int $c): string => (($GLOBALS['tegh_company_currency'] ?? 'CAD') === 'CAD' ? '$' : $GLOBALS['tegh_company_currency'] . ' ') . tegh_amount_text($c); // R241 V-77: the company's currency, not always $
     $back = 'The line returns to Unposted in Match and Post, so you can post it again.';
     if (!empty($info['ownerCorrection'])) {
         $l = $info['linked'];

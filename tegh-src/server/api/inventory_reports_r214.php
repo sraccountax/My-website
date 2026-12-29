@@ -44,7 +44,7 @@ function tegh_report_inventory_r214(array $company, array $d, array $p): array
         $inv->execute([$companyId, $p['asOf'], $s['inventory_account_id']]);
         $ledger = (int)$inv->fetchColumn();
         $m['controlTotals']['inventoryAccount'] = ['ledgerCents' => $ledger, 'stockCents' => $totals['valueCents'], 'differenceCents' => $ledger - $totals['valueCents'], 'status' => $ledger === $totals['valueCents'] ? 'reconciled' : 'difference'];
-        if ($ledger !== $totals['valueCents']) $m['exceptions'][] = ['code' => 'inventory_ledger_difference', 'message' => 'The Inventory account differs from the stock records by ' . number_format(($ledger - $totals['valueCents']) / 100, 2) . '. Look for manual journals to the Inventory account.'];
+        if ($ledger !== $totals['valueCents']) $m['exceptions'][] = ['code' => 'inventory_ledger_difference', 'message' => 'The Inventory account differs from the stock records by ' . tegh_amount_text($ledger - $totals['valueCents']) . '. Look for manual journals to the Inventory account.'];
         return $m;
     }
 

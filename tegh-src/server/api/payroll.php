@@ -756,8 +756,8 @@ function payroll_posting_memo(array $company, array $run, array $items): string
     if (!$employee) return 'Payroll · 1 employee · Period ' . $period . ' · Pay date ' . $payDate;
     $currency = (string)($company['currency'] ?? 'CAD');
     $compensation = (string)$employee['pay_type'] === 'hourly'
-        ? 'Hourly rate ' . number_format((int)$employee['hourly_rate_cents'] / 100, 2, '.', ',') . ' ' . $currency
-        : 'Yearly salary ' . number_format((int)$employee['annual_salary_cents'] / 100, 2, '.', ',') . ' ' . $currency;
+        ? 'Hourly rate ' . tegh_amount_text((int)$employee['hourly_rate_cents'], (string)$currency) . ' ' . $currency
+        : 'Yearly salary ' . tegh_amount_text((int)$employee['annual_salary_cents'], (string)$currency) . ' ' . $currency;
     return mb_substr('Payroll · ' . trim((string)$employee['first_name'] . ' ' . (string)$employee['last_name'])
         . ' · ' . $compensation . ' · Period ' . $period . ' · Pay date ' . $payDate, 0, 500);
 }

@@ -1,5 +1,5 @@
   /** @param {unknown} cents whole cents @param {string} [currency] @returns {string} */
-  const money = (cents, currency=baseCur()) => {const loc=numberLocale(),key=loc+'|'+currency;let f=moneyFormats.get(key);if(!f){f=new Intl.NumberFormat(loc,{style:'currency',currency});if((f.resolvedOptions().maximumFractionDigits??2)<2)f=new Intl.NumberFormat(loc,{style:'currency',currency,maximumFractionDigits:2});moneyFormats.set(key,f)}return f.format((Number(cents)||0)/100)};
+  const money = (cents, currency=baseCur()) => {/* R241 V-77: rupee amounts always use Indian digit grouping (2,88,500), also for Indian companies outside the India Edition */const loc=currency==='INR'?'en-IN':numberLocale(),key=loc+'|'+currency;let f=moneyFormats.get(key);if(!f){f=new Intl.NumberFormat(loc,{style:'currency',currency});if((f.resolvedOptions().maximumFractionDigits??2)<2)f=new Intl.NumberFormat(loc,{style:'currency',currency,maximumFractionDigits:2});moneyFormats.set(key,f)}return f.format((Number(cents)||0)/100)};
   // R161: id lookups for row buttons; a register binding 5,000 rows searched the whole list once per button.
   const byIdIndex=new WeakMap();
   /** @template {{id?:unknown}} T @param {T[]|unknown} list @param {unknown} id @returns {T|undefined} */

@@ -14,7 +14,7 @@
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
   const esc = (value) => String(value ?? '').replace(/[&<>'"]/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[character]));
   const cents = (value) => Number.isFinite(Number(value)) ? Math.round(Number(value)) : 0;
-  const money = (value, currency = 'CAD') => new Intl.NumberFormat('en-CA',{style:'currency',currency,minimumFractionDigits:2,maximumFractionDigits:2}).format(cents(value)/100);
+  const money = (value, currency = 'CAD') => new Intl.NumberFormat(currency === 'INR' ? 'en-IN' : 'en-CA',/* R241 V-77 */{style:'currency',currency,minimumFractionDigits:2,maximumFractionDigits:2}).format(cents(value)/100);
   const date = (value) => value ? new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(`${String(value).slice(0,10)}T12:00:00Z`)) : '—';
   const dateTime = (value) => value ? new Intl.DateTimeFormat('en-CA',{dateStyle:'medium',timeStyle:'short'}).format(new Date(value)) : '—';
   const companyId = () => localStorage.getItem('sr-accountax-company') || authCache?.companies?.[0]?.id || '';
@@ -129,7 +129,7 @@
     const period=months.length?`${date(months[0].periodStart)} – ${date(months.at(-1).periodEnd)}`:'No posted period';
     $('[data-dashboard-profit-period]',body).textContent=period;
     // R125: one plain sentence under the totals, so the chart answers "am I making money?".
-    const plain=$('[data-dashboard-profit-plain]',body);if(plain){const net=totals[2],span=months.length===1?'this month':`these ${months.length} months`;plain.textContent=!months.length?'No income or expenses recorded yet.':net>=0?`Over ${span} you earned ${money(net,currency)} more than you spent.`:`Over ${span} you spent ${money(-net,currency)} more than you earned.`;plain.dataset.tone=net>=0?'good':'bad';}
+    const plain=$('[data-dashboard-profit-plain]',body);if(plain){const net=totals[2],span=months.length===1?'this month':`these ${months.length} months`;plain.textContent=!months.length||(!Number(totals[0])&&!Number(totals[1]))?`No income or expenses posted in ${span} yet.`:net>=0?`Over ${span} you earned ${money(net,currency)} more than you spent.`:`Over ${span} you spent ${money(-net,currency)} more than you earned.`;plain.dataset.tone=(!Number(totals[0])&&!Number(totals[1]))?'neutral':net>=0?'good':'bad';}
     const netLabel=$('[data-dashboard-profit-total="2"]',body)?.previousElementSibling;if(netLabel)netLabel.textContent=totals[2]<0?'Loss':'Profit';
     $('[data-sites-profit]',body).onclick=()=>window.TeghPortal?.openFinancialReport?.('profit-loss',months.length?{start:months[0].periodStart,end:months.at(-1).periodEnd}:{});
     const chart=$('[data-dashboard-profit-chart]',body);chart.innerHTML=signedProfitLossChart(months,currency,period,chart.clientWidth||520)+exactTable(['Month','Income','Expenses','Net profit'],months.map(row=>[row.label,money(row.incomeCents,currency),money(row.expenseCents,currency),money(row.netIncomeCents,currency)]),'Posted monthly figures');chart.dataset.ready='true';chart.removeAttribute('role');
@@ -172,7 +172,10 @@
       page.dataset.tegh5300Dashboard='ready';
       void preferenceRequest.then(prefs=>{if(!current()||!prefs)return;const saved=prefs.dashboardWidgets?.[originMode]?.widgetIds;if(!Array.isArray(saved))return;state.widgetIds=saved.filter(id=>WIDGETS.includes(id));renderDashboard(host,state.data,state.widgetIds,state)});
     }
-    catch(error){if(!current())return;host.innerHTML=errorMarkup(error,'Dashboard widgets');const primary=$('[data-dashboard-profit-chart]',page);if(primary){primary.innerHTML=errorMarkup(error,'Posted income and expenses');primary.dataset.ready='error';$('[data-tegh5300-retry]',primary)?.addEventListener('click',()=>{host.remove();enhanceDashboard(page)})}$('[data-tegh5300-retry]',host)?.addEventListener('click',()=>{host.remove();enhanceDashboard(page)});page.dataset.tegh5300Dashboard='error';const customize=$('[data-dashboard-customize]',page);if(customize){customize.disabled=false;customize.title='Reload dashboard options';customize.onclick=()=>{host.remove();enhanceDashboard(page)}}}
+    catch(error){if(!current())return;
+      // R221 L-26: a role without report access (for example a stock keeper) gets no charts or widgets instead of a refusal error.
+      if(['role_forbidden','permission_forbidden'].includes(error?.code)){host.remove();$('.r17-dashboard-charts',page)?.remove();page.dataset.tegh5300Dashboard='not-permitted';return}
+      host.innerHTML=errorMarkup(error,'Dashboard widgets');const primary=$('[data-dashboard-profit-chart]',page);if(primary){primary.innerHTML=errorMarkup(error,'Posted income and expenses');primary.dataset.ready='error';$('[data-tegh5300-retry]',primary)?.addEventListener('click',()=>{host.remove();enhanceDashboard(page)})}$('[data-tegh5300-retry]',host)?.addEventListener('click',()=>{host.remove();enhanceDashboard(page)});page.dataset.tegh5300Dashboard='error';const customize=$('[data-dashboard-customize]',page);if(customize){customize.disabled=false;customize.title='Reload dashboard options';customize.onclick=()=>{host.remove();enhanceDashboard(page)}}}
   }
 
   function forecastChart(forecast) {

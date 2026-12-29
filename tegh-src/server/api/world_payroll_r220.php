@@ -428,7 +428,7 @@ function tegh_wp_store_lines(string $companyId, string $runId, array $employees,
     unset($emp, $line);
     foreach ($employees as $e) {
         $t = tegh_wp_totals($e['lines'], $components);
-        if ($t['net'] < 0) fail($e['name'] . ': deductions (' . number_format($t['deductions'] / 100, 2) . ') are more than gross pay (' . number_format($t['gross'] / 100, 2) . ').', 422, 'world_payroll_net_negative');
+        if ($t['net'] < 0) fail($e['name'] . ': deductions (' . tegh_amount_text($t['deductions']) . ') are more than gross pay (' . tegh_amount_text($t['gross']) . ').', 422, 'world_payroll_net_negative');
         foreach ($sum as $k => $_) $sum[$k] += $t[$k];
     }
     db()->prepare('UPDATE world_pay_runs SET lines_json=?, gross_cents=?, deductions_cents=?, employer_cents=?, net_cents=? WHERE company_id=? AND id=?')

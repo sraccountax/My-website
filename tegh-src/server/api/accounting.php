@@ -2506,7 +2506,7 @@ function reconciliation_save_service(array $user, array $company, array $input):
     $statementBalance = (int)$position['bank']['closingCents'];
     $bookBalance = (int)$position['book']['closingCents'];
     $difference = (int)$position['unexplainedCents'];
-    if ($status === 'complete' && $difference !== 0) fail('The bank and book balances differ by ' . number_format(abs($difference) / 100, 2) . ' ' . (string)$company['currency'] . ' that the reconciling items do not explain. Save it as a draft and review the transactions.', 409, 'reconciliation_unexplained_difference');
+    if ($status === 'complete' && $difference !== 0) fail('The bank and book balances differ by ' . tegh_amount_text(abs($difference), (string)$company['currency']) . ' ' . (string)$company['currency'] . ' that the reconciling items do not explain. Save it as a draft and review the transactions.', 409, 'reconciliation_unexplained_difference');
     $stmt = db()->prepare("SELECT COUNT(*) FROM bank_transactions bt JOIN reconciliation_items ri ON ri.bank_transaction_id=bt.id JOIN reconciliations prior ON prior.id=ri.reconciliation_id WHERE bt.bank_account_id=? AND bt.company_id=? AND bt.transaction_date BETWEEN ? AND ? AND prior.company_id=bt.company_id AND prior.status='complete'");
     $stmt->execute([$bankAccountId,$companyId,$periodStart,$periodEnd]);
     if($status==='complete' && (int)$stmt->fetchColumn()>0) fail('One or more bank-statement items in this period are already part of a completed reconciliation. Reopen the prior reconciliation instead of clearing them twice.',409,'bank_item_already_reconciled');

@@ -11,6 +11,24 @@ require_once __DIR__ . '/account_capabilities_v5990.php';
 ini_set('display_errors', '0');
 ini_set('log_errors', '1');
 
+/**
+ * R241 V-77: an amount as text with two decimals, for server-written messages, reminders and emails. Rupees use the Indian
+ * grouping (2,88,500.00); every other currency keeps the R181 form (288,500.00). With no currency, the open company's.
+ */
+function tegh_amount_text(int|float $cents, string $currency = ''): string
+{
+    if ($currency === '') $currency = (string)($GLOBALS['tegh_company_currency'] ?? 'CAD');
+    $plain = number_format(abs((float)$cents) / 100, 2, '.', ',');
+    $sign = $cents < 0 && $plain !== '0.00' ? '-' : '';
+    if (strtoupper($currency) !== 'INR') return $sign . $plain;
+    [$whole, $fraction] = explode('.', number_format(abs((float)$cents) / 100, 2, '.', ''));
+    if (strlen($whole) > 3) {
+        $last = substr($whole, -3); $rest = substr($whole, 0, -3);
+        $whole = ltrim(strrev(implode(',', str_split(strrev($rest), 2))), ',') . ',' . $last;
+    }
+    return $sign . $whole . '.' . $fraction;
+}
+
 function load_config(): array
 {
     $configured = getenv('SR_ACCOUNTAX_CONFIG');

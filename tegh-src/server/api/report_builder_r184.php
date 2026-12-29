@@ -565,7 +565,7 @@ function tegh_rb_filter_text(array $s, array $spec): string
     $parts = [];
     foreach ($spec['filters'] as $f) {
         [$label, , $type] = $s['fields'][$f['field']];
-        $fmt = static fn($v) => $type === 'money' ? number_format($v / 100, 2) : ($type === 'text' ? tegh_rb_label($f['field'], $v) : (string)$v);
+        $fmt = static fn($v) => $type === 'money' ? tegh_amount_text((int)$v) : ($type === 'text' ? tegh_rb_label($f['field'], $v) : (string)$v);
         $val = match (true) { $f['value'] === null => '', is_array($f['value']) && $f['op'] === 'between' => $fmt($f['value'][0]) . ' and ' . $fmt($f['value'][1]), is_array($f['value']) => implode(', ', array_map($fmt, $f['value'])), default => $fmt($f['value']) };
         $parts[] = trim($label . ' ' . $words[$f['op']] . ' ' . $val);
     }

@@ -115,7 +115,7 @@ function handle_advanced_asset_impair_r214(): never
         $posted = db()->prepare("SELECT COALESCE(SUM(depreciation_cents),0) FROM asset_depreciation_lines WHERE asset_id=? AND status='posted'");
         $posted->execute([$assetId]);
         $carrying = (int)$asset['original_cost_cents'] - (int)$posted->fetchColumn() - tegh_r214_impairment_total($assetId);
-        if ($recoverable >= $carrying) fail('The recoverable amount is not below the carrying amount (' . number_format($carrying / 100, 2) . '). No impairment is needed.', 422, 'asset_impairment_not_needed');
+        if ($recoverable >= $carrying) fail('The recoverable amount is not below the carrying amount (' . tegh_amount_text($carrying) . '). No impairment is needed.', 422, 'asset_impairment_not_needed');
         $loss = $carrying - $recoverable;
         $impId = new_id('impair');
         $entry = add_journal_entry($user, $companyId, $date, 'asset_impairment', $impId, 'Impairment · ' . (string)$asset['name'] . ' · ' . $reason, [

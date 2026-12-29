@@ -339,7 +339,7 @@ function handle_inventory_r214(string $rest): never
             $qty = (int)$item['qty_milli']; $value = (int)$item['value_cents'];
             if ($qty <= 0) fail('There is no stock of this item to write down.', 409, 'inventory_writedown_no_stock');
             $nrv = (int)round($nrvUnit * $qty / 1000);
-            if ($nrv >= $value) fail('Net realisable value (' . number_format($nrv / 100, 2) . ') is not below cost (' . number_format($value / 100, 2) . '). No write-down is needed.', 422, 'inventory_writedown_not_needed');
+            if ($nrv >= $value) fail('Net realisable value (' . tegh_amount_text($nrv) . ') is not below cost (' . tegh_amount_text($value) . '). No write-down is needed.', 422, 'inventory_writedown_not_needed');
             $loss = $value - $nrv;
             // Reduce the cost layers in proportion to their remaining value.
             $layers = db()->prepare('SELECT id, remaining_value_cents FROM inventory_layers WHERE company_id=? AND item_id=? AND remaining_milli>0 ORDER BY seq FOR UPDATE');

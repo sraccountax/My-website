@@ -133,7 +133,7 @@ function in6_compute(string $companyId, string $kind, string $documentId, ?strin
     foreach ($docs->fetchAll(PDO::FETCH_ASSOC) as $p) { $priorTotal += (int)$p['s']; if (!isset($taken[$p['id']])) $prior[] = ['documentId' => $p['id'], 'number' => $p['number'], 'date' => $p['d'], 'baseCents' => (int)$p['s']]; }
     $overSingle = $single === null || $base > $single;
     $overYear = $yearly !== null && $priorTotal + $base > $yearly;
-    if (!$overSingle && !$overYear) { $out['reason'] = 'Below the limits of section ' . $section . ': this document ' . number_format($base / 100, 2) . ' (limit ' . number_format(($single ?? 0) / 100, 2) . '), the year ' . number_format(($priorTotal + $base) / 100, 2) . ($yearly !== null ? ' (limit ' . number_format($yearly / 100, 2) . ')' : '') . '. Nothing to deduct.'; return $out + ['priorYearCents' => $priorTotal]; }
+    if (!$overSingle && !$overYear) { $out['reason'] = 'Below the limits of section ' . $section . ': this document ' . number_format($base / 100, 2) . ' (limit ' . number_format(($single ?? 0) / 100, 2) . '), the year ' . tegh_amount_text($priorTotal + $base, 'INR') . ($yearly !== null ? ' (limit ' . tegh_amount_text($yearly, 'INR') . ')' : '') . '. Nothing to deduct.'; return $out + ['priorYearCents' => $priorTotal]; }
     $catch = $overYear && $yearly !== null && $priorTotal <= $yearly ? $prior : [];
     if ($overYear && $priorTotal > $yearly) $catch = []; // limit crossed earlier: earlier documents were dealt with then
     $fullBase = $base + array_sum(array_column($catch, 'baseCents'));
@@ -180,7 +180,7 @@ function in6_post(array $user, array $company, array $input): array
         $tcsInvoice = null;
         if ($kind === 'tds') {
             if ((string)$doc['currency'] !== 'INR') fail('TDS is recorded on rupee vendor invoices only.', 422, 'india_tds_currency');
-            if ((int)$doc['balance_cents'] < $c['amountCents']) fail('The TDS (' . number_format($c['amountCents'] / 100, 2) . ') is more than the unpaid balance of the vendor invoice. Record TDS before paying the vendor in full.', 409, 'india_tds_balance');
+            if ((int)$doc['balance_cents'] < $c['amountCents']) fail('The TDS (' . tegh_amount_text($c['amountCents'], 'INR') . ') is more than the unpaid balance of the vendor invoice. Record TDS before paying the vendor in full.', 409, 'india_tds_balance');
             $je = add_journal_entry($user, $companyId, $date, 'india_tds', $id, 'TDS u/s ' . $c['section'] . ' on vendor invoice ' . $doc['number'] . ' · ' . $doc['party'], [
                 ['accountId' => $ctrl, 'debitCents' => $c['amountCents'], 'creditCents' => 0, 'memo' => 'TDS deducted · ' . $doc['number']],
                 ['accountId' => $account, 'debitCents' => 0, 'creditCents' => $c['amountCents'], 'memo' => 'TDS u/s ' . $c['section'] . ' · ' . $doc['party']]]);
@@ -195,7 +195,7 @@ function in6_post(array $user, array $company, array $input): array
                 ['accountId' => $account, 'debitCents' => 0, 'creditCents' => $c['amountCents'], 'memo' => 'TCS u/s ' . $c['section'] . ' · ' . $doc['party']]]);
             db()->prepare("INSERT INTO invoices (id,company_id,customer_id,number,issue_date,due_date,status,subtotal_cents,gst_hst_cents,pst_cents,tax_cents,tax_entry_mode,total_cents,balance_cents,message,currency,exchange_rate_micros,foreign_subtotal_cents,foreign_tax_cents,foreign_total_cents,foreign_balance_cents,issued_journal_entry_id)
                 VALUES (?,?,?,?,?,?,'sent',?,0,0,0,'none',?,?,?,'INR',1000000,?,0,?,?,?)")
-                ->execute([$tcsInvoice, $companyId, $doc['party_id'], $number, $date, $date, $c['amountCents'], $c['amountCents'], $c['amountCents'], 'Tax collected at source u/s ' . $c['section'] . ' on invoice ' . $doc['number'] . ' (' . number_format($c['rateMpct'] / 1000, 3) . '% of ' . number_format($c['baseCents'] / 100, 2) . ')', $c['amountCents'], $c['amountCents'], $c['amountCents'], $je]);
+                ->execute([$tcsInvoice, $companyId, $doc['party_id'], $number, $date, $date, $c['amountCents'], $c['amountCents'], $c['amountCents'], 'Tax collected at source u/s ' . $c['section'] . ' on invoice ' . $doc['number'] . ' (' . number_format($c['rateMpct'] / 1000, 3) . '% of ' . tegh_amount_text($c['baseCents'], 'INR') . ')', $c['amountCents'], $c['amountCents'], $c['amountCents'], $je]);
             db()->prepare('INSERT INTO invoice_lines (id,invoice_id,income_account_id,description,quantity_milli,unit_price_cents,tax_rate_bps,amount_cents,tax_cents,foreign_unit_price_cents,foreign_amount_cents,foreign_tax_cents) VALUES (?,?,?,?,1000,?,0,?,0,?,?,0)')
                 ->execute([new_id('iline'), $tcsInvoice, $account, 'TCS u/s ' . $c['section'] . ' on ' . $doc['number'], $c['amountCents'], $c['amountCents'], $c['amountCents'], $c['amountCents']]);
         }
