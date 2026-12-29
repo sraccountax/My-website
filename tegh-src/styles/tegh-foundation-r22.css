@@ -8736,3 +8736,13 @@ html[data-tegh-viewport="r17"] .r18-opening-filter label:not(.grow)>select{min-w
 @media (min-width:1100px){.srp-card.srp-faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;align-items:start}.srp-card.srp-faq>:not(details){grid-column:1/-1}}
 /* V-85: Tegh Assist's "No findings" message is a compact, centred note rather than a full-width empty card. */
 html .srp-page section.srp-card.tegh-agent-empty{justify-items:center;text-align:center;max-width:640px;width:100%;margin-left:auto;margin-right:auto}
+/* V-85: Match and Post's "Select Bank Transactions" prompt no longer stretches to the full height of the transaction list;
+   it is as tall as its message and stays in view while the list scrolls. */
+html[data-tegh-shell] .r28-banking-grid>.r28-detail-panel:has(>.r28-workspace-empty){align-self:start;position:sticky;top:0}
+html[data-tegh-shell] .r28-detail-panel>.r28-workspace-empty{min-height:300px}
+/* V-82: Expense Vouchers' "Book an imported bank transaction" box is marked full width but sat in the first column of the
+   three-column grid, beside Vendor and Date, 12 px lower because of its padding. It now takes its own row. */
+html[data-tegh-activity-shell="r22"] .r22-form-grid>label.full.srp-bank-source{grid-column:1/-1}
+/* V-85: Tax Code Report for a company with no tax codes explains what to add instead of one short line. */
+.srp-empty.r246-tcr-empty{display:grid;justify-items:center;gap:8px;max-width:560px;margin:12px auto;padding:28px 20px;text-align:center}
+.srp-empty.r246-tcr-empty p{margin:0;line-height:1.55}
