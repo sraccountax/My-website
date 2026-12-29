@@ -1,7 +1,10 @@
 #!/bin/bash
 # usage: styles-run.sh snap <tag> [cssDir]   |   styles-run.sh probe <tag> <probeCssDir>
 set -u; MODE=$1; T=$2; CSS=${3:-}; O=/srv/gate2/styles/$T; mkdir -p $O
-M=/srv/gate2/round-r241a/crawl-par4; L=company_d139071a05f7380ab82132d247f8b759; INE=company_ede24c8b089c1f34d77ff41c10512d3e; UK=company_bcffb083d21d217a7e7cb4c89c14bc6f
+# Company ids and menus come from a gate2 round (default: the newest finished one; ROUND=r243a to pick one).
+R=${ROUND:-$(ls -d /srv/gate2/round-r* | while read d; do grep -q "GATE2 ROUND DONE" $d/round.log 2>/dev/null && echo ${d##*/round-}; done | sort -V | tail -1)}
+M=/srv/gate2/round-$R/crawl-par4; IDS=$(grep -m1 '^L=' /srv/gate2/round-$R/round.log) || { echo "no ids in round $R"; exit 2; }
+eval "$(echo "$IDS" | tr ' ' '\n' | grep -E '^(L|INE|UK)=company_[0-9a-f]{32}$')"; echo "styles-run: round $R, L=$L"
 cd /srv/gate/t && . ./gate2-env.sh && . ./test-creds.env
 s(){ G=; case $3 in guided*) G=guided;; esac; if [ $MODE = snap ]; then MODE=$G CSS_DIR=$CSS timeout 1800 node style-snapshot.mjs $1 $M/$2-menu.json $O/$3.json.gz $4 $5 2>&1 | tail -1 | sed "s/^/$3: /";
      else MODE=$G timeout 2400 node style-probe.mjs $1 $M/$2-menu.json $CSS $O/$3.json $4 $5 2>&1 | tail -1 | sed "s/^/$3: /"; fi; }
