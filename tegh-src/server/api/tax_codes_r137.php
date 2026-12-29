@@ -82,6 +82,90 @@ function tegh_tax_codes_ready(): bool
     return $ready = true;
 }
 
+/* ------------------------------------------------------------------ Stage 5: future-dated tax rates
+ * A tax code's component rate can change on a future date. tax_code_components.rate_mpct is the rate before any
+ * change; each row of tax_code_rate_changes sets the rate of one component (by name, because components are
+ * re-created on every save) from its effective date. The rate used for a document is the latest change on or before
+ * the document date, else the original rate. Saved documents keep the tax they were saved with (document_tax_lines),
+ * so posted history never changes. Lookups without a document date use today's date (Canada).
+ */
+function tegh_tax_rate_changes_schema(): void
+{
+    db()->exec("CREATE TABLE IF NOT EXISTS tax_code_rate_changes (
+      id VARCHAR(64) NOT NULL PRIMARY KEY,
+      company_id VARCHAR(64) NOT NULL,
+      tax_code_id VARCHAR(64) NOT NULL,
+      component_name VARCHAR(40) NOT NULL,
+      rate_mpct INT NOT NULL,
+      effective_from DATE NOT NULL,
+      created_by VARCHAR(64) NULL,
+      created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      UNIQUE KEY tax_code_rate_changes_uq (tax_code_id, component_name, effective_from),
+      KEY tax_code_rate_changes_company (company_id, effective_from),
+      CONSTRAINT tax_code_rate_changes_code_fk FOREIGN KEY (tax_code_id) REFERENCES tax_codes(id) ON DELETE CASCADE,
+      CONSTRAINT tax_code_rate_changes_rate_ck CHECK (rate_mpct >= 0 AND rate_mpct <= 50000)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+}
+
+function tegh_tax_rate_changes_ready(bool $create = false): bool
+{
+    static $ready = false;
+    if ($ready) return true;
+    if (schema_table_exists('tax_code_rate_changes')) return $ready = true;
+    if (!$create || db()->inTransaction() || !schema_table_exists('tax_codes')) return false;
+    tegh_tax_rate_changes_schema();
+    return $ready = schema_table_exists('tax_code_rate_changes');
+}
+
+/** The document date whose tax rates apply; null means today. Set by the code that saves a dated document. */
+function tegh_tax_as_of(?string $date = null, bool $set = false): ?string
+{
+    static $asOf = null;
+    if ($set) $asOf = ($date !== null && preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) ? $date : null;
+    return $asOf;
+}
+
+function tegh_tax_set_as_of(?string $date): void
+{
+    tegh_tax_as_of($date, true);
+}
+
+function tegh_tax_today(): string
+{
+    return function_exists('canadian_today') ? canadian_today() : gmdate('Y-m-d');
+}
+
+/** @return array<string, list<array{name:string,rateMpct:int,effectiveFrom:string}>> rate changes by tax code id, oldest first */
+function tegh_tax_rate_changes(string $companyId): array
+{
+    if (!tegh_tax_rate_changes_ready()) return [];
+    $q = db()->prepare('SELECT tax_code_id, component_name, rate_mpct, effective_from FROM tax_code_rate_changes WHERE company_id=? ORDER BY effective_from, component_name');
+    $q->execute([$companyId]);
+    $by = [];
+    foreach ($q->fetchAll(PDO::FETCH_ASSOC) as $r) $by[(string)$r['tax_code_id']][] = ['name' => (string)$r['component_name'], 'rateMpct' => (int)$r['rate_mpct'], 'effectiveFrom' => (string)$r['effective_from']];
+    return $by;
+}
+
+/** Apply the rate changes in effect on $date to one public tax code; adds rateChanges for the settings screen. */
+function tegh_tax_code_at(array $code, array $changes, string $date): array
+{
+    $today = tegh_tax_today();
+    $byName = [];
+    foreach ($changes as $c) $byName[mb_strtolower($c['name'])][] = $c;
+    foreach ($code['components'] as &$comp) {
+        $comp['originalRateMpct'] = $comp['rateMpct'];
+        foreach ($byName[mb_strtolower($comp['name'])] ?? [] as $c) if ($c['effectiveFrom'] <= $date) $comp['rateMpct'] = $c['rateMpct'];
+    }
+    unset($comp);
+    $code['totalRateMpct'] = array_sum(array_map(static fn(array $c): int => (int)$c['rateMpct'], $code['components']));
+    $dates = [];
+    foreach ($changes as $c) $dates[$c['effectiveFrom']][] = ['name' => $c['name'], 'rateMpct' => $c['rateMpct']];
+    ksort($dates);
+    $code['rateChanges'] = array_map(static fn(string $d, array $comps): array => ['effectiveFrom' => $d, 'inEffect' => $d <= $today, 'components' => $comps], array_keys($dates), array_values($dates));
+    $code['ratesAsOf'] = $date;
+    return $code;
+}
+
 function tax_setup_mode(array $company): string
 {
     return (string)($company['tax_setup_mode'] ?? 'legacy') === 'codes' ? 'codes' : 'legacy';
@@ -98,7 +182,9 @@ function tax_codes_list(string $companyId, bool $includeInactive = false): array
     $c->execute([$companyId]);
     $by = [];
     foreach ($c->fetchAll(PDO::FETCH_ASSOC) as $r) $by[(string)$r['tax_code_id']][] = $r;
-    return array_map(static fn(array $r): array => tax_code_public($r, $by[(string)$r['id']] ?? []), $codes);
+    $changes = tegh_tax_rate_changes($companyId);
+    $date = tegh_tax_as_of() ?? tegh_tax_today();
+    return array_map(static fn(array $r): array => tegh_tax_code_at(tax_code_public($r, $by[(string)$r['id']] ?? []), $changes[(string)$r['id']] ?? [], $date), $codes);
 }
 
 function tax_code_public(array $r, array $components): array
@@ -362,8 +448,28 @@ function tax_code_save(array $user, array $company, array $input): array
         $before = db()->prepare('SELECT name,rate_mpct,sales_account_id,purchase_account_id,purchase_recoverable FROM tax_code_components WHERE tax_code_id=? ORDER BY sort_order'); $before->execute([$id]);
         $priorComponents = $before->fetchAll(PDO::FETCH_ASSOC);
         db()->prepare('DELETE FROM tax_code_components WHERE tax_code_id=? AND company_id=?')->execute([$id, $companyId]);
+        // Stage 5: the rate typed in the form is the rate in effect today. When a dated change is already in effect for
+        // a tax, that change takes the new rate and the original rate is kept, so documents dated earlier still use it.
+        $baseRate = static fn(array $c): int => $c['rate'];
+        if ($prior !== null && tegh_tax_rate_changes_ready()) {
+            $today = tegh_tax_today();
+            $priorBase = [];
+            foreach ($priorComponents as $pc) $priorBase[mb_strtolower((string)$pc['name'])] = (int)$pc['rate_mpct'];
+            $keep = array_map(static fn(array $c): string => mb_strtolower($c['name']), $clean);
+            $existing = db()->prepare('SELECT id, component_name, effective_from FROM tax_code_rate_changes WHERE tax_code_id=? AND company_id=? ORDER BY effective_from');
+            $existing->execute([$id, $companyId]);
+            $latestPast = [];
+            foreach ($existing->fetchAll(PDO::FETCH_ASSOC) as $row) {
+                $n = mb_strtolower((string)$row['component_name']);
+                if (!in_array($n, $keep, true)) { db()->prepare('DELETE FROM tax_code_rate_changes WHERE id=?')->execute([$row['id']]); continue; }
+                if ((string)$row['effective_from'] <= $today) $latestPast[$n] = (string)$row['id'];
+            }
+            $set = db()->prepare('UPDATE tax_code_rate_changes SET rate_mpct=? WHERE id=?');
+            foreach ($clean as $c) { $n = mb_strtolower($c['name']); if (isset($latestPast[$n])) $set->execute([$c['rate'], $latestPast[$n]]); }
+            $baseRate = static fn(array $c): int => isset($latestPast[mb_strtolower($c['name'])]) ? ($priorBase[mb_strtolower($c['name'])] ?? $c['rate']) : $c['rate'];
+        }
         $ins = db()->prepare('INSERT INTO tax_code_components(id,tax_code_id,company_id,name,rate_mpct,sales_account_id,purchase_account_id,purchase_recoverable,sort_order) VALUES(?,?,?,?,?,?,?,?,?)');
-        foreach ($clean as $c) $ins->execute([new_id('taxcomp'), $id, $companyId, $c['name'], $c['rate'], $c['sales'], $c['purchase'], $c['recoverable'] ? 1 : 0, $c['sort']]);
+        foreach ($clean as $c) $ins->execute([new_id('taxcomp'), $id, $companyId, $c['name'], $baseRate($c), $c['sales'], $c['purchase'], $c['recoverable'] ? 1 : 0, $c['sort']]);
         $switched = false;
         $mode = db()->prepare('SELECT tax_setup_mode FROM companies WHERE id=?'); $mode->execute([$companyId]);
         if ((string)$mode->fetchColumn() !== 'codes') { db()->prepare("UPDATE companies SET tax_setup_mode='codes' WHERE id=?")->execute([$companyId]); $switched = true; }
@@ -424,6 +530,9 @@ function handle_tax_codes(): never
         });
         json_response(['taxCode' => $result]);
     }
+    if (in_array($input['action'] ?? '', ['schedule-rate', 'unschedule-rate'], true)) {
+        json_response(tax_code_schedule($user, $company, $input), ($input['action'] === 'schedule-rate') ? 201 : 200);
+    }
     if (($input['action'] ?? '') === 'seed-canada') {
         require_company_role($company, 'owner', 'admin');
         $r = tax_codes_seed_canada($user, $companyId);
@@ -432,6 +541,63 @@ function handle_tax_codes(): never
     }
     $saved = tax_code_save($user, $company, $input);
     json_response(['taxCode' => tax_code_get($companyId, $saved['id'], false), 'switchedToTaxCodes' => $saved['switchedToTaxCodes']], request_method() === 'POST' ? 201 : 200);
+}
+
+/**
+ * Stage 5: schedule a rate change for a future date (action schedule-rate: id, effectiveFrom, components [{name,
+ * rateMpct|ratePercent}]) or cancel one that is not yet in effect (action unschedule-rate: id, effectiveFrom). A change
+ * already in effect is history and cannot be removed; edit the code to change today's rate instead.
+ */
+function tax_code_schedule(array $user, array $company, array $input): array
+{
+    $companyId = (string)$company['id'];
+    $id = clean_text($input['id'] ?? '', 'Tax code', 64);
+    $date = safe_date($input['effectiveFrom'] ?? '', 'Effective date');
+    $today = tegh_tax_today();
+    if ($date <= $today) fail('Choose a date after today. To change the rate from today, edit the tax code.', 422, 'tax_rate_change_date_invalid');
+    if ($date > (new DateTimeImmutable($today))->modify('+10 years')->format('Y-m-d')) fail('Choose a date within the next 10 years.', 422, 'tax_rate_change_date_invalid');
+    $schedule = ($input['action'] ?? '') === 'schedule-rate';
+    $wanted = [];
+    if ($schedule) {
+        $components = $input['components'] ?? null;
+        if (!is_array($components) || !$components || count($components) > 6) fail('Enter the new rate for at least one tax.', 422, 'tax_rate_change_components_invalid');
+        foreach ($components as $c) {
+            if (!is_array($c)) fail('A tax in this change is invalid.', 422, 'tax_rate_change_components_invalid');
+            $name = clean_text($c['name'] ?? '', 'Tax name', 40);
+            if (isset($c['rateMpct']) && $c['rateMpct'] !== '') $rate = filter_var($c['rateMpct'], FILTER_VALIDATE_INT);
+            elseif (isset($c['ratePercent']) && is_numeric($c['ratePercent'])) $rate = (int)round((float)$c['ratePercent'] * 1000);
+            else $rate = false;
+            if ($rate === false || $rate < 0 || $rate > 50000) fail($name . ': enter a rate from 0% to 50% (up to three decimals).', 422, 'tax_code_rate_invalid');
+            if (isset($wanted[mb_strtolower($name)])) fail('Each tax can have one new rate per date.', 422, 'tax_rate_change_components_invalid');
+            $wanted[mb_strtolower($name)] = [$name, (int)$rate];
+        }
+    }
+    if (!tegh_tax_rate_changes_ready(true)) fail('Dated tax rates need the database upgrade. Ask the platform owner to run it, then try again.', 503, 'tax_rate_changes_not_ready');
+    return db_transaction_retry(static function () use ($user, $companyId, $id, $date, $schedule, $wanted): array {
+        $q = db()->prepare('SELECT * FROM tax_codes WHERE id=? AND company_id=? FOR UPDATE'); $q->execute([$id, $companyId]); $code = $q->fetch(PDO::FETCH_ASSOC);
+        if (!$code) fail('That tax code no longer exists.', 404, 'tax_code_not_found');
+        $names = db()->prepare('SELECT name FROM tax_code_components WHERE tax_code_id=? AND company_id=?'); $names->execute([$id, $companyId]);
+        $known = [];
+        foreach ($names->fetchAll(PDO::FETCH_COLUMN) as $n) $known[mb_strtolower((string)$n)] = (string)$n;
+        if ($schedule) {
+            foreach ($wanted as $key => [$name, $rate]) if (!isset($known[$key])) fail($name . ' is not a tax in code ' . $code['code'] . '.', 422, 'tax_rate_change_component_unknown');
+            $up = db()->prepare('INSERT INTO tax_code_rate_changes(id,company_id,tax_code_id,component_name,rate_mpct,effective_from,created_by) VALUES(?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE rate_mpct=VALUES(rate_mpct)');
+            foreach ($wanted as $key => [$name, $rate]) $up->execute([new_id('taxrate'), $companyId, $id, $known[$key], $rate, $date, $user['id']]);
+        } else {
+            $del = db()->prepare('DELETE FROM tax_code_rate_changes WHERE tax_code_id=? AND company_id=? AND effective_from=?');
+            $del->execute([$id, $companyId, $date]);
+            if ($del->rowCount() === 0) fail('No rate change is scheduled for that date.', 404, 'tax_rate_change_not_found');
+        }
+        // Documents already saved with a date on or after the change keep the tax they were saved with.
+        $later = 0;
+        if (schema_table_exists('document_tax_lines')) {
+            $c = db()->prepare("SELECT COUNT(DISTINCT CONCAT(d.document_type,':',d.document_id)) FROM document_tax_lines d LEFT JOIN invoices i ON d.document_type='invoice' AND i.id=d.document_id LEFT JOIN bills b ON d.document_type='bill' AND b.id=d.document_id WHERE d.company_id=? AND d.tax_code_id=? AND COALESCE(i.issue_date,b.bill_date)>=?");
+            $c->execute([$companyId, $id, $date]); $later = (int)$c->fetchColumn();
+        }
+        audit_event($user, $companyId, $schedule ? 'tax_code.rate_scheduled' : 'tax_code.rate_unscheduled', 'tax_code', $id, ['code' => $code['code'], 'effectiveFrom' => $date,
+            'components' => $schedule ? array_map(static fn(array $w): array => ['name' => $w[0], 'rateMpct' => $w[1]], array_values($wanted)) : null]);
+        return ['taxCode' => tax_code_get($companyId, $id, false), 'effectiveFrom' => $date, 'savedDocumentsOnOrAfter' => $later];
+    });
 }
 
 /** R137: tax code for a bank-feed categorisation decision, or null (legacy rules / no tax). */

@@ -236,7 +236,7 @@ function r151_bill_input_values(array $company, array $input): array
     $vendor = $stmt->fetch();
     if (!$vendor) fail('Choose an active vendor.');
     $number = clean_text($input['number'] ?? '', 'Vendor invoice number', 60);
-    $billDate = safe_date($input['billDate'] ?? '', 'Vendor invoice date');
+    $billDate = safe_date($input['billDate'] ?? '', 'Vendor invoice date'); if (function_exists('tegh_tax_set_as_of')) tegh_tax_set_as_of($billDate); // Stage 5: tax rates of the document date
     assert_not_future_date($billDate, 'Vendor invoice date');
     assert_vendor_invoice_on_or_after_books_start($company, $billDate);
     $termsDays = filter_var($input['paymentTermsDays'] ?? $vendor['default_terms_days'], FILTER_VALIDATE_INT);
@@ -496,7 +496,7 @@ function r151_note_prepare_unlinked(array $company, array $input): array
     $reference = trim((string)($input['referenceNumber'] ?? ''));
     if ($reference === '' || mb_strlen($reference) > 60) fail('Enter the original invoice number (up to 60 characters).', 422, 'note_reference_required');
     if (preg_match('/[\x00-\x1f\x7f<>]/u', $reference)) fail('The invoice number contains characters that are not allowed.', 422, 'note_reference_invalid');
-    $date = safe_date($input['date'] ?? '', 'Note date');
+    $date = safe_date($input['date'] ?? '', 'Note date'); if (function_exists('tegh_tax_set_as_of')) tegh_tax_set_as_of($date); // Stage 5: tax rates of the document date
     assert_not_future_date($date, 'Note date');
     assert_period_open($companyId, $date);
     $currency = safe_currency_code($input['currency'] ?? $company['currency']);

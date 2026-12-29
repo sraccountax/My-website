@@ -1344,7 +1344,7 @@ function handle_advanced_recurring_invoice_run(): never
         $stmt->execute([$profileId, $companyId]);
         $profile = $stmt->fetch();
         if (!$profile || !(bool)$profile['active']) fail('Choose an active recurring invoice.');
-        $issueDate = (string)$profile['next_invoice_date'];
+        $issueDate = (string)$profile['next_invoice_date']; if (function_exists('tegh_tax_set_as_of')) tegh_tax_set_as_of($issueDate); // Stage 5: tax rates of the document date
         if ($issueDate > canadian_today()) fail('This recurring invoice is not due yet.');
         if ($profile['end_date'] !== null && $issueDate > (string)$profile['end_date']) fail('This recurring invoice has ended.');
         $customerStmt = db()->prepare('SELECT id, name, email, phone, billing_address, province, country FROM customers WHERE id = ? AND company_id = ? AND active = 1');

@@ -33,5 +33,5 @@ foreach (glob(__DIR__ . '/../api/*.php') as $path) {
 }
 foreach (array_keys($found) as $k) if (!isset($registered[$k]) && !in_array($k, $notSteps, true)) eq("schema change outside the upgrade: $k", 'not registered', 'registered in api/migration_runtime_p6.php');
 foreach (array_keys($registered) as $k) eq("registered step exists: $k", isset($found[$k]) || $k === 'migration_runtime_p6.php|tegh_runtime_p6_journal_txn_index', true);
-eq('registry size', count($registered), 36);
+eq('registry size', count($registered), 37);
 tegh_test_done();

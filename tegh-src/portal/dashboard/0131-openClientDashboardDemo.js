@@ -1,18 +1,55 @@
+  // Stage 5: the demo is shown in the viewer's country (their open company's country, else the browser's region):
+  // currency, realistic amounts, the name of the sales tax and made-up local names. The figures stay sample figures.
+  const R240_DEMO_COUNTRIES={
+    CA:{label:'Canada',currency:'CAD',scale:1,company:'Cedar & Co. (Sample)',tax:'GST/HST you owe',late:['Northwind Physio','Harbourfront Dental'],bills:'Metro Hydro, Bayview Property Management'},
+    IN:{label:'India',currency:'INR',scale:60,company:'Cedar & Co. Pvt Ltd (Sample)',tax:'GST you owe',taxDetail:'Output GST less input tax credit, from your books',late:['Lotus Physiotherapy','Seaview Dental Clinic'],bills:'City Power Supply, Hillside Property Services'},
+    GB:{label:'United Kingdom',currency:'GBP',scale:0.55,company:'Cedar & Co. Ltd (Sample)',tax:'VAT you owe',taxDetail:'Output VAT less input VAT, from your books',late:['Northwind Physio','Harbourside Dental'],bills:'Riverside Energy, Bayview Property Management'},
+    US:{label:'United States',currency:'USD',scale:0.73,company:'Cedar & Co. LLC (Sample)',tax:'Sales tax you owe',taxDetail:'Sales tax collected, from your books',late:['Northwind Physical Therapy','Harbor Dental'],bills:'Metro Power, Bayview Property Management'},
+    AU:{label:'Australia',currency:'AUD',scale:1.1,company:'Cedar & Co. Pty Ltd (Sample)',tax:'GST you owe',taxDetail:'GST collected less GST credits, from your books',late:['Northwind Physio','Harbourside Dental'],bills:'Metro Energy, Bayview Property Management'},
+    EU:{label:'Eurozone',currency:'EUR',scale:0.68,company:'Cedar & Co. (Sample)',tax:'VAT you owe',taxDetail:'Output VAT less input VAT, from your books',late:['Northwind Physio','Harbour Dental'],bills:'City Energy, Bayview Property Management'}
+  };
+  const R240_EURO=new Set(['AT','BE','CY','DE','EE','ES','FI','FR','GR','HR','IE','IT','LT','LU','LV','MT','NL','PT','SI','SK']);
+  function r240DemoCountry(){
+    const pick=code=>R240_DEMO_COUNTRIES[code]?code:R240_EURO.has(code)?'EU':'';
+    let co=null;try{co=companyAccess(authCache)}catch{}
+    const fromCompany=co?.country?pick(countryCodeOf(co.country)):'';if(fromCompany)return fromCompany;
+    const region=String((navigator.languages||[navigator.language||''])[0]||'').split('-')[1]||'';
+    return pick(region.toUpperCase())||'CA';
+  }
+  function r240LocaliseDemo(sample,code){
+    const c=R240_DEMO_COUNTRIES[code]||R240_DEMO_COUNTRIES.CA;if(code==='CA')return sample;
+    // Amounts are scaled and rounded to whole units so the sample reads naturally in that currency.
+    const round=x=>Math.round(x*c.scale/100)*100;
+    const walk=v=>Array.isArray(v)?v.map(walk):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,(k==='cents'||/Cents$/.test(k))&&typeof x==='number'?round(x):walk(x)])):v;
+    const out=walk(sample);
+    out.company={...out.company,name:c.company,currency:c.currency};
+    (out.headline?.bankAccounts||[]).forEach(a=>{a.currency=c.currency});
+    if(out.headline?.bankAccounts?.length)out.headline.bankBalanceCents=out.headline.bankAccounts.reduce((a,x)=>a+x.bookBalanceCents,0);
+    if(out.profit?.trend){out.profit.trend=out.profit.trend.map(round);out.profit.ytdCents=out.profit.trend[out.profit.trend.length-1];if(out.headline)out.headline.netIncomeYtdCents=out.profit.ytdCents;out.profit.expenseCents=out.profit.incomeCents-out.profit.ytdCents}
+    if(out.cash?.weeks?.length){const f=out.cash.weeks.filter(w=>w.forecast);const low=f.reduce((a,w)=>w.balanceCents<a.balanceCents?w:a,f[0]);out.cash.minimumProjectedCents=low.balanceCents;out.cash.minimumProjectedDate=low.weekEnding}
+    if(out.receivables?.buckets?.length){out.receivables.agingTotalCents=out.receivables.buckets.reduce((a,b)=>a+b.cents,0);if(out.headline)out.headline.receivablesCents=out.receivables.agingTotalCents}
+    if(out.expenses?.items?.length){if(out.profit)out.expenses.totalCents=out.profit.expenseCents;const rest=out.expenses.items.find(x=>x.other);if(rest)rest.cents=out.expenses.totalCents-out.expenses.items.filter(x=>!x.other).reduce((a,x)=>a+x.cents,0)}
+    if(out.receivables)out.receivables.lateParties=c.late.slice();
+    (out.todo||[]).forEach(t=>{if(t.icon==='tax'){t.title=c.tax;if(c.taxDetail)t.detail=c.taxDetail}if(t.route==='aged-ar')t.detail=`${c.late[0]}, ${c.late[1]} and 1 more`;if(t.route==='bills')t.detail=c.bills});
+    return out;
+  }
   function openClientDashboardDemo(){showPage('client-dashboard-demo','Client Dashboard Demo','What a client sees on their Tegh dashboard, with sample figures. Nothing here opens or changes a company.',async body=>{
     if(authCache?.user?.platformRole!=='platform_owner'){body.innerHTML='<section class="srp-card"><p>The client dashboard demo is for the platform owner.</p></section>';return}
-    body.innerHTML='<div class="r178-demo"><div class="r178-demo-bar"><span class="r178-demo-tag">Demo · sample figures</span><div class="r177-seg" role="group" aria-label="Show the dashboard of"><button type="button" data-r178-kind="established" aria-pressed="true">An established business</button><button type="button" data-r178-kind="new" aria-pressed="false">A brand-new business</button></div><button type="button" class="srp-btn secondary" data-r178-replay>Replay</button><button type="button" class="srp-btn" data-r178-present>Present full screen</button></div><div class="r178-stage" data-r178-stage><header class="r178-client-head"><div><small>Cedar &amp; Co. (Sample)</small><h2 data-r178-greeting></h2></div><span class="r178-demo-tag">Sample company</span></header><div data-r178-dash role="status" aria-live="polite">Loading the demo…</div></div></div>';
+    body.innerHTML=`<div class="r178-demo"><div class="r178-demo-bar"><span class="r178-demo-tag">Demo · sample figures</span><div class="r177-seg" role="group" aria-label="Show the dashboard of"><button type="button" data-r178-kind="established" aria-pressed="true">An established business</button><button type="button" data-r178-kind="new" aria-pressed="false">A brand-new business</button></div><label class="r240-demo-country">Country <select data-r240-country>${Object.entries(R240_DEMO_COUNTRIES).map(([code,c])=>`<option value="${code}">${esc(c.label)} (${c.currency})</option>`).join('')}</select></label><button type="button" class="srp-btn secondary" data-r178-replay>Replay</button><button type="button" class="srp-btn" data-r178-present>Present full screen</button></div><div class="r178-stage" data-r178-stage><header class="r178-client-head"><div><small data-r240-company>Cedar &amp; Co. (Sample)</small><h2 data-r178-greeting></h2></div><span class="r178-demo-tag">Sample company</span></header><div data-r178-dash role="status" aria-live="polite">Loading the demo…</div></div></div>`;
     await Promise.all([window.TeghLoadFeature('charts-r177'),window.TeghLoadFeature('skeleton-r177'),window.TeghLoadFeature('dashboard-demo-r178')]);await window.TeghLoadFeature('dashboard-r177');
     const stage=$('[data-r178-stage]',body),host=$('[data-r178-dash]',body),hour=new Date().getHours();
     $('[data-r178-greeting]',body).textContent=`${hour<12?'Good morning':hour<18?'Good afternoon':'Good evening'}, Priya`;
     host.removeAttribute('role');host.removeAttribute('aria-live');
-    let kind='established',view=null;
+    let kind='established',view=null,country=r240DemoCountry();const countrySel=$('[data-r240-country]',body);countrySel.value=country;
+    const companyLabel=()=>{$('[data-r240-company]',body).textContent=(R240_DEMO_COUNTRIES[country]||R240_DEMO_COUNTRIES.CA).company};companyLabel();
     const draw=()=>{view?.destroy?.();view=window.TeghDashboard177.render(host,{
-      api:()=>new Promise(resolve=>setTimeout(()=>resolve(window.TeghDashboardDemo.sample(kind)),650)),
+      api:()=>new Promise(resolve=>setTimeout(()=>resolve(r240LocaliseDemo(window.TeghDashboardDemo.sample(kind),country)),650)),
       open:route=>toast('Demo only',`In a client’s own account this opens ${R178_DEMO_LABELS[route]||'the matching page'}.`,'info'),
       useClassic:()=>toast('Demo only','Clients can switch to the classic dashboard and back at any time.','info')
     })};
     $$('[data-r178-kind]',body).forEach(button=>button.onclick=()=>{kind=button.dataset.r178Kind;$$('[data-r178-kind]',body).forEach(b=>b.setAttribute('aria-pressed',String(b===button)));draw()});
     $('[data-r178-replay]',body).onclick=draw;
+    countrySel.onchange=()=>{country=countrySel.value;companyLabel();draw()};
     const present=$('[data-r178-present]',body);
     present.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await stage.requestFullscreen()}catch{toast('Full screen is not available','Use your browser’s full-screen key instead (F11, or Control-Command-F on a Mac).','warning')}};
     const onFull=()=>{present.textContent=document.fullscreenElement===stage?'Exit full screen':'Present full screen'};document.addEventListener('fullscreenchange',onFull);

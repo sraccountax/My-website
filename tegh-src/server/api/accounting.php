@@ -1064,7 +1064,7 @@ $stmt = db()->prepare('SELECT id, name, email, phone, billing_address, province,
 $stmt->execute([$customerId, $companyId]);
 $customer = $stmt->fetch();
 if (!$customer) fail('Choose a valid customer.');
-$issueDate = safe_date($input['issueDate'] ?? '', 'Invoice date');
+$issueDate = safe_date($input['issueDate'] ?? '', 'Invoice date'); if (function_exists('tegh_tax_set_as_of')) tegh_tax_set_as_of($issueDate); // Stage 5: tax rates of the document date
 assert_customer_invoice_on_or_after_books_start($company,$issueDate);
 $dueDate = safe_date($input['dueDate'] ?? '', 'Due date');
 if ($dueDate < $issueDate) fail('Due date cannot be before the invoice date.');
@@ -1400,7 +1400,7 @@ function handle_expenses(): never
     $companyId = (string)$company['id'];
     $input = request_json();
     $vendor = clean_text($input['vendor'] ?? '', 'Vendor', 200);
-    $date = safe_date($input['expenseDate'] ?? '', 'Expense date');
+    $date = safe_date($input['expenseDate'] ?? '', 'Expense date'); if (function_exists('tegh_tax_set_as_of')) tegh_tax_set_as_of($date); // Stage 5: tax rates of the document date
     assert_not_future_date($date, 'Expense date');
     $category = company_account($companyId, clean_text($input['categoryAccountId'] ?? '', 'Category', 64));
     if (!$category || $category['account_type'] !== 'expense' || (bool)$category['is_control']) fail('Choose a valid expense category.');
@@ -1781,6 +1781,7 @@ function bank_transaction_post_service_once(array $user, array $company, array $
             $taxCode = 'NO_TAX';
             // R137: in tax-code mode the decision's tax code (or the company's home
             // region code when GST/PST was ticked) splits the statement amount.
+            if (function_exists('tegh_tax_set_as_of')) tegh_tax_set_as_of((string)$transaction['transaction_date']); // Stage 5: tax rates of the document date
             $bankCode = function_exists('bank_decision_tax_code') ? bank_decision_tax_code($company, $decision) : null;
             if ($bankCode !== null && $amount > 0 && $category['account_type'] === 'income') {
                 $total = $amount; $calc = tax_code_compute($bankCode, $amount, 'inclusive');

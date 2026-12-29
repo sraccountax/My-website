@@ -157,6 +157,7 @@ function backup_record_queries(): array
     // R137: tax codes, their taxes, and the tax detail saved on each document.
     if(schema_table_exists('tax_codes'))$queries['taxCodes']='SELECT id,company_id,code,name,region,description,status,created_by,updated_by,created_at,updated_at FROM tax_codes WHERE company_id = ? ORDER BY code,id';
     if(schema_table_exists('tax_code_components'))$queries['taxCodeComponents']='SELECT * FROM tax_code_components WHERE company_id = ? ORDER BY tax_code_id,sort_order,id';
+    if(schema_table_exists('tax_code_rate_changes'))$queries['taxCodeRateChanges']='SELECT * FROM tax_code_rate_changes WHERE company_id = ? ORDER BY tax_code_id,effective_from,component_name,id'; // Stage 5
     if(schema_table_exists('document_tax_lines'))$queries['documentTaxLines']='SELECT * FROM document_tax_lines WHERE company_id = ? ORDER BY document_type,document_id,sort_order,id';
     if(schema_table_exists('invoice_revisions'))$queries['invoiceRevisions']='SELECT * FROM invoice_revisions WHERE company_id = ? ORDER BY invoice_id,revision_number,id';
     // R184: saved Report Builder layouts (no accounting data).
@@ -302,6 +303,7 @@ function backup_restore_map(): array
     if(schema_table_exists('company_invoice_tax_presets'))$map['companyInvoiceTaxPresets']='company_invoice_tax_presets';
     if(schema_table_exists('tax_codes'))$map['taxCodes']='tax_codes';
     if(schema_table_exists('tax_code_components'))$map['taxCodeComponents']='tax_code_components';
+    if(schema_table_exists('tax_code_rate_changes'))$map['taxCodeRateChanges']='tax_code_rate_changes'; // Stage 5
     // IN-3: GST codes refer to tax codes, so they are restored after them.
     foreach(['indiaGstCodes'=>'india_gst_codes','indiaDocumentGst'=>'india_document_gst'] as $key=>$table)if(schema_table_exists($table))$map[$key]=$table;
     // IN-4 to IN-6: return periods, GSTR-2B imports (lines after their import), salary structures, pay runs (lines after their run), TDS/TCS entries.

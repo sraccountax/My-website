@@ -1326,6 +1326,7 @@ function operations_company_delete_order(): array
         'company_onboarding',
         'vendor_document_memory',
         'document_tax_lines',
+        'tax_code_rate_changes',
         'tax_code_components',
         'tax_codes',
         'company_invoice_tax_presets',

@@ -49,6 +49,7 @@ function tegh_runtime_schema_registry(): array
         ['report_builder_r184.php', 'tegh_rb_table_require'],
         ['site_settings_r174.php', 'r174_schema_ready'],
         ['tax_codes_r137.php', 'tegh_tax_codes_ready'],
+        ['tax_codes_r137.php', 'tegh_tax_rate_changes_schema'], // Stage 5: future-dated tax rates
         ['voids.php', 'tegh_r214_void_table'],
         ['world_payroll_r220.php', 'tegh_wp_schema_ready'],
     ];

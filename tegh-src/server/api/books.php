@@ -365,7 +365,7 @@ function bill_input_values(array $company, array $input): array
     if($quantity<=0||$quantity>1000000) fail('Quantity must be greater than zero and no more than 1,000,000.');
     $quantityMilli=(int)round($quantity*1000);
     $number=clean_text($input['number']??'', 'Vendor invoice number',60);
-    $billDate=safe_date($input['billDate']??'', 'Vendor invoice date');assert_not_future_date($billDate,'Vendor invoice date');assert_vendor_invoice_on_or_after_books_start($company,$billDate);
+    $billDate=safe_date($input['billDate']??'', 'Vendor invoice date');if(function_exists('tegh_tax_set_as_of'))tegh_tax_set_as_of($billDate);assert_not_future_date($billDate,'Vendor invoice date');assert_vendor_invoice_on_or_after_books_start($company,$billDate);
     $termsDays=filter_var($input['paymentTermsDays']??$vendor['default_terms_days'],FILTER_VALIDATE_INT);
     if($termsDays===false||$termsDays<0||$termsDays>3650)fail('Payment terms must be between 0 and 3,650 days.');
     $dueDate=trim((string)($input['dueDate']??''));
