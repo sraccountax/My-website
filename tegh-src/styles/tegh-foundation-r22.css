@@ -8719,3 +8719,7 @@ html.sr-gate-session-pending.sr-signin-opening .sr-gate{display:grid!important}
 html.sr-gate-session-pending.sr-signin-opening .sr-session-loader{animation:srSigninCoverIn .24s ease-out .18s both}
 html.sr-signin-opened #root>.app{animation:srSigninShellIn .26s ease-out both}
 @media (prefers-reduced-motion:reduce){html.sr-gate-session-pending.sr-signin-opening .sr-session-loader,html.sr-signin-opened #root>.app{animation-duration:.01s}}
+
+/* V-81 (R244): Collections shows overdue invoices 50 at a time; the count and "Show more" sit on one tidy row. */
+.sra-more{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:12px;padding:4px 2px}
+.sra-more>span{flex:1 1 14rem}
