@@ -14,6 +14,25 @@ package step copies them into `assets/`. No release token inside (the pages add 
 Loaded by a script when its screen opens: tegh-bank-converter-v5990.css (statement converter), tegh-report-builder-r184.css
 (report builder). Loaded by `client-view.html`: tegh-client-view-r133.css.
 
+## Retired (A1, 29 Dec 2026)
+Eight sheets were shipped but never loaded: no page or script names them, and the gate and gate2 access logs (every round
+since 29 Dec 04:52 UTC) hold no request for any of them. Their rules already live, without `!important`, inside
+`tegh-foundation-r22.css` (`@layer tegh-legacy`, see its "Original asset" comments). Removed: tegh-invoice-reports-r20,
+tegh-layout-r15, tegh-output-hotfix-v5710, tegh-professional-output-v5950, tegh-reference-r19, tegh-shell-v5950,
+tegh-workspace-r17, tegh-workspace-r18. `!important` 6,920 → 4,212. A copy left on a server by an upgrade does no harm.
+
+## Tools (`../tools/styles/`)
+- `style-snapshot.mjs`: computed style of every rendered element and its ::before/::after on every menu screen (Chromium
+  DOMSnapshot); `--diff a b` lists every property that changed. `CSS_DIR=<dir>` serves candidate sheets by request routing,
+  so nothing on the server changes.
+- `mark.js` + `style-probe.mjs`: marks each rule that has `!important`, then on every screen turns the `!important` off one
+  rule (then one property) at a time and checks whether any computed value changes on the matched elements, their
+  ::before/::after and, for inherited properties, their descendants.
+- `expand.mjs` + `unmark.js`: drops `!important` only where every longhand it sets was matched, tested and changed nothing
+  in every probed setup. Declarations never seen applied (hover, focus, dialogs) keep it.
+- `styles-run.sh`: runs the snapshot or the probe in 9 setups (Canada light/dark 1440, 390, 768, 1920, Guided light 1440 and
+  dark 390, UK 1440, India edition 1440).
+
 ## Goal (FORWARD-PLAN-2026-12-28.md, Stage A)
 Tokens, base styles and components; module styles next to their modules; the stacked files retired one at a time;
 `!important` from 6,920 (R241, all 31 files) to under 200, kept only for print and accessibility. Every step is proved with the
