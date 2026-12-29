@@ -1,0 +1,192 @@
+{
+ "configsA": 16,
+ "configsB": 16,
+ "onlyA": [],
+ "onlyB": [],
+ "configs": {
+  "admin-full-side-light-1440-canada": {
+   "menuSame": true,
+   "screens": [
+    163,
+    163
+   ],
+   "controls": [
+    10604,
+    9719
+   ]
+  },
+  "editor-full-side-light-1440-canada": {
+   "menuSame": true,
+   "screens": [
+    156,
+    156
+   ],
+   "controls": [
+    10392,
+    9507
+   ]
+  },
+  "owner-full-side-dark-1440-canada": {
+   "menuSame": true,
+   "screens": [
+    163,
+    163
+   ],
+   "controls": [
+    10758,
+    9872
+   ]
+  },
+  "owner-full-side-light-1440-canada": {
+   "menuSame": true,
+   "screens": [
+    163,
+    163
+   ],
+   "controls": [
+    10743,
+    9967
+   ]
+  },
+  "owner-full-side-light-1440-india": {
+   "menuSame": true,
+   "screens": [
+    162,
+    162
+   ],
+   "controls": [
+    2991,
+    2991
+   ]
+  },
+  "owner-full-side-light-1440-india-inedition": {
+   "menuSame": true,
+   "screens": [
+    169,
+    169
+   ],
+   "controls": [
+    3062,
+    3062
+   ]
+  },
+  "owner-full-side-light-1440-unitedkingdom": {
+   "menuSame": true,
+   "screens": [
+    162,
+    162
+   ],
+   "controls": [
+    2997,
+    2997
+   ]
+  },
+  "owner-full-side-light-1920-canada": {
+   "menuSame": true,
+   "screens": [
+    163,
+    163
+   ],
+   "controls": [
+    10788,
+    9903
+   ]
+  },
+  "owner-full-side-light-390-canada": {
+   "menuSame": true,
+   "screens": [
+    170,
+    170
+   ],
+   "controls": [
+    10816,
+    9931
+   ]
+  },
+  "owner-full-side-light-768-canada": {
+   "menuSame": true,
+   "screens": [
+    170,
+    170
+   ],
+   "controls": [
+    10809,
+    9924
+   ]
+  },
+  "owner-full-top-light-1440-canada": {
+   "menuSame": true,
+   "screens": [
+    169,
+    169
+   ],
+   "controls": [
+    11253,
+    9483
+   ]
+  },
+  "owner-guided-side-dark-390-canada": {
+   "menuSame": true,
+   "screens": [
+    131,
+    131
+   ],
+   "controls": [
+    8352,
+    8352
+   ]
+  },
+  "owner-guided-side-light-1440-canada": {
+   "menuSame": true,
+   "screens": [
+    113,
+    113
+   ],
+   "controls": [
+    6839,
+    6839
+   ]
+  },
+  "owner-guided-side-light-1440-unitedkingdom": {
+   "menuSame": true,
+   "screens": [
+    162,
+    162
+   ],
+   "controls": [
+    2997,
+    2997
+   ]
+  },
+  "stock_keeper-full-side-light-1440-canada": {
+   "menuSame": true,
+   "screens": [
+    103,
+    103
+   ],
+   "controls": [
+    1772,
+    1772
+   ]
+  },
+  "viewer-full-side-light-1440-canada": {
+   "menuSame": true,
+   "screens": [
+    139,
+    139
+   ],
+   "controls": [
+    8809,
+    9638
+   ]
+  }
+ },
+ "totals": {
+  "screensA": 2458,
+  "screensB": 2458,
+  "controlsA": 123982,
+  "controlsB": 116954,
+  "findingsA": 99,
+  "findingsB": 97
+ }
+}

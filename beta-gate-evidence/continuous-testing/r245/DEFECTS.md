@@ -12,4 +12,4 @@
   (`tegh-src/addons/tegh-advanced-v5800.js`); row layout in `tegh-src/styles/tegh-foundation-r22.css`. Exports use the full list.
 - **Checked with the fix (served in place):** ready 0.75–0.85 s after the click at 390, 0.67–0.70 s at 768; "Show 50 more" reaches
   392/392 with no script errors; phone screenshot checked.
-- **Status:** fixed in R245; full round pending.
+- **Status:** closed. Fixed in R245 and verified in round r245a (Collections at most 3,963 ms in all 13 crawl setups, down from 9,556 ms; both slow-screen findings gone).
