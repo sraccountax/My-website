@@ -7,24 +7,24 @@
    hidden scrollbar, so its last reports were cut off ("GIFI Report", Payroll
    "Reports"). The submenu now takes its natural height and the menu as a whole
    scrolls. Long labels wrap instead of being cut ("Products and Servic…"). */
-html[data-tegh-shell] .sidebar>nav{align-content:start!important;grid-auto-rows:max-content!important;overflow-y:auto!important;overscroll-behavior:contain}
-html[data-tegh-shell] .sidebar .srp-subnav.is-open{max-height:none!important;overflow:visible!important;height:auto!important}
+html[data-tegh-shell] .sidebar>nav{align-content:start;grid-auto-rows:max-content;overflow-y:auto!important;overscroll-behavior:contain}
+html[data-tegh-shell] .sidebar .srp-subnav.is-open{max-height:none;overflow:visible!important;height:auto}
 html[data-tegh-shell] .sidebar .srp-subnav button{
-  white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
-  height:auto!important;min-height:32px!important;line-height:1.3!important;
-  letter-spacing:0!important;text-align:left!important;
+  white-space:normal;overflow:visible!important;text-overflow:clip;
+  height:auto;min-height:32px;line-height:1.3;
+  letter-spacing:0;text-align:left;
 }
 
 /* 2. Form labels: text, then the required dot, then the control. */
 html[data-tegh-shell] .srp-page label>.srp-required-marker,
 html[data-tegh-shell] .srp-page .srp-required-marker{
-  position:static!important;display:inline!important;inset:auto!important;
-  margin:0 0 0 4px!important;color:#c2410c!important;font-weight:800!important;line-height:inherit!important;
+  position:static;display:inline;inset:auto;
+  margin:0 0 0 4px;color:#c2410c;font-weight:800;line-height:inherit;
 }
 
 /* 3. Floating filter panels. The ageing "Ageing periods" filters opened inline
    and pushed the whole toolbar down; they now float under their button. */
-html[data-tegh-shell] details.tegh-popover{position:relative!important;display:inline-block!important}
+html[data-tegh-shell] details.tegh-popover{position:relative;display:inline-block}
 html[data-tegh-shell] details.tegh-popover>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;border:1px solid var(--tegh-border,#cad9d1);border-radius:8px;background:var(--tegh-surface,#fff);font-weight:650;white-space:nowrap}
 html[data-tegh-shell] details.tegh-popover>summary::-webkit-details-marker{display:none}
 html[data-tegh-shell] details.tegh-popover>summary::after{content:"▾";font-size:.8em;opacity:.7}
@@ -47,9 +47,9 @@ body.r19-drawer-open #tegh-drag-scrollbar-layer{display:none!important}
   /* Column chooser: a bottom sheet above the phone navigation bar, so its
      "Show All Columns" / close buttons are never hidden behind the nav. */
   html[data-tegh-shell] .srp-columns-panel{
-    position:fixed!important;top:auto!important;left:10px!important;right:10px!important;width:auto!important;
-    bottom:calc(var(--r30-mobile-nav,64px) + 8px + env(safe-area-inset-bottom,0px))!important;
-    max-height:calc(100dvh - var(--r30-mobile-nav,64px) - 90px)!important;overflow-y:auto!important;z-index:2150!important;
+    position:fixed;top:auto;left:10px;right:10px;width:auto;
+    bottom:calc(var(--r30-mobile-nav,64px) + 8px + env(safe-area-inset-bottom,0px));
+    max-height:calc(100dvh - var(--r30-mobile-nav,64px) - 90px);overflow-y:auto!important;z-index:2150;
   }
 }
 /* The column panel lives inside .srp-column-controls (z-index 7), which kept
@@ -61,12 +61,12 @@ html[data-tegh-shell] .srp-column-controls:has(.srp-columns-panel:not([hidden]))
      0px and clipped, so every entry showed as an empty box. Each entry is now
      a compact card: date · status, reference, party/memo, account, amounts. */
   html[data-tegh-shell] .r28-daybook-table tr.r28-daybook-row{
-    display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto!important;grid-template-rows:none!important;grid-auto-rows:auto!important;
-    height:auto!important;min-height:0!important;max-height:none!important;gap:4px 10px!important;padding:10px 12px!important;align-items:center!important;
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto!important;grid-template-rows:none;grid-auto-rows:auto;
+    height:auto;min-height:0;max-height:none;gap:4px 10px!important;padding:10px 12px!important;align-items:center;
   }
   html[data-tegh-shell] .r28-daybook-table tr.r28-daybook-row>td{
-    display:block!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
-    padding:0!important;border:0!important;width:auto!important;min-width:0!important;
+    display:block!important;height:auto;min-height:0;max-height:none;overflow:visible!important;
+    padding:0!important;border:0!important;width:auto;min-width:0;
   }
   html[data-tegh-shell] .r28-daybook-table tr.r28-daybook-row>td.r28-daybook-date{grid-column:1/3;grid-row:1;font-weight:650}
   html[data-tegh-shell] .r28-daybook-table tr.r28-daybook-row>td:nth-child(8){grid-column:3;grid-row:1;justify-self:end}
@@ -74,12 +74,12 @@ html[data-tegh-shell] .srp-column-controls:has(.srp-columns-panel:not([hidden]))
   html[data-tegh-shell] .r28-daybook-table tr.r28-daybook-row>td:nth-child(3){grid-column:3;grid-row:2;justify-self:end}
   html[data-tegh-shell] .r28-daybook-table tr.r28-daybook-row>td.r28-daybook-memo,
   html[data-tegh-shell] .r28-daybook-table tr.r28-daybook-row>td.r28-daybook-account{grid-column:1/-1;overflow-wrap:anywhere}
-  html[data-tegh-shell] .r28-daybook-table tr.r28-daybook-row>td.r23-num{text-align:left!important}
-  html[data-tegh-shell] .r28-daybook-table tr.r28-daybook-row>td:is(.r28-daybook-date,.r28-daybook-ref-cell,.r28-daybook-memo,.r28-daybook-account,.r23-row-actions,:nth-child(3),:nth-child(8))::before{content:none!important;display:none!important}
-  html[data-tegh-shell] .r28-daybook-table tr.r28-daybook-row>td.r23-num::before{display:inline!important;margin-right:4px}
-  html[data-tegh-shell] .r28-daybook-table tr.r28-daybook-row>td.r28-daybook-memo :is(small,strong){display:block;white-space:normal!important;overflow-wrap:anywhere}
-  html[data-tegh-shell] .r28-daybook-table tr.r28-daybook-row .r28-daybook-ref{padding:0!important;justify-content:flex-start!important}
-  html[data-tegh-shell] .r28-daybook-table>thead{display:none!important}
+  html[data-tegh-shell] .r28-daybook-table tr.r28-daybook-row>td.r23-num{text-align:left}
+  html[data-tegh-shell] .r28-daybook-table tr.r28-daybook-row>td:is(.r28-daybook-date,.r28-daybook-ref-cell,.r28-daybook-memo,.r28-daybook-account,.r23-row-actions,:nth-child(3),:nth-child(8))::before{content:none;display:none}
+  html[data-tegh-shell] .r28-daybook-table tr.r28-daybook-row>td.r23-num::before{display:inline;margin-right:4px}
+  html[data-tegh-shell] .r28-daybook-table tr.r28-daybook-row>td.r28-daybook-memo :is(small,strong){display:block;white-space:normal;overflow-wrap:anywhere}
+  html[data-tegh-shell] .r28-daybook-table tr.r28-daybook-row .r28-daybook-ref{padding:0;justify-content:flex-start!important}
+  html[data-tegh-shell] .r28-daybook-table>thead{display:none}
   html[data-tegh-shell] .r28-daybook-table tr.r28-daybook-row>td.r23-row-actions{grid-column:3;justify-self:end}
 }
 
@@ -165,19 +165,19 @@ html[data-tegh-shell] .r22-workspace>.srp-card.r22-fill-path:not(:has(.r23-table
 
 /* Journal Entry: readable line headers (white text on a pale band before) and
    a card that ends after its lines instead of an empty fixed-height box. */
-html[data-tegh-shell] .srp-journal-head,html[data-tegh-shell] .srp-journal-head *{color:var(--tegh-muted,#4f6861)!important;font-size:.76rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+html[data-tegh-shell] .srp-journal-head,html[data-tegh-shell] .srp-journal-head *{color:var(--tegh-muted,#4f6861);font-size:.76rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
 html[data-tegh-shell] .srp-journal-head{border-radius:8px 8px 0 0}
-html[data-tegh-shell] .srp-journal-lines.r22-scroll-region{flex:0 1 auto!important;max-height:min(60vh,560px)}
-html[data-tegh-shell] .r22-workspace>.srp-card.r22-fill-path:has(.srp-journal-lines){flex:0 0 auto!important;height:auto!important}
-html[data-tegh-shell] .r22-workspace>.srp-card.r22-fill-path:has(.srp-journal-lines) form.r22-fill-path{flex:0 0 auto!important;height:auto!important}
+html[data-tegh-shell] .srp-journal-lines.r22-scroll-region{flex:0 1 auto;max-height:min(60vh,560px)}
+html[data-tegh-shell] .r22-workspace>.srp-card.r22-fill-path:has(.srp-journal-lines){flex:0 0 auto;height:auto}
+html[data-tegh-shell] .r22-workspace>.srp-card.r22-fill-path:has(.srp-journal-lines) form.r22-fill-path{flex:0 0 auto;height:auto}
 
 /* Recurring Transactions and other two-panel pages: panels size to their own
    content instead of stretching an empty list to the height of the form. */
-html[data-tegh-shell] .sra-grid:not(.r22-fill-path){align-items:start!important}
+html[data-tegh-shell] .sra-grid:not(.r22-fill-path){align-items:start}
 /* R121: where the activity shell turns the grid into a flex column (Fixed
    Assets, Budgets directories), cards must stay full width. */
-html[data-tegh-shell] .sra-grid.r22-fill-path{align-items:stretch!important}
-html[data-tegh-shell] .sra-grid.r22-fill-path>.sra-card{width:100%!important;max-width:none!important}
+html[data-tegh-shell] .sra-grid.r22-fill-path{align-items:stretch}
+html[data-tegh-shell] .sra-grid.r22-fill-path>.sra-card{width:100%;max-width:none!important}
 
 /* Dark hero banners (Document Intake, Collection Drafts, Payroll): body copy
    was grey on dark green. */
@@ -228,8 +228,8 @@ html[data-tegh-shell] .r17-dashboard-actions .r17-quick-list>button>kbd.tegh-qui
    - Dates were cut ("Feb 28, 2…") while the description column had room.
    - The posting form had no inner padding; fields touched the card edge.
    - Bulk posting list. */
-.r28-banking-workspace .sr-selection-bar{display:none!important}
-.r28-banking-workspace .r28-bank-table th:nth-child(2),.r28-banking-workspace .r28-bank-table td:nth-child(2){white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}
+.r28-banking-workspace .sr-selection-bar{display:none}
+.r28-banking-workspace .r28-bank-table th:nth-child(2),.r28-banking-workspace .r28-bank-table td:nth-child(2){white-space:nowrap;overflow:visible!important;text-overflow:clip}
 .r28-banking-workspace .r28-bank-table td:nth-child(2) *{white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}
 .r28-banking-workspace .r28-post-panel>form{padding:14px 16px 16px!important;row-gap:12px}
 .r28-banking-workspace .r28-post-panel>form>footer{padding-top:4px}
@@ -242,7 +242,7 @@ html[data-tegh-shell] .r17-dashboard-actions .r17-quick-list>button>kbd.tegh-qui
 .r121-bulk-list li.more{display:block;color:var(--tegh-muted,#5b6b65);font-size:12px}
 .r121-bulk-note{margin:0;font-size:13px;color:var(--tegh-muted,#5b6b65)}
 html[data-tegh-design][data-tegh-shell] body .app .stage .srp-page.srp-page .r28-banking-workspace .r15-recon-table col.date-col{width:110px!important}
-@media(max-width:1180px){html[data-tegh-design][data-tegh-shell] body .app .stage .srp-page.srp-page .r28-banking-workspace .r15-recon-table col.date-col{width:100px!important}}
+@media(max-width:1180px){html[data-tegh-design][data-tegh-shell] body .app .stage .srp-page.srp-page .r28-banking-workspace .r15-recon-table col.date-col{width:100px}}
 
 /* 11. Customer receipt / vendor payment "Match bank transaction" mode (R121) */
 .r29-payment-bank-source.r121-match-focus{outline:2px solid var(--tegh-emerald,#155849);outline-offset:3px;border-radius:10px}
@@ -256,12 +256,12 @@ html[data-tegh-design][data-tegh-shell] body .app .stage .srp-page.srp-page .r28
 /* 13. Label rows line up (R121). A required label (text + dot in
    span.srp-label-text) rendered 25px tall versus 18px for an optional label,
    so optional inputs sat 7px higher in the same row (New Employee, etc.). */
-html[data-tegh-shell] .srp-page label>.srp-label-text{display:block!important;line-height:inherit!important;padding:0!important;margin:0!important;min-height:0!important;height:auto!important;font:inherit}
-html[data-tegh-shell] .srp-page label>.srp-label-text>.srp-required-marker{font-size:inherit!important;vertical-align:baseline!important}
+html[data-tegh-shell] .srp-page label>.srp-label-text{display:block;line-height:inherit!important;padding:0;margin:0;min-height:0;height:auto;font:inherit}
+html[data-tegh-shell] .srp-page label>.srp-label-text>.srp-required-marker{font-size:inherit;vertical-align:baseline}
 /* Checkbox fields in a form grid: box and text on one line, aligned with the
    inputs, not a centred box floating above centred text. */
-html[data-tegh-shell] .srp-page .r22-form-grid>label.srp-check{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;align-self:end!important;gap:10px!important;min-height:40px;text-align:left!important}
-html[data-tegh-shell] .srp-page .r22-form-grid>label.srp-check>input{margin:0!important;flex:0 0 auto}
+html[data-tegh-shell] .srp-page .r22-form-grid>label.srp-check{flex-direction:row;align-items:center;justify-content:flex-start;align-self:end;gap:10px!important;min-height:40px;text-align:left}
+html[data-tegh-shell] .srp-page .r22-form-grid>label.srp-check>input{margin:0;flex:0 0 auto}
 
 /* 14. Tables that scroll sideways never break words letter by letter (R121).
    Several layers set overflow-wrap:anywhere on cells, so auto-layout tables
@@ -273,21 +273,21 @@ html[data-tegh-shell] .srp-page table:not(.r22-stacked-table) :is(th,td){overflo
 html[data-tegh-shell] .srp-page table:not(.r22-stacked-table) thead th{white-space:nowrap}
 html[data-tegh-shell] .srp-page table:not(.r22-stacked-table) .srp-status,html[data-tegh-shell] .srp-page table:not(.r22-stacked-table) [class*="status-pill"]{white-space:nowrap}
 html[data-tegh-shell] .srp-page table:not(.r22-stacked-table) td input.srp-money-input{min-width:96px;max-width:140px}
-html[data-tegh-shell] .sra-grid.r22-fill-path>.sra-card{flex:0 0 auto!important;height:auto!important;min-height:0!important}
-html[data-tegh-shell] .sra-grid.r22-fill-path>.sra-card .sra-table-wrap{flex:0 1 auto!important;min-height:0!important}
-html[data-tegh-shell] .sra-grid.r22-fill-path>.sra-card>:is(h2,h3){padding:12px 12px 4px!important;margin:0!important}
+html[data-tegh-shell] .sra-grid.r22-fill-path>.sra-card{flex:0 0 auto;height:auto;min-height:0}
+html[data-tegh-shell] .sra-grid.r22-fill-path>.sra-card .sra-table-wrap{flex:0 1 auto!important;min-height:0}
+html[data-tegh-shell] .sra-grid.r22-fill-path>.sra-card>:is(h2,h3){padding:12px 12px 4px;margin:0}
 
 /* 15. Advanced Accounting editors (R121): Recurring Transactions, Budgets and
    similar .sra-form grids had one column, so a nine-field form ran 1,000px
    down the page, and "full" fields were narrower than "half" ones. Half
    fields now pair up; full fields and actions span the row. */
-html[data-tegh-shell] .srp-page .sra-form.r22-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:14px!important}
-html[data-tegh-shell] .srp-page .sra-form.r22-form-grid>:is(.sra-field.full,.sra-actions,.sra-note,h2,h3,p,table,.sra-table-wrap,.sra-lines){grid-column:1/-1!important;max-width:none!important;width:auto!important}
-html[data-tegh-shell] .srp-page .sra-form.r22-form-grid>.sra-field.half{grid-column:auto!important;max-width:none!important}
+html[data-tegh-shell] .srp-page .sra-form.r22-form-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+html[data-tegh-shell] .srp-page .sra-form.r22-form-grid>:is(.sra-field.full,.sra-actions,.sra-note,h2,h3,p,table,.sra-table-wrap,.sra-lines){grid-column:1/-1!important;max-width:none;width:auto}
+html[data-tegh-shell] .srp-page .sra-form.r22-form-grid>.sra-field.half{grid-column:auto;max-width:none}
 html[data-tegh-shell] .srp-page .sra-form.r22-form-grid>label.sra-check{align-self:center}
 @media(max-width:700px){html[data-tegh-shell] .srp-page .sra-form.r22-form-grid{grid-template-columns:minmax(0,1fr)!important}}
-html[data-tegh-shell] .srp-page .r22-form-grid>label.sra-check{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;text-align:left!important;min-height:40px}
-html[data-tegh-shell] .srp-page .r22-form-grid>label.sra-check>input{margin:0!important;flex:0 0 auto}
+html[data-tegh-shell] .srp-page .r22-form-grid>label.sra-check{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;text-align:left;min-height:40px}
+html[data-tegh-shell] .srp-page .r22-form-grid>label.sra-check>input{margin:0;flex:0 0 auto}
 
 /* 16. Invoice / bill / note detail (R121): amount headers line up with their
    right-aligned values, and Subtotal / Tax / Total sit under the Amount
@@ -298,28 +298,28 @@ html[data-tegh-shell] .r19-invoice-lines>dl.r19-line-totals{margin-left:auto!imp
 /* 17. Sidebar submenu items on one line (R122). Labels are short; a label
    that still does not fit is cut with an ellipsis and shown in full as the
    tooltip, never wrapped onto a second line. */
-html[data-tegh-shell] .sidebar .srp-subnav{padding-left:10px!important}
-html[data-tegh-shell] .sidebar .srp-subnav button{padding-left:10px!important;padding-right:6px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;min-height:30px!important;letter-spacing:0!important;line-height:1.25!important}
+html[data-tegh-shell] .sidebar .srp-subnav{padding-left:10px}
+html[data-tegh-shell] .sidebar .srp-subnav button{padding-left:10px;padding-right:6px;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;min-height:30px;letter-spacing:0;line-height:1.25}
 
 /* 18. Brand block (R122). The mark, "TEGH" and a three-line squeezed tagline
    were packed beside the collapse button. Now: mark + spaced wordmark on the
    first row, the tagline on its own line underneath with a small accent rule,
    and the collapse button pinned top-right. The collapsed rail keeps the mark. */
-body:not(.sr-sidebar-collapsed) .sidebar .side-head{position:relative!important;display:block!important;padding:18px 8px 14px 12px!important;min-height:0!important;border-bottom:1px solid rgba(255,255,255,.08)!important;margin-bottom:6px!important}
-body:not(.sr-sidebar-collapsed) .sidebar .side-head>.sr-sidebar-toggle{position:absolute!important;top:16px!important;right:12px!important;width:30px!important;height:30px!important;min-height:30px!important;border-radius:9px!important;opacity:.75;transition:opacity .15s}
+body:not(.sr-sidebar-collapsed) .sidebar .side-head{position:relative;display:block;padding:18px 8px 14px 12px;min-height:0;border-bottom:1px solid rgba(255,255,255,.08)!important;margin-bottom:6px}
+body:not(.sr-sidebar-collapsed) .sidebar .side-head>.sr-sidebar-toggle{position:absolute;top:16px;right:12px;width:30px;height:30px;min-height:30px;border-radius:9px;opacity:.75;transition:opacity .15s}
 body:not(.sr-sidebar-collapsed) .sidebar .side-head>.sr-sidebar-toggle:hover{opacity:1}
-body:not(.sr-sidebar-collapsed) .sidebar .side-head .brand{display:grid!important;grid-template-columns:40px minmax(0,1fr)!important;grid-template-areas:"mark word" "tag tag"!important;column-gap:12px!important;row-gap:10px!important;align-items:center!important;padding:0!important;background:none!important;box-shadow:none!important;width:100%!important;cursor:pointer}
-body:not(.sr-sidebar-collapsed) .sidebar .side-head .brand img.brand-mark.tegh-brand-image{grid-area:mark;width:40px!important;height:40px!important;min-width:40px!important;max-width:40px!important;margin:0!important;padding:6px!important;border-radius:10px;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 6px 16px rgba(0,0,0,.25)}
-body:not(.sr-sidebar-collapsed) .sidebar .side-head .brand .brand-word{display:contents!important}
-body:not(.sr-sidebar-collapsed) .sidebar .side-head .brand .brand-word strong{grid-area:word;font-size:20px!important;line-height:1!important;font-weight:800!important;letter-spacing:.2em!important;color:#fff!important;margin:0!important}
-body:not(.sr-sidebar-collapsed) .sidebar .side-head .brand .brand-word small{grid-area:tag;display:flex!important;align-items:center;gap:6px;font-size:8.6px!important;line-height:1.2!important;font-weight:600!important;letter-spacing:.025em!important;text-transform:uppercase!important;white-space:nowrap!important;color:rgba(190,232,214,.78)!important;margin:0!important;max-width:none!important}
+body:not(.sr-sidebar-collapsed) .sidebar .side-head .brand{display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-areas:"mark word" "tag tag";column-gap:12px;row-gap:10px;align-items:center;padding:0;background:none!important;box-shadow:none;width:100%;cursor:pointer}
+body:not(.sr-sidebar-collapsed) .sidebar .side-head .brand img.brand-mark.tegh-brand-image{grid-area:mark;width:40px;height:40px;min-width:40px;max-width:40px!important;margin:0;padding:6px;border-radius:10px;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 6px 16px rgba(0,0,0,.25)}
+body:not(.sr-sidebar-collapsed) .sidebar .side-head .brand .brand-word{display:contents}
+body:not(.sr-sidebar-collapsed) .sidebar .side-head .brand .brand-word strong{grid-area:word;font-size:20px;line-height:1;font-weight:800;letter-spacing:.2em;color:#fff;margin:0}
+body:not(.sr-sidebar-collapsed) .sidebar .side-head .brand .brand-word small{grid-area:tag;display:flex;align-items:center;gap:6px;font-size:8.6px;line-height:1.2;font-weight:600;letter-spacing:.025em;text-transform:uppercase;white-space:nowrap;color:rgba(190,232,214,.78);margin:0;max-width:none}
 body:not(.sr-sidebar-collapsed) .sidebar .side-head .brand .brand-word small::before{content:"";flex:0 0 12px;height:2px;border-radius:2px;background:linear-gradient(90deg,#d6a34a,#f0c46a)}
-body:not(.sr-sidebar-collapsed) .sidebar>.srp-sidebar-search{margin:0!important}
-body:not(.sr-sidebar-collapsed) .sidebar>nav{margin-top:0!important}
+body:not(.sr-sidebar-collapsed) .sidebar>.srp-sidebar-search{margin:0}
+body:not(.sr-sidebar-collapsed) .sidebar>nav{margin-top:0}
 
 /* 19. Report selection actions (R122) */
 .r23-table-meta .r23-selection-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-left:4px}
-.r23-table-meta .r23-selection-actions[hidden]{display:none!important}
+.r23-table-meta .r23-selection-actions[hidden]{display:none}
 .r23-selection-actions .r23-selection-action{min-height:32px;padding:5px 12px;border-radius:8px;font-size:13px;font-weight:650;border:1px solid var(--tegh-border,#cad9d1);background:var(--tegh-surface,#fff);color:var(--tegh-ink,#18211e);cursor:pointer}
 .r23-table-meta .r23-selection-actions button.r23-selection-action.is-primary{background:var(--tegh-emerald,#0f5c4b)!important;border-color:var(--tegh-emerald,#0f5c4b)!important;color:#fff!important}
 .r23-selection-actions .r23-selection-action:hover{filter:brightness(.97)}
@@ -329,7 +329,7 @@ body:not(.sr-sidebar-collapsed) .sidebar>nav{margin-top:0!important}
 
 /* 20. Reconcile Account (R122): calculated bank balance, reconciliation statement */
 .r122-recon{display:grid;gap:14px}
-.r122-recon-filters{display:flex!important;flex-wrap:wrap;align-items:end;gap:10px 12px;padding:14px 16px!important}
+.r122-recon-filters{display:flex;flex-wrap:wrap;align-items:end;gap:10px 12px;padding:14px 16px!important}
 .r122-recon-filters label{display:grid;gap:4px;font-size:12px;font-weight:650;min-width:170px}
 .r122-recon-filters label:first-child{flex:1 1 240px}
 .r122-recon-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -363,8 +363,8 @@ body:not(.sr-sidebar-collapsed) .sidebar>nav{margin-top:0!important}
 .r22-workspace .r122-recon,.r122-recon>*{width:100%;max-width:none!important;box-sizing:border-box}
 .r122-recon-count{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:#eef3f0;color:var(--tegh-muted,#5b6b65);font-size:11.5px;font-weight:600}
 .r122-recon-subhead td{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--tegh-muted,#5b6b65);padding-top:14px!important}
-html[data-tegh-shell] .srp-page section.r122-recon{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
-html[data-tegh-shell] .srp-page section.r122-recon>*{grid-column:1/-1!important}
+html[data-tegh-shell] .srp-page section.r122-recon{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+html[data-tegh-shell] .srp-page section.r122-recon>*{grid-column:1/-1}
 .r122-report-items{display:grid;gap:8px;margin-top:14px}
 .r122-report-items h3{font-size:15px;margin:0}
 .r122-report-items details{border:1px solid var(--tegh-border,#d6dfda);border-radius:10px;padding:8px 12px;background:var(--tegh-surface,#fff)}
@@ -384,7 +384,7 @@ html[data-tegh-shell] .srp-page .r28-recon-sections>.r28-recon-detail-section{he
 html[data-tegh-navigation-revision="r24"] .topbar [data-shell-assist].tegh-shell-utility,
 html[data-tegh-navigation-revision="r24"] .topbar[data-r24-density="mobile"] [data-shell-assist].tegh-shell-utility{display:grid;place-items:center}
 @media (max-width:430px){
-  html[data-tegh-navigation-revision="r24"] .topbar [data-shell-assist].tegh-shell-utility{flex:0 0 36px!important;width:36px!important;min-width:36px!important;max-width:36px!important;height:36px!important;min-height:36px!important;padding:0!important}
+  html[data-tegh-navigation-revision="r24"] .topbar [data-shell-assist].tegh-shell-utility{flex:0 0 36px;width:36px;min-width:36px;max-width:36px;height:36px;min-height:36px;padding:0}
 }
 
 /* 22. R124 Tegh Assist: simple ask → answer layout */
@@ -487,24 +487,24 @@ html[data-tegh-activity-shell] .srp-page[data-srp-page="dashboard"] .r17-dashboa
 
 /* 24. R126 dark mode: dark versions for panels, labels, totals and recent additions that were light-only.
    Applies to Dark, and to Auto on a device set to dark. */
-html[data-tegh-theme="dark"] .topbar .srp-global-search[data-global-search]{background:var(--tegh-surface,#15231f)!important;border-color:var(--tegh-line,#334b43)!important;color:var(--tegh-ink,#edf6f2)!important}
-html[data-tegh-theme="dark"] .topbar .srp-global-search[data-global-search] :is(input,button,svg){background:transparent!important;color:var(--tegh-ink,#edf6f2)!important}
+html[data-tegh-theme="dark"] .topbar .srp-global-search[data-global-search]{background:var(--tegh-surface,#15231f)!important;border-color:var(--tegh-line,#334b43)!important;color:var(--tegh-ink,#edf6f2)}
+html[data-tegh-theme="dark"] .topbar .srp-global-search[data-global-search] :is(input,button,svg){background:transparent!important;color:var(--tegh-ink,#edf6f2)}
 html[data-tegh-theme="dark"] .topbar .srp-global-search[data-global-search] input::placeholder{color:var(--tegh-muted,#a7bbb3)!important}
-html[data-tegh-theme="dark"] :is(.sra-embedded,.sra-body,.sra-card,.sra-table-wrap,.sra-section-head,.sra-budget-kpis article,.sra-grid article){background:var(--tegh-surface,#15231f)!important;color:var(--tegh-ink,#edf6f2)!important;border-color:var(--tegh-line,#334b43)!important}
-html[data-tegh-theme="dark"] :is(.sra-note,.sra-empty){background:#1b2d28!important;color:var(--tegh-muted,#a7bbb3)!important;border-color:var(--tegh-line,#334b43)!important}
-html[data-tegh-theme="dark"] :is(.sra-embedded,.sra-card,.sra-table-wrap) :is(table,thead,tbody,tr,td,th){background-color:transparent!important;color:inherit!important;border-color:var(--tegh-line,#334b43)!important}
-html[data-tegh-theme="dark"] :is(.sra-muted,.sra-section-head p,.sra-budget-kpis small){color:var(--tegh-muted,#a7bbb3)!important}
-html[data-tegh-theme="dark"] .sra-section-head h2,html[data-tegh-theme="dark"] .sra-budget-kpis b{color:var(--tegh-ink,#edf6f2)!important}
+html[data-tegh-theme="dark"] :is(.sra-embedded,.sra-body,.sra-card,.sra-table-wrap,.sra-section-head,.sra-budget-kpis article,.sra-grid article){background:var(--tegh-surface,#15231f)!important;color:var(--tegh-ink,#edf6f2);border-color:var(--tegh-line,#334b43)!important}
+html[data-tegh-theme="dark"] :is(.sra-note,.sra-empty){background:#1b2d28!important;color:var(--tegh-muted,#a7bbb3);border-color:var(--tegh-line,#334b43)!important}
+html[data-tegh-theme="dark"] :is(.sra-embedded,.sra-card,.sra-table-wrap) :is(table,thead,tbody,tr,td,th){background-color:transparent!important;color:inherit;border-color:var(--tegh-line,#334b43)!important}
+html[data-tegh-theme="dark"] :is(.sra-muted,.sra-section-head p,.sra-budget-kpis small){color:var(--tegh-muted,#a7bbb3)}
+html[data-tegh-theme="dark"] .sra-section-head h2,html[data-tegh-theme="dark"] .sra-budget-kpis b{color:var(--tegh-ink,#edf6f2)}
 html[data-tegh-theme="dark"] tr.r23-summary-row>td,html[data-tegh-theme="dark"] tr.r23-summary-row>th{background:#1d332c!important;color:var(--tegh-ink,#edf6f2)!important}
-html[data-tegh-theme="dark"] :is(.r23-table-meta,.r23-table-meta span,.r23-pagination,.r23-pagination label){color:var(--tegh-muted,#a7bbb3)!important}
-html[data-tegh-theme="dark"] thead.r27-sticky-head th,html[data-tegh-theme="dark"] .srp-table thead th{color:var(--tegh-muted,#a7bbb3)!important}
-html[data-tegh-theme="dark"] tbody>tr>td[data-r22-column],html[data-tegh-theme="dark"] tbody[data-r28-bank-body]>tr>td{background-color:transparent!important;color:var(--tegh-ink,#edf6f2)!important}
+html[data-tegh-theme="dark"] :is(.r23-table-meta,.r23-table-meta span,.r23-pagination,.r23-pagination label){color:var(--tegh-muted,#a7bbb3)}
+html[data-tegh-theme="dark"] thead.r27-sticky-head th,html[data-tegh-theme="dark"] .srp-table thead th{color:var(--tegh-muted,#a7bbb3)}
+html[data-tegh-theme="dark"] tbody>tr>td[data-r22-column],html[data-tegh-theme="dark"] tbody[data-r28-bank-body]>tr>td{background-color:transparent!important;color:var(--tegh-ink,#edf6f2)}
 html[data-tegh-theme="dark"] tbody>tr:is(.selected,[aria-selected="true"],.is-selected)>td{background-color:#1f3a32!important}
-html[data-tegh-theme="dark"] :is(.srp-form label,.srp-form legend,.srp-label-text,.srp-form .srp-check){color:var(--tegh-ink,#edf6f2)!important}
-html[data-tegh-theme="dark"] :is(.srp-journal-grid.srp-journal-head,.srp-journal-balance,.srp-recurring-choice,.srp-bank-source,.srp-note,.srp-portal-banner,.r22-trailing-warning,.r22-source-context .srp-note){background:#1b2d28!important;color:var(--tegh-ink,#edf6f2)!important;border-color:var(--tegh-line,#334b43)!important}
-html[data-tegh-theme="dark"] :is(.srp-journal-grid.srp-journal-head b,.srp-portal-banner p,.srp-portal-banner b){color:var(--tegh-ink,#edf6f2)!important}
+html[data-tegh-theme="dark"] :is(.srp-form label,.srp-form legend,.srp-label-text,.srp-form .srp-check){color:var(--tegh-ink,#edf6f2)}
+html[data-tegh-theme="dark"] :is(.srp-journal-grid.srp-journal-head,.srp-journal-balance,.srp-recurring-choice,.srp-bank-source,.srp-note,.srp-portal-banner,.r22-trailing-warning,.r22-source-context .srp-note){background:#1b2d28!important;color:var(--tegh-ink,#edf6f2);border-color:var(--tegh-line,#334b43)!important}
+html[data-tegh-theme="dark"] :is(.srp-journal-grid.srp-journal-head b,.srp-portal-banner p,.srp-portal-banner b){color:var(--tegh-ink,#edf6f2)}
 html[data-tegh-theme="dark"] .r22-toolbar nav.srp-segmented{background:var(--tegh-surface,#15231f)!important;border-color:var(--tegh-line,#334b43)!important}
-html[data-tegh-theme="dark"] :is(.r28-mode-question,.tegh-doc-mode,.srp-segmented) button:is([aria-pressed="true"],[aria-selected="true"],[aria-current="true"],.active,.is-active){color:#06251d!important}
+html[data-tegh-theme="dark"] :is(.r28-mode-question,.tegh-doc-mode,.srp-segmented) button:is([aria-pressed="true"],[aria-selected="true"],[aria-current="true"],.active,.is-active){color:#06251d}
 html[data-tegh-theme="dark"] .r19-net-line{color:#9fc3ff!important}
 html[data-tegh-theme="dark"] .r17-chart-legend i.net{background:#9fc3ff!important}
 html[data-tegh-theme="dark"] .r17-chart-legend,html[data-tegh-theme="dark"] .r17-profit-totals span{color:var(--tegh-muted,#a7bbb3)!important}
@@ -526,12 +526,12 @@ html[data-tegh-theme="dark"] .tegh-assist-details>summary{color:#6fdca6!importan
 html[data-tegh-theme="dark"] :is(.tegh-assist-item,.tegh-assist-pin,.tegh-choice){background:transparent!important;color:var(--tegh-ink,#edf6f2)!important;border-color:var(--tegh-line,#334b43)!important}
 html[data-tegh-theme="dark"] .tegh-assist-drawer [data-assist-close]{background:#1b2d28!important;color:var(--tegh-ink,#edf6f2)!important;border-color:var(--tegh-line,#334b43)!important}
 html[data-tegh-theme="dark"] .tegh-assist-using{background:#1b2d28!important;color:var(--tegh-ink,#edf6f2)!important;border-color:var(--tegh-line,#334b43)!important}
-html[data-tegh-theme="dark"] .r122-recon-cards>div{background:#1b2d28!important;color:var(--tegh-ink,#edf6f2)!important;border-color:var(--tegh-line,#334b43)!important}
+html[data-tegh-theme="dark"] .r122-recon-cards>div{background:#1b2d28!important;color:var(--tegh-ink,#edf6f2);border-color:var(--tegh-line,#334b43)!important}
 html[data-tegh-theme="dark"] .r122-recon-cards>div.ready{background:rgba(31,138,91,.18)!important}
-html[data-tegh-theme="dark"] .r122-recon-cards>div :is(small,span){color:var(--tegh-muted,#a7bbb3)!important}
-html[data-tegh-theme="dark"] .r122-recon-cards>div b{color:var(--tegh-ink,#edf6f2)!important}
-html[data-tegh-theme="dark"] tr.r122-recon-total>td{background:#1d332c!important;color:var(--tegh-ink,#edf6f2)!important}
-html[data-tegh-theme="dark"] .r122-recon-count{color:var(--tegh-muted,#a7bbb3)!important;background:#243b34!important}
+html[data-tegh-theme="dark"] .r122-recon-cards>div :is(small,span){color:var(--tegh-muted,#a7bbb3)}
+html[data-tegh-theme="dark"] .r122-recon-cards>div b{color:var(--tegh-ink,#edf6f2)}
+html[data-tegh-theme="dark"] tr.r122-recon-total>td{background:#1d332c!important;color:var(--tegh-ink,#edf6f2)}
+html[data-tegh-theme="dark"] .r122-recon-count{color:var(--tegh-muted,#a7bbb3);background:#243b34!important}
 @media (prefers-color-scheme:dark){
   html[data-tegh-theme="auto"] .topbar .srp-global-search[data-global-search]{background:var(--tegh-surface,#15231f)!important;border-color:var(--tegh-line,#334b43)!important;color:var(--tegh-ink,#edf6f2)!important}
   html[data-tegh-theme="auto"] .topbar .srp-global-search[data-global-search] :is(input,button,svg){background:transparent!important;color:var(--tegh-ink,#edf6f2)!important}
@@ -579,14 +579,14 @@ html[data-tegh-theme="dark"] .r122-recon-count{color:var(--tegh-muted,#a7bbb3)!i
   html[data-tegh-theme="auto"] tr.r122-recon-total>td{background:#1d332c!important;color:var(--tegh-ink,#edf6f2)!important}
   html[data-tegh-theme="auto"] .r122-recon-count{color:var(--tegh-muted,#a7bbb3)!important;background:#243b34!important}
 }
-html[data-tegh-theme="dark"] :is(form,.r28-bank-tools,.r28-ledger-find,.sra-field,.r22-toolbar-controls,.sra-form) label{color:#c9d8d2!important}
-html[data-tegh-theme="dark"] .r22-toolbar-controls label>span,html[data-tegh-theme="dark"] .sra-budget-search>span{color:#c9d8d2!important}
-html[data-tegh-theme="dark"] tr.r122-recon-line>td{background:transparent!important;color:var(--tegh-ink,#edf6f2)!important}
-html[data-tegh-theme="dark"] .srp-journal-balance b{color:var(--tegh-ink,#edf6f2)!important}
+html[data-tegh-theme="dark"] :is(form,.r28-bank-tools,.r28-ledger-find,.sra-field,.r22-toolbar-controls,.sra-form) label{color:#c9d8d2}
+html[data-tegh-theme="dark"] .r22-toolbar-controls label>span,html[data-tegh-theme="dark"] .sra-budget-search>span{color:#c9d8d2}
+html[data-tegh-theme="dark"] tr.r122-recon-line>td{background:transparent!important;color:var(--tegh-ink,#edf6f2)}
+html[data-tegh-theme="dark"] .srp-journal-balance b{color:var(--tegh-ink,#edf6f2)}
 html[data-tegh-theme="dark"] .srp-journal-balance .difference{color:#ff8f86!important}
-html[data-tegh-theme="dark"] .srp-status.sent,html[data-tegh-theme="dark"] .srp-status.active,html[data-tegh-theme="dark"] .srp-status.matched{color:#6fdca6!important}
-html[data-tegh-theme="dark"] button.r23-record-link,html[data-tegh-theme="dark"] a.r23-record-link{color:#7cc9ff!important}
-html[data-tegh-theme="dark"] .sra-eyebrow{color:#6fdca6!important}
+html[data-tegh-theme="dark"] .srp-status.sent,html[data-tegh-theme="dark"] .srp-status.active,html[data-tegh-theme="dark"] .srp-status.matched{color:#6fdca6}
+html[data-tegh-theme="dark"] button.r23-record-link,html[data-tegh-theme="dark"] a.r23-record-link{color:#7cc9ff}
+html[data-tegh-theme="dark"] .sra-eyebrow{color:#6fdca6}
 html[data-tegh-theme="dark"] .tegh-assist-drawer>header p{color:var(--tegh-muted,#a7bbb3)!important}
 @media (prefers-color-scheme:dark){
   html[data-tegh-theme="auto"] :is(form,.r28-bank-tools,.r28-ledger-find,.sra-field,.r22-toolbar-controls,.sra-form) label{color:#c9d8d2!important}
@@ -662,7 +662,7 @@ html[data-tegh-theme="dark"] .r129-bank-edit :is(input,select,textarea){backgrou
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] .r129-bank-edit :is(input,select,textarea){background:var(--tegh-surface,#15231f)!important;color:var(--tegh-ink,#edf6f2)!important;border-color:var(--tegh-line,#334b43)!important}}
 .r23-dialog-foot .r23-btn.is-primary{background:var(--tegh-emerald,#0f5c4b)!important;border-color:var(--tegh-emerald,#0f5c4b)!important;color:#fff!important}
 /* R129: on phones the bank balance takes its own line so the panel header never squeezes. */
-@media (max-width:640px){.r28-bank-panel>header:has(.r127-bank-balance){flex-wrap:wrap!important;row-gap:6px}.r28-bank-panel>header:has(.r127-bank-balance)>div:first-child{flex:1 1 auto;min-width:0}.r28-bank-panel>header .r127-bank-balance{order:3;flex:1 0 100%!important;margin:0!important}.r28-bank-panel>header .r127-bank-balance .r127-closing{white-space:normal;flex-wrap:wrap}}
+@media (max-width:640px){.r28-bank-panel>header:has(.r127-bank-balance){flex-wrap:wrap;row-gap:6px}.r28-bank-panel>header:has(.r127-bank-balance)>div:first-child{flex:1 1 auto;min-width:0}.r28-bank-panel>header .r127-bank-balance{order:3;flex:1 0 100%;margin:0}.r28-bank-panel>header .r127-bank-balance .r127-closing{white-space:normal;flex-wrap:wrap}}
 
 /* 27. R130: Payroll Support notice and pay-run review confirmation */
 .payroll-support-notice{display:grid!important;gap:4px;margin:0 0 14px;padding:12px 14px;border:1px solid #e3cf8f;border-left:4px solid #b7862b;border-radius:10px;background:#fdf8ea;color:#4a3b12;font-size:13px;line-height:1.45}
@@ -702,8 +702,8 @@ html[data-tegh-theme="dark"] .srp-page .srp-status.verified{color:var(--tegh-ink
 
 /* 28. R131: phone sidebar — modules only, no submenus, reliable touch scrolling */
 @media (max-width:820px){
-  .sidebar .srp-subnav{display:none!important}
-  .sidebar .srp-nav-parent .srp-chevron{display:none!important}
+  .sidebar .srp-subnav{display:none}
+  .sidebar .srp-nav-parent .srp-chevron{display:none}
   .sidebar nav{min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom}
 }
 /* R131: drawer header — logo and TEGH wordmark sit above the company chip (no overlap). */
@@ -937,7 +937,7 @@ html[data-tegh-theme="dark"] .r144-sev{background:#3a2f12;color:#f6d58b}html[dat
 html[data-tegh-theme="dark"] .tegh-date-choices{background:#352605;border-color:#8a5d16;color:#ffe2b0}
 html[data-tegh-theme="dark"] .tegh-amount-check[data-state=ok]{color:#7ee0b8}html[data-tegh-theme="dark"] .tegh-amount-check[data-state=warn]{color:#ffc46b}
 /* R145 DEF-14: inside the header "Upload document" menu the three-column upload grid squeezed the submit button to ~35px wide and pushed it off the panel. Stack it. */
-.r22-menu-panel :is(.tegh-document-upload,.tegh-collection-prepare){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px;align-items:stretch!important}
+.r22-menu-panel :is(.tegh-document-upload,.tegh-collection-prepare){display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:stretch}
 .r22-menu-panel :is(.tegh-document-upload,.tegh-collection-prepare)>*{min-width:0;max-width:100%}
 .r22-menu-panel :is(.tegh-document-upload,.tegh-collection-prepare) button[type=submit]{width:100%;height:auto;min-height:40px;white-space:normal}
 .r22-menu-panel :is(.tegh-document-upload,.tegh-collection-prepare) input[type=file]{width:100%;max-width:100%}
@@ -1010,8 +1010,8 @@ html[data-tegh-theme="dark"] .r151-remove:hover{background:#3a1b17}
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] .r151-lines{background:#0f1f1a;border-color:#2f8f78}html[data-tegh-theme="auto"] .r151-grid-wrap,html[data-tegh-theme="auto"] .r151-fields{background:#111d19;border-color:#2b4038}html[data-tegh-theme="auto"] .r151-grid th{background:#183028;color:#d7ece4}html[data-tegh-theme="auto"] .r151-grid input:focus,html[data-tegh-theme="auto"] .r151-grid select:focus{background:#0c1714}}
 /* R151: sidebar scrolling — size to the visible screen (phones hide part of 100vh behind the browser bar),
    allow touch scrolling, and keep the list scrollable when sections are open */
-aside.sidebar{height:100vh;height:100dvh;min-height:0!important;max-height:100dvh}
-aside.sidebar nav{min-height:0!important;overflow-y:auto!important;touch-action:pan-x pan-y pinch-zoom;-webkit-overflow-scrolling:touch}
+aside.sidebar{height:100vh;height:100dvh;min-height:0;max-height:100dvh}
+aside.sidebar nav{min-height:0;overflow-y:auto!important;touch-action:pan-x pan-y pinch-zoom;-webkit-overflow-scrolling:touch}
 aside.sidebar nav>.srp-subnav.is-open{max-height:none}
 /* R152: Document Intake — invoice lines, duplicate warning, supplier memory; intake note on the vendor invoice form */
 .r151-intake-note{margin:0 0 14px;padding:10px 14px;border-radius:10px;border:1px solid #9cd3c3;background:#eef8f4;color:#183c33;font-size:14px}
@@ -1064,13 +1064,13 @@ html[data-tegh-theme="dark"] .r151-intake-check{color:#6fd3b6}html[data-tegh-the
 .r153-company-address p{margin:0;font-size:13px;color:var(--color-muted,#5b6d66)}
 /* R153: sidebar menu arrow — a visible 28px target that rotates down when the menu is open (desktop; phones open module pages instead) */
 @media (min-width:821px){
-html[data-tegh-shell] aside.sidebar .srp-nav-parent:not(.srp-nav-direct)>.srp-chevron{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 28px!important;width:28px!important;min-width:28px!important;height:28px;margin:-4px -6px -4px auto!important;border-radius:8px;color:rgba(255,255,255,.88)!important;font-size:0!important;transition:transform .2s ease,background-color .15s ease!important;transform:none}
+html[data-tegh-shell] aside.sidebar .srp-nav-parent:not(.srp-nav-direct)>.srp-chevron{display:inline-flex;align-items:center;justify-content:center;flex:0 0 28px;width:28px;min-width:28px;height:28px;margin:-4px -6px -4px auto;border-radius:8px;color:rgba(255,255,255,.88)!important;font-size:0;transition:transform .2s ease,background-color .15s ease!important;transform:none}
 html[data-tegh-shell] aside.sidebar .srp-nav-parent:not(.srp-nav-direct)>.srp-chevron:hover{background:rgba(255,255,255,.14)}
-html[data-tegh-shell] aside.sidebar .srp-nav-parent[aria-expanded="true"]>.srp-chevron{transform:rotate(90deg)!important}
+html[data-tegh-shell] aside.sidebar .srp-nav-parent[aria-expanded="true"]>.srp-chevron{transform:rotate(90deg)}
 html[data-tegh-shell] aside.sidebar .srp-nav-parent>.srp-chevron svg{display:block;pointer-events:none}
 body.sr-sidebar-collapsed aside.sidebar .srp-nav-parent>.srp-chevron{display:none!important}
 }
-@media (prefers-reduced-motion:reduce){html[data-tegh-shell] aside.sidebar .srp-nav-parent>.srp-chevron{transition:none!important}}
+@media (prefers-reduced-motion:reduce){html[data-tegh-shell] aside.sidebar .srp-nav-parent>.srp-chevron{transition:none}}
 /* R153: light / dark / system switch in the top bar */
 .r153-theme-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid #d7e0dc;border-radius:999px;background:#f4f7f6;flex:0 0 auto}
 .r153-theme-switch button{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;border-radius:999px;background:transparent;color:#4a5f58;cursor:pointer;min-width:0;min-height:0;box-shadow:none}
@@ -1091,7 +1091,7 @@ html[data-tegh-theme="auto"] .r153-theme-switch button.is-active{background:#2f9
 /* Phones: only the current theme's icon is shown; tapping it moves to the next theme. */
 @media (max-width:600px){.r153-theme-switch{padding:0;border:0;background:transparent!important}.r153-theme-switch button:not(.is-active){display:none}.r153-theme-switch button.is-active{background:transparent!important;color:inherit!important;border:1px solid #d7e0dc}}
 /* R153: a long module name ends with "…" before the arrow instead of running under it (full name in the tooltip) */
-@media (min-width:821px){html[data-tegh-shell] body:not(.sr-sidebar-collapsed) aside.sidebar .srp-nav-parent:not(.srp-nav-direct) .nav-copy,html[data-tegh-design][data-tegh-shell] body:not(.sr-sidebar-collapsed) aside.sidebar .srp-nav-parent:not(.srp-nav-direct) .nav-copy{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}}
+@media (min-width:821px){html[data-tegh-shell] body:not(.sr-sidebar-collapsed) aside.sidebar .srp-nav-parent:not(.srp-nav-direct) .nav-copy,html[data-tegh-design][data-tegh-shell] body:not(.sr-sidebar-collapsed) aside.sidebar .srp-nav-parent:not(.srp-nav-direct) .nav-copy{min-width:0;overflow:hidden!important;text-overflow:ellipsis;white-space:nowrap}}
 /* R153: company short-name column in multi-company reports */
 th.r153-co,td.r153-co{width:1%;white-space:nowrap;font-weight:700;letter-spacing:.02em;color:#0b4f42}
 html[data-tegh-theme="dark"] :is(th,td).r153-co{color:#8fe0c6}
@@ -1105,7 +1105,7 @@ html[data-tegh-theme="dark"] :is(th,td).r153-co{color:#8fe0c6}
 .r154-bank-multi{flex-wrap:wrap}
 
 /* R155: private beta badge in the top bar (full text on hover/tap). */
-.topbar .r155-beta-notice{display:inline-flex;align-items:center;flex:0 0 auto;width:auto!important;min-width:0;height:32px;margin:0 10px 0 12px;padding:0 12px;border-radius:999px;border:1px solid #e9c46a;background:#fff4dc;color:#7a4b00;font:700 12.5px/1 inherit;letter-spacing:.01em;white-space:nowrap;cursor:help}
+.topbar .r155-beta-notice{display:inline-flex;align-items:center;flex:0 0 auto;width:auto;min-width:0;height:32px;margin:0 10px 0 12px;padding:0 12px;border-radius:999px;border:1px solid #e9c46a;background:#fff4dc;color:#7a4b00;font:700 12.5px/1 inherit;letter-spacing:.01em;white-space:nowrap;cursor:help}
 .topbar .r155-beta-notice:focus-visible{outline:2px solid #b7791f;outline-offset:2px}
 .topbar .r155-beta-notice .r155-beta-short{display:none}
 html[data-tegh-theme="dark"] .topbar .r155-beta-notice{background:#3a2c0c;border-color:#7a5d1c;color:#ffd88a}
@@ -1122,7 +1122,7 @@ html[data-tegh-activity-shell="r22"] .srp-card.third :where(.srp-form,.sra-form)
    table, so Export could not be found. Keep the column pinned to the right edge of the table. */
 /* R175: pinned only where there is room; on phones a pinned Actions column hid the amounts. */
 @media (min-width:701px){
-html[data-tegh-shell] .r23-table thead th.r23-actions-head{position:sticky!important;right:0;z-index:4!important;box-shadow:-8px 0 10px -8px rgba(0,0,0,.28)}
+html[data-tegh-shell] .r23-table thead th.r23-actions-head{position:sticky;right:0;z-index:4;box-shadow:-8px 0 10px -8px rgba(0,0,0,.28)}
 html[data-tegh-shell] .r23-table td.r23-row-actions{position:sticky;right:0;z-index:1;background:var(--tegh-surface,#fff);box-shadow:-8px 0 10px -8px rgba(0,0,0,.22)}
 html[data-tegh-shell] .r23-table tbody tr:hover td.r23-row-actions,html[data-tegh-shell] .r23-table tbody tr.is-selected td.r23-row-actions{background:var(--tegh-surface-elevated,var(--tegh-surface,#fff))}
 html[data-tegh-shell] .r23-table td.r23-row-actions:not(:has(button,a,details)){position:static;background:none;box-shadow:none}

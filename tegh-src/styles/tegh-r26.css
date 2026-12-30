@@ -16,8 +16,8 @@ html[data-tegh-shell] :is(.srp-register-filter,.srp-filter,.r22-filter-controls,
 html[data-tegh-shell] .tegh-review-account-control>label:has(>[data-review-account-select]),
 html[data-tegh-shell] label:has(>[data-review-from]),
 html[data-tegh-shell] label:has(>[data-review-to]){
-  display:inline-flex!important;flex-direction:row!important;align-items:center!important;gap:6px!important;
-  white-space:nowrap!important;width:auto!important;min-width:0!important;flex:0 1 auto!important;
+  display:inline-flex!important;flex-direction:row;align-items:center;gap:6px!important;
+  white-space:nowrap!important;width:auto!important;min-width:0;flex:0 1 auto;
 }
 html[data-tegh-shell] :is(.srp-register-filter,.srp-filter,.r22-filter-controls,.r15-recon-toolbar,.tegh-review-account-control,.r26-inline-filter)
   >label:has(>input[type="date"])>input,
@@ -26,8 +26,8 @@ html[data-tegh-shell] label:has(>[data-review-to])>[data-review-to]{width:144px!
 html[data-tegh-shell] :is(.r15-recon-toolbar,.tegh-review-account-control)>label:has(>select){max-width:min(360px,42vw)!important;}
 
 /* Reconciliation: one compact line until a user explicitly opens detail. */
-html[data-tegh-shell] .r15-recon-table :is(th,td){padding:4px 6px!important;vertical-align:middle!important;line-height:1.25!important;}
-html[data-tegh-shell] .r15-recon-table tbody tr{height:38px!important;}
+html[data-tegh-shell] .r15-recon-table :is(th,td){padding:4px 6px!important;vertical-align:middle;line-height:1.25;}
+html[data-tegh-shell] .r15-recon-table tbody tr{height:38px;}
 html[data-tegh-shell] .r26-recon-row-detail{margin:0!important;padding:0!important;border:0!important;background:transparent!important;min-width:0!important;}
 html[data-tegh-shell] .r26-recon-row-detail>summary{list-style:none!important;display:flex!important;align-items:center!important;gap:6px!important;min-width:0!important;cursor:pointer!important;}
 html[data-tegh-shell] .r26-recon-row-detail>summary::-webkit-details-marker{display:none!important;}
@@ -64,9 +64,9 @@ html[data-tegh-shell] .r26-transfer-methods p{margin:4px 0 0;color:var(--tegh-mu
 
 /* R26 shared compact scope labels, assigned by ActivityShell after each render. */
 html[data-tegh-shell] label.r26-inline-field{
-  display:inline-flex!important;flex-direction:row!important;align-items:center!important;gap:6px!important;
-  white-space:nowrap!important;width:auto!important;min-width:0!important;flex:0 1 auto!important;
+  display:inline-flex!important;flex-direction:row;align-items:center;gap:6px!important;
+  white-space:nowrap;width:auto!important;min-width:0!important;flex:0 1 auto!important;
 }
-html[data-tegh-shell] label.r26-inline-field>input[type="date"]{width:144px!important;min-width:132px!important;}
+html[data-tegh-shell] label.r26-inline-field>input[type="date"]{width:144px;min-width:132px;}
 html[data-tegh-shell] label.r26-inline-field>select{min-width:150px!important;max-width:min(360px,42vw)!important;}
-@media (max-width:760px){html[data-tegh-shell] label.r26-inline-field{white-space:normal!important;flex-wrap:wrap!important;}}
+@media (max-width:760px){html[data-tegh-shell] label.r26-inline-field{white-space:normal!important;flex-wrap:wrap;}}

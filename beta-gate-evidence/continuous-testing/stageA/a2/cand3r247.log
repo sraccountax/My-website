@@ -1,0 +1,11 @@
+styles-run: round r247a, L=company_572daeae3e380c31689df1dd9e060d40
+ca-light-1440: 56 screens (0 skipped), 130987 elements, 2305 distinct styles → /srv/gate2/styles/cand3r247/ca-light-1440.json.gz
+ca-dark-1440: 56 screens (0 skipped), 130987 elements, 2392 distinct styles → /srv/gate2/styles/cand3r247/ca-dark-1440.json.gz
+ca-light-390: 56 screens (0 skipped), 130414 elements, 2107 distinct styles → /srv/gate2/styles/cand3r247/ca-light-390.json.gz
+ca-light-768: 56 screens (0 skipped), 130410 elements, 2206 distinct styles → /srv/gate2/styles/cand3r247/ca-light-768.json.gz
+ca-light-1920: 56 screens (0 skipped), 131142 elements, 2295 distinct styles → /srv/gate2/styles/cand3r247/ca-light-1920.json.gz
+guided-light-1440: 24 screens (0 skipped), 69800 elements, 1106 distinct styles → /srv/gate2/styles/cand3r247/guided-light-1440.json.gz
+guided-dark-390: 43 screens (0 skipped), 106948 elements, 1695 distinct styles → /srv/gate2/styles/cand3r247/guided-dark-390.json.gz
+uk-light-1440: 56 screens (0 skipped), 52030 elements, 1825 distinct styles → /srv/gate2/styles/cand3r247/uk-light-1440.json.gz
+ine-light-1440: 57 screens (0 skipped), 53192 elements, 1846 distinct styles → /srv/gate2/styles/cand3r247/ine-light-1440.json.gz
+styles-done snap cand3r247 08:50

@@ -879,38 +879,38 @@ form[data-tegh-form-layout="compact"] .tegh-form-section>legend{padding:0 0 8px;
 .srp-report-period-caption{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
 /* R220 L-04: on phones a long page title wraps to two lines instead of being cut off with an ellipsis. */
 @media (max-width:640px){
-html[data-tegh-viewport][data-tegh-activity-shell][data-tegh-shell] .srp-page-head.r22-toolbar>.r22-toolbar-primary{height:auto!important;min-height:40px!important}
-html[data-tegh-viewport][data-tegh-activity-shell][data-tegh-shell] .srp-page .r22-toolbar-primary>.r22-title h1{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word!important;font-size:1.12rem!important;line-height:1.18!important}
+html[data-tegh-viewport][data-tegh-activity-shell][data-tegh-shell] .srp-page-head.r22-toolbar>.r22-toolbar-primary{height:auto;min-height:40px!important}
+html[data-tegh-viewport][data-tegh-activity-shell][data-tegh-shell] .srp-page .r22-toolbar-primary>.r22-title h1{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word;font-size:1.12rem!important;line-height:1.18!important}
 }
 /* R220 L-05: a label stretched to the height of its row (because a neighbour has a hint line) keeps its own box at the top,
    so fields in one row line up instead of drifting down by the hint's height. */
 html[data-tegh-shell] .srp-page label{align-content:start}
 /* R220 L-06: the customer/vendor Status field sits in the Payment preferences row like Payment Terms, not in a nested box with a repeated heading */
-html[data-tegh-shell] .srp-page .tegh-form-section>.r29-status-card{display:contents!important}
-html[data-tegh-shell] .srp-page .tegh-form-section>.r29-status-card>h3{display:none!important}
+html[data-tegh-shell] .srp-page .tegh-form-section>.r29-status-card{display:contents}
+html[data-tegh-shell] .srp-page .tegh-form-section>.r29-status-card>h3{display:none}
 /* R220 L-07: Upload Statement filters - every label sits above its field (Bank account sat beside its select while Fiscal year sat above) */
-html[data-tegh-shell] .r163-filters>label,html[data-tegh-shell] .srp-page .r163-filters>label.r26-inline-field{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;align-content:start!important;align-items:start!important;gap:4px!important}
+html[data-tegh-shell] .r163-filters>label,html[data-tegh-shell] .srp-page .r163-filters>label.r26-inline-field{display:grid!important;grid-template-columns:minmax(0,1fr);grid-auto-flow:row;align-content:start;align-items:start!important;gap:4px!important}
 /* R220 L-09: customer and vendor details have four fields; lay them out two by two so Phone is not left alone on a row */
 @media (min-width:641px){html[data-tegh-shell] .srp-page fieldset.tegh-form-section:has(>label [name=phone]):not(:has(>label:nth-of-type(5))){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 /* R220 L-10: inside the "Internal notes" panel the inner "Notes" heading repeated the panel name */
-html[data-tegh-shell] .r29-form-disclosure>fieldset>legend{display:none!important}
+html[data-tegh-shell] .r29-form-disclosure>fieldset>legend{display:none}
 /* R220 L-11: a report that cannot run yet (inventory off) shows its message as the card's content */
 html[data-tegh-shell] .r220-setup-state{padding:4px 2px;display:grid;gap:4px}
 html[data-tegh-shell] .r220-setup-state>b{font-size:1rem}
 html[data-tegh-shell] .r220-setup-state>p{margin:0;color:var(--muted,#5f5a52)}
-html[data-tegh-shell] .tegh-authoritative-report:has(>.r220-setup-state){border:0!important;padding:0!important;background:none!important;box-shadow:none!important}
-html[data-tegh-shell] .srp-page:has(.r220-setup-state) [data-tegh-report-actions]{display:none!important}
+html[data-tegh-shell] .tegh-authoritative-report:has(>.r220-setup-state){border:0!important;padding:0;background:none!important;box-shadow:none}
+html[data-tegh-shell] .srp-page:has(.r220-setup-state) [data-tegh-report-actions]{display:none}
 /* R220 L-13: Match and Post - the bank balance and "0 selected" no longer overlap in the Bank Transactions header */
-html[data-tegh-shell] .srp-page header:has(>.r127-bank-balance){flex-wrap:wrap!important;row-gap:6px!important;column-gap:16px!important;align-items:center!important}
-html[data-tegh-shell] .srp-page header:has(>.r127-bank-balance)>.r127-bank-balance{min-width:max-content!important;flex:0 0 auto!important}
-html[data-tegh-shell] .srp-page header:has(>.r127-bank-balance)>b{white-space:nowrap!important;margin-left:auto!important}
+html[data-tegh-shell] .srp-page header:has(>.r127-bank-balance){flex-wrap:wrap;row-gap:6px;column-gap:16px;align-items:center}
+html[data-tegh-shell] .srp-page header:has(>.r127-bank-balance)>.r127-bank-balance{min-width:max-content;flex:0 0 auto!important}
+html[data-tegh-shell] .srp-page header:has(>.r127-bank-balance)>b{white-space:nowrap;margin-left:auto}
 /* R220 L-14: report filters - a customer or vendor picker no longer stretches across the page and pushes Apply to a second line */
-html[data-tegh-shell] .srp-page-head form.r26-inline-filter>label:has(>select){flex:0 1 auto!important;max-width:min(420px,100%)!important}
+html[data-tegh-shell] .srp-page-head form.r26-inline-filter>label:has(>select){flex:0 1 auto;max-width:min(420px,100%)!important}
 /* R220 L-15: the scope line above a report repeated the report card's own subtitle */
-html[data-tegh-shell] .r22-workspace>.r22-guidance:has(>.r22-recorded-scope:only-child):has(~ .srp-card){display:none!important} /* R220 L-21: also while the report is still loading (before its card is marked as the fill path) */
+html[data-tegh-shell] .r22-workspace>.r22-guidance:has(>.r22-recorded-scope:only-child):has(~ .srp-card){display:none} /* R220 L-21: also while the report is still loading (before its card is marked as the fill path) */
 /* R220 L-16: a list or report with nothing in it yet keeps its card to the size of its message instead of stretching to the bottom of the screen */
-html[data-tegh-shell] .r22-fill-path:has(tbody>tr:only-child>td[colspan]),html[data-tegh-shell] .r22-fill-path:has(tbody>tr:only-child>td[colspan]) :is(.r23-scroll,.r23-table-host,.srp-table-wrap,.tegh-authoritative-report){flex:0 0 auto!important;min-height:0!important;height:auto!important;max-height:none!important}
-html[data-tegh-shell] .r28-recon-history-card:has(tbody>tr:only-child>td[colspan]),html[data-tegh-shell] .r28-recon-history-card:has(tbody>tr:only-child>td[colspan]) :is(.r23-scroll,.r23-table-host,.srp-table-wrap){flex:0 0 auto!important;min-height:0!important;height:auto!important;max-height:none!important}
+html[data-tegh-shell] .r22-fill-path:has(tbody>tr:only-child>td[colspan]),html[data-tegh-shell] .r22-fill-path:has(tbody>tr:only-child>td[colspan]) :is(.r23-scroll,.r23-table-host,.srp-table-wrap,.tegh-authoritative-report){flex:0 0 auto!important;min-height:0!important;height:auto;max-height:none}
+html[data-tegh-shell] .r28-recon-history-card:has(tbody>tr:only-child>td[colspan]),html[data-tegh-shell] .r28-recon-history-card:has(tbody>tr:only-child>td[colspan]) :is(.r23-scroll,.r23-table-host,.srp-table-wrap){flex:0 0 auto;min-height:0;height:auto;max-height:none}
 /* R220 L-17: the docked Company feed fills its column from below the top bar instead of leaving an empty gap above it on tall screens */
 html.tf-docked .tf-root.is-docked .tf-panel{height:calc(100vh - 84px)!important;max-height:none!important}
 /* R220 L-19: a short bank-account list does not stretch its frame to the bottom of the page */
@@ -918,7 +918,7 @@ html.tf-docked .tf-root.is-docked .tf-panel{height:calc(100vh - 84px)!important;
 /* R220 L-20: a full-screen dialog background is not capped by the generic [role=dialog] size limit, so it covers the whole screen */
 [role="dialog"][class*="scrim"]{max-width:none;max-height:none}
 /* R220 L-22: "Payment & accounting" on Create Customer and Create Vendor sits in a narrow column; three fields across wrapped the account label so its box sat lower and Status was left alone on a row. Two across lines them up. */
-@media (min-width:641px){html[data-tegh-shell] .srp-page fieldset.tegh-form-section:has(>label [name=paymentTerms]){grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:end!important}}
+@media (min-width:641px){html[data-tegh-shell] .srp-page fieldset.tegh-form-section:has(>label [name=paymentTerms]){grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:end}}
 /* R221 F-05: stock keeper dashboard (no money figures): the panels stack at full width and the Inventory card lists the stock screens. */
 html[data-tegh-shell] .r17-dashboard[data-dashboard-view="restricted"] .r22-workspace>.r221-stock-home{grid-column:1!important;grid-row:1!important;align-self:stretch}
 html[data-tegh-shell] .r17-dashboard[data-dashboard-view="restricted"] .r22-workspace>.srp-sites-action-panel{grid-column:2!important;grid-row:1!important;align-self:stretch;min-height:0!important}

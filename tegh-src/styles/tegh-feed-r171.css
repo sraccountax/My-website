@@ -1,7 +1,7 @@
 /* R171 Company feed. Uses the shell's theme variables, so light and dark follow the user's choice. */
 .tf-root{--tf-surface:var(--tegh-surface,#fff);--tf-ink:var(--tegh-ink,#102a43);--tf-muted:var(--tegh-muted,#526475);--tf-line:var(--tegh-line,#d8e0e8);--tf-accent:var(--tegh-emerald,#247362);
   position:fixed;right:20px;bottom:20px;z-index:2147482400;display:flex;flex-direction:column;align-items:flex-end;gap:10px;color:var(--tf-ink);font-size:14px;pointer-events:none}
-.tf-root[hidden]{display:none!important}
+.tf-root[hidden]{display:none}
 .tf-root>*{pointer-events:auto}
 /* The shell styles every button and paragraph; the feed sets its own sizes. */
 .tf-root button{min-height:0;min-width:0;box-sizing:border-box;letter-spacing:normal;text-transform:none}

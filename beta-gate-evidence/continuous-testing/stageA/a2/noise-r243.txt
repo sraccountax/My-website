@@ -1,0 +1,51 @@
+## ca-light-1440
+{"screens":56,"same":53,"differ":3}
+- Payables › Vendor Ledgers: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 121.891px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 121.891px
+- Payables › Payable Ageing: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 121.891px → 0px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 121.891px → 0px
+- Advanced accounting › Collections: skipped
+## ca-dark-1440
+{"screens":56,"same":54,"differ":2}
+- Payables › Vendor Ledgers: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 121.891px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 121.891px
+- Advanced accounting › Collections: skipped
+## ca-light-390
+{"screens":56,"same":51,"differ":5}
+- Receivables › Customer Invoices: 0 element styles changed, 0 only in A, 10 only in B
+- Payables › Vendor Invoices: 0 element styles changed, 10 only in A, 0 only in B
+- Payables › Vendors: 0 element styles changed, 10 only in A, 0 only in B
+- Inventory › Inventory Valuation: 0 element styles changed, 10 only in A, 0 only in B
+- Inventory › Product Activity: 0 element styles changed, 10 only in A, 0 only in B
+## ca-light-768
+{"screens":56,"same":53,"differ":3}
+- Inventory › Stocked Items: 0 element styles changed, 10 only in A, 0 only in B
+- Inventory › Stock Movement History: 0 element styles changed, 0 only in A, 10 only in B
+- Payroll › Payroll Set-up: 0 element styles changed, 0 only in A, 10 only in B
+## ca-light-1920
+{"screens":56,"same":54,"differ":2}
+- Payables › Create Vendor: 2 element styles changed, 0 only in A, 0 only in B
+    border-inline-start-color ×2  e.g. 0.1.2.0.0.5.6.1 button.tegh-subnav-current: rgba(0, 0, 0, 0) → rgb(255, 255, 255) | 0.1.2.0.0.5.6.9 button.active: rgb(255, 255, 255) → rgba(0, 0, 0, 0)
+    border-left-color ×2  e.g. 0.1.2.0.0.5.6.1 button.tegh-subnav-current: rgba(0, 0, 0, 0) → rgb(255, 255, 255) | 0.1.2.0.0.5.6.9 button.active: rgb(255, 255, 255) → rgba(0, 0, 0, 0)
+- Payables › Vendor Ledgers: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 601.891px → 0px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 601.891px → 0px
+## guided-light-1440
+{"screens":24,"same":24,"differ":0}
+## guided-dark-390
+{"screens":43,"same":41,"differ":2}
+- Payables › Payable Ageing: 0 element styles changed, 10 only in A, 0 only in B
+- Inventory › Inventory Settings: 0 element styles changed, 0 only in A, 10 only in B
+## uk-light-1440
+{"screens":56,"same":55,"differ":1}
+- Receivables › Create Customer: 2 element styles changed, 0 only in A, 0 only in B
+    border-inline-start-color ×2  e.g. 0.1.2.0.0.5.4.1 button.tegh-subnav-current: rgba(0, 0, 0, 0) → rgb(255, 255, 255) | 0.1.2.0.0.5.4.8 button.active: rgb(255, 255, 255) → rgba(0, 0, 0, 0)
+    border-left-color ×2  e.g. 0.1.2.0.0.5.4.1 button.tegh-subnav-current: rgba(0, 0, 0, 0) → rgb(255, 255, 255) | 0.1.2.0.0.5.4.8 button.active: rgb(255, 255, 255) → rgba(0, 0, 0, 0)
+## ine-light-1440
+{"screens":57,"same":56,"differ":1}
+- Payables › Create Vendor: 2 element styles changed, 0 only in A, 0 only in B
+    border-inline-start-color ×2  e.g. 0.1.2.0.0.5.6.1 button.tegh-subnav-current: rgba(0, 0, 0, 0) → rgb(255, 255, 255) | 0.1.2.0.0.5.6.10 button.active: rgb(255, 255, 255) → rgba(0, 0, 0, 0)
+    border-left-color ×2  e.g. 0.1.2.0.0.5.6.1 button.tegh-subnav-current: rgba(0, 0, 0, 0) → rgb(255, 255, 255) | 0.1.2.0.0.5.6.10 button.active: rgb(255, 255, 255) → rgba(0, 0, 0, 0)

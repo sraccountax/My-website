@@ -154,7 +154,7 @@ body:has([data-first-owner-setup]) .r157-first-tz{display:none}
 @media (max-width:700px){.r157-quick-key{display:none!important}}
 /* R157: light / dark / system in the profile menu (replaces the R153 top-bar icons). */
 .r157-profile-theme{display:inline-grid!important;grid-template-columns:repeat(3,1fr);gap:4px}
-.r157-profile-theme button{display:inline-flex!important;gap:5px;align-items:center;justify-content:center;min-width:0;padding:6px 8px!important}
+.r157-profile-theme button{display:inline-flex;gap:5px;align-items:center;justify-content:center;min-width:0;padding:6px 8px!important}
 .r157-profile-theme button svg{width:15px;height:15px;flex:none}
 .r157-profile-theme button span{font-size:12px}
 .topbar [data-r153-theme]{display:none!important}
@@ -234,7 +234,7 @@ tr.r161-more{display:none!important}
 .r161-more-rows span{margin-right:auto}
 @media print{tr.r161-more{display:table-row!important}.r161-more-rows{display:none!important}}
 /* R161: the sidebar count badge grows with its number (3,000 bank lines to review spilled out of the 22 px circle) */
-.sidebar nav button>em{flex:none!important;width:auto!important;padding:0 6px!important;box-sizing:border-box;white-space:nowrap;overflow:visible}
+.sidebar nav button>em{flex:none;width:auto;padding:0 6px;box-sizing:border-box;white-space:nowrap;overflow:visible}
 /* R162: a long posting message (for example "already recorded") squeezed the footer buttons until their labels broke
    mid-word. The message takes its own line and the buttons keep their width. */
 html[data-tegh-shell] .r28-post-panel footer{flex-wrap:wrap}
@@ -312,7 +312,7 @@ html[data-tegh-shell] .r28-post-panel footer .srp-btn{white-space:nowrap;flex:no
 .topbar .top-actions>[data-shell-accountant]{order:3}
 /* The converter is narrow in the side panel: one column. */
 .r163-side .r28-converter-panel{margin:0}
-.r163-side .r28-converter-form{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px}
+.r163-side .r28-converter-form{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:10px}
 .r163-side .r28-converter-form label{display:grid;gap:4px;min-width:0}
 .r163-side .r28-converter-form small{text-transform:none;letter-spacing:0;font-weight:400}
 .r163-side .r28-converter-form .srp-actions{justify-content:flex-start}
@@ -326,7 +326,7 @@ html[data-tegh-shell] .r28-post-panel footer .srp-btn{white-space:nowrap;flex:no
 .r163-month-head b{min-width:9.5em}
 .r163-side [data-r163-converter]>*,.r163-side .srp-card{width:100%;max-width:none;box-sizing:border-box}
 /* R163: cards carry a "span 12 columns" rule, which made a one-column grid grow empty columns; the two columns are flex stacks. */
-.r163-main,.r163-side{display:flex!important;flex-direction:column;gap:12px}
+.r163-main,.r163-side{display:flex;flex-direction:column;gap:12px}
 .r163-main>*,.r163-side>*{width:100%;max-width:none;box-sizing:border-box;margin:0}
 
 /* R166: with Top navigation the bar uses the sidebar's colours (deep green, light text), so both layouts look alike.
@@ -356,12 +356,12 @@ html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .r
 /* R167: sidebar submenus read as children of their module — indented on a thin guide line, lighter text, a divider
    in place of the "Activity"/"Reports" headings (still announced to screen readers), and a clear current-page mark.
    The collapsed rail's flyout keeps its own look. */
-html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav.is-open{box-sizing:border-box!important;width:auto!important;max-width:calc(100% - 20px)!important;margin:2px 0 10px 20px!important;padding:2px 0 2px 6px!important;gap:0!important;row-gap:0!important;border-left:1px solid rgba(243,250,246,.16)!important;background:transparent!important}
-html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav .srp-subnav-heading{display:block!important;height:1px!important;min-height:0!important;margin:6px 10px 6px 4px!important;padding:0!important;font-size:0!important;line-height:0!important;color:transparent!important;background:rgba(243,250,246,.12)!important;overflow:hidden!important;border:0!important}
+html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav.is-open{box-sizing:border-box;width:auto;max-width:calc(100% - 20px);margin:2px 0 10px 20px;padding:2px 0 2px 6px!important;gap:0!important;row-gap:0!important;border-left:1px solid rgba(243,250,246,.16)!important;background:transparent!important}
+html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav .srp-subnav-heading{display:block;height:1px;min-height:0;margin:6px 10px 6px 4px;padding:0;font-size:0;line-height:0;color:transparent;background:rgba(243,250,246,.12)!important;overflow:hidden!important;border:0!important}
 html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav .srp-subnav-heading:first-child{height:0!important;margin:0!important;background:none!important}
-html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button{box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-height:28px!important;height:28px!important;margin:0!important;padding:4px 6px 4px 8px!important;line-height:20px!important;border-radius:8px!important;font-size:13px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;color:rgba(243,250,246,.72)!important;background:transparent!important;box-shadow:none!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button{box-sizing:border-box;width:100%;max-width:100%;min-height:28px!important;height:28px!important;margin:0;padding:4px 6px 4px 8px!important;line-height:20px!important;border-radius:8px;font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:rgba(243,250,246,.72);background:transparent!important;box-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button:hover{color:#fff!important;background:rgba(255,255,255,.06)!important}
-html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button:is(.active,.tegh-subnav-current,[aria-current="page"]){color:#fff!important;font-weight:600!important;background:rgba(255,255,255,.1)!important;box-shadow:inset 3px 0 0 #6fd3a8!important}
+html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button:is(.active,.tegh-subnav-current,[aria-current="page"]){color:#fff!important;font-weight:600!important;background:rgba(255,255,255,.1)!important;box-shadow:inset 3px 0 0 #6fd3a8}
 html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button:focus-visible{outline:2px solid #e8c978!important;outline-offset:1px!important}
 
 /* R174: Site & Release Settings can hide the Beta feature labels and the version label (bottom left). */

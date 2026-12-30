@@ -1,0 +1,38 @@
+## ca-light-1440
+{"screens":56,"same":55,"differ":1}
+- Inventory › Stocked Items: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 121.891px → 0px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 121.891px → 0px
+## ca-dark-1440
+{"screens":56,"same":55,"differ":1}
+- Payables › Payable Ageing: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 121.891px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 121.891px
+## ca-light-390
+{"screens":56,"same":52,"differ":4}
+- Banking › Bank Reconciliation Report: 0 element styles changed, 10 only in A, 0 only in B
+- Receivables › Customer Payments: 0 element styles changed, 0 only in A, 10 only in B
+- Receivables › Customer Invoice & Note Register: 0 element styles changed, 10 only in A, 0 only in B
+- Payables › Vendor Invoices: 0 element styles changed, 10 only in A, 0 only in B
+## ca-light-768
+{"screens":56,"same":49,"differ":7}
+- Banking › Manage Bank Accounts: 0 element styles changed, 10 only in A, 0 only in B
+- Receivables › Customer Invoices: 0 element styles changed, 0 only in A, 10 only in B
+- Receivables › Customer Payments: 0 element styles changed, 10 only in A, 0 only in B
+- Payables › Payable Ageing: 0 element styles changed, 0 only in A, 10 only in B
+- Inventory › Purchase Orders: 0 element styles changed, 10 only in A, 0 only in B
+- General ledger › Day Book: 0 element styles changed, 10 only in A, 0 only in B
+## ca-light-1920
+{"screens":56,"same":55,"differ":1}
+- Payables › Payable Ageing: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 601.891px → 0px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 601.891px → 0px
+## guided-light-1440
+{"screens":24,"same":24,"differ":0}
+## guided-dark-390
+{"screens":43,"same":42,"differ":1}
+- Inventory › Inventory Valuation: 0 element styles changed, 0 only in A, 10 only in B
+## uk-light-1440
+{"screens":56,"same":56,"differ":0}
+## ine-light-1440
+{"screens":57,"same":57,"differ":0}

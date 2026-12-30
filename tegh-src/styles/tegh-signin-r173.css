@@ -45,6 +45,6 @@ html[data-tegh-design] body .sr-gate-panel :is(.sr-mfa-key,.sr-mfa-recovery,.srp
 html[data-tegh-design] body .sr-gate-panel :is(button,a):focus-visible{outline:3px solid #087368!important;outline-offset:3px}
 
 /* While a saved session is being restored */
-html[data-tegh-design] body .sr-session-loader{background:linear-gradient(135deg,#f8faf7,#edf5f2)!important;color:#0b2a3a!important;font-family:Manrope,Arial,sans-serif!important}
-html[data-tegh-design] body .sr-session-loader h1{font-family:"Playfair Display",Georgia,serif!important;color:#0b2a3a!important}
-html[data-tegh-design] body .sr-session-loader p{color:#63737b!important}
+html[data-tegh-design] body .sr-session-loader{background:linear-gradient(135deg,#f8faf7,#edf5f2)!important;color:#0b2a3a;font-family:Manrope,Arial,sans-serif}
+html[data-tegh-design] body .sr-session-loader h1{font-family:"Playfair Display",Georgia,serif;color:#0b2a3a}
+html[data-tegh-design] body .sr-session-loader p{color:#63737b}

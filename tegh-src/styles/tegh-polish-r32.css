@@ -82,10 +82,10 @@ html[data-tegh-theme="dark"] #tegh-overlay-root .r17-menu-panel.r31-has-profile-
 @media(prefers-color-scheme:dark) { html[data-tegh-theme="auto"] #tegh-overlay-root .r17-menu-panel.r31-has-profile-preferences { --r22-surface:var(--tegh-surface-elevated);--r22-text:var(--tegh-text);--r22-muted:var(--tegh-muted);--r22-border:var(--tegh-line);--r22-accent:var(--tegh-accent);--r22-danger:#ffa7a0; } }
 html[data-tegh-theme="dark"] .srp-ci-totals .total b { color:var(--tegh-accent)!important; }
 html[data-tegh-theme="dark"] .r23-table .r23-summary-row>th { background:var(--tegh-surface-elevated)!important;color:var(--tegh-text)!important; }
-html[data-tegh-shell][data-tegh-theme="dark"] .srp-report-period label { color:var(--tegh-muted)!important; }
-html[data-tegh-shell][data-tegh-theme="dark"] .srp-report-period :is(input,select) { background:var(--tegh-surface-elevated)!important;color:var(--tegh-text)!important;border-color:var(--tegh-line)!important; }
+html[data-tegh-shell][data-tegh-theme="dark"] .srp-report-period label { color:var(--tegh-muted); }
+html[data-tegh-shell][data-tegh-theme="dark"] .srp-report-period :is(input,select) { background:var(--tegh-surface-elevated)!important;color:var(--tegh-text);border-color:var(--tegh-line)!important; }
 html[data-tegh-theme="dark"] :is(.srp-kpi-skeleton,.srp-table-skeleton) { background:var(--tegh-surface-elevated)!important;border:1px solid var(--tegh-line)!important; }
-html[data-tegh-theme="dark"] .srp-btn:not(.secondary):not(:disabled) { color:#fff!important; }
+html[data-tegh-theme="dark"] .srp-btn:not(.secondary):not(:disabled) { color:#fff; }
 html[data-tegh-theme="dark"] .tegh-settings-row :is(b,.tegh-settings-row-number) { color:var(--tegh-text)!important; }
 html[data-tegh-theme="dark"] .tegh-settings-row .tegh-settings-row-action { color:var(--tegh-accent)!important; }
 html[data-tegh-theme="dark"] .srp-template-card { background:var(--tegh-surface-elevated)!important;color:var(--tegh-text)!important;border-color:var(--tegh-line)!important; }
@@ -96,19 +96,19 @@ html[data-tegh-theme="dark"] .srp-template-card .srp-template-preview { backgrou
 html[data-tegh-theme="dark"] .srp-template-card .srp-template-preview :is(small,strong,span) { color:#20332f!important; }
 /* The collapsed sidebar's display:grid rule must respect Guided mode's
    hidden navigation entries, including their focus and reading order. */
-html[data-tegh-shell] .sidebar nav button[hidden] { display:none!important; }
+html[data-tegh-shell] .sidebar nav button[hidden] { display:none; }
 html[data-tegh-shell] .app [hidden] { display:none!important; }
-html[data-tegh-theme="dark"] .r22-filter-controls label { color:var(--tegh-muted)!important; }
+html[data-tegh-theme="dark"] .r22-filter-controls label { color:var(--tegh-muted); }
 html[data-tegh-shell][data-tegh-activity-shell="r22"] body.sr-sidebar-collapsed:not(.tegh-top-navigation-mode) .sidebar nav > button[hidden] { display:none!important; }
 html[data-tegh-shell][data-tegh-activity-shell="r22"] .r22-toolbar .r22-filter-controls > label[hidden] { display:none!important; }
 
 /* Global search lives in a compact top-bar slot. Give results a real menu
    width and let descriptions wrap without a horizontal scrollbar. */
-html[data-tegh-shell] .srp-global-search-results { left:auto!important;right:0!important;width:min(440px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;box-sizing:border-box;overflow-x:hidden!important; }
+html[data-tegh-shell] .srp-global-search-results { left:auto;right:0;width:min(440px,calc(100vw - 24px));max-width:calc(100vw - 24px);box-sizing:border-box;overflow-x:hidden; }
 html[data-tegh-shell] .srp-global-search-results>button { grid-template-columns:minmax(0,1fr) auto!important;width:100%;min-width:0; }
 html[data-tegh-shell] .srp-global-search-results>button>span { min-width:0; }
 html[data-tegh-shell] .srp-global-search-results>button small { display:block;white-space:normal;overflow-wrap:break-word; }
-@media(max-width:600px) { html[data-tegh-shell] .srp-global-search-results { position:fixed!important;left:12px!important;right:12px!important;top:56px!important;width:auto!important;max-width:none!important; } }
+@media(max-width:600px) { html[data-tegh-shell] .srp-global-search-results { position:fixed;left:12px!important;right:12px!important;top:56px;width:auto!important;max-width:none!important; } }
 
 /* The initial Assist view has one narrow column of actions. Keep its drawer
    proportionate to that content while retaining a scrolling results region. */
@@ -132,9 +132,9 @@ html[data-tegh-shell] [data-srp-page="support"] .srp-support-empty .srp-btn { ma
 
 /* Short Day Book results size to their rows; larger reports retain the bounded table scroller. */
 @media (min-width: 768px) {
-  html[data-tegh-shell] .srp-day-book.r28-daybook-compact { flex:0 0 auto!important;min-height:0!important; }
-  html[data-tegh-shell] .srp-day-book .r23-table-host.r28-daybook-compact { flex:0 0 auto!important;min-height:0!important; }
-  html[data-tegh-shell] .srp-day-book .r23-table-host.r28-daybook-compact .r28-daybook-scroll { flex:0 1 auto!important;min-height:0!important;height:auto!important;max-height:360px; }
+  html[data-tegh-shell] .srp-day-book.r28-daybook-compact { flex:0 0 auto;min-height:0; }
+  html[data-tegh-shell] .srp-day-book .r23-table-host.r28-daybook-compact { flex:0 0 auto;min-height:0; }
+  html[data-tegh-shell] .srp-day-book .r23-table-host.r28-daybook-compact .r28-daybook-scroll { flex:0 1 auto;min-height:0;height:auto;max-height:360px; }
 }
 
 /* The invoice editors add status and accounting scope to the compact title.
@@ -153,14 +153,14 @@ html[data-tegh-shell] .srp-page:is([data-r29-reference="bill"],[data-r29-referen
 
 /* The legacy banking table and register panels still carry light-only ink. */
 html[data-tegh-shell][data-tegh-theme="dark"] body .app .stage .srp-page .srp-register-filter {
-  background:var(--tegh-surface-elevated)!important;color:var(--tegh-text)!important;
+  background:var(--tegh-surface-elevated)!important;color:var(--tegh-text);
   border-color:var(--tegh-line)!important;
 }
 html[data-tegh-shell][data-tegh-theme="dark"] body .app .stage .srp-page .srp-register-filter label {
-  color:var(--tegh-muted)!important;
+  color:var(--tegh-muted);
 }
 html[data-tegh-shell][data-tegh-theme="dark"] body .app .stage .srp-page .srp-table thead th {
-  background:var(--tegh-surface-elevated)!important;color:var(--tegh-muted)!important;
+  background:var(--tegh-surface-elevated)!important;color:var(--tegh-muted);
   border-color:var(--tegh-line)!important;
 }
 html[data-tegh-shell][data-tegh-theme="dark"] body .app .stage .srp-page .srp-table tbody tr.sr-row-selected td,
@@ -194,7 +194,7 @@ html[data-tegh-shell] .srp-page[data-r29-reference="bill"] .r29-invoice-layout {
   overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;
 }
 html[data-tegh-shell][data-tegh-theme="dark"] .srp-page .srp-status.posted {
-  color:var(--tegh-text)!important;background:var(--tegh-accent-soft)!important;
+  color:var(--tegh-text);background:var(--tegh-accent-soft)!important;
   border-color:var(--tegh-line)!important;
 }
 
