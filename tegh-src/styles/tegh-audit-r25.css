@@ -211,7 +211,6 @@ html[data-tegh-theme="dark"][data-tegh-activity-shell="r22"] :where(.r23-btn,.r2
 html[data-tegh-theme="dark"][data-tegh-activity-shell="r22"] :where(.r23-muted,.r23-live,.r23-pagination,.r23-row-detail dt,.r23-totals) {
   color:#b6c7c0;
 }
-html[data-tegh-theme="dark"][data-tegh-activity-shell="r22"] .r23-row-detail[open],
 html[data-tegh-theme="dark"][data-tegh-activity-shell="r22"] .r23-group th {
   background:#1b3029;
   color:#dceae4;

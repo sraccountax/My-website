@@ -144,10 +144,8 @@ html[data-tegh-theme="dark"] { --sk-base: #142f3d; --sk-shine: #1f4253; }
 
 .sk-line { height: .85em; border-radius: 6px; }
 .sk-line + .sk-line { margin-top: .55em; }
-.sk-title { height: 1.25em; border-radius: 7px; }
 .sk-number { height: 2.2em; border-radius: 10px; }
 .sk-pill { height: 26px; border-radius: 999px; }
-.sk-circle { border-radius: 50%; flex: 0 0 auto; }
 .sk-square { border-radius: 10px; flex: 0 0 auto; }
 .sk-box { border-radius: 14px; }
 
@@ -244,7 +242,6 @@ html[data-tegh-theme="dark"] .r177-dash .tc { --tc-surface: var(--d-card); }
 .r177-todo .t small { color: var(--d-ink-2); font-size: 13px; }
 .r177-ico { width: 34px; height: 34px; flex: 0 0 auto; border-radius: 10px; display: grid; place-items: center; }
 .r177-pill { flex: 0 0 auto; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 3px 9px; }
-.r177-amt { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .r177-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; padding: 16px 8px; }
 .r177-empty svg { width: 140px; height: auto; }
 .r177-empty h3 { margin: 0; font-size: 17px; font-weight: 800; color: var(--d-ink); }

@@ -334,7 +334,6 @@ html[data-tegh-activity-shell="r22"] .r22-menu-panel p {font-size:.875rem;line-h
 html[data-tegh-activity-shell="r22"] .r22-task-grid>.r22-fill-path {padding:0;}
 html[data-tegh-activity-shell="r22"] .r19-register-meta {min-height:32px;padding:4px 12px;font-size:.8125rem;}
 html[data-tegh-activity-shell="r22"] .r19-register-meta>div {display:flex;gap:12px;align-items:center;}
-html[data-tegh-activity-shell="r22"] .r19-register-disclaimer {font-size:.8125rem;margin:0;padding:4px 12px;}
 html[data-tegh-activity-shell="r22"] [data-r22-kind="invoice-detail"] .r19-detail-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:16px;align-items:start;}
 html[data-tegh-activity-shell="r22"] .r19-detail-facts {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:14px;}
 html[data-tegh-activity-shell="r22"] .r19-detail-main {display:flex;flex-direction:column;gap:12px;min-width:0;}
@@ -548,12 +547,6 @@ html[data-tegh-activity-shell="r22"] [data-r22-shell="1"][data-r22-kind="payment
 @media (max-width:1100px){html[data-tegh-activity-shell="r22"] [data-r22-shell="1"][data-r22-kind="payment-form"] [data-payment-form]{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:599px){html[data-tegh-activity-shell="r22"] [data-r22-shell="1"][data-r22-kind="payment-form"] [data-payment-form]{grid-template-columns:1fr}html[data-tegh-activity-shell="r22"] [data-r22-shell="1"][data-r22-kind="payment-form"] [data-payment-form]>.full{grid-column:auto}}
 /* Family-owned compact layouts; no accounting controls are cloned. */
-html[data-tegh-activity-shell="r22"] [data-r22-kind="catalogue"] .srp-report-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
-html[data-tegh-activity-shell="r22"] [data-r22-kind="catalogue"] .srp-sites-report-group{padding:0;border:0;box-shadow:none;background:none;margin:0;min-width:0}
-html[data-tegh-activity-shell="r22"] [data-r22-kind="catalogue"] .srp-sites-report-group>header{min-height:32px;padding:0 0 6px;display:flex;align-items:center}
-html[data-tegh-activity-shell="r22"] [data-r22-kind="catalogue"] .srp-sites-report-group>header h2{font-family:inherit;font-weight:600;font-size:1rem;line-height:1.2;margin:0}
-html[data-tegh-activity-shell="r22"] [data-r22-kind="catalogue"] .srp-sites-report-group>header p{display:none}
-html[data-tegh-activity-shell="r22"] [data-r22-kind="catalogue"] .srp-sites-report-group>div{display:grid;gap:6px}
 html[data-tegh-activity-shell="r22"] [data-r22-kind="catalogue"] [data-report]{min-height:64px;height:auto;padding:8px;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;border:1px solid var(--r22-border);border-radius:8px;text-align:left}
 html[data-tegh-activity-shell="r22"] [data-r22-kind="catalogue"] [data-report] small{font-size:.8125rem;line-height:1.2}
 html[data-tegh-activity-shell="r22"] [data-r22-kind="catalogue"] [data-report] em{display:none}
@@ -578,9 +571,6 @@ html[data-tegh-activity-shell="r22"] .r22-product-grid [data-r22-product-editor]
 html[data-tegh-activity-shell="r22"] .r22-product-grid [data-r22-product-editor] form .full{grid-column:span 2}
 html[data-tegh-activity-shell="r22"] .r22-product-grid [data-r22-product-editor] form .srp-actions{grid-column:1/-1}
 html[data-tegh-activity-shell="r22"] .r22-toolbar [data-bank-account-picker]{width:180px;max-width:220px;margin:0}
-html[data-tegh-activity-shell="r22"] .r22-bank-register-summary{flex:none;display:flex;gap:12px;flex-wrap:wrap;font-size:.8125rem;padding:6px 0}
-html[data-tegh-activity-shell="r22"] .r22-bank-register-summary p{margin:0;line-height:1.3;font-size:.8125rem}
-html[data-tegh-activity-shell="r22"] .r22-bank-register-summary .srp-note{padding:6px;margin:0;flex-basis:100%}
 html[data-tegh-activity-shell="r22"] .r22-remittance-grid{display:block}
 html[data-tegh-activity-shell="r22"] .r22-remittance-grid>.srp-card{padding:0;border:0}
 html[data-tegh-activity-shell="r22"] .r22-remittance-grid form{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -599,8 +589,8 @@ html[data-tegh-activity-shell="r22"] [data-r22-kind="reconciliation"] .tegh-reco
 html[data-tegh-activity-shell="r22"] [data-r22-kind="reconciliation"] .tegh-recon-side-filters input,html[data-tegh-activity-shell="r22"] [data-r22-kind="reconciliation"] .tegh-recon-side-filters select{width:100%;min-width:0}
 html[data-tegh-activity-shell="r22"] [data-r22-kind="reconciliation"] .r15-recon-table thead tr{height:32px}
 html[data-tegh-activity-shell="r22"] [data-r22-narrow-split="1"] .tegh-recon-workspace[data-mobile-side="bank"] #tegh-recon-book-panel,html[data-tegh-activity-shell="r22"] [data-r22-narrow-split="1"] .tegh-recon-workspace[data-mobile-side="book"] #tegh-recon-bank-panel{display:none}
-@media (max-width:1099px){html[data-tegh-activity-shell="r22"] [data-r22-kind="catalogue"] .srp-report-groups{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-tegh-activity-shell="r22"] .r22-product-grid [data-r22-product-editor] form,html[data-tegh-activity-shell="r22"] .r22-remittance-grid form{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:599px){html[data-tegh-activity-shell="r22"] [data-r22-kind="catalogue"] .srp-report-groups{grid-template-columns:1fr}html[data-tegh-activity-shell="r22"] .r22-product-grid [data-r22-product-editor] form,html[data-tegh-activity-shell="r22"] .r22-remittance-grid form{grid-template-columns:1fr}html[data-tegh-activity-shell="r22"] .r22-product-grid [data-r22-product-editor] form .full,html[data-tegh-activity-shell="r22"] .r22-remittance-grid form>.full{grid-column:auto}}
+@media (max-width:1099px){html[data-tegh-activity-shell="r22"] .r22-product-grid [data-r22-product-editor] form,html[data-tegh-activity-shell="r22"] .r22-remittance-grid form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:599px){html[data-tegh-activity-shell="r22"] .r22-product-grid [data-r22-product-editor] form,html[data-tegh-activity-shell="r22"] .r22-remittance-grid form{grid-template-columns:1fr}html[data-tegh-activity-shell="r22"] .r22-product-grid [data-r22-product-editor] form .full,html[data-tegh-activity-shell="r22"] .r22-remittance-grid form>.full{grid-column:auto}}
 html[data-tegh-activity-shell="r22"] .r22-mode{font-size:.8125rem;min-width:0;white-space:nowrap;padding:4px 8px;background:#edf5f2;border:1px solid var(--r22-border);border-radius:6px}
 html[data-tegh-activity-shell="r22"] .topbar .book-context{max-width:430px;flex:0 1 430px}
 html[data-tegh-activity-shell="r22"] .topbar .book-context select{flex:1;min-width:130px}
@@ -692,7 +682,6 @@ html[data-tegh-activity-shell="r22"] .r22-advanced-directory .sra-actions{grid-c
 html[data-tegh-activity-shell="r22"] [data-r22-kind="reconciliation"] .tegh-recon-side>header{height:34px;min-height:34px;padding:2px 6px}
 html[data-tegh-activity-shell="r22"] [data-r22-kind="payment-form"] .srp-bank-source{padding:8px 10px}
 html[data-tegh-activity-shell="r22"] [data-r22-kind="payment-form"] .srp-bank-source>label{display:flex;flex-direction:column;gap:4px}
-html[data-tegh-activity-shell="r22"] [data-r22-kind="payment-form"] .srp-bank-source .srp-select-search{min-width:120px}
 @media(prefers-reduced-motion:reduce){html[data-tegh-activity-shell="r22"] .r22-scroll-region{scroll-behavior:auto}}
 
 /* Explicitly own flex direction: legacy column wrapping must never pan controls. */
@@ -708,7 +697,6 @@ html[data-tegh-activity-shell="r22"] .r22-toolbar label.grow{min-width:110px}
  html[data-tegh-activity-shell="r22"] .r22-toolbar-controls{min-width:0;width:100%;max-width:100%;flex-wrap:wrap}
  html[data-tegh-activity-shell="r22"] .tegh-page-head-actions{min-width:0;max-width:100%;flex-wrap:wrap}
  html[data-tegh-activity-shell="r22"] .r19-detail-actions{min-width:0;max-width:100%;flex-wrap:wrap;gap:6px}
- html[data-tegh-activity-shell="r22"] .srp-journal-modes{min-width:0;max-width:100%;flex-wrap:wrap}
 }
 @media(max-width:820px){
  html[data-tegh-activity-shell="r22"] #r19-mobile-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;width:100%;height:calc(64px + env(safe-area-inset-bottom,0px));padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));background:white;border-top:1px solid var(--r22-border);z-index:1300}
@@ -721,8 +709,6 @@ html[data-tegh-activity-shell="r22"] .r22-toolbar label.grow{min-width:110px}
  html[data-tegh-activity-shell="r22"] .r17-profit-totals>*{min-width:0}
 }
 @media(max-width:480px){
- html[data-tegh-activity-shell="r22"] .srp-journal-modes{display:flex;flex-wrap:wrap;max-width:100%}
- html[data-tegh-activity-shell="r22"] .srp-journal-modes>*{flex:0 1 auto;min-width:0}
  html[data-tegh-activity-shell="r22"] .r17-profit-totals{grid-template-columns:minmax(0,1fr)}
  html[data-tegh-activity-shell="r22"] .r22-toolbar .r22-filter-controls{width:100%;flex-wrap:wrap}
  html[data-tegh-activity-shell="r22"] .r22-toolbar .r22-filter-controls>label{flex:1 1 130px;max-width:100%}

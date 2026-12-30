@@ -28,14 +28,6 @@ html[data-tegh-shell] :is(.r15-recon-toolbar,.tegh-review-account-control)>label
 /* Reconciliation: one compact line until a user explicitly opens detail. */
 html[data-tegh-shell] .r15-recon-table :is(th,td){padding:4px 6px!important;vertical-align:middle;line-height:1.25;}
 html[data-tegh-shell] .r15-recon-table tbody tr{height:38px;}
-html[data-tegh-shell] .r26-recon-row-detail{margin:0!important;padding:0!important;border:0!important;background:transparent!important;min-width:0!important;}
-html[data-tegh-shell] .r26-recon-row-detail>summary{list-style:none!important;display:flex!important;align-items:center!important;gap:6px!important;min-width:0!important;cursor:pointer!important;}
-html[data-tegh-shell] .r26-recon-row-detail>summary::-webkit-details-marker{display:none!important;}
-html[data-tegh-shell] .r26-recon-row-detail>summary>span{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;flex:1 1 auto!important;}
-html[data-tegh-shell] .r26-recon-row-detail>summary>small{flex:0 0 auto!important;max-width:115px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;color:var(--tegh-muted,#60746d)!important;}
-html[data-tegh-shell] .r26-recon-row-detail:not([open]) .r26-recon-row-expanded{display:none!important;}
-html[data-tegh-shell] .r26-recon-row-expanded{padding:6px 0 2px!important;}
-html[data-tegh-shell] .r26-recon-row-expanded p{margin:0 0 3px!important;}
 
 /* Draggable report/register columns and accessible order editor. */
 html[data-tegh-shell] .r26-table-drag{display:inline-flex;align-items:center;justify-content:center;width:16px;min-width:16px;margin-inline-end:3px;cursor:grab;color:var(--tegh-muted,#60746d);font-weight:700;user-select:none;}

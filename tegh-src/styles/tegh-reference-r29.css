@@ -1,7 +1,6 @@
 /* R29 reference-led task surfaces. These rules deliberately reuse the current
    Tegh tokens so the new arrangements remain correct in light and dark modes. */
 :root{--r29-card:var(--tegh-surface-elevated,var(--tegh-surface,#fff));--r29-soft:color-mix(in srgb,var(--tegh-accent-soft,#e9f2ed) 48%,var(--r29-card));--r29-line:var(--tegh-line,#d5dfda);--r29-ink:var(--tegh-text,#18211e);--r29-muted:var(--tegh-muted,#5b716a);--r29-accent:var(--tegh-accent,#155849)}
-.r29-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 .r29-breadcrumb{display:flex;align-items:center;gap:7px;margin:0 0 5px;color:var(--r29-muted);font-size:12px;font-weight:650;line-height:1.35}.r29-breadcrumb i{font-style:normal;opacity:.55}.r29-breadcrumb b{color:var(--r29-accent)}
 .r29-draft-pill{display:inline-flex;align-items:center;min-height:24px;margin-left:9px;padding:3px 9px;border-radius:999px;background:var(--r29-soft);color:var(--r29-accent);font-size:12px;font-weight:800;vertical-align:middle}
 .r29-form-column,.r29-product-form-card,.r29-product-preview,.r29-invoice-main,.r29-invoice-summary,.r29-payment-summary{min-width:0;border:1px solid var(--r29-line);border-radius:11px;background:var(--r29-card);box-shadow:0 4px 16px color-mix(in srgb,var(--r29-ink) 5%,transparent)}

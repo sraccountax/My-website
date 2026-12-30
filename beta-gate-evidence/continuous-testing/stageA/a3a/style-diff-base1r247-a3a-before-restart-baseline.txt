@@ -1,0 +1,134 @@
+## ca-light-1440
+{"screens":56,"same":50,"differ":6}
+- Banking › Match and Post: 3 element styles changed, 0 only in A, 0 only in B
+    inline-size ×3  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 296.047px → 296.359px | 0.1.2.0.1.2.0.1.2.0.0.1.0 span.r127-closing: 296.047px → 296.359px
+    margin-inline-start ×1  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 6.32812px → 6.01562px
+    margin-left ×1  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 6.32812px → 6.01562px
+    perspective-origin ×3  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 148.016px 12px → 148.172px 12px | 0.1.2.0.1.2.0.1.2.0.0.1.0 span.r127-closing: 148.016px 12px → 148.172px 12px
+    transform-origin ×3  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 148.023px 12px → 148.18px 12px | 0.1.2.0.1.2.0.1.2.0.0.1.0 span.r127-closing: 148.023px 12px → 148.18px 12px
+    width ×3  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 296.047px → 296.359px | 0.1.2.0.1.2.0.1.2.0.0.1.0 span.r127-closing: 296.047px → 296.359px
+- Receivables › Receivable Ageing: 1 element styles changed, 0 only in A, 0 only in B
+    inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 228.578px → 228.828px
+    perspective-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 114.281px 10.5469px → 114.406px 10.5469px
+    transform-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 114.289px 10.5547px → 114.414px 10.5547px
+    width ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 228.578px → 228.828px
+- Receivables › AR Trial Balance: 1 element styles changed, 0 only in A, 0 only in B
+    inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 229.078px → 229.328px
+    perspective-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 114.531px 10.5469px → 114.656px 10.5469px
+    transform-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 114.539px 10.5547px → 114.664px 10.5547px
+    width ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 229.078px → 229.328px
+- Payables › Payable Ageing: 1 element styles changed, 0 only in A, 0 only in B
+    inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 212.703px → 212.969px
+    perspective-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 106.344px 10.5469px → 106.484px 10.5469px
+    transform-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 106.352px 10.5547px → 106.484px 10.5547px
+    width ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 212.703px → 212.969px
+## ca-dark-1440
+{"screens":56,"same":50,"differ":6}
+- Banking › Match and Post: 3 element styles changed, 0 only in A, 0 only in B
+    inline-size ×3  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 296.047px → 296.359px | 0.1.2.0.1.2.0.1.2.0.0.1.0 span.r127-closing: 296.047px → 296.359px
+    margin-inline-start ×1  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 6.32812px → 6.01562px
+    margin-left ×1  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 6.32812px → 6.01562px
+    perspective-origin ×3  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 148.016px 12px → 148.172px 12px | 0.1.2.0.1.2.0.1.2.0.0.1.0 span.r127-closing: 148.016px 12px → 148.172px 12px
+    transform-origin ×3  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 148.023px 12px → 148.18px 12px | 0.1.2.0.1.2.0.1.2.0.0.1.0 span.r127-closing: 148.023px 12px → 148.18px 12px
+    width ×3  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 296.047px → 296.359px | 0.1.2.0.1.2.0.1.2.0.0.1.0 span.r127-closing: 296.047px → 296.359px
+- Receivables › Receivable Ageing: 1 element styles changed, 0 only in A, 0 only in B
+    inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 228.578px → 228.828px
+    perspective-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 114.281px 10.5469px → 114.406px 10.5469px
+    transform-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 114.289px 10.5547px → 114.414px 10.5547px
+    width ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 228.578px → 228.828px
+- Receivables › AR Trial Balance: 1 element styles changed, 0 only in A, 0 only in B
+    inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 229.078px → 229.328px
+    perspective-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 114.531px 10.5469px → 114.656px 10.5469px
+    transform-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 114.539px 10.5547px → 114.664px 10.5547px
+    width ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 229.078px → 229.328px
+- Payables › Payable Ageing: 2 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 121.891px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 121.891px
+    inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 212.703px → 212.969px
+    perspective-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 106.344px 10.5469px → 106.484px 10.5469px
+    transform-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 106.352px 10.5547px → 106.484px 10.5547px
+## ca-light-390
+{"screens":56,"same":47,"differ":9}
+- Banking › Match and Post Transactions: 3 element styles changed, 0 only in A, 0 only in B
+    inline-size ×3  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 296.047px → 296.359px | 0.1.2.0.1.2.0.1.2.0.0.1.0 span.r127-closing: 296.047px → 296.359px
+    perspective-origin ×3  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 148.016px 12px → 148.172px 12px | 0.1.2.0.1.2.0.1.2.0.0.1.0 span.r127-closing: 148.016px 12px → 148.172px 12px
+    transform-origin ×3  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 148.023px 12px → 148.18px 12px | 0.1.2.0.1.2.0.1.2.0.0.1.0 span.r127-closing: 148.023px 12px → 148.18px 12px
+    width ×3  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 296.047px → 296.359px | 0.1.2.0.1.2.0.1.2.0.0.1.0 span.r127-closing: 296.047px → 296.359px
+- Banking › Bank Reconciliation Report: 0 element styles changed, 10 only in A, 0 only in B
+- Receivables › Customer Invoice & Note Register: 0 element styles changed, 10 only in A, 0 only in B
+- Receivables › Receivable Ageing: 1 element styles changed, 0 only in A, 0 only in B
+    inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 228.578px → 228.828px
+    perspective-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 114.281px 10.5469px → 114.406px 10.5469px
+    transform-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 114.289px 10.5547px → 114.414px 10.5547px
+    width ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 228.578px → 228.828px
+## ca-light-768
+{"screens":56,"same":43,"differ":13}
+- Banking › Match and Post Transactions: 4 element styles changed, 0 only in A, 0 only in B
+    inline-size ×3  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 296.047px → 296.359px | 0.1.2.0.1.2.0.1.2.0.0.1.0 span.r127-closing: 296.047px → 296.359px
+    margin-inline-start ×2  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 41.7344px → 41.5781px | 0.1.2.0.1.2.0.1.2.0.0.2 b: 41.7188px → 41.5625px
+    margin-left ×2  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 41.7344px → 41.5781px | 0.1.2.0.1.2.0.1.2.0.0.2 b: 41.7188px → 41.5625px
+    perspective-origin ×3  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 148.016px 12px → 148.172px 12px | 0.1.2.0.1.2.0.1.2.0.0.1.0 span.r127-closing: 148.016px 12px → 148.172px 12px
+    transform-origin ×3  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 148.023px 12px → 148.18px 12px | 0.1.2.0.1.2.0.1.2.0.0.1.0 span.r127-closing: 148.023px 12px → 148.18px 12px
+    width ×3  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 296.047px → 296.359px | 0.1.2.0.1.2.0.1.2.0.0.1.0 span.r127-closing: 296.047px → 296.359px
+- Banking › Manage Bank Accounts: 0 element styles changed, 10 only in A, 0 only in B
+- Receivables › Customer Payments: 0 element styles changed, 10 only in A, 0 only in B
+- Receivables › Receivable Ageing: 1 element styles changed, 0 only in A, 0 only in B
+    inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 228.578px → 228.828px
+    perspective-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 114.281px 10.5469px → 114.406px 10.5469px
+    transform-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 114.289px 10.5547px → 114.414px 10.5547px
+    width ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 228.578px → 228.828px
+## ca-light-1920
+{"screens":56,"same":49,"differ":7}
+- Banking › Match and Post: 4 element styles changed, 0 only in A, 0 only in B
+    inline-size ×3  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 296.047px → 296.359px | 0.1.2.0.1.2.0.1.2.0.0.1.0 span.r127-closing: 296.047px → 296.359px
+    margin-inline-start ×2  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 74.7344px → 74.5781px | 0.1.2.0.1.2.0.1.2.0.0.2 b: 74.7188px → 74.5625px
+    margin-left ×2  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 74.7344px → 74.5781px | 0.1.2.0.1.2.0.1.2.0.0.2 b: 74.7188px → 74.5625px
+    perspective-origin ×3  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 148.016px 12px → 148.172px 12px | 0.1.2.0.1.2.0.1.2.0.0.1.0 span.r127-closing: 148.016px 12px → 148.172px 12px
+    transform-origin ×3  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 148.023px 12px → 148.18px 12px | 0.1.2.0.1.2.0.1.2.0.0.1.0 span.r127-closing: 148.023px 12px → 148.18px 12px
+    width ×3  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 296.047px → 296.359px | 0.1.2.0.1.2.0.1.2.0.0.1.0 span.r127-closing: 296.047px → 296.359px
+- Receivables › Receivable Ageing: 1 element styles changed, 0 only in A, 0 only in B
+    inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 228.578px → 228.828px
+    perspective-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 114.281px 10.5469px → 114.406px 10.5469px
+    transform-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 114.289px 10.5547px → 114.414px 10.5547px
+    width ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 228.578px → 228.828px
+- Receivables › AR Trial Balance: 1 element styles changed, 0 only in A, 0 only in B
+    inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 229.078px → 229.328px
+    perspective-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 114.531px 10.5469px → 114.656px 10.5469px
+    transform-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 114.539px 10.5547px → 114.664px 10.5547px
+    width ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 229.078px → 229.328px
+- Payables › Payable Ageing: 1 element styles changed, 0 only in A, 0 only in B
+    inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 212.703px → 212.969px
+    perspective-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 106.344px 10.5469px → 106.484px 10.5469px
+    transform-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 106.352px 10.5547px → 106.484px 10.5547px
+    width ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 212.703px → 212.969px
+## guided-light-1440
+{"screens":24,"same":23,"differ":1}
+- Banking › Match and Post: 3 element styles changed, 0 only in A, 0 only in B
+    inline-size ×3  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 296.047px → 296.359px | 0.1.2.0.1.2.0.1.2.0.0.1.0 span.r127-closing: 296.047px → 296.359px
+    margin-inline-start ×1  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 6.32812px → 6.01562px
+    margin-left ×1  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 6.32812px → 6.01562px
+    perspective-origin ×3  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 148.016px 12px → 148.172px 12px | 0.1.2.0.1.2.0.1.2.0.0.1.0 span.r127-closing: 148.016px 12px → 148.172px 12px
+    transform-origin ×3  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 148.023px 12px → 148.18px 12px | 0.1.2.0.1.2.0.1.2.0.0.1.0 span.r127-closing: 148.023px 12px → 148.18px 12px
+    width ×3  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 296.047px → 296.359px | 0.1.2.0.1.2.0.1.2.0.0.1.0 span.r127-closing: 296.047px → 296.359px
+## guided-dark-390
+{"screens":43,"same":35,"differ":8}
+- Receivables › Customer Invoice & Note Register: 0 element styles changed, 10 only in A, 0 only in B
+- Receivables › Receivable Ageing: 1 element styles changed, 0 only in A, 0 only in B
+    inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 228.578px → 228.828px
+    perspective-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 114.281px 10.5469px → 114.406px 10.5469px
+    transform-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 114.289px 10.5547px → 114.414px 10.5547px
+    width ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 228.578px → 228.828px
+- Receivables › AR Trial Balance: 1 element styles changed, 0 only in A, 0 only in B
+    inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 229.078px → 229.328px
+    perspective-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 114.531px 10.5469px → 114.656px 10.5469px
+    transform-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 114.539px 10.5547px → 114.664px 10.5547px
+    width ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 229.078px → 229.328px
+- Payables › Payable Ageing: 1 element styles changed, 0 only in A, 0 only in B
+    inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 212.703px → 212.969px
+    perspective-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 106.344px 10.5469px → 106.484px 10.5469px
+    transform-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 106.352px 10.5547px → 106.484px 10.5547px
+    width ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 212.703px → 212.969px
+## uk-light-1440
+{"screens":56,"same":56,"differ":0}
+## ine-light-1440
+{"screens":57,"same":57,"differ":0}
