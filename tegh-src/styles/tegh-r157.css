@@ -146,17 +146,17 @@ html[data-r157-locked] [data-dashboard-slot="quick-actions"]{display:none}
 .r157-bank-start .srp-btn,.r157-tour-final .r157-pulse{background:#3ee0ad!important;border-color:#3ee0ad!important;color:#062a21!important}
 .r17-dashboard-actions .r17-quick-list>button{position:relative}
 .r157-quick-label{display:grid;gap:3px;min-width:0;text-align:left}.r157-quick-label strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.r157-quick-key{display:inline-flex!important;gap:3px;align-items:center;flex:none}
+.r157-quick-key{display:inline-flex;gap:3px;align-items:center;flex:none}
 .r157-quick-key kbd{display:inline-grid;place-items:center;min-width:18px;height:17px;padding:0 4px;border-radius:4px;border:1px solid var(--r157-line);border-bottom-width:2px;background:var(--r157-soft);color:var(--r157-muted);font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .r157-quick-hint{display:block;margin-top:2px;color:var(--r157-muted);font-size:12px;font-weight:500;text-transform:none;letter-spacing:0}
-@media (max-width:700px){.r157-quick-key{display:none!important}}
+@media (max-width:700px){.r157-quick-key{display:none}}
 /* R157: light / dark / system in the profile menu (replaces the R153 top-bar icons). */
 .r157-profile-theme{display:inline-grid!important;grid-template-columns:repeat(3,1fr);gap:4px}
 .r157-profile-theme button{display:inline-flex;gap:5px;align-items:center;justify-content:center;min-width:0;padding:6px 8px!important}
 .r157-profile-theme button svg{width:15px;height:15px;flex:none}
 .r157-profile-theme button span{font-size:12px}
 .topbar [data-r153-theme]{display:none!important}
-.r17-quick-list>button>span.r157-quick-label{display:grid!important;justify-items:start!important;align-items:center!important;place-items:initial;width:auto!important;height:auto!important;min-width:0!important;flex:1 1 auto;border-radius:0!important;background:none!important;color:inherit!important;box-shadow:none!important;gap:2px}
+.r17-quick-list>button>span.r157-quick-label{display:grid;justify-items:start;align-items:center;place-items:initial;width:auto;height:auto;min-width:0;flex:1 1 auto;border-radius:0;background:none;color:inherit;box-shadow:none;gap:2px}
 /* R157: Beta labels and the Document Intake section on a new vendor invoice. */
 .r157-beta-badge{display:inline-flex;align-items:center;margin-left:10px;padding:2px 9px;border-radius:999px;background:#fff1cc;border:1px solid #e9c46a;color:#7a4b00;font-size:12px;font-weight:800;letter-spacing:.04em;vertical-align:middle;text-transform:uppercase}
 html[data-tegh-theme="dark"] .r157-beta-badge{background:#3a2c0c;border-color:#7a5d1c;color:#ffd88a}
@@ -354,12 +354,12 @@ html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .r
 /* R167: sidebar submenus read as children of their module — indented on a thin guide line, lighter text, a divider
    in place of the "Activity"/"Reports" headings (still announced to screen readers), and a clear current-page mark.
    The collapsed rail's flyout keeps its own look. */
-html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav.is-open{box-sizing:border-box;width:auto;max-width:calc(100% - 20px);margin:2px 0 10px 20px;padding:2px 0 2px 6px!important;gap:0!important;row-gap:0!important;border-left:1px solid rgba(243,250,246,.16)!important;background:transparent!important}
+html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav.is-open{box-sizing:border-box;width:auto;max-width:calc(100% - 20px);margin:2px 0 10px 20px;padding:2px 0 2px 6px;gap:0!important;row-gap:0!important;border-left:1px solid rgba(243,250,246,.16)!important;background:transparent!important}
 html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav .srp-subnav-heading{display:block;height:1px;min-height:0;margin:6px 10px 6px 4px;padding:0;font-size:0;line-height:0;color:transparent;background:rgba(243,250,246,.12)!important;overflow:hidden!important;border:0!important}
-html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav .srp-subnav-heading:first-child{height:0!important;margin:0!important;background:none!important}
-html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button{box-sizing:border-box;width:100%;max-width:100%;min-height:28px!important;height:28px!important;margin:0;padding:4px 6px 4px 8px!important;line-height:20px!important;border-radius:8px;font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:rgba(243,250,246,.72);background:transparent!important;box-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button:hover{color:#fff!important;background:rgba(255,255,255,.06)!important}
-html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button:is(.active,.tegh-subnav-current,[aria-current="page"]){color:#fff!important;font-weight:600!important;background:rgba(255,255,255,.1)!important;box-shadow:inset 3px 0 0 #6fd3a8}
+html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav .srp-subnav-heading:first-child{height:0;margin:0;background:none!important}
+html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button{box-sizing:border-box;width:100%;max-width:100%;min-height:28px;height:28px;margin:0;padding:4px 6px 4px 8px;line-height:20px;border-radius:8px;font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:rgba(243,250,246,.72);background:transparent!important;box-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button:hover{color:#fff;background:rgba(255,255,255,.06)}
+html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button:is(.active,.tegh-subnav-current,[aria-current="page"]){color:#fff!important;font-weight:600;background:rgba(255,255,255,.1)!important;box-shadow:inset 3px 0 0 #6fd3a8}
 html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button:focus-visible{outline:2px solid #e8c978!important;outline-offset:1px!important}
 
 /* R174: Site & Release Settings can hide the Beta feature labels and the version label (bottom left). */

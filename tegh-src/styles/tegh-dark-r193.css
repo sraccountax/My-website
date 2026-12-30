@@ -76,9 +76,9 @@ html[data-tegh-theme="dark"] body .tegh-agent-tabs > button > span { color: #edf
 
 /* Page headings, eyebrows, links and chart legends drawn in light-theme colours. */
 html[data-tegh-theme="dark"] body .srp-page-head h1 { color: #edf7f3; }
-html[data-tegh-theme="dark"] body .srp-sites-eyebrow { color: #54d4b6 !important; }
+html[data-tegh-theme="dark"] body .srp-sites-eyebrow { color: #54d4b6; }
 html[data-tegh-theme="dark"] body :is(.srp-link, .ii-link) { color: #6fdcc6; }
-html[data-tegh-theme="dark"] body .r17-chart-legend span { color: #a7bbb3 !important; }
+html[data-tegh-theme="dark"] body .r17-chart-legend span { color: #a7bbb3; }
 
 /* Second pass (re-audit after the first fixes). */
 html[data-tegh-theme="dark"] body .sra-budget-drawer-head span { color: #54d4b6; }
@@ -86,7 +86,7 @@ html[data-tegh-theme="dark"] body .sra-budget-row { background: #22382f !importa
 html[data-tegh-theme="dark"] body .sra-budget-row :is(legend, label > span) { color: #cfe0d9; }
 html[data-tegh-theme="dark"] body nav.srp-segmented.r187-je-tabs { background: #1b2d28 !important; border-color: #2c4740 !important; }
 html[data-tegh-theme="dark"] body .srp-bank-bulk label > span { color: #cfe0d9 !important; }
-html[data-tegh-theme="dark"] body .sra-loading { background: #1b2d28 !important; color: #cfe0d9 !important; border-color: #2c4740 !important; }
+html[data-tegh-theme="dark"] body .sra-loading { background: #1b2d28; color: #cfe0d9; border-color: #2c4740; }
 /* Third pass (large-data matrix): the note beside Add line in the budget editor. */
 html[data-tegh-theme="dark"] body .sra-budget-editor-actions > span { color: #a7bbb3; }
 /* R199 (group audit G-18): Financial Analyst figures were dark text on a dark card, and its warning/critical cards

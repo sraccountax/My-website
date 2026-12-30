@@ -1,11 +1,11 @@
 /* R32: connected workspace navigation, report discovery, and reachable overlays. */
-html[data-tegh-shell] .r32-module-overview { display:grid!important;gap:12px!important;align-content:start; }
+html[data-tegh-shell] .r32-module-overview { display:grid;gap:12px;align-content:start; }
 html[data-tegh-shell] .r32-module-overview>.srp-sites-module-section-card { min-width:0; }
-html[data-tegh-shell] .r32-module-overview .srp-sites-module-section-head { padding:10px 14px!important;margin:0!important;background:var(--tegh-surface)!important;border-color:var(--tegh-line)!important; }
-html[data-tegh-shell] .r32-module-overview .srp-sites-module-section-head h2 { font-size:17px!important;color:var(--tegh-text)!important; }
-html[data-tegh-shell] .r32-module-overview .srp-sites-menu-card { min-height:70px!important;padding:10px 14px!important;background:var(--tegh-surface)!important;border-color:var(--tegh-line)!important; }
-html[data-tegh-shell] .r32-module-overview .srp-sites-menu-card b { font-size:14px!important;line-height:1.3!important;color:var(--tegh-text)!important; }
-html[data-tegh-shell] .r32-module-overview .srp-sites-menu-card small { font-size:12px!important;color:var(--tegh-muted)!important; }
+html[data-tegh-shell] .r32-module-overview .srp-sites-module-section-head { padding:10px 14px;margin:0;background:var(--tegh-surface);border-color:var(--tegh-line); }
+html[data-tegh-shell] .r32-module-overview .srp-sites-module-section-head h2 { font-size:17px;color:var(--tegh-text); }
+html[data-tegh-shell] .r32-module-overview .srp-sites-menu-card { min-height:70px;padding:10px 14px;background:var(--tegh-surface);border-color:var(--tegh-line); }
+html[data-tegh-shell] .r32-module-overview .srp-sites-menu-card b { font-size:14px;line-height:1.3;color:var(--tegh-text); }
+html[data-tegh-shell] .r32-module-overview .srp-sites-menu-card small { font-size:12px;color:var(--tegh-muted); }
 html[data-tegh-shell] .r32-reports-workspace { display:grid;gap:12px;min-width:0;padding:2px; }
 html[data-tegh-shell] .r32-report-toolbar { display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 12px;border:1px solid var(--tegh-line);border-radius:11px;background:var(--tegh-surface);color:var(--tegh-text); }
 html[data-tegh-shell] .r32-report-toolbar label { display:block;min-width:0; }
@@ -30,27 +30,27 @@ html[data-tegh-shell] .r32-report-arrow { flex:none;color:var(--tegh-accent);fon
 html[data-tegh-shell] .r32-report-group[hidden],html[data-tegh-shell] .r32-report-list button[hidden] { display:none!important; }
 
 /* The sign-in shell uses the same palette as the accounting workspace. */
-html[data-tegh-design="living-ledger"] .sr-gate { background:var(--tegh-canvas)!important;color:var(--tegh-text); }
-html[data-tegh-design="living-ledger"] .sr-gate-brand>b { background:#102f31 url('/assets/tegh-mark.svg') center/cover no-repeat!important; }
-html[data-tegh-design="living-ledger"] .sr-gate-panel { min-height:calc(100dvh - 36px)!important;margin:18px!important;padding:clamp(22px,2.5vw,34px)!important;background:var(--tegh-surface-elevated)!important;color:var(--tegh-text)!important;border-color:var(--tegh-line)!important; }
+html[data-tegh-design="living-ledger"] .sr-gate { background:var(--tegh-canvas);color:var(--tegh-text); }
+html[data-tegh-design="living-ledger"] .sr-gate-brand>b { background:#102f31 url('/assets/tegh-mark.svg') center/cover no-repeat; }
+html[data-tegh-design="living-ledger"] .sr-gate-panel { min-height:calc(100dvh - 36px);margin:18px;padding:clamp(22px,2.5vw,34px);background:var(--tegh-surface-elevated);color:var(--tegh-text);border-color:var(--tegh-line); }
 html[data-tegh-design="living-ledger"] .sr-gate-choice:has(#sr-choose-register[hidden]) { display:none!important; }
-html[data-tegh-design="living-ledger"] .sr-gate-choice { background:var(--tegh-canvas)!important;border-color:var(--tegh-line)!important; }
-html[data-tegh-design="living-ledger"] .sr-gate-choice button { color:var(--tegh-muted)!important; }
-html[data-tegh-design="living-ledger"] .sr-gate-choice button[aria-selected="true"] { background:var(--tegh-surface)!important;color:var(--tegh-text)!important; }
-html[data-tegh-design="living-ledger"] .sr-gate-form :is(h2,label) { color:var(--tegh-text)!important; }
-html[data-tegh-design="living-ledger"] .sr-gate-form>p { color:var(--tegh-muted)!important; }
-html[data-tegh-design="living-ledger"] .sr-gate-panel :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea) { background:var(--tegh-surface)!important;color:var(--tegh-text)!important;border-color:var(--tegh-line)!important; }
+html[data-tegh-design="living-ledger"] .sr-gate-choice { background:var(--tegh-canvas);border-color:var(--tegh-line); }
+html[data-tegh-design="living-ledger"] .sr-gate-choice button { color:var(--tegh-muted); }
+html[data-tegh-design="living-ledger"] .sr-gate-choice button[aria-selected="true"] { background:var(--tegh-surface);color:var(--tegh-text); }
+html[data-tegh-design="living-ledger"] .sr-gate-form :is(h2,label) { color:var(--tegh-text); }
+html[data-tegh-design="living-ledger"] .sr-gate-form>p { color:var(--tegh-muted); }
+html[data-tegh-design="living-ledger"] .sr-gate-panel :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea) { background:var(--tegh-surface);color:var(--tegh-text);border-color:var(--tegh-line); }
 html[data-tegh-design="living-ledger"] .sr-gate-panel :is(input,select,textarea)::placeholder { color:var(--tegh-muted); }
-html[data-tegh-design="living-ledger"] .sr-gate-primary { background:var(--tegh-accent)!important;color:var(--tegh-canvas)!important; }
-html[data-tegh-design="living-ledger"] .sr-gate-panel :is(.sr-gate-progress,.sr-gate-error,.sr-gate-actions button,.sr-gate-actions a,.sr-gate-note code) { background:var(--tegh-surface)!important;color:var(--tegh-text)!important;border-color:var(--tegh-line)!important; }
-html[data-tegh-design="living-ledger"] .sr-gate-panel :is(.sr-gate-progress small,.sr-gate-error p,.sr-gate-note) { color:var(--tegh-muted)!important; }
-html[data-tegh-design="living-ledger"] .sr-gate-panel :is(.sr-gate-link,.sr-gate-actions a) { color:var(--tegh-accent)!important; }
+html[data-tegh-design="living-ledger"] .sr-gate-primary { background:var(--tegh-accent);color:var(--tegh-canvas); }
+html[data-tegh-design="living-ledger"] .sr-gate-panel :is(.sr-gate-progress,.sr-gate-error,.sr-gate-actions button,.sr-gate-actions a,.sr-gate-note code) { background:var(--tegh-surface);color:var(--tegh-text);border-color:var(--tegh-line); }
+html[data-tegh-design="living-ledger"] .sr-gate-panel :is(.sr-gate-progress small,.sr-gate-error p,.sr-gate-note) { color:var(--tegh-muted); }
+html[data-tegh-design="living-ledger"] .sr-gate-panel :is(.sr-gate-link,.sr-gate-actions a) { color:var(--tegh-accent); }
 html[data-tegh-design="living-ledger"] .sr-gate-actions :is(button,a):hover { background:var(--tegh-accent-soft)!important; }
-html[data-tegh-design="living-ledger"].sr-reset-only .sr-gate { display:grid!important;grid-template-columns:minmax(0,1fr)!important;place-items:center;background:var(--tegh-canvas)!important; }
-html[data-tegh-design="living-ledger"].sr-reset-only .sr-gate-panel { width:min(100%,620px);min-height:0!important;margin:0!important;padding:20px!important;border:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important; }
+html[data-tegh-design="living-ledger"].sr-reset-only .sr-gate { display:grid;grid-template-columns:minmax(0,1fr);place-items:center;background:var(--tegh-canvas)!important; }
+html[data-tegh-design="living-ledger"].sr-reset-only .sr-gate-panel { width:min(100%,620px);min-height:0;margin:0;padding:20px;border:0;background:transparent;box-shadow:none;backdrop-filter:none; }
 html[data-tegh-design="living-ledger"].sr-reset-only #sr-password-reset-panel { width:100%;max-width:none;padding:clamp(22px,3vw,34px);border:1px solid var(--tegh-line);background:var(--tegh-surface-elevated);color:var(--tegh-text); }
 /* Menus are ported to a top-level overlay; parent-dependent selectors do not apply there. */
-html[data-tegh-shell] #tegh-overlay-root .r17-menu-panel.r31-has-profile-preferences { width:min(400px,calc(100vw - 20px))!important;box-sizing:border-box;overflow-y:auto!important;overscroll-behavior:contain; }
+html[data-tegh-shell] #tegh-overlay-root .r17-menu-panel.r31-has-profile-preferences { width:min(400px,calc(100vw - 20px));box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain; }
 html[data-tegh-shell] #tegh-overlay-root .tegh-overlay-layer { pointer-events:auto; }
 html[data-tegh-shell] .srp-page[data-r29-reference="invoice"] :is(select[name="customerId"],select[name="templateId"],select[name="productServiceId"]) { position:relative;z-index:1;min-height:40px;pointer-events:auto; }
 @media(max-width:850px) { html[data-tegh-shell] .r32-report-groups { grid-template-columns:1fr; } }
@@ -84,7 +84,7 @@ html[data-tegh-theme="dark"] .srp-ci-totals .total b { color:var(--tegh-accent)!
 html[data-tegh-theme="dark"] .r23-table .r23-summary-row>th { background:var(--tegh-surface-elevated)!important;color:var(--tegh-text)!important; }
 html[data-tegh-shell][data-tegh-theme="dark"] .srp-report-period label { color:var(--tegh-muted); }
 html[data-tegh-shell][data-tegh-theme="dark"] .srp-report-period :is(input,select) { background:var(--tegh-surface-elevated)!important;color:var(--tegh-text);border-color:var(--tegh-line)!important; }
-html[data-tegh-theme="dark"] :is(.srp-kpi-skeleton,.srp-table-skeleton) { background:var(--tegh-surface-elevated)!important;border:1px solid var(--tegh-line)!important; }
+html[data-tegh-theme="dark"] :is(.srp-kpi-skeleton,.srp-table-skeleton) { background:var(--tegh-surface-elevated);border:1px solid var(--tegh-line); }
 html[data-tegh-theme="dark"] .srp-btn:not(.secondary):not(:disabled) { color:#fff; }
 html[data-tegh-theme="dark"] .tegh-settings-row :is(b,.tegh-settings-row-number) { color:var(--tegh-text)!important; }
 html[data-tegh-theme="dark"] .tegh-settings-row .tegh-settings-row-action { color:var(--tegh-accent)!important; }
@@ -97,7 +97,7 @@ html[data-tegh-theme="dark"] .srp-template-card .srp-template-preview :is(small,
 /* The collapsed sidebar's display:grid rule must respect Guided mode's
    hidden navigation entries, including their focus and reading order. */
 html[data-tegh-shell] .sidebar nav button[hidden] { display:none; }
-html[data-tegh-shell] .app [hidden] { display:none!important; }
+html[data-tegh-shell] .app [hidden] { display:none; }
 html[data-tegh-theme="dark"] .r22-filter-controls label { color:var(--tegh-muted); }
 html[data-tegh-shell][data-tegh-activity-shell="r22"] body.sr-sidebar-collapsed:not(.tegh-top-navigation-mode) .sidebar nav > button[hidden] { display:none!important; }
 html[data-tegh-shell][data-tegh-activity-shell="r22"] .r22-toolbar .r22-filter-controls > label[hidden] { display:none!important; }
@@ -108,11 +108,11 @@ html[data-tegh-shell] .srp-global-search-results { left:auto;right:0;width:min(4
 html[data-tegh-shell] .srp-global-search-results>button { grid-template-columns:minmax(0,1fr) auto!important;width:100%;min-width:0; }
 html[data-tegh-shell] .srp-global-search-results>button>span { min-width:0; }
 html[data-tegh-shell] .srp-global-search-results>button small { display:block;white-space:normal;overflow-wrap:break-word; }
-@media(max-width:600px) { html[data-tegh-shell] .srp-global-search-results { position:fixed;left:12px!important;right:12px!important;top:56px;width:auto!important;max-width:none!important; } }
+@media(max-width:600px) { html[data-tegh-shell] .srp-global-search-results { position:fixed;left:12px;right:12px;top:56px;width:auto;max-width:none; } }
 
 /* The initial Assist view has one narrow column of actions. Keep its drawer
    proportionate to that content while retaining a scrolling results region. */
-@media(min-width:701px) { html[data-tegh-shell] .tegh-assist-drawer.tegh-assist-panel { width:min(720px,calc(100vw - 24px))!important;max-height:calc(100dvh - 32px)!important;height:min(760px,calc(100dvh - 32px))!important; } }
+@media(min-width:701px) { html[data-tegh-shell] .tegh-assist-drawer.tegh-assist-panel { width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 32px);height:min(760px,calc(100dvh - 32px)); } }
 
 /* Learned-rule patterns can be long merchant strings. The automatic table
    layout gave that column the spare width and broke short headings into
@@ -174,16 +174,16 @@ html[data-tegh-shell][data-tegh-theme="dark"] body .app .stage .srp-page .srp-ta
 }
 html[data-tegh-shell][data-tegh-theme="dark"] .r32-module-overview .srp-sites-menu-card em,
 html[data-tegh-shell][data-tegh-theme="dark"] .r32-module-overview .srp-sites-eyebrow {
-  color:var(--tegh-accent)!important;
+  color:var(--tegh-accent);
 }
 html[data-tegh-shell][data-tegh-theme="dark"] .r19-dashboard .srp-sites-stat-card>div :is(span,button) {
-  color:var(--tegh-muted)!important;
+  color:var(--tegh-muted);
 }
 html[data-tegh-shell][data-tegh-theme="dark"] .r19-dashboard .tegh-r17-profit-chart {
-  color:var(--tegh-muted)!important;
+  color:var(--tegh-muted);
 }
 html[data-tegh-shell][data-tegh-theme="dark"] .r19-dashboard .tegh-r17-profit-chart .r19-net-line {
-  color:#a5b4fc!important;stroke:currentColor!important;
+  color:#a5b4fc;stroke:currentColor;
 }
 
 /* At narrower widths the invoice preview moves below the entry card. Give
@@ -328,4 +328,4 @@ html[data-tegh-theme="dark"] .srp-page[data-srp-page="payroll-remittance"] [data
 .r186-unpost .r186-effects li{margin:.2rem 0}
 
 /* R221 L-27: the section count badge was 8px in a colour close to the background; make it readable in every theme. */
-html[data-tegh-shell] .r32-module-overview .srp-sites-section-count[data-r221-count]{padding:4px 10px!important;border:1px solid var(--tegh-line)!important;background:transparent!important;color:var(--tegh-muted)!important;font:600 11px/1.2 Arial,sans-serif!important;text-transform:none!important;letter-spacing:0!important;white-space:nowrap}
+html[data-tegh-shell] .r32-module-overview .srp-sites-section-count[data-r221-count]{padding:4px 10px;border:1px solid var(--tegh-line);background:transparent;color:var(--tegh-muted);font:600 11px/1.2 Arial,sans-serif;text-transform:none;letter-spacing:0;white-space:nowrap}

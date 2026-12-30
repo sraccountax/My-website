@@ -1,0 +1,97 @@
+== ca-dark-1440
+{"screens":77,"same":74,"differ":3}
+- Payables › Vendor Ledgers: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 121.891px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 121.891px
+- Inventory › Stocked Items: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 121.891px → 0px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 121.891px → 0px
+- top › Create: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 121.891px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 121.891px
+== ca-dark-390
+{"screens":67,"same":67,"differ":0}
+== ca-light-1440
+{"screens":77,"same":74,"differ":3}
+- Payables › AP Trial Balance: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 121.891px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 121.891px
+- Inventory › Stock Counts: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 121.891px → 0px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 121.891px → 0px
+- Create › Create Vendor Invoice: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 121.891px → 0px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 121.891px → 0px
+== ca-light-1920
+{"screens":77,"same":74,"differ":3}
+- Payables › Vendor Ledgers: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 601.891px → 0px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 601.891px → 0px
+- Payables › AP Trial Balance: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 601.891px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 601.891px
+- top › Limits: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 601.891px → 0px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 601.891px → 0px
+== ca-light-390
+{"screens":67,"same":61,"differ":6}
+- Receivables › AR Trial Balance: 0 element styles changed, 10 only in A, 0 only in B
+- Payables › AP Trial Balance: 0 element styles changed, 0 only in A, 10 only in B
+- Inventory › Inventory Valuation: 0 element styles changed, 0 only in A, 10 only in B
+- General ledger › Journal Entry: 0 element styles changed, 10 only in A, 0 only in B
+- top › Notifications: 0 element styles changed, 10 only in A, 0 only in B
+- top › Profile: 0 element styles changed, 10 only in A, 0 only in B
+== ca-light-768
+{"screens":67,"same":63,"differ":4}
+- Receivables › Customer Payments: 0 element styles changed, 0 only in A, 10 only in B
+- Inventory › Cost of Goods Sold and Gross Margin: 0 element styles changed, 0 only in A, 10 only in B
+- General ledger › Day Book: 0 element styles changed, 0 only in A, 10 only in B
+- top › Profile: 0 element styles changed, 0 only in A, 10 only in B
+== guided-dark-390
+{"screens":54,"same":46,"differ":8}
+- Receivables › Customer Invoice & Note Register: 0 element styles changed, 10 only in A, 0 only in B
+- Payables › Vendors: 0 element styles changed, 0 only in A, 10 only in B
+- Inventory › Stock Adjustments: 0 element styles changed, 0 only in A, 10 only in B
+- Inventory › Inventory Valuation: 0 element styles changed, 10 only in A, 0 only in B
+- Banking › Bank Reconciliation Report: 0 element styles changed, 0 only in A, 10 only in B
+- top › Search: 0 element styles changed, 0 only in A, 10 only in B
+- top › Tegh Assist: 0 element styles changed, 0 only in A, 10 only in B
+- top › Connect with an accountant: 0 element styles changed, 0 only in A, 10 only in B
+== guided-light-1440
+{"screens":45,"same":45,"differ":0}
+== ine-light-1440
+{"screens":77,"same":71,"differ":6}
+- Banking › Match and Post: 4 element styles changed, 0 only in A, 0 only in B
+    inline-size ×3  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 205.812px → 203.047px | 0.1.2.0.1.2.0.1.2.0.0.1.0 span.r127-closing: 205.812px → 203.047px
+    margin-inline-start ×2  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 10.9531px → 12.3438px | 0.1.2.0.1.2.0.1.2.0.0.2 b: 10.9531px → 12.3281px
+    margin-left ×2  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 10.9531px → 12.3438px | 0.1.2.0.1.2.0.1.2.0.0.2 b: 10.9531px → 12.3281px
+    perspective-origin ×3  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 102.906px 12px → 101.516px 12px | 0.1.2.0.1.2.0.1.2.0.0.1.0 span.r127-closing: 102.906px 12px → 101.516px 12px
+    transform-origin ×3  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 102.906px 12px → 101.523px 12px | 0.1.2.0.1.2.0.1.2.0.0.1.0 span.r127-closing: 102.906px 12px → 101.523px 12px
+    width ×3  e.g. 0.1.2.0.1.2.0.1.2.0.0.1 div.r127-bank-balance: 205.812px → 203.047px | 0.1.2.0.1.2.0.1.2.0.0.1.0 span.r127-closing: 205.812px → 203.047px
+- Receivables › Receivable Ageing: 1 element styles changed, 0 only in A, 0 only in B
+    inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 217.75px → 214.594px
+    perspective-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 108.875px 10.5469px → 107.297px 10.5469px
+    transform-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 108.875px 10.5547px → 107.297px 10.5547px
+    width ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 217.75px → 214.594px
+- Receivables › AR Trial Balance: 1 element styles changed, 0 only in A, 0 only in B
+    inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 209.188px → 206.031px
+    perspective-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 104.594px 10.5469px → 103.016px 10.5469px
+    transform-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 104.594px 10.5547px → 103.016px 10.5547px
+    width ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 209.188px → 206.031px
+- Payables › Payable Ageing: 1 element styles changed, 0 only in A, 0 only in B
+    inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 201.891px → 198.734px
+    perspective-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 100.938px 10.5469px → 99.3594px 10.5469px
+    transform-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 100.945px 10.5547px → 99.3672px 10.5547px
+    width ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 201.891px → 198.734px
+- Payables › AP Trial Balance: 1 element styles changed, 0 only in A, 0 only in B
+    inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 209.188px → 206.031px
+    perspective-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 104.594px 10.5469px → 103.016px 10.5469px
+    transform-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 104.594px 10.5547px → 103.016px 10.5547px
+    width ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 209.188px → 206.031px
+- General ledger › Trial Balance: 1 element styles changed, 0 only in A, 0 only in B
+    inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 209.188px → 206.031px
+    perspective-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 104.594px 10.5469px → 103.016px 10.5469px
+    transform-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 104.594px 10.5547px → 103.016px 10.5547px
+    width ×1  e.g. 0.1.2.0.1.2.0.1.1.0.1 span: 209.188px → 206.031px
+== uk-light-1440
+{"screens":76,"same":76,"differ":0}

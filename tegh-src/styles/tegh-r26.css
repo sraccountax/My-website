@@ -1,12 +1,12 @@
 /* Tegh R26 — workflow continuity, compact filters and user-controlled report columns. */
 html[data-tegh-shell] .r19-dashboard .r17-dashboard-actions{
-  min-height:0!important;overflow:hidden!important;
+  min-height:0;overflow:hidden!important;
 }
 html[data-tegh-shell] .r19-dashboard .r17-quick-list{
-  min-height:0!important;max-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;
+  min-height:0;max-height:100%;overflow-y:auto;overflow-x:hidden!important;
   scrollbar-gutter:stable;overscroll-behavior:contain;
 }
-html[data-tegh-shell] .r19-dashboard .r17-quick-list>button{flex:0 0 auto!important;}
+html[data-tegh-shell] .r19-dashboard .r17-quick-list>button{flex:0 0 auto;}
 
 /* Inline scope controls: label + actual field on one line in task/report toolbars. */
 html[data-tegh-shell] :is(.srp-register-filter,.srp-filter,.r22-filter-controls,.r15-recon-toolbar,.tegh-review-account-control,.r26-inline-filter)
@@ -22,11 +22,11 @@ html[data-tegh-shell] label:has(>[data-review-to]){
 html[data-tegh-shell] :is(.srp-register-filter,.srp-filter,.r22-filter-controls,.r15-recon-toolbar,.tegh-review-account-control,.r26-inline-filter)
   >label:has(>input[type="date"])>input,
 html[data-tegh-shell] label:has(>[data-review-from])>[data-review-from],
-html[data-tegh-shell] label:has(>[data-review-to])>[data-review-to]{width:144px!important;min-width:132px!important;}
+html[data-tegh-shell] label:has(>[data-review-to])>[data-review-to]{width:144px;min-width:132px!important;}
 html[data-tegh-shell] :is(.r15-recon-toolbar,.tegh-review-account-control)>label:has(>select){max-width:min(360px,42vw)!important;}
 
 /* Reconciliation: one compact line until a user explicitly opens detail. */
-html[data-tegh-shell] .r15-recon-table :is(th,td){padding:4px 6px!important;vertical-align:middle;line-height:1.25;}
+html[data-tegh-shell] .r15-recon-table :is(th,td){padding:4px 6px;vertical-align:middle;line-height:1.25;}
 html[data-tegh-shell] .r15-recon-table tbody tr{height:38px;}
 
 /* Draggable report/register columns and accessible order editor. */

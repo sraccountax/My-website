@@ -1,0 +1,39 @@
+setp6/ca-dark-1440.log: pass 1: kept 4 more (total kept 400)
+setp6/ca-dark-1440.log: pass 2: kept 0 more (total kept 400)
+setp6/ca-dark-1440.log: set probe: 56 screens, 2 passes, kept 400 of 1211, css served 160
+setp6/ca-dark-390.log: pass 1: kept 2 more (total kept 480)
+setp6/ca-dark-390.log: pass 2: kept 0 more (total kept 480)
+setp6/ca-dark-390.log: set probe: 56 screens, 2 passes, kept 480 of 1211, css served 100
+setp6/ca-light-1440.log: pass 2: kept 1 more (total kept 394)
+setp6/ca-light-1440.log: pass 3: kept 0 more (total kept 394)
+setp6/ca-light-1440.log: set probe: 56 screens, 3 passes, kept 394 of 1211, css served 160
+setp6/ca-light-1920.log: pass 1: kept 0 more (total kept 493)
+setp6/ca-light-1920.log: set probe: 56 screens, 1 passes, kept 493 of 1211, css served 100
+setp6/ca-light-390.log: pass 1: kept 76 more (total kept 478)
+setp6/ca-light-390.log: pass 2: kept 0 more (total kept 478)
+setp6/ca-light-390.log: set probe: 56 screens, 2 passes, kept 478 of 1211, css served 160
+setp6/ca-light-768.log: pass 1: kept 13 more (total kept 493)
+setp6/ca-light-768.log: pass 2: kept 0 more (total kept 493)
+setp6/ca-light-768.log: set probe: 56 screens, 2 passes, kept 493 of 1211, css served 100
+setp6/guided-dark-390.log: pass 1: kept 1 more (total kept 497)
+setp6/guided-dark-390.log: pass 2: kept 0 more (total kept 497)
+setp6/guided-dark-390.log: set probe: 43 screens, 2 passes, kept 497 of 1211, css served 100
+setp6/guided-light-1440.log: pass 1: kept 3 more (total kept 496)
+setp6/guided-light-1440.log: pass 2: kept 0 more (total kept 496)
+setp6/guided-light-1440.log: set probe: 24 screens, 2 passes, kept 496 of 1211, css served 100
+setp6/ine-light-1440.log: pass 1: kept 1 more (total kept 500)
+setp6/ine-light-1440.log: pass 2: kept 0 more (total kept 500)
+setp6/ine-light-1440.log: set probe: 57 screens, 2 passes, kept 500 of 1211, css served 100
+setp6/uk-light-1440.log: pass 1: kept 2 more (total kept 499)
+setp6/uk-light-1440.log: pass 2: kept 0 more (total kept 499)
+setp6/uk-light-1440.log: set probe: 56 screens, 2 passes, kept 499 of 1211, css served 100
+cand6/ca-dark-1440.log: 77 screens (0 skipped), 165640 elements, 2722 distinct styles → /srv/gate2/styles/cand6/ca-dark-1440.json.gz
+cand6/ca-dark-390.log: 67 screens (0 skipped), 149139 elements, 2592 distinct styles → /srv/gate2/styles/cand6/ca-dark-390.json.gz
+cand6/ca-light-1440.log: 77 screens (0 skipped), 165640 elements, 2635 distinct styles → /srv/gate2/styles/cand6/ca-light-1440.json.gz
+cand6/ca-light-1920.log: 77 screens (0 skipped), 165795 elements, 2616 distinct styles → /srv/gate2/styles/cand6/ca-light-1920.json.gz
+cand6/ca-light-390.log: 67 screens (0 skipped), 149149 elements, 2544 distinct styles → /srv/gate2/styles/cand6/ca-light-390.json.gz
+cand6/ca-light-768.log: 67 screens (0 skipped), 149165 elements, 2627 distinct styles → /srv/gate2/styles/cand6/ca-light-768.json.gz
+cand6/guided-dark-390.log: 54 screens (0 skipped), 118473 elements, 2110 distinct styles → /srv/gate2/styles/cand6/guided-dark-390.json.gz
+cand6/guided-light-1440.log: 45 screens (0 skipped), 100184 elements, 1591 distinct styles → /srv/gate2/styles/cand6/guided-light-1440.json.gz
+cand6/ine-light-1440.log: 77 screens (0 skipped), 70520 elements, 2136 distinct styles → /srv/gate2/styles/cand6/ine-light-1440.json.gz
+cand6/uk-light-1440.log: 76 screens (0 skipped), 69071 elements, 2115 distinct styles → /srv/gate2/styles/cand6/uk-light-1440.json.gz

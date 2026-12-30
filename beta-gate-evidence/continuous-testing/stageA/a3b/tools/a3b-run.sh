@@ -2,7 +2,7 @@
 # Stage A A3b over the 10 setups, one browser job at a time on gate2.
 # usage: a3b-run.sh snap <tag> [cssDir]   |   a3b-run.sh probe <tag> <cands.json>   (probe serves the marked copy probe3/)
 set -u; MODE=$1; T=$2; ARG=${3:-}; O=/srv/gate2/styles/$T; mkdir -p $O; X=$(dirname $(readlink -f $0)); R=r247a; M=/srv/gate2/round-$R/crawl-par4
-eval "$(grep -m1 '^L=' /srv/gate2/round-$R/round.log | tr ' ' '\n' | grep -E '^(L|INE|UK)=company_[0-9a-f]{32}$')"; PREV=
+eval "$(grep -m1 '^L=' /srv/gate2/round-$R/round.log | tr ' ' '\n' | grep -E '^(L|INE|UK)=company_[0-9a-f]{32}$')"; PREV=${START:-}
 cd /srv/gate/t && . ./gate2-env.sh && . ./test-creds.env
 s(){ G=; case $3 in guided*) G=guided;; esac; mysql tegh_gate2 -e "DELETE FROM login_attempts"
   if [ $MODE = snap ]; then MODE=$G CSS_DIR=$ARG timeout 2400 node $X/style-snapshot2.mjs $1 $M/$2-menu.json $O/$3.json.gz $4 $5 > $O/$3.log 2>&1; rc=$?

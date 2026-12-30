@@ -11,46 +11,46 @@ html:has(#root > .auth-shell),
 html:not([data-tegh-shell]) body,
 html:has(.sr-gate:not([hidden])) body,
 html:has(#root > .auth-shell) body {
-  width: 100% !important;
-  height: auto !important;
-  min-height: 100% !important;
-  max-height: none !important;
+  width: 100%;
+  height: auto;
+  min-height: 100%;
+  max-height: none;
   overflow-x: hidden !important;
   overflow-y: auto !important;
-  overscroll-behavior-y: auto !important;
-  touch-action: pan-x pan-y pinch-zoom !important;
+  overscroll-behavior-y: auto;
+  touch-action: pan-x pan-y pinch-zoom;
   -webkit-overflow-scrolling: touch;
 }
 
 html:not([data-tegh-shell]) #root,
 html:has(.sr-gate:not([hidden])) #root,
 html:has(#root > .auth-shell) #root {
-  width: 100% !important;
+  width: 100%;
   height: auto !important;
   min-height: 100vh !important;
   min-height: 100dvh !important;
-  max-height: none !important;
+  max-height: none;
   overflow: visible !important;
 }
 
 html:not([data-tegh-shell]) :is(.sr-gate, .auth-shell),
 html:has(.sr-gate:not([hidden])) .sr-gate,
 html:has(#root > .auth-shell) .auth-shell {
-  box-sizing: border-box !important;
-  width: 100% !important;
-  height: auto !important;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
   min-height: 100vh !important;
   min-height: 100dvh !important;
-  max-height: none !important;
+  max-height: none;
   overflow: visible !important;
-  touch-action: pan-x pan-y pinch-zoom !important;
+  touch-action: pan-x pan-y pinch-zoom;
 }
 
 html:not([data-tegh-shell]) .sr-gate-panel,
 html:has(.sr-gate:not([hidden])) .sr-gate-panel,
 html:has(#root > .auth-shell) .auth-shell {
-  height: auto !important;
-  max-height: none !important;
+  height: auto;
+  max-height: none;
   overflow: visible !important;
 }
 
@@ -108,7 +108,7 @@ html:has(#root > .auth-shell) .auth-shell {
     inset: var(--r30-mobile-header) 0 var(--r30-mobile-nav) 0;
     display: block;
     width: auto;
-    height: auto !important;
+    height: auto;
     min-width: 0;
     min-height: 0;
     max-width: none;
@@ -136,8 +136,8 @@ html:has(#root > .auth-shell) .auth-shell {
     width: 100%;
     height: auto;
     min-width: 0;
-    min-height: 100% !important;
-    max-width: 100% !important;
+    min-height: 100%;
+    max-width: 100%;
     max-height: none;
     margin: 0;
     overflow: visible !important;
@@ -172,7 +172,7 @@ html:has(#root > .auth-shell) .auth-shell {
 
   html[data-tegh-shell] body:is(.r19-drawer-open, .srp-modal-open) .stage {
     overflow: hidden !important;
-    touch-action: pinch-zoom !important;
+    touch-action: pinch-zoom;
   }
 
   /* Desktop drag rails can intercept a touch swipe. Mobile uses native scroll. */
@@ -245,11 +245,11 @@ html:has(#root > .auth-shell) .auth-shell {
   }
 
   html[data-tegh-viewport][data-tegh-layout-revision][data-tegh-reference][data-tegh-design][data-tegh-shell] #r19-mobile-nav:not(:has([data-r19-create-slot] > *)) {
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   #r19-mobile-nav [data-r19-create-slot]:empty {
-    display: none !important;
+    display: none;
   }
 
   #r19-mobile-nav :is(button, a) {
@@ -368,32 +368,32 @@ html:has(#root > .auth-shell) .auth-shell {
 
   /* Module/report tabs are the one intentional horizontal touch scroller. */
   html[data-tegh-shell] .tegh-context-bar {
-    width: 100% !important;
-    min-width: 0 !important;
-    margin-bottom: 8px !important;
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 8px;
   }
 
   html[data-tegh-shell] .tegh-context-top {
-    min-height: 0 !important;
-    gap: 7px !important;
-    padding: 8px 10px !important;
+    min-height: 0;
+    gap: 7px;
+    padding: 8px 10px;
   }
 
   html[data-tegh-shell] .tegh-context-tabs {
-    width: 100% !important;
-    min-width: 0 !important;
+    width: 100%;
+    min-width: 0;
     overflow-x: auto !important;
-    overflow-y: hidden !important;
-    overscroll-behavior-inline: auto !important;
-    scroll-snap-type: x proximity !important;
-    scrollbar-gutter: auto !important;
-    touch-action: pan-x pan-y pinch-zoom !important;
+    overflow-y: hidden;
+    overscroll-behavior-inline: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-gutter: auto;
+    touch-action: pan-x pan-y pinch-zoom;
     -webkit-overflow-scrolling: touch;
   }
 
   html[data-tegh-shell] .tegh-context-tab {
-    min-height: 44px !important;
-    scroll-snap-align: start !important;
+    min-height: 44px;
+    scroll-snap-align: start;
   }
 
   /* Dashboard cards and charts never create page-level horizontal scrolling. */
@@ -406,35 +406,35 @@ html:has(#root > .auth-shell) .auth-shell {
     .srp-home-work,
     .srp-home-help
   ) {
-    grid-template-columns: minmax(0, 1fr) !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
   }
 
   html[data-tegh-shell] .srp-sites-stat-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   html[data-tegh-shell] :is(.r19-dashboard, .r17-dashboard-actions, .r17-quick-list) {
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
   }
 
   html[data-tegh-shell] .r19-dashboard .r17-dashboard-actions {
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
+    height: auto;
+    min-height: 0;
+    max-height: none;
     overflow: visible !important;
   }
 
   html[data-tegh-shell] .r19-dashboard .r17-quick-list {
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
+    height: auto;
+    min-height: 0;
+    max-height: none;
     overflow: visible !important;
-    scrollbar-gutter: auto !important;
+    scrollbar-gutter: auto;
   }
 
   html[data-tegh-shell] :is(canvas, svg, img, figure, .r20-selected-chart, .tegh5300-mini-chart) {
@@ -559,7 +559,7 @@ html:has(#root > .auth-shell) .auth-shell {
   html[data-tegh-shell] .srp-page[data-r29-reference="bank-report"] .r23-table,
   html[data-tegh-shell] :is(.r28-bank-table, .r28-book-table, .r28-daybook-table) {
     width: 100%;
-    min-width: 0 !important;
+    min-width: 0;
     max-width: 100%;
     table-layout: fixed;
   }
@@ -677,7 +677,7 @@ html:has(#root > .auth-shell) .auth-shell {
     overflow-x: auto;
     overflow-y: visible !important;
     overscroll-behavior-x: auto;
-    touch-action: pan-x pan-y pinch-zoom !important;
+    touch-action: pan-x pan-y pinch-zoom;
     -webkit-overflow-scrolling: touch;
   }
 
@@ -706,7 +706,7 @@ html:has(#root > .auth-shell) .auth-shell {
   }
 
   html[data-tegh-shell] :is(.r23-pagination, .r19-pagination, .r28-bank-pagination) {
-    display: flex !important;
+    display: flex;
     align-items: stretch;
     gap: 7px;
     width: 100%;
@@ -1021,25 +1021,25 @@ html:has(#root > .auth-shell) .auth-shell {
     .tegh5300-dialog-scrim,
     .tegh-qa-v4-scrim
   ) {
-    box-sizing: border-box !important;
-    padding: max(6px, env(safe-area-inset-top, 0px)) max(6px, env(safe-area-inset-right, 0px)) max(6px, env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left, 0px)) !important;
+    box-sizing: border-box;
+    padding: max(6px, env(safe-area-inset-top, 0px)) max(6px, env(safe-area-inset-right, 0px)) max(6px, env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left, 0px));
     overflow: hidden !important;
   }
 
   html[data-tegh-shell] :is(.srp-modal, .srp-confirm-modal, .r23-dialog, .tegh-modal, .tegh5300-dialog, .tegh-qa-v4) {
-    box-sizing: border-box !important;
-    width: calc(100vw - 12px) !important;
-    min-width: 0 !important;
-    max-width: calc(100vw - 12px) !important;
-    height: auto !important;
-    max-height: calc(100dvh - 12px) !important;
-    margin: auto !important;
-    border-radius: 12px !important;
+    box-sizing: border-box;
+    width: calc(100vw - 12px);
+    min-width: 0;
+    max-width: calc(100vw - 12px);
+    height: auto;
+    max-height: calc(100dvh - 12px);
+    margin: auto;
+    border-radius: 12px;
     overflow-x: hidden !important;
-    overflow-y: auto !important;
-    overscroll-behavior-x: auto !important;
-    overscroll-behavior-y: contain !important;
-    touch-action: pan-x pan-y pinch-zoom !important;
+    overflow-y: auto;
+    overscroll-behavior-x: auto;
+    overscroll-behavior-y: contain;
+    touch-action: pan-x pan-y pinch-zoom;
     -webkit-overflow-scrolling: touch;
   }
 
@@ -1184,9 +1184,9 @@ html:has(#root > .auth-shell) .auth-shell {
   }
 
   html[data-tegh-viewport][data-tegh-layout-revision][data-tegh-reference][data-tegh-design][data-tegh-shell] body.r19-drawer-open .sidebar {
-    transform: translateX(0) !important;
-    visibility: visible !important;
-    box-shadow: 12px 0 45px rgba(23, 51, 76, .17) !important;
+    transform: translateX(0);
+    visibility: visible;
+    box-shadow: 12px 0 45px rgba(23, 51, 76, .17);
   }
 
   html[data-tegh-viewport][data-tegh-layout-revision][data-tegh-reference][data-tegh-design][data-tegh-shell] .sidebar .r19-drawer-close {
@@ -1211,7 +1211,7 @@ html:has(#root > .auth-shell) .auth-shell {
   }
 
   html[data-tegh-viewport][data-tegh-layout-revision][data-tegh-reference][data-tegh-design][data-tegh-shell] body.r19-drawer-open #r19-drawer-overlay {
-    display: block !important;
+    display: block;
   }
 
   html[data-tegh-viewport][data-tegh-layout-revision][data-tegh-reference][data-tegh-design][data-tegh-shell] #r19-mobile-nav {
@@ -1233,7 +1233,7 @@ html:has(#root > .auth-shell) .auth-shell {
     gap: 4px;
     width: 100%;
     height: 50px;
-    min-height: 44px !important;
+    min-height: 44px;
     padding: 4px 0 !important;
     border: 0 !important;
     border-radius: 5px;
@@ -1281,8 +1281,8 @@ html:has(#root > .auth-shell) .auth-shell {
   }
 
   html[data-tegh-shell] :is(.srp-page, .r22-render-root) {
-    padding-right: var(--r30-mobile-gutter) !important;
-    padding-left: var(--r30-mobile-gutter) !important;
+    padding-right: var(--r30-mobile-gutter);
+    padding-left: var(--r30-mobile-gutter);
   }
 
   html[data-tegh-shell] .r22-render-root .srp-page,
@@ -1297,7 +1297,7 @@ html:has(#root > .auth-shell) .auth-shell {
   }
 
   html[data-tegh-shell] :is(.r29-sticky-actions, .srp-actions, .primary-actions) > :is(button, .srp-btn, a) {
-    flex: 1 1 100% !important;
+    flex: 1 1 100%;
     width: 100%;
   }
 
@@ -1334,112 +1334,112 @@ html:has(#root > .auth-shell) .auth-shell {
    old one-card-per-row stack at the 480px breakpoint. */
 @media (max-width: 820px) {
   html[data-tegh-shell] .srp-page[data-srp-page="dashboard"] .srp-page-body.r19-dashboard {
-    display: block !important;
-    min-width: 0 !important;
-    height: auto !important;
+    display: block;
+    min-width: 0;
+    height: auto;
     overflow: visible !important;
   }
 
   html[data-tegh-shell] .srp-page[data-srp-page="dashboard"] .r22-dashboard-flow {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    grid-template-rows: none !important;
-    grid-auto-rows: max-content !important;
-    align-content: start !important;
-    gap: 10px !important;
-    min-width: 0 !important;
-    height: auto !important;
-    max-height: none !important;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: max-content;
+    align-content: start;
+    gap: 10px;
+    min-width: 0;
+    height: auto;
+    max-height: none;
     overflow: visible !important;
   }
 
   html[data-tegh-shell] .srp-page[data-srp-page="dashboard"] .r19-dashboard .srp-sites-stat-grid {
-    display: grid !important;
-    grid-column: 1 !important;
-    grid-row: 1 !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 8px !important;
-    margin: 0 !important;
+    display: grid;
+    grid-column: 1;
+    grid-row: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
   }
 
   html[data-tegh-shell] .srp-page[data-srp-page="dashboard"] .r19-dashboard .srp-sites-stat-card {
-    min-width: 0 !important;
-    min-height: 108px !important;
-    padding: 10px !important;
+    min-width: 0;
+    min-height: 108px;
+    padding: 10px;
   }
 
   html[data-tegh-shell] .srp-page[data-srp-page="dashboard"] .r19-dashboard .srp-sites-stat-card strong {
-    font-size: clamp(17px, 4.8vw, 23px) !important;
-    white-space: nowrap !important;
+    font-size: clamp(17px, 4.8vw, 23px);
+    white-space: nowrap;
   }
 
   html[data-tegh-shell] .srp-page[data-srp-page="dashboard"] .r19-dashboard .r19-attention {
-    grid-column: 1 !important;
-    grid-row: 2 !important;
-    min-width: 0 !important;
-    margin: 0 !important;
+    grid-column: 1;
+    grid-row: 2;
+    min-width: 0;
+    margin: 0;
   }
 
   html[data-tegh-shell] .srp-page[data-srp-page="dashboard"] .r19-dashboard .r17-dashboard-charts {
-    grid-column: 1 !important;
-    grid-row: 4 !important;
-    min-width: 0 !important;
+    grid-column: 1;
+    grid-row: 4;
+    min-width: 0;
   }
 
   html[data-tegh-shell] .srp-page[data-srp-page="dashboard"] .r19-dashboard .r17-dashboard-actions {
-    grid-column: 1 !important;
-    grid-row: 3 !important;
-    min-width: 0 !important;
+    grid-column: 1;
+    grid-row: 3;
+    min-width: 0;
   }
 
   html[data-tegh-shell] .srp-page[data-srp-page="dashboard"] .r19-dashboard [data-dashboard-slot="widgets"] {
-    grid-column: 1 !important;
-    grid-row: 5 !important;
-    min-width: 0 !important;
+    grid-column: 1;
+    grid-row: 5;
+    min-width: 0;
   }
 
   html[data-tegh-shell] .srp-page[data-srp-page="dashboard"] .r19-dashboard-date,
   html[data-tegh-shell] .srp-page[data-srp-page="dashboard"] [data-dashboard-customize]:disabled {
-    display: none !important;
+    display: none;
   }
 
   html[data-tegh-shell] .srp-page[data-srp-page="dashboard"] .r19-dashboard-meta small {
-    min-width: 0 !important;
-    flex: 1 1 auto !important;
+    min-width: 0;
+    flex: 1 1 auto;
   }
 
   html[data-tegh-shell] .srp-page[data-srp-page="dashboard"] .r19-dashboard-meta [data-dashboard-customize] {
-    flex: 0 0 auto !important;
-    white-space: nowrap !important;
+    flex: 0 0 auto;
+    white-space: nowrap;
   }
 
   html[data-tegh-shell] .srp-page[data-srp-page="dashboard"] .r17-dashboard-profit {
-    display: block !important;
-    height: auto !important;
+    display: block;
+    height: auto;
   }
 
   html[data-tegh-shell] .srp-page[data-srp-page="dashboard"] .r17-dashboard-profit > label {
-    display: flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    grid-column: auto !important;
-    grid-row: auto !important;
-    width: 100% !important;
-    max-width: none !important;
-    margin: 8px 0 !important;
-    font-size: 12px !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    grid-column: auto;
+    grid-row: auto;
+    width: 100%;
+    max-width: none;
+    margin: 8px 0;
+    font-size: 12px;
   }
 
   html[data-tegh-shell] .srp-page[data-srp-page="dashboard"] .r17-dashboard-profit > label select {
-    flex: 1 1 auto !important;
-    width: 100% !important;
-    min-width: 0 !important;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
   }
 
   html[data-tegh-shell] .srp-page[data-srp-page="dashboard"] .r17-profit-totals {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 5px !important;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
   }
 
   /* A hidden drawer must move fully offscreen. Some restored brand children
@@ -1452,17 +1452,17 @@ html:has(#root > .auth-shell) .auth-shell {
   }
 
   html[data-tegh-shell] body.r19-drawer-open .sidebar {
-    transform: translateX(0) !important;
-    visibility: visible !important;
+    transform: translateX(0);
+    visibility: visible;
     pointer-events: auto !important;
   }
 
   html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar nav .srp-nav-parent:not([aria-current="page"]) {
-    color: #294b40 !important;
+    color: #294b40;
   }
 
   html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar .srp-company-trigger :is(b, small, span) {
-    color: #294b40 !important;
+    color: #294b40;
   }
 }
 
@@ -1474,7 +1474,7 @@ html:has(#root > .auth-shell) .auth-shell {
   html[data-tegh-viewport="r17"] { --r17-header: 104px; }
   html[data-tegh-shell] .topbar { flex-wrap: wrap; align-content: center; row-gap: 6px; padding-block: 6px; }
   html[data-tegh-shell] .topbar > .book-context { order: 9; flex: 1 0 100% !important; width: 100%; max-width: none !important; }
-  html[data-tegh-shell] .topbar > .book-context :is(.srp-company-switcher, .srp-company-trigger) { width: 100%; max-width: none !important; min-height: 38px; }
+  html[data-tegh-shell] .topbar > .book-context :is(.srp-company-switcher, .srp-company-trigger) { width: 100%; max-width: none; min-height: 38px; }
   html[data-tegh-shell] .topbar .srp-company-trigger b { max-width: none; }
   html[data-tegh-shell] .topbar .srp-company-trigger :is(b, small) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }

@@ -41,7 +41,7 @@ html[data-tegh-shell] details.tegh-popover>.tegh-popover-panel input{width:100%}
    modal, dialog or the phone navigation drawer is open. */
 body:has(.srp-modal-scrim) #tegh-drag-scrollbar-layer,
 body:has(dialog[open]) #tegh-drag-scrollbar-layer,
-body.r19-drawer-open #tegh-drag-scrollbar-layer{display:none!important}
+body.r19-drawer-open #tegh-drag-scrollbar-layer{display:none}
 
 @media (max-width:820px){
   /* Column chooser: a bottom sheet above the phone navigation bar, so its
@@ -61,11 +61,11 @@ html[data-tegh-shell] .srp-column-controls:has(.srp-columns-panel:not([hidden]))
      0px and clipped, so every entry showed as an empty box. Each entry is now
      a compact card: date · status, reference, party/memo, account, amounts. */
   html[data-tegh-shell] .r28-daybook-table tr.r28-daybook-row{
-    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto!important;grid-template-rows:none;grid-auto-rows:auto;
-    height:auto;min-height:0;max-height:none;gap:4px 10px!important;padding:10px 12px!important;align-items:center;
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;grid-template-rows:none;grid-auto-rows:auto;
+    height:auto;min-height:0;max-height:none;gap:4px 10px;padding:10px 12px;align-items:center;
   }
   html[data-tegh-shell] .r28-daybook-table tr.r28-daybook-row>td{
-    display:block!important;height:auto;min-height:0;max-height:none;overflow:visible!important;
+    display:block;height:auto;min-height:0;max-height:none;overflow:visible!important;
     padding:0!important;border:0!important;width:auto;min-width:0;
   }
   html[data-tegh-shell] .r28-daybook-table tr.r28-daybook-row>td.r28-daybook-date{grid-column:1/3;grid-row:1;font-weight:650}
@@ -177,7 +177,7 @@ html[data-tegh-shell] .sra-grid:not(.r22-fill-path){align-items:start}
 /* R121: where the activity shell turns the grid into a flex column (Fixed
    Assets, Budgets directories), cards must stay full width. */
 html[data-tegh-shell] .sra-grid.r22-fill-path{align-items:stretch}
-html[data-tegh-shell] .sra-grid.r22-fill-path>.sra-card{width:100%;max-width:none!important}
+html[data-tegh-shell] .sra-grid.r22-fill-path>.sra-card{width:100%;max-width:none}
 
 /* Dark hero banners (Document Intake, Collection Drafts, Payroll): body copy
    was grey on dark green. */
@@ -196,23 +196,23 @@ html[data-tegh-shell] .r63-product-field .srp-btn{min-height:30px!important;padd
    Each shortcut was shown twice ("1" and "+1"), the "+1" wrapped onto a second
    line, and the list scrolled inside the card behind a scrollbar that covered
    the keycaps. The header already says "Ctrl + Alt". */
-html[data-tegh-shell] .r17-dashboard-actions .r17-quick-list{overflow-x:hidden!important;overflow-y:auto!important;display:grid!important;align-content:start!important;gap:2px!important;padding:0 26px 0 0!important;scrollbar-width:none}
+html[data-tegh-shell] .r17-dashboard-actions .r17-quick-list{overflow-x:hidden!important;overflow-y:auto;display:grid;align-content:start;gap:2px;padding:0 26px 0 0;scrollbar-width:none}
 html[data-tegh-shell] .r17-dashboard-actions .r17-quick-list::-webkit-scrollbar{display:none}
 html[data-tegh-shell] .r17-dashboard-actions .r17-quick-list>button{
-  display:grid!important;grid-template-columns:30px minmax(0,1fr) auto!important;align-items:center!important;gap:10px!important;
-  width:100%!important;min-height:40px!important;height:auto!important;padding:5px 8px!important;margin:0!important;
-  border:1px solid transparent!important;border-radius:10px!important;text-align:left!important;
+  display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;
+  width:100%;min-height:40px;height:auto;padding:5px 8px;margin:0;
+  border:1px solid transparent;border-radius:10px;text-align:left;
 }
 html[data-tegh-shell] .r17-dashboard-actions .r17-quick-list>button:hover,
 html[data-tegh-shell] .r17-dashboard-actions .r17-quick-list>button:focus-visible{background:var(--tegh-surface-mist,#f1f6f3)!important;border-color:var(--tegh-border,#d8e2de)!important}
-html[data-tegh-shell] .r17-dashboard-actions .r17-quick-list>button>.r19-shortcut-icon{grid-column:1!important;grid-row:1!important;width:30px!important;height:30px!important;display:grid!important;place-items:center!important;border-radius:8px!important;background:var(--tegh-surface-mist,#eef5f1)!important;margin:0!important}
+html[data-tegh-shell] .r17-dashboard-actions .r17-quick-list>button>.r19-shortcut-icon{grid-column:1;grid-row:1;width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:var(--tegh-surface-mist,#eef5f1);margin:0}
 html[data-tegh-shell] .r17-dashboard-actions .r17-quick-list>button>strong{grid-column:2!important;grid-row:1!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:.9rem!important;font-weight:650!important;margin:0!important}
 html[data-tegh-shell] .r17-dashboard-actions .r17-quick-list>button>.r20-shortcut-key{
   grid-column:3!important;grid-row:1!important;position:static!important;display:inline-grid!important;place-items:center!important;
   min-width:24px!important;height:24px!important;padding:0 6px!important;margin:0!important;border:1px solid var(--tegh-border,#cad9d1)!important;border-bottom-width:2px!important;
   border-radius:6px!important;background:var(--tegh-surface,#fff)!important;font:600 .75rem/1 ui-monospace,SFMono-Regular,Menlo,monospace!important;color:var(--tegh-muted,#58706a)!important;
 }
-html[data-tegh-shell] .r17-dashboard-actions .r17-quick-list>button>kbd.tegh-quick-slot{display:none!important}
+html[data-tegh-shell] .r17-dashboard-actions .r17-quick-list>button>kbd.tegh-quick-slot{display:none}
 
 /* 9. Bank statement import preview (R121): the panel was a fixed
    100dvh-24px box, taller than its scrim, so a short statement left a
@@ -241,7 +241,7 @@ html[data-tegh-shell] .r17-dashboard-actions .r17-quick-list>button>kbd.tegh-qui
 .r121-bulk-list li em{font-style:normal;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
 .r121-bulk-list li.more{display:block;color:var(--tegh-muted,#5b6b65);font-size:12px}
 .r121-bulk-note{margin:0;font-size:13px;color:var(--tegh-muted,#5b6b65)}
-html[data-tegh-design][data-tegh-shell] body .app .stage .srp-page.srp-page .r28-banking-workspace .r15-recon-table col.date-col{width:110px!important}
+html[data-tegh-design][data-tegh-shell] body .app .stage .srp-page.srp-page .r28-banking-workspace .r15-recon-table col.date-col{width:110px}
 @media(max-width:1180px){html[data-tegh-design][data-tegh-shell] body .app .stage .srp-page.srp-page .r28-banking-workspace .r15-recon-table col.date-col{width:100px}}
 
 /* 11. Customer receipt / vendor payment "Match bank transaction" mode (R121) */
@@ -299,7 +299,7 @@ html[data-tegh-shell] .r19-invoice-lines>dl.r19-line-totals{margin-left:auto!imp
    that still does not fit is cut with an ellipsis and shown in full as the
    tooltip, never wrapped onto a second line. */
 html[data-tegh-shell] .sidebar .srp-subnav{padding-left:10px}
-html[data-tegh-shell] .sidebar .srp-subnav button{padding-left:10px;padding-right:6px;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;min-height:30px;letter-spacing:0;line-height:1.25}
+html[data-tegh-shell] .sidebar .srp-subnav button{padding-left:10px;padding-right:6px;white-space:nowrap;overflow:hidden!important;text-overflow:ellipsis;min-height:30px;letter-spacing:0;line-height:1.25}
 
 /* 18. Brand block (R122). The mark, "TEGH" and a three-line squeezed tagline
    were packed beside the collapse button. Now: mark + spaced wordmark on the
@@ -309,7 +309,7 @@ body:not(.sr-sidebar-collapsed) .sidebar .side-head{position:relative;display:bl
 body:not(.sr-sidebar-collapsed) .sidebar .side-head>.sr-sidebar-toggle{position:absolute;top:16px;right:12px;width:30px;height:30px;min-height:30px;border-radius:9px;opacity:.75;transition:opacity .15s}
 body:not(.sr-sidebar-collapsed) .sidebar .side-head>.sr-sidebar-toggle:hover{opacity:1}
 body:not(.sr-sidebar-collapsed) .sidebar .side-head .brand{display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-areas:"mark word" "tag tag";column-gap:12px;row-gap:10px;align-items:center;padding:0;background:none!important;box-shadow:none;width:100%;cursor:pointer}
-body:not(.sr-sidebar-collapsed) .sidebar .side-head .brand img.brand-mark.tegh-brand-image{grid-area:mark;width:40px;height:40px;min-width:40px;max-width:40px!important;margin:0;padding:6px;border-radius:10px;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 6px 16px rgba(0,0,0,.25)}
+body:not(.sr-sidebar-collapsed) .sidebar .side-head .brand img.brand-mark.tegh-brand-image{grid-area:mark;width:40px;height:40px;min-width:40px;max-width:40px;margin:0;padding:6px;border-radius:10px;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 6px 16px rgba(0,0,0,.25)}
 body:not(.sr-sidebar-collapsed) .sidebar .side-head .brand .brand-word{display:contents}
 body:not(.sr-sidebar-collapsed) .sidebar .side-head .brand .brand-word strong{grid-area:word;font-size:20px;line-height:1;font-weight:800;letter-spacing:.2em;color:#fff;margin:0}
 body:not(.sr-sidebar-collapsed) .sidebar .side-head .brand .brand-word small{grid-area:tag;display:flex;align-items:center;gap:6px;font-size:8.6px;line-height:1.2;font-weight:600;letter-spacing:.025em;text-transform:uppercase;white-space:nowrap;color:rgba(190,232,214,.78);margin:0;max-width:none}
@@ -390,16 +390,16 @@ html[data-tegh-navigation-revision="r24"] .topbar[data-r24-density="mobile"] [da
 /* 22. R124 Tegh Assist: simple ask → answer layout */
 .tegh-assist-drawer>header p{margin:4px 0 0;color:var(--srp-muted,#5d6b66)}
 .tegh-assist-using{margin:0;padding:8px 20px;font-size:13px;background:var(--srp-surface-2,#f3f7f5);border-bottom:1px solid var(--srp-line,#dde5e1)}
-.tegh-assist-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.tegh-assist-simple .tegh-command-search{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:10px!important;align-items:center!important}
-.tegh-assist-simple .tegh-command-search .tegh-assist-ask{display:block!important;margin:0}
+.tegh-assist-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tegh-assist-simple .tegh-command-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.tegh-assist-simple .tegh-command-search .tegh-assist-ask{display:block;margin:0}
 .tegh-assist-simple .tegh-command-search input{height:46px;font-size:16px;border-radius:12px;padding:0 14px}
 .tegh-assist-simple .tegh-command-search>.srp-btn{height:46px;min-width:88px!important;border-radius:12px}
 .tegh-assist-simple .tegh-assist-suggestions{grid-column:1/-1;align-items:center}
 .tegh-assist-chips-label{flex:0 0 auto;white-space:nowrap;font-size:12px;font-weight:600;color:var(--srp-muted,#5d6b66);margin-right:2px}
 .tegh-assist-recent .tegh-assist-chip{background:transparent}
 .tegh-assist-simple .tegh-command-workspace:has(>[data-command-result]:empty){display:none}
-.tegh-assist-simple .tegh-command-workspace{position:static!important;max-height:none!important;overflow:visible!important}
+.tegh-assist-simple .tegh-command-workspace{position:static;max-height:none;overflow:visible!important}
 .tegh-assist-you{margin:0 0 10px;font-size:13px;color:var(--srp-muted,#5d6b66)}
 .tegh-assist-thinking{color:var(--srp-muted,#5d6b66);animation:tegh-assist-pulse 1.2s ease-in-out infinite}
 @keyframes tegh-assist-pulse{50%{opacity:.45}}
@@ -452,20 +452,20 @@ html[data-tegh-navigation-revision="r24"] .topbar[data-r24-density="mobile"] [da
 .r125-chart-plain[data-tone="good"]{color:#1f7a50}
 .r125-chart-plain[data-tone="bad"]{color:#b3261e}
 .r17-dashboard-actions .r20-shortcut-key{display:none!important}
-.r17-dashboard-actions .r17-quick-list{max-height:none!important;overflow:visible!important}
-.r19-task-grid>[hidden]{display:none!important}
+.r17-dashboard-actions .r17-quick-list{max-height:none;overflow:visible!important}
+.r19-task-grid>[hidden]{display:none}
 .r125-all-done{grid-column:1/-1;margin:0;padding:10px 12px;border-radius:10px;background:#eef8f2;color:#1f5a3f;font-weight:600}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .r125-all-done{background:rgba(31,138,91,.15);color:inherit}}
 @media (max-width:900px){.r125-dash-intro{grid-template-columns:1fr}}
 .srp-sites-stat-grid>.r125-dash-intro{grid-column:1/-1;margin:0}
 html[data-tegh-activity-shell] .srp-page[data-srp-page="dashboard"] .r17-dashboard-actions .r17-quick-list,
-html[data-tegh-activity-shell] .srp-page[data-srp-page="dashboard"] .r17-dashboard-actions .r17-quick-list.r22-scroll-region{max-height:none!important;overflow:visible!important;height:auto!important}
+html[data-tegh-activity-shell] .srp-page[data-srp-page="dashboard"] .r17-dashboard-actions .r17-quick-list.r22-scroll-region{max-height:none;overflow:visible!important;height:auto}
 html[data-tegh-activity-shell] .srp-page[data-srp-page="dashboard"] .r17-dashboard-actions .r20-shortcut-key{display:none!important}
-html[data-tegh-activity-shell] .srp-page[data-srp-page="dashboard"] .r17-dashboard-actions{height:auto!important;max-height:none!important}
-.r125-chart-plain{margin:10px 0 8px!important}
+html[data-tegh-activity-shell] .srp-page[data-srp-page="dashboard"] .r17-dashboard-actions{height:auto;max-height:none}
+.r125-chart-plain{margin:10px 0 8px}
 /* Overview as a wrapping row: every section keeps its natural height and the page scrolls. */
 @media (min-width:1101px){
-  html[data-tegh-activity-shell="r22"] [data-dashboard-view="overview"] .r22-dashboard-flow{display:flex!important;flex-wrap:wrap;align-content:flex-start;align-items:stretch;gap:12px}
+  html[data-tegh-activity-shell="r22"] [data-dashboard-view="overview"] .r22-dashboard-flow{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:stretch;gap:12px}
   html[data-tegh-activity-shell="r22"] [data-dashboard-view="overview"] .r22-dashboard-flow>*{flex:1 1 100%;min-width:0;margin:0}
   html[data-tegh-activity-shell="r22"] [data-dashboard-view="overview"] .r22-dashboard-flow>.r17-dashboard-charts{flex:1 1 0;order:3}
   html[data-tegh-activity-shell="r22"] [data-dashboard-view="overview"] .r22-dashboard-flow>.r17-dashboard-actions{flex:0 0 320px;order:4}
@@ -474,8 +474,8 @@ html[data-tegh-activity-shell] .srp-page[data-srp-page="dashboard"] .r17-dashboa
 }
 /* Phones and tablets: summary, cards, To Do, then shortcuts and chart. */
 @media (max-width:1100px){
-  html[data-tegh-activity-shell="r22"] [data-dashboard-view="overview"] .r22-dashboard-flow{display:flex!important;flex-direction:column}
-  html[data-tegh-activity-shell="r22"] [data-dashboard-view="overview"] .r22-dashboard-flow>*{margin:0 0 12px!important}
+  html[data-tegh-activity-shell="r22"] [data-dashboard-view="overview"] .r22-dashboard-flow{display:flex;flex-direction:column}
+  html[data-tegh-activity-shell="r22"] [data-dashboard-view="overview"] .r22-dashboard-flow>*{margin:0 0 12px}
   html[data-tegh-activity-shell="r22"] [data-dashboard-view="overview"] .r22-dashboard-flow>.srp-sites-stat-grid{order:1}
   html[data-tegh-activity-shell="r22"] [data-dashboard-view="overview"] .r22-dashboard-flow>.r19-attention{order:2}
   html[data-tegh-activity-shell="r22"] [data-dashboard-view="overview"] .r22-dashboard-flow>.r17-dashboard-actions{order:3}
@@ -489,7 +489,7 @@ html[data-tegh-activity-shell] .srp-page[data-srp-page="dashboard"] .r17-dashboa
    Applies to Dark, and to Auto on a device set to dark. */
 html[data-tegh-theme="dark"] .topbar .srp-global-search[data-global-search]{background:var(--tegh-surface,#15231f)!important;border-color:var(--tegh-line,#334b43)!important;color:var(--tegh-ink,#edf6f2)}
 html[data-tegh-theme="dark"] .topbar .srp-global-search[data-global-search] :is(input,button,svg){background:transparent!important;color:var(--tegh-ink,#edf6f2)}
-html[data-tegh-theme="dark"] .topbar .srp-global-search[data-global-search] input::placeholder{color:var(--tegh-muted,#a7bbb3)!important}
+html[data-tegh-theme="dark"] .topbar .srp-global-search[data-global-search] input::placeholder{color:var(--tegh-muted,#a7bbb3)}
 html[data-tegh-theme="dark"] :is(.sra-embedded,.sra-body,.sra-card,.sra-table-wrap,.sra-section-head,.sra-budget-kpis article,.sra-grid article){background:var(--tegh-surface,#15231f)!important;color:var(--tegh-ink,#edf6f2);border-color:var(--tegh-line,#334b43)!important}
 html[data-tegh-theme="dark"] :is(.sra-note,.sra-empty){background:#1b2d28!important;color:var(--tegh-muted,#a7bbb3);border-color:var(--tegh-line,#334b43)!important}
 html[data-tegh-theme="dark"] :is(.sra-embedded,.sra-card,.sra-table-wrap) :is(table,thead,tbody,tr,td,th){background-color:transparent!important;color:inherit;border-color:var(--tegh-line,#334b43)!important}
@@ -505,26 +505,26 @@ html[data-tegh-theme="dark"] :is(.srp-journal-grid.srp-journal-head,.srp-journal
 html[data-tegh-theme="dark"] :is(.srp-journal-grid.srp-journal-head b,.srp-portal-banner p,.srp-portal-banner b){color:var(--tegh-ink,#edf6f2)}
 html[data-tegh-theme="dark"] .r22-toolbar nav.srp-segmented{background:var(--tegh-surface,#15231f)!important;border-color:var(--tegh-line,#334b43)!important}
 html[data-tegh-theme="dark"] :is(.r28-mode-question,.tegh-doc-mode,.srp-segmented) button:is([aria-pressed="true"],[aria-selected="true"],[aria-current="true"],.active,.is-active){color:#06251d}
-html[data-tegh-theme="dark"] .r19-net-line{color:#9fc3ff!important}
-html[data-tegh-theme="dark"] .r17-chart-legend i.net{background:#9fc3ff!important}
-html[data-tegh-theme="dark"] .r17-chart-legend,html[data-tegh-theme="dark"] .r17-profit-totals span{color:var(--tegh-muted,#a7bbb3)!important}
-html[data-tegh-theme="dark"] .r125-dash-intro{background:var(--tegh-surface,#15231f)!important;border-color:var(--tegh-line,#334b43)!important}
-html[data-tegh-theme="dark"] .r125-dash-summary{color:var(--tegh-ink,#edf6f2)!important}
-html[data-tegh-theme="dark"] .srp-sites-stat-card .r125-term{color:var(--tegh-muted,#a7bbb3)!important}
+html[data-tegh-theme="dark"] .r19-net-line{color:#9fc3ff}
+html[data-tegh-theme="dark"] .r17-chart-legend i.net{background:#9fc3ff}
+html[data-tegh-theme="dark"] .r17-chart-legend,html[data-tegh-theme="dark"] .r17-profit-totals span{color:var(--tegh-muted,#a7bbb3)}
+html[data-tegh-theme="dark"] .r125-dash-intro{background:var(--tegh-surface,#15231f);border-color:var(--tegh-line,#334b43)}
+html[data-tegh-theme="dark"] .r125-dash-summary{color:var(--tegh-ink,#edf6f2)}
+html[data-tegh-theme="dark"] .srp-sites-stat-card .r125-term{color:var(--tegh-muted,#a7bbb3)}
 html[data-tegh-theme="dark"] .srp-sites-stat-card[data-tone="bad"] strong,html[data-tegh-theme="dark"] .r125-chart-plain[data-tone="bad"]{color:#ff8f86!important}
-html[data-tegh-theme="dark"] .srp-sites-stat-card[data-tone="good"] strong,html[data-tegh-theme="dark"] .r125-chart-plain[data-tone="good"]{color:#6fdca6!important}
-html[data-tegh-theme="dark"] .srp-sites-stat-card[data-tone="warn"] small{color:#f2c46b!important}
+html[data-tegh-theme="dark"] .srp-sites-stat-card[data-tone="good"] strong,html[data-tegh-theme="dark"] .r125-chart-plain[data-tone="good"]{color:#6fdca6}
+html[data-tegh-theme="dark"] .srp-sites-stat-card[data-tone="warn"] small{color:#f2c46b}
 html[data-tegh-theme="dark"] .r125-all-done{background:rgba(31,138,91,.18)!important;color:var(--tegh-ink,#edf6f2)!important}
-html[data-tegh-theme="dark"] .tegh-assist-chip{background:#1b2d28!important;color:var(--tegh-ink,#edf6f2)!important;border-color:var(--tegh-line,#334b43)!important}
+html[data-tegh-theme="dark"] .tegh-assist-chip{background:#1b2d28;color:var(--tegh-ink,#edf6f2);border-color:var(--tegh-line,#334b43)}
 html[data-tegh-theme="dark"] .tegh-assist-answer{background:#1b2d28!important}
 html[data-tegh-theme="dark"] .tegh-assist-answer[data-tone="good"]{background:rgba(31,138,91,.18)!important}
 html[data-tegh-theme="dark"] .tegh-assist-answer[data-tone="warn"]{background:rgba(183,121,31,.2)!important}
 html[data-tegh-theme="dark"] .tegh-assist-answer[data-tone="bad"]{background:rgba(192,57,43,.2)!important}
 html[data-tegh-theme="dark"] :is(.tegh-assist-headline,.tegh-command-result>h3){color:var(--tegh-ink,#edf6f2)!important}
-html[data-tegh-theme="dark"] :is(.tegh-assist-detail,.tegh-assist-period,.tegh-assist-you,.tegh-assist-chips-label,.tegh-choice span,.tegh-assist-item span){color:var(--tegh-muted,#a7bbb3)!important}
+html[data-tegh-theme="dark"] :is(.tegh-assist-detail,.tegh-assist-period,.tegh-assist-you,.tegh-assist-chips-label,.tegh-choice span,.tegh-assist-item span){color:var(--tegh-muted,#a7bbb3)}
 html[data-tegh-theme="dark"] .tegh-assist-details>summary{color:#6fdca6!important}
 html[data-tegh-theme="dark"] :is(.tegh-assist-item,.tegh-assist-pin,.tegh-choice){background:transparent!important;color:var(--tegh-ink,#edf6f2)!important;border-color:var(--tegh-line,#334b43)!important}
-html[data-tegh-theme="dark"] .tegh-assist-drawer [data-assist-close]{background:#1b2d28!important;color:var(--tegh-ink,#edf6f2)!important;border-color:var(--tegh-line,#334b43)!important}
+html[data-tegh-theme="dark"] .tegh-assist-drawer [data-assist-close]{background:#1b2d28;color:var(--tegh-ink,#edf6f2);border-color:var(--tegh-line,#334b43)}
 html[data-tegh-theme="dark"] .tegh-assist-using{background:#1b2d28!important;color:var(--tegh-ink,#edf6f2)!important;border-color:var(--tegh-line,#334b43)!important}
 html[data-tegh-theme="dark"] .r122-recon-cards>div{background:#1b2d28!important;color:var(--tegh-ink,#edf6f2);border-color:var(--tegh-line,#334b43)!important}
 html[data-tegh-theme="dark"] .r122-recon-cards>div.ready{background:rgba(31,138,91,.18)!important}
@@ -587,7 +587,7 @@ html[data-tegh-theme="dark"] .srp-journal-balance .difference{color:#ff8f86!impo
 html[data-tegh-theme="dark"] .srp-status.sent,html[data-tegh-theme="dark"] .srp-status.active,html[data-tegh-theme="dark"] .srp-status.matched{color:#6fdca6}
 html[data-tegh-theme="dark"] button.r23-record-link,html[data-tegh-theme="dark"] a.r23-record-link{color:#7cc9ff}
 html[data-tegh-theme="dark"] .sra-eyebrow{color:#6fdca6}
-html[data-tegh-theme="dark"] .tegh-assist-drawer>header p{color:var(--tegh-muted,#a7bbb3)!important}
+html[data-tegh-theme="dark"] .tegh-assist-drawer>header p{color:var(--tegh-muted,#a7bbb3)}
 @media (prefers-color-scheme:dark){
   html[data-tegh-theme="auto"] :is(form,.r28-bank-tools,.r28-ledger-find,.sra-field,.r22-toolbar-controls,.sra-form) label{color:#c9d8d2!important}
   html[data-tegh-theme="auto"] .r22-toolbar-controls label>span,html[data-tegh-theme="auto"] .sra-budget-search>span{color:#c9d8d2!important}
@@ -601,7 +601,7 @@ html[data-tegh-theme="dark"] .tegh-assist-drawer>header p{color:var(--tegh-muted
 }
 html[data-tegh-theme="dark"] tr.r122-recon-line,html[data-tegh-theme="dark"] tr.r122-recon-line>td{background:transparent!important}
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] tr.r122-recon-line,html[data-tegh-theme="auto"] tr.r122-recon-line>td{background:transparent!important}}
-html[data-tegh-theme="dark"] .tegh-guided-help-strip>span{background:#1f8a6a!important;color:#fff!important}
+html[data-tegh-theme="dark"] .tegh-guided-help-strip>span{background:#1f8a6a;color:#fff}
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] .tegh-guided-help-strip>span{background:#1f8a6a!important;color:#fff!important}}
 [data-top-more-list] :is(button,a) :is(span,b,strong){white-space:nowrap}
 /* R126 dark top-navigation menus */
@@ -617,7 +617,7 @@ html[data-tegh-theme="dark"] :is(.tegh-top-module-menu,.tegh-top-overflow-option
   html[data-tegh-theme="auto"] :is(.tegh-top-module-menu,.tegh-top-overflow-options,[data-top-more-list],[data-top-more-detail]) :is(button,a):is(:hover,:focus-visible){background:#243b34!important}
   html[data-tegh-theme="auto"] :is(.tegh-top-module-menu,.tegh-top-overflow-options) [role="group"]>small,html[data-tegh-theme="auto"] :is(.tegh-top-module-menu,.tegh-top-overflow-options) em{color:var(--tegh-muted,#a7bbb3)!important}
 }
-html[data-tegh-theme="dark"] .r17-dashboard-profit label,html[data-tegh-theme="dark"] .r17-dashboard-actions [data-edit-quick-actions]{color:#9fdcc2!important}
+html[data-tegh-theme="dark"] .r17-dashboard-profit label,html[data-tegh-theme="dark"] .r17-dashboard-actions [data-edit-quick-actions]{color:#9fdcc2}
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] .r17-dashboard-profit label,html[data-tegh-theme="auto"] .r17-dashboard-actions [data-edit-quick-actions]{color:#9fdcc2!important}}
 html[data-tegh-theme="dark"] .r25-preview-figure>a{background:#1b2d28!important}
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] .r25-preview-figure>a{background:#1b2d28!important}}
@@ -665,7 +665,7 @@ html[data-tegh-theme="dark"] .r129-bank-edit :is(input,select,textarea){backgrou
 @media (max-width:640px){.r28-bank-panel>header:has(.r127-bank-balance){flex-wrap:wrap;row-gap:6px}.r28-bank-panel>header:has(.r127-bank-balance)>div:first-child{flex:1 1 auto;min-width:0}.r28-bank-panel>header .r127-bank-balance{order:3;flex:1 0 100%;margin:0}.r28-bank-panel>header .r127-bank-balance .r127-closing{white-space:normal;flex-wrap:wrap}}
 
 /* 27. R130: Payroll Support notice and pay-run review confirmation */
-.payroll-support-notice{display:grid!important;gap:4px;margin:0 0 14px;padding:12px 14px;border:1px solid #e3cf8f;border-left:4px solid #b7862b;border-radius:10px;background:#fdf8ea;color:#4a3b12;font-size:13px;line-height:1.45}
+.payroll-support-notice{display:grid;gap:4px;margin:0 0 14px;padding:12px 14px;border:1px solid #e3cf8f;border-left:4px solid #b7862b;border-radius:10px;background:#fdf8ea;color:#4a3b12;font-size:13px;line-height:1.45}
 .payroll-support-notice b{font-size:13.5px;color:#3d300c}
 .payroll-support-notice span{color:#4a3b12}
 .srp-page>.payroll-support-notice{margin:12px 16px 2px}
@@ -708,28 +708,28 @@ html[data-tegh-theme="dark"] .srp-page .srp-status.verified{color:var(--tegh-ink
 }
 /* R131: drawer header — logo and TEGH wordmark sit above the company chip (no overlap). */
 @media (max-width:820px){
-  body.r19-drawer-open:not(.sr-sidebar-collapsed) .sidebar .side-head{height:auto!important;min-height:0!important;flex:none!important}
-  body.r19-drawer-open:not(.sr-sidebar-collapsed) .sidebar .side-head .brand{height:auto!important;min-height:44px!important;max-height:none!important;overflow:visible!important;grid-template-areas:"mark word"!important;flex:none!important}
-  body.r19-drawer-open:not(.sr-sidebar-collapsed) .sidebar .side-head .brand .brand-word small{display:none!important}
-  body.r19-drawer-open:not(.sr-sidebar-collapsed) .sidebar .side-head .brand .brand-word strong{color:var(--r22-ink,#12211c)!important}
-  html[data-tegh-theme="dark"] body.r19-drawer-open:not(.sr-sidebar-collapsed) .sidebar .side-head .brand .brand-word strong{color:#edf6f2!important}
+  body.r19-drawer-open:not(.sr-sidebar-collapsed) .sidebar .side-head{height:auto;min-height:0;flex:none}
+  body.r19-drawer-open:not(.sr-sidebar-collapsed) .sidebar .side-head .brand{height:auto;min-height:44px;max-height:none;overflow:visible!important;grid-template-areas:"mark word";flex:none}
+  body.r19-drawer-open:not(.sr-sidebar-collapsed) .sidebar .side-head .brand .brand-word small{display:none}
+  body.r19-drawer-open:not(.sr-sidebar-collapsed) .sidebar .side-head .brand .brand-word strong{color:var(--r22-ink,#12211c)}
+  html[data-tegh-theme="dark"] body.r19-drawer-open:not(.sr-sidebar-collapsed) .sidebar .side-head .brand .brand-word strong{color:#edf6f2}
 }
 @media (max-width:820px) and (prefers-color-scheme:dark){
   html[data-tegh-theme="auto"] body.r19-drawer-open:not(.sr-sidebar-collapsed) .sidebar .side-head .brand .brand-word strong{color:#edf6f2!important}
 }
 /* R131: drawer readable in dark mode (tegh-mobile-r30 assumed a white drawer). */
 @media (max-width:820px){
-  html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar{background:#10201c!important;color:#edf6f2!important}
-  html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar nav .srp-nav-parent:not([aria-current="page"]),html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar nav [data-srp-label]:not([aria-current="page"]){color:#e3eee9!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important}
-  html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar :is(.srp-company-trigger,.srp-company-switcher,.book-context){background:#16302a!important;border-color:#334b43!important}
-  html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar nav :is(.srp-nav-parent,[data-srp-label])[aria-current="page"]{background:#1d3a33!important;color:#9ff0cf!important}
-  html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar .srp-company-trigger :is(b, small, span){color:#edf6f2!important}
-  html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar nav :is(.srp-nav-parent,[data-srp-label])[aria-current="page"] :is(b,span:not(.srp-chevron),svg){color:#9ff0cf!important}
-  html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar section button,html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar section button :is(span,b,svg){color:#edf6f2!important}
-  html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar .srp-company-trigger small{color:#a7bbb3!important}
-  html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar :is(.side-foot button,.side-foot a,[data-r19-drawer-account] b,[data-r19-drawer-account] strong){color:#edf6f2!important}
-  html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar :is(.side-foot small,[data-r19-drawer-account] small){color:#a7bbb3!important}
-  html[data-tegh-theme="dark"] body.r19-drawer-open .r19-drawer-close{background:transparent!important;color:#edf6f2!important;border-color:#334b43!important}
+  html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar{background:#10201c;color:#edf6f2}
+  html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar nav .srp-nav-parent:not([aria-current="page"]),html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar nav [data-srp-label]:not([aria-current="page"]){color:#e3eee9;background:transparent;border-color:transparent;box-shadow:none}
+  html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar :is(.srp-company-trigger,.srp-company-switcher,.book-context){background:#16302a;border-color:#334b43}
+  html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar nav :is(.srp-nav-parent,[data-srp-label])[aria-current="page"]{background:#1d3a33;color:#9ff0cf}
+  html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar .srp-company-trigger :is(b, small, span){color:#edf6f2}
+  html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar nav :is(.srp-nav-parent,[data-srp-label])[aria-current="page"] :is(b,span:not(.srp-chevron),svg){color:#9ff0cf}
+  html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar section button,html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar section button :is(span,b,svg){color:#edf6f2}
+  html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar .srp-company-trigger small{color:#a7bbb3}
+  html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar :is(.side-foot button,.side-foot a,[data-r19-drawer-account] b,[data-r19-drawer-account] strong){color:#edf6f2}
+  html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar :is(.side-foot small,[data-r19-drawer-account] small){color:#a7bbb3}
+  html[data-tegh-theme="dark"] body.r19-drawer-open .r19-drawer-close{background:transparent;color:#edf6f2;border-color:#334b43}
 }
 @media (max-width:820px) and (prefers-color-scheme:dark){
   html[data-tegh-theme="auto"][data-tegh-shell] body.r19-drawer-open .sidebar{background:#10201c!important;color:#edf6f2!important}
@@ -748,7 +748,7 @@ html[data-tegh-theme="dark"] .srp-page .srp-status.verified{color:var(--tegh-ink
 /* 29. R132: dashboard shows five summary cards (tax summary added). */
 @media (min-width:1280px){
   html[data-tegh-activity-shell] body .r22-dashboard-flow>.srp-sites-stat-grid:has(>[data-dashboard-kpi="4"]),
-  html[data-tegh-design] body .srp-sites-stat-grid:has(>[data-dashboard-kpi="4"]){grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  html[data-tegh-design] body .srp-sites-stat-grid:has(>[data-dashboard-kpi="4"]){grid-template-columns:repeat(5,minmax(0,1fr))}
 }
 @media (max-width:1279px){
   html body .srp-sites-stat-grid>[data-dashboard-kpi="4"]{grid-column:1/-1}
@@ -1063,7 +1063,7 @@ html[data-tegh-theme="dark"] .r151-intake-check{color:#6fd3b6}html[data-tegh-the
 .r153-company-address p{margin:0;font-size:13px;color:var(--color-muted,#5b6d66)}
 /* R153: sidebar menu arrow — a visible 28px target that rotates down when the menu is open (desktop; phones open module pages instead) */
 @media (min-width:821px){
-html[data-tegh-shell] aside.sidebar .srp-nav-parent:not(.srp-nav-direct)>.srp-chevron{display:inline-flex;align-items:center;justify-content:center;flex:0 0 28px;width:28px;min-width:28px;height:28px;margin:-4px -6px -4px auto;border-radius:8px;color:rgba(255,255,255,.88)!important;font-size:0;transition:transform .2s ease,background-color .15s ease!important;transform:none}
+html[data-tegh-shell] aside.sidebar .srp-nav-parent:not(.srp-nav-direct)>.srp-chevron{display:inline-flex;align-items:center;justify-content:center;flex:0 0 28px;width:28px;min-width:28px;height:28px;margin:-4px -6px -4px auto;border-radius:8px;color:rgba(255,255,255,.88);font-size:0;transition:transform .2s ease,background-color .15s ease!important;transform:none}
 html[data-tegh-shell] aside.sidebar .srp-nav-parent:not(.srp-nav-direct)>.srp-chevron:hover{background:rgba(255,255,255,.14)}
 html[data-tegh-shell] aside.sidebar .srp-nav-parent[aria-expanded="true"]>.srp-chevron{transform:rotate(90deg)}
 html[data-tegh-shell] aside.sidebar .srp-nav-parent>.srp-chevron svg{display:block;pointer-events:none}

@@ -1538,7 +1538,7 @@ html[data-tegh-shell] .r26-transfer-methods p{color:var(--secondary-ink)}
 :root{--tegh-text:var(--graphite);--tegh-muted:var(--secondary-ink);--tegh-line:var(--edge);--tegh-accent:var(--rail);--tegh-accent-soft:var(--inset);--tegh-success:var(--rail);--tegh-chart-1:var(--copper);--tegh-row-alt:var(--inset);--r157-ink:var(--graphite);--r157-muted:var(--secondary-ink);--r157-line:var(--edge);--r157-soft:var(--inset);--r157-brand:var(--rail);--r157-brand-2:var(--copper);--sk-base:var(--inset);--sk-shine:var(--inset)}
 html[data-tegh-theme="dark"]{--tegh-canvas:var(--card);--tegh-surface:var(--card);--tegh-surface-elevated:var(--card);--tegh-text:var(--graphite);--tegh-muted:var(--secondary-ink);--tegh-line:var(--edge);--tegh-accent:var(--copper);--tegh-accent-soft:var(--card);--tegh-success:var(--copper);--tegh-chart-1:var(--copper);--tegh-row-alt:var(--card);--r157-ink:var(--graphite);--r157-muted:var(--secondary-ink);--r157-line:var(--edge);--r157-card:var(--card);--r157-soft:var(--card);--r157-brand:var(--copper);--r157-brand-2:var(--copper);--sk-shine:var(--card);--surface:var(--card);--surface-2:var(--card);--line:var(--edge);--ink:var(--graphite)}
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"]{--tegh-canvas:var(--card);--tegh-surface:var(--card);--tegh-surface-elevated:var(--card);--tegh-text:var(--graphite);--tegh-muted:var(--secondary-ink);--tegh-line:var(--edge);--tegh-accent:var(--copper);--tegh-accent-soft:var(--card);--tegh-success:var(--copper);--tegh-chart-1:var(--copper);--tegh-row-alt:var(--card);--r157-ink:var(--graphite);--r157-muted:var(--secondary-ink);--r157-line:var(--edge);--r157-card:var(--card);--r157-soft:var(--card);--r157-brand:var(--copper);--r157-brand-2:var(--copper)}}
-.tegh-overlay-surface{box-shadow:0 18px 44px color-mix(in srgb, var(--edge) 24%, transparent) !important}
+.tegh-overlay-surface{box-shadow:0 18px 44px color-mix(in srgb, var(--edge) 24%, transparent)}
 html[data-tegh-design="living-ledger"][data-tegh-shell="sites-v12"] #tegh-primary-sidebar .brand-word small{color:rgba(233, 228, 221, 0.72) !important}
 html[data-tegh-design="living-ledger"][data-tegh-shell="sites-v12"] #tegh-primary-sidebar .srp-subnav-heading{color:rgba(233, 228, 221, 0.72) !important}
 html[data-tegh-shell] .r28-banking-top{border:1px solid var(--tegh-border,var(--edge))}
@@ -1589,27 +1589,27 @@ html[data-tegh-shell] .r23-fixed-page-size{color:var(--secondary-ink)}
 html[data-tegh-shell] .r28-bank-pagination .r28-page-gap{color:var(--secondary-ink)}
 html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .srp-page-head.r22-toolbar{border-bottom:1px solid color-mix(in srgb,var(--tegh-line,var(--edge)) 82%,transparent) !important;background:var(--inset) !important}
 html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .r22-toolbar-primary>.r22-title h1{color:var(--graphite)}
-html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .r22-toolbar-primary>.r22-return{border:1px solid var(--tegh-line,var(--edge)) !important;color:var(--graphite) !important;box-shadow:0 1px 2px color-mix(in srgb, var(--edge) 6%, transparent) !important}
+html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .r22-toolbar-primary>.r22-return{border:1px solid var(--tegh-line,var(--edge)) !important;color:var(--graphite);box-shadow:0 1px 2px color-mix(in srgb, var(--edge) 6%, transparent)}
 html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .r22-toolbar-primary>.r22-return:hover{border-color:color-mix(in srgb,var(--tegh-accent,var(--copper)) 38%,var(--tegh-line,var(--edge))) !important;background:var(--inset) !important}
 html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .r22-workspace :where(.srp-card,.sra-card,.srctl-card,.r20-report-controls,.tegh-authoritative-report){border-color:color-mix(in srgb,var(--tegh-line,var(--edge)) 92%,var(--tegh-accent,var(--edge))) !important}
-html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .r22-workspace :where(input,select,textarea):focus{border-color:var(--tegh-accent,var(--copper)) !important;box-shadow:0 0 0 3px color-mix(in srgb,var(--tegh-accent,var(--copper)) 14%,transparent) !important}
+html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .r22-workspace :where(input,select,textarea):focus{border-color:var(--tegh-accent,var(--copper)) !important;box-shadow:0 0 0 3px color-mix(in srgb,var(--tegh-accent,var(--copper)) 14%,transparent)}
 html[data-tegh-shell] :is(.r28-banking-top,.r28-bank-panel,.r28-detail-panel,.r28-upload-grid .srp-card,.r28-bank-account-row){border-color:color-mix(in srgb,var(--tegh-line,var(--edge)) 90%,var(--tegh-accent,var(--edge))) !important}
 html[data-tegh-shell] :is(.r28-bank-panel,.r28-detail-panel)>header{border-bottom:1px solid var(--tegh-line,var(--edge));background:var(--inset)}
 html[data-tegh-shell] :is(.r28-bank-panel,.r28-detail-panel)>.r28-bank-tools,
 html[data-tegh-shell] :is(.r28-bank-panel,.r28-detail-panel)>.r28-match-tools{border-bottom:1px solid color-mix(in srgb,var(--tegh-line,var(--edge)) 75%,transparent)}
 html[data-tegh-shell] .r28-bank-account-row::before{background:var(--copper-fill);color:var(--on-copper)}
-html[data-tegh-shell] .r28-bank-account-row:hover{border-color:color-mix(in srgb,var(--tegh-accent,var(--copper)) 42%,var(--tegh-line,var(--edge))) !important;box-shadow:0 2px 5px color-mix(in srgb, var(--copper) 6%, transparent),0 12px 28px color-mix(in srgb, var(--copper) 5%, transparent) !important}
+html[data-tegh-shell] .r28-bank-account-row:hover{border-color:color-mix(in srgb,var(--tegh-accent,var(--copper)) 42%,var(--tegh-line,var(--edge))) !important;box-shadow:0 2px 5px color-mix(in srgb, var(--copper) 6%, transparent),0 12px 28px color-mix(in srgb, var(--copper) 5%, transparent)}
 .srp-report-loading{border:1px solid var(--tegh-line,var(--edge));color:var(--graphite)}
 .srp-report-loading::before{border:2px solid color-mix(in srgb,var(--tegh-accent,var(--edge)) 22%,transparent);border-top-color:var(--tegh-accent,var(--edge))}
 .srp-report-loading span{color:var(--secondary-ink)}
-html[data-tegh-theme="dark"] .tegh-guided-task>button{background:var(--copper-fill) !important;border-color:color-mix(in srgb,var(--tegh-accent,var(--edge)) 72%,#fff) !important;color:var(--on-copper) !important}
-html[data-tegh-theme="dark"] :is(.tegh-guided-shortcuts button,.tegh-guided-help-strip button){background:var(--card) !important;color:var(--graphite) !important;border-color:var(--tegh-line,var(--edge)) !important}
+html[data-tegh-theme="dark"] .tegh-guided-task>button{background:var(--copper-fill);border-color:color-mix(in srgb,var(--tegh-accent,var(--edge)) 72%,#fff);color:var(--on-copper)}
+html[data-tegh-theme="dark"] :is(.tegh-guided-shortcuts button,.tegh-guided-help-strip button){background:var(--card);color:var(--graphite);border-color:var(--tegh-line,var(--edge))}
 html[data-tegh-theme="dark"] :is(.tegh-guided-task>button,.tegh-guided-shortcuts button,.tegh-guided-help-strip button):hover{border-color:var(--tegh-accent,var(--copper)) !important;box-shadow:0 0 0 3px color-mix(in srgb,var(--tegh-accent,var(--copper)) 16%,transparent) !important}
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] .tegh-guided-task>button{background:var(--copper-fill) !important;border-color:color-mix(in srgb,var(--tegh-accent,var(--edge)) 72%,#fff) !important;color:var(--on-copper) !important}}
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] :is(.tegh-guided-shortcuts button,.tegh-guided-help-strip button){background:var(--card) !important;color:var(--graphite) !important;border-color:var(--tegh-line,var(--edge)) !important}}
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] :is(.tegh-guided-task>button,.tegh-guided-shortcuts button,.tegh-guided-help-strip button):hover{border-color:var(--tegh-accent,var(--copper)) !important;box-shadow:0 0 0 3px color-mix(in srgb,var(--tegh-accent,var(--copper)) 16%,transparent) !important}}
 html[data-tegh-theme="dark"] .app{background:var(--paper) !important;color:var(--graphite)}
-html[data-tegh-theme="dark"] :is(.tegh-settings-hero,.tegh-settings-category-card,.tegh-settings-search-results,.srp-settings-search-control,.srp-toast){background:var(--paper) !important;color:var(--graphite) !important;border-color:var(--tegh-line,var(--edge)) !important}
+html[data-tegh-theme="dark"] :is(.tegh-settings-hero,.tegh-settings-category-card,.tegh-settings-search-results,.srp-settings-search-control,.srp-toast){background:var(--paper);color:var(--graphite);border-color:var(--tegh-line,var(--edge))}
 html[data-tegh-theme="dark"] .tegh-settings-category-card:is(:hover,:focus-visible){background:var(--card) !important;border-color:var(--tegh-accent,var(--copper)) !important}
 html[data-tegh-theme="dark"] .tegh-settings-category-card.is-platform{background:color-mix(in srgb,var(--tegh-warning,#f1be5b) 7%,var(--tegh-surface,var(--copper))) !important;border-color:color-mix(in srgb,var(--tegh-warning,#f1be5b) 48%,var(--tegh-line,var(--edge))) !important}
 html[data-tegh-theme="dark"] :is(.tegh-settings-hero p,.tegh-settings-category-description,.tegh-settings-category-footer){color:var(--secondary-ink) !important}
@@ -1659,16 +1659,16 @@ html[data-tegh-theme="dark"] .r22-invoice-notes>summary{background:var(--card) !
 html[data-tegh-theme="dark"] .tegh-context-bar{background:var(--paper) !important;color:var(--graphite);border-color:var(--tegh-line,var(--edge)) !important}
 html[data-tegh-theme="dark"] .tegh-context-top{background:var(--card) !important;color:var(--graphite);border-color:var(--tegh-line,var(--edge)) !important}
 html[data-tegh-theme="dark"] .tegh-context-top :is(small,strong){color:var(--graphite)}
-html[data-tegh-theme="dark"] .tegh-context-top small{color:var(--secondary-ink) !important}
+html[data-tegh-theme="dark"] .tegh-context-top small{color:var(--secondary-ink)}
 html[data-tegh-theme="dark"] .tegh-context-switch{background:var(--paper) !important;border-color:var(--tegh-line,var(--edge)) !important}
 html[data-tegh-theme="dark"] :is(.tegh-context-switch button,.tegh-context-all){color:var(--secondary-ink)}
 html[data-tegh-theme="dark"] :is(.tegh-context-switch button.active,.tegh-context-all){background:var(--paper) !important;color:var(--on-copper);border-color:var(--tegh-line,var(--edge)) !important}
 html[data-tegh-theme="dark"] .tegh-context-switch button.active{background:var(--copper-fill) !important;color:var(--on-copper)}
 html[data-tegh-theme="dark"] .tegh-context-tab{background:var(--paper) !important;color:var(--secondary-ink);border-color:var(--tegh-line,var(--edge)) !important}
 html[data-tegh-theme="dark"] .tegh-context-tab:hover{background:var(--card) !important;color:var(--copper) !important}
-html[data-tegh-theme="dark"] .tegh-context-tab.active{background:var(--inset) !important;color:var(--graphite) !important}
-html[data-tegh-theme="dark"] .tegh-context-tabs.workflow .tegh-context-tab>span{background:var(--card) !important;color:var(--graphite) !important}
-html[data-tegh-theme="dark"] .tegh-context-tabs.workflow .tegh-context-tab.active>span{background:var(--copper-fill) !important;color:var(--on-copper) !important}
+html[data-tegh-theme="dark"] .tegh-context-tab.active{background:var(--inset);color:var(--graphite)}
+html[data-tegh-theme="dark"] .tegh-context-tabs.workflow .tegh-context-tab>span{background:var(--card);color:var(--graphite)}
+html[data-tegh-theme="dark"] .tegh-context-tabs.workflow .tegh-context-tab.active>span{background:var(--copper-fill);color:var(--on-copper)}
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] .tegh-context-bar{background:var(--paper) !important;color:var(--graphite) !important;border-color:var(--tegh-line,var(--edge)) !important}}
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] .tegh-context-top{background:var(--card) !important;color:var(--graphite) !important;border-color:var(--tegh-line,var(--edge)) !important}}
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] .tegh-context-top :is(small,strong){color:var(--graphite) !important}}
@@ -1696,9 +1696,9 @@ html[data-tegh-theme="dark"] .tegh-context-tabs.workflow .tegh-context-tab.activ
 @media (min-width: 761px) and (max-width: 820px){html[data-tegh-viewport][data-tegh-layout-revision][data-tegh-reference][data-tegh-design][data-tegh-shell] #r19-mobile-nav{border-top:1px solid var(--tegh-line, var(--edge)) !important}}
 @media (min-width: 761px) and (max-width: 820px){html[data-tegh-viewport][data-tegh-layout-revision][data-tegh-reference][data-tegh-design][data-tegh-shell] #r19-mobile-nav > button,
   html[data-tegh-viewport][data-tegh-layout-revision][data-tegh-reference][data-tegh-design][data-tegh-shell] #r19-mobile-nav summary{color:var(--secondary-ink)}}
-@media (min-width: 761px) and (max-width: 820px){html[data-tegh-viewport][data-tegh-layout-revision][data-tegh-reference][data-tegh-design][data-tegh-shell] #r19-mobile-nav > button[aria-current="page"]{color:var(--on-copper) !important;background:var(--inset) !important}}
-@media (max-width: 820px){html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar nav .srp-nav-parent:not([aria-current="page"]){color:var(--on-copper) !important}}
-@media (max-width: 820px){html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar .srp-company-trigger :is(b, small, span){color:var(--graphite) !important}}
+@media (min-width: 761px) and (max-width: 820px){html[data-tegh-viewport][data-tegh-layout-revision][data-tegh-reference][data-tegh-design][data-tegh-shell] #r19-mobile-nav > button[aria-current="page"]{color:var(--on-copper);background:var(--inset) !important}}
+@media (max-width: 820px){html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar nav .srp-nav-parent:not([aria-current="page"]){color:var(--on-copper)}}
+@media (max-width: 820px){html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar .srp-company-trigger :is(b, small, span){color:var(--graphite)}}
 html[data-tegh-theme="dark"] .srp-template-card .srp-template-preview{color:var(--on-copper) !important;border-color:var(--edge) !important}
 html[data-tegh-theme="dark"] .srp-template-card .srp-template-preview :is(small,strong,span){color:var(--on-copper) !important}
 html[data-tegh-shell] [data-srp-page="support"] .srp-support-empty b{color:var(--graphite)}
@@ -1754,7 +1754,7 @@ html[data-tegh-shell] .tegh-note-doc-actions{border-top:1px solid var(--tegh-lin
 html[data-tegh-shell] .srp-journal-head,html[data-tegh-shell] .srp-journal-head *{color:var(--secondary-ink)}
 html[data-tegh-shell] .r17-dashboard-actions .r17-quick-list>button:hover,
 html[data-tegh-shell] .r17-dashboard-actions .r17-quick-list>button:focus-visible{background:var(--inset) !important;border-color:var(--tegh-border,var(--edge)) !important}
-html[data-tegh-shell] .r17-dashboard-actions .r17-quick-list>button>.r19-shortcut-icon{background:var(--inset) !important}
+html[data-tegh-shell] .r17-dashboard-actions .r17-quick-list>button>.r19-shortcut-icon{background:var(--inset)}
 html[data-tegh-shell] .r17-dashboard-actions .r17-quick-list>button>.r20-shortcut-key{border:1px solid var(--tegh-border,var(--edge)) !important;color:var(--secondary-ink) !important}
 .r121-bulk-list{border-bottom:1px solid var(--tegh-line,var(--edge))}
 .r121-bulk-list li span{color:var(--secondary-ink)}
@@ -1809,7 +1809,7 @@ body:not(.sr-sidebar-collapsed) .sidebar .side-head .brand .brand-word small{col
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .r125-all-done{background:color-mix(in srgb, var(--copper-fill) 15%, transparent)}}
 html[data-tegh-theme="dark"] .topbar .srp-global-search[data-global-search]{background:var(--card) !important;border-color:var(--tegh-line,var(--edge)) !important;color:var(--graphite)}
 html[data-tegh-theme="dark"] .topbar .srp-global-search[data-global-search] :is(input,button,svg){color:var(--graphite)}
-html[data-tegh-theme="dark"] .topbar .srp-global-search[data-global-search] input::placeholder{color:var(--secondary-ink) !important}
+html[data-tegh-theme="dark"] .topbar .srp-global-search[data-global-search] input::placeholder{color:var(--secondary-ink)}
 html[data-tegh-theme="dark"] :is(.sra-embedded,.sra-body,.sra-card,.sra-table-wrap,.sra-section-head,.sra-budget-kpis article,.sra-grid article){background:var(--card) !important;color:var(--graphite);border-color:var(--tegh-line,var(--edge)) !important}
 html[data-tegh-theme="dark"] :is(.sra-note,.sra-empty){background:var(--card) !important;color:var(--secondary-ink);border-color:var(--tegh-line,var(--edge)) !important}
 html[data-tegh-theme="dark"] :is(.sra-embedded,.sra-card,.sra-table-wrap) :is(table,thead,tbody,tr,td,th){border-color:var(--tegh-line,var(--edge)) !important}
@@ -1829,23 +1829,23 @@ html[data-tegh-theme="dark"] :is(.srp-form label,.srp-form legend,.srp-label-tex
 html[data-tegh-theme="dark"] :is(.srp-journal-grid.srp-journal-head,.srp-journal-balance,.srp-recurring-choice,.srp-bank-source,.srp-note,.srp-portal-banner,.r22-trailing-warning,.r22-source-context .srp-note){background:var(--card) !important;color:var(--graphite) !important;border-color:var(--tegh-line,var(--edge)) !important}
 html[data-tegh-theme="dark"] :is(.srp-journal-grid.srp-journal-head b,.srp-portal-banner p,.srp-portal-banner b){color:var(--graphite)}
 html[data-tegh-theme="dark"] .r22-toolbar nav.srp-segmented{background:var(--card) !important;border-color:var(--tegh-line,var(--edge)) !important}
-html[data-tegh-theme="dark"] :is(.r28-mode-question,.tegh-doc-mode,.srp-segmented) button:is([aria-pressed="true"],[aria-selected="true"],[aria-current="true"],.active,.is-active){color:var(--on-copper) !important}
-html[data-tegh-theme="dark"] .r17-chart-legend{color:var(--secondary-ink) !important}
-html[data-tegh-theme="dark"] .r17-profit-totals span{color:var(--secondary-ink) !important}
-html[data-tegh-theme="dark"] .r125-dash-intro{background:var(--card) !important;border-color:var(--tegh-line,var(--edge)) !important}
-html[data-tegh-theme="dark"] .r125-dash-summary{color:var(--graphite) !important}
-html[data-tegh-theme="dark"] .srp-sites-stat-card .r125-term{color:var(--secondary-ink) !important}
-html[data-tegh-theme="dark"] .srp-sites-stat-card[data-tone="good"] strong{color:var(--copper) !important}
-html[data-tegh-theme="dark"] .r125-chart-plain[data-tone="good"]{color:var(--copper) !important}
+html[data-tegh-theme="dark"] :is(.r28-mode-question,.tegh-doc-mode,.srp-segmented) button:is([aria-pressed="true"],[aria-selected="true"],[aria-current="true"],.active,.is-active){color:var(--on-copper)}
+html[data-tegh-theme="dark"] .r17-chart-legend{color:var(--secondary-ink)}
+html[data-tegh-theme="dark"] .r17-profit-totals span{color:var(--secondary-ink)}
+html[data-tegh-theme="dark"] .r125-dash-intro{background:var(--card);border-color:var(--tegh-line,var(--edge))}
+html[data-tegh-theme="dark"] .r125-dash-summary{color:var(--graphite)}
+html[data-tegh-theme="dark"] .srp-sites-stat-card .r125-term{color:var(--secondary-ink)}
+html[data-tegh-theme="dark"] .srp-sites-stat-card[data-tone="good"] strong{color:var(--copper)}
+html[data-tegh-theme="dark"] .r125-chart-plain[data-tone="good"]{color:var(--copper)}
 html[data-tegh-theme="dark"] .r125-all-done{background:color-mix(in srgb, var(--copper-fill) 18%, transparent) !important;color:var(--graphite) !important}
-html[data-tegh-theme="dark"] .tegh-assist-chip{background:var(--card) !important;color:var(--graphite) !important;border-color:var(--tegh-line,var(--edge)) !important}
+html[data-tegh-theme="dark"] .tegh-assist-chip{background:var(--card);color:var(--graphite);border-color:var(--tegh-line,var(--edge))}
 html[data-tegh-theme="dark"] .tegh-assist-answer{background:var(--card) !important}
 html[data-tegh-theme="dark"] .tegh-assist-answer[data-tone="good"]{background:color-mix(in srgb, var(--copper-fill) 18%, transparent) !important}
 html[data-tegh-theme="dark"] :is(.tegh-assist-headline,.tegh-command-result>h3){color:var(--graphite) !important}
-html[data-tegh-theme="dark"] :is(.tegh-assist-detail,.tegh-assist-period,.tegh-assist-you,.tegh-assist-chips-label,.tegh-choice span,.tegh-assist-item span){color:var(--secondary-ink) !important}
+html[data-tegh-theme="dark"] :is(.tegh-assist-detail,.tegh-assist-period,.tegh-assist-you,.tegh-assist-chips-label,.tegh-choice span,.tegh-assist-item span){color:var(--secondary-ink)}
 html[data-tegh-theme="dark"] .tegh-assist-details>summary{color:var(--graphite) !important}
 html[data-tegh-theme="dark"] :is(.tegh-assist-item,.tegh-assist-pin,.tegh-choice){color:var(--graphite) !important;border-color:var(--tegh-line,var(--edge)) !important}
-html[data-tegh-theme="dark"] .tegh-assist-drawer [data-assist-close]{background:var(--card) !important;color:var(--graphite) !important;border-color:var(--tegh-line,var(--edge)) !important}
+html[data-tegh-theme="dark"] .tegh-assist-drawer [data-assist-close]{background:var(--card);color:var(--graphite);border-color:var(--tegh-line,var(--edge))}
 html[data-tegh-theme="dark"] .tegh-assist-using{background:var(--card) !important;color:var(--graphite) !important;border-color:var(--tegh-line,var(--edge)) !important}
 html[data-tegh-theme="dark"] .r122-recon-cards>div{background:var(--card) !important;color:var(--graphite);border-color:var(--tegh-line,var(--edge)) !important}
 html[data-tegh-theme="dark"] .r122-recon-cards>div.ready{background:color-mix(in srgb, var(--copper-fill) 18%, transparent) !important}
@@ -1899,16 +1899,16 @@ html[data-tegh-theme="dark"] .r122-recon-count{color:var(--secondary-ink);backgr
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] .r122-recon-cards>div b{color:var(--graphite) !important}}
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] tr.r122-recon-total>td{background:var(--card) !important;color:var(--graphite) !important}}
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] .r122-recon-count{color:var(--secondary-ink) !important;background:var(--inset) !important}}
-html[data-tegh-theme="dark"] :is(form,.r28-bank-tools,.r28-ledger-find,.sra-field,.r22-toolbar-controls,.sra-form) label{color:var(--secondary-ink) !important}
-html[data-tegh-theme="dark"] .r22-toolbar-controls label>span{color:var(--secondary-ink) !important}
+html[data-tegh-theme="dark"] :is(form,.r28-bank-tools,.r28-ledger-find,.sra-field,.r22-toolbar-controls,.sra-form) label{color:var(--secondary-ink)}
+html[data-tegh-theme="dark"] .r22-toolbar-controls label>span{color:var(--secondary-ink)}
 html[data-tegh-theme="dark"] .sra-budget-search>span{color:var(--secondary-ink)}
 html[data-tegh-theme="dark"] tr.r122-recon-line>td{color:var(--graphite)}
 html[data-tegh-theme="dark"] .srp-journal-balance b{color:var(--graphite)}
 html[data-tegh-theme="dark"] .srp-status.sent{color:var(--graphite) !important}
 html[data-tegh-theme="dark"] .srp-status.active{color:var(--on-copper)}
 html[data-tegh-theme="dark"] .srp-status.matched{color:var(--graphite) !important}
-html[data-tegh-theme="dark"] .sra-eyebrow{color:var(--copper) !important}
-html[data-tegh-theme="dark"] .tegh-assist-drawer>header p{color:var(--secondary-ink) !important}
+html[data-tegh-theme="dark"] .sra-eyebrow{color:var(--copper)}
+html[data-tegh-theme="dark"] .tegh-assist-drawer>header p{color:var(--secondary-ink)}
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] :is(form,.r28-bank-tools,.r28-ledger-find,.sra-field,.r22-toolbar-controls,.sra-form) label{color:var(--secondary-ink) !important}}
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] .r22-toolbar-controls label>span{color:var(--secondary-ink) !important}}
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] .sra-budget-search>span{color:var(--secondary-ink) !important}}
@@ -1919,7 +1919,7 @@ html[data-tegh-theme="dark"] .tegh-assist-drawer>header p{color:var(--secondary-
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] .srp-status.matched{color:var(--graphite) !important}}
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] .sra-eyebrow{color:var(--copper) !important}}
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] .tegh-assist-drawer>header p{color:var(--secondary-ink) !important}}
-html[data-tegh-theme="dark"] .tegh-guided-help-strip>span{background:var(--copper-fill) !important;color:var(--on-copper) !important}
+html[data-tegh-theme="dark"] .tegh-guided-help-strip>span{background:var(--copper-fill);color:var(--on-copper)}
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] .tegh-guided-help-strip>span{background:var(--copper-fill) !important;color:var(--on-copper) !important}}
 html[data-tegh-theme="dark"] :is(.tegh-top-module-menu,.tegh-top-overflow-options,.tegh-top-more-menu,[data-top-more-list],[data-top-more-detail]){background:var(--card) !important;color:var(--graphite) !important;border-color:var(--tegh-line,var(--edge)) !important}
 html[data-tegh-theme="dark"] :is(.tegh-top-module-menu,.tegh-top-overflow-options) [role="group"]{background:var(--card) !important;border-color:var(--tegh-line,var(--edge)) !important}
@@ -1933,8 +1933,8 @@ html[data-tegh-theme="dark"] :is(.tegh-top-module-menu,.tegh-top-overflow-option
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] :is(.tegh-top-module-menu,.tegh-top-overflow-options,[data-top-more-list],[data-top-more-detail]) :is(button,a):is(:hover,:focus-visible){background:var(--inset) !important}}
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] :is(.tegh-top-module-menu,.tegh-top-overflow-options) [role="group"]>small{color:var(--secondary-ink) !important}}
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] :is(.tegh-top-module-menu,.tegh-top-overflow-options) em{color:var(--secondary-ink) !important}}
-html[data-tegh-theme="dark"] .r17-dashboard-profit label{color:var(--graphite) !important}
-html[data-tegh-theme="dark"] .r17-dashboard-actions [data-edit-quick-actions]{color:var(--graphite) !important}
+html[data-tegh-theme="dark"] .r17-dashboard-profit label{color:var(--graphite)}
+html[data-tegh-theme="dark"] .r17-dashboard-actions [data-edit-quick-actions]{color:var(--graphite)}
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] .r17-dashboard-profit label{color:var(--graphite) !important}}
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] .r17-dashboard-actions [data-edit-quick-actions]{color:var(--graphite) !important}}
 html[data-tegh-theme="dark"] .r25-preview-figure>a{background:var(--card) !important}
@@ -1965,22 +1965,22 @@ html[data-tegh-theme="dark"] .r130-finalize-dialog>header button{color:var(--gra
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] .r130-finalize-dialog>header button{color:var(--graphite) !important;border-color:var(--tegh-line,var(--edge)) !important}}
 html[data-tegh-theme="dark"] .srp-page .srp-status.verified{color:var(--graphite) !important;background:color-mix(in srgb, var(--copper-fill) 28%, transparent) !important;border-color:var(--tegh-line,var(--edge)) !important}
 @media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] .srp-page .srp-status.verified{color:var(--graphite) !important;background:color-mix(in srgb, var(--copper-fill) 28%, transparent) !important;border-color:var(--tegh-line,var(--edge)) !important}}
-@media (max-width:820px){body.r19-drawer-open:not(.sr-sidebar-collapsed) .sidebar .side-head .brand .brand-word strong{color:var(--graphite) !important}}
+@media (max-width:820px){body.r19-drawer-open:not(.sr-sidebar-collapsed) .sidebar .side-head .brand .brand-word strong{color:var(--graphite)}}
 @media (max-width:820px){html[data-tegh-theme="dark"] body.r19-drawer-open:not(.sr-sidebar-collapsed) .sidebar .side-head .brand .brand-word strong{color:var(--graphite) !important}}
 @media (max-width:820px) and (prefers-color-scheme:dark){html[data-tegh-theme="auto"] body.r19-drawer-open:not(.sr-sidebar-collapsed) .sidebar .side-head .brand .brand-word strong{color:var(--graphite) !important}}
-@media (max-width:820px){html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar{background:var(--rail) !important;color:var(--graphite) !important}}
-@media (max-width:820px){html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar nav .srp-nav-parent:not([aria-current="page"]){color:var(--on-copper) !important}}
-@media (max-width:820px){html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar nav [data-srp-label]:not([aria-current="page"]){color:var(--on-copper) !important}}
-@media (max-width:820px){html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar :is(.srp-company-trigger,.srp-company-switcher,.book-context){background:var(--card) !important;border-color:var(--edge) !important}}
-@media (max-width:820px){html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar nav :is(.srp-nav-parent,[data-srp-label])[aria-current="page"]{background:var(--copper-fill) !important;color:var(--on-copper) !important}}
-@media (max-width:820px){html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar .srp-company-trigger :is(b, small, span){color:var(--graphite) !important}}
+@media (max-width:820px){html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar{background:var(--rail);color:var(--graphite)}}
+@media (max-width:820px){html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar nav .srp-nav-parent:not([aria-current="page"]){color:var(--on-copper)}}
+@media (max-width:820px){html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar nav [data-srp-label]:not([aria-current="page"]){color:var(--on-copper)}}
+@media (max-width:820px){html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar :is(.srp-company-trigger,.srp-company-switcher,.book-context){background:var(--card);border-color:var(--edge)}}
+@media (max-width:820px){html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar nav :is(.srp-nav-parent,[data-srp-label])[aria-current="page"]{background:var(--copper-fill);color:var(--on-copper)}}
+@media (max-width:820px){html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar .srp-company-trigger :is(b, small, span){color:var(--graphite)}}
 @media (max-width:820px){html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar nav :is(.srp-nav-parent,[data-srp-label])[aria-current="page"] :is(b,span:not(.srp-chevron),svg){color:var(--on-copper) !important}}
-@media (max-width:820px){html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar section button{color:var(--graphite) !important}}
-@media (max-width:820px){html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar section button :is(span,b,svg){color:var(--graphite) !important}}
-@media (max-width:820px){html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar .srp-company-trigger small{color:rgba(233, 228, 221, 0.72) !important}}
-@media (max-width:820px){html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar :is(.side-foot button,.side-foot a,[data-r19-drawer-account] b,[data-r19-drawer-account] strong){color:var(--graphite) !important}}
-@media (max-width:820px){html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar :is(.side-foot small,[data-r19-drawer-account] small){color:rgba(233, 228, 221, 0.72) !important}}
-@media (max-width:820px){html[data-tegh-theme="dark"] body.r19-drawer-open .r19-drawer-close{color:var(--graphite) !important;border-color:var(--edge) !important}}
+@media (max-width:820px){html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar section button{color:var(--graphite)}}
+@media (max-width:820px){html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar section button :is(span,b,svg){color:var(--graphite)}}
+@media (max-width:820px){html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar .srp-company-trigger small{color:rgba(233, 228, 221, 0.72)}}
+@media (max-width:820px){html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar :is(.side-foot button,.side-foot a,[data-r19-drawer-account] b,[data-r19-drawer-account] strong){color:var(--graphite)}}
+@media (max-width:820px){html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar :is(.side-foot small,[data-r19-drawer-account] small){color:rgba(233, 228, 221, 0.72)}}
+@media (max-width:820px){html[data-tegh-theme="dark"] body.r19-drawer-open .r19-drawer-close{color:var(--graphite);border-color:var(--edge)}}
 @media (max-width:820px) and (prefers-color-scheme:dark){html[data-tegh-theme="auto"][data-tegh-shell] body.r19-drawer-open .sidebar{background:var(--rail) !important;color:var(--graphite) !important}}
 @media (max-width:820px) and (prefers-color-scheme:dark){html[data-tegh-theme="auto"][data-tegh-shell] body.r19-drawer-open .sidebar nav .srp-nav-parent:not([aria-current="page"]){color:var(--on-copper) !important}}
 @media (max-width:820px) and (prefers-color-scheme:dark){html[data-tegh-theme="auto"][data-tegh-shell] body.r19-drawer-open .sidebar nav [data-srp-label]:not([aria-current="page"]){color:var(--on-copper) !important}}
@@ -2195,7 +2195,7 @@ html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .t
 html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .r19-mobile-menu{color:var(--rail-ink) !important}
 html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav.is-open{border-left:1px solid color-mix(in srgb, var(--edge) 16%, transparent) !important}
 html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav .srp-subnav-heading{background:color-mix(in srgb, var(--inset) 12%, transparent) !important}
-html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button{color:color-mix(in srgb, var(--rail-ink) 72%, transparent) !important}
+html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button{color:color-mix(in srgb, var(--rail-ink) 72%, transparent)}
 html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button:is(.active,.tegh-subnav-current,[aria-current="page"]){box-shadow:inset 3px 0 0 var(--copper)}
 .r174-choice label{border:1px solid var(--tegh-line,var(--edge))}
 .r174-choice label:has(input:checked){border-color:var(--tegh-accent,var(--copper));background:var(--inset)}
@@ -2296,17 +2296,17 @@ tr.r186-active > td{background:var(--inset)}
 .r186-actions-menu button:hover, .r186-actions-menu button:focus-visible{background:var(--inset)}
 .r186-actions-menu .r186-actions-note{color:var(--secondary-ink)}
 .r187-transfer-found{border:1px solid var(--line, var(--edge));background:var(--inset)}
-html[data-tegh-design] body .sr-gate{--sr-navy-2:var(--rail);--sr-teal:var(--copper);--sr-teal-ink:var(--graphite);--sr-muted:var(--secondary-ink);--sr-soft:var(--secondary-ink);--sr-line:var(--edge);background:var(--inset) !important}
-html[data-tegh-design] body .sr-gate-story{background:var(--rail) !important}
+html[data-tegh-design] body .sr-gate{--sr-navy-2:var(--rail);--sr-teal:var(--copper);--sr-teal-ink:var(--graphite);--sr-muted:var(--secondary-ink);--sr-soft:var(--secondary-ink);--sr-line:var(--edge);background:var(--inset)}
+html[data-tegh-design] body .sr-gate-story{background:var(--rail)}
 html[data-tegh-design] body .sr-gate-story::before{background:color-mix(in srgb, var(--copper-fill) 12%, transparent)}
-html[data-tegh-design] body .sr-gate-brand small{color:var(--rail-ink) !important}
-html[data-tegh-design] body .sr-gate-kicker{color:var(--rail-ink) !important}
-html[data-tegh-design] body .sr-gate-story p{color:rgba(233, 228, 221, 0.72) !important}
-html[data-tegh-design] body .sr-gate-story>small{color:rgba(233, 228, 221, 0.72) !important}
-html[data-tegh-design] body .sr-gate-choice{background:var(--inset) !important}
-html[data-tegh-design] body .sr-gate-panel :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea){border:1px solid var(--edge) !important}
+html[data-tegh-design] body .sr-gate-brand small{color:var(--rail-ink)}
+html[data-tegh-design] body .sr-gate-kicker{color:var(--rail-ink)}
+html[data-tegh-design] body .sr-gate-story p{color:rgba(233, 228, 221, 0.72)}
+html[data-tegh-design] body .sr-gate-story>small{color:rgba(233, 228, 221, 0.72)}
+html[data-tegh-design] body .sr-gate-choice{background:var(--inset)}
+html[data-tegh-design] body .sr-gate-panel :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea){border:1px solid var(--edge)}
 html[data-tegh-design] body .sr-gate-panel :is(input,select,textarea):focus{outline:2px solid color-mix(in srgb, var(--copper) 25%, transparent) !important}
-html[data-tegh-design] body .sr-gate-panel .sr-gate-actions :is(button,a){border:1px solid var(--edge) !important}
+html[data-tegh-design] body .sr-gate-panel .sr-gate-actions :is(button,a){border:1px solid var(--edge)}
 html[data-tegh-design] body .sr-gate-panel .sr-gate-actions :is(button,a):hover{background:var(--inset) !important}
 html[data-tegh-design] body .sr-gate-panel :is(.sr-mfa-key,.sr-mfa-recovery,.srp-mfa-key,.srp-mfa-codes){background:var(--inset) !important}
 html[data-tegh-design] body .sr-gate-panel :is(button,a):focus-visible{outline:3px solid var(--copper) !important}
@@ -2319,7 +2319,7 @@ html[data-tegh-theme="dark"] body :is(
   .srp-bank-bulk, .tegh-attestation-check,
   .srp-faq-popular button, .srp-gifi-map-row,
   .r183-download-menu
-){background:var(--card) !important;color:var(--graphite) !important;border-color:var(--edge) !important}
+){background:var(--card) !important;color:var(--graphite);border-color:var(--edge) !important}
 html[data-tegh-theme="dark"] body .tegh-experience-options button.active{background:var(--card) !important;border-color:var(--copper) !important;color:var(--on-copper) !important}
 html[data-tegh-theme="dark"] body .tegh-experience-options button > span{color:var(--graphite) !important}
 html[data-tegh-theme="dark"] body .tegh-experience-options button > small{color:var(--secondary-ink) !important}
@@ -2333,26 +2333,26 @@ html[data-tegh-theme="dark"] body :is(.r183-add-tx.srp-btn.secondary, .r186-acti
 html[data-tegh-theme="dark"] body .r183-download-menu button:is(:hover, :focus-visible){background:var(--inset) !important}
 html[data-tegh-theme="dark"] body .tegh-bank-transactions-table.r22-stacked-table tbody tr{background:var(--card) !important}
 html[data-tegh-theme="dark"] body .tegh-bank-transactions-table.r22-stacked-table tbody td{color:var(--graphite) !important}
-html[data-tegh-theme="dark"] body td > .srp-status{background:var(--inset) !important;color:var(--graphite) !important;border-color:var(--edge) !important}
+html[data-tegh-theme="dark"] body td > .srp-status{background:var(--inset) !important;color:var(--graphite);border-color:var(--edge) !important}
 html[data-tegh-theme="dark"] body td > .srp-status.accepted{background:var(--card) !important;color:var(--graphite) !important}
 html[data-tegh-theme="dark"] body :is(
   .r151-type, .srp-audit-filters label, .srp-register-head .srp-actions label,
   .r137-starter label, .r141-dash-card label.srp-check
-){color:var(--graphite) !important}
-html[data-tegh-theme="dark"] body .r151-recurring > legend{color:var(--graphite) !important}
-html[data-tegh-theme="dark"] body .r151-grid td.num{color:var(--secondary-ink) !important}
-html[data-tegh-theme="dark"] body .r187-je-tabs > button{color:var(--secondary-ink) !important}
+){color:var(--graphite)}
+html[data-tegh-theme="dark"] body .r151-recurring > legend{color:var(--graphite)}
+html[data-tegh-theme="dark"] body .r151-grid td.num{color:var(--secondary-ink)}
+html[data-tegh-theme="dark"] body .r187-je-tabs > button{color:var(--secondary-ink)}
 html[data-tegh-theme="dark"] body .tegh-agent-tabs > button > span{color:var(--graphite) !important}
-html[data-tegh-theme="dark"] body .srp-page-head h1{color:var(--graphite) !important}
-html[data-tegh-theme="dark"] body .srp-sites-eyebrow{color:var(--copper) !important}
-html[data-tegh-theme="dark"] body :is(.srp-link, .ii-link){color:var(--copper) !important}
-html[data-tegh-theme="dark"] body .r17-chart-legend span{color:var(--secondary-ink) !important}
+html[data-tegh-theme="dark"] body .srp-page-head h1{color:var(--graphite)}
+html[data-tegh-theme="dark"] body .srp-sites-eyebrow{color:var(--copper)}
+html[data-tegh-theme="dark"] body :is(.srp-link, .ii-link){color:var(--copper)}
+html[data-tegh-theme="dark"] body .r17-chart-legend span{color:var(--secondary-ink)}
 html[data-tegh-theme="dark"] body .sra-budget-drawer-head span{color:var(--graphite) !important}
 html[data-tegh-theme="dark"] body .sra-budget-row{background:var(--inset) !important;border-color:var(--edge) !important}
 html[data-tegh-theme="dark"] body .sra-budget-row :is(legend, label > span){color:var(--graphite)}
 html[data-tegh-theme="dark"] body nav.srp-segmented.r187-je-tabs{background:var(--card) !important;border-color:var(--edge) !important}
 html[data-tegh-theme="dark"] body .srp-bank-bulk label > span{color:var(--graphite) !important}
-html[data-tegh-theme="dark"] body .sra-loading{background:var(--card) !important;color:var(--graphite) !important;border-color:var(--edge) !important}
+html[data-tegh-theme="dark"] body .sra-loading{background:var(--card);color:var(--graphite);border-color:var(--edge)}
 html[data-tegh-theme="dark"] body .sra-budget-editor-actions > span{color:var(--secondary-ink) !important}
 html[data-tegh-theme="dark"] body .tegh-fa-kpis article{background:var(--card) !important;border-color:var(--edge) !important}
 html[data-tegh-theme="dark"] body .tegh-fa-kpis b{color:var(--graphite) !important}
@@ -2438,27 +2438,27 @@ html[data-tegh-design] body :is(.sr-gate, .sr-session-loader) {
   --sr-teal: var(--copper);
   --sr-teal-ink: var(--copper);
   background: var(--paper) !important;
-  color: var(--graphite) !important;
+  color: var(--graphite);
 }
-html[data-tegh-design] body .sr-gate-story { background: var(--rail) !important; }
+html[data-tegh-design] body .sr-gate-story { background: var(--rail); }
 html[data-tegh-design] body .sr-gate-story::before { display: none; }
-html[data-tegh-design] body .sr-gate-story .sr-gate-kicker { color: #e6a77f !important; }
+html[data-tegh-design] body .sr-gate-story .sr-gate-kicker { color: #e6a77f; }
 html[data-tegh-design] body .sr-gate-panel {
-  background: var(--card) !important;
-  border: 1px solid var(--edge) !important;
-  box-shadow: 0 6px 24px rgb(0 0 0 / 8%) !important;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 8%);
 }
 html[data-tegh-design] body .sr-gate-panel :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea, .sr-gate-actions button, .sr-gate-actions a),
-html[data-tegh-design] body .sr-gate-choice button[aria-selected="true"] { background: var(--card) !important; border-color: var(--edge) !important; }
-html[data-tegh-design] body :is(.sr-gate-choice, .sr-gate-panel .sr-gate-progress, .sr-gate-panel .sr-gate-error, .sr-gate-panel .sr-mfa-key, .sr-gate-panel .sr-mfa-recovery) { background: var(--inset) !important; }
+html[data-tegh-design] body .sr-gate-choice button[aria-selected="true"] { background: var(--card); border-color: var(--edge); }
+html[data-tegh-design] body :is(.sr-gate-choice, .sr-gate-panel .sr-gate-progress, .sr-gate-panel .sr-gate-error, .sr-gate-panel .sr-mfa-key, .sr-gate-panel .sr-mfa-recovery) { background: var(--inset); }
 html[data-tegh-design] body .sr-gate-primary,
 html[data-tegh-design] body .sr-gate-primary:hover:not(:disabled) {
-  background: var(--copper-fill) !important;
-  color: var(--on-copper) !important;
-  box-shadow: none !important;
+  background: var(--copper-fill);
+  color: var(--on-copper);
+  box-shadow: none;
 }
 html[data-tegh-design] body .sr-gate-panel :is(button,a,input):focus-visible { outline-color: var(--copper) !important; }
-html[data-tegh-design] body .sr-session-loader h1 { color: var(--graphite) !important; }
+html[data-tegh-design] body .sr-session-loader h1 { color: var(--graphite); }
 html[data-tegh-design] body .sr-session-loader p { color: var(--secondary-ink); }
 html[data-tegh-design] body .r177-dash {
   --d-card: var(--card);
@@ -2487,9 +2487,9 @@ html[data-tegh-design][data-tegh-theme="dark"] { --rail-ink: #e9e4dd; --field-ed
 /* Form fields: a visible boundary (3:1 or more against the field and the page), WCAG 1.4.11. */
 html[data-tegh-design] body :is(.sr-gate-panel, .srp-page-body, .srp-form, [data-tegh-preferences]) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]), select, textarea) { border-color: var(--field-edge) !important; }
 /* Data Import drop zone: a near-white panel with light text in the dark theme (also in R201). */
-html[data-tegh-design][data-tegh-theme="dark"] body .srp-import-dropzone { background: var(--inset) !important; border-color: var(--field-edge) !important; color: var(--graphite) !important; }
-html[data-tegh-design][data-tegh-theme="dark"] body .srp-import-dropzone :is(strong, span, small, em) { color: var(--secondary-ink) !important; }
-html[data-tegh-design][data-tegh-theme="dark"] body .srp-import-dropzone strong { color: var(--graphite) !important; }
+html[data-tegh-design][data-tegh-theme="dark"] body .srp-import-dropzone { background: var(--inset); border-color: var(--field-edge); color: var(--graphite); }
+html[data-tegh-design][data-tegh-theme="dark"] body .srp-import-dropzone :is(strong, span, small, em) { color: var(--secondary-ink); }
+html[data-tegh-design][data-tegh-theme="dark"] body .srp-import-dropzone strong { color: var(--graphite); }
 html[data-tegh-design] body .srp-import-dropzone.drag { border-color: var(--copper) !important; background: var(--inset) !important; }
 /* Sidebar text and icons sit on the graphite rail in both themes. */
 html[data-tegh-design] body .sidebar { color: var(--rail-ink); }
@@ -2507,23 +2507,23 @@ html[data-tegh-design] body .srp-btn:not(.secondary):not(.danger):not(.ghost):di
 /* Carbon Dark: the phone bottom bar was a white strip in the dark theme (also in R201). */
 html[data-tegh-design][data-tegh-theme="dark"] body #r19-mobile-nav { background: var(--card); border-color: var(--edge); box-shadow: none; }
 html[data-tegh-design][data-tegh-theme="dark"] body #r19-mobile-nav :is(button, summary, a) { color: var(--secondary-ink); }
-html[data-tegh-design] body #r19-mobile-nav :is(button[aria-current="page"], [aria-current="page"]) { color: var(--copper) !important; background: transparent; }
+html[data-tegh-design] body #r19-mobile-nav :is(button[aria-current="page"], [aria-current="page"]) { color: var(--copper); background: transparent; }
 html[data-tegh-design] body #r19-mobile-nav [aria-current="page"] * { color: var(--copper); }
 
 /* Carbon Dark: two dashboard controls kept a mint label. */
-html[data-tegh-design] body .r17-dashboard-profit label { color: var(--secondary-ink) !important; }
-html[data-tegh-design] body .r17-dashboard-actions [data-edit-quick-actions] { color: var(--copper) !important; }
+html[data-tegh-design] body .r17-dashboard-profit label { color: var(--secondary-ink); }
+html[data-tegh-design] body .r17-dashboard-actions [data-edit-quick-actions] { color: var(--copper); }
 
 /* R204: dark active Journal Entry tab sits on light copper, so it takes the dark on-copper ink */
-html[data-tegh-design][data-tegh-theme="dark"] body .r187-je-tabs > button.active { color: var(--on-copper) !important; }
+html[data-tegh-design][data-tegh-theme="dark"] body .r187-je-tabs > button.active { color: var(--on-copper); }
 /* R204: two legacy white surfaces had no dark rule; copper text on them was 2:1 */
 html[data-tegh-design][data-tegh-theme="dark"] body .srp-support-tabs { background: var(--card) !important; border-color: var(--edge) !important; }
 html[data-tegh-design][data-tegh-theme="dark"] body .tegh-month-stages li > b { background: var(--inset) !important; color: var(--secondary-ink) !important; border-color: var(--edge) !important; }
 html[data-tegh-design][data-tegh-theme="dark"] body .r151-remove { color: #f2a094; }
 /* R208: one primary-button style in both themes: copper fill, on-copper ink (light mode had graphite, gradient and copper variants) */
-html[data-tegh-design] body .srp-btn:not(.secondary):not(.danger):not(.ghost):not(:disabled) { background: var(--copper-fill); color: var(--on-copper) !important; }
+html[data-tegh-design] body .srp-btn:not(.secondary):not(.danger):not(.ghost):not(:disabled) { background: var(--copper-fill); color: var(--on-copper); }
 /* R204: legacy light tiles left in Carbon Dark */
-html[data-tegh-design][data-tegh-theme="dark"] body .tegh-guided-task header i { background: var(--inset) !important; color: var(--copper) !important; }
+html[data-tegh-design][data-tegh-theme="dark"] body .tegh-guided-task header i { background: var(--inset); color: var(--copper); }
 html[data-tegh-design][data-tegh-theme="dark"] body .tegh-health-error { background: color-mix(in srgb, #e5484d 16%, var(--card)) !important; border-color: color-mix(in srgb, #e5484d 45%, var(--edge)) !important; color: var(--graphite) !important; }
 html[data-tegh-design][data-tegh-theme="dark"] body .tegh-health-error * { color: inherit !important; }
 
@@ -2540,25 +2540,25 @@ html[data-tegh-design][data-tegh-theme="dark"] body .r25-preview-figure :is(img,
 /* R208: pin star was a light gold (3.1:1) on light cards */
 html[data-tegh-design]:not([data-tegh-theme="dark"]) body .tegh-assist-pin { color: #8a6416 !important; }
 /* R208: Guided Home: the start-here accent edge and the "New to Tegh?" mark were graphite in light and copper in dark; copper in both */
-html[data-tegh-design] body .r163-home-statements { border-left-color: var(--copper) !important; }
-html[data-tegh-design] body .tegh-guided-help-strip > span { background: var(--copper-fill) !important; color: var(--on-copper) !important; }
+html[data-tegh-design] body .r163-home-statements { border-left-color: var(--copper); }
+html[data-tegh-design] body .tegh-guided-help-strip > span { background: var(--copper-fill); color: var(--on-copper); }
 /* R208: on a phone the large task figure ("XLSX preferred · CSV supported") ran past the card edge */
-@media (max-width: 760px) { html[data-tegh-design] body .tegh-guided-task > strong { white-space: normal !important; overflow-wrap: anywhere; font-size: 21px; } }
+@media (max-width: 760px) { html[data-tegh-design] body .tegh-guided-task > strong { white-space: normal; overflow-wrap: anywhere; font-size: 21px; } }
 /* R208: the current sidebar sub-item kept R157's mint edge (#6fd3a8, read as a status green); copper on the graphite rail */
-html[data-tegh-design]:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav > button:is(.active, .tegh-subnav-current, [aria-current="page"]) { box-shadow: inset 3px 0 0 #e6a77f !important; }
+html[data-tegh-design]:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav > button:is(.active, .tegh-subnav-current, [aria-current="page"]) { box-shadow: inset 3px 0 0 #e6a77f; }
 /* R209: sidebar: an expanded group is not the current page. Only the current item gets the copper pill; an open group keeps rail ink on a faint rail tint */
-html[data-tegh-design] body .sidebar :is(button, a).srp-nav-open:not(.active):not([aria-current="page"]) { background: rgba(255, 255, 255, 0.06) !important; box-shadow: none !important; }
+html[data-tegh-design] body .sidebar :is(button, a).srp-nav-open:not(.active):not([aria-current="page"]) { background: rgba(255, 255, 255, 0.06); box-shadow: none; }
 html[data-tegh-design] body .sidebar :is(button, a).srp-nav-open:not(.active):not([aria-current="page"]),
 html[data-tegh-design] body .sidebar :is(button, a).srp-nav-open:not(.active):not([aria-current="page"]) * { color: var(--rail-ink) !important; }
 /* R209: the release "live" dot beside the version was green */
 html[data-tegh-design] body .srp-sites-release > span { background: #e6a77f; box-shadow: none; }
 /* R209: the phone drawer is the same graphite rail as the desktop sidebar in both themes
    (light had a white legacy drawer; dark had near-black labels left by the old dark-drawer rules) */
-html[data-tegh-design][data-tegh-shell] body.r19-drawer-open .sidebar { background: var(--rail) !important; color: var(--rail-ink) !important; }
-html[data-tegh-design][data-tegh-shell] body.r19-drawer-open .sidebar :is(div, section, label, nav, footer, header, ul, li, a, button, summary, details):not(.active):not([aria-current="page"]):not(.srp-sites-release > span) { background-color: transparent !important; background-image: none !important; }
+html[data-tegh-design][data-tegh-shell] body.r19-drawer-open .sidebar { background: var(--rail); color: var(--rail-ink) !important; }
+html[data-tegh-design][data-tegh-shell] body.r19-drawer-open .sidebar :is(div, section, label, nav, footer, header, ul, li, a, button, summary, details):not(.active):not([aria-current="page"]):not(.srp-sites-release > span) { background-color: transparent; background-image: none; }
 html[data-tegh-design][data-tegh-shell] body.r19-drawer-open .sidebar :is(a, button, summary, span, b, strong, small, p, label, [data-srp-label], .nav-copy):not(.active):not([aria-current="page"]) { color: var(--rail-ink) !important; }
-html[data-tegh-design][data-tegh-shell] body.r19-drawer-open .sidebar :is(.active, [aria-current="page"]) { background: var(--copper-fill) !important; color: var(--on-copper) !important; }
-html[data-tegh-design][data-tegh-shell] body.r19-drawer-open .sidebar :is(.active, [aria-current="page"]) * { color: var(--on-copper) !important; }
+html[data-tegh-design][data-tegh-shell] body.r19-drawer-open .sidebar :is(.active, [aria-current="page"]) { background: var(--copper-fill); color: var(--on-copper); }
+html[data-tegh-design][data-tegh-shell] body.r19-drawer-open .sidebar :is(.active, [aria-current="page"]) * { color: var(--on-copper); }
 html[data-tegh-design][data-tegh-shell] body.r19-drawer-open .sidebar :is(hr, [class*="divider"], .side-foot, section, div, select, input) { border-color: rgba(255, 255, 255, 0.14) !important; }
 html[data-tegh-design][data-tegh-shell] body.r19-drawer-open .sidebar :is(select, input) { background-color: rgba(255, 255, 255, 0.06) !important; color: var(--rail-ink) !important; }
 /* R209: sidebar icons and group chevrons were a legacy blue-grey (#7f9bab); rail ink, softened */
@@ -2566,18 +2566,18 @@ html[data-tegh-design] body .sidebar :is(nav, .side-foot) :is(button, a):not(.ac
 html[data-tegh-design] body .sidebar :is(nav, .side-foot) :is(button, a):is(.active, [aria-current="page"]) :is(svg, i) { color: var(--on-copper); }
 /* R209: collapsed-rail expand toggle had a gold outline over the logo */
 html[data-tegh-design] body .sidebar .sr-sidebar-toggle { border-color: rgba(255, 255, 255, 0.16); color: var(--rail-ink); }
-html[data-tegh-design][data-tegh-shell] body.r19-drawer-open aside.sidebar nav :is(button, a):is(.active, [aria-current="page"])[class] { background: var(--copper-fill) !important; color: var(--on-copper) !important; }
-html[data-tegh-design][data-tegh-shell] body.r19-drawer-open aside.sidebar nav :is(button, a):is(.active, [aria-current="page"])[class] * { color: var(--on-copper) !important; }
+html[data-tegh-design][data-tegh-shell] body.r19-drawer-open aside.sidebar nav :is(button, a):is(.active, [aria-current="page"])[class] { background: var(--copper-fill); color: var(--on-copper); }
+html[data-tegh-design][data-tegh-shell] body.r19-drawer-open aside.sidebar nav :is(button, a):is(.active, [aria-current="page"])[class] * { color: var(--on-copper); }
 /* R209: in the phone drawer the header was a fixed 44px with 32px of padding, so its divider ran through the logo */
-html[data-tegh-design][data-tegh-shell] body.r19-drawer-open .sidebar .side-head { height: auto !important; min-height: 0 !important; padding-top: 10px !important; padding-bottom: 12px !important; }
+html[data-tegh-design][data-tegh-shell] body.r19-drawer-open .sidebar .side-head { height: auto; min-height: 0; padding-top: 10px; padding-bottom: 12px; }
 /* R209: the "Active" status pill was a green pill; with green removed, dark mode left dark ink on the dark inset */
-html[data-tegh-design][data-tegh-theme="dark"] body .srp-status.active { color: var(--copper) !important; background: var(--inset); border-color: var(--edge); }
+html[data-tegh-design][data-tegh-theme="dark"] body .srp-status.active { color: var(--copper); background: var(--inset); border-color: var(--edge); }
 /* R209: sign-in story secondary text was a cool blue-grey (#b9c9cf, #8fa2aa) on the graphite panel; warm rail ink */
 html[data-tegh-design] body .sr-gate-story :is(p, small) { color: rgba(233, 228, 221, 0.78) !important; }
 /* R209: inactive sidebar items inherited a green-grey (#b8ccc5); rail ink */
 html[data-tegh-design] body .sidebar :is(nav > button, nav > a, nav .srp-nav-parent, .side-foot > button):not(.active):not([aria-current="page"]) { color: var(--rail-ink); }
 /* R209: dashboard chart axis labels inherited a slate blue (#344d6b) */
-html[data-tegh-design] body .r17-dashboard svg text { fill: var(--secondary-ink) !important; color: var(--secondary-ink) !important; }
+html[data-tegh-design] body .r17-dashboard svg text { fill: var(--secondary-ink); color: var(--secondary-ink); }
 
 /* R213: document views (invoice, vendor invoice, notes) kept white panels in dark mode,
    leaving light text on white. Panels follow the theme surface. */
@@ -2618,11 +2618,11 @@ html[data-tegh-theme="dark"] .r216-facts dt{color:#bdb6ae}
 html[data-tegh-design] body :is(.srp-tabs,.r214-inv-tabs,.tegh-fa-tabs,.tegh-platform-tabs,.tegh-agent-tabs,.srp-support-tabs,.srp-qa-tabs,.r19-detail-tabs,.tegh-pt-tabs){display:flex;flex-wrap:wrap;gap:2px;margin:0 0 14px;padding:0;border:0!important;border-bottom:1px solid var(--edge)!important;background:transparent;box-shadow:none}
 html[data-tegh-design] body :is(.srp-tabs,.r214-inv-tabs,.tegh-fa-tabs,.tegh-platform-tabs,.tegh-agent-tabs,.srp-support-tabs,.srp-qa-tabs,.r19-detail-tabs,.tegh-pt-tabs)>:is(button,a,[role="tab"]){appearance:none;margin:0 0 -1px;padding:9px 14px;min-height:0;border:0!important;border-bottom:2px solid transparent!important;border-radius:6px 6px 0 0;background:transparent;box-shadow:none;color:var(--secondary-ink);font-weight:600;line-height:1.3;cursor:pointer;white-space:nowrap}
 html[data-tegh-design] body :is(.srp-tabs,.r214-inv-tabs,.tegh-fa-tabs,.tegh-platform-tabs,.tegh-agent-tabs,.srp-support-tabs,.srp-qa-tabs,.r19-detail-tabs,.tegh-pt-tabs)>:is(button,a,[role="tab"]):hover{background:var(--inset)!important;color:var(--graphite)!important}
-html[data-tegh-design] body :is(.srp-tabs,.r214-inv-tabs,.tegh-fa-tabs,.tegh-platform-tabs,.tegh-agent-tabs,.srp-support-tabs,.srp-qa-tabs,.r19-detail-tabs,.tegh-pt-tabs)>:is(button,a,[role="tab"]):is(.active,[aria-selected="true"],[aria-current="page"]){color:var(--graphite)!important;border-bottom-color:var(--copper)!important;background:transparent}
+html[data-tegh-design] body :is(.srp-tabs,.r214-inv-tabs,.tegh-fa-tabs,.tegh-platform-tabs,.tegh-agent-tabs,.srp-support-tabs,.srp-qa-tabs,.r19-detail-tabs,.tegh-pt-tabs)>:is(button,a,[role="tab"]):is(.active,[aria-selected="true"],[aria-current="page"]){color:var(--graphite);border-bottom-color:var(--copper)!important;background:transparent}
 html[data-tegh-design] body :is(.srp-tabs,.r214-inv-tabs,.tegh-fa-tabs,.tegh-platform-tabs,.tegh-agent-tabs,.srp-support-tabs,.srp-qa-tabs,.r19-detail-tabs,.tegh-pt-tabs)>:is(button,a,[role="tab"]):focus-visible{outline:2px solid var(--copper)!important;outline-offset:-2px}
 
 /* R222: a checkbox in a form grid is a normal-size box beside its words (Inventory Settings showed 40 px boxes above their labels). */
-html[data-tegh-design] body .srp-form label.srp-check{display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px;align-self:end;min-height:40px;font-weight:500}
+html[data-tegh-design] body .srp-form label.srp-check{display:flex;flex-direction:row;align-items:center;gap:8px;align-self:end;min-height:40px;font-weight:500}
 html[data-tegh-design] body .srp-form label.srp-check>input[type="checkbox"]{width:18px!important;height:18px;min-width:18px;min-height:0;flex:0 0 auto;margin:0;padding:0}
 html[data-tegh-design] body .srp-form label.srp-check>span{line-height:1.35}
 html[data-tegh-design] body .srp-form label>small{display:block;margin-top:4px;color:var(--secondary-ink);font-weight:400;line-height:1.35}
@@ -2751,9 +2751,9 @@ html[data-tegh-theme="dark"] .r23-table tbody tr:nth-child(even)>td.r23-row-acti
    Report) stayed a wrapping row: dates were cut to "01/01/20" and "From" floated above the wrong column. Every report
    filter form is one column on phones, each label above its field. */
 @media (max-width:600px){
-  html[data-tegh-shell] body .srp-page form.srp-report-period.r22-filter-controls{display:grid !important;grid-template-columns:minmax(0,1fr);gap:8px !important;width:100%}
+  html[data-tegh-shell] body .srp-page form.srp-report-period.r22-filter-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;width:100%}
   html[data-tegh-shell] body .srp-page form.srp-report-period.r22-filter-controls>*{width:100%;min-width:0;max-width:100%;grid-column:auto}
-  html[data-tegh-shell] body .srp-page form.srp-report-period.r22-filter-controls label,form.srp-report-period.r22-filter-controls .r26-inline-field{display:grid !important;grid-template-columns:minmax(0,1fr);gap:4px !important;align-items:stretch !important;text-align:left}
+  html[data-tegh-shell] body .srp-page form.srp-report-period.r22-filter-controls label,form.srp-report-period.r22-filter-controls .r26-inline-field{display:grid !important;grid-template-columns:minmax(0,1fr);gap:4px !important;align-items:stretch;text-align:left}
   html[data-tegh-shell] body .srp-page form.srp-report-period.r22-filter-controls :is(input,select){width:100%;min-width:0}
 }
 /* R224 V-24: a register whose rows carry no actions (Bank General Ledger, other read-only reports) keeps only a compact
@@ -2778,7 +2778,7 @@ html[data-tegh-shell] .srp-table td[data-label="Email"]{overflow-wrap:normal;wor
 html[data-tegh-shell] [data-r28-right-panel]:has(> .r28-workspace-empty){display:flex;flex-direction:column}
 html[data-tegh-shell] [data-r28-right-panel] > .r28-workspace-empty{flex:1 1 auto}
 /* R224 V-28: the "Open →" cue on module workspace and settings cards was 9 px; readable size, still secondary. */
-html[data-tegh-shell] :is(.srp-sites-module-menu-grid>button,.srp-settings-menu-grid>button,.srp-sites-report-group button) em{font-size:12px !important;letter-spacing:0;white-space:nowrap}
+html[data-tegh-shell] :is(.srp-sites-module-menu-grid>button,.srp-settings-menu-grid>button,.srp-sites-report-group button) em{font-size:12px;letter-spacing:0;white-space:nowrap}
 /* R224 FT-V4/FT-V5: set-up page. Step rows start at the left so the step marks and titles line up; option tiles keep their
    text at the left (the tile without a count was centred), long titles stay clear of the count badge, and the hint keeps
    normal case. */
@@ -2816,13 +2816,13 @@ html[data-tegh-shell] form[data-period-form]>.srp-actions{grid-column:1/-1}
    cards in a full-width four-column row (16 % of the width used). Such a section takes half the width with two cards per
    row; two small sections share a row; larger sections keep the full width. */
 @media (min-width:1100px){
-  html[data-tegh-shell] .srp-sites-module-sections.r32-module-overview{display:flex !important;flex-wrap:wrap;gap:16px;align-items:flex-start}
+  html[data-tegh-shell] .srp-sites-module-sections.r32-module-overview{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
   html[data-tegh-shell] .srp-sites-module-sections.r32-module-overview>section{flex:1 1 100%;min-width:0}
   html[data-tegh-shell] .srp-sites-module-sections.r32-module-overview>section:not(:has(.srp-sites-module-menu-grid>:nth-child(3))){flex:0 1 calc(50% - 8px)}
-  html[data-tegh-shell] .srp-sites-module-sections.r32-module-overview>section:not(:has(.srp-sites-module-menu-grid>:nth-child(3))) .srp-sites-module-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  html[data-tegh-shell] .srp-sites-module-sections.r32-module-overview>section:not(:has(.srp-sites-module-menu-grid>:nth-child(3))) .srp-sites-module-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (min-width:1100px){html[data-tegh-shell] .srp-sites-module-sections.r32-module-overview>section:not(:has(.srp-sites-module-menu-grid>:nth-child(2))) .srp-sites-module-menu-grid{grid-template-columns:minmax(0,1fr) !important}}
-@media (min-width:1100px){html[data-tegh-shell] .srp-sites-module-sections.r32-module-overview>section:has(.srp-sites-module-menu-grid>:nth-child(3)):not(:has(.srp-sites-module-menu-grid>:nth-child(4))) .srp-sites-module-menu-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@media (min-width:1100px){html[data-tegh-shell] .srp-sites-module-sections.r32-module-overview>section:not(:has(.srp-sites-module-menu-grid>:nth-child(2))) .srp-sites-module-menu-grid{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:1100px){html[data-tegh-shell] .srp-sites-module-sections.r32-module-overview>section:has(.srp-sites-module-menu-grid>:nth-child(3)):not(:has(.srp-sites-module-menu-grid>:nth-child(4))) .srp-sites-module-menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* R225: a screen outside the person's role shows only its title, back button and the role message. */
 html body .srp-page[data-r225-role-locked][data-r225-role-locked] .srp-page-body :is(.tegh-page-head-actions,.r22-toolbar-controls,.srp-register-filter,.srp-report-period,.srp-actions,.r22-inline-actions,.r22-secondary-actions){display:none !important}
@@ -2849,7 +2849,7 @@ html body .srp-page b:has(>[data-native-storage-size]){display:flex;flex-wrap:wr
 @media (max-width:760px){html body .srp-page[data-srp-page="account-access"] .srp-grid>*{grid-column:1/-1 !important}}
 
 /* R231 V-66: the count badge on an active menu item keeps dark text on its amber background (the active item's own text colour, near-white in the light theme, gave 1.66:1). */
-html[data-tegh-design] body :is(.sidebar, .tegh-top-menubar) :is(button, a):is(.active, [aria-current="page"]) > em { color: #231913 !important; }
+html[data-tegh-design] body :is(.sidebar, .tegh-top-menubar) :is(button, a):is(.active, [aria-current="page"]) > em { color: #231913; }
 
 /* R233 V-71: Reports › Audit History filters in one row with their labels above them, like the other report filters
    (they were one per row across the full width, with From / To labels beside their fields and Period / Activity above). */

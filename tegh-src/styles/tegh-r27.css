@@ -56,15 +56,15 @@ html[data-tegh-design][data-tegh-shell][data-tegh-activity-shell="r22"] .srp-pag
 /* R28 S16Q: one top-level overlay owner. The layer itself can enter the
    browser top layer through Popover, which also keeps menus above <dialog>. */
 #tegh-overlay-root{position:fixed;inset:0;z-index:var(--tegh-layer-menu);pointer-events:none;isolation:isolate}
-.tegh-overlay-layer{position:fixed!important;inset:0!important;box-sizing:border-box!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;overflow:visible!important;pointer-events:none!important}
+.tegh-overlay-layer{position:fixed;inset:0;box-sizing:border-box;width:100vw;height:100vh!important;height:100dvh!important;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow:visible!important;pointer-events:none!important}
 .tegh-overlay-layer::backdrop{background:transparent}
 .tegh-overlay-backstop{position:fixed;inset:0;z-index:0;background:transparent;pointer-events:auto;touch-action:manipulation}
-.tegh-overlay-surface{position:fixed!important;right:auto!important;bottom:auto!important;z-index:1!important;box-sizing:border-box!important;display:grid!important;min-width:0;max-width:calc(100vw - 20px)!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;scrollbar-gutter:stable;pointer-events:auto!important;transform:none!important;contain:layout paint;background:var(--tegh-surface-elevated)!important;color:var(--tegh-text)!important;border:1px solid var(--tegh-line)!important;border-radius:10px;box-shadow:0 18px 44px rgba(4,27,21,.24)!important}
+.tegh-overlay-surface{position:fixed;right:auto;bottom:auto;z-index:1;box-sizing:border-box;display:grid;min-width:0;max-width:calc(100vw - 20px);overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;scrollbar-gutter:stable;pointer-events:auto;transform:none;contain:layout paint;background:var(--tegh-surface-elevated);color:var(--tegh-text);border:1px solid var(--tegh-line);border-radius:10px;box-shadow:0 18px 44px rgba(4,27,21,.24)}
 .tegh-overlay-surface[role="menu"]{padding:6px}
 .tegh-overlay-surface :is(button,a,[role="menuitem"]){min-height:36px}
-.tegh-overlay-surface.srp-notice-menu :is(.srp-notice-head,.srp-notice-item,.srp-notice-foot){background:var(--tegh-surface-elevated)!important;color:var(--tegh-text)!important;border-color:var(--tegh-line)!important}
+.tegh-overlay-surface.srp-notice-menu :is(.srp-notice-head,.srp-notice-item,.srp-notice-foot){background:var(--tegh-surface-elevated);color:var(--tegh-text);border-color:var(--tegh-line)}
 .tegh-overlay-surface.srp-notice-menu :is(.srp-notice-item:hover,.srp-notice-item:focus-visible){background:var(--tegh-accent-soft)!important}
-.tegh-overlay-surface.srp-notice-menu :is(small,.srp-notice-foot){color:var(--tegh-muted)!important}
+.tegh-overlay-surface.srp-notice-menu :is(small,.srp-notice-foot){color:var(--tegh-muted)}
 
 /* R28 S16V: preserve Chromium's browser-native scrollbar code path. Merely
    matching a scroll owner with ::-webkit-scrollbar author CSS opts Chromium
@@ -72,7 +72,7 @@ html[data-tegh-design][data-tegh-shell][data-tegh-activity-shell="r22"] .srp-pag
    use all:revert. Foundation and R25 no longer match operational owners with
    WebKit scrollbar pseudos, and this standards-only contract leaves painting,
    hit testing, track clicks and thumb dragging entirely to the user agent. */
-html[data-tegh-shell][data-tegh-activity-shell] :is(.srp-page-body,.r22-scroll-region,.r22-primary-scroll,.r22-horizontal-rail,.r23-scroll,.r27-native-scroll,.tegh-recon-table-scroll,.r27-report-groups,.r28-bank-scroll,.r28-book-scroll,.r28-recon-history-scroll,.r28-recon-detail,.r28-recon-detail-scroll,.tegh-review-queue-scroll,.tegh-review-detail-scroll,.tegh-overlay-surface){scrollbar-width:auto;scrollbar-color:auto;scrollbar-gutter:auto;overscroll-behavior:auto;touch-action:auto!important}
+html[data-tegh-shell][data-tegh-activity-shell] :is(.srp-page-body,.r22-scroll-region,.r22-primary-scroll,.r22-horizontal-rail,.r23-scroll,.r27-native-scroll,.tegh-recon-table-scroll,.r27-report-groups,.r28-bank-scroll,.r28-book-scroll,.r28-recon-history-scroll,.r28-recon-detail,.r28-recon-detail-scroll,.tegh-review-queue-scroll,.tegh-review-detail-scroll,.tegh-overlay-surface){scrollbar-width:auto;scrollbar-color:auto;scrollbar-gutter:auto;overscroll-behavior:auto;touch-action:auto}
 html[data-tegh-shell][data-tegh-activity-shell="r22"] .r22-scroll-region{position:relative;z-index:0;pointer-events:auto}
 
 /* R28 S16AI: routed Chromium frames can continue painting a native vertical
@@ -174,9 +174,9 @@ html[data-tegh-activity-shell="r22"] [data-r22-kind="catalogue"] .r22-workspace.
 /* S16R Day Book: premium ledger summary cards and one row per source voucher. */
 .r28-daybook-summary-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;flex:0 0 auto;padding:2px 0 6px}.r28-daybook-kpi{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:10px;min-width:0;min-height:72px;padding:10px 13px;border:1px solid var(--tegh-line);border-radius:10px;background:var(--tegh-surface-elevated);box-shadow:0 2px 7px rgba(9,43,34,.04)}.r28-daybook-kpi-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--tegh-accent-soft);color:var(--tegh-accent);font-size:27px;line-height:1}.r28-daybook-kpi[data-tone="transactions"] .r28-daybook-kpi-icon{background:color-mix(in srgb,var(--tegh-line) 58%,var(--tegh-surface));color:var(--tegh-text);font-size:21px}.r28-daybook-kpi-copy{display:grid;gap:2px;min-width:0}.r28-daybook-kpi-copy small{font-size:11px;line-height:1.2;color:var(--tegh-muted)}.r28-daybook-kpi-copy strong{overflow:hidden;text-overflow:ellipsis;font-size:clamp(17px,1.5vw,23px);line-height:1.1;white-space:nowrap;color:var(--tegh-text)}.r28-daybook-kpi em{align-self:end;padding-bottom:2px;color:var(--tegh-muted);font-size:10px;font-style:normal;font-weight:750}.r28-daybook-kpi em.is-balanced{color:var(--tegh-success)}.r28-daybook-kpi em.is-unbalanced{color:var(--tegh-danger)}
 .r28-daybook-tools{justify-content:space-between;min-height:32px;padding:2px 4px;border:0!important;background:transparent!important}.r28-daybook-tools>span:first-child{color:var(--tegh-muted);font-size:11px}.r28-daybook-tool-actions{display:flex;gap:6px;margin-left:auto}.r28-daybook-tool-actions .r23-btn{min-height:30px;padding:5px 9px}
-.r28-daybook-scroll{border:1px solid var(--tegh-line)!important;border-radius:9px;background:var(--tegh-surface)!important;scrollbar-gutter:stable both-edges}.r28-daybook-table{min-width:980px!important;table-layout:fixed;border-collapse:separate;border-spacing:0}.r28-daybook-table thead th{height:38px;padding:0 10px!important;border-bottom:1px solid var(--tegh-line)!important;background:color-mix(in srgb,var(--tegh-accent-soft) 42%,var(--tegh-surface-elevated))!important;color:var(--tegh-muted)!important;font-size:11px;text-transform:none;letter-spacing:0}.r28-daybook-sort{width:100%;min-height:36px;padding:0;border:0;background:transparent;color:inherit;text-align:left;font:inherit;font-weight:750}.r28-daybook-table th.r23-num .r28-daybook-sort{text-align:right}.r28-daybook-row{height:42px;background:var(--tegh-surface)!important}.r28-daybook-row:hover{background:color-mix(in srgb,var(--tegh-accent-soft) 56%,var(--tegh-surface))!important}.r28-daybook-row.r23-highlight{box-shadow:inset 4px 0 0 var(--tegh-accent);background:color-mix(in srgb,var(--tegh-accent-soft) 72%,var(--tegh-surface))!important}.r28-daybook-row>td{height:42px;padding:5px 10px!important;border-bottom:1px solid var(--tegh-line)!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tegh-text);font-size:12px}.r28-daybook-date{font-variant-numeric:tabular-nums}.r28-daybook-ref-cell{padding-left:5px}.r28-daybook-ref{display:flex;align-items:center;gap:5px;width:100%;min-width:0;height:32px;padding:0 4px;border:0;background:transparent;color:var(--tegh-text);text-align:left}.r28-daybook-ref strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.r28-daybook-caret{flex:0 0 10px;color:var(--tegh-accent);font-size:11px}.r28-daybook-source{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-width:68px;padding:4px 9px;border-radius:999px;background:var(--tegh-accent-soft);color:var(--tegh-accent);font-size:10px;font-weight:800;line-height:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.r28-daybook-source[data-source="bill"]{background:color-mix(in srgb,var(--tegh-danger) 13%,var(--tegh-surface));color:var(--tegh-danger)}.r28-daybook-source[data-source="journal"]{background:color-mix(in srgb,var(--tegh-focus) 14%,var(--tegh-surface));color:var(--tegh-focus)}.r28-daybook-source[data-source="banking"]{background:color-mix(in srgb,var(--tegh-chart-3) 14%,var(--tegh-surface));color:var(--tegh-chart-3)}.r28-daybook-source[data-source="payroll"]{background:color-mix(in srgb,var(--tegh-chart-4) 15%,var(--tegh-surface));color:var(--tegh-warning)}.r28-daybook-memo{display:table-cell}.r28-daybook-memo strong,.r28-daybook-memo small{display:inline;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.r28-daybook-memo strong{margin-right:10px;font-size:12px}.r28-daybook-memo small{color:var(--tegh-muted);font-size:11px}.r28-daybook-memo small+small::before{content:" · ";color:var(--tegh-muted)}.r28-daybook-account{font-size:11px!important}.r28-daybook-row .r23-status-pill{display:inline-flex;justify-content:center;min-width:70px;padding:4px 9px;border:0;border-radius:999px;background:color-mix(in srgb,var(--tegh-success) 15%,var(--tegh-surface));color:var(--tegh-success);font-size:10px}.r28-daybook-row .r23-status-pill[data-state*="draft"]{background:color-mix(in srgb,var(--tegh-warning) 15%,var(--tegh-surface));color:var(--tegh-warning)}.r28-daybook-row .r23-status-pill[data-state*="void"],.r28-daybook-row .r23-status-pill[data-state*="reversal"]{background:color-mix(in srgb,var(--tegh-danger) 13%,var(--tegh-surface));color:var(--tegh-danger)}.r28-daybook-row .r23-row-actions{padding:3px 5px!important;text-align:center}.r28-daybook-action{display:grid;place-items:center;width:32px;height:32px;min-height:32px;margin:auto;padding:0;border:0;border-radius:7px;background:transparent;color:var(--tegh-muted);font-size:19px;line-height:1}.r28-daybook-action:hover,.r28-daybook-action:focus-visible{background:var(--tegh-accent-soft);color:var(--tegh-accent)}
+.r28-daybook-scroll{border:1px solid var(--tegh-line)!important;border-radius:9px;background:var(--tegh-surface)!important;scrollbar-gutter:stable both-edges}.r28-daybook-table{min-width:980px;table-layout:fixed;border-collapse:separate;border-spacing:0}.r28-daybook-table thead th{height:38px;padding:0 10px!important;border-bottom:1px solid var(--tegh-line)!important;background:color-mix(in srgb,var(--tegh-accent-soft) 42%,var(--tegh-surface-elevated))!important;color:var(--tegh-muted)!important;font-size:11px;text-transform:none;letter-spacing:0}.r28-daybook-sort{width:100%;min-height:36px;padding:0;border:0;background:transparent;color:inherit;text-align:left;font:inherit;font-weight:750}.r28-daybook-table th.r23-num .r28-daybook-sort{text-align:right}.r28-daybook-row{height:42px;background:var(--tegh-surface)!important}.r28-daybook-row:hover{background:color-mix(in srgb,var(--tegh-accent-soft) 56%,var(--tegh-surface))!important}.r28-daybook-row.r23-highlight{box-shadow:inset 4px 0 0 var(--tegh-accent);background:color-mix(in srgb,var(--tegh-accent-soft) 72%,var(--tegh-surface))!important}.r28-daybook-row>td{height:42px;padding:5px 10px;border-bottom:1px solid var(--tegh-line)!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tegh-text);font-size:12px}.r28-daybook-date{font-variant-numeric:tabular-nums}.r28-daybook-ref-cell{padding-left:5px}.r28-daybook-ref{display:flex;align-items:center;gap:5px;width:100%;min-width:0;height:32px;padding:0 4px;border:0;background:transparent;color:var(--tegh-text);text-align:left}.r28-daybook-ref strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.r28-daybook-caret{flex:0 0 10px;color:var(--tegh-accent);font-size:11px}.r28-daybook-source{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-width:68px;padding:4px 9px;border-radius:999px;background:var(--tegh-accent-soft);color:var(--tegh-accent);font-size:10px;font-weight:800;line-height:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.r28-daybook-source[data-source="bill"]{background:color-mix(in srgb,var(--tegh-danger) 13%,var(--tegh-surface));color:var(--tegh-danger)}.r28-daybook-source[data-source="journal"]{background:color-mix(in srgb,var(--tegh-focus) 14%,var(--tegh-surface));color:var(--tegh-focus)}.r28-daybook-source[data-source="banking"]{background:color-mix(in srgb,var(--tegh-chart-3) 14%,var(--tegh-surface));color:var(--tegh-chart-3)}.r28-daybook-source[data-source="payroll"]{background:color-mix(in srgb,var(--tegh-chart-4) 15%,var(--tegh-surface));color:var(--tegh-warning)}.r28-daybook-memo{display:table-cell}.r28-daybook-memo strong,.r28-daybook-memo small{display:inline;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.r28-daybook-memo strong{margin-right:10px;font-size:12px}.r28-daybook-memo small{color:var(--tegh-muted);font-size:11px}.r28-daybook-memo small+small::before{content:" · ";color:var(--tegh-muted)}.r28-daybook-account{font-size:11px!important}.r28-daybook-row .r23-status-pill{display:inline-flex;justify-content:center;min-width:70px;padding:4px 9px;border:0;border-radius:999px;background:color-mix(in srgb,var(--tegh-success) 15%,var(--tegh-surface));color:var(--tegh-success);font-size:10px}.r28-daybook-row .r23-status-pill[data-state*="draft"]{background:color-mix(in srgb,var(--tegh-warning) 15%,var(--tegh-surface));color:var(--tegh-warning)}.r28-daybook-row .r23-status-pill[data-state*="void"],.r28-daybook-row .r23-status-pill[data-state*="reversal"]{background:color-mix(in srgb,var(--tegh-danger) 13%,var(--tegh-surface));color:var(--tegh-danger)}.r28-daybook-row .r23-row-actions{padding:3px 5px;text-align:center}.r28-daybook-action{display:grid;place-items:center;width:32px;height:32px;min-height:32px;margin:auto;padding:0;border:0;border-radius:7px;background:transparent;color:var(--tegh-muted);font-size:19px;line-height:1}.r28-daybook-action:hover,.r28-daybook-action:focus-visible{background:var(--tegh-accent-soft);color:var(--tegh-accent)}
 .r28-daybook-detail-row>td{padding:0 10px 10px!important;background:color-mix(in srgb,var(--tegh-accent-soft) 26%,var(--tegh-surface))!important}.r28-daybook-lines{margin:0 0 2px 112px;border:1px solid var(--tegh-line);border-radius:8px;background:var(--tegh-surface-elevated);overflow:hidden}.r28-daybook-lines>header{display:flex;justify-content:space-between;gap:12px;padding:7px 10px;border-bottom:1px solid var(--tegh-line)}.r28-daybook-lines>header strong{font-size:11px}.r28-daybook-lines>header small{color:var(--tegh-muted)!important;font-size:10px}.r28-daybook-lines table{width:100%;table-layout:fixed;border-collapse:collapse}.r28-daybook-lines th,.r28-daybook-lines td{padding:6px 9px!important;border-bottom:1px solid var(--tegh-line);font-size:11px}.r28-daybook-lines th:nth-child(1){width:31%}.r28-daybook-lines th:nth-child(2){width:auto}.r28-daybook-lines th:nth-child(3),.r28-daybook-lines th:nth-child(4){width:120px}.r28-daybook-lines tbody tr:last-child td{border-bottom:0}.r28-daybook-pagination{min-height:38px!important}.r28-daybook-pagination>span:first-child{font-variant-numeric:tabular-nums}
-[data-srp-page="day-book"] .r22-toolbar{gap:4px;padding-block:4px!important}
+[data-srp-page="day-book"] .r22-toolbar{gap:4px;padding-block:4px}
 [data-srp-page="day-book"] .r22-toolbar-primary{min-height:40px}
 [data-srp-page="day-book"] .r22-toolbar-controls{min-width:0}
 [data-srp-page="day-book"] .r22-filter-controls{display:grid;grid-template-columns:minmax(210px,1.45fr) minmax(150px,.8fr) minmax(150px,.8fr) minmax(96px,.55fr) auto auto;align-items:end;gap:6px;width:100%;margin:0;padding:0}
@@ -415,7 +415,7 @@ html[data-tegh-shell] .r28-bank-pagination .r28-page-gap{display:grid;place-item
 
 /* R28 Step 14: authoritative banking and register composition. */
 html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .r22-toolbar-controls form.r22-filter-controls{
-  display:flex!important;flex-wrap:wrap;align-items:end!important;gap:6px!important
+  display:flex;flex-wrap:wrap;align-items:end;gap:6px
 }
 html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .r22-toolbar-controls form.r22-filter-controls>.r23-search-field{
   order:20!important;flex:1 1 100%;width:100%;max-width:none!important
@@ -425,7 +425,7 @@ html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .r22-toolbar-cont
 }
 .r28-upload-grid{display:flex;flex-direction:column;gap:10px;width:100%}
 .r28-upload-grid>div{width:100%}
-.r28-upload-grid .srp-card{height:auto;padding:12px!important}
+.r28-upload-grid .srp-card{height:auto;padding:12px}
 .r28-upload-grid .srp-section-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .r28-template-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
 .r28-upload-grid :is(.r28-upload-form,.r28-converter-form){display:grid;grid-template-columns:minmax(220px,.8fr) minmax(280px,1.2fr) auto!important;align-items:end;gap:8px 10px!important}
@@ -438,7 +438,7 @@ html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .r22-toolbar-cont
 .r28-bank-report-filter>.r28-currency-field{align-self:end}
 .r28-bank-report-filter>.r28-bank-report-search{grid-column:1/-1;width:100%}
 .r28-bank-ledger-report,.r28-bank-transaction-report{padding:10px!important;gap:8px}
-.r28-bank-transaction-report>.srp-report-toolbar{margin-top:0!important}
+.r28-bank-transaction-report>.srp-report-toolbar{margin-top:0}
 .r28-bank-directory-controls{grid-template-columns:minmax(220px,320px) minmax(280px,1fr)}
 .r28-bank-directory-search{align-self:end}
 .r28-bank-directory-search input{height:38px!important}
@@ -519,11 +519,11 @@ html[data-tegh-shell] .r28-banking-grid{
 }
 html[data-tegh-shell] :is(.r28-bank-scroll,.r28-book-scroll){
   overflow-x:hidden;
-  overflow-y:auto!important
+  overflow-y:auto
 }
 html[data-tegh-shell] :is(.r28-bank-panel,.r28-detail-panel) .r15-recon-table{
   width:100%;
-  min-width:0!important;
+  min-width:0;
   max-width:100%;
   table-layout:fixed
 }
@@ -536,7 +536,7 @@ html[data-tegh-shell] .r28-banking-workspace .r15-recon-table :is(th,td){
   min-width:0;
   overflow:hidden!important;
   white-space:nowrap;
-  text-overflow:ellipsis!important
+  text-overflow:ellipsis
 }
 html[data-tegh-shell] .r28-banking-workspace .r15-recon-table .r27-recon-description{
   display:block;
@@ -636,8 +636,8 @@ html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .srp-page-head.r2
   width:100%;
   height:auto;
   min-height:0;
-  margin:0!important;
-  padding:6px var(--r22-space) 7px!important;
+  margin:0;
+  padding:6px var(--r22-space) 7px;
   gap:6px;
   border:0!important;
   border-bottom:1px solid color-mix(in srgb,var(--tegh-line,#d7e2dd) 82%,transparent)!important;
@@ -665,10 +665,10 @@ html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .r22-toolbar-prim
 }
 html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .r22-toolbar-primary>.r22-title h1{
   display:block;
-  margin:0!important;
+  margin:0;
   overflow:hidden!important;
   color:var(--tegh-text,#16352b);
-  font-size:clamp(1.22rem,1.8vw,1.55rem)!important;
+  font-size:clamp(1.22rem,1.8vw,1.55rem);
   font-weight:720;
   line-height:1.12;
   letter-spacing:-.025em;
@@ -719,11 +719,11 @@ html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .srp-page-head.r2
   padding:0
 }
 html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .srp-page-head.r22-toolbar>.r22-toolbar-controls:empty{
-  display:none!important
+  display:none
 }
 html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .srp-page-body.r22-render-root{
   grid-template-rows:auto minmax(0,1fr);
-  gap:7px!important;
+  gap:7px;
   padding:0!important
 }
 html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .r22-workspace{
@@ -732,7 +732,7 @@ html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .r22-workspace{
 html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .r22-workspace :where(.srp-card,.sra-card,.srctl-card,.r20-report-controls,.tegh-authoritative-report){
   border-color:color-mix(in srgb,var(--tegh-line,#d7e2dd) 92%,var(--tegh-accent,#087f67))!important;
   border-radius:12px;
-  box-shadow:0 1px 2px rgba(8,38,30,.035),0 8px 24px rgba(8,38,30,.025)!important
+  box-shadow:0 1px 2px rgba(8,38,30,.035),0 8px 24px rgba(8,38,30,.025)
 }
 html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .r22-workspace :where(.srp-btn,.sra-btn,.srctl-btn,button:not(.r17-detail-toggle)){
   align-items:center;
@@ -743,8 +743,8 @@ html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .r22-workspace :w
   flex:0 0 auto
 }
 html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .r22-workspace :where(input,select,textarea):focus{
-  border-color:var(--tegh-accent,#087f67)!important;
-  box-shadow:0 0 0 3px color-mix(in srgb,var(--tegh-accent,#087f67) 14%,transparent)!important
+  border-color:var(--tegh-accent,#087f67);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--tegh-accent,#087f67) 14%,transparent)
 }
 
 /* Banking surfaces use one visual language: restrained depth, strong grouping
@@ -753,15 +753,15 @@ html[data-tegh-shell] :is(.r28-banking-top,.r28-bank-panel,.r28-detail-panel,.r2
   border-color:color-mix(in srgb,var(--tegh-line,#d7e2dd) 90%,var(--tegh-accent,#087f67))!important;
   border-radius:12px;
   background:var(--tegh-surface,#fff)!important;
-  box-shadow:0 1px 2px rgba(8,38,30,.045),0 8px 24px rgba(8,38,30,.035)!important
+  box-shadow:0 1px 2px rgba(8,38,30,.045),0 8px 24px rgba(8,38,30,.035)
 }
 html[data-tegh-shell] .r28-banking-top{
   padding:9px 11px;
   gap:7px
 }
 html[data-tegh-shell] :is(.r28-bank-panel,.r28-detail-panel){
-  padding:0!important;
-  gap:0!important
+  padding:0;
+  gap:0
 }
 html[data-tegh-shell] :is(.r28-bank-panel,.r28-detail-panel)>header{
   min-height:46px;
@@ -825,7 +825,7 @@ html[data-tegh-shell] .r28-bank-account-actions :is(button,summary){
     min-height:38px
   }
   html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .r22-toolbar-primary>.r22-title h1{
-    font-size:clamp(1.05rem,5vw,1.35rem)!important
+    font-size:clamp(1.05rem,5vw,1.35rem)
   }
   html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .r22-toolbar-primary>.tegh-page-head-actions{
     flex-wrap:nowrap
@@ -876,10 +876,10 @@ html[data-tegh-shell] .r28-bank-account-actions :is(button,summary){
     .srp-page[data-srp-page="report-bank-general-ledger"],
     .srp-page[data-srp-page="report-bank-transactions"]
   ) .srp-page-head.r22-toolbar{
-    display:grid!important;
+    display:grid;
     grid-template-columns:minmax(245px,auto) minmax(0,1fr);
-    align-items:center!important;
-    column-gap:10px!important
+    align-items:center;
+    column-gap:10px
   }
   html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] :is(
     .srp-page[data-srp-page="report-bank-general-ledger"],
@@ -929,14 +929,14 @@ html[data-tegh-viewport="r17"] .sidebar>nav{flex:1 1 auto;min-height:0;overflow-
 
 /* Step 16I: Guided Home actions must keep readable contrast in dark mode. */
 html[data-tegh-theme="dark"] .tegh-guided-task>button{
-  background:var(--tegh-accent,#54d4b6)!important;
-  color:#06261e!important;
-  border-color:color-mix(in srgb,var(--tegh-accent,#54d4b6) 72%,#fff)!important
+  background:var(--tegh-accent,#54d4b6);
+  color:#06261e;
+  border-color:color-mix(in srgb,var(--tegh-accent,#54d4b6) 72%,#fff)
 }
 html[data-tegh-theme="dark"] :is(.tegh-guided-shortcuts button,.tegh-guided-help-strip button){
-  background:var(--tegh-surface-elevated,#172c25)!important;
-  color:var(--tegh-text,#edf7f3)!important;
-  border-color:var(--tegh-line,#345048)!important
+  background:var(--tegh-surface-elevated,#172c25);
+  color:var(--tegh-text,#edf7f3);
+  border-color:var(--tegh-line,#345048)
 }
 html[data-tegh-theme="dark"] :is(.tegh-guided-task>button,.tegh-guided-shortcuts button,.tegh-guided-help-strip button):hover{
   border-color:var(--tegh-accent,#54d4b6)!important;
@@ -966,10 +966,10 @@ html[data-tegh-theme="dark"] .app{
   color:var(--tegh-text,#edf7f3)
 }
 html[data-tegh-theme="dark"] :is(.tegh-settings-hero,.tegh-settings-category-card,.tegh-settings-search-results,.srp-settings-search-control,.srp-toast){
-  background:var(--tegh-surface,#10211c)!important;
-  color:var(--tegh-text,#edf7f3)!important;
-  border-color:var(--tegh-line,#345048)!important;
-  box-shadow:var(--tegh-shadow,0 12px 32px rgba(0,0,0,.28))!important
+  background:var(--tegh-surface,#10211c);
+  color:var(--tegh-text,#edf7f3);
+  border-color:var(--tegh-line,#345048);
+  box-shadow:var(--tegh-shadow,0 12px 32px rgba(0,0,0,.28))
 }
 html[data-tegh-theme="dark"] .tegh-settings-category-card:is(:hover,:focus-visible){
   background:var(--tegh-surface-elevated,#172c25)!important;
@@ -1118,16 +1118,16 @@ html[data-tegh-theme="dark"] .tegh-context-tab:hover{
   color:var(--tegh-accent,#54d4b6)!important
 }
 html[data-tegh-theme="dark"] .tegh-context-tab.active{
-  background:var(--tegh-accent-soft,#173b32)!important;
-  color:var(--tegh-accent,#54d4b6)!important
+  background:var(--tegh-accent-soft,#173b32);
+  color:var(--tegh-accent,#54d4b6)
 }
 html[data-tegh-theme="dark"] .tegh-context-tabs.workflow .tegh-context-tab>span{
-  background:var(--tegh-surface-elevated,#172c25)!important;
-  color:var(--tegh-accent,#54d4b6)!important
+  background:var(--tegh-surface-elevated,#172c25);
+  color:var(--tegh-accent,#54d4b6)
 }
 html[data-tegh-theme="dark"] .tegh-context-tabs.workflow .tegh-context-tab.active>span{
-  background:var(--tegh-accent,#54d4b6)!important;
-  color:#06261e!important
+  background:var(--tegh-accent,#54d4b6);
+  color:#06261e
 }
 @media(prefers-color-scheme:dark){
   html[data-tegh-theme="auto"] .tegh-context-bar{background:var(--tegh-surface,#10211c)!important;color:var(--tegh-text,#edf7f3)!important;border-color:var(--tegh-line,#345048)!important;box-shadow:var(--tegh-shadow,0 12px 32px rgba(0,0,0,.28))!important}

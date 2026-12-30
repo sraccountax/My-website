@@ -40,7 +40,7 @@ html[data-tegh-shell] .r23-scroll,
 html[data-tegh-shell][data-tegh-activity-shell] .r23-scroll.srp-table-wrap{
   overflow-x:auto!important;
   overflow-y:auto!important;
-  touch-action:pan-x pan-y pinch-zoom!important;
+  touch-action:pan-x pan-y pinch-zoom;
   -webkit-overflow-scrolling:touch;
 }
 html[data-tegh-shell] .r23-table{table-layout:fixed;width:100%}
@@ -76,35 +76,35 @@ html[data-tegh-shell] .tegh-output-live{top:auto!important;bottom:20px!important
     height:auto;
     min-height:0;
     max-height:none;
-    gap:8px!important;
+    gap:8px;
   }
   html[data-tegh-shell] .srp-page .srp-page-head.r22-toolbar>.r22-toolbar-primary{
-    display:grid!important;
+    display:grid;
     grid-template-columns:36px minmax(0,1fr);
     grid-template-rows:auto auto;
     align-items:center;
-    height:auto!important;
-    min-height:0!important;
-    gap:8px!important;
+    height:auto;
+    min-height:0;
+    gap:8px;
   }
   html[data-tegh-shell] .srp-page .r22-toolbar-primary>.srp-back{grid-column:1;grid-row:1}
   html[data-tegh-shell] .srp-page .r22-toolbar-primary>.r29-breadcrumb{grid-column:2;grid-row:1;min-width:0}
   html[data-tegh-shell] .srp-page .r22-toolbar-primary>.r22-title{grid-column:2;grid-row:1;min-width:0;width:auto}
-  html[data-tegh-shell] .srp-page .r22-toolbar-primary:has(>.r29-breadcrumb)>.r22-title{grid-column:1/-1!important;grid-row:2!important}
+  html[data-tegh-shell] .srp-page .r22-toolbar-primary:has(>.r29-breadcrumb)>.r22-title{grid-column:1/-1;grid-row:2}
   html[data-tegh-shell] .srp-page .r22-toolbar-primary>.r22-title h1{width:auto;min-width:0;overflow:hidden!important;text-overflow:ellipsis}
-  html[data-tegh-shell] .srp-page .r22-toolbar-primary:has(>.r29-breadcrumb)>.tegh-page-head-actions{grid-row:3!important}
+  html[data-tegh-shell] .srp-page .r22-toolbar-primary:has(>.r29-breadcrumb)>.tegh-page-head-actions{grid-row:3}
   html[data-tegh-shell] .srp-page .r22-toolbar-primary>.tegh-page-head-actions{
     position:static;
     grid-column:1/-1;
     grid-row:2;
     display:flex;
-    flex-wrap:wrap!important;
-    justify-content:flex-start!important;
+    flex-wrap:wrap;
+    justify-content:flex-start;
     width:100%;
     min-width:0;
-    gap:8px!important;
+    gap:8px;
   }
-  html[data-tegh-shell] .srp-page .r22-toolbar-primary>.tegh-page-head-actions:not(:has(:is(button,a,select,input):not([hidden]))){display:none!important}
+  html[data-tegh-shell] .srp-page .r22-toolbar-primary>.tegh-page-head-actions:not(:has(:is(button,a,select,input):not([hidden]))){display:none}
   html[data-tegh-shell] .srp-page .srp-page-head.r22-toolbar>.r22-toolbar-controls{
     position:static;
     height:auto;
@@ -152,28 +152,28 @@ html[data-tegh-shell] .tegh-output-live{top:auto!important;bottom:20px!important
     overflow-x:auto!important;
     overflow-y:hidden!important;
   }
-  html[data-tegh-shell] .srp-page:has(.r23-table-host) .r23-table thead{position:static!important}
+  html[data-tegh-shell] .srp-page:has(.r23-table-host) .r23-table thead{position:static}
 
   /* R30 turned every register into stacked record cards on a phone. Keep the
      real table instead and let it scroll sideways, as on desktop. */
-  html[data-tegh-shell] .srp-page .r23-table-host .r23-table:not(.r28-daybook-table){display:table!important;width:100%;max-width:none!important;table-layout:fixed!important}
-  html[data-tegh-shell] .srp-page .r23-table-host .r23-table:not(.r28-daybook-table) tbody{display:table-row-group!important;width:auto!important;min-width:0;max-width:none!important}
-  html[data-tegh-shell] .srp-page .r23-table-host .r23-table:not(.r28-daybook-table)>thead{display:table-header-group!important}
-  html[data-tegh-shell] .srp-page .r23-table-host .r23-table:not(.r28-daybook-table) colgroup{display:table-column-group!important}
+  html[data-tegh-shell] .srp-page .r23-table-host .r23-table:not(.r28-daybook-table){display:table;width:100%;max-width:none;table-layout:fixed}
+  html[data-tegh-shell] .srp-page .r23-table-host .r23-table:not(.r28-daybook-table) tbody{display:table-row-group;width:auto;min-width:0;max-width:none}
+  html[data-tegh-shell] .srp-page .r23-table-host .r23-table:not(.r28-daybook-table)>thead{display:table-header-group}
+  html[data-tegh-shell] .srp-page .r23-table-host .r23-table:not(.r28-daybook-table) colgroup{display:table-column-group}
   html[data-tegh-shell] .srp-page .r23-table-host .r23-table:not(.r28-daybook-table) tr,
   html[data-tegh-shell] .srp-page .r23-table-host .r23-table:not(.r28-daybook-table) tbody tr:not(.r23-group):not(.r23-expanded-row),
   html[data-tegh-shell] .srp-page .r23-table-host .r23-table:not(.r28-daybook-table) :is(.r23-group,.r23-expanded-row){
-    display:table-row!important;width:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+    display:table-row;width:auto;margin:0;padding:0;border:0!important;border-radius:0;
   }
   html[data-tegh-shell] .srp-page .r23-table-host .r23-table:not(.r28-daybook-table) :is(td,th),
   html[data-tegh-shell] .srp-page .r23-table-host .r23-table:not(.r28-daybook-table) :is(.r23-select-cell,.r23-row-actions),
   html[data-tegh-shell] .srp-page .r23-table-host .r23-table:not(.r28-daybook-table) :is(.r23-group>th,.r23-summary-row>th,.r23-expanded-row>td){
-    display:table-cell!important;width:auto;min-width:0;height:auto;
+    display:table-cell;width:auto;min-width:0;height:auto;
     padding:7px 6px!important;border:0!important;border-bottom:1px solid var(--tegh-line,#dfe9e2)!important;
-    text-align:left;white-space:normal;overflow-wrap:break-word!important;grid-column:auto!important;vertical-align:top;
+    text-align:left;white-space:normal;overflow-wrap:break-word!important;grid-column:auto;vertical-align:top;
   }
-  html[data-tegh-shell] .srp-page .r23-table-host .r23-table:not(.r28-daybook-table) :is(td,th).r23-num{text-align:right!important;white-space:nowrap!important}
-  html[data-tegh-shell] .srp-page .r23-table-host .r23-table:not(.r28-daybook-table) td::before{content:none!important;display:none!important}
+  html[data-tegh-shell] .srp-page .r23-table-host .r23-table:not(.r28-daybook-table) :is(td,th).r23-num{text-align:right;white-space:nowrap}
+  html[data-tegh-shell] .srp-page .r23-table-host .r23-table:not(.r28-daybook-table) td::before{content:none;display:none}
 
   html[data-tegh-shell] .tegh-output-live{right:12px!important;left:12px!important;width:auto!important;bottom:calc(var(--r30-mobile-nav,64px) + 10px + env(safe-area-inset-bottom,0px))!important}
 
