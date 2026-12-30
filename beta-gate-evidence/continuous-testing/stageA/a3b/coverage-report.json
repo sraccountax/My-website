@@ -1,0 +1,356 @@
+{
+ "runs": [
+  "dark-1440.json",
+  "dark-390.json",
+  "guided-dark-390.json",
+  "guided-light-1440.json",
+  "ine-light-1440.json",
+  "light-1440.json",
+  "light-1920.json",
+  "light-390.json",
+  "light-768.json",
+  "uk-light-1440.json"
+ ],
+ "files": {
+  "tegh-activity-r22.css": {
+   "rules": 799,
+   "usedRules": 346,
+   "important": 38,
+   "importantUsed": 19,
+   "matched": 346,
+   "unusedImportantExamples": [
+    "html[data-tegh-activity-shell=\"r22\"] [data-r22-kind=\"invoice-detail\"] .r19-detail-grid h3,\nhtml[data-tegh-acti",
+    "html[data-tegh-activity-shell=\"r22\"] .r22-invoice-notes>.r22-menu-panel",
+    "html[data-tegh-activity-shell=\"r22\"] .r22-task-grid .r23-scroll.r22-primary-scroll",
+    "html[data-tegh-shell] .r17-dashboard[data-dashboard-view=\"restricted\"] .r22-workspace>.r221-stock-home",
+    "html[data-tegh-shell] .r17-dashboard[data-dashboard-view=\"restricted\"] .r22-workspace>.srp-sites-action-panel",
+    "html[data-tegh-shell] .r17-dashboard[data-dashboard-view=\"restricted\"] .r22-workspace>.r19-attention"
+   ],
+   "unmatchedOffsets": 20
+  },
+  "tegh-audit-r25.css": {
+   "rules": 50,
+   "usedRules": 30,
+   "important": 0,
+   "importantUsed": 0,
+   "matched": 30,
+   "unusedImportantExamples": [],
+   "unmatchedOffsets": 0
+  },
+  "tegh-bank-converter-v5990.css": {
+   "rules": 57,
+   "usedRules": 0,
+   "important": 7,
+   "importantUsed": 0,
+   "matched": 0,
+   "unusedImportantExamples": [
+    ".tegh-converter-money",
+    ".tegh-converter-money",
+    ".tegh-converter-panel td",
+    ".tegh-converter-panel *"
+   ],
+   "unmatchedOffsets": 0
+  },
+  "tegh-client-view-r133.css": {
+   "rules": 117,
+   "usedRules": 0,
+   "important": 3,
+   "importantUsed": 0,
+   "matched": 0,
+   "unusedImportantExamples": [
+    "[hidden]",
+    ".cvc-card,.cv-stat,.cv-summary,.cvc-anim .cvc-col,.cvc-anim .cvc-bar,.cvc-anim .cvc-dot",
+    ".cvc-anim .cvc-line"
+   ],
+   "unmatchedOffsets": 0
+  },
+  "tegh-dark-r193.css": {
+   "rules": 42,
+   "usedRules": 15,
+   "important": 42,
+   "importantUsed": 13,
+   "matched": 15,
+   "unusedImportantExamples": [
+    "html[data-tegh-theme=\"dark\"] body .tegh-experience-options button.active",
+    "html[data-tegh-theme=\"dark\"] body .tegh-experience-options button > span",
+    "html[data-tegh-theme=\"dark\"] body .tegh-experience-options button > small",
+    "html[data-tegh-theme=\"dark\"] body .tegh-attestation-check span",
+    "html[data-tegh-theme=\"dark\"] body .r183-download-menu button:is(:hover, :focus-visible)",
+    "html[data-tegh-theme=\"dark\"] body .tegh-bank-transactions-table.r22-stacked-table tbody tr"
+   ],
+   "unmatchedOffsets": 0
+  },
+  "tegh-dashboard-r177.css": {
+   "rules": 155,
+   "usedRules": 2,
+   "important": 1,
+   "importantUsed": 0,
+   "matched": 2,
+   "unusedImportantExamples": [
+    ".sk-layer, .sk-content, .sk-error"
+   ],
+   "unmatchedOffsets": 0
+  },
+  "tegh-feed-r171.css": {
+   "rules": 75,
+   "usedRules": 45,
+   "important": 3,
+   "importantUsed": 2,
+   "matched": 45,
+   "unusedImportantExamples": [
+    ".tf-root"
+   ],
+   "unmatchedOffsets": 0
+  },
+  "tegh-foundation-r22.css": {
+   "rules": 7644,
+   "usedRules": 2106,
+   "important": 17,
+   "importantUsed": 3,
+   "matched": 2106,
+   "unusedImportantExamples": [
+    ".r20-invoice-actions [hidden],.r20-post-confirmation[hidden],.r20-customer-picker [hidden]",
+    ".r19-invoice-detail .r19-link",
+    "html[data-tegh-shell] .r28-bank-scroll > table.r28-bank-table.r22-stacked-table",
+    "html[data-tegh-design][data-tegh-shell] body .app .stage .srp-page.srp-page.srp-page .r28-banking-workspace .r",
+    "html[data-tegh-design][data-tegh-shell] body .app .stage .srp-page.srp-page.srp-page .r28-banking-workspace .r",
+    "html[data-tegh-design][data-tegh-shell] body .app .stage .srp-page.srp-page.srp-page .r28-banking-workspace .r"
+   ],
+   "unmatchedOffsets": 328
+  },
+  "tegh-invoice-intel-r170.css": {
+   "rules": 139,
+   "usedRules": 25,
+   "important": 14,
+   "importantUsed": 2,
+   "matched": 25,
+   "unusedImportantExamples": [
+    ".ii-warn-text",
+    ".ii-review .ii-split>.ii-viewer",
+    ".ii-review .ii-split>.ii-form-col",
+    ".ii-viewer",
+    ".ii-level-low input,.ii-field.has-issue input,.ii-field.has-issue select",
+    ".ii-review .ii-split>.ii-viewer,.ii-review .ii-split>.ii-form-col"
+   ],
+   "unmatchedOffsets": 0
+  },
+  "tegh-mobile-r30.css": {
+   "rules": 199,
+   "usedRules": 146,
+   "important": 387,
+   "importantUsed": 251,
+   "matched": 146,
+   "unusedImportantExamples": [
+    "html[data-tegh-shell] .r29-invoice-main .r22-invoice-header > label:first-child,\n  html[data-tegh-shell] .r29-",
+    "html[data-tegh-shell] .r29-invoice-main .srp-ci-line",
+    "html[data-tegh-shell] .r29-invoice-main .srp-ci-line-total",
+    "html[data-tegh-shell] :is(.r27-report-catalogue, .r27-report-groups)",
+    "html[data-tegh-shell] .r27-report-group button",
+    "html[data-tegh-shell] .tegh-report-totals"
+   ],
+   "unmatchedOffsets": 14
+  },
+  "tegh-navigation-r24.css": {
+   "rules": 164,
+   "usedRules": 121,
+   "important": 3,
+   "importantUsed": 2,
+   "matched": 121,
+   "unusedImportantExamples": [
+    "html[data-tegh-navigation-revision=\"r24\"] .topbar [data-bookkeeping-mode-switcher],\nhtml[data-tegh-navigation-"
+   ],
+   "unmatchedOffsets": 7
+  },
+  "tegh-polish-r32.css": {
+   "rules": 200,
+   "usedRules": 50,
+   "important": 204,
+   "importantUsed": 84,
+   "matched": 50,
+   "unusedImportantExamples": [
+    "html[data-tegh-shell] .r32-report-group[hidden],html[data-tegh-shell] .r32-report-list button[hidden]",
+    "html[data-tegh-design=\"living-ledger\"] .sr-gate-choice:has(#sr-choose-register[hidden])",
+    "html[data-tegh-design=\"living-ledger\"] .sr-gate-actions :is(button,a):hover",
+    "html[data-tegh-theme=\"dark\"] .srp-ci-totals .total b",
+    "html[data-tegh-theme=\"dark\"] .r23-table .r23-summary-row>th",
+    "html[data-tegh-theme=\"dark\"] .tegh-settings-row :is(b,.tegh-settings-row-number)"
+   ],
+   "unmatchedOffsets": 3
+  },
+  "tegh-r119.css": {
+   "rules": 54,
+   "usedRules": 35,
+   "important": 85,
+   "importantUsed": 49,
+   "matched": 35,
+   "unusedImportantExamples": [
+    "html[data-tegh-shell] .srp-page-head:has(>.tegh-doc-mode-card)",
+    "html[data-tegh-shell] .tegh-doc-mode-card",
+    "html[data-tegh-shell] .tegh-doc-tabs",
+    "html[data-tegh-shell] .tegh-output-live",
+    "html[data-tegh-shell] .srp-page[data-srp-page=\"bank-reconciliation\"] :is(.r28-banking-top,.r28-banking-grid,.r",
+    "html[data-tegh-shell] .srp-page[data-srp-page=\"bank-reconciliation\"] :is(.r28-bank-scroll,.r28-book-scroll)"
+   ],
+   "unmatchedOffsets": 1
+  },
+  "tegh-r120.css": {
+   "rules": 886,
+   "usedRules": 325,
+   "important": 469,
+   "importantUsed": 167,
+   "matched": 325,
+   "unusedImportantExamples": [
+    "html[data-tegh-shell] .srp-column-controls:has(.srp-columns-panel:not([hidden]))",
+    "html[data-tegh-shell] .tegh-note-doc",
+    "html[data-tegh-shell] .tegh-note-fields>label",
+    "html[data-tegh-shell] .tegh-note-fields :is(input,select)",
+    "html[data-tegh-shell] .tegh-note-lines-empty td",
+    "html[data-tegh-shell] .tegh-note-doc-actions"
+   ],
+   "unmatchedOffsets": 19
+  },
+  "tegh-r157.css": {
+   "rules": 397,
+   "usedRules": 81,
+   "important": 114,
+   "importantUsed": 40,
+   "matched": 81,
+   "unusedImportantExamples": [
+    ".r157-onb .r157-onb-hero small",
+    ".r157-onb .r157-onb-hero p",
+    ".r157-onb .r157-ring small",
+    ".r157-steps button",
+    ".r157-detected",
+    ".r157-orb i,.r157-doc,.r157-arrow,.r157-bank,.r157-pulse,.r157-bank-start,.r157-confetti i,.r157-return-dot"
+   ],
+   "unmatchedOffsets": 2
+  },
+  "tegh-r182.css": {
+   "rules": 192,
+   "usedRules": 20,
+   "important": 12,
+   "importantUsed": 6,
+   "matched": 20,
+   "unusedImportantExamples": [
+    ".r182-import-collapsed > section",
+    ".r182-co-form",
+    ".r182-co-visually-hidden",
+    ".r182-review-body table",
+    ".r28-mode-question button.r183-add-tx:hover"
+   ],
+   "unmatchedOffsets": 0
+  },
+  "tegh-r26.css": {
+   "rules": 29,
+   "usedRules": 12,
+   "important": 54,
+   "importantUsed": 22,
+   "matched": 12,
+   "unusedImportantExamples": [
+    "html[data-tegh-shell] :is(.r15-recon-toolbar,.tegh-review-account-control)>label:has(>select)",
+    "html[data-tegh-shell] .r23-table th.is-drop-target",
+    "html[data-tegh-shell] .r26-column-order",
+    "html[data-tegh-shell] .r26-column-order-row",
+    "html[data-tegh-shell] .r26-column-order-row.is-drop-target",
+    "html[data-tegh-shell] .r26-column-order-row .r23-btn"
+   ],
+   "unmatchedOffsets": 1
+  },
+  "tegh-r27.css": {
+   "rules": 703,
+   "usedRules": 374,
+   "important": 521,
+   "importantUsed": 204,
+   "matched": 374,
+   "unusedImportantExamples": [
+    ".tegh-overlay-surface.srp-notice-menu :is(.srp-notice-item:hover,.srp-notice-item:focus-visible)",
+    ".r22-drag-scrollbar:focus-visible",
+    "#tegh-drag-scrollbar-layer",
+    "html[data-tegh-shell][data-tegh-activity-shell=\"r22\"] .r22-axis-split-scroll",
+    "html[data-tegh-shell][data-tegh-activity-shell=\"r22\"] .r22-horizontal-rail",
+    "html[data-tegh-shell][data-tegh-activity-shell=\"r22\"] .r22-horizontal-rail[hidden]"
+   ],
+   "unmatchedOffsets": 30
+  },
+  "tegh-reference-r29.css": {
+   "rules": 164,
+   "usedRules": 68,
+   "important": 119,
+   "importantUsed": 39,
+   "matched": 68,
+   "unusedImportantExamples": [
+    ".srp-page[data-r29-reference=\"product\"] .r22-work",
+    ".srp-page[data-r29-reference=\"product\"] .srp-page-head h1",
+    ".r29-product-editor",
+    ".r29-product-form-card .srp-form",
+    ".r29-product-form-card .r29-sticky-actions",
+    ".srp-page[data-r29-reference=\"invoice\"] .srp-ci-workspace"
+   ],
+   "unmatchedOffsets": 2
+  },
+  "tegh-registers-r23.css": {
+   "rules": 173,
+   "usedRules": 103,
+   "important": 4,
+   "importantUsed": 2,
+   "matched": 103,
+   "unusedImportantExamples": [
+    ".r23-expanded-row>td",
+    ".r23-highlight"
+   ],
+   "unmatchedOffsets": 2
+  },
+  "tegh-report-builder-r184.css": {
+   "rules": 72,
+   "usedRules": 0,
+   "important": 6,
+   "importantUsed": 0,
+   "matched": 0,
+   "unusedImportantExamples": [
+    ".rb-small",
+    "html[data-tegh-shell] .rb .rb-table th, html[data-tegh-shell] .rb .rb-table td",
+    ".rb-none"
+   ],
+   "unmatchedOffsets": 0
+  },
+  "tegh-signin-r173.css": {
+   "rules": 40,
+   "usedRules": 34,
+   "important": 100,
+   "importantUsed": 92,
+   "matched": 34,
+   "unusedImportantExamples": [
+    "html[data-tegh-design] body .sr-gate-story>small::before,html[data-tegh-design] body .sr-gate-story>small::aft",
+    "html[data-tegh-design] body .sr-gate-collection",
+    "html[data-tegh-design] body .sr-gate-panel .sr-gate-progress[data-state=\"error\"] .sr-gate-dot",
+    "html[data-tegh-design] body .sr-gate-panel .sr-gate-actions :is(button,a):hover",
+    "html[data-tegh-design] body .sr-gate-panel :is(.sr-mfa-key,.sr-mfa-recovery,.srp-mfa-key,.srp-mfa-codes)",
+    "html[data-tegh-design] body .sr-gate-panel :is(button,a):focus-visible"
+   ],
+   "unmatchedOffsets": 0
+  },
+  "tegh-theme-r203.css": {
+   "rules": 2511,
+   "usedRules": 687,
+   "important": 698,
+   "importantUsed": 243,
+   "matched": 687,
+   "unusedImportantExamples": [
+    "html[data-tegh-activity-shell=\"r22\"] [data-r22-kind=\"invoice-detail\"] .r19-detail-grid h3,\nhtml[data-tegh-acti",
+    ".r23-highlight",
+    "html[data-tegh-shell] .r23-table th.is-drop-target",
+    "html[data-tegh-shell] .r26-column-order-row",
+    "html[data-tegh-shell] .r26-column-order-row.is-drop-target",
+    "html[data-tegh-shell] .r26-daybook-group>th"
+   ],
+   "unmatchedOffsets": 380
+  }
+ },
+ "total": {
+  "rules": 14862,
+  "usedRules": 4625,
+  "important": 2901,
+  "importantUsed": 1240,
+  "matched": 4625
+ }
+}
