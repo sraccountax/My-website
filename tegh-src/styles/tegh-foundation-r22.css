@@ -8750,3 +8750,5 @@ html[data-tegh-activity-shell="r22"] .r22-form-grid>label.full.srp-bank-source{g
    the card blank, e.g. General ledger › Activity and Payroll › Reports at tablet width. */
 .srp-sites-module-menu-grid>.srp-sites-menu-card:only-child{grid-column:1/-1}
 @media (max-width:1099px){.srp-sites-module-menu-grid>.srp-sites-menu-card:last-child:nth-child(odd){grid-column:1/-1}}
+@media (max-width:820px){html[data-tegh-activity-shell="r22"] .r22-form-grid>label.full.srp-bank-source{grid-column:1/span 2}} /* V-87: r27 sets one explicit column at this width; span the implicit second track too */
+html .srp-page section.srp-card.r247-tcr-none{max-width:760px;width:100%;margin-left:auto;margin-right:auto} /* V-88: no tax codes yet, so keep the card compact */

@@ -1,7 +1,7 @@
 {
  "source": "R228 tegh-portal-v5990.js with the release token 5990-r227-p1 (the package step sets the real token)",
- "sha256": "b84fffa622819817a0b2ac52e2ead467114ae4e295df1b5a5158b1a540f89805",
- "bytes": 2264252,
+ "sha256": "dc9b4067a9e6d1585cb7e9ed8a6da1783ac990c31d0444b71b47b99d0cbaf750",
+ "bytes": 2264301,
  "chunks": [
   {
    "file": "core/0000-TeghPortal.js",

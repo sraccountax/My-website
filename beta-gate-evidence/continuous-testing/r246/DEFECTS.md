@@ -4,11 +4,11 @@ These were logged at the owner's request on 30 Dec 2026. They are the cosmetic c
 
 | ID | Screen(s) | Problem | Count in r245a | Status |
 |---|---|---|---|---|
-| V-82 | Create Company, Account Access, Expense Vouchers, Opening Balances | Fields misaligned: a field much narrower than its neighbours (e.g. "Accounting Basis" 123 px beside 380 px fields) | 44 | fixed in source (Create Company, Account Access, Opening Balances, Expense Vouchers) |
-| V-83 | Preferences (16 setups), India Masters (1) | Checkboxes stretched to the row height (e.g. 18×39 px) | 17 | fixed in source (Preferences and India Masters checked on gate: 18×18) |
-| V-84 | Create Company (UK companies) | Canadian wording ("GST/HST", CAD) shown to a United Kingdom company | 3 | fixed in source (checked on gate with a UK company) |
-| V-85 | Match and Post, Tax Code Report, Agent Center (no data yet); FAQ, General ledger and Payroll module pages | Large cards mostly empty: wasted space | 32 | fixed in source (Help Centre, Tegh Assist, Match and Post, Tax Code Report), module pages) |
-| V-86 | Tegh Assist | Subtitle under "Review What Needs Attention" was white text on a light banner and unreadable. Found while checking V-85; the crawler did not flag it. | n/a | fixed in source (checked on gate) |
+| V-82 | Create Company, Account Access, Expense Vouchers, Opening Balances | Fields misaligned: a field much narrower than its neighbours (e.g. "Accounting Basis" 123 px beside 380 px fields) | 44 | 43 gone in r246a; the Expense Vouchers case at 768 px continues as V-87 (R247) |
+| V-83 | Preferences (16 setups), India Masters (1) | Checkboxes stretched to the row height (e.g. 18×39 px) | 17 | closed (r246a: 0) |
+| V-84 | Create Company (UK companies) | Canadian wording ("GST/HST", CAD) shown to a United Kingdom company | 3 | closed (r246a: 0) |
+| V-85 | Match and Post, Tax Code Report, Agent Center (no data yet); FAQ, General ledger and Payroll module pages | Large cards mostly empty: wasted space | 32 | 29 gone in r246a; Tax Code Report with no codes continues as V-88 (R247) |
+| V-86 | Tegh Assist | Subtitle under "Review What Needs Attention" was white text on a light banner and unreadable. Found while checking V-85; the crawler did not flag it. | n/a | closed (r246a round, screen checked on gate) |
 
 Not a defect: the one "mode not applied" warning is the crawler asking for Guided mode on a UK company. The app correctly refuses, because Guided mode is for Canadian companies only. The crawler's expectation will be corrected so it stops being reported.
 
@@ -25,3 +25,7 @@ Not a defect: the one "mode not applied" warning is the crawler asking for Guide
 - V-85: on module pages a lone option, or the odd one out in a two-column list, spans the row at tablet width.
 
 All of V-82 to V-86 are fixed in source. They stay open until the R246 full round shows them gone.
+
+## Round r246a (30 Dec 2026)
+
+Findings 97 → 4. V-83, V-84 and V-86 are closed, and the crawler expectation is corrected. The rest of V-82 and V-85 continues as V-87 and V-88 in ../r247/DEFECTS.md.
