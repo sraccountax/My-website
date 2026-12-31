@@ -19,7 +19,7 @@ export const layoutReview = () => {
   const issues = []; const add = (kind, detail) => { if (issues.length < 25 && !issues.some(i => i.kind === kind && i.detail === detail)) issues.push({kind, detail}); };
   // Misaligned or squeezed fields: group inputs by visual row inside each form.
   for (const form of stage.querySelectorAll('form, .srp-form-grid, [data-form-grid]')) {
-    const fields = [...form.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select, textarea')].map(e => [e, vis(e)]).filter(([, r]) => r && r.width > 40);
+    const fields = [...form.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select, textarea')].map(e => [e, vis(e)]).filter(([e, r]) => r && r.width > 40 && !designedHidden(e)); // R246: a visually hidden control (e.g. the select behind Accrual/Cash cards) is not a field in the row
     const rows = [];
     for (const [e, r] of fields) { const box = e.closest('details,fieldset,section'); const row = rows.find(x => x.box === box && Math.abs(x.mid - (r.top + r.height / 2)) < r.height * 0.9); if (row) row.items.push([e, r]); else rows.push({box, mid: r.top + r.height / 2, items: [[e, r]]}); } // fields in different sections (e.g. two stacked collapsible panels) are not one row
     for (const row of rows) {

@@ -45,7 +45,10 @@ await p.evaluate(([id, k, g]) => { localStorage.setItem('sr-accountax-company', 
 await p.fill('#sr-login-form input[name=email]', email); await p.fill('#sr-login-form input[name=password]', pw); await p.click('#sr-login-form button[type=submit]');
 await p.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar,.topbar'), null, {timeout: 90000}); await p.waitForTimeout(2500);
 const gotMode = await p.evaluate(() => document.documentElement.dataset.bookkeepingMode), gotLayout = await p.evaluate(() => document.documentElement.dataset.teghNavigationLayout);
-if ((mode === 'guided') !== (gotMode === 'guided')) note('mode not applied', 'start', `wanted ${mode}, page ${gotMode}`);
+// R246: Guided mode is for Canadian companies only, so on any other company a guided request must give full accounting.
+const wantGuided = mode === 'guided' && /^canada$/i.test(COUNTRY.trim());
+if (mode === 'guided' && !wantGuided && gotMode === 'guided') note('guided mode on a non-Canadian company', 'start', `${COUNTRY} company opened in Guided mode`);
+else if (wantGuided !== (gotMode === 'guided') && !(mode === 'guided' && !wantGuided)) note('mode not applied', 'start', `wanted ${mode}, page ${gotMode}`);
 
 async function settle(t0) {
   // Wait until nothing on screen is busy and the network is quiet, up to 25 s.
