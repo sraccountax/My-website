@@ -61,4 +61,4 @@ html[data-tegh-shell] label.r26-inline-field{
 }
 html[data-tegh-shell] label.r26-inline-field>input[type="date"]{width:144px;min-width:132px;}
 html[data-tegh-shell] label.r26-inline-field>select{min-width:150px!important;max-width:min(360px,42vw)!important;}
-@media (max-width:760px){html[data-tegh-shell] label.r26-inline-field{white-space:normal!important;flex-wrap:wrap;}}
+@media (max-width:760px){html[data-tegh-shell] label.r26-inline-field{white-space:normal;flex-wrap:wrap;}}

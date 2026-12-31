@@ -1114,8 +1114,8 @@ html[data-tegh-theme="dark"] .tegh-context-tab{
   border-color:var(--tegh-line,#345048)!important
 }
 html[data-tegh-theme="dark"] .tegh-context-tab:hover{
-  background:var(--tegh-surface-elevated,#172c25)!important;
-  color:var(--tegh-accent,#54d4b6)!important
+  background:var(--tegh-surface-elevated,#172c25);
+  color:var(--tegh-accent,#54d4b6)
 }
 html[data-tegh-theme="dark"] .tegh-context-tab.active{
   background:var(--tegh-accent-soft,#173b32);

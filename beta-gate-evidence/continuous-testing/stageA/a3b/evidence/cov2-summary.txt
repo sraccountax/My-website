@@ -6,5 +6,5 @@ ine-light-1440: create items 10 79 states, 3640 used rules → /srv/gate2/styles
 light-1440: create items 10 79 states, 3769 used rules → /srv/gate2/styles/cov2/light-1440.json 
 light-1920: create items 10 79 states, 3833 used rules → /srv/gate2/styles/cov2/light-1920.json 
 light-390: create items 10 80 states, 3692 used rules → /srv/gate2/styles/cov2/light-390.json 
-light-768: 
+light-768: create items 10 80 states, 3613 used rules (from cov2-run2.log; its .log was overwritten when a duplicate run was stopped, the .json is from the complete run)
 uk-light-1440: create items 10 78 states, 3634 used rules → /srv/gate2/styles/cov2/uk-light-1440.json 

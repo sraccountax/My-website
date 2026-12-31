@@ -1,6 +1,7 @@
 # Stage A A3b: style coverage beyond the menu screens, and the flags it proves removable
 
-Result: `!important` in `tegh-src/styles` goes from **2,901 to 2,174** (727 removed). Every check below was run on the
+Result: `!important` in `tegh-src/styles` goes from **2,901 to 2,168**: 727 removed first, then 6 more once the
+Create-menu gap below was closed. Every check below was run on the
 gate2 test server (https://gate.test:8445, synthetic companies only). None of it ran on IONOS.
 
 ## What was covered
@@ -16,8 +17,16 @@ gate2 test server (https://gate.test:8445, synthetic companies only). None of it
   flags.
 - The other 1,661 flags are in rules that no visited state uses, so they were left alone. They are not proven
   removable.
-- **Known gap:** at 390 and 768 the Create items are not reached; the Create button is icon-only at those widths. Those
-  setups cover 67 states, against 77 at desktop widths.
+- **Gap closed (31 Dec):** the first coverage did not reach the Create items at 390 and 768, where the Create menu sits
+  in the bottom bar (`#r19-mobile-nav`), not the top bar. The fixed tools:
+  - open the menu there;
+  - fall back to a direct click when the page is busy;
+  - retry once;
+  - click each item by its exact title.
+
+  A second coverage run (`cov2`, on the trimmed styles) then opened all 10 Create items in every one of the 10 setups
+  (`evidence/cov2-summary.txt`, `evidence/cov2-report.json`). `cov-run.sh` now holds a lock, so only one browser job
+  runs at a time.
 
 ## How the removals were proven
 1. Baseline `base3r247`: a computed-style snapshot of the A3a source on all 10 setups (`tools/style-snapshot2.mjs`), with
@@ -45,6 +54,29 @@ gate2 test server (https://gate.test:8445, synthetic companies only). None of it
    - all unit tests passed;
    - typecheck found 0 errors;
    - the secret scan found 0 findings.
+
+## Follow-up: the 6 flags found by the second coverage run
+1. `cov2` reached 474 candidate flags in used rules. 468 of them were already among the 500 proven keeps, which were
+   carried to the new rule ids by `tools/map-keeps.js` (500 mapped, 0 unmapped).
+2. A set probe (`setp7`) seeded with the 500 keeps tested the other 6 on all 10 setups. It kept none of them, and its
+   keep list is identical to the earlier one (`evidence/setp7-summary.json`).
+3. The 6 flags were removed into `cand7` (`tools/a7-chain.sh`). The baseline was a fresh snapshot of the current styles
+   (`base4`), taken after a container restart. Comparing `base4` with `cand7` (`evidence/style-diff-base4-cand7.txt`)
+   showed only the known noise: the `div.top-actions` margin flip (16 elements) and the transient "10 only in A/B"
+   elements. Guided light 1440, UK and India were identical.
+4. Q7: all 280 screens are identical (`evidence/q7diff-c7-*`).
+5. Q8: 0 rules violated in light and in dark (`evidence/q8-c7-*.json`).
+6. Local CI checks passed after the change was applied:
+   - the build passed;
+   - all unit tests passed;
+   - typecheck found 0 errors;
+   - the secret scan found 0 findings;
+   - `php -l` passed.
+
+**Performance check:** rule tracking makes the 390 runs slow (about 60 s per state). A/B timing without tracking found no
+style regression. Old styles took 30.6 s and 31.1 s to open 12 screens; the trimmed styles took 30.9 s and 31.1 s. Style
+work was 12.6–13.0 s for both, about 1 s per screen at 390. That 1 s is noted for the slow-screens work.
+(`tools/perf-probe.mjs`)
 
 ## Files
 - `tools/`: every script used, as run.
