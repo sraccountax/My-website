@@ -146,7 +146,7 @@ html[data-tegh-shell][data-tegh-activity-shell="r22"] .r27-report-groups{overflo
 .srp-status.exact,[data-state="exact"]{color:var(--tegh-success);background:color-mix(in srgb,var(--tegh-success) 18%,transparent)}
 /* R22's compatibility rules used height:auto/overflow:visible for review panes.
    Restore the bounded desktop grid so the detail list—not the page—owns scroll. */
-@media(min-width:901px){
+@media(min-width:821px){
   html[data-tegh-shell][data-tegh-activity-shell="r22"] .srp-page[data-srp-page="bank-review"] .r22-workspace{display:grid!important;grid-template-rows:auto auto minmax(0,1fr)!important;height:100%!important;min-height:0!important;overflow:hidden!important}
   html[data-tegh-shell][data-tegh-activity-shell="r22"] .srp-page[data-srp-page="bank-review"] .tegh-review-split{height:100%!important;min-height:0!important;overflow:hidden!important}
   html[data-tegh-shell][data-tegh-activity-shell="r22"] .srp-page[data-srp-page="bank-review"] :is(.tegh-review-queue-pane,.tegh-review-detail-pane){display:grid!important;height:100%!important;min-height:0!important;overflow:hidden!important}
@@ -613,6 +613,14 @@ html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .r22-toolbar-cont
 .r28-upload-grid :is(.r28-upload-form,.r28-converter-form){display:grid;grid-template-columns:minmax(220px,.8fr) minmax(280px,1.2fr) auto!important;align-items:start;gap:8px 10px!important}
 /* V-91: the fields start on one line (align-items:start). With end, a field with a hint or a drop zone (PDF Statement,
    Statement File) rose 66 px above the account picker next to it. The actions still sit at the bottom of their row. */
+/* V-91 (r250a): the inputs line up too. The drop zone has 15 px padding, a 1.5 px border and 8 px above its input; the
+   plain field beside it gets the same top spacing (transparent border), and the drop zone's content starts at the top.
+   From 821 px: below that the forms are one column (tegh-mobile-r30.css). */
+@media(min-width:821px){
+  .r28-upload-grid :is(.r28-upload-form,.r28-converter-form) label:not(.r29-dropzone){padding-top:15px;border-top:1.5px solid transparent}
+  .r28-upload-grid :is(.r28-upload-form,.r28-converter-form) label:not(.r29-dropzone)>:is(select,input){margin-top:8px}
+  .r28-upload-grid :is(.r28-upload-form,.r28-converter-form) .r29-dropzone{align-content:start}
+}
 .r28-upload-grid :is(.r28-upload-form,.r28-converter-form)>.srp-actions{align-self:end;margin:0}
 .r28-upload-grid :is(.r28-upload-form,.r28-converter-form)>[role="status"],.r28-upload-grid .tegh-bank-preview-progress{grid-column:1/-1;margin:0}
 .r28-accepted-columns{margin:7px 0 0!important;color:var(--tegh-muted)}
