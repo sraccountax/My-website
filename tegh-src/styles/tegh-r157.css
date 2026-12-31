@@ -413,7 +413,9 @@ html[data-tegh-theme="dark"] .r174-alert{background:#2e260f;border-color:#6d5719
 .r174-preview section{padding:10px 0;border-top:1px solid var(--tegh-line,#d9e5e7)}
 .r174-wording-row{display:grid;gap:4px;padding:10px 0;border-bottom:1px solid var(--tegh-line,#d9e5e7)}
 .r174-chip{position:static!important;display:inline-flex!important}
-@media (max-width:760px){.r174-panel .srp-card[style*="grid-column"]{grid-column:1/-1!important}}
+/* Stage A L3: settings cards give their width as --srp-col (was an inline grid-column, which a layered rule cannot beat). */
+html body .srp-grid>.srp-card[style*="--srp-col"]{grid-column:var(--srp-col)}
+@media (max-width:760px){.r174-panel .srp-card[style*="--srp-col"]{grid-column:1/-1!important}}
 .r174-form{display:grid;gap:14px;align-items:start;margin-top:10px}
 .r174-form>label,.r174-form .r174-wording-row>label:not(.srp-check){display:grid;gap:6px;font-weight:700;font-size:13px}
 .r174-form>label small,.r174-form .r174-wording-row label small{font-weight:500;color:var(--tegh-muted,#5f7178)}

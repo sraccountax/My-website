@@ -480,7 +480,8 @@
     const ready = jobs.filter(j => j.state === 'ready');
     body.innerHTML = `<div class="ii-shell" data-ii-queue>
       <section class="srp-card ii-upload" data-ii-upload>
-        <div class="ii-drop" data-ii-drop tabindex="0" role="button" aria-label="Upload supplier invoice PDFs">
+        <!-- V-92 (WCAG 2.5.3): no aria-label; the button is named by the words it shows. -->
+        <div class="ii-drop" data-ii-drop tabindex="0" role="button">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <div><b>Drop supplier invoice PDFs here</b><span>or <u>choose files</u> · PDF, PNG, JPEG or WebP · up to 10 MB and 30 pages each · several files at once</span></div>
           <input type="file" multiple accept="application/pdf,image/png,image/jpeg,image/webp" data-ii-file hidden>

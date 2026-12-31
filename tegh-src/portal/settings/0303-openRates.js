@@ -159,13 +159,13 @@
         </form>
         <div class="srp-plan"><b>Active account</b><span>Role: ${esc(isPlatformOwner?'Platform owner':'Member')}</span></div>
       </section>
-      <section class="srp-card" style="grid-column:span 8">
+      <section class="srp-card" style="--srp-col:span 8">
         <h2>Company access</h2>
         <p>Each company keeps its accounting records, users, backups, payroll and reports separate.</p>
         <div class="srp-table-wrap"><table class="srp-table"><thead><tr><th>Company</th><th>Role</th>${isPlatformOwner?'<th>Mode</th><th>Expiry</th>':''}<th>Action</th></tr></thead><tbody>${companies.length?companies.map(c=>`<tr data-account-company="${esc(c.id)}"><td><b>${esc(c.name)}</b>${c.id===selected?.id?'<br><small>Currently selected</small>':''}</td><td>${esc(c.roleLabel||titleCasePhrase(c.role))}</td>${isPlatformOwner?`<td>${c.isTestMode?'Test':'Standard'}</td><td>${c.testExpiresAt?date(c.testExpiresAt):'—'}</td>`:''}<td><div class="srp-row-actions">${c.id===selected?.id?'':`<button class="srp-btn secondary" data-switch-company="${esc(c.id)}">Open</button>`}<button class="srp-btn secondary" data-edit-account-company="${esc(c.id)}">Edit</button>${c.role==='owner'&&!c.isTestMode?`<button class="srp-btn secondary" data-archive-account-company="${esc(c.id)}">Archive</button><button class="srp-btn danger" data-delete-account-company="${esc(c.id)}">Request deletion</button>`:''}</div></td></tr>`).join(''):`<tr><td colspan="${isPlatformOwner?5:3}" class="srp-empty">No companies yet.</td></tr>`}</tbody></table></div>
         <div class="srp-actions"><button class="srp-btn" data-add-company>Add company or client file</button><button class="srp-btn secondary" data-company-details ${selected?'':'disabled'}>Company details</button><button class="srp-btn secondary" data-backup ${selected?'':'disabled'}>Backup & restore</button></div>
       </section>
-      <section class="srp-card r159-archived" style="grid-column:span 8" data-r159-archived hidden></section>
+      <section class="srp-card r159-archived" style="--srp-col:span 8" data-r159-archived hidden></section>
       <section class="srp-card half">
         <h2>Password & security</h2>
         <form class="srp-form" data-password>
