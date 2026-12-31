@@ -1,0 +1,22 @@
+zip: /srv/gate/Tegh-test-r249.zip
+40363d223ee9c94f758b6960dfd00dda7fabcde728f6805fca1007768036471c  /srv/gate/Tegh-test-r249.zip
+tag: r249a
+FILE-MANIFEST: all 505 entries OK
+=== 01-install
+=== 02-setup
+{
+  BC: 'company_5c9196125fe2254df0e014d23aa67d50',
+  QC: 'company_5ce5fcaa46660e22d9a08acddc7ddce2',
+  ON: 'company_dc45eccfa7b48638042ba4d8627814d7',
+  X: 'company_c55b34ee168d202ba248da06a08f55cf'
+}
+=== 02b-invite
+seed L1 rc=0
+p0-setup rc=0
+server errors after seeding: 0
+L=company_f4a4aef573d72f225071a0a137d460ce IN=company_ff173f54a5cf4947fc5b0bf0b2dd3099 INE=company_655721d87b74d9ff8d3a24cbedc0cc28 UK=company_1616328f3e4653c7a1a8398dc7464a80
+parallel-4 crawl done 18:12
+server errors during crawls: 0
+v58 rc=0
+{"ok":80,"fail":0,"codes":{"201":80}}
+GATE2 ROUND DONE

@@ -610,7 +610,9 @@ html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .r22-toolbar-cont
 .r28-upload-grid .srp-card{height:auto;padding:12px}
 .r28-upload-grid .srp-section-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .r28-template-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
-.r28-upload-grid :is(.r28-upload-form,.r28-converter-form){display:grid;grid-template-columns:minmax(220px,.8fr) minmax(280px,1.2fr) auto!important;align-items:end;gap:8px 10px!important}
+.r28-upload-grid :is(.r28-upload-form,.r28-converter-form){display:grid;grid-template-columns:minmax(220px,.8fr) minmax(280px,1.2fr) auto!important;align-items:start;gap:8px 10px!important}
+/* V-91: the fields start on one line (align-items:start). With end, a field with a hint or a drop zone (PDF Statement,
+   Statement File) rose 66 px above the account picker next to it. The actions still sit at the bottom of their row. */
 .r28-upload-grid :is(.r28-upload-form,.r28-converter-form)>.srp-actions{align-self:end;margin:0}
 .r28-upload-grid :is(.r28-upload-form,.r28-converter-form)>[role="status"],.r28-upload-grid .tegh-bank-preview-progress{grid-column:1/-1;margin:0}
 .r28-accepted-columns{margin:7px 0 0!important;color:var(--tegh-muted)}

@@ -34,3 +34,23 @@ These checks ran on gate with the R249 portal and then the R250 portal, served i
 | Beta notice name (desktop / phone label) | "Private beta · sample data only. Private beta: use sample data only. …" / "Beta" | same |
 
 All tegh-src tests pass. The typecheck finds 0 errors.
+
+## V-91: Upload Statement fields start at different heights
+
+Round r249a's crawl found this at 768 px: "fields in one row start at different heights (26 px): Bank or Credit Account / PDF Statement".
+
+Measured on a fresh load, the defect is worse at desktop widths. At 1024, 1440 and 1920 px, "PDF Statement" in the Bank Statement Converter started 66 px above "Bank or Credit Account" next to it. In Import Transactions, the "Statement File" drop zone started 66 px above its account picker.
+
+The cause is that both forms used `align-items:end` (`tegh-src/styles/tegh-r27.css`). Fields that carry a hint or a drop zone are taller, so their tops rose above their neighbours'. Below 820 px a mobile rule makes the forms one column, so the crawl caught this at 768 px only once, while that rule was not yet applied.
+
+The fix is `align-items:start`. The actions still sit at the bottom of their row. No `!important` is added.
+
+Measured with the R250 sheet served through a browser route:
+
+| Width | Before (account / file label top) | After |
+|---|---|---|
+| 1024 px | 710 / 644 | 644 / 644 |
+| 1440 px | 691 / 625 | 625 / 625 |
+| 1920 px | 691 / 625 | 625 / 625 |
+| Import Transactions, 1024–1920 px | 262 / 196 | 196 / 196 |
+| 768 and 390 px | one column (unchanged) | one column |
