@@ -1,0 +1,4 @@
+zip: /srv/gate/Tegh-test-r248-rebuild.zip
+8f584515ad5170bd3ef550d032f80caed5eb7149e8fb13a56e396f1fba1218f5  /srv/gate/Tegh-test-r248-rebuild.zip
+tag: r248b
+FILE-MANIFEST: all 505 entries OK
