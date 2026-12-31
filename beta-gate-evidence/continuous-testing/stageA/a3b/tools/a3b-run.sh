@@ -6,7 +6,7 @@ eval "$(grep -m1 '^L=' /srv/gate2/round-$R/round.log | tr ' ' '\n' | grep -E '^(
 cd /srv/gate/t && . ./gate2-env.sh && . ./test-creds.env
 s(){ G=; case $3 in guided*) G=guided;; esac; mysql tegh_gate2 -e "DELETE FROM login_attempts"
   if [ $MODE = snap ]; then MODE=$G CSS_DIR=$ARG timeout 2400 node $X/style-snapshot2.mjs $1 $M/$2-menu.json $O/$3.json.gz $4 $5 > $O/$3.log 2>&1; rc=$?
-  else MODE=$G CANDS=$ARG IN=$PREV timeout 9000 node $X/style-setprobe2.mjs $1 $M/$2-menu.json $X/probe3 $O/$3.json $4 $5 > $O/$3.log 2>&1; rc=$?; [ -s $O/$3.json ] && PREV=$O/$3.json; fi
+  else MODE=$G CANDS=$ARG IN=$PREV timeout 9000 node $X/style-setprobe2.mjs $1 $M/$2-menu.json ${PROBE_DIR:-$X/probe3} $O/$3.json $4 $5 > $O/$3.log 2>&1; rc=$?; [ -s $O/$3.json ] && PREV=$O/$3.json; fi
   echo "$3: rc=$rc $(tail -1 $O/$3.log)"; }
 s $L owner-full-side-light-1440-canada ca-light-1440 light 1440
 s $L owner-full-side-dark-1440-canada ca-dark-1440 dark 1440

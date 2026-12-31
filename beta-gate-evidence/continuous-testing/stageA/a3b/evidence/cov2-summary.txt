@@ -1,0 +1,10 @@
+dark-1440: create items 10 79 states, 3874 used rules → /srv/gate2/styles/cov2/dark-1440.json 
+dark-390: create items 10 73 states, 3545 used rules → /srv/gate2/styles/cov2/dark-390.json 
+guided-dark-390: create items 10 67 states, 3283 used rules → /srv/gate2/styles/cov2/guided-dark-390.json 
+guided-light-1440: create items 10 47 states, 3095 used rules → /srv/gate2/styles/cov2/guided-light-1440.json 
+ine-light-1440: create items 10 79 states, 3640 used rules → /srv/gate2/styles/cov2/ine-light-1440.json 
+light-1440: create items 10 79 states, 3769 used rules → /srv/gate2/styles/cov2/light-1440.json 
+light-1920: create items 10 79 states, 3833 used rules → /srv/gate2/styles/cov2/light-1920.json 
+light-390: create items 10 80 states, 3692 used rules → /srv/gate2/styles/cov2/light-390.json 
+light-768: 
+uk-light-1440: create items 10 78 states, 3634 used rules → /srv/gate2/styles/cov2/uk-light-1440.json 

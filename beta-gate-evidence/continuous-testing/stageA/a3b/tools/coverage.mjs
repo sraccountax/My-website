@@ -18,11 +18,11 @@ const p = await ctx.newPage(); const cdp = await ctx.newCDPSession(p);
 const sheets = new Map(), used = {}, states = [];
 cdp.on('CSS.styleSheetAdded', e => { const u = e.header.sourceURL || ''; const f = u.split('?')[0].split('/').pop(); if (f.endsWith('.css')) sheets.set(e.header.styleSheetId, f); });
 const start = async () => { await cdp.send('DOM.enable'); await cdp.send('CSS.enable'); await cdp.send('CSS.startRuleUsageTracking'); };
-const take = async label => { const { coverage } = await cdp.send('CSS.takeCoverageDelta'); let n = 0;
+const take = async label => { if (process.env.DBG) console.error('state', new Date().toISOString().slice(11,19), label); const { coverage } = await cdp.send('CSS.takeCoverageDelta'); let n = 0;
   for (const r of coverage) { if (!r.used) continue; const f = sheets.get(r.styleSheetId); if (!f) continue; (used[f] ||= new Set()).add(r.startOffset); n++; }
   states.push([label, n]); };
 const settle = async (ms = 600) => { await p.waitForTimeout(ms); };
-const esc = async () => { for (let i = 0; i < 2; i++) await p.keyboard.press('Escape').catch(() => {}); await p.evaluate(() => document.querySelectorAll('.topbar details[open]').forEach(d => d.open = false)).catch(() => {}); await settle(300); }; // a <details> menu ignores Escape
+const esc = async () => { for (let i = 0; i < 2; i++) await p.keyboard.press('Escape').catch(() => {}); await p.evaluate(() => document.querySelectorAll('.topbar details[open], #r19-mobile-nav details[open]').forEach(d => d.open = false)).catch(() => {}); await settle(300); }; // a <details> menu ignores Escape
 // 1. sign-in page and its other panels (logged out)
 await p.goto(B + '/app.html'); await start(); await settle(1500); await take('sign-in');
 for (const t of ['Forgot', 'Create account', 'Sign up', 'Reset']) { const l = p.locator('a,button').filter({ hasText: t }).filter({ visible: true }).first();
@@ -39,16 +39,23 @@ await p.goto(B + '/app.html'); await start(); await p.waitForFunction(() => wind
 for (const [m, a] of menu) { const ok = await openItem(p, m, a).catch(() => false); await settle(ok ? 1500 : 200); await take(`${m} › ${typeof a === 'object' ? a.card : a}`); }
 // 4. top-bar controls, each opened and closed; the Create menu's items each opened
 const top = async label => { const c = p.locator('.topbar button, .topbar summary, .topbar [role=button]').filter({ hasText: label }).filter({ visible: true }).first();
-  const c2 = (await c.count()) ? c : p.locator(`.topbar [aria-label^="${label}"]`).filter({ visible: true }).first(); if (!(await c2.count())) return false;
-  await c2.click({ timeout: 4000 }).catch(() => {}); await settle(900); return true; };
+  const c2 = (await c.count()) ? c : p.locator(`.topbar [aria-label^="${label}"]`).filter({ visible: true }).first();
+  // at phone and tablet widths (390, 768) Create sits in the bottom bar (#r19-mobile-nav), not the top bar
+  const c3 = (await c2.count()) ? c2 : label === 'Create' ? p.locator('#r19-mobile-nav [data-r17-create] > summary').filter({ visible: true }).first() : c2; if (!(await c3.count())) return false;
+  await c3.click({ timeout: 4000 }).catch(() => {}); await settle(900);
+  // under rule tracking the page can be too busy for a normal click; open a <details> menu directly if it did not open
+  if (label === 'Create') await c3.evaluate(s => { const d = s.closest('details'); if (d && !d.open) s.click(); }).catch(() => {}); await settle(900); return true; };
 try {
 for (const t of ['Search', 'Tegh Assist', 'Connect with an accountant', 'Notifications', 'Profile', 'Limits', 'Private beta']) { if (await top(t)) await take('top › ' + t); await esc(); }
-const markPanel = async () => { await p.waitForFunction(() => { const c = document.querySelector('[data-r17-create]'); const pn = c && c.__r17Panel; return pn && !/Loading available actions/.test(pn.innerText); }, null, { timeout: 8000 }).catch(() => {});
-  return p.evaluate(() => { const pn = document.querySelector('[data-r17-create]')?.__r17Panel; if (!pn) return []; pn.dataset.covPanel = '1';
-    return [...pn.querySelectorAll('button,a,[role=menuitem]')].filter(x => x.getBoundingClientRect().width > 0).map(x => x.innerText.trim().split('\n')[0].trim()).filter(Boolean); }).catch(() => []); };
-if (await top('Create')) { const items = await markPanel(); await take('top › Create'); await esc(); console.error('create items', items.length);
+const markPanel = async () => { await p.waitForFunction(() => { const c = ([...document.querySelectorAll('[data-r17-create]')].find(c => c.open) || document.querySelector('[data-r17-create]')); const pn = c && c.__r17Panel; return pn && !/Loading available actions/.test(pn.innerText); }, null, { timeout: 30000 }).catch(() => {});
+  return p.evaluate(() => { const pn = ([...document.querySelectorAll('[data-r17-create]')].find(c => c.open) || document.querySelector('[data-r17-create]'))?.__r17Panel; if (!pn) return []; pn.dataset.covPanel = '1';
+    return [...pn.querySelectorAll('button,a,[role=menuitem]')].filter(x => x.getBoundingClientRect().width > 0).map(x => (x.dataset.covTitle = x.innerText.trim().split('\n')[0].trim())).filter(Boolean); }).catch(() => []); };
+if (await top('Create')) { let items = await markPanel();
+  if (!items.length) { console.error('create empty', await p.evaluate(() => [...document.querySelectorAll('[data-r17-create]')].map(c => `open=${c.open} panel=${!!c.__r17Panel} text=${(c.__r17Panel?.innerText || '').slice(0, 40).replace(/\n/g, ' ')}`).join(' | ')).catch(e => String(e)));
+    await esc(); if (await top('Create')) items = await markPanel(); } // one retry: the menu can miss its first open while the page is busy
+  await take('top › Create'); await esc(); console.error('create items', items.length);
   for (const it of [...new Set(items)].slice(0, 40)) {
-    if (!(await top('Create'))) break; await markPanel(); const x = p.locator('[data-cov-panel] button, [data-cov-panel] a, [data-cov-panel] [role=menuitem]').filter({ hasText: it }).filter({ visible: true }).first();
+    if (!(await top('Create'))) break; await markPanel(); const x = p.locator(`[data-cov-panel] [data-cov-title=${JSON.stringify(it)}]`).filter({ visible: true }).first();
     if (await x.count()) { await x.click({ timeout: 4000 }).catch(() => {}); await settle(1500); await take('Create › ' + it); }
     await esc(); }
 }
