@@ -65,6 +65,26 @@ const TRACE = {}; if (process.env.INLINE_TRACE) await ctx.addInitScript(() => { 
   const sp = C.setProperty; C.setProperty = function (p, ...a) { rec(this, p); return sp.call(this, p, ...a); };
   window.__inlLog = () => [...log.entries()]; });
 const p = await ctx.newPage();
+// A4 L3: CONFLICTS=<layerize report.json> lists, at every captured state, each element whose inline style sets a property
+// (longhands compared) that a converted declaration matching that element also sets: the cases where conversion changes
+// the winner. Dynamic pseudo-classes are dropped from selectors (so :hover rules count), pseudo-element rules are skipped.
+const CONF = {}; const CDECLS = process.env.CONFLICTS ? JSON.parse(fs.readFileSync(process.env.CONFLICTS, 'utf8')).decls : null;
+const conflictScan = async where => { if (!CDECLS) return; const r = await p.evaluate(decls => {
+    const probe = document.createElement('div'), longs = new Map();
+    const longhands = (prop, value) => { const k = prop + ':' + value; if (longs.has(k)) return longs.get(k); probe.removeAttribute('style'); probe.style.setProperty(prop, value);
+      const l = probe.style.length ? [...Array(probe.style.length)].map((_, i) => probe.style[i]) : [prop]; longs.set(k, l); return l; };
+    const ctxOk = at => { for (const m of at.matchAll(/@(media|supports) ([^@]+?)(?= @|$)/g)) { try { if (m[1] === 'media' ? !matchMedia(m[2]).matches : !CSS.supports(m[2])) return false; } catch { return false; } } return true; };
+    const DYN = /:(hover|focus-visible|focus-within|focus|active|visited|target)\b/g;
+    const ready = decls.map(d => ({ ...d, sels: d.selector.split(/,(?![^(]*\))/).map(x => x.trim()).filter(x => !/::?(before|after|placeholder|marker|selection|-webkit-[a-z-]+|backdrop|file-selector-button|first-line|first-letter)\b/.test(x)).map(x => x.replace(DYN, '')), longs: longhands(d.prop, d.value) }))
+      .filter(d => d.sels.length && ctxOk(d.at));
+    const out = [];
+    for (const e of document.querySelectorAll('[style]')) { const inl = new Set([...Array(e.style.length)].map((_, i) => e.style[i]).filter(n => !e.style.getPropertyPriority(n)));
+      if (!inl.size) continue; const who = e.tagName.toLowerCase() + [...e.classList].map(c => '.' + c).join('');
+      for (const d of ready) { const hit = d.longs.filter(l => inl.has(l)); if (!hit.length) continue;
+        let m = false; for (const s of d.sels) { try { if (e.matches(s)) { m = true; break; } } catch {} }
+        if (m) out.push(`${d.file}|${d.selector}|${d.prop}|${hit.join(',')}|${who}|${e.style.getPropertyValue(hit[0])}`); } }
+    return out; }, CDECLS).catch(e => ['ERR ' + e.message]);
+  for (const k of r) (CONF[k] ||= []).length < 3 && CONF[k].push(where); };
 const traceScan = async () => { if (!process.env.INLINE_TRACE) return; const r = await p.evaluate(() => { const o = [];
   for (const e of document.querySelectorAll('[style]')) for (let i = 0; i < e.style.length; i++) o.push(`attr|-|${e.style[i]}|${e.tagName.toLowerCase()}${[...e.classList].map(c => '.' + c).join('')}`);
   return o.concat((window.__inlLog ? window.__inlLog() : []).map(([k]) => k)); }).catch(() => []); for (const k of r) TRACE[k] = 1; };
@@ -76,7 +96,7 @@ props = await (async () => { await p.goto(B + '/app.html'); await p.waitForSelec
 cdp = await ctx.newCDPSession(p);
 const fnv = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36); };
 const grab = async () => {
-  await traceScan();
+  await traceScan(); await conflictScan(grab.where || '?');
   const snap = await cdp.send('DOMSnapshot.captureSnapshot', { computedStyles: props });
   const S = snap.strings, d = snap.documents[0], N = d.nodes, str = i => i < 0 ? '' : S[i];
   const styleOf = new Map(); d.layout.nodeIndex.forEach((ni, k) => { if (!styleOf.has(ni)) styleOf.set(ni, d.layout.styles[k]); });
@@ -126,10 +146,11 @@ for (const [m, a] of menu) {
   await p.waitForTimeout(700);
   await p.evaluate(() => { document.activeElement?.blur?.(); window.scrollTo(0, 0); });
   await p.waitForTimeout(300); await p.evaluate(() => document.activeElement?.blur?.());
-  const g = await grab(); Object.assign(styles, g.dict);
+  grab.where = where; const g = await grab(); Object.assign(styles, g.dict);
   screens.push({ where, els: g.els });
 }
-await appStates(p, async where => { const g = await grab(); Object.assign(styles, g.dict); screens.push({ where, els: g.els }); });
+await appStates(p, async where => { grab.where = where; const g = await grab(); Object.assign(styles, g.dict); screens.push({ where, els: g.els }); });
+if (CDECLS) fs.writeFileSync(process.env.CONFLICTS_OUT || outFile.replace(/\.json\.gz$/, '') + '.conflicts.json', JSON.stringify(CONF, null, 0));
 if (process.env.INLINE_TRACE) fs.writeFileSync(process.env.INLINE_TRACE, JSON.stringify(Object.keys(TRACE).sort()));
 fs.writeFileSync(outFile, zlib.gzipSync(JSON.stringify({ company: cid, scheme, width: W, props, styles, screens })));
 console.log(`${screens.length} screens (${screens.filter(s => s.skipped).length} skipped), ${screens.reduce((n, s) => n + (s.els?.length || 0), 0)} elements, ${Object.keys(styles).length} distinct styles → ${outFile}`);
