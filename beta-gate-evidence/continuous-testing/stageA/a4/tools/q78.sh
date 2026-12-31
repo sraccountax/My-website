@@ -1,7 +1,7 @@
 #!/bin/bash
 # Stage A A2 proof on gate2: Q7 screenshots and Q8 axe for R247 styles (base) and the cand3r247 styles (cand), one job at a time.
-set -u; S=/tmp/claude-0/-home-user-My-website/834fb1bf-17e8-5e8f-899f-8d592ddf4b34/scratchpad; C=${CAND:?}; O=/srv/gate2/styles/q78r247; mkdir -p $O
-R=r247a; M=/srv/gate2/round-$R/crawl-par4; eval "$(grep -m1 '^L=' /srv/gate2/round-$R/round.log | tr ' ' '\n' | grep -E '^L=company_[0-9a-f]{32}$')"
+set -u; S=$(dirname $(readlink -f $0)); C=${CAND:?}; O=/srv/gate2/styles/q78r247; mkdir -p $O
+R=${ROUND:-r248a}; M=/srv/gate2/round-$R/crawl-par4; eval "$(grep -m1 '^L=' /srv/gate2/round-$R/round.log | tr ' ' '\n' | grep -E '^L=company_[0-9a-f]{32}$')"
 cd /srv/gate/t && . ./gate2-env.sh && . ./test-creds.env
 for v in ${VARIANTS:-base cand}; do X=; A=; [ $v != base ] && { X=$C; A=${APP:-}; }
   for st in "light 1440" "dark 1440" "light 390" "light 768" "light 1920"; do set -- $st; c=$2; [ $1 = dark ] && cf=owner-full-side-dark-1440-canada || cf=owner-full-side-light-$2-canada

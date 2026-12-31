@@ -9,7 +9,7 @@ ZIP="$1"; TAG="$2"
 bad=$(zipinfo "$ZIP" | awk 'NR>2 && $1 ~ /^-/ && $1 !~ /^-rw-r--r--/' | wc -l); echo "ZIP-PERMS: $bad file entries not 0644" | tee /srv/gate/zip-perms.txt
 bash /srv/gate/t/reset.sh "$ZIP" "$TAG"
 # R226: keep a slow-query log with plans for every gate (statements over 5 s), copied to the evidence at the end.
-: > /var/lib/mysql/vm-slow.log; mysql -e "SET GLOBAL log_output='FILE'; SET GLOBAL long_query_time=5; SET GLOBAL log_slow_verbosity='query_plan,explain'; SET GLOBAL slow_query_log=1"
+: > /var/lib/mysql/vm-slow.log; chown mysql:mysql /var/lib/mysql/vm-slow.log; mysql -e "SET GLOBAL log_output='FILE'; SET GLOBAL long_query_time=5; SET GLOBAL log_slow_verbosity='query_plan,explain'; SET GLOBAL slow_query_log=1"
 bash /srv/gate/t/paths.sh > /dev/null 2>&1; tail -1 /srv/gate/ev/paths.txt
 cd /srv/gate/t && bash run-all.sh > /srv/gate/ev/run-all.log 2>&1
 # R227 G-13: the R144 journeys need the MFA helper like every other suite (the owner has MFA after 34-mfa); their output

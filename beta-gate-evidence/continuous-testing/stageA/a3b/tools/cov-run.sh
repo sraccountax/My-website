@@ -1,7 +1,7 @@
 #!/bin/bash
 # A3b: rule-usage coverage over 10 setups on gate2, one at a time.
 set -u; exec 9>/srv/gate2/styles/cov-run.lock; flock -n 9 || { echo "cov-run already running"; exit 1; }  # one browser job at a time
-X=$(dirname $(readlink -f $0)); O=${COV_OUT:-/srv/gate2/styles/cov}; mkdir -p $O; R=r247a; M=/srv/gate2/round-$R/crawl-par4
+X=$(dirname $(readlink -f $0)); O=${COV_OUT:-/srv/gate2/styles/cov}; mkdir -p $O; R=${ROUND:-r248a}; M=/srv/gate2/round-$R/crawl-par4
 eval "$(grep -m1 '^L=' /srv/gate2/round-$R/round.log | tr ' ' '\n' | grep -E '^(L|INE|UK)=company_[0-9a-f]{32}$')"
 cd /srv/gate/t && . ./gate2-env.sh && . ./test-creds.env
 S=${FROM:-}  # FROM=<setup name> skips the setups before it

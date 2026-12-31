@@ -52,7 +52,22 @@ if (process.env.CSS_DIR) await ctx.route(/\/assets\/[^/?]+\.css(\?|$)/, async ro
   return fs.existsSync(f) ? route.fulfill({ status: 200, contentType: 'text/css', body: fs.readFileSync(f) }) : route.continue();
 });
 if (process.env.APP_HTML) await ctx.route(/\/app\.html(\?|$)/, route => route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: fs.readFileSync(process.env.APP_HTML) })); // candidate app.html (its inline <style>), served without touching the server
+// A4 L3: INLINE_TRACE=<file> records every inline style the app sets (style attribute or element.style from script, with the
+// script line) and every [style] element present at each captured state, so each !important flag can be checked against them.
+const TRACE = {}; if (process.env.INLINE_TRACE) await ctx.addInitScript(() => { const own = new WeakMap(), log = new Map();
+  for (const P of [HTMLElement.prototype, SVGElement.prototype]) { const d = Object.getOwnPropertyDescriptor(P, 'style'); if (!d || !d.get) continue;
+    Object.defineProperty(P, 'style', { ...d, get() { const s = d.get.call(this); own.set(s, this); return s; } }); }
+  const rec = (decl, prop) => { const el = own.get(decl); const st = (new Error().stack || '').split('\n').slice(3).join(' ');
+    const m = st.match(/\/(assets\/[^?:)\s]+|app\.html)[^:\s]*:(\d+):(\d+)/); const site = m ? `${m[1]}:${m[2]}` : '?';
+    const k = `js|${site}|${prop}|${el ? el.tagName.toLowerCase() + [...el.classList].map(c => '.' + c).join('') : '?'}`; log.set(k, (log.get(k) || 0) + 1); };
+  const C = CSSStyleDeclaration.prototype; for (const n of Object.getOwnPropertyNames(C)) { const d = Object.getOwnPropertyDescriptor(C, n); if (!d || !d.set) continue;
+    Object.defineProperty(C, n, { ...d, set(v) { rec(this, n === 'cssText' ? 'cssText:' + String(v).replace(/\s+/g, '').slice(0, 160) : n); return d.set.call(this, v); } }); }
+  const sp = C.setProperty; C.setProperty = function (p, ...a) { rec(this, p); return sp.call(this, p, ...a); };
+  window.__inlLog = () => [...log.entries()]; });
 const p = await ctx.newPage();
+const traceScan = async () => { if (!process.env.INLINE_TRACE) return; const r = await p.evaluate(() => { const o = [];
+  for (const e of document.querySelectorAll('[style]')) for (let i = 0; i < e.style.length; i++) o.push(`attr|-|${e.style[i]}|${e.tagName.toLowerCase()}${[...e.classList].map(c => '.' + c).join('')}`);
+  return o.concat((window.__inlLog ? window.__inlLog() : []).map(([k]) => k)); }).catch(() => []); for (const k of r) TRACE[k] = 1; };
 let grabLater;
 let props, cdp;
 const FREEZE = '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}';
@@ -61,6 +76,7 @@ props = await (async () => { await p.goto(B + '/app.html'); await p.waitForSelec
 cdp = await ctx.newCDPSession(p);
 const fnv = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36); };
 const grab = async () => {
+  await traceScan();
   const snap = await cdp.send('DOMSnapshot.captureSnapshot', { computedStyles: props });
   const S = snap.strings, d = snap.documents[0], N = d.nodes, str = i => i < 0 ? '' : S[i];
   const styleOf = new Map(); d.layout.nodeIndex.forEach((ni, k) => { if (!styleOf.has(ni)) styleOf.set(ni, d.layout.styles[k]); });
@@ -114,6 +130,7 @@ for (const [m, a] of menu) {
   screens.push({ where, els: g.els });
 }
 await appStates(p, async where => { const g = await grab(); Object.assign(styles, g.dict); screens.push({ where, els: g.els }); });
+if (process.env.INLINE_TRACE) fs.writeFileSync(process.env.INLINE_TRACE, JSON.stringify(Object.keys(TRACE).sort()));
 fs.writeFileSync(outFile, zlib.gzipSync(JSON.stringify({ company: cid, scheme, width: W, props, styles, screens })));
 console.log(`${screens.length} screens (${screens.filter(s => s.skipped).length} skipped), ${screens.reduce((n, s) => n + (s.els?.length || 0), 0)} elements, ${Object.keys(styles).length} distinct styles → ${outFile}`);
 await b.close();
