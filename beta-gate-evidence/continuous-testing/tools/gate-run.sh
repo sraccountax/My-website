@@ -19,4 +19,7 @@ rm -f /srv/gate/ev/r144ui.json; for v in '1440 900 desk' '390 844 phone'; do NOD
 grep -E "^(FAIL|BLOCKED)" /srv/gate/ev/run-all.log | head -20
 python3 aggregate.py | head -2
 cp /var/lib/mysql/vm-slow.log /srv/gate/ev/slow-queries.log 2>/dev/null; echo "SLOW-QUERIES: $(grep -c Query_time /var/lib/mysql/vm-slow.log 2>/dev/null)"
+# The gate tail: UI matrix, swipe-trap scan and the R118 -> package upgrade (UPG). run-all.sh and the lines above already ran
+# the e2e suites and the R144 journeys, so those tail steps are marked done.
+printf 'e2e\njourneys\n' > /srv/gate/ev/.tail-state; bash /srv/gate/t/gate-tail.sh "$ZIP" > /srv/gate/ev/tail-run.log 2>&1; tail -3 /srv/gate/ev/tail-run.log
 echo GATE-RUN-DONE

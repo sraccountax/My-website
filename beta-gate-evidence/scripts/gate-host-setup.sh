@@ -125,7 +125,12 @@ for d in r165 r166 r167 r168 r169 r170 r171 r172 r174; do cp $EV/$d/*.mjs $EV/$d
 # other subfolders (limits/seed.mjs, perf/seed.mjs) only go to their own folder: matching them by name alone overwrote vol/seed.mjs.
 overlay(){ cp -r $1/. $G/t/; find $1 -maxdepth 1 -type f -name '*.mjs' | while read f; do b=${f##*/}; for t in $G/t/$b $G/t/e2e/$b $G/t/vol/$b $G/t/e2e/${b#e2e-}; do [ -f $t ] && cp $f $t; done; done
   [ -d $1/vol ] && find $1/vol -maxdepth 1 -type f -name '*.mjs' | while read f; do [ -f $G/t/${f##*/} ] && cp $f $G/t/${f##*/}; done; true; }
-for d in $(cd $EV && ls -d r[0-9]*/tests r215-audit/tests-updated 2>/dev/null | sort -V); do overlay $EV/$d; done
+# The R215 audit keeps its suite at the top of its folder, and the R216 and R217 reviews keep theirs in tests/ of folders named
+# r216-orders and r217-review, which the r[0-9]*/tests pattern misses.
+cp $EV/r215-audit/85-r215.mjs $G/t/
+for d in $(cd $EV && ls -d r[0-9]*/tests r215-audit/tests-updated r216-orders/tests r217-review/tests 2>/dev/null | sort -V); do overlay $EV/$d; done
+# axe-core for the accessibility suites (87-r216ui, q8-axe).
+mkdir -p $G/tools-q; [ -f $G/tools-q/node_modules/axe-core/axe.min.js ] || (cd $G/tools-q && npm install --silent --no-audit --no-fund axe-core@4)
 overlay $EV/continuous-testing/tools
 echo -n "$(cat $G/sr-accountax-private/.setup-key)" > $G/t/.setup-key
 

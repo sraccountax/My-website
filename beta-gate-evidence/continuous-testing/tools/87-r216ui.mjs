@@ -3,7 +3,7 @@ import {chromium} from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import {S, sql, rec, save, need} from './lib.mjs';
 import fs from 'fs';
 const A = 'R216UI';
-const AXE = fs.readFileSync('/tmp/claude-0/-home-user-My-website/834fb1bf-17e8-5e8f-899f-8d592ddf4b34/scratchpad/axe/node_modules/axe-core/axe.min.js', 'utf8');
+const AXE = fs.readFileSync('/srv/gate/tools-q/node_modules/axe-core/axe.min.js', 'utf8');
 let CUR = null;
 const t = async (id, title, fn) => { try { const r = await fn(); rec(id, A, title, r.ok ? 'PASS' : 'FAIL', r.info); return r.ok; } catch (e) { let txt = ''; try { if (CUR) { await CUR.screenshot({path: `/srv/gate/ev/shots/r216-fail-${id}.png`}); txt = (await CUR.evaluate(() => [...document.querySelectorAll('.tegh-toast,[role=alert],[role=status]')].map(x => x.innerText).join(' | '))).slice(0, 300); } } catch (x) {} rec(id, A, title, 'FAIL', String(e.message || e).slice(0, 400) + ' | ' + txt); return false; } };
 const gl = (co, code) => Number(sql(`SELECT COALESCE(SUM(jl.debit_cents-jl.credit_cents),0) FROM journal_lines jl JOIN journal_entries je ON je.id=jl.journal_entry_id JOIN accounts a ON a.id=jl.account_id WHERE je.company_id='${co}' AND je.status='posted' AND a.code='${code}'`));
