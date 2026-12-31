@@ -1,3 +1,4 @@
+@layer tegh-stack {
 /* R32: connected workspace navigation, report discovery, and reachable overlays. */
 html[data-tegh-shell] .r32-module-overview { display:grid;gap:12px;align-content:start; }
 html[data-tegh-shell] .r32-module-overview>.srp-sites-module-section-card { min-width:0; }
@@ -28,7 +29,6 @@ html[data-tegh-shell] .r32-report-list b { font-size:14px;line-height:1.35; }
 html[data-tegh-shell] .r32-report-list small { color:var(--tegh-muted);font-size:12px;line-height:1.35;white-space:normal; }
 html[data-tegh-shell] .r32-report-arrow { flex:none;color:var(--tegh-accent);font-size:18px; }
 html[data-tegh-shell] .r32-report-group[hidden],html[data-tegh-shell] .r32-report-list button[hidden] { display:none!important; }
-
 /* The sign-in shell uses the same palette as the accounting workspace. */
 html[data-tegh-design="living-ledger"] .sr-gate { background:var(--tegh-canvas);color:var(--tegh-text); }
 html[data-tegh-design="living-ledger"] .sr-gate-brand>b { background:#102f31 url('/assets/tegh-mark.svg') center/cover no-repeat; }
@@ -69,12 +69,10 @@ html[data-tegh-shell] .tegh-guided-report-icon { background:var(--tegh-accent-so
 html[data-tegh-shell] .tegh-guided-more-reports { margin-top:12px;padding:12px 14px;background:var(--tegh-surface);border-color:var(--tegh-line);border-radius:11px; }
 html[data-tegh-shell] .tegh-guided-more-reports>div>button { background:var(--tegh-surface);border-color:var(--tegh-line);color:var(--tegh-text); }
 html[data-tegh-shell] .tegh-guided-more-reports>div>button small { color:var(--tegh-muted);font-size:12px; }
-
 /* Report rows share a legacy three-column grid; give catalogue cards their
    own two-column layout so descriptions get the actual available width. */
 html[data-tegh-shell] .r32-report-group .r32-report-list>button { display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;overflow-wrap:normal; }
 html[data-tegh-shell] .r32-report-group .r32-report-list>button>span:first-child { width:auto;min-width:0; }
-
 /* The preferences panel is moved to the body when opened, outside the
    legacy menu's theme variables and parent-dependent typography rules. */
 html[data-tegh-shell] #tegh-overlay-root .r17-menu-panel.r31-has-profile-preferences>button { display:grid;justify-items:start;align-content:center;gap:2px; }
@@ -101,7 +99,6 @@ html[data-tegh-shell] .app [hidden] { display:none; }
 html[data-tegh-theme="dark"] .r22-filter-controls label { color:var(--tegh-muted); }
 html[data-tegh-shell][data-tegh-activity-shell="r22"] body.sr-sidebar-collapsed:not(.tegh-top-navigation-mode) .sidebar nav > button[hidden] { display:none!important; }
 html[data-tegh-shell][data-tegh-activity-shell="r22"] .r22-toolbar .r22-filter-controls > label[hidden] { display:none!important; }
-
 /* Global search lives in a compact top-bar slot. Give results a real menu
    width and let descriptions wrap without a horizontal scrollbar. */
 html[data-tegh-shell] .srp-global-search-results { left:auto;right:0;width:min(440px,calc(100vw - 24px));max-width:calc(100vw - 24px);box-sizing:border-box;overflow-x:hidden; }
@@ -109,11 +106,9 @@ html[data-tegh-shell] .srp-global-search-results>button { grid-template-columns:
 html[data-tegh-shell] .srp-global-search-results>button>span { min-width:0; }
 html[data-tegh-shell] .srp-global-search-results>button small { display:block;white-space:normal;overflow-wrap:break-word; }
 @media(max-width:600px) { html[data-tegh-shell] .srp-global-search-results { position:fixed;left:12px;right:12px;top:56px;width:auto;max-width:none; } }
-
 /* The initial Assist view has one narrow column of actions. Keep its drawer
    proportionate to that content while retaining a scrolling results region. */
 @media(min-width:701px) { html[data-tegh-shell] .tegh-assist-drawer.tegh-assist-panel { width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 32px);height:min(760px,calc(100dvh - 32px)); } }
-
 /* Learned-rule patterns can be long merchant strings. The automatic table
    layout gave that column the spare width and broke short headings into
    letters. Reserve readable columns; scroll the table on narrow screens. */
@@ -123,20 +118,17 @@ html[data-tegh-shell] [data-srp-page="tegh-learned-rules"] .srp-table :is(th,td)
 html[data-tegh-shell] [data-srp-page="tegh-learned-rules"] .srp-table th { white-space:nowrap!important; }
 html[data-tegh-shell] [data-srp-page="tegh-learned-rules"] .srp-table th:first-child { width:26%; }
 html[data-tegh-shell] [data-srp-page="tegh-learned-rules"] .srp-table th:last-child { width:13%; }
-
 /* An empty support queue should explain the next step. */
 html[data-tegh-shell] [data-srp-page="support"] .srp-support-empty { display:grid;justify-items:start;gap:8px;max-width:520px;padding:22px 8px;white-space:normal; }
 html[data-tegh-shell] [data-srp-page="support"] .srp-support-empty b { font-size:1rem;color:var(--tegh-text,#263b35); }
 html[data-tegh-shell] [data-srp-page="support"] .srp-support-empty p { margin:0;color:var(--tegh-muted,#60736e);line-height:1.5; }
 html[data-tegh-shell] [data-srp-page="support"] .srp-support-empty .srp-btn { margin-top:5px; }
-
 /* Short Day Book results size to their rows; larger reports retain the bounded table scroller. */
 @media (min-width: 768px) {
   html[data-tegh-shell] .srp-day-book.r28-daybook-compact { flex:0 0 auto;min-height:0; }
   html[data-tegh-shell] .srp-day-book .r23-table-host.r28-daybook-compact { flex:0 0 auto;min-height:0; }
   html[data-tegh-shell] .srp-day-book .r23-table-host.r28-daybook-compact .r28-daybook-scroll { flex:0 1 auto;min-height:0;height:auto;max-height:360px; }
 }
-
 /* The invoice editors add status and accounting scope to the compact title.
    Keep those peers on one line so they cannot spill over the breadcrumb. */
 html[data-tegh-shell] .srp-page[data-r29-reference="bill"] .r22-toolbar-primary>.r22-title,
@@ -150,7 +142,6 @@ html[data-tegh-shell] .srp-page:is([data-r29-reference="bill"],[data-r29-referen
 @media(max-width:700px) {
   html[data-tegh-shell] .srp-page:is([data-r29-reference="bill"],[data-r29-reference="invoice"]) .r22-title .r22-applied-scope { display:none!important; }
 }
-
 /* The legacy banking table and register panels still carry light-only ink. */
 html[data-tegh-shell][data-tegh-theme="dark"] body .app .stage .srp-page .srp-register-filter {
   background:var(--tegh-surface-elevated)!important;color:var(--tegh-text);
@@ -185,7 +176,6 @@ html[data-tegh-shell][data-tegh-theme="dark"] .r19-dashboard .tegh-r17-profit-ch
 html[data-tegh-shell][data-tegh-theme="dark"] .r19-dashboard .tegh-r17-profit-chart .r19-net-line {
   color:#a5b4fc;stroke:currentColor;
 }
-
 /* At narrower widths the invoice preview moves below the entry card. Give
    each grid track its content height and scroll before the action footer. */
 html[data-tegh-shell] .srp-page[data-r29-reference="invoice"] .r29-invoice-layout,
@@ -197,7 +187,6 @@ html[data-tegh-shell][data-tegh-theme="dark"] .srp-page .srp-status.posted {
   color:var(--tegh-text);background:var(--tegh-accent-soft)!important;
   border-color:var(--tegh-line)!important;
 }
-
 /* Linked accounting notes: compact form, clear ledger state, and a readable mobile register. */
 .srp-page:is([data-srp-page="customer-notes"],[data-srp-page="vendor-notes"]) .srp-page-body{min-width:0}
 .tegh-notes-workspace{min-width:0;display:grid;gap:.85rem}
@@ -230,7 +219,6 @@ html[data-tegh-shell] .sidebar nav .srp-subnav.is-open{overflow-y:auto!important
   .tegh-note-form>*,.tegh-note-filter>*{min-width:0}
   .tegh-note-filter label,.tegh-note-filter .grow{width:100%;flex:1 1 100%}
 }
-
 /* Incident detail inherited pale fact cards with pale text in dark mode. */
 html[data-tegh-theme="dark"] .srp-page[data-srp-page="system-incidents"] .srp-incident-facts>div,
 html[data-tegh-theme="dark"] .srp-page[data-srp-page="system-incidents"] .srp-incident-audit-counts span,
@@ -243,7 +231,6 @@ html[data-tegh-theme="dark"] .srp-page[data-srp-page="system-incidents"] .srp-in
 html[data-tegh-theme="dark"] .srp-page[data-srp-page="system-incidents"] .srp-incident-audit-filters :is(input,select){
   background:var(--tegh-surface,#17332e)!important;color:var(--tegh-text,#edf7f3)!important;border-color:var(--tegh-line,#35564f)!important
 }
-
 /* Notes retain a real accounting table; the generic card conversion wastes
    the laptop viewport and previously produced pale cells in dark mode. */
 html[data-tegh-design] .srp-page:is([data-srp-page="customer-notes"],[data-srp-page="vendor-notes"]) .srp-table-wrap{
@@ -265,7 +252,6 @@ html[data-tegh-design] .srp-page:is([data-srp-page="customer-notes"],[data-srp-p
 html[data-tegh-design] .srp-page:is([data-srp-page="customer-notes"],[data-srp-page="vendor-notes"]) .tegh-note-table .srp-actions{display:flex!important;flex-wrap:wrap!important;gap:.25rem!important}
 html[data-tegh-design] .srp-page:is([data-srp-page="customer-notes"],[data-srp-page="vendor-notes"]) .tegh-note-table .srp-btn{padding:.32rem .45rem!important;min-height:2rem!important;font-size:.75rem!important}
 @media(max-width:850px){html[data-tegh-design] .srp-page:is([data-srp-page="customer-notes"],[data-srp-page="vendor-notes"]) table.tegh-note-table{min-width:940px!important}}
-
 /* Keep a note's identity, ledger state, and actions together on phones. */
 .tegh-note-cards{display:none}
 @media(max-width:850px){
@@ -292,10 +278,8 @@ html[data-tegh-design] .srp-page:is([data-srp-page="customer-notes"],[data-srp-p
   .tegh-note-card .srp-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:0}
   .tegh-note-card .srp-btn{min-width:0;min-height:2.65rem;padding:.45rem .65rem}
 }
-
 .srp-page:is([data-srp-page="customer-notes"],[data-srp-page="vendor-notes"]) .tegh-note-table td small{display:block;margin-top:.3rem;line-height:1.35}
 .srp-page:is([data-srp-page="customer-notes"],[data-srp-page="vendor-notes"]) .tegh-note-settlement-scope{line-height:1.5}
-
 /* Payroll remittance uses legacy light form cards. Keep its labels and
    summary legible when the application is in dark mode. */
 html[data-tegh-theme="dark"] .srp-page[data-srp-page="payroll-remittance"] [data-remittance-form] > label{
@@ -314,7 +298,6 @@ html[data-tegh-theme="dark"] .srp-page[data-srp-page="payroll-remittance"] [data
   border-color:var(--tegh-line,#345048)!important;
   color:var(--tegh-text,#edf7f3)!important
 }
-
 /* R118: Invoice / Credit & Debit Notes tab strip */
 .tegh-doc-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:14px 0;padding:7px;border:1px solid var(--tegh-border);border-radius:var(--tegh-radius);background:var(--tegh-surface-mist)}
 .tegh-doc-tabs button{display:flex;align-items:center;justify-content:center;min-height:46px;padding:9px 12px;border:1px solid transparent;border-radius:var(--tegh-radius-sm);background:transparent;color:var(--tegh-muted);font-weight:750;cursor:pointer;text-align:center}
@@ -326,6 +309,6 @@ html[data-tegh-theme="dark"] .srp-page[data-srp-page="payroll-remittance"] [data
 .r186-unpost .r186-effects-wrap{margin:0 22px}
 .r186-unpost .r186-effects{margin:.4rem 0 1rem;padding-left:1.15rem;line-height:1.45}
 .r186-unpost .r186-effects li{margin:.2rem 0}
-
 /* R221 L-27: the section count badge was 8px in a colour close to the background; make it readable in every theme. */
 html[data-tegh-shell] .r32-module-overview .srp-sites-section-count[data-r221-count]{padding:4px 10px;border:1px solid var(--tegh-line);background:transparent;color:var(--tegh-muted);font:600 11px/1.2 Arial,sans-serif;text-transform:none;letter-spacing:0;white-space:nowrap}
+}

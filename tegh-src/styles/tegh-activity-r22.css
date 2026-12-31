@@ -1,3 +1,4 @@
+@layer tegh-stack {
 /* Tegh R22 ActivityShell. Unlayered component rules own layout; the frozen
    predecessors live in tegh-legacy. No zoom, scale, or horizontal clipping. */
 :root[data-tegh-activity-shell="r22"] {
@@ -627,7 +628,6 @@ html[data-tegh-activity-shell="r22"] [data-remittance-form]>[data-remittance-tot
 html[data-tegh-activity-shell="r22"] .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
 @media(max-width:899px){html[data-tegh-activity-shell="r22"] [data-remittance-form].r22-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-tegh-activity-shell="r22"] .r22-mode{font-size:.75rem;padding:4px}}
 @media(max-width:599px){html[data-tegh-activity-shell="r22"] [data-remittance-form].r22-form-grid{grid-template-columns:1fr}html[data-tegh-activity-shell="r22"] .r22-mode{display:none}}
-
 /* Intrinsic controls: never trade clipped actions for a nominal single row. */
 html[data-tegh-activity-shell="r22"] .r22-toolbar :is(button,.srp-btn,summary){flex-shrink:0;white-space:nowrap;height:36px;min-height:36px;max-height:none}
 html[data-tegh-activity-shell="r22"] .r22-toolbar label:has(select){min-width:88px}
@@ -649,7 +649,6 @@ html[data-tegh-activity-shell="r22"] .tegh-recon-side .r15-recon-table .status-c
 html[data-tegh-activity-shell="r22"] .tegh-recon-side .r15-recon-table td:nth-child(2){white-space:nowrap}
 @media(max-width:1199px){html[data-tegh-activity-shell="r22"] [data-bill-form].r22-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:599px){html[data-tegh-activity-shell="r22"] [data-bill-form].r22-form-grid{grid-template-columns:1fr}html[data-tegh-activity-shell="r22"] [data-bill-form].r22-form-grid>.full{grid-column:auto}}
-
 /* Genuine source queue / selected review, with independent, labelled scrollers. */
 html[data-tegh-activity-shell="r22"] .r22-review-split{display:grid;grid-template-columns:240px minmax(0,1fr);gap:12px;flex:1;min-height:0}
 html[data-tegh-activity-shell="r22"] .r22-review-queue,html[data-tegh-activity-shell="r22"] .r22-review-detail{min-width:0;min-height:0;overflow:auto;padding:0;scrollbar-gutter:stable}
@@ -678,12 +677,10 @@ html[data-tegh-activity-shell="r22"] .r22-advanced-directory .sra-field{grid-col
 html[data-tegh-activity-shell="r22"] .r22-advanced-directory .sra-actions{grid-column:1/-1}
 @media(max-width:1099px){html[data-tegh-activity-shell="r22"] .r22-review-split{grid-template-columns:180px minmax(0,1fr)}html[data-tegh-activity-shell="r22"] .r22-review-detail .srp-form,html[data-tegh-activity-shell="r22"] .r22-advanced-directory .sra-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:699px){html[data-tegh-activity-shell="r22"] .r22-review-split{display:flex;flex-direction:column;gap:8px}html[data-tegh-activity-shell="r22"] .r22-review-queue{max-height:120px;flex:none}html[data-tegh-activity-shell="r22"] .r22-review-detail{flex:1}html[data-tegh-activity-shell="r22"] .r22-review-detail .srp-form,html[data-tegh-activity-shell="r22"] .r22-advanced-directory .sra-form{grid-template-columns:1fr}}
-
 html[data-tegh-activity-shell="r22"] [data-r22-kind="reconciliation"] .tegh-recon-side>header{height:34px;min-height:34px;padding:2px 6px}
 html[data-tegh-activity-shell="r22"] [data-r22-kind="payment-form"] .srp-bank-source{padding:8px 10px}
 html[data-tegh-activity-shell="r22"] [data-r22-kind="payment-form"] .srp-bank-source>label{display:flex;flex-direction:column;gap:4px}
 @media(prefers-reduced-motion:reduce){html[data-tegh-activity-shell="r22"] .r22-scroll-region{scroll-behavior:auto}}
-
 /* Explicitly own flex direction: legacy column wrapping must never pan controls. */
 html[data-tegh-activity-shell="r22"] .r22-toolbar{flex-direction:column;justify-content:flex-start;align-content:stretch;max-width:100%}
 html[data-tegh-activity-shell="r22"] .srp-journal-grid,
@@ -713,7 +710,6 @@ html[data-tegh-activity-shell="r22"] .r22-toolbar label.grow{min-width:110px}
  html[data-tegh-activity-shell="r22"] .r22-toolbar .r22-filter-controls{width:100%;flex-wrap:wrap}
  html[data-tegh-activity-shell="r22"] .r22-toolbar .r22-filter-controls>label{flex:1 1 130px;max-width:100%}
 }
-
 html[data-tegh-activity-shell="r22"] .r22-toolbar .srp-segmented{display:flex;flex-wrap:wrap;min-width:0;width:auto;max-width:100%;gap:4px}
 html[data-tegh-activity-shell="r22"] .r22-toolbar .srp-segmented button{flex:0 1 auto;white-space:normal}
 html[data-tegh-activity-shell="r22"] .r19-detail-summary .r19-outstanding{margin:0;padding:8px;max-width:100%}
@@ -730,7 +726,6 @@ html[data-tegh-activity-shell="r22"] table.r22-stacked-table thead.r22-select-he
 /* The compact heading replaces the source duplicate; it must remain visible. */
 html[data-tegh-activity-shell="r22"] .r22-title h1{display:block;visibility:visible;min-height:20px}
 html[data-tegh-activity-shell="r22"] .r22-title h1 .r19-badge{vertical-align:middle;margin-left:4px}
-
 /* Source-context remains visible, but does not precede the records. */
 html[data-tegh-activity-shell="r22"] .r22-source-context{order:20;flex:none;display:flex;flex-direction:column;gap:4px}
 html[data-tegh-activity-shell="r22"] .r22-source-context>.srp-note{font-size:.8125rem;padding:6px 10px;line-height:1.3;margin:0}
@@ -754,7 +749,6 @@ html[data-tegh-activity-shell="r22"] .r22-expense-form .srp-kpi{padding:0;backgr
 html[data-tegh-activity-shell="r22"] .r22-expense-form .srp-kpi b{font-size:.9375rem}
 @media(max-width:1099px){html[data-tegh-activity-shell="r22"] .r22-expense-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:599px){html[data-tegh-activity-shell="r22"] .r22-expense-form{grid-template-columns:1fr}html[data-tegh-activity-shell="r22"] .r22-expense-form>.full{grid-column:auto}html[data-tegh-activity-shell="r22"] .srp-import-dropzone{display:flex;flex-direction:column;align-items:stretch}}
-
 /* Genuine preview dialog: one vertical content owner, preserved approvals. */
 html[data-tegh-activity-shell="r22"] .tegh-import-verification-scrim{padding:16px;box-sizing:border-box}
 html[data-tegh-activity-shell="r22"] .r22-overlay{display:flex;flex-direction:column;width:min(1400px,100%);max-width:100%;min-width:0;height:min(860px,calc(100dvh - 32px));max-height:calc(100dvh - 32px);padding:0;overflow:visible;background:white}
@@ -775,7 +769,6 @@ html[data-tegh-activity-shell="r22"] .r22-overlay>footer .srp-actions{flex-wrap:
 html[data-tegh-activity-shell="r22"] .r20-profit-table thead tr,html[data-tegh-activity-shell="r22"] .r20-profit-table thead th{height:40px;min-height:40px;padding-block:8px}
 html[data-tegh-activity-shell="r22"] .r20-profit-table .r20-section,html[data-tegh-activity-shell="r22"] .r20-profit-table .r20-section th{height:24px;min-height:24px;padding:3px 8px;font-size:.875rem}
 @media(max-width:599px){html[data-tegh-activity-shell="r22"] .tegh-import-verification-scrim{padding:8px}html[data-tegh-activity-shell="r22"] .r22-overlay{height:calc(100dvh - 16px);max-height:calc(100dvh - 16px)}html[data-tegh-activity-shell="r22"] .r22-overlay>footer{display:block}html[data-tegh-activity-shell="r22"] .r22-overlay>footer p{max-width:none;margin-bottom:8px}html[data-tegh-activity-shell="r22"] .r22-overlay>header,html[data-tegh-activity-shell="r22"] .r22-overlay>footer,html[data-tegh-activity-shell="r22"] .r22-overlay .tegh-import-review-body{padding:8px}html[data-tegh-activity-shell="r22"] .r22-overlay .tegh-import-verification-search span{flex-wrap:wrap}html[data-tegh-activity-shell="r22"] .r22-overlay .tegh-import-selection-bar .srp-actions{flex-wrap:wrap}}
-
 html[data-tegh-activity-shell="r22"] .r22-trailing-warning{order:30;flex:none;padding:6px 10px;font-size:.8125rem;line-height:1.35;margin:4px 0 0}
 html[data-tegh-activity-shell="r22"] .r22-trailing-warning p{margin:0;font-size:inherit;line-height:inherit}
 html[data-tegh-activity-shell="r22"] .r22-opening-date-summary{order:-1;flex:1;justify-content:flex-start;background:none;border:0;padding:4px 8px;margin:0;min-width:0;font-size:.8125rem}
@@ -783,7 +776,6 @@ html[data-tegh-activity-shell="r22"] [data-srp-page="gifi-report"] .r22-workspac
 html[data-tegh-activity-shell="r22"] .r22-analysis-view [role=tablist]{display:flex;flex-direction:column;gap:4px}
 html[data-tegh-activity-shell="r22"] .r22-analysis-view [role=tab]{width:100%;text-align:left}
 html[data-tegh-activity-shell="r22"] table.r22-stacked-table thead.r22-select-head .r22-header-control:after{content:attr(data-r22-select-label)}
-
 html[data-tegh-activity-shell="r22"] .r22-record-scope{display:block;max-width:220px;overflow-wrap:anywhere;line-height:1.15}
 html[data-tegh-activity-shell="r22"] .r22-title:has(.r22-record-scope){max-width:240px;min-width:0}
 html[data-tegh-activity-shell="r22"] .r22-title .r22-record-scope{font-size:.8125rem;max-height:none}
@@ -791,29 +783,24 @@ html[data-tegh-activity-shell="r22"] .r22-advanced-summary{display:grid;grid-tem
 html[data-tegh-activity-shell="r22"] .r22-advanced-summary>div{min-width:0;width:auto}
 html[data-tegh-activity-shell="r22"] .r22-advanced-summary strong{font-size:.9375rem;white-space:nowrap}
 @media(max-width:899px){html[data-tegh-activity-shell="r22"] .r22-advanced-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
 html[data-tegh-activity-shell="r22"] .r22-analysis-controls{display:flex;align-items:center;min-width:160px;max-width:260px;gap:8px;padding:0;margin:0;border:0;background:none}
 html[data-tegh-activity-shell="r22"] .r22-analysis-controls label{display:flex;flex-direction:column;gap:2px;min-width:0;width:100%;font-size:.8125rem}
 html[data-tegh-activity-shell="r22"] .r22-analysis-controls select{min-width:0;width:100%;height:32px}
 html[data-tegh-activity-shell="r22"] .r22-analysis-controls .srp-actions:empty{display:none}
 html[data-tegh-activity-shell="r22"] .r22-analysis-view>summary{max-width:150px;white-space:normal;line-height:1.15}
 html[data-tegh-activity-shell="r22"] [data-srp-page="financial-analyst"] [data-fa-run]{max-width:160px;white-space:normal;line-height:1.15}
-
 html[data-tegh-activity-shell="r22"] .r22-report-pagination{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:6px 10px;flex:none;min-width:0;border-top:1px solid #d6e3df;font-size:.8125rem}
 html[data-tegh-activity-shell="r22"] .r22-report-pagination>div{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0}
 html[data-tegh-activity-shell="r22"] .r22-report-pagination label{display:flex;align-items:center;gap:4px;margin:0}
 html[data-tegh-activity-shell="r22"] .r22-report-pagination input{width:64px;min-width:0;height:32px;font-size:.875rem}
 html[data-tegh-activity-shell="r22"] .r22-report-pagination button{padding:4px 8px;min-height:32px;height:32px}
 html[data-tegh-activity-shell="r22"] .r22-analysis-controls{min-width:128px}
-
 html[data-tegh-activity-shell="r22"] .r22-toolbar .srp-sites-catalogue-search{display:flex;align-items:center;gap:8px;padding:0;margin:0;min-width:160px;max-width:320px;line-height:1.2}
 html[data-tegh-activity-shell="r22"] .r22-toolbar .srp-sites-catalogue-search>span{font-size:.8125rem;text-transform:none;letter-spacing:normal;white-space:nowrap}
 html[data-tegh-activity-shell="r22"] .r22-toolbar .srp-sites-catalogue-search>div{display:flex;align-items:center;min-width:0;padding:0;gap:0;border:0}
 html[data-tegh-activity-shell="r22"] .r22-toolbar .srp-sites-catalogue-search>div>b{display:none}
 html[data-tegh-activity-shell="r22"] .r22-toolbar .srp-sites-catalogue-search input{margin:0;height:32px;min-width:0;max-width:220px;padding:6px 8px}
-
 html[data-tegh-activity-shell="r22"] [data-srp-page="gifi-report"] .tegh-authoritative-table thead th{height:36px;min-height:36px;padding:6px 8px;font-size:.875rem}
-
 /* R22 Financial Analyst: native-width graph, exact readable HTML values. */
 html[data-tegh-activity-shell="r22"] .r22-forecast-chart{width:100%;min-width:0;max-width:100%;overflow:visible;margin:0;min-height:0}
 html[data-tegh-activity-shell="r22"] .r22-forecast-chart figcaption{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;margin-bottom:8px}
@@ -831,13 +818,11 @@ html[data-tegh-activity-shell="r22"] .tegh-review-queue-head .tegh-review-tabs{d
 html[data-tegh-activity-shell="r22"] .tegh-review-queue-head .tegh-review-tabs button{flex:1 0 auto;min-width:max-content;white-space:nowrap;word-break:normal;overflow-wrap:normal;gap:6px}
 html[data-tegh-activity-shell="r22"] .tegh-review-tabs em{flex:none;white-space:nowrap;word-break:normal;overflow-wrap:normal}
 html[data-tegh-activity-shell="r22"] .r22-toolbar [data-r20-profit-form] select[name="comparison"]{width:196px;max-width:100%}
-
 /* R28 Step 16: one stable scroll chain for reports and registers. */
 html[data-tegh-activity-shell="r22"] .r22-workspace.r22-task-grid{display:flex;flex-direction:column;min-height:0;overflow:hidden}
 html[data-tegh-activity-shell="r22"] .r22-task-grid .r22-fill-path{flex:1 1 0;min-height:0;overflow:hidden}
 html[data-tegh-activity-shell="r22"] .r22-task-grid .r23-scroll.r22-primary-scroll{flex:1 1 0;min-height:0;overflow:auto;scroll-behavior:auto!important;scrollbar-gutter:stable}
 .r23-table-meta,.r23-pagination,.r23-live{flex:0 0 auto}
-
 /* R28 Step 16: semantic theme surfaces and compact opted-in forms. */
 html[data-tegh-theme]{--color-cream:var(--tegh-surface);--color-ink:var(--tegh-text);--color-muted:var(--tegh-muted);--color-line:var(--tegh-line);--color-green-dark:var(--tegh-accent);--tegh-porcelain:var(--tegh-surface);--tegh-ink:var(--tegh-text);--tegh-ink-muted:var(--tegh-muted);--tegh-sites-ink:var(--tegh-text);--tegh-sites-muted:var(--tegh-muted)}
 html[data-tegh-theme] :is(.tegh-guided-task,.tegh-guided-home-status,.tegh-guided-shortcuts,.tegh-guided-help-strip,.srp-sites-module-section-head,.tegh-interface-choice>label,.r22-guidance,.r22-form-actions){background:var(--tegh-surface);color:var(--tegh-text)}
@@ -850,14 +835,12 @@ form[data-tegh-form-layout="compact"] .tegh-form-section{grid-column:1/-1;displa
 form[data-tegh-form-layout="compact"] .tegh-form-section>legend{padding:0 0 8px;font-weight:700}
 @media(max-width:900px){form[data-tegh-form-layout="compact"] .tegh-form-section{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){form[data-tegh-form-layout="compact"] .tegh-form-section{grid-template-columns:1fr}}
-
 /* R28 Step 16: bank reports keep all filters on one authored row. */
 .tegh-bank-report-filters{display:grid;grid-template-columns:minmax(180px,1fr) 125px 168px 168px max-content;align-items:center;gap:8px;width:100%;min-width:0}
 .tegh-bank-report-filters>label{display:flex;align-items:center;gap:6px;min-width:0}
 .tegh-bank-report-filters :is(input,select){min-width:0;width:100%}
 .tegh-bank-report-filters .r28-bank-report-search{grid-column:1/-1}
 @media(max-width:900px){.tegh-bank-report-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
 /* R28 Step 16: Cash Flow keeps warnings visible without collapsing its ledger. */
 [data-srp-page="cash-flow"] .r23-warnings{flex:0 0 auto;max-height:140px;overflow:auto}
 [data-srp-page="cash-flow"] .r23-scroll{min-height:240px}
@@ -893,7 +876,8 @@ html[data-tegh-shell] .srp-page header:has(>.r127-bank-balance)>b{white-space:no
 /* R220 L-14: report filters - a customer or vendor picker no longer stretches across the page and pushes Apply to a second line */
 html[data-tegh-shell] .srp-page-head form.r26-inline-filter>label:has(>select){flex:0 1 auto;max-width:min(420px,100%)!important}
 /* R220 L-15: the scope line above a report repeated the report card's own subtitle */
-html[data-tegh-shell] .r22-workspace>.r22-guidance:has(>.r22-recorded-scope:only-child):has(~ .srp-card){display:none} /* R220 L-21: also while the report is still loading (before its card is marked as the fill path) */
+html[data-tegh-shell] .r22-workspace>.r22-guidance:has(>.r22-recorded-scope:only-child):has(~ .srp-card){display:none}
+/* R220 L-21: also while the report is still loading (before its card is marked as the fill path) */
 /* R220 L-16: a list or report with nothing in it yet keeps its card to the size of its message instead of stretching to the bottom of the screen */
 html[data-tegh-shell] .r22-fill-path:has(tbody>tr:only-child>td[colspan]),html[data-tegh-shell] .r22-fill-path:has(tbody>tr:only-child>td[colspan]) :is(.r23-scroll,.r23-table-host,.srp-table-wrap,.tegh-authoritative-report){flex:0 0 auto!important;min-height:0!important;height:auto;max-height:none}
 html[data-tegh-shell] .r28-recon-history-card:has(tbody>tr:only-child>td[colspan]),html[data-tegh-shell] .r28-recon-history-card:has(tbody>tr:only-child>td[colspan]) :is(.r23-scroll,.r23-table-host,.srp-table-wrap){flex:0 0 auto;min-height:0;height:auto;max-height:none}
@@ -922,3 +906,4 @@ html[data-tegh-activity-shell="r22"] .r22-form-grid > .srp-form-grid {display:co
 html[data-tegh-activity-shell="r22"] .r22-form-grid > .srp-form-grid > label {display:flex;flex-direction:column;gap:4px;font-size:.875rem;line-height:1.3;min-width:0;}
 html[data-tegh-activity-shell="r22"] .r22-form-grid > .srp-form-grid > label:has(textarea) {grid-column:1/-1;}
 html[data-tegh-activity-shell="r22"] .r22-form-grid > .srp-form-grid + .srp-note {grid-column:1/-1;}
+}

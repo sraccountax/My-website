@@ -36,3 +36,7 @@ The assignment is by name, so some files are filed approximately. For example, s
 ## Add-on scripts (`addons/`)
 Shipped scripts outside the portal file are imported here, byte for byte from the last release, when one is first changed.
 The package step copies them into `assets/` and sets the release token. `tegh-activity-r22.js`: imported from R241, V-78 fix in R242.
+
+## Pages (`pages/`)
+`app.html` was imported in A4 L1 (31 Dec 2026) from the R247 build that gate2 serves. Its inline `<style>` declares the style
+sheets' cascade layer order. The package step copies it and sets the release token.

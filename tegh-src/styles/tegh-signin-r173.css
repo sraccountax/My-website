@@ -1,9 +1,9 @@
+@layer tegh-stack {
 /* R173: the sign-in, account-creation, invitation and email-code screens follow the design of sraccountax.ca
    (Manrope text, Playfair Display headings, navy, teal and gold). Only the screens shown before sign-in. */
 @font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url('/assets/marketing-r164/fonts/manrope-latin-wght-normal.woff2') format('woff2')}
 @font-face{font-family:"Playfair Display";font-style:normal;font-weight:400 900;font-display:swap;src:url('/assets/marketing-r164/fonts/playfair-display-latin-wght-normal.woff2') format('woff2')}
 html[data-tegh-design] body .sr-gate{--sr-navy:#0b2a3a;--sr-navy-2:#123f53;--sr-teal:#18a999;--sr-teal-ink:#0b665d;--sr-gold:#d8b15b;--sr-ink:#14242d;--sr-muted:#63737b;--sr-soft:#52646d;--sr-line:#dfe5e3;--sr-shadow:0 20px 60px rgba(11,42,58,.12);color-scheme:light;font-family:Manrope,Arial,sans-serif;color:var(--sr-ink);background:linear-gradient(135deg,#f8faf7 0%,#edf5f2 100%)}
-
 /* Left: the deep navy panel of the site's About section */
 html[data-tegh-design] body .sr-gate-story{position:relative;overflow:hidden;background:linear-gradient(145deg,var(--sr-navy) 0%,#123f53 58%,#1d596b 100%);color:#fff}
 html[data-tegh-design] body .sr-gate-story::before{content:"";position:absolute;width:440px;height:440px;border-radius:50%;background:rgba(24,169,153,.12);right:-150px;top:-180px;pointer-events:none}
@@ -18,7 +18,6 @@ html[data-tegh-design] body .sr-gate-story li{color:#fff;font-weight:600}
 html[data-tegh-design] body .sr-gate-story li::before{background:var(--sr-teal);color:#fff;font-weight:900}
 html[data-tegh-design] body .sr-gate-story>small{color:#8fa2aa;opacity:1;letter-spacing:.7px;text-transform:uppercase;font-size:11px}
 html[data-tegh-design] body .sr-gate-story>small::before,html[data-tegh-design] body .sr-gate-story>small::after{background:linear-gradient(90deg,var(--sr-teal),var(--sr-gold))!important}
-
 /* Right: a white card like the site's contact form */
 html[data-tegh-design] body .sr-gate-panel{position:relative;background:linear-gradient(90deg,var(--sr-teal),var(--sr-gold)) top/100% 7px no-repeat,#fff;color:var(--sr-ink);border:0;border-radius:22px;box-shadow:var(--sr-shadow);backdrop-filter:none}
 html[data-tegh-design] body .sr-gate-choice{background:#f3f7f5;border:1px solid var(--sr-line);border-radius:14px}
@@ -43,8 +42,8 @@ html[data-tegh-design] body .sr-gate-panel .sr-gate-actions :is(button,a){backgr
 html[data-tegh-design] body .sr-gate-panel .sr-gate-actions :is(button,a):hover{background:#edf6f3!important;color:var(--sr-navy)!important}
 html[data-tegh-design] body .sr-gate-panel :is(.sr-mfa-key,.sr-mfa-recovery,.srp-mfa-key,.srp-mfa-codes){background:#eef6f4!important;color:var(--sr-navy)!important}
 html[data-tegh-design] body .sr-gate-panel :is(button,a):focus-visible{outline:3px solid #087368!important;outline-offset:3px}
-
 /* While a saved session is being restored */
 html[data-tegh-design] body .sr-session-loader{background:linear-gradient(135deg,#f8faf7,#edf5f2)!important;color:#0b2a3a;font-family:Manrope,Arial,sans-serif}
 html[data-tegh-design] body .sr-session-loader h1{font-family:"Playfair Display",Georgia,serif;color:#0b2a3a}
 html[data-tegh-design] body .sr-session-loader p{color:#63737b}
+}

@@ -1,4 +1,3 @@
-/* R203b generated: brand teal re-pointed to Graphite and Copper / Carbon Dark tokens (2763 rules from 19 stylesheets). Regenerate with gen_theme_overrides.py; do not edit by hand. */
 @layer tegh-legacy{button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb, var(--copper) 60%, transparent)}}
 @layer tegh-legacy{.brand>svg{color:var(--rail-ink)}}
 @layer tegh-legacy{.btn-primary{background:var(--copper-fill);box-shadow:0 7px 16px color-mix(in srgb, var(--edge) 18%, transparent);color:var(--on-copper)}}
@@ -1331,6 +1330,8 @@ html[data-tegh-design="living-ledger"][data-tegh-shell="sites-v12"] .sidebar nav
 @layer tegh-legacy{.r20-policy{background:var(--inset);border-left:3px solid var(--edge)}}
 @layer tegh-legacy{html[data-tegh-viewport="r17"]:is([data-tegh-layout-revision="r18"],[data-tegh-layout-revision="r22"])[data-tegh-reference="r19"][data-tegh-design][data-tegh-shell] .srp-page .r20-profit-table thead th{color:var(--secondary-ink);background:var(--inset)}}
 @layer tegh-legacy{.r20-chart-disclosure summary{color:var(--graphite)}}
+@layer tegh-stack {
+/* R203b generated: brand teal re-pointed to Graphite and Copper / Carbon Dark tokens (2763 rules from 19 stylesheets). Regenerate with gen_theme_overrides.py; do not edit by hand. */
 .r20-customer-picker{border:1px solid var(--edge);color:var(--graphite);box-shadow:0 16px 55px color-mix(in srgb, var(--edge) 20%, transparent)}
 .r20-customer-picker::backdrop{background:color-mix(in srgb, var(--rail) 50%, transparent)}
 .r20-customer-picker input{border:1px solid var(--edge)}
@@ -2480,7 +2481,6 @@ html[data-tegh-design] body .tc {
   --tc-ink-3: var(--secondary-ink);
   --tc-focus: var(--copper);
 }
-
 /* R203b: tokens the generated layer below uses, and fixes it cannot derive from colours alone. */
 html[data-tegh-design] { --rail-ink: #e9e4dd; --field-edge: #8a8178; --navy: var(--rail); --tegh-forest: var(--rail); --tegh-emerald: var(--copper); }
 html[data-tegh-design][data-tegh-theme="dark"] { --rail-ink: #e9e4dd; --field-edge: #7d7f82; }
@@ -2493,7 +2493,6 @@ html[data-tegh-design][data-tegh-theme="dark"] body .srp-import-dropzone strong 
 html[data-tegh-design] body .srp-import-dropzone.drag { border-color: var(--copper) !important; background: var(--inset) !important; }
 /* Sidebar text and icons sit on the graphite rail in both themes. */
 html[data-tegh-design] body .sidebar { color: var(--rail-ink); }
-
 /* The active navigation item is copper in both themes; its label and icon use the text colour made for copper. */
 /* R208: an active sidebar or top-bar button is always a copper pill with on-copper ink (phone drawer had on-copper ink on a light surface) */
 html[data-tegh-design] body :is(.sidebar, .tegh-top-menubar) :is(button, a):is(.active, [aria-current="page"]) { background: var(--copper-fill); }
@@ -2503,17 +2502,14 @@ html[data-tegh-design] body :is(.sidebar, .tegh-top-menubar) :is(button, a):is(.
 html[data-tegh-design] body :where(.srp-page, .srp-card, .panel, .srp-modal, main) a:not([class]) { color: var(--copper); }
 /* R208: a disabled primary button keeps the legacy gradient; give it the theme's quiet disabled look */
 html[data-tegh-design] body .srp-btn:not(.secondary):not(.danger):not(.ghost):disabled { background: var(--inset) !important; color: var(--secondary-ink) !important; border-color: var(--edge) !important; box-shadow: none !important; }
-
 /* Carbon Dark: the phone bottom bar was a white strip in the dark theme (also in R201). */
 html[data-tegh-design][data-tegh-theme="dark"] body #r19-mobile-nav { background: var(--card); border-color: var(--edge); box-shadow: none; }
 html[data-tegh-design][data-tegh-theme="dark"] body #r19-mobile-nav :is(button, summary, a) { color: var(--secondary-ink); }
 html[data-tegh-design] body #r19-mobile-nav :is(button[aria-current="page"], [aria-current="page"]) { color: var(--copper); background: transparent; }
 html[data-tegh-design] body #r19-mobile-nav [aria-current="page"] * { color: var(--copper); }
-
 /* Carbon Dark: two dashboard controls kept a mint label. */
 html[data-tegh-design] body .r17-dashboard-profit label { color: var(--secondary-ink); }
 html[data-tegh-design] body .r17-dashboard-actions [data-edit-quick-actions] { color: var(--copper); }
-
 /* R204: dark active Journal Entry tab sits on light copper, so it takes the dark on-copper ink */
 html[data-tegh-design][data-tegh-theme="dark"] body .r187-je-tabs > button.active { color: var(--on-copper); }
 /* R204: two legacy white surfaces had no dark rule; copper text on them was 2:1 */
@@ -2526,7 +2522,6 @@ html[data-tegh-design] body .srp-btn:not(.secondary):not(.danger):not(.ghost):no
 html[data-tegh-design][data-tegh-theme="dark"] body .tegh-guided-task header i { background: var(--inset); color: var(--copper); }
 html[data-tegh-design][data-tegh-theme="dark"] body .tegh-health-error { background: color-mix(in srgb, #e5484d 16%, var(--card)) !important; border-color: color-mix(in srgb, #e5484d 45%, var(--edge)) !important; color: var(--graphite) !important; }
 html[data-tegh-design][data-tegh-theme="dark"] body .tegh-health-error * { color: inherit !important; }
-
 /* Let the footer share the sidebar surface in both navigation layouts. */
 html[data-tegh-design] .sidebar .side-foot { background: transparent; }
 /* R208: record and back links were legacy blue (dark #7cc9ff, light #126696/#346086), outside the teal band; one link colour in both themes */
@@ -2578,12 +2573,10 @@ html[data-tegh-design] body .sr-gate-story :is(p, small) { color: rgba(233, 228,
 html[data-tegh-design] body .sidebar :is(nav > button, nav > a, nav .srp-nav-parent, .side-foot > button):not(.active):not([aria-current="page"]) { color: var(--rail-ink); }
 /* R209: dashboard chart axis labels inherited a slate blue (#344d6b) */
 html[data-tegh-design] body .r17-dashboard svg text { fill: var(--secondary-ink); color: var(--secondary-ink); }
-
 /* R213: document views (invoice, vendor invoice, notes) kept white panels in dark mode,
    leaving light text on white. Panels follow the theme surface. */
 html[data-tegh-theme="dark"] :is(.r19-detail-grid,.r19-detail-summary,.r19-invoice-lines,.r19-detail-grid .srp-table,.r19-invoice-lines .srp-table){background:var(--card)!important;border-color:var(--edge)!important;color:var(--graphite)}
 html[data-tegh-theme="dark"] .r19-detail-summary .r19-outstanding{background:var(--inset)!important}
-
 /* R215 (accessibility audit): text contrast at least 4.5:1.
    Day Book source label "payroll" was 3.93:1 in light mode; the active Company Feed filter chip was 2.05:1 in dark mode. */
 html:not([data-tegh-theme="dark"]) .r28-daybook-source[data-source="payroll"]{color:#6f4a05}
@@ -2612,7 +2605,6 @@ html[data-tegh-theme="dark"] .r216-status[data-status="draft"]{background:#36322
 html[data-tegh-theme="dark"] .r216-status[data-status="closed"]{background:#1b2f42;color:#cfe0f1}
 html[data-tegh-theme="dark"] .r216-status[data-status="cancelled"]{background:#4a1d18;color:#f6d6d1}
 html[data-tegh-theme="dark"] .r216-facts dt{color:#bdb6ae}
-
 /* R222 U9: one tab style for every in-page tab strip (record details, settings, fixed assets, help, India pages):
    a quiet underline bar instead of grey browser buttons. */
 html[data-tegh-design] body :is(.srp-tabs,.r214-inv-tabs,.tegh-fa-tabs,.tegh-platform-tabs,.tegh-agent-tabs,.srp-support-tabs,.srp-qa-tabs,.r19-detail-tabs,.tegh-pt-tabs){display:flex;flex-wrap:wrap;gap:2px;margin:0 0 14px;padding:0;border:0!important;border-bottom:1px solid var(--edge)!important;background:transparent;box-shadow:none}
@@ -2620,13 +2612,11 @@ html[data-tegh-design] body :is(.srp-tabs,.r214-inv-tabs,.tegh-fa-tabs,.tegh-pla
 html[data-tegh-design] body :is(.srp-tabs,.r214-inv-tabs,.tegh-fa-tabs,.tegh-platform-tabs,.tegh-agent-tabs,.srp-support-tabs,.srp-qa-tabs,.r19-detail-tabs,.tegh-pt-tabs)>:is(button,a,[role="tab"]):hover{background:var(--inset)!important;color:var(--graphite)!important}
 html[data-tegh-design] body :is(.srp-tabs,.r214-inv-tabs,.tegh-fa-tabs,.tegh-platform-tabs,.tegh-agent-tabs,.srp-support-tabs,.srp-qa-tabs,.r19-detail-tabs,.tegh-pt-tabs)>:is(button,a,[role="tab"]):is(.active,[aria-selected="true"],[aria-current="page"]){color:var(--graphite);border-bottom-color:var(--copper)!important;background:transparent}
 html[data-tegh-design] body :is(.srp-tabs,.r214-inv-tabs,.tegh-fa-tabs,.tegh-platform-tabs,.tegh-agent-tabs,.srp-support-tabs,.srp-qa-tabs,.r19-detail-tabs,.tegh-pt-tabs)>:is(button,a,[role="tab"]):focus-visible{outline:2px solid var(--copper)!important;outline-offset:-2px}
-
 /* R222: a checkbox in a form grid is a normal-size box beside its words (Inventory Settings showed 40 px boxes above their labels). */
 html[data-tegh-design] body .srp-form label.srp-check{display:flex;flex-direction:row;align-items:center;gap:8px;align-self:end;min-height:40px;font-weight:500}
 html[data-tegh-design] body .srp-form label.srp-check>input[type="checkbox"]{width:18px!important;height:18px;min-width:18px;min-height:0;flex:0 0 auto;margin:0;padding:0}
 html[data-tegh-design] body .srp-form label.srp-check>span{line-height:1.35}
 html[data-tegh-design] body .srp-form label>small{display:block;margin-top:4px;color:var(--secondary-ink);font-weight:400;line-height:1.35}
-
 /* R222: payroll pages. */
 html[data-tegh-design] body .wp-payroll .wp-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}
 html[data-tegh-design] body .wp-payroll .wp-head h3{margin:0}
@@ -2655,7 +2645,6 @@ html[data-tegh-design] body .wp-payroll [data-wp-period-problem]{grid-column:1/-
 html[data-tegh-design] body .wp-payroll [data-wp-run-who]{grid-column:1/-1}
 html[data-tegh-design] body .wp-payroll .wp-run-grid thead th{white-space:normal!important;word-break:normal;overflow-wrap:break-word;min-width:0!important;max-width:110px}
 html[data-tegh-design] body .wp-payroll .wp-run-grid thead th:first-child{max-width:none}
-
 /* R224 TOP-01: with top navigation the module menus must stay on the bar. At 1440 px the long beta notice
    (234 px), a 260 px company name and a 160 px search box left room for only Banking and Receivables, and at
    1280 px for none, so every module was behind More. In top navigation the notice shows its short form, the
@@ -2669,7 +2658,6 @@ html[data-tegh-navigation-layout="top"] .topbar .srp-company-trigger b,html[data
   html[data-tegh-navigation-layout="top"] .topbar .top-actions>.srp-global-search{width:40px;min-width:40px;max-width:40px;flex:0 0 40px;padding:0;justify-content:center}
   html[data-tegh-navigation-layout="top"] .topbar .top-actions>.srp-global-search input,html[data-tegh-navigation-layout="top"] .topbar .top-actions>.srp-global-search kbd{display:none}
 }
-
 /* R224 FT-V1: first-company screen. Its copper background kept the sign-in page's dark muted text (1.1:1 to
    2.1:1), and the light question card kept the white headings and labels meant for a dark panel (1.2:1), so
    "Where is the business?", "How would you like to keep your books?", the Country label, "Signed in as", the
@@ -2687,7 +2675,6 @@ html[data-sr-first-company="1"] .auth-shell .sr-first-signout span{opacity:.92 !
 /* The Country label sat outside the card's text column, beside the select; it now sits above it like every other field. */
 .auth-shell [data-r210-country-form]{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:end}
 .auth-shell [data-r210-country-form]>label{display:grid;gap:6px;font-weight:600}
-
 /* R224 FT-V2: Guided company set-up. Question 4 had three answers in a two-answer row, so the time zone question
    fell into the 44 px number column (one word a line, its list showed "Ea"); question 5's checkbox text was squeezed
    to one word a line and ran over question 6; "Change mode" was white on cream; "Create My Company" wrapped. */
@@ -2710,7 +2697,6 @@ html[data-sr-first-company="1"] .auth-shell .sr-first-signout span{opacity:.92 !
 /* R224 TOP-01 (third step): the module menus use all the room between the company name and the actions. */
 html[data-tegh-navigation-layout="top"] .topbar .tegh-top-primary{flex:1 1 0;min-width:0;margin-left:8px;margin-right:16px;overflow:hidden}
 html[data-tegh-navigation-layout="top"] .topbar .tegh-top-primary .tegh-top-menubar{width:100%;justify-content:flex-start}
-
 /* R224 V-05: the pinned row-actions cell kept a white background on shaded rows, so on every register the row colour
    stopped about 100 px before the table's right edge while the grid lines carried on. */
 .r23-table tbody tr:nth-child(even)>td.r23-row-actions{background:var(--tegh-row-alt,#f4f2ee) !important}
@@ -2721,14 +2707,12 @@ html[data-tegh-theme="dark"] .r23-table tbody tr:nth-child(even)>td.r23-row-acti
 [data-r186-actions]{min-width:30px;min-height:28px;padding:2px 8px;font-size:16px;line-height:1;letter-spacing:.06em}
 /* R224 V-01: the button under the empty detail panel's instruction no longer touches its last line. */
 [data-r121-excluded]{margin-top:14px}
-
 /* R224 V-09: Manage Bank Accounts showed an empty 38 px frame on every role and size. The R221 rule that stopped the
    frame stretching to the page bottom (flex:0 1 auto; min-height:0) let it shrink to nothing, because a scrolling list
    counts as zero height; every account was cut off. The frame is now as tall as its accounts and scrolls only when
    they do not fit on the page. */
 .r22-workspace>.srp-card.r28-bank-directory.r22-fill-path{flex:0 0 auto;max-height:100%}
 .r22-workspace>.srp-card.r28-bank-directory .r28-bank-account-list{flex:1 1 auto;min-height:0}
-
 /* R224 V-12: the three summary tiles beside a "boundary" note (Collection Drafts, Document Intake) were so narrow
    that labels broke mid-word ("AUTOMATI / C SENDS"). Labels break between words only, and the tiles get the width
    their words need. */
@@ -2823,14 +2807,11 @@ html[data-tegh-shell] form[data-period-form]>.srp-actions{grid-column:1/-1}
 }
 @media (min-width:1100px){html[data-tegh-shell] .srp-sites-module-sections.r32-module-overview>section:not(:has(.srp-sites-module-menu-grid>:nth-child(2))) .srp-sites-module-menu-grid{grid-template-columns:minmax(0,1fr)}}
 @media (min-width:1100px){html[data-tegh-shell] .srp-sites-module-sections.r32-module-overview>section:has(.srp-sites-module-menu-grid>:nth-child(3)):not(:has(.srp-sites-module-menu-grid>:nth-child(4))) .srp-sites-module-menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-
 /* R225: a screen outside the person's role shows only its title, back button and the role message. */
 html body .srp-page[data-r225-role-locked][data-r225-role-locked] .srp-page-body :is(.tegh-page-head-actions,.r22-toolbar-controls,.srp-register-filter,.srp-report-period,.srp-actions,.r22-inline-actions,.r22-secondary-actions){display:none !important}
-
 /* R225: Tegh brief on the new dashboard */
 .r177-dash .r225-brief-host{padding:18px 20px}
 .r177-dash .r225-brief-host .r144-brief{margin:0;border:0;padding:0;background:none;box-shadow:none}
-
 /* R226 V-48: Help Centre hero text sits on the copper band, so it uses the on-copper ink */
 html body .srp-faq-hero[data-r226-faq-hero]>div>span,html body .srp-faq-hero[data-r226-faq-hero] p,html body .srp-faq-hero[data-r226-faq-hero] label,html body .srp-faq-hero[data-r226-faq-hero] label>span{color:var(--on-copper) !important;opacity:.92}
 /* R226 V-47: Account & Access table: a short value (Standard, Company Owner) wraps between words, never inside one */
@@ -2847,10 +2828,8 @@ html[data-tegh-shell] body .srp-page[data-srp-page="bank-transactions"] form.srp
 html body .srp-page b:has(>[data-native-storage-size]){display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 /* R226 V-54: Account & Access on a phone or small tablet: each card uses the full width (Company Access was 8 of 12 columns) */
 @media (max-width:760px){html body .srp-page[data-srp-page="account-access"] .srp-grid>*{grid-column:1/-1 !important}}
-
 /* R231 V-66: the count badge on an active menu item keeps dark text on its amber background (the active item's own text colour, near-white in the light theme, gave 1.66:1). */
 html[data-tegh-design] body :is(.sidebar, .tegh-top-menubar) :is(button, a):is(.active, [aria-current="page"]) > em { color: #231913; }
-
 /* R233 V-71: Reports › Audit History filters in one row with their labels above them, like the other report filters
    (they were one per row across the full width, with From / To labels beside their fields and Period / Activity above). */
 html[data-tegh-shell] body .srp-audit-filters{display:flex!important;flex-wrap:wrap;align-items:flex-end;gap:12px}
@@ -2858,3 +2837,4 @@ html[data-tegh-shell] body .srp-audit-filters>label,html[data-tegh-shell] body .
 html[data-tegh-shell] body .srp-audit-filters>label>:is(input,select),html[data-tegh-shell] body .srp-audit-filters>label.r26-inline-field>input[type="date"]{width:100%!important;min-width:0!important;max-width:none!important}
 html[data-tegh-shell] body .srp-audit-filters>button{flex:0 0 auto!important;width:auto!important}
 @media(max-width:600px){html[data-tegh-shell] body .srp-audit-filters>label,html[data-tegh-shell] body .srp-audit-filters>label.r26-inline-field{flex:1 1 100%!important}html[data-tegh-shell] body .srp-audit-filters>button{flex:1 1 100%!important;width:100%!important}}
+}

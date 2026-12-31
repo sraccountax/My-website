@@ -1,3 +1,4 @@
+@layer tegh-stack {
 /* R170 Invoice Intelligence. Uses the shell's theme variables, so light and dark follow the user's choice. */
 .ii-shell,.ii-review{display:grid;gap:14px;min-width:0}
 .ii-upload{display:grid;gap:10px}
@@ -145,3 +146,4 @@
    columns and squeeze every section (the phone search box was 95px). */
 .ii-shell{grid-template-columns:minmax(0,1fr)}
 .ii-shell>*{grid-column:1/-1;min-width:0}
+}

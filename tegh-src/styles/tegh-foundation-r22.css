@@ -1,5 +1,4 @@
-/* Tegh R22: explicit cascade ownership. See R22-CHANGES.md. */
-@layer tegh-legacy;
+@layer tegh-legacy, tegh-stack, tegh-overrides;
 @layer tegh-legacy {
 /* Original asset: tegh-app-v5990.css */
 /* Tegh 5.9.9 / Build 5960. Based on the verified 5950 application stylesheet
@@ -7476,8 +7475,9 @@ html[data-tegh-viewport="r17"]:is([data-tegh-layout-revision="r18"],[data-tegh-l
 }
 
 }
+@layer tegh-stack {
+/* Tegh R22: explicit cascade ownership. See R22-CHANGES.md. */
 [hidden]:not([hidden="until-found"]) { display: none; }
-
 /* Document and invoice interaction corrections. */
 .r20-invoice-actions [hidden],.r20-post-confirmation[hidden],.r20-customer-picker [hidden]{display:none!important}
 .r20-post-confirmation{padding:16px;border:1px solid #ba8f36;border-radius:8px;background:#fff8e7;color:#493809}
@@ -7501,7 +7501,6 @@ html[data-tegh-activity-shell="r22"] .r17-quick-list button{grid-template-column
 /* R165: read-only vendor invoice and note page reuses the invoice detail layout. */
 .r19-invoice-detail .r19-link{min-height:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;color:var(--srp-accent,#346086)!important;font:inherit!important;text-decoration:underline;cursor:pointer}
 .r19-invoice-detail .r19-detail-actions{display:flex;flex-wrap:wrap;gap:8px}
-
 /* IN-4 to IN-6: India edition pages (only rendered in India companies). */
 .in6-figures{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:0 0 16px}
 .in6-figures p{margin:0;padding:12px;border:1px solid var(--srp-border,#dfe5e2);border-radius:10px}
@@ -7645,7 +7644,6 @@ html[data-tegh-theme="dark"] .r198-sections em{color:#7fe3c6}
 .r198-sections input[data-f=single],.r198-sections input[data-f=yearly]{width:96px}
 /* R199 (group audit G-16): long sidebar group names ("Advanced Accounting") wrap to a second line instead of being cut. */
 html[data-tegh-design="living-ledger"] body:not(.sr-sidebar-collapsed) .sidebar .srp-nav-parent :is(.nav-copy,.nav-copy b){white-space:normal;line-height:1.2;overflow-wrap:anywhere}
-
 /* R222 U1: sign-in to workspace without a flash. The sign-in page stays visible under the opening cover, which fades in
    (after a short pause, so a quick sign-in shows no cover at all); the workspace then fades in. */
 @keyframes srSigninCoverIn{from{opacity:0}to{opacity:1}}
@@ -7654,11 +7652,9 @@ html.sr-gate-session-pending.sr-signin-opening .sr-gate{display:grid}
 html.sr-gate-session-pending.sr-signin-opening .sr-session-loader{animation:srSigninCoverIn .24s ease-out .18s both}
 html.sr-signin-opened #root>.app{animation:srSigninShellIn .26s ease-out both}
 @media (prefers-reduced-motion:reduce){html.sr-gate-session-pending.sr-signin-opening .sr-session-loader,html.sr-signin-opened #root>.app{animation-duration:.01s}}
-
 /* V-81 (R244): Collections shows overdue invoices 50 at a time; the count and "Show more" sit on one tidy row. */
 .sra-more{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:12px;padding:4px 2px}
 .sra-more>span{flex:1 1 14rem}
-
 /* R246 bug fixes (crawl warnings logged as defects).
    V-83: the shell's 39 px minimum height for form inputs also stretched radio buttons and checkboxes (18×39 px). */
 html[data-tegh-shell="sites-v12"] :is(.srp-form,.srp-filter,.srp-report-period) input:is([type="checkbox"],[type="radio"]){min-height:0}
@@ -7685,5 +7681,8 @@ html[data-tegh-activity-shell="r22"] .r22-form-grid>label.full.srp-bank-source{g
    the card blank, e.g. General ledger › Activity and Payroll › Reports at tablet width. */
 .srp-sites-module-menu-grid>.srp-sites-menu-card:only-child{grid-column:1/-1}
 @media (max-width:1099px){.srp-sites-module-menu-grid>.srp-sites-menu-card:last-child:nth-child(odd){grid-column:1/-1}}
-@media (max-width:820px){html[data-tegh-activity-shell="r22"] .r22-form-grid>label.full.srp-bank-source{grid-column:1/span 2}} /* V-87: r27 sets one explicit column at this width; span the implicit second track too */
-html .srp-page section.srp-card.r247-tcr-none{max-width:760px;width:100%;margin-left:auto;margin-right:auto} /* V-88: no tax codes yet, so keep the card compact */
+@media (max-width:820px){html[data-tegh-activity-shell="r22"] .r22-form-grid>label.full.srp-bank-source{grid-column:1/span 2}}
+/* V-87: r27 sets one explicit column at this width; span the implicit second track too */
+html .srp-page section.srp-card.r247-tcr-none{max-width:760px;width:100%;margin-left:auto;margin-right:auto}
+/* V-88: no tax codes yet, so keep the card compact */
+}

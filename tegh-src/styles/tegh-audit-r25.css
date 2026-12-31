@@ -1,6 +1,6 @@
+@layer tegh-stack {
 /* Tegh R25: exact appearance preview + deterministic task scrolling.
    Loaded after the R22/R23/R24 layers. No accounting, posting or data rules. */
-
 /* One explicit scroll owner for normal task/report workspaces. The toolbar and
    shell stay fixed while the real table/list/form region owns overflow. */
 html[data-tegh-activity-shell="r22"] .stage > .content {
@@ -58,7 +58,6 @@ html[data-tegh-activity-shell="r22"] .r22-scroll-region:focus-visible {
   outline:2px solid #087760;
   outline-offset:-2px;
 }
-
 /* Appearance preferences: show an actual Tegh dashboard render rather than a
    hand-built miniature that drifts away from the product. */
 html[data-tegh-design][data-tegh-shell] body .r15-appearance-preview {
@@ -123,7 +122,6 @@ html[data-tegh-theme="dark"] body .r15-appearance-preview .r25-preview-figure > 
   border-color:#49655a;
   background:#1a2b25;
 }
-
 /* Preferences can be narrow. The image stays a true scaled snapshot; it is not
    rearranged into a fake mobile interface. */
 @media (max-width:900px) {
@@ -131,7 +129,6 @@ html[data-tegh-theme="dark"] body .r15-appearance-preview .r25-preview-figure > 
   html[data-tegh-design][data-tegh-shell] body .r15-appearance-preview .r25-preview-head {align-items:flex-start;flex-direction:column;gap:3px;}
   html[data-tegh-design][data-tegh-shell] body .r15-appearance-preview .r25-preview-head span {text-align:left;}
 }
-
 /* R25 dark-theme parity. R22/R23 introduced unlayered white workspace surfaces
    after the older dark-theme tokens, so complete the selected theme at the same
    cascade level. This is presentation-only; report values/state are untouched. */
@@ -242,4 +239,5 @@ html[data-tegh-design][data-tegh-shell] body .r15-appearance-preview .r25-previe
 html[data-tegh-design][data-tegh-shell] body .r15-appearance-preview .r25-preview-figure img {
   min-width:0;
   max-width:100%;
+}
 }

@@ -1,3 +1,4 @@
+@layer tegh-stack {
 /* R171 Company feed. Uses the shell's theme variables, so light and dark follow the user's choice. */
 .tf-root{--tf-surface:var(--tegh-surface,#fff);--tf-ink:var(--tegh-ink,#102a43);--tf-muted:var(--tegh-muted,#526475);--tf-line:var(--tegh-line,#d8e0e8);--tf-accent:var(--tegh-emerald,#247362);
   position:fixed;right:20px;bottom:20px;z-index:2147482400;display:flex;flex-direction:column;align-items:flex-end;gap:10px;color:var(--tf-ink);font-size:14px;pointer-events:none}
@@ -36,7 +37,12 @@
 .tf-post.is-link:hover{background:color-mix(in srgb,var(--tf-accent) 7%,transparent)}
 .tf-post.is-new{background:color-mix(in srgb,var(--tf-accent) 9%,transparent)}
 .tf-avatar{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-size:12px;font-weight:700;color:#10302b}
-.tf-tone-0{background:#cfe8df}.tf-tone-1{background:#d9e4f5}.tf-tone-2{background:#f3e3c7}.tf-tone-3{background:#e6dcf2}.tf-tone-4{background:#f2d9d6}.tf-tone-5{background:#d7ecee}
+.tf-tone-0{background:#cfe8df}
+.tf-tone-1{background:#d9e4f5}
+.tf-tone-2{background:#f3e3c7}
+.tf-tone-3{background:#e6dcf2}
+.tf-tone-4{background:#f2d9d6}
+.tf-tone-5{background:#d7ecee}
 .tf-body{min-width:0}
 .tf-line{margin:0;font-size:13.5px;line-height:1.38;overflow-wrap:anywhere}
 .tf-line b{font-weight:700}
@@ -74,3 +80,4 @@ html.tf-sheet-open,html.tf-sheet-open body{overflow:hidden}
 @media (prefers-reduced-motion:no-preference){.tf-post.is-new{transition:background 1.2s}}
 :root[data-tegh-theme="dark"] .tf-avatar{color:#0b1714}
 :root[data-tegh-theme="dark"] .tf-panel{box-shadow:0 18px 48px rgba(0,0,0,.5)}
+}

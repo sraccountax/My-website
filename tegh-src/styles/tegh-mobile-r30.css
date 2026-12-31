@@ -1,7 +1,7 @@
+@layer tegh-stack {
 /* Tegh R30 — mobile shell, responsive workspaces and touch scrolling.
    One bounded stage owns page scrolling; intentionally bounded workspaces
    (transaction review and open dialogs) keep one local vertical scroller. */
-
 /* The public gate exists before the signed-in shell attributes are added.
    It must scroll with the document at every width, including when the mobile
    keyboard, browser chrome or a validation message reduces the viewport. */
@@ -21,7 +21,6 @@ html:has(#root > .auth-shell) body {
   touch-action: pan-x pan-y pinch-zoom;
   -webkit-overflow-scrolling: touch;
 }
-
 html:not([data-tegh-shell]) #root,
 html:has(.sr-gate:not([hidden])) #root,
 html:has(#root > .auth-shell) #root {
@@ -32,7 +31,6 @@ html:has(#root > .auth-shell) #root {
   max-height: none;
   overflow: visible !important;
 }
-
 html:not([data-tegh-shell]) :is(.sr-gate, .auth-shell),
 html:has(.sr-gate:not([hidden])) .sr-gate,
 html:has(#root > .auth-shell) .auth-shell {
@@ -45,7 +43,6 @@ html:has(#root > .auth-shell) .auth-shell {
   overflow: visible !important;
   touch-action: pan-x pan-y pinch-zoom;
 }
-
 html:not([data-tegh-shell]) .sr-gate-panel,
 html:has(.sr-gate:not([hidden])) .sr-gate-panel,
 html:has(#root > .auth-shell) .auth-shell {
@@ -53,7 +50,6 @@ html:has(#root > .auth-shell) .auth-shell {
   max-height: none;
   overflow: visible !important;
 }
-
 @media (max-width: 820px) {
   :root {
     --r30-mobile-header: 56px;
@@ -1077,7 +1073,6 @@ html:has(#root > .auth-shell) .auth-shell {
     -webkit-overflow-scrolling: touch;
   }
 }
-
 /* Bank Review has older shell rules with unusually specific fixed heights.
    Let the title/actions wrap before the account picker, and give the queue
    enough room for actual transactions on a phone. */
@@ -1136,7 +1131,6 @@ html:has(#root > .auth-shell) .auth-shell {
     display: block;
   }
 }
-
 /* R19 stopped its mobile chrome at 760px while R30 changes the workspace at
    820px. Bridge that gap so narrow tablets receive a complete drawer and
    bottom navigation instead of an obscured desktop sidebar and empty footer. */
@@ -1254,7 +1248,6 @@ html:has(#root > .auth-shell) .auth-shell {
     flex: none;
   }
 }
-
 @media (max-width: 680px) {
   html[data-tegh-shell] :is(.srp-form, .sra-form).r22-form-grid,
   html[data-tegh-shell] :is(.form-grid, .srp-form-grid) {
@@ -1272,7 +1265,6 @@ html:has(#root > .auth-shell) .auth-shell {
     grid-column: 1 / -1 !important;
   }
 }
-
 @media (max-width: 480px) {
   html[data-tegh-shell] .srp-sites-stat-grid,
   html[data-tegh-shell] .r27-daybook-summary,
@@ -1322,13 +1314,11 @@ html:has(#root > .auth-shell) .auth-shell {
     font-size: 10px !important;
   }
 }
-
 @media (max-width: 820px) and (prefers-reduced-motion: reduce) {
   html[data-tegh-shell] :is(.stage, .sidebar > nav, .tegh-review-queue-scroll, .tegh-review-detail-scroll, .srp-modal, .r23-dialog, .r22-menu-panel) {
     scroll-behavior: auto;
   }
 }
-
 /* The same current Dashboard is used on phones. Keep its four live balances
    and attention work visible before the chart, without reverting to the
    old one-card-per-row stack at the 480px breakpoint. */
@@ -1465,7 +1455,6 @@ html:has(#root > .auth-shell) .auth-shell {
     color: #294b40;
   }
 }
-
 /* R199 (group audit G-16): on phones the company selector had 42-52 px between the beta notice and five header
    buttons, so the company name showed as "Aur..." and the mode as "Full Acc". It now takes its own full-width row
    under the header buttons; the header height variable grows so the page content starts below it. */
@@ -1477,4 +1466,5 @@ html:has(#root > .auth-shell) .auth-shell {
   html[data-tegh-shell] .topbar > .book-context :is(.srp-company-switcher, .srp-company-trigger) { width: 100%; max-width: none; min-height: 38px; }
   html[data-tegh-shell] .topbar .srp-company-trigger b { max-width: none; }
   html[data-tegh-shell] .topbar .srp-company-trigger :is(b, small) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
 }

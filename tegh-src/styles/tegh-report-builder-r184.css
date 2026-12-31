@@ -1,3 +1,4 @@
+@layer tegh-stack {
 /* R184: Report Builder. Uses the shell's theme variables so light and dark themes both apply. */
 .rb { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .rb-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--line, #d7dee5); border-radius: 12px; background: var(--surface, #fff); }
@@ -73,4 +74,5 @@ html[data-tegh-shell] .rb .rb-table thead th { font-size: .82rem; }
   .rb-open select { min-width: 0; max-width: 100%; }
   .rb-open { flex: 1 1 100%; }
   .rb-table tbody th { max-width: 160px; }
+}
 }

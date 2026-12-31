@@ -1,7 +1,7 @@
+@layer tegh-stack {
 /* Tegh R119 — invoice/note tabs, scrollable report tables and mobile repairs.
    Loaded last. Selectors carry html[data-tegh-shell] so they outrank the
    earlier R22–R32 layers without touching those files. */
-
 /* 1. Invoice | Credit Note | Debit Note tabs.
    Same segmented control as Banking's "Post transactions / Match transactions"
    (.r28-mode-question in tegh-r27.css); only the card around it is new. */
@@ -30,7 +30,6 @@ html[data-tegh-shell] .tegh-doc-mode>div{flex-wrap:nowrap}
 html[data-tegh-shell] .tegh-doc-mode button{white-space:nowrap}
 html[data-tegh-shell] .tegh-doc-mode button:focus-visible{outline:2px solid var(--tegh-heritage-green,#087f67);outline-offset:-2px}
 html[data-tegh-shell] .tegh-doc-tabs{display:none!important}
-
 /* 2. Report and register tables scroll sideways instead of hiding columns.
    The table's minimum width comes from its columns (set inline by
    tegh-registers-r23.js). Narrow or zoomed-in windows get a horizontal
@@ -57,14 +56,11 @@ html[data-tegh-shell] .r23-scroll::-webkit-scrollbar-corner{background:transpare
 /* Denser rows: the record link and row "Actions" button set the row height. */
 html[data-tegh-shell] .r23-table td .r23-record-link{min-height:0;padding:0;margin:0;line-height:1.35;vertical-align:top}
 html[data-tegh-shell] .r23-table td.r23-row-actions .r23-btn{min-height:28px;padding:3px 10px}
-
 /* Compact padding for narrow report hosts (was the card layout). */
 html[data-tegh-shell] .r23-compact .r23-table :is(th,td){padding:7px 6px}
 html[data-tegh-shell] .r23-compact .r23-table{font-size:13px}
-
 /* Download notices sit at the bottom so they never cover a report's Actions menu. */
 html[data-tegh-shell] .tegh-output-live{top:auto!important;bottom:20px!important}
-
 /* 3. Phones and narrow tablets. */
 @media (max-width:820px){
   /* Page heads: title row first, page actions on their own row, then filters.
@@ -181,4 +177,5 @@ html[data-tegh-shell] .tegh-output-live{top:auto!important;bottom:20px!important
   html[data-tegh-shell] .tegh-doc-mode{display:grid!important;grid-template-columns:1fr!important;gap:6px!important}
   html[data-tegh-shell] .tegh-doc-mode>div{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%!important}
   html[data-tegh-shell] .tegh-doc-mode button{min-width:0!important;padding:6px 6px!important;white-space:normal!important;line-height:1.2!important;font-size:.82rem!important}
+}
 }

@@ -14,6 +14,21 @@ package step copies them into `assets/`. No release token inside (the pages add 
 Loaded by a script when its screen opens: tegh-bank-converter-v5990.css (statement converter), tegh-report-builder-r184.css
 (report builder). Loaded by `client-view.html`: tegh-client-view-r133.css.
 
+## Cascade layers (A4 L1, 31 Dec 2026)
+- `app.html`'s inline `<style>` is the first style in the document. It opens with
+  `@layer tegh-legacy, tegh-stack, tegh-overrides;`, and that statement fixes the layer order.
+- The order statement is repeated at the top of `tegh-foundation-r22.css`.
+- Each stacked sheet keeps its existing top-level `@layer tegh-legacy { … }` blocks. Everything else goes, in its original
+  order, into one `@layer tegh-stack { … }` block. This also applies to `app.html`'s inline `<style>` and to the sheets
+  scripts load: the converter and the report builder.
+- `tegh-client-view-r133.css` is loaded alone by `client-view.html`, so it stays unlayered.
+- `tegh-overrides` is empty for now. A4 L2 and L3 move `!important` declarations into it as normal declarations (see
+  `beta-gate-evidence/continuous-testing/stageA/A4-PLAN.md`).
+- `tests/styles-layers.test.mjs` fails on any unlayered top-level rule. It also enforces an `!important` budget, which
+  may only go down.
+- `app.html` source: `../pages/app.html`, imported from the R247 build that gate2 serves. The package step copies it and
+  sets the release token, as it does for the add-ons.
+
 ## Retired (A1, 29 Dec 2026)
 Eight sheets were shipped but never loaded: no page or script names them, and the gate and gate2 access logs (every round
 since 29 Dec 04:52 UTC) hold no request for any of them. Their rules already live, without `!important`, inside
