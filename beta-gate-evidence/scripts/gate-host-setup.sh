@@ -119,8 +119,11 @@ cp -r $EV/scripts/. $G/t/
 for d in r165 r166 r167 r168 r169 r170 r171 r172 r174; do cp $EV/$d/*.mjs $EV/$d/*.sh $G/t/ 2>/dev/null || true; done
 # Every release's updated tests, oldest first so the newest copy wins (r199 TX-00 knows the ZERO and EXEMPT codes, and so on);
 # then the continuous-testing harness, which holds the current copy of every suite it runs.
-for d in $(cd $EV && ls -d r[0-9]*/tests 2>/dev/null | cut -d/ -f1 | sort -V); do cp -r $EV/$d/tests/. $G/t/; done
-cp -r $EV/continuous-testing/tools/. $G/t/
+# (r215-audit/tests-updated sorts after r215). A release often keeps its updated copy flat although the host runs it
+# from e2e/ or vol/ (or from both the top level and vol/), so each copy also replaces the file of that name in those places (e2e-w6.mjs is e2e/w6.mjs).
+overlay(){ cp -r $1/. $G/t/; find $1 -type f -name '*.mjs' | while read f; do b=${f##*/}; for t in $G/t/$b $G/t/e2e/$b $G/t/vol/$b $G/t/e2e/${b#e2e-}; do [ -f $t ] && cp $f $t; done; done; }
+for d in $(cd $EV && ls -d r[0-9]*/tests r215-audit/tests-updated 2>/dev/null | sort -V); do overlay $EV/$d; done
+overlay $EV/continuous-testing/tools
 echo -n "$(cat $G/sr-accountax-private/.setup-key)" > $G/t/.setup-key
 
 # --- synthetic test fixtures (statements, invoices, documents; R170 supplier invoices) ---
