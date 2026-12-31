@@ -1,0 +1,110 @@
+{
+ "dead": [
+  {
+   "file": "tegh-mobile-r30.css",
+   "line": 976,
+   "flags": 6,
+   "selector": "html[data-tegh-shell] .tegh-review-queue-pane,\n  html[data-tegh-shell] .tegh-review-detail-pane",
+   "missing": [
+    "tegh-review-queue-pane",
+    "tegh-review-detail-pane"
+   ]
+  },
+  {
+   "file": "tegh-mobile-r30.css",
+   "line": 986,
+   "flags": 1,
+   "selector": "html[data-tegh-shell] .tegh-review-split:not(.is-detail-open) .tegh-review-detail-pane,\n  html[data-tegh-shell] .tegh-re",
+   "missing": [
+    "tegh-review-detail-pane",
+    "is-detail-open"
+   ]
+  },
+  {
+   "file": "tegh-mobile-r30.css",
+   "line": 991,
+   "flags": 2,
+   "selector": "html[data-tegh-shell] .tegh-review-split.is-detail-open .tegh-review-detail-pane",
+   "missing": [
+    "is-detail-open"
+   ]
+  },
+  {
+   "file": "tegh-r119.css",
+   "line": 32,
+   "flags": 1,
+   "selector": "html[data-tegh-shell] .tegh-doc-tabs",
+   "missing": [
+    "tegh-doc-tabs"
+   ]
+  },
+  {
+   "file": "tegh-r120.css",
+   "line": 210,
+   "flags": 15,
+   "selector": "html[data-tegh-shell] .r17-dashboard-actions .r17-quick-list>button>.r20-shortcut-key",
+   "missing": [
+    "r20-shortcut-key"
+   ]
+  },
+  {
+   "file": "tegh-r120.css",
+   "line": 454,
+   "flags": 1,
+   "selector": ".r17-dashboard-actions .r20-shortcut-key",
+   "missing": [
+    "r20-shortcut-key"
+   ]
+  },
+  {
+   "file": "tegh-r120.css",
+   "line": 463,
+   "flags": 1,
+   "selector": "html[data-tegh-activity-shell] .srp-page[data-srp-page=\"dashboard\"] .r17-dashboard-actions .r20-shortcut-key",
+   "missing": [
+    "r20-shortcut-key"
+   ]
+  },
+  {
+   "file": "tegh-r27.css",
+   "line": 148,
+   "flags": 1,
+   "selector": "html[data-tegh-shell][data-tegh-activity-shell=\"r22\"] .srp-page[data-srp-page=\"bank-review\"] .tegh-review-queue-pane",
+   "missing": [
+    "tegh-review-queue-pane"
+   ]
+  },
+  {
+   "file": "tegh-r27.css",
+   "line": 149,
+   "flags": 1,
+   "selector": "html[data-tegh-shell][data-tegh-activity-shell=\"r22\"] .srp-page[data-srp-page=\"bank-review\"] .tegh-review-detail-pane",
+   "missing": [
+    "tegh-review-detail-pane"
+   ]
+  },
+  {
+   "file": "tegh-r27.css",
+   "line": 285,
+   "flags": 1,
+   "selector": ".tegh-recon-workspace[data-mobile-side=\"bank\"]>#tegh-recon-bank-panel,.tegh-recon-workspace[data-mobile-side=\"book\"]>#te",
+   "missing": [
+    "tegh-recon-bank-panel",
+    "tegh-recon-book-panel"
+   ]
+  },
+  {
+   "file": "tegh-theme-r203.css",
+   "line": 1758,
+   "flags": 2,
+   "selector": "html[data-tegh-shell] .r17-dashboard-actions .r17-quick-list>button>.r20-shortcut-key",
+   "missing": [
+    "r20-shortcut-key"
+   ]
+  }
+ ],
+ "deadFlags": 32,
+ "rulesWithFlags": 1151,
+ "flags": 2168,
+ "sources": 234
+}
