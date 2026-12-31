@@ -1,15 +1,15 @@
   function installSidebarBrandHome(){
     const brand=$('.sidebar > .brand,.sidebar .srp-sites-brand,.sidebar .srp-restored-brand');if(!brand)return;
     brand.setAttribute('role','button');brand.setAttribute('tabindex','0');
-    // V-90 (WCAG 2.5.3, label in name): the spoken name is the brand's visible words followed by where it goes, so a
-    // voice-control user who says the words reaches it. The name comes from the content (no aria-label to drift from the
-    // visible text): a space between "TEGH" and the tagline, which sit in separate block boxes (nothing moves on screen),
-    // and a visually hidden ", go to Dashboard".
+    // V-90 (WCAG 2.5.3, label in name): the spoken name is the brand's own visible words, so a voice-control user who
+    // says them reaches it; where it goes is the description (title), read after the name. "TEGH" and the tagline sit in
+    // separate block boxes, so a space text node goes between them (nothing moves on screen). No aria-label (axe reads
+    // the block boxes differently from any label we write) and no visually hidden text (layout checks read a 1px span as
+    // clipped, r249a UI-01/UI-02).
     $$('.brand-word > strong',brand).forEach(s=>{if(s.nextSibling?.nodeType!==3)s.after(document.createTextNode(' '))});
+    $$('[data-brand-home-hint]',brand).forEach(h=>h.remove());
     brand.removeAttribute('aria-label');
-    let hint=$('[data-brand-home-hint]',brand);if(!hint){hint=document.createElement('span');hint.className='sr-only';hint.dataset.brandHomeHint='1';brand.append(hint)}
-    hint.textContent=experienceMode()==='owner'?', go to Guided Home':', go to Dashboard';
-    brand.title=experienceMode()==='owner'?'Guided Home':'Dashboard';brand.classList.add('tegh-sidebar-home-link');
+    brand.title=experienceMode()==='owner'?'Go to Guided Home':'Go to Dashboard';brand.classList.add('tegh-sidebar-home-link');
     const goHome=event=>{event?.preventDefault?.();if(experienceMode()==='owner')openGuidedBookkeeping();else openDashboard();closeMobileSidebar()};
     brand.onclick=goHome;brand.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome(event)}};
   }
