@@ -11,5 +11,7 @@
     $('.r155-beta-long',note).textContent=label;$('.r155-beta-short',note).textContent=short;note.dataset.label=label;
     // Between the company selector and the top-bar actions, where the bar has free space.
     if(note.nextElementSibling!==actions)bar.insertBefore(note,actions);
-    note.dataset.full=text;note.title=text;note.setAttribute('aria-label',text);
+    note.dataset.full=text;note.title=text;// V-90: the spoken name starts with the words on the button (label, or its short form on phones), then the full notice.
+    let spoken=text.toLowerCase().startsWith(label.toLowerCase())?text:`${label}. ${text}`;if(!spoken.toLowerCase().includes(short.toLowerCase()))spoken=`${short}: ${spoken}`;
+    note.setAttribute('aria-label',spoken);
   }

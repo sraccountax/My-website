@@ -1,6 +1,15 @@
   function installSidebarBrandHome(){
     const brand=$('.sidebar > .brand,.sidebar .srp-sites-brand,.sidebar .srp-restored-brand');if(!brand)return;
-    brand.setAttribute('role','button');brand.setAttribute('tabindex','0');brand.setAttribute('aria-label',experienceMode()==='owner'?'Go to Guided Home':'Go to Dashboard');brand.title=experienceMode()==='owner'?'Guided Home':'Dashboard';brand.classList.add('tegh-sidebar-home-link');
+    brand.setAttribute('role','button');brand.setAttribute('tabindex','0');
+    // V-90 (WCAG 2.5.3, label in name): the spoken name is the brand's visible words followed by where it goes, so a
+    // voice-control user who says the words reaches it. The name comes from the content (no aria-label to drift from the
+    // visible text): a space between "TEGH" and the tagline, which sit in separate block boxes (nothing moves on screen),
+    // and a visually hidden ", go to Dashboard".
+    $$('.brand-word > strong',brand).forEach(s=>{if(s.nextSibling?.nodeType!==3)s.after(document.createTextNode(' '))});
+    brand.removeAttribute('aria-label');
+    let hint=$('[data-brand-home-hint]',brand);if(!hint){hint=document.createElement('span');hint.className='sr-only';hint.dataset.brandHomeHint='1';brand.append(hint)}
+    hint.textContent=experienceMode()==='owner'?', go to Guided Home':', go to Dashboard';
+    brand.title=experienceMode()==='owner'?'Guided Home':'Dashboard';brand.classList.add('tegh-sidebar-home-link');
     const goHome=event=>{event?.preventDefault?.();if(experienceMode()==='owner')openGuidedBookkeeping();else openDashboard();closeMobileSidebar()};
     brand.onclick=goHome;brand.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome(event)}};
   }
