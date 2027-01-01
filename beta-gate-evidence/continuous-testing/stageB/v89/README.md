@@ -129,5 +129,5 @@ The response is 40.8 MB, 913 bytes per invoice. Template snapshots are already s
   Measured costs inside the workspace: account balances about 0.95 s, invoice mapping about 1.85 s, ledger totals and the reduces about 1.8 s, ledger lines about 0.35 s.
 
   V-89 stays open until the company opens within the budget or the owner accepts a documented budget for companies of this size.
-- **Memory headroom.** The dashboard peaks at 212 MB of 256 MB. The proper fix is to compute the reclassification totals without building the whole subledger in PHP. That work goes to the slow-screens stage, with an exact-equality test against the current subledger.
+- **Memory headroom.** Dashboard peak reduced from 169 MB to 113 MB (CLI) on 2 Jan with identical output on 188 companies (see `r254/RESULT.md`, `tools/mem/`). Round r254c proves it; the server-side peak is re-measured after that round.
 - **Full round.** None of this is in a full test round yet. The next package (in /srv only, not shipped) carries V-89, V-93 and V-94.

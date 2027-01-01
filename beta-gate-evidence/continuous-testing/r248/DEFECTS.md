@@ -8,8 +8,8 @@
 
 ## Status, 2 Jan 2027 (IST)
 
-- V-89: the 42,900-invoice company opens (workspace 200, about 41 MB, peak about 84 MB; it was 500 at 256 MB). Invoice lines load on demand. Not closed yet: opening still takes about 6 s on the server and 8.7 s in the browser. The target is under 2 s; see stageB/v89/README.md.
-- V-93: fixed in `tegh-src/styles/tegh-r157.css` (R253 sheets); in round r254a.
-- V-94: fixed; in round r254a (0 gate FAILs).
-- V-95: fixed 2 Jan; not yet in a full test round.
+- V-89: the 42,900-invoice company opens (workspace 200, about 41 MB, peak about 84 MB; it was 500 at 256 MB). Invoice lines load on demand. Not closed yet: opening still takes about 6 s on the server and 6.2 s in the browser (r254b; 8.7 s before). The target is under 2 s; see stageB/v89/README.md.
+- V-93: fixed in `tegh-src/styles/tegh-r157.css` (R253 sheets); passed rounds r254a and r254b.
+- V-94: fixed; passed rounds r254a and r254b (0 gate FAILs).
+- V-95: fixed 2 Jan; passed round r254b (crawl 0 findings on 16 setups, Q8 0 violations).
 

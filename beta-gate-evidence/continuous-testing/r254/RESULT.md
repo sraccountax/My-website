@@ -41,3 +41,26 @@ kept in /srv; not shipped.
 - **gate2:** file manifest 505/505 OK; 0 server errors after seeding and 0 during crawls; V58 repro 80/80 (HTTP 201).
 - **Crawl:** 16 setups, 77 to 159 screens each, **0 findings** (`gate2-r254b/findings/`). The Add Company
   "misaligned" warnings from r253b and r254a are gone.
+- **Q7 screenshots / Q8 accessibility** (04:23 to 04:39 IST, `stageA/a4/tools/q78-round.sh`): 56 menu screens at 5
+  setups. Q8: 0 rules violated, light and dark. Q7 against the R252 reference (from before the L5 fold): 55 or 56 screens
+  the same or under the noise threshold per setup. The Day Book differs at 3 widths, and only in document numbers on
+  same-date rows: the seed numbers documents in creation order, which changes between rounds (same rows, amounts and
+  layout). Not a defect.
+- **V-89 company rebuilt** (42,900 invoices, 230,529 lines, debits equal credits). Browser run on the installed r254b
+  scripts: no page errors and no server errors.
+
+  | Company | Open | Return button ready | Lines returned |
+  |---|---|---|---|
+  | 42,900 invoices | 6.2 s (8.7 s before) | 7.8 s (12.2 s before) | INV-2099-9: 3 and 2 available, $4,289.68 = open balance |
+  | Limits L1 | 1.9 s | 2.5 s | INV-2099: same lines and total |
+
+## Dashboard memory on large companies (commit cfba72a; CLI on the gate and gate2 test servers)
+Measured with `stageB/v89/tools/mem/` against a copy of the installed `api/` folder (reads only).
+- The balance sheet reclassification held every invoice row and the whole subledger built from it at once. The rows are
+  now released as they are read, and the receivables ledger is freed before payables: **144 MB to 88 MB**.
+- The forecast read every open invoice with `SELECT i.*`, including the template and customer snapshot JSON it never
+  uses. It now names its 12 columns: **dashboard 169 MB to 113 MB** on the 42,900-invoice company (limit 256 MB).
+- **Same results:** full AR and AP subledger output identical on 65 companies; dashboard output (which hashes every
+  forecast event) identical on all 188 companies of both servers. Server tests and PHPStan pass.
+- Package `Tegh-test-r254c.zip` (sha256 `9172aad0d136b2aac2289734ca9182e837d299b9a83e2453dae007f54f1276b2`, in /srv,
+  not shipped) started round r254c at 04:53 IST.
