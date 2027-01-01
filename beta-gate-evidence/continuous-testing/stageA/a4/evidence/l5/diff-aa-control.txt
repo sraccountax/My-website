@@ -1,0 +1,25 @@
+== ca-light-1440
+{"screens":77,"same":75,"differ":2}
+- Inventory › Stock Transfers: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 121.891px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 121.891px
+- Inventory › Inventory Write-downs: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 121.891px → 0px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 121.891px → 0px
+== ca-light-390
+{"screens":78,"same":76,"differ":2}
+- Create › Create Customer Invoice: 0 element styles changed, 3 only in A, 0 only in B
+- Create › Import Customers: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 57.5938px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 57.5938px
+== ca-light-768
+{"screens":78,"same":75,"differ":3}
+- Create › Import Vendors: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 97.5938px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 97.5938px
+- Create › Upload Bank Statement: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 97.5938px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 97.5938px
+- Create › Create Journal Entry: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 97.5938px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 97.5938px

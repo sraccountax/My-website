@@ -73,8 +73,6 @@ html[data-tegh-shell] .rb .rb-table thead th { font-size: .82rem; }
   .rb-open { flex: 1 1 100%; }
   .rb-table tbody th { max-width: 160px; }
 }
-}
-@layer tegh-overrides.stack {
 .rb-small { padding: 4px 10px; font-size: .85rem }
 html[data-tegh-shell] .rb .rb-table th, html[data-tegh-shell] .rb .rb-table td { text-transform: none; letter-spacing: normal }
 .rb-none { text-align: center; padding: 18px }

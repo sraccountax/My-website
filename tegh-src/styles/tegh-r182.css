@@ -202,6 +202,13 @@ tr.r186-active > td { background: var(--surface-2, #eef3f1); }
 .in2-rules{font-size:.92em}
 /* R187: a Download menu panel is anchored to its button; the button's press animation would drag the panel 1px. */
 details.r17-export-menu>summary.srp-btn,details.r17-export-menu>summary.srp-btn:active{transform:none}
+.r182-import-collapsed > section { display: none }
+.r182-co-form { display: block }
+.r182-co-visually-hidden { position: absolute }
+.r182-review-body table { width: 100%; min-width: 0 }
+.r28-mode-question button.r183-add-tx, .r28-mode-question button.r183-add-tx:hover { border: 1px solid var(--line, #c9d3da); background: var(--surface, #fff) }
+.r28-mode-question button.r183-add-tx:hover { background: var(--surface-2, #eef3f1) }
+details.r17-export-menu>summary.srp-btn,details.r17-export-menu>summary.srp-btn:active { transition: background .14s ease,box-shadow .14s ease }
 }
 @layer tegh-overrides.stack {
 body.srp-modal-open .r22-primary-scroll,
@@ -210,11 +217,4 @@ body:has(.tegh-converter-scrim) .r22-primary-scroll,
 body:has(.tegh-converter-scrim) .r22-scroll-region,
 body:has(.tegh-import-verification-scrim) .r22-primary-scroll,
 body:has(.tegh-import-verification-scrim) .r22-scroll-region { overflow: hidden }
-.r182-import-collapsed > section { display: none }
-.r182-co-form { display: block }
-.r182-co-visually-hidden { position: absolute }
-.r182-review-body table { width: 100%; min-width: 0 }
-.r28-mode-question button.r183-add-tx, .r28-mode-question button.r183-add-tx:hover { border: 1px solid var(--line, #c9d3da); background: var(--surface, #fff) }
-.r28-mode-question button.r183-add-tx:hover { background: var(--surface-2, #eef3f1) }
-details.r17-export-menu>summary.srp-btn,details.r17-export-menu>summary.srp-btn:active { transition: background .14s ease,box-shadow .14s ease }
 }

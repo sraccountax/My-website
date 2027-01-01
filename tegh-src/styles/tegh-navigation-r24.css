@@ -210,9 +210,9 @@ html[data-tegh-navigation-revision="r24"] .topbar .srp-company-trigger b{max-wid
  html[data-tegh-navigation-revision="r24"] body.r19-drawer-open .sidebar .srp-company-trigger > span{max-width:none;width:auto;}
  html[data-tegh-navigation-revision="r24"] body.r19-drawer-open .sidebar .srp-company-trigger b{display:block;max-width:none;width:100%;white-space:normal;overflow:visible;text-overflow:clip;}
 }
-}
-@layer tegh-overrides.stack {
 html[data-tegh-navigation-revision="r24"] .topbar [data-bookkeeping-mode-switcher],
 html[data-tegh-navigation-revision="r24"] .topbar [data-r24-mode-entry] { display: none }
+}
+@layer tegh-overrides.stack {
 html[data-tegh-navigation-revision="r24"] [data-r17-signout] { border-top: 1px solid var(--r22-border,#d5e4df); color: var(--r22-danger,#a33131) }
 }

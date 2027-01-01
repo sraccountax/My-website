@@ -121,5 +121,27 @@ block (`tests/styles-layers.test.mjs`), and on any rise in the count.
 The client-view sheet is loaded by `client-view.html` alone and is not layered, so the guard skips it. Its `[hidden]` flag
 makes sure the `hidden` attribute always hides content, which is an accessibility rule.
 
+## L5, round 1: 886 of 1,137 override rule groups folded (1 Jan 2027)
+The overrides layer is a transition. L5 moves each override back into the sheet's main block (`tegh-stack`), where it competes by
+specificity and order like any other rule.
+
+- **Why not all at once:** a wholesale fold of the 12 smallest sheets (`evidence/l5/diff-b1-wholesale.txt`) changed real styles
+  (wider filter fields, bank toolbars 18 px taller, the invite-code font, a note colour). Those rules only win because of the layer.
+- **Fold probe** (`tools/fold-probe.mjs`, `tools/foldmark.js`): every top-level child of each overrides block is a unit. The
+  probe page holds each unit twice, in place and at the end of the sheet's `tegh-stack` block, and switches between them by
+  rewriting selectors. On every screen it folds all units at once, compares every computed value they set (elements and
+  `::before`/`::after`), and bisects any change to the units responsible. Those stay. Sign-in states, top-bar panels and Create
+  items are probed too. It ran over the 10 setups, 10:26 to 11:47 IST, each setup starting from the previous keep list; it
+  ended stable (`evidence/l5/probe/`, `evidence/l5/keep1.json`).
+- **Result:** 886 units folded, 251 kept. The bank converter, dark and report builder sheets have no overrides block any more.
+- **Proof** (`tools/l5-pair.sh`, 11:47 to 12:48 IST): for each setup, the installed sheets and the folded sheets were
+  snapshotted back to back (`evidence/l5/diff-f1-paired.txt`). 4 setups were identical on every screen. On the other 6, the only
+  difference was the top bar's auto margin (`div.top-actions`), moving both ways on 15 screens, plus the usual transient elements.
+- **Control** (12:49 to 13:12 IST): the same paired run with identical sheets on both sides showed the same margin moving both
+  ways (`evidence/l5/diff-aa-control.txt`). It is timing, not the sheets.
+- Unit tests and the typecheck pass; the flag count is unchanged at 21.
+
 ## Next
+- L5, round 2: the 251 kept units. Each one needs a look: raise its own specificity a little, fix the rule it fights, or
+  delete it when the rule it beats is dead. Then prove again with the probe and paired snapshots.
 - L5: fold `tegh-overrides` back into the rules it patches, one sheet at a time, each proven with the snapshot.

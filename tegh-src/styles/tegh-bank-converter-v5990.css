@@ -39,8 +39,6 @@
 .tegh-converter-check[data-state=warn]{border-color:#e7b56a;background:#fff6e6;color:#6b3d00}
 html[data-tegh-theme="dark"] .tegh-converter-check{background:#0f2e25;border-color:#2c7a60;color:#cdeee0}
 html[data-tegh-theme="dark"] .tegh-converter-check[data-state=warn]{background:#352605;border-color:#8a5d16;color:#ffe2b0}
-}
-@layer tegh-overrides.stack {
 .tegh-converter-money { white-space: nowrap; text-align: right }
 @media (max-width:950px) { .tegh-converter-money { text-align: left } }
 @media (max-width:480px) { .tegh-converter-panel td { grid-column: 1 } }

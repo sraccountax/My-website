@@ -400,23 +400,15 @@ html body .srp-grid>.srp-card[style*="--srp-col"]{grid-column:var(--srp-col)}
 .r174-form[data-r174-operator]>:is(.r174-reason,.srp-btn,[role=status]){grid-column:1/-1}
 @media (max-width:760px){.r174-form[data-r174-operator]{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:900px){html .r174-tabs{scrollbar-width:thin}}
-}
-@layer tegh-overrides.stack {
 .r157-onb .r157-onb-hero small { color: #9fe3cb }
 .r157-onb .r157-onb-hero p { color: #d9efe7 }
 .r157-onb .r157-ring small { color: #c8eadf }
 .r157-steps button { justify-content: flex-start }
 .r157-detected { display: inline-flex; margin-top: 10px; color: var(--r157-brand) }
 .r157-bank-start .srp-btn,.r157-tour-final .r157-pulse { background: #3ee0ad; border-color: #3ee0ad; color: #062a21 }
-.r157-profile-theme { display: inline-grid }
-.r157-profile-theme button { padding: 6px 8px }
 .topbar [data-r153-theme] { display: none }
-.r157-beta-note { margin: 8px 0 0; color: #6b4a00 }
-html[data-tegh-theme="dark"] .r157-beta-note { color: #ffdf94 }
 @media (prefers-color-scheme:dark) { html[data-tegh-theme="auto"] .r157-beta-note { color: #ffdf94 } }
-tr.r161-more { display: none }
 @media (max-width:600px) { html[data-tegh-shell] .srp-table-wrap>table.srp-table.r163-map-table.r163-map-table.r163-map-table,.r163-map-table tbody,.r163-map-table tr { min-width: 0; width: 100%; max-width: 100% } }
-.r163-side .r28-converter-form { grid-template-columns: minmax(0,1fr) }
 html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar { background: linear-gradient(90deg,#081a16 0%,#0b2821 45%,#0d3028 100%); color: #f3faf6; border-bottom: 1px solid rgba(255,255,255,.08); box-shadow: 0 8px 28px rgba(8,26,22,.18); -webkit-backdrop-filter: none; backdrop-filter: none }
 html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .tegh-top-menubar>button,
 html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar :is(.tegh-top-module,.tegh-top-more)>button { color: rgba(243,250,246,.88); background: transparent; border-color: transparent; box-shadow: none }
@@ -437,11 +429,6 @@ html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .t
 html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar :is(button,summary):focus-visible { outline: 3px solid #e8c978; outline-offset: 2px }
 html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .r19-mobile-menu { color: #f3faf6; background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.18) }
 html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .r19-mobile-menu svg { color: currentColor; stroke: currentColor }
-html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav.is-open { gap: 0; row-gap: 0; border-left: 1px solid rgba(243,250,246,.16); background: transparent }
-html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav .srp-subnav-heading { background: rgba(243,250,246,.12); overflow: hidden; border: 0 }
-html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav .srp-subnav-heading:first-child { background: none }
-html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button { background: transparent }
-html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button:is(.active,.tegh-subnav-current,[aria-current="page"]) { color: #fff; background: rgba(255,255,255,.1) }
 html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button:focus-visible { outline: 2px solid #e8c978; outline-offset: 1px }
 html[data-tegh-hide-beta-labels] :is(.r157-beta-badge,.r157-beta-note) { display: none }
 html[data-tegh-hide-version] .srp-sites-release { display: none }
@@ -449,4 +436,17 @@ html[data-tegh-hide-version] .srp-sites-release { display: none }
 @media (max-width:760px) { .r174-panel .srp-card[style*="--srp-col"] { grid-column: 1/-1 } }
 @media (max-width:900px) { html .r174-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto } }
 @media (max-width:900px) { html .r174-tabs button { flex: 0 0 auto; white-space: nowrap; width: auto; min-width: 0 } }
+}
+@layer tegh-overrides.stack {
+.r157-profile-theme { display: inline-grid }
+.r157-profile-theme button { padding: 6px 8px }
+.r157-beta-note { margin: 8px 0 0; color: #6b4a00 }
+html[data-tegh-theme="dark"] .r157-beta-note { color: #ffdf94 }
+tr.r161-more { display: none }
+.r163-side .r28-converter-form { grid-template-columns: minmax(0,1fr) }
+html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav.is-open { gap: 0; row-gap: 0; border-left: 1px solid rgba(243,250,246,.16); background: transparent }
+html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav .srp-subnav-heading { background: rgba(243,250,246,.12); overflow: hidden; border: 0 }
+html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav .srp-subnav-heading:first-child { background: none }
+html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button { background: transparent }
+html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button:is(.active,.tegh-subnav-current,[aria-current="page"]) { color: #fff; background: rgba(255,255,255,.1) }
 }

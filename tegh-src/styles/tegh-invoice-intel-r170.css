@@ -143,14 +143,14 @@
    columns and squeeze every section (the phone search box was 95px). */
 .ii-shell{grid-template-columns:minmax(0,1fr)}
 .ii-shell>*{grid-column:1/-1;min-width:0}
-}
-@layer tegh-overrides.stack {
-.ii-note-important { color: var(--tegh-ink,inherit) }
-.ii-check { display: inline-flex }
 .ii-warn-text { color: var(--tegh-warning,#9a681e) }
 .ii-review .ii-split>.ii-viewer { grid-column: 1; grid-row: 1; width: auto; max-width: none; margin: 0 }
 .ii-review .ii-split>.ii-form-col { grid-column: 2; grid-row: 1 }
 .ii-viewer { padding: 0 }
 .ii-level-low input,.ii-field.has-issue input,.ii-field.has-issue select { border-color: #d08a2a }
 @media (max-width:1099px) { .ii-review .ii-split>.ii-viewer,.ii-review .ii-split>.ii-form-col { grid-column: 1; grid-row: auto } }
+}
+@layer tegh-overrides.stack {
+.ii-note-important { color: var(--tegh-ink,inherit) }
+.ii-check { display: inline-flex }
 }

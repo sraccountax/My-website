@@ -135,13 +135,6 @@
 @media(max-width:1450px){.r29-invoice-layout{grid-template-columns:1fr}.r29-invoice-summary{position:static}.r29-form-secondary>fieldset{grid-template-columns:1fr}.r29-status-card{grid-column:1/-1}}
 @media(max-width:1180px){.r29-party-layout,.r29-product-layout,.r29-invoice-layout,.r29-payment-card{grid-template-columns:1fr}.r29-form-secondary,.r29-product-preview,.r29-invoice-summary,.r29-payment-summary{position:static}.r29-upload-card form{grid-template-columns:1fr}.srp-page[data-r29-reference="bank-report"] .tegh-bank-report-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.srp-page[data-r29-reference="bank-report"] .r28-bank-report-search{grid-column:1/-1}}
 @media(max-width:720px){.r29-party-layout{padding-bottom:8px}.r29-form-column>fieldset,.r29-product-form-card .srp-form,.r29-payment-form,.r29-invoice-main .r22-invoice-header{grid-template-columns:1fr}.r29-invoice-main .r22-invoice-header>label:first-child{grid-column:auto}.r29-invoice-main .srp-ci-line-grid{min-width:0}.r29-sticky-actions{position:static;flex-wrap:wrap}.r29-payment-form>.r29-sticky-actions,.r29-product-form-card .r29-sticky-actions{margin:8px 0 0;width:100%}.srp-page[data-r29-reference="bank-report"] .tegh-bank-report-filters{grid-template-columns:1fr}}
-}
-@layer tegh-overrides.stack {
-.r29-sticky-actions { position: sticky; padding: 10px 14px }
-.r29-form-disclosure>label,.r29-form-disclosure>fieldset { margin: 0 11px 11px }
-.srp-page[data-r29-reference="customer"] .srp-page-body,.srp-page[data-r29-reference="vendor"] .srp-page-body { overflow: visible }
-.r29-party-form { display: flex; gap: 0; padding: 0; background: transparent }
-.r29-form-column>fieldset { gap: 10px; border: 0 }
 .srp-page[data-r29-reference="product"] .r22-work { display: block }
 .srp-page[data-r29-reference="product"] .srp-page-head h1 { white-space: normal; overflow: visible; text-overflow: clip }
 .r29-product-editor { width: 100%; max-width: none; padding: 0; border: 0; background: transparent; box-shadow: none }
@@ -161,16 +154,8 @@
 .r29-invoice-form>.r22-document-footer { display: block; margin-top: auto; padding: 0; border: 0; background: transparent }
 .r29-invoice-form .r29-sticky-actions { margin-top: auto }
 .srp-page[data-r29-reference$="-payment"] .r22-work { display: block }
-.r29-payment-card { padding: 0; border: 0; background: transparent }
-.r29-payment-form { gap: 10px; padding: 14px 14px 72px }
-.r29-payment-form>.r29-sticky-actions { margin: 10px -14px -72px }
 .srp-page[data-r29-reference="upload"] .r22-work { display: block }
-.r29-dropzone { display: grid }
-.srp-page[data-r29-reference="bank-report"] .srp-page-body { overflow: hidden }
 .srp-page[data-r29-reference="bank-report"] .r22-work { display: flex; flex-direction: column; min-height: 0 }
-.srp-page[data-r29-reference="bank-report"] .r28-bank-transaction-report { padding: 0; border: 0; background: transparent }
-.srp-page[data-r29-reference="bank-report"] .r23-scroll { min-height: 210px; border: 1px solid var(--r29-line); background: var(--r29-card) }
-.srp-page[data-r29-reference="bank-report"] .r23-table th,.srp-page[data-r29-reference="bank-report"] .r23-table td { padding: 5px 9px }
 .tegh-qa-v4-body>section>[data-qa-v4-selected-list] { padding-right: 22px }
 .srp-page[data-srp-page="dashboard"] .r19-dashboard .r17-dashboard-actions { overflow: hidden }
 .srp-page[data-srp-page="dashboard"] .r19-dashboard .r17-dashboard-actions .r17-quick-list { overflow-x: hidden }
@@ -188,4 +173,19 @@
 @media (max-width:1180px) { .r29-invoice-main .srp-ci-line-grid { grid-template-columns: repeat(2,minmax(0,1fr)) } }
 @media (max-width:720px) { .r29-invoice-main .srp-ci-line-grid { grid-template-columns: 1fr } }
 .r29-product-form-card .srp-form>label[hidden] { display: none }
+}
+@layer tegh-overrides.stack {
+.r29-sticky-actions { position: sticky; padding: 10px 14px }
+.r29-form-disclosure>label,.r29-form-disclosure>fieldset { margin: 0 11px 11px }
+.srp-page[data-r29-reference="customer"] .srp-page-body,.srp-page[data-r29-reference="vendor"] .srp-page-body { overflow: visible }
+.r29-party-form { display: flex; gap: 0; padding: 0; background: transparent }
+.r29-form-column>fieldset { gap: 10px; border: 0 }
+.r29-payment-card { padding: 0; border: 0; background: transparent }
+.r29-payment-form { gap: 10px; padding: 14px 14px 72px }
+.r29-payment-form>.r29-sticky-actions { margin: 10px -14px -72px }
+.r29-dropzone { display: grid }
+.srp-page[data-r29-reference="bank-report"] .srp-page-body { overflow: hidden }
+.srp-page[data-r29-reference="bank-report"] .r28-bank-transaction-report { padding: 0; border: 0; background: transparent }
+.srp-page[data-r29-reference="bank-report"] .r23-scroll { min-height: 210px; border: 1px solid var(--r29-line); background: var(--r29-card) }
+.srp-page[data-r29-reference="bank-report"] .r23-table th,.srp-page[data-r29-reference="bank-report"] .r23-table td { padding: 5px 9px }
 }

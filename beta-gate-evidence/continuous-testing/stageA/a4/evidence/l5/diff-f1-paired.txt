@@ -1,0 +1,49 @@
+== ca-light-1440
+{"screens":77,"same":75,"differ":2}
+- Inventory › Stock Counts: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 121.891px → 0px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 121.891px → 0px
+- Inventory › Stock Transfers: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 121.891px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 121.891px
+== ca-dark-1440
+{"screens":77,"same":76,"differ":1}
+- Inventory › Stock Transfers: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 121.891px → 0px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 121.891px → 0px
+== ca-light-390
+{"screens":78,"same":75,"differ":3}
+- General ledger › Day Book: 0 element styles changed, 10 only in A, 0 only in B
+- top › Notifications: 0 element styles changed, 0 only in A, 10 only in B
+- Create › Import Vendor Invoices: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 57.5938px → 0px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 57.5938px → 0px
+== ca-dark-390
+{"screens":78,"same":77,"differ":1}
+- Receivables › Customer Payments: 0 element styles changed, 10 only in A, 0 only in B
+== ca-light-768
+{"screens":78,"same":74,"differ":4}
+- Receivables › Customer Ledgers: 0 element styles changed, 0 only in A, 10 only in B
+- Create › Import Customers: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 97.5938px → 0px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 97.5938px → 0px
+- Create › Upload Bank Statement: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 97.5938px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 97.5938px
+- Create › Create Journal Entry: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 97.5938px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 97.5938px
+== ca-light-1920
+{"screens":77,"same":77,"differ":0}
+== guided-light-1440
+{"screens":45,"same":45,"differ":0}
+== guided-dark-390
+{"screens":65,"same":61,"differ":4}
+- Receivables › Customer Invoice & Note Register: 0 element styles changed, 10 only in A, 0 only in B
+- Create › Import Customer Invoices: 0 element styles changed, 0 only in A, 10 only in B
+- Create › Import Customers: 0 element styles changed, 10 only in A, 0 only in B
+- Create › Import Vendors: 0 element styles changed, 0 only in A, 10 only in B
+== uk-light-1440
+{"screens":76,"same":76,"differ":0}
+== ine-light-1440
+{"screens":77,"same":77,"differ":0}

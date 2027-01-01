@@ -60,8 +60,6 @@ html[data-tegh-theme="dark"] body .sra-budget-editor-actions > span { color: #a7
 /* R199 (group audit G-18): Financial Analyst figures were dark text on a dark card, and its warning/critical cards
    stayed light; the Tegh Intelligence "what if" label and the payment guidance list were below 4.5:1. */
 html[data-tegh-theme="dark"] body .srp-guidance-list { color: #cfe0d9; }
-}
-@layer tegh-overrides.stack {
 html[data-tegh-theme="dark"] body :is(
   .r182-modal-head, .r182-modal-foot,
   .sra-budget-drawer, .sra-budget-editor-actions,

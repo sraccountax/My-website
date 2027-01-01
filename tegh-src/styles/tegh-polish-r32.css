@@ -229,12 +229,9 @@ html[data-tegh-design] .srp-page:is([data-srp-page="customer-notes"],[data-srp-p
 .r186-unpost .r186-effects li{margin:.2rem 0}
 /* R221 L-27: the section count badge was 8px in a colour close to the background; make it readable in every theme. */
 html[data-tegh-shell] .r32-module-overview .srp-sites-section-count[data-r221-count]{padding:4px 10px;border:1px solid var(--tegh-line);background:transparent;color:var(--tegh-muted);font:600 11px/1.2 Arial,sans-serif;text-transform:none;letter-spacing:0;white-space:nowrap}
-}
-@layer tegh-overrides.stack {
 html[data-tegh-shell] .r32-report-group[hidden],html[data-tegh-shell] .r32-report-list button[hidden] { display: none }
 html[data-tegh-design="living-ledger"] .sr-gate-choice:has(#sr-choose-register[hidden]) { display: none }
 html[data-tegh-design="living-ledger"] .sr-gate-actions :is(button,a):hover { background: var(--tegh-accent-soft) }
-html[data-tegh-design="living-ledger"].sr-reset-only .sr-gate { background: var(--tegh-canvas) }
 html[data-tegh-theme="dark"] .srp-ci-totals .total b { color: var(--tegh-accent) }
 html[data-tegh-theme="dark"] .r23-table .r23-summary-row>th { background: var(--tegh-surface-elevated); color: var(--tegh-text) }
 html[data-tegh-shell][data-tegh-theme="dark"] .srp-report-period :is(input,select) { background: var(--tegh-surface-elevated); border-color: var(--tegh-line) }
@@ -255,15 +252,12 @@ html[data-tegh-shell] .srp-page[data-r29-reference="bill"] .r22-toolbar-primary>
 html[data-tegh-shell] .srp-page[data-r29-reference="invoice"] .r22-toolbar-primary>.r22-title { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 9px; height: 40px }
 html[data-tegh-shell] .srp-page:is([data-r29-reference="bill"],[data-r29-reference="invoice"]) .r22-title :is(.r29-draft-pill,.r22-applied-scope) { position: static; margin: 0 }
 @media (max-width:700px) { html[data-tegh-shell] .srp-page:is([data-r29-reference="bill"],[data-r29-reference="invoice"]) .r22-title .r22-applied-scope { display: none } }
-html[data-tegh-shell][data-tegh-theme="dark"] body .app .stage .srp-page .srp-register-filter { background: var(--tegh-surface-elevated); border-color: var(--tegh-line) }
-html[data-tegh-shell][data-tegh-theme="dark"] body .app .stage .srp-page .srp-table thead th { background: var(--tegh-surface-elevated); border-color: var(--tegh-line) }
 html[data-tegh-shell][data-tegh-theme="dark"] body .app .stage .srp-page .srp-table tbody tr.sr-row-selected td,
 html[data-tegh-shell][data-tegh-theme="dark"] body .app .stage .srp-page .srp-table tbody tr.srp-focus-row td { background: var(--tegh-accent-soft); color: var(--tegh-text); border-color: var(--tegh-line) }
 html[data-tegh-shell][data-tegh-theme="dark"] body .app .stage .srp-page .srp-table tfoot :is(th,td) { background: var(--tegh-surface-elevated); color: var(--tegh-text); border-color: var(--tegh-line) }
 html[data-tegh-shell] .srp-page[data-r29-reference="invoice"] .r29-invoice-layout,
 html[data-tegh-shell] .srp-page[data-r29-reference="bill"] .r29-invoice-layout { grid-template-rows: none; grid-auto-rows: max-content; overflow-y: auto; overflow-x: hidden }
 html[data-tegh-shell][data-tegh-theme="dark"] .srp-page .srp-status.posted { background: var(--tegh-accent-soft); border-color: var(--tegh-line) }
-html[data-tegh-shell] .sidebar nav .srp-subnav.is-open { overflow-y: auto; overflow-x: hidden }
 html[data-tegh-theme="dark"] .srp-page[data-srp-page="system-incidents"] .srp-incident-facts>div,
 html[data-tegh-theme="dark"] .srp-page[data-srp-page="system-incidents"] .srp-incident-audit-counts span,
 html[data-tegh-theme="dark"] .srp-page[data-srp-page="system-incidents"] .srp-incident-audit-filters { background: var(--tegh-surface,#17332e); color: var(--tegh-text,#edf7f3); border-color: var(--tegh-line,#35564f) }
@@ -293,4 +287,10 @@ html[data-tegh-theme="dark"] .srp-page[data-srp-page="payroll-remittance"] [data
 html[data-tegh-theme="dark"] .srp-page[data-srp-page="payroll-remittance"] [data-remittance-form] > .srp-bank-source { background: var(--tegh-accent-soft,#173b32); border-color: var(--tegh-line,#345048); color: var(--tegh-text,#edf7f3) }
 html[data-tegh-theme="dark"] .srp-page[data-srp-page="payroll-remittance"] [data-remittance-form] > .srp-bank-source :is(small,.srp-match-picker-help) { color: var(--tegh-muted,#a7bbb3) }
 html[data-tegh-theme="dark"] .srp-page[data-srp-page="payroll-remittance"] [data-remittance-total] { background: var(--tegh-accent-soft,#173b32); border-color: var(--tegh-line,#345048); color: var(--tegh-text,#edf7f3) }
+}
+@layer tegh-overrides.stack {
+html[data-tegh-design="living-ledger"].sr-reset-only .sr-gate { background: var(--tegh-canvas) }
+html[data-tegh-shell][data-tegh-theme="dark"] body .app .stage .srp-page .srp-register-filter { background: var(--tegh-surface-elevated); border-color: var(--tegh-line) }
+html[data-tegh-shell][data-tegh-theme="dark"] body .app .stage .srp-page .srp-table thead th { background: var(--tegh-surface-elevated); border-color: var(--tegh-line) }
+html[data-tegh-shell] .sidebar nav .srp-subnav.is-open { overflow-y: auto; overflow-x: hidden }
 }
