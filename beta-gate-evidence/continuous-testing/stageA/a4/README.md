@@ -88,7 +88,17 @@ was fixed in the app:
    - Repeating the pair in reverse order gave the same diff, so it is not leftover test state.
 2. Q7: 280 of 280 screens are pixel-identical (56 screens × 5 widths).
 3. Q8: no new rule, and nothing beyond the V-92 label-in-name finding that base has too.
-4. A second pass ran cand10 with the bug-fix scripts served (`JS_DIR`). See `a11` in RESULT below once it completes.
+4. Second pass (`tools/a11-chain.sh`, 06:46 to 07:32 IST): cand10 with the bug-fix scripts served (`JS_DIR`), against base10
+   (`evidence/l3/diff-base10-cand10j.txt`).
+   - The padding and order differences are gone.
+   - Left over: the same `transition-*` harness artifact, the known transient "10 only in B" elements, and 2 UK screens with
+     different used widths. Those screens were Match and Post (the closing-balance box) and Reconcile Account (table
+     columns), with no declared property changed.
+   - A fresh base snapshot of UK taken at 07:40 IST matches cand10j exactly on those widths, and differs from base10 taken
+     at 04:5x IST. So the widths follow content that changed with time, not the style sheets.
+   - Q7 with the bug-fix scripts: 280 of 280 screens identical (`evidence/l3/q7diff-c10j-*`).
+   - Q8 in this chain cannot serve scripts, so V-92 still shows there. V-92 was checked separately with the fixed scripts:
+     0 violations (`../../r252/R252-CHANGES.md`).
 
 Nothing here was checked on IONOS.
 
