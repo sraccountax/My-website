@@ -33,7 +33,10 @@ const run = (units, keepArr) => p.evaluate(([units, keepArr]) => {
     if (r instanceof CSSStyleRule) { const id = r.style.getPropertyValue('--tegh-f').trim(); if (id) all.push([id, r, ov]); if (r.cssRules?.length) walk(r.cssRules, ov); }
     else if (r.cssRules) walk(r.cssRules, ov || (typeof CSSLayerBlockRule !== 'undefined' && r instanceof CSSLayerBlockRule && r.name === 'tegh-overrides.stack')); } };
   for (const sh of document.styleSheets) { try { walk(sh.cssRules, false); } catch (e) {} }
-  const sel = new Map(all.map(([, r]) => [r, r.selectorText]));
+  // original selectors, kept for the life of the page: a rule left switched off by an earlier screen must not be read as off
+  const keepSel = window.__teghFoldSel || (window.__teghFoldSel = new WeakMap());
+  for (const r of all.map(([, r]) => r)) if (!keepSel.has(r)) keepSel.set(r, r.selectorText);
+  const sel = new Map(all.map(([, r]) => r).map(r => [r, keepSel.get(r)]));
   const byId = new Map(); for (const x of all) (byId.get(x[0]) || byId.set(x[0], []).get(x[0])).push(x);
   // fold(list, yes): yes = the copy in tegh-stack applies, no = the original in tegh-overrides applies
   const set = (r, on) => { const t = on ? sel.get(r) : OFF; if (r.selectorText !== t) r.selectorText = t; };

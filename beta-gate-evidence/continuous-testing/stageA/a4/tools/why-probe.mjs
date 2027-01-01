@@ -34,7 +34,10 @@ const run = (units, keepArr) => p.evaluate(([units, doneArr]) => {
     if (r instanceof CSSStyleRule) { every.push([r, layer, sheet, order++]); const id = r.style.getPropertyValue('--tegh-f').trim(); if (id) all.push([id, r, ov]); if (r.cssRules?.length) walk(r.cssRules, ov, layer, sheet); }
     else if (r.cssRules) { const isL = typeof CSSLayerBlockRule !== 'undefined' && r instanceof CSSLayerBlockRule; walk(r.cssRules, ov || (isL && r.name === 'tegh-overrides.stack'), isL ? r.name : layer, sheet); } } };
   for (const sh of document.styleSheets) { try { walk(sh.cssRules, false, '', (sh.href || 'inline').split('/').pop().split('?')[0]); } catch (e) {} }
-  const sel = new Map(every.map(([r]) => [r, r.selectorText]));
+  // original selectors, kept for the life of the page: a rule left switched off by an earlier screen must not be read as off
+  const keepSel = window.__teghFoldSel || (window.__teghFoldSel = new WeakMap());
+  for (const r of every.map(([r]) => r)) if (!keepSel.has(r)) keepSel.set(r, r.selectorText);
+  const sel = new Map(every.map(([r]) => r).map(r => [r, keepSel.get(r)]));
   const byId = new Map(); for (const x of all) (byId.get(x[0]) || byId.set(x[0], []).get(x[0])).push(x);
   const set = (r, on) => { const t = on ? sel.get(r) : OFF; if (r.selectorText !== t) r.selectorText = t; };
   const fold = (ids, yes) => { for (const id of ids) for (const [, r, ov] of byId.get(id) || []) set(r, ov ? !yes : yes); };
@@ -57,7 +60,7 @@ const run = (units, keepArr) => p.evaluate(([units, doneArr]) => {
     const own = new Set(xs.map(x => x[1]));
     const cands = every.filter(([r]) => !own.has(r) && r.style.getPropertyValue(prop) !== '' && m(el, sel.get(r)));
     const val = () => getComputedStyle(el, pe).getPropertyValue(prop);
-    const restores = list => { list.forEach(([r]) => set(r, false)); const ok = val() === want; list.forEach(([r]) => set(r, true)); return ok; };
+    const restores = list => { const was = list.map(([r]) => r.selectorText); list.forEach(([r]) => set(r, false)); const ok = val() === want; list.forEach(([r], i) => { r.selectorText = was[i]; }); return ok; };
     let rival = null, wide = false;
     if (!restores(cands)) { // the rival may set it through a var() shorthand (its longhands read as ''): try every rule that matches
       const more = every.filter(([r]) => !own.has(r) && m(el, sel.get(r)) && !cands.some(c => c[0] === r)); cands.push(...more); wide = true; }

@@ -150,6 +150,17 @@ specificity and order like any other rule.
   margin as the control; the rest is transient elements.
 - 244 override units remain. They need hand work (see Next).
 
+## L5: probe fault found and fixed (1 Jan 2027, 16:35 IST)
+The fold and why probes re-read each rule's selector on every screen, after the previous screen had left the moved copies
+switched off. So from the second screen of each page load, "fold" really tested deleting the override.
+- **Rounds 1 and 2 stay valid.** A deletion that changes nothing means folding changes nothing either: the winner is then the
+  override itself or the rule that wins without it, and both give the same value. Rounds 1 and 2 were also proven directly by
+  paired snapshots and screenshots.
+- **The test was too strict.** Some of the 244 kept units may fold safely, and the why probe's 149 "no rival" results were
+  this fault.
+- **Fix:** both probes keep each rule's original selector for the life of the page. The why probe also puts every rule back
+  as it was. Round 3 reruns the fold probe over the 244 (`tools/chain3.sh`).
+
 ## Next
 - L5, round 3: the 244 kept units. Each one needs a look: raise its own specificity a little, fix the rule it fights, or
   delete it when the rule it beats is dead. Then prove again with the probe and paired snapshots.
