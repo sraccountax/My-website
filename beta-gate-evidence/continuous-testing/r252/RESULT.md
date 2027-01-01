@@ -13,7 +13,8 @@
 - 0 server errors after seeding and during crawls. V58: 80/80 (all 201).
 
 ## Accessibility (Q8, axe, on gate2 with R252 installed)
-See the section below once the scan completes.
+- 56 screens each at light 1440 px, dark 1440 px and light 390 px (Limits company): 0 rules violated (`q8-r252/`).
+- R251 had label-content-name-mismatch on 58 elements; V-92 in R252 closed it.
 
 ## Open defects
 None from this round.
