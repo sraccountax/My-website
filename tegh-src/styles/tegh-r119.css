@@ -146,15 +146,12 @@ html[data-tegh-shell] .r23-compact .r23-table{font-size:13px}
 
   /* Invoice / note tabs: three equal buttons that may wrap their label. */
 }
-html[data-tegh-shell] .srp-page-head:has(>.tegh-doc-mode-card) { flex-direction: column; flex-wrap: nowrap; align-items: stretch; height: auto; min-height: 0; max-height: none; overflow: visible }
-html[data-tegh-shell] .tegh-doc-mode-card { flex: 0 0 auto; align-self: stretch; width: 100%; margin: 6px 0 4px; padding: 8px 12px; min-height: 0; height: auto; overflow: visible }
 html[data-tegh-shell] .tegh-doc-tabs { display: none }
 html[data-tegh-shell] .tegh-output-live { top: auto; bottom: 20px }
 @media (max-width:820px) { html[data-tegh-shell] .srp-page .r22-toolbar-primary>.r22-title h1 { overflow: hidden } }
 @media (max-width:820px) { html[data-tegh-shell] .tegh-output-live { right: 12px; left: 12px; width: auto; bottom: calc(var(--r30-mobile-nav,64px) + 10px + env(safe-area-inset-bottom,0px)) } }
 @media (max-width:820px) { html[data-tegh-shell] .tegh-doc-mode { display: grid; grid-template-columns: 1fr; gap: 6px } }
 @media (max-width:820px) { html[data-tegh-shell] .tegh-doc-mode>div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); width: 100% } }
-@media (max-width:820px) { html[data-tegh-shell] .tegh-doc-mode button { min-width: 0; padding: 6px 6px; white-space: normal; line-height: 1.2; font-size: .82rem } }
 html[data-tegh-shell] .srp-table-wrap:not(.r23-scroll) { overflow-x: auto }
 html[data-tegh-shell] .r23-scroll,
 html[data-tegh-shell][data-tegh-activity-shell] .r23-scroll.srp-table-wrap { overflow-x: auto; overflow-y: auto }
@@ -165,6 +162,8 @@ html[data-tegh-shell][data-tegh-activity-shell] .r23-scroll.srp-table-wrap { ove
   html[data-tegh-shell] .srp-page .r23-table-host .r23-table:not(.r28-daybook-table) :is(.r23-group,.r23-expanded-row) { border: 0 } }
 }
 @layer tegh-overrides.stack {
+html[data-tegh-shell] .srp-page-head:has(>.tegh-doc-mode-card) { flex-direction: column; flex-wrap: nowrap; align-items: stretch; height: auto; min-height: 0; max-height: none; overflow: visible }
+html[data-tegh-shell] .tegh-doc-mode-card { flex: 0 0 auto; align-self: stretch; width: 100%; margin: 6px 0 4px; padding: 8px 12px; min-height: 0; height: auto; overflow: visible }
 @media (max-width:820px) { html[data-tegh-shell] .srp-page:not([data-srp-page="bank-review"]):not([data-srp-page="dashboard"]) :is(.srp-page-body,.r22-render-root,.r22-workspace,.r22-scroll-region,.r22-primary-scroll,.r22-fill-path,.r22-form-grid,.r23-table-host,.r23-view) { flex: none; overflow: visible } }
 @media (max-width:820px) { html[data-tegh-shell] .srp-page .srp-table-wrap:not(.r23-scroll),
   html[data-tegh-shell] .srp-page .srp-table-wrap.r27-native-scroll:not(.r23-scroll) { overflow-x: auto; overflow-y: visible } }
@@ -173,4 +172,5 @@ html[data-tegh-shell][data-tegh-activity-shell] .r23-scroll.srp-table-wrap { ove
 @media (max-width:820px) { html[data-tegh-shell] .srp-page .r23-table-host .r23-table:not(.r28-daybook-table) :is(td,th),
   html[data-tegh-shell] .srp-page .r23-table-host .r23-table:not(.r28-daybook-table) :is(.r23-select-cell,.r23-row-actions),
   html[data-tegh-shell] .srp-page .r23-table-host .r23-table:not(.r28-daybook-table) :is(.r23-group>th,.r23-summary-row>th,.r23-expanded-row>td) { padding: 7px 6px; border: 0; border-bottom: 1px solid var(--tegh-line,#dfe9e2); overflow-wrap: break-word } }
+@media (max-width:820px) { html[data-tegh-shell] .tegh-doc-mode button { min-width: 0; padding: 6px 6px; white-space: normal; line-height: 1.2; font-size: .82rem } }
 }

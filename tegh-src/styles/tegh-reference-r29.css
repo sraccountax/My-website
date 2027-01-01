@@ -172,9 +172,7 @@
 @media (max-width:1450px) { .r29-invoice-main .srp-ci-line-grid { grid-template-columns: minmax(160px,1.4fr) minmax(170px,2fr) 80px 110px 110px 92px } }
 @media (max-width:1180px) { .r29-invoice-main .srp-ci-line-grid { grid-template-columns: repeat(2,minmax(0,1fr)) } }
 @media (max-width:720px) { .r29-invoice-main .srp-ci-line-grid { grid-template-columns: 1fr } }
-.r29-product-form-card .srp-form>label[hidden] { display: none }
 .srp-page[data-r29-reference="bank-report"] .r23-scroll { min-height: 210px; border: 1px solid var(--r29-line); background: var(--r29-card) }
-.srp-page[data-r29-reference="bank-report"] .r23-table th,.srp-page[data-r29-reference="bank-report"] .r23-table td { padding: 5px 9px }
 }
 @layer tegh-overrides.stack {
 .r29-sticky-actions { position: sticky; padding: 10px 14px }
@@ -188,4 +186,6 @@
 .r29-dropzone { display: grid }
 .srp-page[data-r29-reference="bank-report"] .srp-page-body { overflow: hidden }
 .srp-page[data-r29-reference="bank-report"] .r28-bank-transaction-report { padding: 0; border: 0; background: transparent }
+.srp-page[data-r29-reference="bank-report"] .r23-table th,.srp-page[data-r29-reference="bank-report"] .r23-table td { padding: 5px 9px }
+.r29-product-form-card .srp-form>label[hidden] { display: none }
 }

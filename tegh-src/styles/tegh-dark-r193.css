@@ -68,6 +68,10 @@ html[data-tegh-theme="dark"] body :is(
   .srp-faq-popular button, .srp-gifi-map-row,
   .r183-download-menu
 ) { background: #1b2d28; border-color: #2c4740 }
+html[data-tegh-theme="dark"] body .sra-budget-row { background: #22382f; border-color: #3a5a51 }
+html[data-tegh-theme="dark"] body nav.srp-segmented.r187-je-tabs { background: #1b2d28; border-color: #2c4740 }
+}
+@layer tegh-overrides.stack {
 html[data-tegh-theme="dark"] body .tegh-experience-options button.active { background: #17362e; border-color: #54d4b6; color: #edf7f3 }
 html[data-tegh-theme="dark"] body .tegh-experience-options button > span { color: #54d4b6 }
 html[data-tegh-theme="dark"] body .tegh-experience-options button > small { color: #a7bbb3 }
@@ -80,8 +84,6 @@ html[data-tegh-theme="dark"] body td > .srp-status { background: #22382f; border
 html[data-tegh-theme="dark"] body td > .srp-status.accepted { background: #12392f; color: #7fe3c6 }
 html[data-tegh-theme="dark"] body .srp-status.warning { background: #3a2a1c; color: #ffc48a; border-color: #6b4a2b }
 html[data-tegh-theme="dark"] body .tegh-agent-tabs > button > span { color: #edf7f3 }
-html[data-tegh-theme="dark"] body .sra-budget-row { background: #22382f; border-color: #3a5a51 }
-html[data-tegh-theme="dark"] body nav.srp-segmented.r187-je-tabs { background: #1b2d28; border-color: #2c4740 }
 html[data-tegh-theme="dark"] body .srp-bank-bulk label > span { color: #cfe0d9 }
 html[data-tegh-theme="dark"] body .tegh-fa-kpis article { background: #1b2d28; border-color: #2c4740 }
 html[data-tegh-theme="dark"] body .tegh-fa-kpis b { color: #edf7f3 }

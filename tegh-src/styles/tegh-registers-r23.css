@@ -186,8 +186,8 @@ html[data-tegh-shell] .r23-table thead th .r23-column-sort{white-space:normal;ov
 /* R221 L-30: a compact table (one that would otherwise scroll sideways on a desktop window) uses less heading padding and a smaller drag handle */
 html[data-tegh-shell] .r23-table.r23-tight thead th .r26-table-drag{width:10px;min-width:10px;margin-inline-end:1px}
 .r23-expanded-row>td { padding: 8px 12px }
-.r23-highlight { background: #ddf5e9 }
 }
 @layer tegh-overrides.stack {
+.r23-highlight { background: #ddf5e9 }
 html[data-tegh-shell] .r23-table.r23-tight thead th { padding-left: 4px; padding-right: 4px }
 }

@@ -1,0 +1,22 @@
+zip: /srv/pkg-r253/Tegh-test-r253.zip
+66a10f50519bc794fc3ffad65c49bcd0bdac9499dbc202f71e5c0b5913a9a54c  /srv/pkg-r253/Tegh-test-r253.zip
+tag: r253a
+FILE-MANIFEST: all 505 entries OK
+=== 01-install
+=== 02-setup
+{
+  BC: 'company_ebb83095c9273fcd6e5d3268c8b4fe6e',
+  QC: 'company_84116ffb4bf8c3b6ea85850062e434a8',
+  ON: 'company_6b191f5e985dc33a56ee4fce46d2b615',
+  X: 'company_a59826c9dd7904ee2810d5607f86a3a5'
+}
+=== 02b-invite
+seed L1 rc=0
+p0-setup rc=0
+server errors after seeding: 0
+L=company_53ac6af108e286de408617900f0c7db4 IN=company_731d703291ad415f298af035edba97c8 INE=company_715d6f7a91aedd722254ff8ed3dac96f UK=company_c5acfaebdfb67d6562849ac8814d5c84
+parallel-4 crawl done 14:33
+server errors during crawls: 0
+v58 rc=0
+{"ok":80,"fail":0,"codes":{"201":80}}
+GATE2 ROUND DONE

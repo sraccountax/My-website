@@ -92,6 +92,8 @@ try {
   browser = await chromium.launch({executablePath: '/opt/pw-browsers/chromium', args: ['--no-proxy-server', '--host-resolver-rules=MAP gate.test 127.0.0.1']});
   const open = async (ed, co, {vp = {width: 1440, height: 900}, theme = 'light'} = {}) => {
     const ctx = await browser.newContext({viewport: vp, ignoreHTTPSErrors: true});
+    // The browser clock follows the pinned gate clock (clock-pin.sh), so fiscal year to date matches the books.
+    const shift=Number(process.env.GATE_CLOCK_SHIFT_SECONDS||0)*1000;if(shift>0){await ctx.clock.install({time:Date.now()-shift});await ctx.clock.resume();}
     await ctx.addInitScript(id => { try { if (!sessionStorage.getItem('r193-co')) { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); sessionStorage.setItem('r193-co', '1'); } } catch {} }, co);
     const p = await ctx.newPage(); await p.route(/clarity\.ms|challenges\.cloudflare|googleapis|gstatic|bing\.com/, r => r.abort());
     const errs = []; p.on('pageerror', e => errs.push(e.message.slice(0, 160)));

@@ -46,13 +46,9 @@ html[data-tegh-shell] label.r26-inline-field>input[type="date"]{width:144px;min-
 @media (max-width:760px){html[data-tegh-shell] label.r26-inline-field{white-space:normal;flex-wrap:wrap;}}
 html[data-tegh-shell] .r19-dashboard .r17-dashboard-actions { overflow: hidden }
 html[data-tegh-shell] .r19-dashboard .r17-quick-list { overflow-x: hidden }
-html[data-tegh-shell] :is(.r15-recon-toolbar,.tegh-review-account-control)>label:has(>select) { max-width: min(360px,42vw) }
-html[data-tegh-shell] .r23-table th.is-drop-target { box-shadow: inset 3px 0 0 var(--tegh-accent,#087b63); background: color-mix(in srgb,var(--tegh-accent,#087b63) 8%,var(--tegh-surface,#fff)) }
 html[data-tegh-shell] .r26-column-order { display: flex; flex-direction: column; gap: 4px }
 html[data-tegh-shell] .r26-column-order-row { display: grid; grid-template-columns: 22px 18px minmax(0,1fr) 34px 34px; align-items: center; gap: 6px; min-height: 38px; padding: 4px 6px; border: 1px solid var(--tegh-line,#d5e1dc); border-radius: 8px; background: var(--tegh-surface,#fff) }
-html[data-tegh-shell] .r26-column-order-row.is-drop-target { border-color: var(--tegh-accent,#087b63) }
 html[data-tegh-shell] .r26-column-order-row .r23-btn { min-height: 30px; padding: 2px 7px }
-html[data-tegh-shell] .r26-daybook-group>th { padding: 3px 6px; background: var(--tegh-surface-mist,#eef5f1) }
 html[data-tegh-shell] .r26-daybook-group-toggle { width: 100%; display: flex; align-items: center; justify-content: flex-start; min-height: 34px; padding: 3px 6px; border: 0; background: transparent; text-align: left; font-weight: 700; color: inherit }
 }
 @layer tegh-overrides.stack {
@@ -67,6 +63,10 @@ html[data-tegh-shell] :is(.srp-register-filter,.srp-filter,.r22-filter-controls,
   >label:has(>input[type="date"])>input,
 html[data-tegh-shell] label:has(>[data-review-from])>[data-review-from],
 html[data-tegh-shell] label:has(>[data-review-to])>[data-review-to] { min-width: 132px }
+html[data-tegh-shell] :is(.r15-recon-toolbar,.tegh-review-account-control)>label:has(>select) { max-width: min(360px,42vw) }
+html[data-tegh-shell] .r23-table th.is-drop-target { box-shadow: inset 3px 0 0 var(--tegh-accent,#087b63); background: color-mix(in srgb,var(--tegh-accent,#087b63) 8%,var(--tegh-surface,#fff)) }
+html[data-tegh-shell] .r26-column-order-row.is-drop-target { border-color: var(--tegh-accent,#087b63) }
+html[data-tegh-shell] .r26-daybook-group>th { padding: 3px 6px; background: var(--tegh-surface-mist,#eef5f1) }
 @media (max-width:760px) { html[data-tegh-shell] :is(.srp-register-filter,.srp-filter,.r22-filter-controls,.r15-recon-toolbar,.tegh-review-account-control,.r26-inline-filter)>label:has(>input[type="date"]) { flex: 1 1 155px } }
 html[data-tegh-shell] label.r26-inline-field { display: inline-flex; gap: 6px; width: auto; min-width: 0; flex: 0 1 auto }
 html[data-tegh-shell] label.r26-inline-field>select { min-width: 150px; max-width: min(360px,42vw) }
