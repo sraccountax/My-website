@@ -82,10 +82,23 @@ function tegh_report_columns_5980(array $spec): array
 function tegh_report_query_5980(string $sql,array $params=[]): array
 {
     // Callers supply only fixed application SQL. The extra row detects incompleteness.
-    $q=db()->prepare($sql.' LIMIT '.(TEGH_REPORT_LIMIT_5980+1));$q->execute($params);$rows=$q->fetchAll(PDO::FETCH_ASSOC);tegh_report_check_rows_5980($rows);return $rows;
+    // V-94: an internal total (not a report a person receives) reads every row; see tegh_report_internal_totals_5980.
+    $internal=!empty($GLOBALS['tegh_report_internal_totals_5980']);
+    $q=db()->prepare($sql.($internal?'':' LIMIT '.(TEGH_REPORT_LIMIT_5980+1)));$q->execute($params);$rows=$q->fetchAll(PDO::FETCH_ASSOC);tegh_report_check_rows_5980($rows);return $rows;
+}
+/**
+ * V-94 (Stage B): run $fn so that the 25,000-row report guard does not apply. The guard exists so that no person receives
+ * a truncated report. Callers that only add up every row into totals (the balance sheet's customer-credit and
+ * vendor-debit reclassification) must read all rows instead of failing; they never return the rows themselves.
+ */
+function tegh_report_internal_totals_5980(callable $fn): mixed
+{
+    $was=$GLOBALS['tegh_report_internal_totals_5980']??false;$GLOBALS['tegh_report_internal_totals_5980']=true;
+    try{return $fn();}finally{$GLOBALS['tegh_report_internal_totals_5980']=$was;}
 }
 function tegh_report_check_rows_5980(array $rows): void
 {
+    if(!empty($GLOBALS['tegh_report_internal_totals_5980']))return;
     if(count($rows)>TEGH_REPORT_LIMIT_5980)fail('This complete report exceeds 25,000 rows. Narrow its authorized filters; no truncated report was generated.',413,'report_incomplete_over_limit',false);
 }
 function tegh_report_parameters_5980(array $definition,array $input): array

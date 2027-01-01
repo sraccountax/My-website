@@ -1112,6 +1112,16 @@ function tegh_r221_scope_workspace(array $data, array $company): array
     return $data;
 }
 
+// V-94 (Stage B): a read that builds a whole-company view (as the workspace has since R193) may use up to 256 MB, where the
+// host allows it. It never lowers a higher limit.
+function tegh_large_read_memory(): void
+{
+    $v = trim((string)ini_get('memory_limit'));
+    if ($v === '-1') return;
+    $n = (int)$v; $bytes = match (strtolower(substr($v, -1))) { 'g' => $n * 1073741824, 'm' => $n * 1048576, 'k' => $n * 1024, default => $n };
+    if ($bytes < 268435456) @ini_set('memory_limit', '256M');
+}
+
 function company_role_can(string $role,string $permission): bool
 {
     $permissions=company_role_permissions($role);

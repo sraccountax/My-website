@@ -30,7 +30,40 @@ function financial_json(mixed $value): string
 
 function financial_hash(mixed $value): string
 {
-    return hash('sha256',financial_json($value));
+    // V-94 (Stage B): stream the same canonical JSON into the hash instead of building a sorted copy and a string of it.
+    // A company with tens of thousands of open invoices ran the Financial Analyst dashboard out of memory here.
+    // The digest is byte-for-byte the one hash('sha256', financial_json($value)) gives (tests/v94-financial-hash.php).
+    $context = hash_init('sha256');
+    financial_hash_feed($context, $value);
+    return hash_final($context);
+}
+
+function financial_hash_feed(HashContext $context, mixed $value): void
+{
+    $flags = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR;
+    if (!is_array($value)) { hash_update($context, json_encode($value, $flags)); return; }
+    if (array_is_list($value)) {
+        hash_update($context, '[');
+        $first = true;
+        foreach ($value as $item) { if (!$first) hash_update($context, ','); $first = false; financial_hash_feed($context, $item); }
+        hash_update($context, ']');
+        return;
+    }
+    $keys = array_keys($value);
+    sort($keys, SORT_STRING);
+    // After ksort an array whose keys are exactly 0..n-1 in order is a list, and json_encode writes it as one.
+    $isList = true;
+    foreach ($keys as $i => $key) if ($key !== $i) { $isList = false; break; }
+    if ($isList) { financial_hash_feed($context, array_values(array_map(static fn($k) => $value[$k], $keys))); return; }
+    hash_update($context, '{');
+    $first = true;
+    foreach ($keys as $key) {
+        if (!$first) hash_update($context, ',');
+        $first = false;
+        hash_update($context, json_encode((string)$key, $flags) . ':');
+        financial_hash_feed($context, $value[$key]);
+    }
+    hash_update($context, '}');
 }
 
 function financial_schema_required(): void
@@ -365,7 +398,7 @@ function handle_financial_analysis(string $action): never
     if($action==='forecast'){require_method('GET');$scenarioId=optional_text($_GET['scenarioId']??null,64);$options=[];if(isset($_GET['start']))$options['start']=$_GET['start'];if(isset($_GET['end']))$options['end']=$_GET['end'];if(isset($_GET['horizonDays']))$options['horizonDays']=financial_int($_GET,'horizonDays',90,1,FINANCIAL_FORECAST_MAX_DAYS);if(isset($_GET['bucketUnit']))$options['bucketUnit']=(string)$_GET['bucketUnit'];json_response(['forecast'=>financial_cash_forecast($company,$scenarioId,$options)]);}
     if($action==='four-week'){require_method('GET');$scenarioId=optional_text($_GET['scenarioId']??null,64);$options=[];foreach(['conservativeReceiptRealizationBps','receiptConfidenceThresholdBps','receiptSafetyDelayDays','minimumCashCents'] as $field)if(isset($_GET[$field]))$options[$field]=$_GET[$field];json_response(['forecast'=>financial5300_four_week($company,(string)($_GET['asOf']??canadian_today()),$scenarioId,$options)]);}
     if($action==='four-week-preview'){require_method('POST');require_csrf();$input=request_json();$scenarioId=optional_text($input['scenarioId']??null,64);$assumptions=$input['assumptions']??[];if(!is_array($assumptions))fail('Forecast assumptions must be an object.',422,'financial_assumption_invalid');json_response(['forecast'=>financial5300_four_week($company,(string)($input['asOf']??canadian_today()),$scenarioId,$assumptions)]);}
-    if($action==='dashboard'){require_method('GET');json_response(['dashboard'=>financial5300_dashboard($company,(string)($_GET['asOf']??canadian_today()))]);}
+    if($action==='dashboard'){require_method('GET');tegh_large_read_memory();/* V-94 */json_response(['dashboard'=>financial5300_dashboard($company,(string)($_GET['asOf']??canadian_today()))]);}
     if($action==='budget-variance'){require_method('GET');json_response(['budgetVariance'=>financial_budget_variance($company,optional_text($_GET['budgetId']??null,64))]);}
     if($action==='scenarios'){
         if(request_method()==='GET')json_response(financial_scenarios_list($company,!empty($_GET['includeArchived'])));

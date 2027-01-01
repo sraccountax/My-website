@@ -461,30 +461,12 @@ function workspace_data(array $user, array $company): array
         'active'=>(bool)$row['active'],
     ], $stmt->fetchAll());
 
-    $stmt = db()->prepare("SELECT il.* FROM invoice_lines il
-        JOIN invoices i ON i.id = il.invoice_id WHERE i.company_id = ?
-        ORDER BY il.invoice_id, il.sort_order, il.id");
-    $stmt->execute([$companyId]);
-    $invoiceLines = [];
-    foreach ($stmt->fetchAll() as $row) {
-        $invoiceLines[(string)$row['invoice_id']][] = [
-            'id' => (string)$row['id'],
-            'description' => (string)$row['description'],
-            'quantityMilli' => (int)$row['quantity_milli'],
-            'unitPriceCents' => (int)$row['unit_price_cents'],
-            'taxRateBps' => (int)$row['tax_rate_bps'],
-            'amountCents' => (int)$row['amount_cents'],
-            'taxCents' => (int)$row['tax_cents'],
-            'foreignUnitPriceCents' => (int)$row['foreign_unit_price_cents'],
-            'foreignAmountCents' => (int)$row['foreign_amount_cents'],
-            'foreignTaxCents' => (int)$row['foreign_tax_cents'],
-            'sortOrder' => (int)$row['sort_order'],
-            'productServiceId' => $row['product_service_id'] ?? null,
-            'incomeAccountId' => $row['income_account_id'] ?? null,
-        ];
-    }
+    // V-89 (Stage B): invoice lines are not part of the workspace. A company with about 43,000 invoices (228,000 lines) ran
+    // this request out of memory. Screens that need an invoice's lines load them with GET invoices/lines (invoice_lines_by_invoice).
 
-    $stmt = db()->prepare("SELECT i.*, c.name AS customer_name, c.email AS customer_email,
+    // V-89: STRAIGHT_JOIN reads the company's invoices first. Left to itself the optimizer started from customers and sorted a
+    // temporary table (2.2 s for 42,900 invoices; 0.6 s this way). A small company still reads invoices by its company index.
+    $stmt = db()->prepare("SELECT STRAIGHT_JOIN i.*, c.name AS customer_name, c.email AS customer_email,
         c.phone AS customer_phone, c.billing_address AS customer_address, c.province AS customer_province, COALESCE(vx.voucher_number,ovx.voucher_number) AS voucher_number, odi.journal_entry_id AS opening_journal_entry_id
         FROM invoices i JOIN customers c ON c.id = i.customer_id
         LEFT JOIN vouchers vx ON vx.company_id=i.company_id AND vx.source_type='invoice' AND vx.source_id=i.id
@@ -492,14 +474,22 @@ function workspace_data(array $user, array $company): array
         LEFT JOIN vouchers ovx ON ovx.company_id=i.company_id AND ovx.source_type='opening_customer_invoices' AND ovx.source_id=i.opening_import_id
         WHERE i.company_id = ? ORDER BY i.issue_date DESC, i.number DESC");
     $stmt->execute([$companyId]);
-    $invoices = array_map(static function (array $row) use ($today, $invoiceLines, $templateById, $defaultTemplate, $company): array {
+    // V-89: invoices share a few template snapshots and one customer snapshot per customer. Decode each distinct snapshot
+    // (and each template's fallback) once; PHP then shares the same array across the invoices instead of copying it.
+    $snapshotCache = []; $fallbackCache = [];
+    $snapshot = static function (mixed $json, array $fallback) use (&$snapshotCache): array {
+        if (!is_string($json) || $json === '') return $fallback;
+        if (!array_key_exists($json, $snapshotCache)) { $bad = ['__teghUndecodable' => true]; $decoded = decode_invoice_snapshot($json, $bad); $snapshotCache[$json] = $decoded === $bad ? null : $decoded; }
+        return $snapshotCache[$json] ?? $fallback;
+    };
+    $mapInvoice = static function (array $row) use ($today, $templateById, $defaultTemplate, $company, $snapshot, &$fallbackCache): array {
         $status = (string)$row['status'];
         $display = $status === 'sent' && (string)$row['due_date'] < $today && (int)$row['balance_cents'] > 0
             ? 'Overdue' : ($status === 'draft' ? 'Draft' : ($status === 'sent' ? 'Sent' : ($status === 'paid' ? 'Paid' : 'Void')));
         $currentTemplate = $templateById[(string)($row['template_id'] ?? '')] ?? $defaultTemplate;
-        $templateFallback = $currentTemplate !== null
+        $templateFallback = $fallbackCache[(string)($currentTemplate['id'] ?? '')] ??= ($currentTemplate !== null
             ? invoice_template_snapshot_from_mapped($currentTemplate, $company)
-            : ['documentTitle' => 'INVOICE', 'accentColor' => '#C94F2D', 'businessName' => (string)$company['name']];
+            : ['documentTitle' => 'INVOICE', 'accentColor' => '#C94F2D', 'businessName' => (string)$company['name']]);
         $customerFallback = [
             'name' => (string)$row['customer_name'],
             'email' => $row['customer_email'] !== null ? (string)$row['customer_email'] : null,
@@ -518,15 +508,17 @@ function workspace_data(array $user, array $company): array
             'foreignTotalCents' => (int)$row['foreign_total_cents'], 'foreignBalanceCents' => (int)$row['foreign_balance_cents'],
             'purchaseOrder' => $row['purchase_order'] !== null ? (string)$row['purchase_order'] : null,
             'templateId' => $row['template_id'] !== null ? (string)$row['template_id'] : null,
-            'templateSnapshot' => decode_invoice_snapshot($row['template_snapshot_json'], $templateFallback),
-            'customerSnapshot' => decode_invoice_snapshot($row['customer_snapshot_json'], $customerFallback),
+            'templateSnapshot' => $snapshot($row['template_snapshot_json'], $templateFallback),
+            'customerSnapshot' => $snapshot($row['customer_snapshot_json'], $customerFallback),
             'journalEntryId' => $row['issued_journal_entry_id'] !== null ? (string)$row['issued_journal_entry_id'] : ($row['opening_journal_entry_id']!==null?(string)$row['opening_journal_entry_id']:null),
             'isOpeningDocument'=>(bool)($row['is_opening_document']??false),'openingImportId'=>$row['opening_import_id']!==null?(string)$row['opening_import_id']:null,'originalPaidCents'=>(int)($row['original_paid_cents']??0),
             'isRecurring' => (bool)($row['is_recurring'] ?? false),
             'transactionNumber'=>$row['voucher_number']!==null?(string)$row['voucher_number']:null,
-            'lines' => $invoiceLines[(string)$row['id']] ?? [],
         ];
-    }, $stmt->fetchAll());
+    };
+    $invoices = [];
+    while (($row = $stmt->fetch()) !== false) $invoices[] = $mapInvoice($row);
+    $stmt->closeCursor(); unset($snapshotCache, $fallbackCache);
 
     $stmt = db()->prepare("SELECT e.*, category.name AS category_name, paid.name AS paid_from_name, vx.voucher_number
         FROM expenses e JOIN accounts category ON category.id = e.category_account_id JOIN accounts paid ON paid.id = e.paid_from_account_id
@@ -1294,6 +1286,52 @@ return [
     'currency' => $currency, 'foreignTotalCents' => $foreignTotal, 'isRecurring' => $isRecurring,
     'importReference' => $importReference,
 ];
+}
+
+/** V-89: the lines of some invoices of one company, keyed by invoice id (the workspace no longer carries them). */
+function invoice_lines_by_invoice(string $companyId, array $invoiceIds): array
+{
+    $invoiceIds = array_values(array_unique(array_filter(array_map('strval', $invoiceIds), static fn(string $id): bool => $id !== '')));
+    $out = [];
+    foreach ($invoiceIds as $id) $out[$id] = [];
+    if (!$invoiceIds) return $out;
+    $marks = implode(',', array_fill(0, count($invoiceIds), '?'));
+    $stmt = db()->prepare("SELECT il.* FROM invoice_lines il
+        JOIN invoices i ON i.id = il.invoice_id WHERE i.company_id = ? AND il.invoice_id IN ($marks)
+        ORDER BY il.invoice_id, il.sort_order, il.id");
+    $stmt->execute(array_merge([$companyId], $invoiceIds));
+    foreach ($stmt->fetchAll() as $row) {
+        $out[(string)$row['invoice_id']][] = [
+            'id' => (string)$row['id'],
+            'description' => (string)$row['description'],
+            'quantityMilli' => (int)$row['quantity_milli'],
+            'unitPriceCents' => (int)$row['unit_price_cents'],
+            'taxRateBps' => (int)$row['tax_rate_bps'],
+            'amountCents' => (int)$row['amount_cents'],
+            'taxCents' => (int)$row['tax_cents'],
+            'foreignUnitPriceCents' => (int)$row['foreign_unit_price_cents'],
+            'foreignAmountCents' => (int)$row['foreign_amount_cents'],
+            'foreignTaxCents' => (int)$row['foreign_tax_cents'],
+            'sortOrder' => (int)$row['sort_order'],
+            'productServiceId' => $row['product_service_id'] ?? null,
+            'incomeAccountId' => $row['income_account_id'] ?? null,
+        ];
+    }
+    return $out;
+}
+
+/** V-89: GET invoices/lines?ids=a,b,c (at most 200 ids): the lines of those invoices of the current company. */
+function handle_invoice_lines(): never
+{
+    require_method('GET');
+    $user = require_user();
+    $company = require_company($user);
+    if (!company_role_can((string)($company['role'] ?? ''), 'invoices.view')) fail('Your role cannot view invoices.', 403, 'forbidden');
+    $ids = array_values(array_filter(array_map('trim', explode(',', (string)($_GET['ids'] ?? ''))), static fn(string $id): bool => $id !== ''));
+    if (!$ids) fail('Choose at least one invoice.', 422, 'invoice_ids_required');
+    if (count($ids) > 200) fail('Ask for at most 200 invoices at a time.', 422, 'invoice_ids_too_many');
+    foreach ($ids as $id) if (strlen($id) > 64 || !preg_match('/^[A-Za-z0-9_-]+$/', $id)) fail('Invoice id is invalid.', 422, 'invoice_id_invalid');
+    json_response(['lines' => invoice_lines_by_invoice((string)$company['id'], $ids)]);
 }
 
 function handle_invoices(): never

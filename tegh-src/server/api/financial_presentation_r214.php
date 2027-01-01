@@ -86,11 +86,14 @@ function tegh_r214_party_reclass(array $company, string $end): array
         if (is_file($file)) require_once $file;
     }
     if (!function_exists('tegh_subledger_events_5980') || !function_exists('tegh_report_control_account_5980')) return $out;
+    if (function_exists('tegh_large_read_memory')) tegh_large_read_memory(); // V-94: the whole AR and AP subledgers are read
     foreach ([true, false] as $ar) {
         $control = tegh_report_control_account_5980($company, $ar);
         if (!$control) continue;
         try {
-            $ledger = tegh_subledger_events_5980(tegh_subledger_sources_5980($company, $ar), (string)$company['accounting_basis'], $ar);
+            // V-94: totals over the whole subledger; a company with more than 25,000 documents must not lose its balance sheet.
+            $read = static fn(): array => tegh_subledger_events_5980(tegh_subledger_sources_5980($company, $ar), (string)$company['accounting_basis'], $ar);
+            $ledger = function_exists('tegh_report_internal_totals_5980') ? tegh_report_internal_totals_5980($read) : $read();
         } catch (Throwable $e) {
             continue;
         }

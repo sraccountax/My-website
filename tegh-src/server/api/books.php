@@ -1066,7 +1066,7 @@ function books_workspace_data(array $company): array
         LEFT JOIN vouchers vx ON vx.company_id=b.company_id AND vx.source_type='bill' AND vx.source_id=b.id
         LEFT JOIN opening_document_imports odi ON odi.id=b.opening_import_id AND odi.company_id=b.company_id
         LEFT JOIN vouchers ovx ON ovx.company_id=b.company_id AND ovx.source_type='opening_vendor_bills' AND ovx.source_id=b.opening_import_id
-        WHERE b.company_id = ? ORDER BY b.bill_date DESC, b.created_at DESC");
+        WHERE b.company_id = ? ORDER BY b.bill_date DESC, b.created_at DESC, b.number DESC, b.id DESC"); // V-94: stable order for bills entered together
     $stmt->execute([$companyId]);
     $bills = array_map(static function (array $row) use ($today): array {
         $status = (string)$row['status'];
