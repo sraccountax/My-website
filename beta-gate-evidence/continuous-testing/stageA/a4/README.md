@@ -139,6 +139,8 @@ specificity and order like any other rule.
   difference was the top bar's auto margin (`div.top-actions`), moving both ways on 15 screens, plus the usual transient elements.
 - **Control** (12:49 to 13:12 IST): the same paired run with identical sheets on both sides showed the same margin moving both
   ways (`evidence/l5/diff-aa-control.txt`). It is timing, not the sheets.
+- **Screenshots and axe** (`tools/q78-l5.sh`, to 13:42 IST): 280 of 280 screens pixel-identical at light 1440, dark 1440,
+  light 390, light 768 and light 1920 (`evidence/l5/q7diff-f1-*`); axe 0 violations, light and dark, both sides.
 - Unit tests and the typecheck pass; the flag count is unchanged at 21.
 
 ## Next
