@@ -169,8 +169,18 @@ switched off. So from the second screen of each page load, "fold" really tested 
   India setups: 76/76 and 77/77 screens identical.
 - 12 sheets changed. The unit tests pass, the typecheck shows 0 errors, and 21 `!important` flags remain.
 
+## L5, why probe on the 160 kept units (1 Jan 2027, 19:01 to 19:31 IST)
+The fixed why probe folded each kept unit on its own and named the rule that then wins (`evidence/l5/why4.json`, one entry
+per unit: property, element, wanted and got values, and the rival's sheet, layer and selector).
+- 155 of 160 explained, across 102 different rival rules. The largest group is 7 units; most rivals have 1 or 2.
+- 74 lose to a more specific `tegh-stack` rule. They are real overrides: folding them needs a specificity change.
+- 75 lose to another kept override. They are overrides layered on overrides.
+- 6 change a value without a single rival. 5 were not reproduced on their own.
+- **Decision:** L5 stops here. There is no cluster left that one fix would release, and hand-raising the specificity of
+  about 150 rules to remove a cascade layer would make the sheets harder to maintain, not easier. The 160 units stay in
+  the named `tegh-overrides.stack` layer, with no `!important`, and `why4.json` records why each one is needed.
+  Rounds 1 to 3 folded 977 of the 1,137 units (86%).
+
 ## Next
-- L5, the 160 kept units: run the fixed why probe to name each unit's rival, then by hand raise its own specificity a
-  little, fix the rule it fights, or delete it when the rule it beats is dead. Prove again with the probe and paired
-  snapshots.
-- L5: fold `tegh-overrides` back into the rules it patches, one sheet at a time, each proven with the snapshot.
+- Stage A round: build the R253 test package with L5 (in /srv only), run gate, gate2, crawl, Q7 and Q8.
+- Later, when a sheet is next edited for a feature: fold its overrides in by hand using `why4.json`.
