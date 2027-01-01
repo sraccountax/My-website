@@ -143,7 +143,14 @@ specificity and order like any other rule.
   light 390, light 768 and light 1920 (`evidence/l5/q7diff-f1-*`); axe 0 violations, light and dark, both sides.
 - Unit tests and the typecheck pass; the flag count is unchanged at 21.
 
+## L5, round 2: 7 more folded, 244 left (1 Jan 2027)
+- The probe ran again over the 251 kept units, on top of the round 1 sheets (13:43 to 14:56 IST, `tools/l5-chain2.sh`). Only 7
+  more could move (`evidence/l5/keep2.json`): the rest lose to another rule on their own.
+- Paired snapshots (14:56 to 15:59 IST, `evidence/l5/diff-f2-paired.txt`): the only property difference is the same top-bar
+  margin as the control; the rest is transient elements.
+- 244 override units remain. They need hand work (see Next).
+
 ## Next
-- L5, round 2: the 251 kept units. Each one needs a look: raise its own specificity a little, fix the rule it fights, or
+- L5, round 3: the 244 kept units. Each one needs a look: raise its own specificity a little, fix the rule it fights, or
   delete it when the rule it beats is dead. Then prove again with the probe and paired snapshots.
 - L5: fold `tegh-overrides` back into the rules it patches, one sheet at a time, each proven with the snapshot.

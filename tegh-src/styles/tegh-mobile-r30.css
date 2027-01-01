@@ -1118,6 +1118,8 @@ html:has(#root > .auth-shell) .auth-shell { overflow: visible }
 @media (max-width: 820px) { html[data-tegh-shell] .srp-page[data-srp-page="dashboard"] .srp-page-body.r19-dashboard { overflow: visible } }
 @media (max-width: 820px) { html[data-tegh-shell] .srp-page[data-srp-page="dashboard"] .r22-dashboard-flow { overflow: visible } }
 @media (max-width: 820px) { html[data-tegh-shell] body.r19-drawer-open .sidebar { pointer-events: auto } }
+@media (max-width: 820px) { html[data-tegh-shell] .stage > :is(.content, .srp-page),
+  html[data-tegh-shell] .stage > .content > .srp-page { overflow: visible } }
 }
 @layer tegh-overrides.stack {
 html:not([data-tegh-shell]),
@@ -1137,8 +1139,6 @@ html:has(#root > .auth-shell) #root { height: auto; min-height: 100vh; min-heigh
 @media (max-width: 820px) { html[data-tegh-shell] .topbar :is(.book-context, .top-actions, .srp-global-search) { min-width: 0 } }
 @media (max-width: 820px) { html[data-tegh-shell] .topbar .book-context { flex: 1 1 auto; max-width: min(58vw, 310px) } }
 @media (max-width: 820px) { html[data-tegh-shell] .topbar .book-context :is(select, button, span) { overflow: hidden; white-space: nowrap } }
-@media (max-width: 820px) { html[data-tegh-shell] .stage > :is(.content, .srp-page),
-  html[data-tegh-shell] .stage > .content > .srp-page { overflow: visible } }
 @media (max-width: 820px) { html[data-tegh-shell] .stage > .content { padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)) } }
 @media (max-width: 820px) { html[data-tegh-shell] :is(
     .srp-page-body,

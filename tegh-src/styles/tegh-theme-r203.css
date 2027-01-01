@@ -2832,6 +2832,11 @@ html[data-tegh-shell] body .srp-audit-filters>label>:is(input,select),html[data-
 html[data-tegh-shell] body .srp-audit-filters>button { flex: 0 0 auto; width: auto }
 @media (max-width:600px) { html[data-tegh-shell] body .srp-audit-filters>label,html[data-tegh-shell] body .srp-audit-filters>label.r26-inline-field { flex: 1 1 100% } }
 @media (max-width:600px) { html[data-tegh-shell] body .srp-audit-filters>button { flex: 1 1 100%; width: 100% } }
+html[data-tegh-theme="dark"] :is(.srp-page-head,.r22-workspace,.r22-render-root) details>summary { background: var(--card); border-color: var(--tegh-line,var(--edge)) }
+@media (max-width: 820px) { html[data-tegh-shell] .r28-daybook-table .r28-daybook-row { border: 1px solid var(--r22-border, var(--edge)) } }
+html[data-tegh-theme="dark"] .topbar .srp-global-search[data-global-search] { background: var(--card); border-color: var(--tegh-line,var(--edge)) }
+html[data-tegh-theme="dark"] :is(.sra-embedded,.sra-body,.sra-card,.sra-table-wrap,.sra-section-head,.sra-budget-kpis article,.sra-grid article) { background: var(--card); border-color: var(--tegh-line,var(--edge)) }
+html[data-tegh-theme="dark"] :is(.tegh-assist-item,.tegh-assist-pin,.tegh-choice) { color: var(--graphite); border-color: var(--tegh-line,var(--edge)) }
 }
 @layer tegh-overrides.stack {
 html body .sidebar .side-foot .srp-sites-release small { color: rgba(233, 228, 221, 0.72) }
@@ -2851,15 +2856,10 @@ html[data-tegh-theme="dark"] :is(
   .srp-table-wrap,
   .r23-scroll
 ) { background: var(--paper); border-color: var(--tegh-line,var(--edge)) }
-html[data-tegh-theme="dark"] :is(.srp-page-head,.r22-workspace,.r22-render-root) details>summary { background: var(--card); border-color: var(--tegh-line,var(--edge)) }
-@media (max-width: 820px) { html[data-tegh-shell] .r28-daybook-table .r28-daybook-row { border: 1px solid var(--r22-border, var(--edge)) } }
 @media (min-width: 761px) and (max-width: 820px) { html[data-tegh-viewport][data-tegh-layout-revision][data-tegh-reference][data-tegh-design][data-tegh-shell] #r19-mobile-nav > button[aria-current="page"] { background: var(--inset) } }
-html[data-tegh-theme="dark"] .topbar .srp-global-search[data-global-search] { background: var(--card); border-color: var(--tegh-line,var(--edge)) }
-html[data-tegh-theme="dark"] :is(.sra-embedded,.sra-body,.sra-card,.sra-table-wrap,.sra-section-head,.sra-budget-kpis article,.sra-grid article) { background: var(--card); border-color: var(--tegh-line,var(--edge)) }
 html[data-tegh-theme="dark"] :is(.sra-note,.sra-empty) { background: var(--card); border-color: var(--tegh-line,var(--edge)) }
 html[data-tegh-theme="dark"] tr.r23-summary-row>td,html[data-tegh-theme="dark"] tr.r23-summary-row>th { background: var(--card) }
 html[data-tegh-theme="dark"] :is(.srp-journal-grid.srp-journal-head,.srp-journal-balance,.srp-recurring-choice,.srp-bank-source,.srp-note,.srp-portal-banner,.r22-trailing-warning,.r22-source-context .srp-note) { background: var(--card); color: var(--graphite); border-color: var(--tegh-line,var(--edge)) }
-html[data-tegh-theme="dark"] :is(.tegh-assist-item,.tegh-assist-pin,.tegh-choice) { color: var(--graphite); border-color: var(--tegh-line,var(--edge)) }
 html[data-tegh-theme="dark"] .r122-recon-cards>div.ready { background: color-mix(in srgb, var(--copper-fill) 18%, transparent) }
 @media (max-width:820px) { html[data-tegh-theme="dark"] body.r19-drawer-open:not(.sr-sidebar-collapsed) .sidebar .side-head .brand .brand-word strong { color: var(--graphite) } }
 @media (max-width:820px) { html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar nav :is(.srp-nav-parent,[data-srp-label])[aria-current="page"] :is(b,span:not(.srp-chevron),svg) { color: var(--on-copper) } }

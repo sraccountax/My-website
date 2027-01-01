@@ -155,11 +155,11 @@ html[data-tegh-shell] .tegh-output-live { top: auto; bottom: 20px }
 @media (max-width:820px) { html[data-tegh-shell] .tegh-doc-mode { display: grid; grid-template-columns: 1fr; gap: 6px } }
 @media (max-width:820px) { html[data-tegh-shell] .tegh-doc-mode>div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); width: 100% } }
 @media (max-width:820px) { html[data-tegh-shell] .tegh-doc-mode button { min-width: 0; padding: 6px 6px; white-space: normal; line-height: 1.2; font-size: .82rem } }
+html[data-tegh-shell] .srp-table-wrap:not(.r23-scroll) { overflow-x: auto }
 }
 @layer tegh-overrides.stack {
 html[data-tegh-shell] .r23-scroll,
 html[data-tegh-shell][data-tegh-activity-shell] .r23-scroll.srp-table-wrap { overflow-x: auto; overflow-y: auto }
-html[data-tegh-shell] .srp-table-wrap:not(.r23-scroll) { overflow-x: auto }
 @media (max-width:820px) { html[data-tegh-shell] .srp-page:not([data-srp-page="bank-review"]):not([data-srp-page="dashboard"]) :is(.srp-page-body,.r22-render-root,.r22-workspace,.r22-scroll-region,.r22-primary-scroll,.r22-fill-path,.r22-form-grid,.r23-table-host,.r23-view) { flex: none; overflow: visible } }
 @media (max-width:820px) { html[data-tegh-shell] .srp-page .srp-table-wrap:not(.r23-scroll),
   html[data-tegh-shell] .srp-page .srp-table-wrap.r27-native-scroll:not(.r23-scroll) { overflow-x: auto; overflow-y: visible } }
