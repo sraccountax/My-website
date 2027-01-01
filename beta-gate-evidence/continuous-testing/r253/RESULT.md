@@ -24,3 +24,12 @@ to closure (392 in all; `stageA/a4/tools/restore-state.js`, `interact.js`).
 - The rule sets of every sheet are unchanged; only layer placement moves. The overrides keep their R252 order.
 - 585 units stay folded (51%), 552 stay in the overrides layer. There are still 21 `!important` flags.
 - Unit tests pass and the typecheck shows 0 errors. Round r253b re-runs the whole gate and crawl on the corrected sheets.
+
+# Round r253b (corrected L5 sheets), 1 Jan 2027
+- Package: Tegh-test-r253b.zip (test package, never shipped), sha256 808308fe7e122d245ac4efe6f971cfb38783fe8c602e9254021fac88587f326d,
+  token 5990-r253b-l5. Source: commit e1450b5.
+- Run: 21:18 to 22:59 IST on both servers.
+- Gate: **1,413 PASS, 14 INFO, 0 FAIL**. Every area has the same counts as R252 (`gate1-r253b/summary.json`). BK-05, MC-05
+  and UI-03 pass. Tail: 20 UI runs with 0 issues, 0 swipe traps.
+- Gate2 crawl: 0 server errors after seeding and during crawls; V58 80/80 (`gate2-r253b/round.log`).
+- Q7 screenshots (R253b installed against the R252 sheets) and Q8 axe: running since 22:59 IST.
