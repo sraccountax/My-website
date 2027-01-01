@@ -32,4 +32,13 @@ to closure (392 in all; `stageA/a4/tools/restore-state.js`, `interact.js`).
 - Gate: **1,413 PASS, 14 INFO, 0 FAIL**. Every area has the same counts as R252 (`gate1-r253b/summary.json`). BK-05, MC-05
   and UI-03 pass. Tail: 20 UI runs with 0 issues, 0 swipe traps.
 - Gate2 crawl: 0 server errors after seeding and during crawls; V58 80/80 (`gate2-r253b/round.log`).
-- Q7 screenshots (R253b installed against the R252 sheets) and Q8 axe: running since 22:59 IST.
+- Q7 screenshots, R253b installed against the R252 sheets (22:59 to 23:31 IST): 280 of 280 identical (light 1440, dark
+  1440, light 390, 768 and 1920). Q8 axe: 0 rules violated, light and dark, for both (`q78-r253b/`).
+- Owed L3 check, Site & Release Settings and Account & Access at 390 and 1440 px (`cards/`, `stageA/a4/tools/cards.mjs`):
+  no sideways scroll, no clipped card, no page errors. **One defect, V-93:** on a phone, the Site & Release cards stayed two
+  to a row (168 px each, "Production" broken across lines). It was already there before L3: the inline `grid-column:span 6`
+  had no phone rule, and only Account & Access had one. The L3 phone rule for `--srp-col` cards (`.r174-panel ...`) was
+  less specific than the width rule, so it never applied.
+  **Fix:** `tegh-r157.css` now has a phone rule of equal specificity placed after the width rule, so every `--srp-col`
+  card is full width below 760 px. Re-checked with the fixed sheet: all cards are 1/-1 at 347 px at 390, and 1440 is
+  unchanged (`cards/cards-after.json`, screenshots before and after). It ships with the next test package.

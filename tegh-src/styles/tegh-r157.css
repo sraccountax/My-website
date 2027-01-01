@@ -415,7 +415,8 @@ html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .r
 html[data-tegh-hide-beta-labels] :is(.r157-beta-badge,.r157-beta-note) { display: none }
 html[data-tegh-hide-version] .srp-sites-release { display: none }
 .r174-chip { position: static; display: inline-flex }
-@media (max-width:760px) { .r174-panel .srp-card[style*="--srp-col"] { grid-column: 1/-1 } }
+/* R253: on a phone every settings card with a --srp-col width is full width (same specificity as the rule above, later). */
+@media (max-width:760px) { html body .srp-grid>.srp-card[style*="--srp-col"] { grid-column: 1/-1 } }
 @media (max-width:900px) { html .r174-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto } }
 html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav .srp-subnav-heading { background: rgba(243,250,246,.12); overflow: hidden; border: 0 }
 }
