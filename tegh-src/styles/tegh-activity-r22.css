@@ -905,13 +905,13 @@ html[data-tegh-shell] .r17-dashboard[data-dashboard-view="restricted"] .r22-work
 html[data-tegh-shell] .r17-dashboard[data-dashboard-view="restricted"] .r22-workspace>.srp-sites-action-panel { grid-column: 2; grid-row: 1; min-height: 0 }
 html[data-tegh-shell] .r17-dashboard[data-dashboard-view="restricted"] .r22-workspace>.r19-attention { grid-column: 1/-1; grid-row: 2; height: auto; min-height: 0; flex: 0 0 auto }
 @media (max-width:900px) { html[data-tegh-shell] .r17-dashboard[data-dashboard-view="restricted"] .r22-workspace>* { grid-column: 1/-1; grid-row: auto } }
+html[data-tegh-shell] .tegh-authoritative-report:has(>.r220-setup-state) { border: 0; background: none }
 }
 @layer tegh-overrides.stack {
 @media (max-width:640px) { html[data-tegh-viewport][data-tegh-activity-shell][data-tegh-shell] .srp-page-head.r22-toolbar>.r22-toolbar-primary { min-height: 40px } }
 @media (max-width:640px) { html[data-tegh-viewport][data-tegh-activity-shell][data-tegh-shell] .srp-page .r22-toolbar-primary>.r22-title h1 { overflow: visible; font-size: 1.12rem } }
 html[data-tegh-shell] .r163-filters>label,html[data-tegh-shell] .srp-page .r163-filters>label.r26-inline-field { display: grid; gap: 4px }
 @media (min-width:641px) { html[data-tegh-shell] .srp-page fieldset.tegh-form-section:has(>label [name=phone]):not(:has(>label:nth-of-type(5))) { grid-template-columns: repeat(2,minmax(0,1fr)) } }
-html[data-tegh-shell] .tegh-authoritative-report:has(>.r220-setup-state) { border: 0; background: none }
 html[data-tegh-shell] .srp-page-head form.r26-inline-filter>label:has(>select) { max-width: min(420px,100%) }
 html[data-tegh-shell] .r22-fill-path:has(tbody>tr:only-child>td[colspan]),html[data-tegh-shell] .r22-fill-path:has(tbody>tr:only-child>td[colspan]) :is(.r23-scroll,.r23-table-host,.srp-table-wrap,.tegh-authoritative-report) { flex: 0 0 auto; min-height: 0 }
 @media (min-width:641px) { html[data-tegh-shell] .srp-page fieldset.tegh-form-section:has(>label [name=paymentTerms]) { grid-template-columns: repeat(2,minmax(0,1fr)) } }

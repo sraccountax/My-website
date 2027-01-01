@@ -161,7 +161,16 @@ switched off. So from the second screen of each page load, "fold" really tested 
 - **Fix:** both probes keep each rule's original selector for the life of the page. The why probe also puts every rule back
   as it was. Round 3 reruns the fold probe over the 244 (`tools/chain3.sh`).
 
+## L5, round 3: 84 more folded, 160 left (1 Jan 2027)
+- The fixed fold probe ran over the 244 on all 10 setups (16:39 to 17:56 IST, `tools/chain3.sh`). 84 more units fold
+  safely; 160 stay (`evidence/l5/keep3.json`). This confirms the fault made rounds 1 and 2 too strict.
+- Paired snapshots (17:56 to 18:59 IST, `evidence/l5/diff-f3-paired.txt`): the only property difference is the same
+  `div.top-actions` margin that swings both ways in the A/A control; the rest is the known 10-element transients. UK and
+  India setups: 76/76 and 77/77 screens identical.
+- 12 sheets changed. The unit tests pass, the typecheck shows 0 errors, and 21 `!important` flags remain.
+
 ## Next
-- L5, round 3: the 244 kept units. Each one needs a look: raise its own specificity a little, fix the rule it fights, or
-  delete it when the rule it beats is dead. Then prove again with the probe and paired snapshots.
+- L5, the 160 kept units: run the fixed why probe to name each unit's rival, then by hand raise its own specificity a
+  little, fix the rule it fights, or delete it when the rule it beats is dead. Prove again with the probe and paired
+  snapshots.
 - L5: fold `tegh-overrides` back into the rules it patches, one sheet at a time, each proven with the snapshot.

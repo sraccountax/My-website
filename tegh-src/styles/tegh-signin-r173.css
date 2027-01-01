@@ -47,9 +47,9 @@ html[data-tegh-design] body .sr-gate-panel .sr-gate-actions :is(button,a):hover 
 html[data-tegh-design] body .sr-gate-panel :is(.sr-mfa-key,.sr-mfa-recovery,.srp-mfa-key,.srp-mfa-codes) { background: #eef6f4; color: var(--sr-navy) }
 html[data-tegh-design] body .sr-gate-panel :is(button,a):focus-visible { outline: 3px solid #087368 }
 html[data-tegh-design] body .sr-session-loader { background: linear-gradient(135deg,#f8faf7,#edf5f2) }
-}
-@layer tegh-overrides.stack {
 html[data-tegh-design] body .sr-gate-story>small::before,html[data-tegh-design] body .sr-gate-story>small::after { background: linear-gradient(90deg,var(--sr-teal),var(--sr-gold)) }
 html[data-tegh-design] body .sr-gate-form label { color: var(--sr-navy) }
+}
+@layer tegh-overrides.stack {
 html[data-tegh-design] body .sr-gate-panel :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea) { font-family: inherit; font-size: 15px }
 }

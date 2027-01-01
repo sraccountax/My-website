@@ -287,8 +287,6 @@ html[data-tegh-theme="dark"] .srp-page[data-srp-page="payroll-remittance"] [data
 html[data-tegh-theme="dark"] .srp-page[data-srp-page="payroll-remittance"] [data-remittance-form] > .srp-bank-source { background: var(--tegh-accent-soft,#173b32); border-color: var(--tegh-line,#345048); color: var(--tegh-text,#edf7f3) }
 html[data-tegh-theme="dark"] .srp-page[data-srp-page="payroll-remittance"] [data-remittance-form] > .srp-bank-source :is(small,.srp-match-picker-help) { color: var(--tegh-muted,#a7bbb3) }
 html[data-tegh-theme="dark"] .srp-page[data-srp-page="payroll-remittance"] [data-remittance-total] { background: var(--tegh-accent-soft,#173b32); border-color: var(--tegh-line,#345048); color: var(--tegh-text,#edf7f3) }
-}
-@layer tegh-overrides.stack {
 html[data-tegh-design="living-ledger"].sr-reset-only .sr-gate { background: var(--tegh-canvas) }
 html[data-tegh-shell][data-tegh-theme="dark"] body .app .stage .srp-page .srp-register-filter { background: var(--tegh-surface-elevated); border-color: var(--tegh-line) }
 html[data-tegh-shell][data-tegh-theme="dark"] body .app .stage .srp-page .srp-table thead th { background: var(--tegh-surface-elevated); border-color: var(--tegh-line) }

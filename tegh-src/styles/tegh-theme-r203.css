@@ -2837,36 +2837,13 @@ html[data-tegh-theme="dark"] :is(.srp-page-head,.r22-workspace,.r22-render-root)
 html[data-tegh-theme="dark"] .topbar .srp-global-search[data-global-search] { background: var(--card); border-color: var(--tegh-line,var(--edge)) }
 html[data-tegh-theme="dark"] :is(.sra-embedded,.sra-body,.sra-card,.sra-table-wrap,.sra-section-head,.sra-budget-kpis article,.sra-grid article) { background: var(--card); border-color: var(--tegh-line,var(--edge)) }
 html[data-tegh-theme="dark"] :is(.tegh-assist-item,.tegh-assist-pin,.tegh-choice) { color: var(--graphite); border-color: var(--tegh-line,var(--edge)) }
-}
-@layer tegh-overrides.stack {
-html body .sidebar .side-foot .srp-sites-release small { color: rgba(233, 228, 221, 0.72) }
-html[data-tegh-design="living-ledger"][data-tegh-shell="sites-v12"] #tegh-primary-sidebar .brand-word small { color: rgba(233, 228, 221, 0.72) }
-html[data-tegh-design="living-ledger"][data-tegh-shell="sites-v12"] #tegh-primary-sidebar .srp-subnav-heading { color: rgba(233, 228, 221, 0.72) }
 html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .srp-page-head.r22-toolbar { border-bottom: 1px solid color-mix(in srgb,var(--tegh-line,var(--edge)) 82%,transparent); background: var(--inset) }
-html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .r22-workspace :where(.srp-card,.sra-card,.srctl-card,.r20-report-controls,.tegh-authoritative-report) { border-color: color-mix(in srgb,var(--tegh-line,var(--edge)) 92%,var(--tegh-accent,var(--edge))) }
-html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .r22-workspace :where(input,select,textarea):focus { border-color: var(--tegh-accent,var(--copper)) }
-html[data-tegh-shell] :is(.r28-banking-top,.r28-bank-panel,.r28-detail-panel,.r28-upload-grid .srp-card,.r28-bank-account-row) { border-color: color-mix(in srgb,var(--tegh-line,var(--edge)) 90%,var(--tegh-accent,var(--edge))) }
-html[data-tegh-shell] .r28-bank-account-row:hover { border-color: color-mix(in srgb,var(--tegh-accent,var(--copper)) 42%,var(--tegh-line,var(--edge))) }
 html[data-tegh-theme="dark"] .app { background: var(--paper) }
-html[data-tegh-theme="dark"] :is(
-  form[data-tegh-form-layout="compact"],
-  .srp-form.srp-inline-editor,
-  .r22-menu-panel,
-  .tegh-authoritative-report,
-  .srp-table-wrap,
-  .r23-scroll
-) { background: var(--paper); border-color: var(--tegh-line,var(--edge)) }
-@media (min-width: 761px) and (max-width: 820px) { html[data-tegh-viewport][data-tegh-layout-revision][data-tegh-reference][data-tegh-design][data-tegh-shell] #r19-mobile-nav > button[aria-current="page"] { background: var(--inset) } }
 html[data-tegh-theme="dark"] :is(.sra-note,.sra-empty) { background: var(--card); border-color: var(--tegh-line,var(--edge)) }
 html[data-tegh-theme="dark"] tr.r23-summary-row>td,html[data-tegh-theme="dark"] tr.r23-summary-row>th { background: var(--card) }
-html[data-tegh-theme="dark"] :is(.srp-journal-grid.srp-journal-head,.srp-journal-balance,.srp-recurring-choice,.srp-bank-source,.srp-note,.srp-portal-banner,.r22-trailing-warning,.r22-source-context .srp-note) { background: var(--card); color: var(--graphite); border-color: var(--tegh-line,var(--edge)) }
 html[data-tegh-theme="dark"] .r122-recon-cards>div.ready { background: color-mix(in srgb, var(--copper-fill) 18%, transparent) }
-@media (max-width:820px) { html[data-tegh-theme="dark"] body.r19-drawer-open:not(.sr-sidebar-collapsed) .sidebar .side-head .brand .brand-word strong { color: var(--graphite) } }
-@media (max-width:820px) { html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar nav :is(.srp-nav-parent,[data-srp-label])[aria-current="page"] :is(b,span:not(.srp-chevron),svg) { color: var(--on-copper) } }
 html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav.is-open { border-left: 1px solid color-mix(in srgb, var(--edge) 16%, transparent) }
 html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav .srp-subnav-heading { background: color-mix(in srgb, var(--inset) 12%, transparent) }
-.r28-mode-question button.r183-add-tx, .r28-mode-question button.r183-add-tx:hover { border: 1px solid var(--line, var(--edge)); color: var(--copper) }
-html[data-tegh-design] body .sr-gate-panel :is(input,select,textarea):focus { outline: 2px solid color-mix(in srgb, var(--copper) 25%, transparent) }
 html[data-tegh-theme="dark"] body :is(
   .r182-modal-head, .r182-modal-foot,
   .sra-budget-drawer, .sra-budget-editor-actions,
@@ -2878,16 +2855,43 @@ html[data-tegh-theme="dark"] body :is(
 html[data-tegh-theme="dark"] body :is(.r182-modal-head, .sra-budget-drawer-head) :is(h1, h2, h3) { color: var(--graphite) }
 html[data-tegh-theme="dark"] body :is(.r182-modal-head, .sra-budget-drawer-head, .srp-rate-result, .srp-bank-bulk) :is(p, small) { color: var(--secondary-ink) }
 html[data-tegh-theme="dark"] body .sra-budget-editor :is(label, label > span, legend) { color: var(--graphite) }
-html[data-tegh-theme="dark"] body :is(.r183-add-tx.srp-btn.secondary, .r186-actions-btn, .r183-download-menu button) { background: var(--inset); color: var(--graphite); border-color: var(--edge) }
 html[data-tegh-theme="dark"] body td > .srp-status { background: var(--inset); border-color: var(--edge) }
 html[data-tegh-theme="dark"] body .sra-budget-drawer-head span { color: var(--graphite) }
 html[data-tegh-theme="dark"] body nav.srp-segmented.r187-je-tabs { background: var(--card); border-color: var(--edge) }
 html[data-tegh-theme="dark"] body .sra-budget-editor-actions > span { color: var(--secondary-ink) }
 html[data-tegh-theme="dark"] body .srp-guidance-list { color: var(--graphite) }
 html[data-tegh-design] body :is(.sr-gate, .sr-session-loader) { background: var(--paper) }
+html[data-tegh-design]:not([data-tegh-theme="dark"]) body .tegh-assist-pin { color: #8a6416 }
+html[data-tegh-design] body :is(.srp-tabs,.r214-inv-tabs,.tegh-fa-tabs,.tegh-platform-tabs,.tegh-agent-tabs,.srp-support-tabs,.srp-qa-tabs,.r19-detail-tabs,.tegh-pt-tabs) { border: 0; border-bottom: 1px solid var(--edge) }
+html[data-tegh-design] body :is(.srp-tabs,.r214-inv-tabs,.tegh-fa-tabs,.tegh-platform-tabs,.tegh-agent-tabs,.srp-support-tabs,.srp-qa-tabs,.r19-detail-tabs,.tegh-pt-tabs)>:is(button,a,[role="tab"]) { border: 0; border-bottom: 2px solid transparent }
+html[data-tegh-design] body :is(.srp-tabs,.r214-inv-tabs,.tegh-fa-tabs,.tegh-platform-tabs,.tegh-agent-tabs,.srp-support-tabs,.srp-qa-tabs,.r19-detail-tabs,.tegh-pt-tabs)>:is(button,a,[role="tab"]):is(.active,[aria-selected="true"],[aria-current="page"]) { border-bottom-color: var(--copper) }
+html[data-tegh-shell] :is(.srp-page .r157-import-tile,.srp-page .r157-option,.tegh-assist-item) { justify-content: stretch; justify-items: start; text-align: left }
+}
+@layer tegh-overrides.stack {
+html body .sidebar .side-foot .srp-sites-release small { color: rgba(233, 228, 221, 0.72) }
+html[data-tegh-design="living-ledger"][data-tegh-shell="sites-v12"] #tegh-primary-sidebar .brand-word small { color: rgba(233, 228, 221, 0.72) }
+html[data-tegh-design="living-ledger"][data-tegh-shell="sites-v12"] #tegh-primary-sidebar .srp-subnav-heading { color: rgba(233, 228, 221, 0.72) }
+html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .r22-workspace :where(.srp-card,.sra-card,.srctl-card,.r20-report-controls,.tegh-authoritative-report) { border-color: color-mix(in srgb,var(--tegh-line,var(--edge)) 92%,var(--tegh-accent,var(--edge))) }
+html[data-tegh-viewport="r17"][data-tegh-activity-shell="r22"] .r22-workspace :where(input,select,textarea):focus { border-color: var(--tegh-accent,var(--copper)) }
+html[data-tegh-shell] :is(.r28-banking-top,.r28-bank-panel,.r28-detail-panel,.r28-upload-grid .srp-card,.r28-bank-account-row) { border-color: color-mix(in srgb,var(--tegh-line,var(--edge)) 90%,var(--tegh-accent,var(--edge))) }
+html[data-tegh-shell] .r28-bank-account-row:hover { border-color: color-mix(in srgb,var(--tegh-accent,var(--copper)) 42%,var(--tegh-line,var(--edge))) }
+html[data-tegh-theme="dark"] :is(
+  form[data-tegh-form-layout="compact"],
+  .srp-form.srp-inline-editor,
+  .r22-menu-panel,
+  .tegh-authoritative-report,
+  .srp-table-wrap,
+  .r23-scroll
+) { background: var(--paper); border-color: var(--tegh-line,var(--edge)) }
+@media (min-width: 761px) and (max-width: 820px) { html[data-tegh-viewport][data-tegh-layout-revision][data-tegh-reference][data-tegh-design][data-tegh-shell] #r19-mobile-nav > button[aria-current="page"] { background: var(--inset) } }
+html[data-tegh-theme="dark"] :is(.srp-journal-grid.srp-journal-head,.srp-journal-balance,.srp-recurring-choice,.srp-bank-source,.srp-note,.srp-portal-banner,.r22-trailing-warning,.r22-source-context .srp-note) { background: var(--card); color: var(--graphite); border-color: var(--tegh-line,var(--edge)) }
+@media (max-width:820px) { html[data-tegh-theme="dark"] body.r19-drawer-open:not(.sr-sidebar-collapsed) .sidebar .side-head .brand .brand-word strong { color: var(--graphite) } }
+@media (max-width:820px) { html[data-tegh-theme="dark"][data-tegh-shell] body.r19-drawer-open .sidebar nav :is(.srp-nav-parent,[data-srp-label])[aria-current="page"] :is(b,span:not(.srp-chevron),svg) { color: var(--on-copper) } }
+.r28-mode-question button.r183-add-tx, .r28-mode-question button.r183-add-tx:hover { border: 1px solid var(--line, var(--edge)); color: var(--copper) }
+html[data-tegh-design] body .sr-gate-panel :is(input,select,textarea):focus { outline: 2px solid color-mix(in srgb, var(--copper) 25%, transparent) }
+html[data-tegh-theme="dark"] body :is(.r183-add-tx.srp-btn.secondary, .r186-actions-btn, .r183-download-menu button) { background: var(--inset); color: var(--graphite); border-color: var(--edge) }
 html[data-tegh-design] body .sr-gate-panel :is(button,a,input):focus-visible { outline-color: var(--copper) }
 html[data-tegh-design] body :is(.sr-gate-panel, .srp-page-body, .srp-form, [data-tegh-preferences]) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]), select, textarea) { border-color: var(--field-edge) }
-html[data-tegh-design]:not([data-tegh-theme="dark"]) body .tegh-assist-pin { color: #8a6416 }
 html[data-tegh-design] body .sidebar :is(button, a).srp-nav-open:not(.active):not([aria-current="page"]),
 html[data-tegh-design] body .sidebar :is(button, a).srp-nav-open:not(.active):not([aria-current="page"]) * { color: var(--rail-ink) }
 html[data-tegh-design][data-tegh-shell] body.r19-drawer-open .sidebar { color: var(--rail-ink) }
@@ -2896,13 +2900,9 @@ html[data-tegh-design][data-tegh-shell] body.r19-drawer-open .sidebar :is(hr, [c
 html[data-tegh-design][data-tegh-shell] body.r19-drawer-open .sidebar :is(select, input) { background-color: rgba(255, 255, 255, 0.06); color: var(--rail-ink) }
 html[data-tegh-design] body .sr-gate-story :is(p, small) { color: rgba(233, 228, 221, 0.78) }
 html[data-tegh-theme="dark"] .tf-avatar { color: #f1eeea }
-html[data-tegh-design] body :is(.srp-tabs,.r214-inv-tabs,.tegh-fa-tabs,.tegh-platform-tabs,.tegh-agent-tabs,.srp-support-tabs,.srp-qa-tabs,.r19-detail-tabs,.tegh-pt-tabs) { border: 0; border-bottom: 1px solid var(--edge) }
-html[data-tegh-design] body :is(.srp-tabs,.r214-inv-tabs,.tegh-fa-tabs,.tegh-platform-tabs,.tegh-agent-tabs,.srp-support-tabs,.srp-qa-tabs,.r19-detail-tabs,.tegh-pt-tabs)>:is(button,a,[role="tab"]) { border: 0; border-bottom: 2px solid transparent }
-html[data-tegh-design] body :is(.srp-tabs,.r214-inv-tabs,.tegh-fa-tabs,.tegh-platform-tabs,.tegh-agent-tabs,.srp-support-tabs,.srp-qa-tabs,.r19-detail-tabs,.tegh-pt-tabs)>:is(button,a,[role="tab"]):is(.active,[aria-selected="true"],[aria-current="page"]) { border-bottom-color: var(--copper) }
 html[data-tegh-design] body .srp-form label.srp-check>input[type="checkbox"] { width: 18px }
 .r23-table tbody tr:nth-child(even)>td.r23-row-actions { background: var(--tegh-row-alt,#f4f2ee) }
 .r23-table td:not(.r23-num):not(.r23-row-actions):not(.r23-select-cell) { overflow-wrap: anywhere }
 @media (max-width:600px) { html[data-tegh-shell] body .srp-page form.srp-report-period.r22-filter-controls label,form.srp-report-period.r22-filter-controls .r26-inline-field { display: grid; gap: 4px } }
 html[data-tegh-shell] .srp-table td:not(.num):not(.srp-money):not(.r23-num):not([data-r22-numeric]) { overflow-wrap: anywhere }
-html[data-tegh-shell] :is(.srp-page .r157-import-tile,.srp-page .r157-option,.tegh-assist-item) { justify-content: stretch; justify-items: start; text-align: left }
 }

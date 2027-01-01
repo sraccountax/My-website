@@ -209,8 +209,6 @@ details.r17-export-menu>summary.srp-btn,details.r17-export-menu>summary.srp-btn:
 .r28-mode-question button.r183-add-tx, .r28-mode-question button.r183-add-tx:hover { border: 1px solid var(--line, #c9d3da); background: var(--surface, #fff) }
 .r28-mode-question button.r183-add-tx:hover { background: var(--surface-2, #eef3f1) }
 details.r17-export-menu>summary.srp-btn,details.r17-export-menu>summary.srp-btn:active { transition: background .14s ease,box-shadow .14s ease }
-}
-@layer tegh-overrides.stack {
 body.srp-modal-open .r22-primary-scroll,
 body.srp-modal-open .r22-scroll-region,
 body:has(.tegh-converter-scrim) .r22-primary-scroll,
