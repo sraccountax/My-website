@@ -103,6 +103,7 @@ function tegh_r214_party_reclass(array $company, string $end): array
             $party = (string)($ledger['items'][$event['itemId']]['partyId'] ?? '');
             $net[$party] = ($net[$party] ?? 0) + (int)$event['deltaCents'];
         }
+        unset($ledger, $read); // memory: the receivables ledger is released before the payables ledger is built
         $sum = 0;
         foreach ($net as $balance) if ($balance < 0) $sum -= $balance;
         if ($ar) { $out['customerCredits'] = $sum; $out['arAccountId'] = (string)$control['id']; }
