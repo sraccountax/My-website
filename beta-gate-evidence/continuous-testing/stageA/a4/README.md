@@ -102,7 +102,24 @@ was fixed in the app:
 
 Nothing here was checked on IONOS.
 
+## L4: fewer than 200 flags, print and accessibility only (1 Jan 2027)
+21 flags are left, against a target of under 200. CI fails on any flag outside a print, reduced-motion, forced-colors or contrast
+block (`tests/styles-layers.test.mjs`), and on any rise in the count.
+
+| Sheet | Reason | Flags |
+|---|---|---|
+| `tegh-r27.css` | print | 9 |
+| `tegh-r27.css` | forced-colors | 1 |
+| `tegh-r157.css` | print | 2 |
+| `tegh-r157.css` | prefers-reduced-motion | 1 |
+| `tegh-feed-r171.css` | print | 1 |
+| `tegh-dashboard-r177.css` | prefers-reduced-motion | 1 |
+| `tegh-bank-converter-v5990.css` | prefers-reduced-motion | 3 |
+| `tegh-client-view-r133.css` (client view page only, not layered) | prefers-reduced-motion | 2 |
+| `tegh-client-view-r133.css` | `[hidden]{display:none!important}`, so that hidden content stays hidden (accessibility) | 1 |
+
+The client-view sheet is loaded by `client-view.html` alone and is not layered, so the guard skips it. Its `[hidden]` flag
+makes sure the `hidden` attribute always hides content, which is an accessibility rule.
+
 ## Next
-- L4: the count is already under 200 (21), and the guard is in `styles-layers.test.mjs`. What remains is the evidence
-  table by file and reason.
 - L5: fold `tegh-overrides` back into the rules it patches, one sheet at a time, each proven with the snapshot.
