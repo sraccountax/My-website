@@ -1,0 +1,38 @@
+== ca-light-1440
+{"screens":46,"same":43,"differ":3}
+- route: client-dashboard-demo: 1 element styles changed, 0 only in A, 0 only in B
+    clip-path ×1  e.g. 0.1.2.0.1.2.0.1.1.1.1.0.2.0.1.1.1.1.1.4 g: url("#tc-clip-7cghv4ba23f") → url("#tc-clip-fp944nmsmq")
+- route: period-locking: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 121.891px → 0px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 121.891px → 0px
+- route: rates: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 121.891px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 121.891px
+== ca-dark-1440
+{"screens":46,"same":43,"differ":3}
+- route: client-dashboard-demo: 1 element styles changed, 0 only in A, 0 only in B
+    clip-path ×1  e.g. 0.1.2.0.1.2.0.1.1.1.1.0.2.0.1.1.1.1.1.4 g: url("#tc-clip-kgsdrcjuw1") → url("#tc-clip-se0p9l3erm")
+- route: period-locking: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 121.891px → 0px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 121.891px → 0px
+- route: rates: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 121.891px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 121.891px
+== ca-light-390
+{"screens":46,"same":45,"differ":1}
+- route: client-dashboard-demo: 1 element styles changed, 0 only in A, 0 only in B
+    clip-path ×1  e.g. 0.1.2.0.1.2.0.1.1.1.1.0.2.0.1.1.1.1.1.4 g: url("#tc-clip-nwol2g8w13") → url("#tc-clip-nvq77kvdtz")
+== ca-light-768
+{"screens":46,"same":45,"differ":1}
+- route: client-dashboard-demo: 1 element styles changed, 0 only in A, 0 only in B
+    clip-path ×1  e.g. 0.1.2.0.1.2.0.1.1.1.1.0.2.0.1.1.1.1.1.4 g: url("#tc-clip-81ocm2rcqfr") → url("#tc-clip-bo3j683kyno")
+== uk-light-1440
+{"screens":46,"same":39,"differ":7}
+- route: guided-bookkeeping: skipped
+- route: client-dashboard-demo: 1 element styles changed, 0 only in A, 0 only in B
+    clip-path ×1  e.g. 0.1.2.0.1.2.0.1.1.1.1.0.2.0.1.1.1.1.1.4 g: url("#tc-clip-fozrwl4y5tb") → url("#tc-clip-wduci1013wj")
+- route: sales-tax-rates: skipped
+- route: payroll-remittance: skipped
+- route: payroll-history: skipped
+- route: payroll-verification: skipped
+- route: rates: skipped

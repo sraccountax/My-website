@@ -1,0 +1,32 @@
+[
+ {
+  "id": "tegh-r182#3",
+  "f": "tegh-r182.css",
+  "text": ".r182-co-visually-hidden { position: absolute }"
+ },
+ {
+  "id": "tegh-theme-r203#340",
+  "f": "tegh-theme-r203.css",
+  "text": "html[data-tegh-shell] body .srp-page[data-srp-page=\"bank-transactions\"] form.srp-register-filter>label>:is(input,select) { width: 100%; min-width: 0; max-width: none }"
+ },
+ {
+  "id": "tegh-theme-r203#337",
+  "f": "tegh-theme-r203.css",
+  "text": "html[data-tegh-shell][data-tegh-design] body .srp-page[data-srp-page=\"account-access\"] .srp-table :is(th,td):not(.num) { overflow-wrap: break-word }"
+ },
+ {
+  "id": "tegh-theme-r203#289",
+  "f": "tegh-theme-r203.css",
+  "text": "html[data-tegh-design][data-tegh-theme=\"dark\"] body .r25-preview-figure :is(img, a) { background: var(--inset) }"
+ },
+ {
+  "id": "tegh-r27#66",
+  "f": "tegh-r27.css",
+  "text": "html[data-tegh-theme=\"dark\"] :is(.srp-dashboard-head,.srp-module-hero,.srp-dashboard-tile,.srp-option-grid>button,.srp-kpi,.r15-appearance-preview,.tegh-bkw,.tegh-guided-report-grid>button,.tegh-guided-more-reports) { background: var(--tegh-surface); color: var(--tegh-text); border-color: var(--tegh-line) }"
+ },
+ {
+  "id": "tegh-theme-r203#87",
+  "f": "tegh-theme-r203.css",
+  "text": "html[data-tegh-theme=\"dark\"] .srp-template-card .srp-template-preview :is(small,strong,span) { color: var(--on-copper) }"
+ }
+]

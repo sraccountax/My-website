@@ -1,0 +1,35 @@
+# R254 (Stage B: V-89, V-93, V-94): round r254a, 2 Jan 2027
+
+- Package: Tegh-test-r254.zip (test package, never shipped), sha256 ca586bd1d6858fdd641a1a7f07dd0ebeb2b9b04054fb4f2f4d368ab172d57679,
+  token 5990-r254-v89. Source: commit e2f72e7.
+- Run: 00:09 to 01:48 IST on both servers (round-both.sh). All checks ran on the gate and gate2 test servers, not on IONOS.
+
+## Results
+- Gate: **1,413 PASS, 14 INFO, 0 FAIL** (`gate1-r254a/summary.json`). Every area has the same counts as R253b.
+- Gate2 crawl: 0 server errors after seeding and during crawls; V58 80/80 (`gate2-r254a/round.log`).
+- Crawl findings: 2 "layout: misaligned" warnings on the Add Company screen (route `company-create`) in 12 of 16 runs.
+  R253b had the same warnings; I missed them when I read that round as clean. They are **V-95**.
+
+## V-95: six screens opened by route lost styles in the L5 fold
+- **What the user saw:** on Add Company, the whole form sat in a column about 250 px wide, with the summary panel over it
+  and the Create button stretched to full height (`stageA/a4/evidence/v95/company-create-r254a.png`). A fresh browser
+  session showed the same, so it was not left over from an earlier crawl step.
+- **Cause:** L5 (1 Jan) moved override rules into `tegh-stack`, where a more specific rule can beat them. The fold probe
+  proved each move on the **menu** screens and panels. Screens that open only by route (deep link) were never probed.
+  On Add Company, `.r182-co-form { display: block }` now lost to the `.r22-form-grid` three-column grid.
+- **Audit of every route screen:** the pre-L5 sheets (commit 99e33ff) were compared with the installed sheets on the 43
+  route-only screens, back to back, at 6 setups (`stageA/a4/tools/v95-pair.sh`, `evidence/v95/diff-pre-vs-installed.txt`).
+  Then the L5 fold probe ran over those screens at 8 setups (`tools/fold-probe-routes.mjs`, `tools/v95-fold.sh`). It
+  named 6 more units besides the form rule:
+  - Add Company: the hidden accounting-basis select (`position: absolute`);
+  - Bank Transactions: filter fields (min-width 0 became 132 px, one select capped at 360 px);
+  - Account Access: table cells stopped wrapping long words;
+  - dark mode: the Preferences preview background, dashboard tiles and the invoice template preview text.
+- **Fix:** the 7 rules are back in `tegh-overrides.stack` of their sheets. No rule text changed.
+  `tests/styles-pinned-overrides.json` lists them, and `styles-layers.test.mjs` now fails if one leaves the overrides
+  layer (checked: it fails with the old `tegh-r182.css`).
+- **Proof** (02:29 to 02:43 IST, `tools/v95-fixpair.sh`, `evidence/v95/diff-fixed-vs-pre.txt`): fixed sheets against
+  pre-L5 sheets on the 43 route screens at light 1440, dark 1440, light 390, light 768 and UK light 1440. The only
+  differences left are the two known ones: a random SVG clip-path id on the client dashboard demo, and the top bar's auto
+  margin (which also moves between two identical runs). UK skips the Canada-only screens on both sides.
+- Unit tests pass. Round r254b runs the whole gate and crawl on the fixed sheets.

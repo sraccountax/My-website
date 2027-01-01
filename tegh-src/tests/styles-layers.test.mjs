@@ -41,5 +41,11 @@ for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.css')).sort()) { co
 const app = fs.readFileSync(path.join(root, 'pages', 'app.html'), 'utf8'); const m = app.match(/<style>([\s\S]*?)<\/style>/);
 if (!m) bad('pages/app.html: no <style>'); else { check('pages/app.html <style>', m[1], true); flagContexts('pages/app.html <style>', m[1]);
   if (app.indexOf('<style>') > app.indexOf('rel="stylesheet"')) bad('pages/app.html: <style> must come before the first style sheet'); }
+// V-95 (and BK-05): rules that win only because they sit in tegh-overrides.stack. A more specific tegh-stack rule beats them
+// if they are folded back, on screens the L5 fold probe did not reach. Each must stay inside an overrides block of its sheet.
+const PINNED = JSON.parse(fs.readFileSync(path.join(root, 'tests', 'styles-pinned-overrides.json'), 'utf8'));
+for (const [f, sels] of Object.entries(PINNED)) { const t = top(fs.readFileSync(path.join(dir, f), 'utf8'));
+  const ov = t.filter(b => /^@layer tegh-overrides\.stack\s*\{/.test(b)).join('\n').replace(/\s+/g, ' ');
+  for (const sel of sels) if (!ov.includes(sel.replace(/\s+/g, ' '))) bad(`${f}: "${sel.slice(0, 80)}" must stay in @layer tegh-overrides.stack (V-95)`); }
 if (flags > MAX_FLAGS) bad(`!important flags: ${flags}, budget ${MAX_FLAGS}`);
 console.log(fail ? `${fail} failure(s)` : `styles-layers: ok (${flags} !important flags, budget ${MAX_FLAGS})`); process.exit(fail ? 1 : 0);

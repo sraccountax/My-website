@@ -203,10 +203,12 @@ tr.r186-active > td { background: var(--surface-2, #eef3f1); }
 /* R187: a Download menu panel is anchored to its button; the button's press animation would drag the panel 1px. */
 details.r17-export-menu>summary.srp-btn,details.r17-export-menu>summary.srp-btn:active{transform:none}
 .r182-import-collapsed > section { display: none }
-.r182-co-form { display: block }
-.r182-co-visually-hidden { position: absolute }
 }
 @layer tegh-overrides.stack {
+/* V-95: wins only in the overrides layer (route screen tegh-r182#3); keep here. */
+.r182-co-visually-hidden { position: absolute }
+/* V-95: must beat the .r22-form-grid three-column grid, which is more specific; keep in the overrides layer. */
+.r182-co-form { display: block }
 body.srp-modal-open .r22-primary-scroll,
 body.srp-modal-open .r22-scroll-region,
 body:has(.tegh-converter-scrim) .r22-primary-scroll,

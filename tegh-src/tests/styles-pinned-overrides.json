@@ -1,0 +1,16 @@
+{
+ "tegh-r182.css": [
+  ".r182-co-form { display: block }",
+  ".r182-co-visually-hidden { position: absolute }",
+  "body.srp-modal-open .r22-primary-scroll"
+ ],
+ "tegh-theme-r203.css": [
+  "html[data-tegh-shell] body .srp-page[data-srp-page=\"bank-transactions\"] form.srp-register-filter>label>:is(input,select)",
+  "html[data-tegh-shell][data-tegh-design] body .srp-page[data-srp-page=\"account-access\"] .srp-table :is(th,td):not(.num)",
+  "html[data-tegh-design][data-tegh-theme=\"dark\"] body .r25-preview-figure :is(img, a)",
+  "html[data-tegh-theme=\"dark\"] .srp-template-card .srp-template-preview :is(small,strong,span)"
+ ],
+ "tegh-r27.css": [
+  "html[data-tegh-theme=\"dark\"] :is(.srp-dashboard-head,.srp-module-hero,.srp-dashboard-tile,.srp-option-grid>button,.srp-kpi,.r15-appearance-preview,.tegh-bkw,.tegh-guided-report-grid>button,.tegh-guided-more-reports)"
+ ]
+}
