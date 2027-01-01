@@ -380,17 +380,30 @@ function workspace_data(array $user, array $company): array
     $today = canadian_today();
     $periodStart = fiscal_period_start($today, (string)$company['fiscal_year_end']);
 
-    $stmt = db()->prepare("SELECT a.*, COALESCE(b.signed_balance_cents, 0) AS signed_balance_cents,
-        COALESCE(b.period_signed_balance_cents, 0) AS period_signed_balance_cents
-        FROM accounts a LEFT JOIN (
-          SELECT jl.account_id,
+    // V-89: one scan of the company's journal lines gives each account's balances and the ledger's posted debit and
+    // credit totals (these were a second full scan further down). Totals add up every group, whatever its account.
+    $stmt = db()->prepare("SELECT jl.account_id,
             SUM(CASE WHEN je.status = 'posted' AND je.entry_date <= ? THEN jl.debit_cents - jl.credit_cents ELSE 0 END) AS signed_balance_cents,
-            SUM(CASE WHEN je.status = 'posted' AND je.entry_date BETWEEN ? AND ? THEN jl.debit_cents - jl.credit_cents ELSE 0 END) AS period_signed_balance_cents
+            SUM(CASE WHEN je.status = 'posted' AND je.entry_date BETWEEN ? AND ? THEN jl.debit_cents - jl.credit_cents ELSE 0 END) AS period_signed_balance_cents,
+            SUM(CASE WHEN je.status = 'posted' AND je.entry_date <= ? THEN jl.debit_cents ELSE 0 END) AS posted_debits,
+            SUM(CASE WHEN je.status = 'posted' AND je.entry_date <= ? THEN jl.credit_cents ELSE 0 END) AS posted_credits
           FROM journal_lines jl JOIN journal_entries je ON je.id = jl.journal_entry_id
-          WHERE je.company_id = ? GROUP BY jl.account_id
-        ) b ON b.account_id = a.id WHERE a.company_id = ? ORDER BY a.code");
-    $stmt->execute([$today, $periodStart, $today, $companyId, $companyId]);
+          WHERE je.company_id = ? GROUP BY jl.account_id");
+    $stmt->execute([$today, $periodStart, $today, $today, $today, $companyId]);
+    $balanceByAccount = []; $ledgerDebits = 0; $ledgerCredits = 0;
+    foreach ($stmt->fetchAll() as $b) {
+        $balanceByAccount[(string)$b['account_id']] = $b;
+        $ledgerDebits += (int)$b['posted_debits']; $ledgerCredits += (int)$b['posted_credits'];
+    }
+    $stmt = db()->prepare("SELECT a.* FROM accounts a WHERE a.company_id = ? ORDER BY a.code");
+    $stmt->execute([$companyId]);
     $accountRows = $stmt->fetchAll();
+    foreach ($accountRows as &$accountRow) {
+        $b = $balanceByAccount[(string)$accountRow['id']] ?? null;
+        $accountRow['signed_balance_cents'] = $b['signed_balance_cents'] ?? 0;
+        $accountRow['period_signed_balance_cents'] = $b['period_signed_balance_cents'] ?? 0;
+    }
+    unset($accountRow, $balanceByAccount);
     $accounts = [];
     $accountById = [];
     $accountByCode = [];
@@ -705,11 +718,7 @@ function workspace_data(array $user, array $company): array
         'sourceType' => 'manual_journal',
     ], $stmt->fetchAll());
 
-    $stmt = db()->prepare("SELECT COALESCE(SUM(jl.debit_cents),0) AS debits, COALESCE(SUM(jl.credit_cents),0) AS credits
-        FROM journal_lines jl JOIN journal_entries je ON je.id = jl.journal_entry_id
-        WHERE je.company_id = ? AND je.status = 'posted' AND je.entry_date <= ?");
-    $stmt->execute([$companyId, $today]);
-    $ledgerTotals = $stmt->fetch() ?: ['debits' => 0, 'credits' => 0];
+    $ledgerTotals = ['debits' => $ledgerDebits, 'credits' => $ledgerCredits]; // V-89: from the balance scan above
 
     $bankBalance = array_reduce(array_filter($bankAccounts, static fn(array $a): bool => $a['accountType'] === 'bank'), static fn(int $sum, array $a): int => $sum + $a['bookBalanceCents'], 0);
     $statementBalance = array_reduce(array_filter($bankAccounts, static fn(array $a): bool => $a['accountType'] === 'bank'), static fn(int $sum, array $a): int => $sum + $a['statementBalanceCents'], 0);

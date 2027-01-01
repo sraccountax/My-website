@@ -108,10 +108,21 @@ Files: `evidence/same-old-r253b.json` and `evidence/same-new.json`.
 - PHPStan 1.12.7 with the CI configuration: no errors
 - Every `tegh-src/server/tests/*.test.php`
 
+### Second step: one journal scan (2 Jan, about 00:40 IST)
+
+The workspace scanned the company's journal lines twice: once for account balances and again for the ledger's posted debit and credit totals. Inside the request the second scan took 1.9 s. One aggregate now returns all four sums. The totals add up every account group, so lines on any account still count, exactly as before.
+
+- Workspace: 6.1 s to 5.1 s.
+- `tools/v94-same.mjs` on 5 companies (the four above plus the 42,900-invoice company), before and after: 30 of 30 outputs identical.
+
+### Where the time is now (42,900 invoices)
+
+The response is 40.8 MB, 913 bytes per invoice. Template snapshots are already sent once and referenced by id; the largest field left is the customer snapshot at 171 bytes. The rest is the database reads, mapping each row, and encoding and sending 40 MB. As long as the workspace carries every invoice, this company cannot open in under 2 s. Getting there needs the server to send invoices a page at a time, which changes every invoice list and every report computed in the browser. That is the owner's decision.
+
 ## Not done yet
 
 - **Speed.** The Stage B target is under 2 s per request. On 42,900 invoices:
-  - the workspace takes about 6 s;
+  - the workspace takes about 5.1 s (6.1 s before the single scan);
   - the dashboard takes about 12 s;
   - the balance sheet takes about 5 s.
 
