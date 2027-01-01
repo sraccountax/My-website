@@ -33,3 +33,11 @@
   differences left are the two known ones: a random SVG clip-path id on the client dashboard demo, and the top bar's auto
   margin (which also moves between two identical runs). UK skips the Canada-only screens on both sides.
 - Unit tests pass. Round r254b runs the whole gate and crawl on the fixed sheets.
+
+## Round r254b (package `Tegh-test-r254b.zip`, commit ae30ecb, 02:45 to 04:23 IST, gate and gate2 test servers)
+Package sha256 `4db6bd7a9d459c5fa1a61d59c301ed9d1b76a001d8baeeeb68b31f2a4568c898`, token `5990-r254b-v95`. Built and
+kept in /srv; not shipped.
+- **Gate:** 1,413 PASS, 14 INFO, 0 FAIL. The per-area counts are identical to r254a (`gate1-r254b/summary.json`).
+- **gate2:** file manifest 505/505 OK; 0 server errors after seeding and 0 during crawls; V58 repro 80/80 (HTTP 201).
+- **Crawl:** 16 setups, 77 to 159 screens each, **0 findings** (`gate2-r254b/findings/`). The Add Company
+  "misaligned" warnings from r253b and r254a are gone.
