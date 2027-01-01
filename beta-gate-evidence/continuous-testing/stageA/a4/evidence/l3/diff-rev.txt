@@ -1,0 +1,76 @@
+{"screens":77,"same":3,"differ":74}
+- Banking › Upload Statement: 7 element styles changed, 0 only in A, 0 only in B
+    transition-behavior ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: normal, normal → normal | 0.1.2.0.0.5.3.3 span.srp-chevron: normal, normal → normal
+    transition-delay ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: 0s, 0s → 0s | 0.1.2.0.0.5.3.3 span.srp-chevron: 0s, 0s → 0s
+    transition-duration ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: 0.2s, 0.15s → 0s | 0.1.2.0.0.5.3.3 span.srp-chevron: 0.2s, 0.15s → 0s
+    transition-property ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: transform, background-color → none | 0.1.2.0.0.5.3.3 span.srp-chevron: transform, background-color → none
+    transition-timing-function ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: ease, ease → ease | 0.1.2.0.0.5.3.3 span.srp-chevron: ease, ease → ease
+- Banking › Match and Post: 7 element styles changed, 0 only in A, 0 only in B
+    transition-behavior ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: normal, normal → normal | 0.1.2.0.0.5.3.3 span.srp-chevron: normal, normal → normal
+    transition-delay ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: 0s, 0s → 0s | 0.1.2.0.0.5.3.3 span.srp-chevron: 0s, 0s → 0s
+    transition-duration ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: 0.2s, 0.15s → 0s | 0.1.2.0.0.5.3.3 span.srp-chevron: 0.2s, 0.15s → 0s
+    transition-property ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: transform, background-color → none | 0.1.2.0.0.5.3.3 span.srp-chevron: transform, background-color → none
+    transition-timing-function ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: ease, ease → ease | 0.1.2.0.0.5.3.3 span.srp-chevron: ease, ease → ease
+- Banking › Reconcile Account: 2865 element styles changed, 0 only in A, 0 only in B
+    transition-behavior ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: normal, normal → normal | 0.1.2.0.0.5.3.3 span.srp-chevron: normal, normal → normal
+    transition-delay ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: 0s, 0s → 0s | 0.1.2.0.0.5.3.3 span.srp-chevron: 0s, 0s → 0s
+    transition-duration ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: 0.2s, 0.15s → 0s | 0.1.2.0.0.5.3.3 span.srp-chevron: 0.2s, 0.15s → 0s
+    transition-property ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: transform, background-color → none | 0.1.2.0.0.5.3.3 span.srp-chevron: transform, background-color → none
+    transition-timing-function ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: ease, ease → ease | 0.1.2.0.0.5.3.3 span.srp-chevron: ease, ease → ease
+    padding-inline-end ×1  e.g. 0.1.2.0.1.2.0.1 section.r22-workspace.r22-scroll-region.r22-primary-scroll: 16px → 22px
+- Banking › Bank Accounts: 7 element styles changed, 0 only in A, 0 only in B
+    transition-behavior ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: normal, normal → normal | 0.1.2.0.0.5.3.3 span.srp-chevron: normal, normal → normal
+    transition-delay ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: 0s, 0s → 0s | 0.1.2.0.0.5.3.3 span.srp-chevron: 0s, 0s → 0s
+    transition-duration ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: 0.2s, 0.15s → 0s | 0.1.2.0.0.5.3.3 span.srp-chevron: 0.2s, 0.15s → 0s
+    transition-property ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: transform, background-color → none | 0.1.2.0.0.5.3.3 span.srp-chevron: transform, background-color → none
+    transition-timing-function ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: ease, ease → ease | 0.1.2.0.0.5.3.3 span.srp-chevron: ease, ease → ease
+- Banking › Transactions Report: 40 element styles changed, 0 only in A, 0 only in B
+    transition-behavior ×28  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: normal, normal → normal | 0.1.2.0.0.5.3.3 span.srp-chevron: normal, normal → normal
+    transition-delay ×28  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: 0s, 0s → 0s | 0.1.2.0.0.5.3.3 span.srp-chevron: 0s, 0s → 0s
+    transition-duration ×28  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: 0.2s, 0.15s → 0s | 0.1.2.0.0.5.3.3 span.srp-chevron: 0.2s, 0.15s → 0s
+    transition-property ×28  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: transform, background-color → none | 0.1.2.0.0.5.3.3 span.srp-chevron: transform, background-color → none
+    transition-timing-function ×28  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: ease, ease → ease | 0.1.2.0.0.5.3.3 span.srp-chevron: ease, ease → ease
+    block-size ×9  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 134px → 176px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 120px → 162px
+- Banking › Bank General Ledger: 23 element styles changed, 0 only in A, 0 only in B
+    transition-behavior ×23  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: normal, normal → normal | 0.1.2.0.0.5.3.3 span.srp-chevron: normal, normal → normal
+    transition-delay ×23  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: 0s, 0s → 0s | 0.1.2.0.0.5.3.3 span.srp-chevron: 0s, 0s → 0s
+    transition-duration ×23  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: 0.2s, 0.15s → 0s | 0.1.2.0.0.5.3.3 span.srp-chevron: 0.2s, 0.15s → 0s
+    transition-property ×23  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: transform, background-color → none | 0.1.2.0.0.5.3.3 span.srp-chevron: transform, background-color → none
+    transition-timing-function ×23  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: ease, ease → ease | 0.1.2.0.0.5.3.3 span.srp-chevron: ease, ease → ease
+- Banking › Bank Reconciliation: 8 element styles changed, 0 only in A, 0 only in B
+    transition-behavior ×8  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: normal, normal → normal | 0.1.2.0.0.5.3.3 span.srp-chevron: normal, normal → normal
+    transition-delay ×8  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: 0s, 0s → 0s | 0.1.2.0.0.5.3.3 span.srp-chevron: 0s, 0s → 0s
+    transition-duration ×8  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: 0.2s, 0.15s → 0s | 0.1.2.0.0.5.3.3 span.srp-chevron: 0.2s, 0.15s → 0s
+    transition-property ×8  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: transform, background-color → none | 0.1.2.0.0.5.3.3 span.srp-chevron: transform, background-color → none
+    transition-timing-function ×8  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: ease, ease → ease | 0.1.2.0.0.5.3.3 span.srp-chevron: ease, ease → ease
+- Receivables › Create Customer: 8 element styles changed, 0 only in A, 0 only in B
+    transition-behavior ×8  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: normal, normal → normal | 0.1.2.0.0.5.3.3 span.srp-chevron: normal, normal → normal
+    transition-delay ×8  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: 0s, 0s → 0s | 0.1.2.0.0.5.3.3 span.srp-chevron: 0s, 0s → 0s
+    transition-duration ×8  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: 0.2s, 0.15s → 0s | 0.1.2.0.0.5.3.3 span.srp-chevron: 0.2s, 0.15s → 0s
+    transition-property ×8  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: transform, background-color → none | 0.1.2.0.0.5.3.3 span.srp-chevron: transform, background-color → none
+    transition-timing-function ×8  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: ease, ease → ease | 0.1.2.0.0.5.3.3 span.srp-chevron: ease, ease → ease
+- Receivables › Products: 8 element styles changed, 0 only in A, 0 only in B
+    transition-behavior ×8  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: normal, normal → normal | 0.1.2.0.0.5.3.3 span.srp-chevron: normal, normal → normal
+    transition-delay ×8  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: 0s, 0s → 0s | 0.1.2.0.0.5.3.3 span.srp-chevron: 0s, 0s → 0s
+    transition-duration ×8  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: 0.2s, 0.15s → 0s | 0.1.2.0.0.5.3.3 span.srp-chevron: 0.2s, 0.15s → 0s
+    transition-property ×8  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: transform, background-color → none | 0.1.2.0.0.5.3.3 span.srp-chevron: transform, background-color → none
+    transition-timing-function ×8  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: ease, ease → ease | 0.1.2.0.0.5.3.3 span.srp-chevron: ease, ease → ease
+- Receivables › Sales Orders: 7 element styles changed, 0 only in A, 0 only in B
+    transition-behavior ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: normal, normal → normal | 0.1.2.0.0.5.3.3 span.srp-chevron: normal, normal → normal
+    transition-delay ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: 0s, 0s → 0s | 0.1.2.0.0.5.3.3 span.srp-chevron: 0s, 0s → 0s
+    transition-duration ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: 0.2s, 0.15s → 0s | 0.1.2.0.0.5.3.3 span.srp-chevron: 0.2s, 0.15s → 0s
+    transition-property ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: transform, background-color → none | 0.1.2.0.0.5.3.3 span.srp-chevron: transform, background-color → none
+    transition-timing-function ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: ease, ease → ease | 0.1.2.0.0.5.3.3 span.srp-chevron: ease, ease → ease
+- Receivables › Customer Invoices: 7 element styles changed, 0 only in A, 0 only in B
+    transition-behavior ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: normal, normal → normal | 0.1.2.0.0.5.3.3 span.srp-chevron: normal, normal → normal
+    transition-delay ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: 0s, 0s → 0s | 0.1.2.0.0.5.3.3 span.srp-chevron: 0s, 0s → 0s
+    transition-duration ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: 0.2s, 0.15s → 0s | 0.1.2.0.0.5.3.3 span.srp-chevron: 0.2s, 0.15s → 0s
+    transition-property ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: transform, background-color → none | 0.1.2.0.0.5.3.3 span.srp-chevron: transform, background-color → none
+    transition-timing-function ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: ease, ease → ease | 0.1.2.0.0.5.3.3 span.srp-chevron: ease, ease → ease
+- Receivables › Payments: 54 element styles changed, 0 only in A, 0 only in B
+    transition-behavior ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: normal, normal → normal | 0.1.2.0.0.5.3.3 span.srp-chevron: normal, normal → normal
+    transition-delay ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: 0s, 0s → 0s | 0.1.2.0.0.5.3.3 span.srp-chevron: 0s, 0s → 0s
+    transition-duration ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: 0.2s, 0.15s → 0s | 0.1.2.0.0.5.3.3 span.srp-chevron: 0.2s, 0.15s → 0s
+    transition-property ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: transform, background-color → none | 0.1.2.0.0.5.3.3 span.srp-chevron: transform, background-color → none
+    transition-timing-function ×7  e.g. 0.1.2.0.0.5.1.4 span.srp-chevron: ease, ease → ease | 0.1.2.0.0.5.3.3 span.srp-chevron: ease, ease → ease
+    padding-inline-end ×1  e.g. 0.1.2.0.1.2.0.1 section.r22-workspace.r22-scroll-region.r22-primary-scroll: 16px → 22px

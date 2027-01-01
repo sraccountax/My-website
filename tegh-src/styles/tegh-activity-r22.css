@@ -349,8 +349,6 @@ html[data-tegh-activity-shell="r22"] .r19-detail-facts dl>div {margin:0;}
 html[data-tegh-activity-shell="r22"] .r19-invoice-lines {padding:12px 14px;background:white;border:1px solid var(--r22-border);border-radius:10px;}
 /* The invoice document stays white in dark mode, so its headings and customer
    name need ink colors rather than the shell's light heading color. */
-html[data-tegh-activity-shell="r22"] [data-r22-kind="invoice-detail"] .r19-detail-grid h3,
-html[data-tegh-activity-shell="r22"] [data-r22-kind="invoice-detail"] .r19-detail-facts b {color:#193d34!important;}
 html[data-tegh-activity-shell="r22"] [data-r22-kind="dashboard"] .r22-toolbar {display:flex;}
 html[data-tegh-activity-shell="r22"] [data-r22-kind="dashboard"] .r22-render-root {grid-template-rows:56px minmax(0,1fr);padding-top:0;}
 html[data-tegh-activity-shell="r22"] [data-r22-kind="dashboard"] .r22-title {max-width:none;min-width:220px;}
@@ -449,12 +447,7 @@ html[data-tegh-activity-shell="r22"] .r22-invoice-notes .srp-ci-summary {display
    panel inside the viewport and make the panel itself the scroll owner so the
    complete customer message and document summary remain reachable. */
 html[data-tegh-activity-shell="r22"] .r22-invoice-notes>.r22-menu-panel {
-  top:auto!important;
-  bottom:12px!important;
   box-sizing:border-box;
-  max-height:calc(100dvh - 24px)!important;
-  overflow-x:hidden!important;
-  overflow-y:auto!important;
   overscroll-behavior:contain;
   scrollbar-gutter:stable;
 }
@@ -821,7 +814,7 @@ html[data-tegh-activity-shell="r22"] .r22-toolbar [data-r20-profit-form] select[
 /* R28 Step 16: one stable scroll chain for reports and registers. */
 html[data-tegh-activity-shell="r22"] .r22-workspace.r22-task-grid{display:flex;flex-direction:column;min-height:0;overflow:hidden}
 html[data-tegh-activity-shell="r22"] .r22-task-grid .r22-fill-path{flex:1 1 0;min-height:0;overflow:hidden}
-html[data-tegh-activity-shell="r22"] .r22-task-grid .r23-scroll.r22-primary-scroll{flex:1 1 0;min-height:0;overflow:auto;scroll-behavior:auto!important;scrollbar-gutter:stable}
+html[data-tegh-activity-shell="r22"] .r22-task-grid .r23-scroll.r22-primary-scroll{flex:1 1 0;min-height:0;overflow:auto;scrollbar-gutter:stable}
 .r23-table-meta,.r23-pagination,.r23-live{flex:0 0 auto}
 /* R28 Step 16: semantic theme surfaces and compact opted-in forms. */
 html[data-tegh-theme]{--color-cream:var(--tegh-surface);--color-ink:var(--tegh-text);--color-muted:var(--tegh-muted);--color-line:var(--tegh-line);--color-green-dark:var(--tegh-accent);--tegh-porcelain:var(--tegh-surface);--tegh-ink:var(--tegh-text);--tegh-ink-muted:var(--tegh-muted);--tegh-sites-ink:var(--tegh-text);--tegh-sites-muted:var(--tegh-muted)}
@@ -848,8 +841,8 @@ form[data-tegh-form-layout="compact"] .tegh-form-section>legend{padding:0 0 8px;
 .srp-report-period-caption{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
 /* R220 L-04: on phones a long page title wraps to two lines instead of being cut off with an ellipsis. */
 @media (max-width:640px){
-html[data-tegh-viewport][data-tegh-activity-shell][data-tegh-shell] .srp-page-head.r22-toolbar>.r22-toolbar-primary{height:auto;min-height:40px!important}
-html[data-tegh-viewport][data-tegh-activity-shell][data-tegh-shell] .srp-page .r22-toolbar-primary>.r22-title h1{white-space:normal;overflow:visible!important;text-overflow:clip;overflow-wrap:break-word;font-size:1.12rem!important;line-height:1.18}
+html[data-tegh-viewport][data-tegh-activity-shell][data-tegh-shell] .srp-page-head.r22-toolbar>.r22-toolbar-primary{height:auto}
+html[data-tegh-viewport][data-tegh-activity-shell][data-tegh-shell] .srp-page .r22-toolbar-primary>.r22-title h1{white-space:normal;text-overflow:clip;overflow-wrap:break-word;line-height:1.18}
 }
 /* R220 L-05: a label stretched to the height of its row (because a neighbour has a hint line) keeps its own box at the top,
    so fields in one row line up instead of drifting down by the hint's height. */
@@ -858,28 +851,27 @@ html[data-tegh-shell] .srp-page label{align-content:start}
 html[data-tegh-shell] .srp-page .tegh-form-section>.r29-status-card{display:contents}
 html[data-tegh-shell] .srp-page .tegh-form-section>.r29-status-card>h3{display:none}
 /* R220 L-07: Upload Statement filters - every label sits above its field (Bank account sat beside its select while Fiscal year sat above) */
-html[data-tegh-shell] .r163-filters>label,html[data-tegh-shell] .srp-page .r163-filters>label.r26-inline-field{display:grid!important;grid-template-columns:minmax(0,1fr);grid-auto-flow:row;align-content:start;align-items:start;gap:4px!important}
+html[data-tegh-shell] .r163-filters>label,html[data-tegh-shell] .srp-page .r163-filters>label.r26-inline-field{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;align-content:start;align-items:start}
 /* R220 L-09: customer and vendor details have four fields; lay them out two by two so Phone is not left alone on a row */
-@media (min-width:641px){html[data-tegh-shell] .srp-page fieldset.tegh-form-section:has(>label [name=phone]):not(:has(>label:nth-of-type(5))){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 /* R220 L-10: inside the "Internal notes" panel the inner "Notes" heading repeated the panel name */
 html[data-tegh-shell] .r29-form-disclosure>fieldset>legend{display:none}
 /* R220 L-11: a report that cannot run yet (inventory off) shows its message as the card's content */
 html[data-tegh-shell] .r220-setup-state{padding:4px 2px;display:grid;gap:4px}
 html[data-tegh-shell] .r220-setup-state>b{font-size:1rem}
 html[data-tegh-shell] .r220-setup-state>p{margin:0;color:var(--muted,#5f5a52)}
-html[data-tegh-shell] .tegh-authoritative-report:has(>.r220-setup-state){border:0!important;padding:0;background:none!important;box-shadow:none}
+html[data-tegh-shell] .tegh-authoritative-report:has(>.r220-setup-state){padding:0;box-shadow:none}
 html[data-tegh-shell] .srp-page:has(.r220-setup-state) [data-tegh-report-actions]{display:none}
 /* R220 L-13: Match and Post - the bank balance and "0 selected" no longer overlap in the Bank Transactions header */
 html[data-tegh-shell] .srp-page header:has(>.r127-bank-balance){flex-wrap:wrap;row-gap:6px;column-gap:16px;align-items:center}
 html[data-tegh-shell] .srp-page header:has(>.r127-bank-balance)>.r127-bank-balance{min-width:max-content;flex:0 0 auto}
 html[data-tegh-shell] .srp-page header:has(>.r127-bank-balance)>b{white-space:nowrap;margin-left:auto}
 /* R220 L-14: report filters - a customer or vendor picker no longer stretches across the page and pushes Apply to a second line */
-html[data-tegh-shell] .srp-page-head form.r26-inline-filter>label:has(>select){flex:0 1 auto;max-width:min(420px,100%)!important}
+html[data-tegh-shell] .srp-page-head form.r26-inline-filter>label:has(>select){flex:0 1 auto}
 /* R220 L-15: the scope line above a report repeated the report card's own subtitle */
 html[data-tegh-shell] .r22-workspace>.r22-guidance:has(>.r22-recorded-scope:only-child):has(~ .srp-card){display:none}
 /* R220 L-21: also while the report is still loading (before its card is marked as the fill path) */
 /* R220 L-16: a list or report with nothing in it yet keeps its card to the size of its message instead of stretching to the bottom of the screen */
-html[data-tegh-shell] .r22-fill-path:has(tbody>tr:only-child>td[colspan]),html[data-tegh-shell] .r22-fill-path:has(tbody>tr:only-child>td[colspan]) :is(.r23-scroll,.r23-table-host,.srp-table-wrap,.tegh-authoritative-report){flex:0 0 auto!important;min-height:0!important;height:auto;max-height:none}
+html[data-tegh-shell] .r22-fill-path:has(tbody>tr:only-child>td[colspan]),html[data-tegh-shell] .r22-fill-path:has(tbody>tr:only-child>td[colspan]) :is(.r23-scroll,.r23-table-host,.srp-table-wrap,.tegh-authoritative-report){height:auto;max-height:none}
 html[data-tegh-shell] .r28-recon-history-card:has(tbody>tr:only-child>td[colspan]),html[data-tegh-shell] .r28-recon-history-card:has(tbody>tr:only-child>td[colspan]) :is(.r23-scroll,.r23-table-host,.srp-table-wrap){flex:0 0 auto;min-height:0;height:auto;max-height:none}
 /* R220 L-17: the docked Company feed fills its column from below the top bar instead of leaving an empty gap above it on tall screens */
 html.tf-docked .tf-root.is-docked .tf-panel{height:calc(100vh - 84px);max-height:none}
@@ -888,13 +880,12 @@ html.tf-docked .tf-root.is-docked .tf-panel{height:calc(100vh - 84px);max-height
 /* R220 L-20: a full-screen dialog background is not capped by the generic [role=dialog] size limit, so it covers the whole screen */
 [role="dialog"][class*="scrim"]{max-width:none;max-height:none}
 /* R220 L-22: "Payment & accounting" on Create Customer and Create Vendor sits in a narrow column; three fields across wrapped the account label so its box sat lower and Status was left alone on a row. Two across lines them up. */
-@media (min-width:641px){html[data-tegh-shell] .srp-page fieldset.tegh-form-section:has(>label [name=paymentTerms]){grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:end}}
+@media (min-width:641px){html[data-tegh-shell] .srp-page fieldset.tegh-form-section:has(>label [name=paymentTerms]){align-items:end}}
 /* R221 F-05: stock keeper dashboard (no money figures): the panels stack at full width and the Inventory card lists the stock screens. */
-html[data-tegh-shell] .r17-dashboard[data-dashboard-view="restricted"] .r22-workspace>.r221-stock-home{grid-column:1!important;grid-row:1!important;align-self:stretch}
-html[data-tegh-shell] .r17-dashboard[data-dashboard-view="restricted"] .r22-workspace>.srp-sites-action-panel{grid-column:2!important;grid-row:1!important;align-self:stretch;min-height:0!important}
+html[data-tegh-shell] .r17-dashboard[data-dashboard-view="restricted"] .r22-workspace>.r221-stock-home{align-self:stretch}
+html[data-tegh-shell] .r17-dashboard[data-dashboard-view="restricted"] .r22-workspace>.srp-sites-action-panel{align-self:stretch}
 html[data-tegh-shell] .r17-dashboard[data-dashboard-view="restricted"] .r22-workspace{align-content:start}
-html[data-tegh-shell] .r17-dashboard[data-dashboard-view="restricted"] .r22-workspace>.r19-attention{grid-column:1/-1!important;grid-row:2!important;align-self:start;height:auto!important;min-height:0!important;flex:0 0 auto!important}
-@media (max-width:900px){html[data-tegh-shell] .r17-dashboard[data-dashboard-view="restricted"] .r22-workspace>*{grid-column:1/-1!important;grid-row:auto!important}}
+html[data-tegh-shell] .r17-dashboard[data-dashboard-view="restricted"] .r22-workspace>.r19-attention{align-self:start}
 .r221-stock-home .r221-stock-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:12px}
 .r221-stock-home .r221-stock-list button{display:grid;gap:3px;align-content:start;text-align:left;padding:12px 14px;border:1px solid var(--tegh-border,#d9e3e5);border-radius:10px;background:var(--tegh-surface,#fff);color:inherit;cursor:pointer}
 .r221-stock-home .r221-stock-list button small{color:var(--tegh-muted,#62767e);font-weight:500}
@@ -906,4 +897,22 @@ html[data-tegh-activity-shell="r22"] .r22-form-grid > .srp-form-grid {display:co
 html[data-tegh-activity-shell="r22"] .r22-form-grid > .srp-form-grid > label {display:flex;flex-direction:column;gap:4px;font-size:.875rem;line-height:1.3;min-width:0;}
 html[data-tegh-activity-shell="r22"] .r22-form-grid > .srp-form-grid > label:has(textarea) {grid-column:1/-1;}
 html[data-tegh-activity-shell="r22"] .r22-form-grid > .srp-form-grid + .srp-note {grid-column:1/-1;}
+}
+@layer tegh-overrides.stack {
+html[data-tegh-activity-shell="r22"] [data-r22-kind="invoice-detail"] .r19-detail-grid h3,
+html[data-tegh-activity-shell="r22"] [data-r22-kind="invoice-detail"] .r19-detail-facts b { color: #193d34 }
+html[data-tegh-activity-shell="r22"] .r22-invoice-notes>.r22-menu-panel { top: auto; bottom: 12px; max-height: calc(100dvh - 24px); overflow-x: hidden; overflow-y: auto }
+html[data-tegh-activity-shell="r22"] .r22-task-grid .r23-scroll.r22-primary-scroll { scroll-behavior: auto }
+@media (max-width:640px) { html[data-tegh-viewport][data-tegh-activity-shell][data-tegh-shell] .srp-page-head.r22-toolbar>.r22-toolbar-primary { min-height: 40px } }
+@media (max-width:640px) { html[data-tegh-viewport][data-tegh-activity-shell][data-tegh-shell] .srp-page .r22-toolbar-primary>.r22-title h1 { overflow: visible; font-size: 1.12rem } }
+html[data-tegh-shell] .r163-filters>label,html[data-tegh-shell] .srp-page .r163-filters>label.r26-inline-field { display: grid; gap: 4px }
+@media (min-width:641px) { html[data-tegh-shell] .srp-page fieldset.tegh-form-section:has(>label [name=phone]):not(:has(>label:nth-of-type(5))) { grid-template-columns: repeat(2,minmax(0,1fr)) } }
+html[data-tegh-shell] .tegh-authoritative-report:has(>.r220-setup-state) { border: 0; background: none }
+html[data-tegh-shell] .srp-page-head form.r26-inline-filter>label:has(>select) { max-width: min(420px,100%) }
+html[data-tegh-shell] .r22-fill-path:has(tbody>tr:only-child>td[colspan]),html[data-tegh-shell] .r22-fill-path:has(tbody>tr:only-child>td[colspan]) :is(.r23-scroll,.r23-table-host,.srp-table-wrap,.tegh-authoritative-report) { flex: 0 0 auto; min-height: 0 }
+@media (min-width:641px) { html[data-tegh-shell] .srp-page fieldset.tegh-form-section:has(>label [name=paymentTerms]) { grid-template-columns: repeat(2,minmax(0,1fr)) } }
+html[data-tegh-shell] .r17-dashboard[data-dashboard-view="restricted"] .r22-workspace>.r221-stock-home { grid-column: 1; grid-row: 1 }
+html[data-tegh-shell] .r17-dashboard[data-dashboard-view="restricted"] .r22-workspace>.srp-sites-action-panel { grid-column: 2; grid-row: 1; min-height: 0 }
+html[data-tegh-shell] .r17-dashboard[data-dashboard-view="restricted"] .r22-workspace>.r19-attention { grid-column: 1/-1; grid-row: 2; height: auto; min-height: 0; flex: 0 0 auto }
+@media (max-width:900px) { html[data-tegh-shell] .r17-dashboard[data-dashboard-view="restricted"] .r22-workspace>* { grid-column: 1/-1; grid-row: auto } }
 }

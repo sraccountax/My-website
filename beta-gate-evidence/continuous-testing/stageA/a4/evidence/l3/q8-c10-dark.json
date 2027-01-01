@@ -1,0 +1,807 @@
+{
+ "company": "company_3c37af3b3a1b21fa9674e07cb5f854bd",
+ "screens": 56,
+ "rules": {
+  "label-content-name-mismatch": {
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "screens": 56,
+   "nodes": 58,
+   "examples": [
+    "Banking › Upload Statement: .srp-nav-open",
+    "Banking › Match and Post: .srp-nav-open",
+    "Banking › Reconcile Account: .srp-nav-open",
+    "Banking › Bank Accounts: .srp-nav-open",
+    "Banking › Transactions Report: .srp-nav-open"
+   ]
+  }
+ },
+ "perScreen": [
+  {
+   "where": "Banking › Upload Statement",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      ".srp-nav-open"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Banking › Match and Post",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      ".srp-nav-open"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Banking › Reconcile Account",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      ".srp-nav-open"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Banking › Bank Accounts",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      ".srp-nav-open"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Banking › Transactions Report",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      ".srp-nav-open"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Banking › Bank General Ledger",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      ".srp-nav-open"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Banking › Bank Reconciliation",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      ".srp-nav-open"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Receivables › Create Customer",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Receivables › Products",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Receivables › Sales Orders",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Receivables › Customer Invoices",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Receivables › Payments",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Receivables › Collection Drafts",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 2,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]",
+      "button[data-srp-label=\"My account\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Receivables › Customers",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Receivables › Invoice Register",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Receivables › Customer Ledgers",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Receivables › Receivable Ageing",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Receivables › AR Trial Balance",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Payables › Create Vendor",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Payables › Products",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Payables › Purchase Orders",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Payables › Vendor Invoices",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Payables › Invoice Intelligence",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 2,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]",
+      ".ii-drop"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Payables › Payments",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Payables › Document Intake",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Payables › Vendors",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Payables › Invoice Register",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Payables › Vendor Ledgers",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Payables › Payable Ageing",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Payables › AP Trial Balance",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Inventory › Stocked Items",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Inventory › Stock Counts",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Inventory › Stock Transfers",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Inventory › Stock Adjustments",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Inventory › Inventory Write-downs",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Inventory › Purchase Orders",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Inventory › Sales Orders",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Inventory › Inventory Settings",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Inventory › Inventory Valuation",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Inventory › Stock Movement History",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Inventory › Cost of Goods Sold and Gross Margin",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Inventory › Stock Movements Log",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Inventory › Product Activity",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "General ledger › Journal Entry",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "General ledger › Day Book",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "General ledger › General Ledger",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "General ledger › Trial Balance",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Payroll › Payroll Set-up",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Payroll › Salary Structures",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Payroll › Pay Runs",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Payroll › Payroll Registers",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Advanced accounting › Budgets",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Advanced accounting › Fixed Assets",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Advanced accounting › Recurring",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Advanced accounting › Analytics",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  },
+  {
+   "where": "Advanced accounting › Collections",
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "sample": [
+      "button[data-srp-label=\"Banking\"]"
+     ]
+    }
+   ]
+  }
+ ]
+}

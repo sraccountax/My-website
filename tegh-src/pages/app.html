@@ -40,9 +40,8 @@
 <script defer="" src="/assets/tegh-motion-v5700.js?v=5990-r247-v88"></script>
 <script defer="" src="/assets/tegh-experience-v5700.js?v=5990-r247-v88"></script>
 <script defer="" src="/assets/tegh-gate-v5990.js?v=5990-r247-v88"></script>
-<meta content="5.9.9 / Build 5990" name="tegh-release"/><style>@layer tegh-legacy, tegh-stack, tegh-overrides;
+<meta content="5.9.9 / Build 5990" name="tegh-release"/><style>@layer tegh-legacy, tegh-stack, tegh-overrides.stack, tegh-overrides.legacy;
 @layer tegh-stack {
-[data-registration-cta][hidden]{display:none!important}
 .sr-mfa-key{display:block;font:700 20px/1.4 Consolas,Menlo,monospace;letter-spacing:3px;word-break:break-all;padding:10px 12px;margin:8px 0;border-radius:8px;background:rgba(0,0,0,.06)}
 @media (prefers-color-scheme:dark){.sr-mfa-key{background:rgba(255,255,255,.08)}}
 .sr-mfa-recovery{list-style:none;padding:12px;margin:8px 0;border-radius:8px;background:rgba(0,0,0,.06);columns:2;font:700 15px/1.9 Consolas,Menlo,monospace;letter-spacing:1px}
@@ -58,16 +57,22 @@
 .tegh-stepup-actions button[type=submit]{background:#884721;border-color:#884721;color:#fff}
 @media (prefers-color-scheme:dark){.tegh-stepup{background:#232425;color:#f1eeea;border-color:#48494a}.tegh-stepup input,.tegh-stepup-actions button{background:#171819;color:#f1eeea;border-color:#48494a}}
 .sr-mfa-note{opacity:.85}
-.sr-mfa-trust{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;font-weight:500}
-.sr-mfa-trust input{width:auto!important;margin:0}
-.sr-mfa-trust[hidden]{display:none!important}
+.sr-mfa-trust{align-items:center;gap:8px;font-weight:500}
+.sr-mfa-trust input{margin:0}
 .srp-mfa-qr{margin:10px 0;line-height:0}
-.srp-mfa-qr svg{border-radius:8px;border:1px solid #d5cfc6;width:200px!important;height:200px!important;max-width:100%}
+.srp-mfa-qr svg{border-radius:8px;border:1px solid #d5cfc6;max-width:100%}
 .srp-mfa-key{display:inline-block;font:700 15px/1.6 Consolas,Menlo,monospace;letter-spacing:1px;word-break:break-all;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.06)}
 .srp-mfa-steps{padding-left:20px;display:grid;gap:12px}
 .srp-mfa-steps label{display:grid;gap:6px;max-width:260px}
 .srp-mfa-codes{list-style:none;padding:12px;margin:8px 0;border-radius:8px;background:rgba(0,0,0,.06);columns:2;font:700 15px/1.9 Consolas,Menlo,monospace}
 @media (prefers-color-scheme:dark){.srp-mfa-key,.srp-mfa-codes{background:rgba(255,255,255,.08)}}
+}
+@layer tegh-overrides.stack {
+[data-registration-cta][hidden] { display: none }
+.sr-mfa-trust { display: flex; flex-direction: row }
+.sr-mfa-trust input { width: auto }
+.sr-mfa-trust[hidden] { display: none }
+.srp-mfa-qr svg { width: 200px; height: 200px }
 }
 </style>
 

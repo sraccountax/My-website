@@ -50,6 +50,49 @@ when an unlayered `!important` rule is added.
 **Input for L3:** `evidence/inline-els.json` lists every inline style in the served pages and scripts, with the element's
 tag and classes. Built by `tools/inline-els.js`.
 
+## L3: every flag into the overrides layer, 1 Jan 2027
+The flag count went from 2,168 to 21: 18 in print, reduced-motion and forced-colors blocks, and 3 in
+`tegh-client-view-r133.css`, which `client-view.html` loads on its own, outside the layers.
+
+**What changed**
+- `tools/layerize.js` moves each flagged declaration into `@layer tegh-overrides.stack` (from stacked sheets) or
+  `@layer tegh-overrides.legacy` (from the legacy blocks) at the end of its sheet, as a normal declaration. It keeps the
+  selector and the `@media`/`@supports` context.
+  - The order is now `@layer tegh-legacy, tegh-stack, tegh-overrides.stack, tegh-overrides.legacy;`.
+  - Legacy flags go last because important declarations count the layers in reverse, so a legacy flag used to beat a
+    stack flag.
+- `tests/styles-layers.test.mjs`:
+  - checks the new order and blocks;
+  - fails on any `!important` outside a print, reduced-motion, forced-colors or contrast block (the L4 guard);
+  - caps the count at 21.
+  - A negative check showed it fails when one stray flag is added.
+
+**Inline styles that a flag used to beat.** After L3, a normal inline style wins over these declarations, so each case
+was fixed in the app:
+- The snapshot `CONFLICTS` check on 10 setups found 3 distinct cases (`evidence/` and the base10 `*.conflicts.json`).
+- All three were inline styles that never took effect, because a flag overrode them. The scripts no longer set them:
+  - `tegh-activity-r22.js`: the scroll rail's inline `padding-right:22px` is no longer set on `.r22-workspace`.
+  - `tegh-registers-r23.js`: no inline `order` on the register search field (the sheet's `order:20` places it).
+- A source search found one more pattern: settings cards with an inline `grid-column`, which a flagged phone rule turned
+  into full width (Site Release settings, Account & Access). The crawl does not open those screens. Their width is now
+  `--srp-col`, read by `html body .srp-grid>.srp-card[style*="--srp-col"]`, so the phone rules still win.
+- `tests/v92-l3-inline.test.mjs` guards these source fixes.
+
+**Proof on gate2** (R251 served as base, synthetic companies)
+1. Snapshot diff on 10 setups, cand10 against base10 (`cssx/diff-base10-cand10.txt`):
+   - The only layout differences were the register search order and the workspace padding, both fixed in the scripts above.
+   - `transition-*` on the 7 sidebar chevrons also differed, but that comes from the harness. The snapshot adds its own
+     unlayered freeze rule, `*{transition:none!important}`. In base a layered flag beats an unlayered important rule, so
+     the chevron kept its transition. In cand the freeze wins.
+   - A live check (CDP matched styles, reduced motion, Upload Statement) shows the same computed transition in both.
+   - Repeating the pair in reverse order gave the same diff, so it is not leftover test state.
+2. Q7: 280 of 280 screens are pixel-identical (56 screens × 5 widths).
+3. Q8: no new rule, and nothing beyond the V-92 label-in-name finding that base has too.
+4. A second pass ran cand10 with the bug-fix scripts served (`JS_DIR`). See `a11` in RESULT below once it completes.
+
+Nothing here was checked on IONOS.
+
 ## Next
-L2 and L3: move the flags into `tegh-overrides` in groups that can be proven. A whole group must move at once, so that no
-flag left behind starts beating a converted one. Inline styles are handled element by element, using `inline-els.json`.
+- L4: the count is already under 200 (21), and the guard is in `styles-layers.test.mjs`. What remains is the evidence
+  table by file and reason.
+- L5: fold `tegh-overrides` back into the rules it patches, one sheet at a time, each proven with the snapshot.

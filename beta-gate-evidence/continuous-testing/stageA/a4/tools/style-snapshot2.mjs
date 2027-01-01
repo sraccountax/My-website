@@ -51,6 +51,10 @@ if (process.env.CSS_DIR) await ctx.route(/\/assets\/[^/?]+\.css(\?|$)/, async ro
   const f = `${process.env.CSS_DIR}/${new URL(route.request().url()).pathname.split('/').pop()}`;
   return fs.existsSync(f) ? route.fulfill({ status: 200, contentType: 'text/css', body: fs.readFileSync(f) }) : route.continue();
 });
+if (process.env.JS_DIR) await ctx.route(/\/assets\/[^/?]+\.js(\?|$)/, route => { // candidate scripts (bug-fix copies), served without touching the server
+  const f = `${process.env.JS_DIR}/${new URL(route.request().url()).pathname.split('/').pop()}`;
+  return fs.existsSync(f) ? route.fulfill({ status: 200, contentType: 'application/javascript', body: fs.readFileSync(f) }) : route.continue();
+});
 if (process.env.APP_HTML) await ctx.route(/\/app\.html(\?|$)/, route => route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: fs.readFileSync(process.env.APP_HTML) })); // candidate app.html (its inline <style>), served without touching the server
 // A4 L3: INLINE_TRACE=<file> records every inline style the app sets (style attribute or element.style from script, with the
 // script line) and every [style] element present at each captured state, so each !important flag can be checked against them.

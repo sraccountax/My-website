@@ -28,7 +28,6 @@
 .rb-filter .rb-x { grid-row: 1; grid-column: 3; }
 .rb-x { border: 0; background: transparent; font-size: 1.2rem; line-height: 1; cursor: pointer; color: var(--muted, #5b6770); padding: 2px 6px; border-radius: 6px; }
 .rb-x:hover, .rb-x:focus-visible { background: var(--surface-2, #eef3f1); }
-.rb-small { padding: 4px 10px !important; font-size: .85rem !important; }
 .rb-run { position: sticky; bottom: -12px; padding: 8px 0 0; background: var(--surface, #fff); }
 .rb-run .srp-btn { width: 100%; }
 .rb-result { min-width: 0; padding: 12px; border: 1px solid var(--line, #d7dee5); border-radius: 12px; background: var(--surface, #fff); }
@@ -51,13 +50,12 @@
 .rb-table tbody th { font-weight: 500; position: sticky; left: 0; background: var(--surface, #fff); z-index: 1; max-width: 320px; overflow: hidden; text-overflow: ellipsis; }
 .rb-table .num { text-align: right; }
 /* The shell styles table headers as uppercase labels; inside the builder, row names and totals keep their own case. */
-html[data-tegh-shell] .rb .rb-table th, html[data-tegh-shell] .rb .rb-table td { text-transform: none !important; letter-spacing: normal !important; }
 html[data-tegh-shell] .rb .rb-table thead th { font-size: .82rem; }
 .rb-table tr.rb-sub th, .rb-table tr.rb-sub td { font-weight: 700; background: var(--surface-2, #f6f8f7); }
 .rb-table tfoot th, .rb-table tfoot td { position: sticky; bottom: 0; font-weight: 700; background: var(--surface-2, #eef3f1); border-top: 2px solid var(--line, #c9d3da); }
 .rb-cell { border: 0; background: transparent; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
 .rb-cell:hover, .rb-cell:focus-visible { color: var(--brand, #0f5c4d); text-decoration-style: solid; }
-.rb-none { text-align: center !important; color: var(--muted, #5b6770); padding: 18px !important; }
+.rb-none { color: var(--muted, #5b6770); }
 .rb-foot { margin: 8px 0 0; color: var(--muted, #5b6770); font-size: .8rem; }
 .rb-drill { width: min(1100px, calc(100vw - 32px)); max-height: calc(100vh - 48px); display: flex; flex-direction: column; gap: 8px; }
 .rb-drill-head { display: flex; justify-content: space-between; align-items: center; }
@@ -75,4 +73,9 @@ html[data-tegh-shell] .rb .rb-table thead th { font-size: .82rem; }
   .rb-open { flex: 1 1 100%; }
   .rb-table tbody th { max-width: 160px; }
 }
+}
+@layer tegh-overrides.stack {
+.rb-small { padding: 4px 10px; font-size: .85rem }
+html[data-tegh-shell] .rb .rb-table th, html[data-tegh-shell] .rb .rb-table td { text-transform: none; letter-spacing: normal }
+.rb-none { text-align: center; padding: 18px }
 }

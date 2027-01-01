@@ -8,9 +8,9 @@ html[data-tegh-theme="dark"]{--r157-ink:#e8f1ed;--r157-muted:#a3b6af;--r157-line
 .r157-onb{display:grid;gap:18px;color:var(--r157-ink)}
 .r157-onb-hero{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;padding:26px 28px;border-radius:22px;overflow:hidden;
   background:radial-gradient(120% 140% at 0% 0%,rgba(20,163,127,.22),transparent 55%),radial-gradient(90% 120% at 100% 100%,rgba(201,154,46,.18),transparent 60%),linear-gradient(135deg,#0f3b31,#0b2a24);color:#f2fbf7;box-shadow:var(--r157-shadow)}
-.r157-onb .r157-onb-hero small{display:block;font-weight:700;font-size:11.5px;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:#9fe3cb!important}
+.r157-onb .r157-onb-hero small{display:block;font-weight:700;font-size:11.5px;line-height:1.4;letter-spacing:.12em;text-transform:uppercase}
 .r157-onb-hero h1{margin:4px 0 6px;font-size:clamp(24px,3vw,34px);line-height:1.12;letter-spacing:-.02em;color:#fff}
-.r157-onb .r157-onb-hero p{margin:0;max-width:62ch;color:#d9efe7!important;line-height:1.55}
+.r157-onb .r157-onb-hero p{margin:0;max-width:62ch;line-height:1.55}
 .r157-orb{position:relative;display:grid;place-items:center;width:72px;height:72px;flex:none}
 .r157-orb b{position:relative;z-index:2;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:linear-gradient(140deg,#20c997,#0d6b57);color:#fff;font:800 22px/1 inherit;box-shadow:0 10px 26px -8px rgba(32,201,151,.8)}
 .r157-orb i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(159,227,203,.55);animation:r157-ring 3.2s ease-out infinite}
@@ -24,13 +24,13 @@ html[data-tegh-theme="dark"]{--r157-ink:#e8f1ed;--r157-muted:#a3b6af;--r157-line
 .r157-ring>*{position:relative}
 .r157-ring b{font:800 28px/1 inherit;color:#fff}
 .r157-ring b span{font-size:16px;color:#9fe3cb}
-.r157-onb .r157-ring small{margin-top:4px;font-weight:600;font-size:11px;line-height:1.2;letter-spacing:.02em;text-transform:none;color:#c8eadf!important}
+.r157-onb .r157-ring small{margin-top:4px;font-weight:600;font-size:11px;line-height:1.2;letter-spacing:.02em;text-transform:none}
 .r157-blocked{display:flex;gap:10px;align-items:flex-start;margin:0;padding:12px 16px;border-radius:14px;border:1px solid #f0d58a;background:#fff8e6;color:#6b4a00;line-height:1.5}
 .r157-blocked svg{width:20px;height:20px;flex:none;margin-top:1px}
 html[data-tegh-theme="dark"] .r157-blocked{background:#2e260f;border-color:#6d5719;color:#ffdf94}
 .r157-onb-grid{display:grid;grid-template-columns:minmax(220px,280px) 1fr;gap:18px;align-items:start}
 .r157-steps{list-style:none;margin:0;padding:10px;display:grid;gap:6px;border-radius:18px;background:var(--r157-card);border:1px solid var(--r157-line);position:sticky;top:12px}
-.r157-steps button{display:flex;gap:12px;align-items:center;justify-content:flex-start!important;width:100%;padding:11px 12px;border:1px solid transparent;border-radius:13px;background:none;color:inherit;text-align:left;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.r157-steps button{display:flex;gap:12px;align-items:center;width:100%;padding:11px 12px;border:1px solid transparent;border-radius:13px;background:none;color:inherit;text-align:left;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
 .r157-steps button:hover{background:var(--r157-soft)}
 .r157-steps button.active{background:var(--r157-soft);border-color:var(--r157-brand);box-shadow:inset 3px 0 0 var(--r157-brand)}
 .r157-step-num{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;border:1.5px solid var(--r157-line);font:700 13px/1 inherit;color:var(--r157-muted);background:var(--r157-card)}
@@ -49,7 +49,7 @@ html[data-tegh-theme="dark"] .r157-blocked{background:#2e260f;border-color:#6d57
 .r157-step-card small{color:var(--r157-muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px}
 .r157-step-card h2{margin:2px 0 6px;font-size:22px;letter-spacing:-.01em}
 .r157-step-card header p{margin:0;color:var(--r157-muted);line-height:1.55;max-width:70ch}
-.r157-detected{display:inline-flex!important;gap:7px;align-items:center;margin-top:10px!important;padding:6px 11px;border-radius:999px;background:var(--r157-soft);color:var(--r157-brand)!important;font-weight:600;font-size:13px}
+.r157-detected{gap:7px;align-items:center;padding:6px 11px;border-radius:999px;background:var(--r157-soft);font-weight:600;font-size:13px}
 .r157-detected svg{width:15px;height:15px}
 .r157-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .r157-option{display:grid;gap:7px;align-content:start;padding:18px;border-radius:16px;border:1px solid var(--r157-line);background:var(--r157-card);color:inherit;text-align:left;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
@@ -158,7 +158,6 @@ html[data-r157-locked] [data-dashboard-slot="quick-actions"]{display:none}
 @keyframes r157-btn{0%,100%{box-shadow:0 0 0 0 rgba(62,224,173,.55)}50%{box-shadow:0 0 0 9px rgba(62,224,173,0)}}
 @media (max-width:700px){.r157-bank-start{grid-template-columns:1fr}.r157-bank-actions{justify-items:start}}
 @media (prefers-reduced-motion:reduce){.r157-orb i,.r157-doc,.r157-arrow,.r157-bank,.r157-pulse,.r157-bank-start,.r157-confetti i,.r157-return-dot{animation:none!important}.r157-tour-spot,.r157-tour-card{transition:none}}
-.r157-bank-start .srp-btn,.r157-tour-final .r157-pulse{background:#3ee0ad!important;border-color:#3ee0ad!important;color:#062a21!important}
 .r17-dashboard-actions .r17-quick-list>button{position:relative}
 .r157-quick-label{display:grid;gap:3px;min-width:0;text-align:left}
 .r157-quick-label strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -167,17 +166,16 @@ html[data-r157-locked] [data-dashboard-slot="quick-actions"]{display:none}
 .r157-quick-hint{display:block;margin-top:2px;color:var(--r157-muted);font-size:12px;font-weight:500;text-transform:none;letter-spacing:0}
 @media (max-width:700px){.r157-quick-key{display:none}}
 /* R157: light / dark / system in the profile menu (replaces the R153 top-bar icons). */
-.r157-profile-theme{display:inline-grid!important;grid-template-columns:repeat(3,1fr);gap:4px}
-.r157-profile-theme button{display:inline-flex;gap:5px;align-items:center;justify-content:center;min-width:0;padding:6px 8px!important}
+.r157-profile-theme{grid-template-columns:repeat(3,1fr);gap:4px}
+.r157-profile-theme button{display:inline-flex;gap:5px;align-items:center;justify-content:center;min-width:0}
 .r157-profile-theme button svg{width:15px;height:15px;flex:none}
 .r157-profile-theme button span{font-size:12px}
-.topbar [data-r153-theme]{display:none!important}
 .r17-quick-list>button>span.r157-quick-label{display:grid;justify-items:start;align-items:center;place-items:initial;width:auto;height:auto;min-width:0;flex:1 1 auto;border-radius:0;background:none;color:inherit;box-shadow:none;gap:2px}
 /* R157: Beta labels and the Document Intake section on a new vendor invoice. */
 .r157-beta-badge{display:inline-flex;align-items:center;margin-left:10px;padding:2px 9px;border-radius:999px;background:#fff1cc;border:1px solid #e9c46a;color:#7a4b00;font-size:12px;font-weight:800;letter-spacing:.04em;vertical-align:middle;text-transform:uppercase}
 html[data-tegh-theme="dark"] .r157-beta-badge{background:#3a2c0c;border-color:#7a5d1c;color:#ffd88a}
-.r157-beta-note{margin:8px 0 0!important;padding:8px 12px;border-radius:10px;border:1px solid #f0d58a;background:#fff8e6;color:#6b4a00!important;font-size:13.5px;line-height:1.5;max-width:90ch}
-html[data-tegh-theme="dark"] .r157-beta-note{background:#2e260f;border-color:#6d5719;color:#ffdf94!important}
+.r157-beta-note{padding:8px 12px;border-radius:10px;border:1px solid #f0d58a;background:#fff8e6;font-size:13.5px;line-height:1.5;max-width:90ch}
+html[data-tegh-theme="dark"] .r157-beta-note{background:#2e260f;border-color:#6d5719}
 .r157-intake-inline{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin:0 0 14px;padding:14px 16px;border-radius:14px;border:1px dashed var(--r157-brand);background:var(--r157-soft);color:var(--r157-ink)}
 .r157-intake-inline h3{margin:0 0 3px;font-size:15px}
 .r157-intake-inline p{margin:0;color:var(--r157-muted);font-size:13.5px;line-height:1.5}
@@ -185,7 +183,7 @@ html[data-tegh-theme="dark"] .r157-beta-note{background:#2e260f;border-color:#6d
 .r157-intake-icon svg{width:22px;height:22px}
 .r157-intake-pick{cursor:pointer;white-space:nowrap}
 @media (max-width:700px){.r157-intake-inline{grid-template-columns:1fr}}
-@media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] .r157-beta-badge{background:#3a2c0c;border-color:#7a5d1c;color:#ffd88a}html[data-tegh-theme="auto"] .r157-beta-note{background:#2e260f;border-color:#6d5719;color:#ffdf94!important}}
+@media (prefers-color-scheme:dark){html[data-tegh-theme="auto"] .r157-beta-badge{background:#3a2c0c;border-color:#7a5d1c;color:#ffd88a}html[data-tegh-theme="auto"] .r157-beta-note{background:#2e260f;border-color:#6d5719}}
 /* R159: archive, deletion requests and the onboarding note on Add company. */
 .r159-onboarding-note{margin:0;padding:12px 14px;border-radius:12px;background:var(--r157-soft,rgba(20,163,127,.08));border:1px solid rgba(20,163,127,.28);line-height:1.5}
 .r159-flow{margin:4px 0 14px;padding-left:20px;display:grid;gap:8px;line-height:1.5}
@@ -243,7 +241,6 @@ html[data-tegh-theme="dark"] .r157-beta-note{background:#2e260f;border-color:#6d
 .r160-tabs button{overflow-wrap:normal;word-break:normal;hyphens:none}
 @media (max-width:480px){.r160-tabs button{font-size:13px;padding-left:8px;padding-right:8px}}
 /* R161: long tables show their rows in steps */
-tr.r161-more{display:none!important}
 .r161-more-rows{position:sticky;left:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 4px;font-size:14px;color:var(--srp-muted,#5f7378)}
 .r161-more-rows span{margin-right:auto}
 @media print{tr.r161-more{display:table-row!important}.r161-more-rows{display:none!important}}
@@ -329,14 +326,14 @@ html[data-tegh-shell] .r28-post-panel footer .srp-btn{white-space:nowrap;flex:no
 .r163-balance-form label{display:flex;flex-direction:column;gap:4px;font-weight:600;min-width:min(100%,280px)}
 .r163-balance-form input{max-width:220px}
 .r163-recon.is-attention{border-color:var(--r157-gold)}
-@media (max-width:600px){html[data-tegh-shell] .srp-table-wrap>table.srp-table.r163-map-table.r163-map-table.r163-map-table,.r163-map-table tbody,.r163-map-table tr{min-width:0!important;width:100%!important;max-width:100%!important}.r163-map-table td{min-width:0;max-width:100%;overflow-wrap:anywhere}.r163-map-table select{max-width:100%}.r163-map-head{grid-template-columns:minmax(0,1fr)}.r163-map-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.r163-filters label{min-width:100%}.r163-home-statements .srp-btn{width:100%}}
+@media (max-width:600px){.r163-map-table td{min-width:0;max-width:100%;overflow-wrap:anywhere}.r163-map-table select{max-width:100%}.r163-map-head{grid-template-columns:minmax(0,1fr)}.r163-map-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.r163-filters label{min-width:100%}.r163-home-statements .srp-btn{width:100%}}
 /* R163: the layout layer gives page sections a multi-column grid; the statement list is one column. */
 .r163-months,.r163-month{width:100%;min-width:0}
 /* The top bar orders its items with CSS order; the accountant sits right after Tegh Assist. */
 .topbar .top-actions>[data-shell-accountant]{order:3}
 /* The converter is narrow in the side panel: one column. */
 .r163-side .r28-converter-panel{margin:0}
-.r163-side .r28-converter-form{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:10px}
+.r163-side .r28-converter-form{display:grid;gap:10px}
 .r163-side .r28-converter-form label{display:grid;gap:4px;min-width:0}
 .r163-side .r28-converter-form small{text-transform:none;letter-spacing:0;font-weight:400}
 .r163-side .r28-converter-form .srp-actions{justify-content:flex-start}
@@ -354,40 +351,18 @@ html[data-tegh-shell] .r28-post-panel footer .srp-btn{white-space:nowrap;flex:no
 .r163-main>*,.r163-side>*{width:100%;max-width:none;box-sizing:border-box;margin:0}
 /* R166: with Top navigation the bar uses the sidebar's colours (deep green, light text), so both layouts look alike.
    Dropdown panels opened from the bar stay light, as they do from the sidebar. */
-html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar{background:linear-gradient(90deg,#081a16 0%,#0b2821 45%,#0d3028 100%)!important;color:#f3faf6!important;border-bottom:1px solid rgba(255,255,255,.08)!important;box-shadow:0 8px 28px rgba(8,26,22,.18)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .tegh-top-menubar>button,
-html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar :is(.tegh-top-module,.tegh-top-more)>button{color:rgba(243,250,246,.88)!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important}
-html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .tegh-top-menubar>button:hover,
-html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar :is(.tegh-top-module,.tegh-top-more)>button:is(:hover,[aria-expanded="true"]){color:#fff!important;background:rgba(255,255,255,.09)!important}
-html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .tegh-top-menubar>button:is(.active,[aria-current="page"]),
-html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar :is(.tegh-top-module,.tegh-top-more)>button:is(.active,[aria-current="page"]){color:#fff!important;background:#007558!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)!important}
-html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar :is(.tegh-top-menubar,.tegh-top-module,.tegh-top-more) svg{color:currentColor!important;stroke:currentColor}
-html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .srp-company-trigger,
-html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .srp-company-trigger :is(b,span,em,small){color:#f3faf6!important;background:transparent!important}
-html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .srp-company-trigger:hover{background:rgba(255,255,255,.08)!important}
-html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .srp-global-search{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.18)!important;box-shadow:none!important}
-html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .srp-global-search :is(input,button){background:transparent!important;color:#fff!important;border-color:transparent!important}
-html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .srp-global-search input::placeholder{color:rgba(243,250,246,.66)!important}
-html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .top-actions :is(.tegh-shell-utility,.bell,.r17-menu>summary,.r19-mobile-menu){color:#f3faf6!important;background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.18)!important;box-shadow:none!important}
-html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .top-actions :is(.tegh-shell-utility,.bell,.r17-menu>summary):hover{background:rgba(255,255,255,.14)!important;color:#fff!important}
-html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .top-actions .r17-create-menu>summary{background:#007558!important;border-color:rgba(255,255,255,.16)!important;color:#fff!important}
+html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar :is(.tegh-top-menubar,.tegh-top-module,.tegh-top-more) svg{stroke:currentColor}
 html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .top-actions svg{color:currentColor}
-html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar :is(button,summary):focus-visible{outline:3px solid #e8c978!important;outline-offset:2px!important}
-html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .r19-mobile-menu{color:#f3faf6!important;background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.18)!important}
-html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .r19-mobile-menu svg{color:currentColor!important;stroke:currentColor!important}
 /* R167: sidebar submenus read as children of their module — indented on a thin guide line, lighter text, a divider
    in place of the "Activity"/"Reports" headings (still announced to screen readers), and a clear current-page mark.
    The collapsed rail's flyout keeps its own look. */
-html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav.is-open{box-sizing:border-box;width:auto;max-width:calc(100% - 20px);margin:2px 0 10px 20px;padding:2px 0 2px 6px;gap:0!important;row-gap:0!important;border-left:1px solid rgba(243,250,246,.16)!important;background:transparent!important}
-html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav .srp-subnav-heading{display:block;height:1px;min-height:0;margin:6px 10px 6px 4px;padding:0;font-size:0;line-height:0;color:transparent;background:rgba(243,250,246,.12)!important;overflow:hidden!important;border:0!important}
-html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav .srp-subnav-heading:first-child{height:0;margin:0;background:none!important}
-html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button{box-sizing:border-box;width:100%;max-width:100%;min-height:28px;height:28px;margin:0;padding:4px 6px 4px 8px;line-height:20px;border-radius:8px;font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:rgba(243,250,246,.72);background:transparent!important;box-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav.is-open{box-sizing:border-box;width:auto;max-width:calc(100% - 20px);margin:2px 0 10px 20px;padding:2px 0 2px 6px}
+html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav .srp-subnav-heading{display:block;height:1px;min-height:0;margin:6px 10px 6px 4px;padding:0;font-size:0;line-height:0;color:transparent}
+html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav .srp-subnav-heading:first-child{height:0;margin:0}
+html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button{box-sizing:border-box;width:100%;max-width:100%;min-height:28px;height:28px;margin:0;padding:4px 6px 4px 8px;line-height:20px;border-radius:8px;font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:rgba(243,250,246,.72);box-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button:hover{color:#fff;background:rgba(255,255,255,.06)}
-html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button:is(.active,.tegh-subnav-current,[aria-current="page"]){color:#fff!important;font-weight:600;background:rgba(255,255,255,.1)!important;box-shadow:inset 3px 0 0 #6fd3a8}
-html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button:focus-visible{outline:2px solid #e8c978!important;outline-offset:1px!important}
+html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button:is(.active,.tegh-subnav-current,[aria-current="page"]){font-weight:600;box-shadow:inset 3px 0 0 #6fd3a8}
 /* R174: Site & Release Settings can hide the Beta feature labels and the version label (bottom left). */
-html[data-tegh-hide-beta-labels] :is(.r157-beta-badge,.r157-beta-note){display:none!important}
-html[data-tegh-hide-version] .srp-sites-release{display:none!important}
 /* R174: Site & Release Settings (Platform Owner) */
 .r174-panel .srp-card h3{margin-top:18px}
 .r174-choice{display:grid;gap:10px;border:0;padding:0;margin:0}
@@ -412,10 +387,8 @@ html[data-tegh-theme="dark"] .r174-alert{background:#2e260f;border-color:#6d5719
 .r174-preview{margin-top:18px;padding:18px;border:1px dashed var(--tegh-line,#d9e5e7);border-radius:12px;max-height:520px;overflow:auto}
 .r174-preview section{padding:10px 0;border-top:1px solid var(--tegh-line,#d9e5e7)}
 .r174-wording-row{display:grid;gap:4px;padding:10px 0;border-bottom:1px solid var(--tegh-line,#d9e5e7)}
-.r174-chip{position:static!important;display:inline-flex!important}
 /* Stage A L3: settings cards give their width as --srp-col (was an inline grid-column, which a layered rule cannot beat). */
 html body .srp-grid>.srp-card[style*="--srp-col"]{grid-column:var(--srp-col)}
-@media (max-width:760px){.r174-panel .srp-card[style*="--srp-col"]{grid-column:1/-1!important}}
 .r174-form{display:grid;gap:14px;align-items:start;margin-top:10px}
 .r174-form>label,.r174-form .r174-wording-row>label:not(.srp-check){display:grid;gap:6px;font-weight:700;font-size:13px}
 .r174-form>label small,.r174-form .r174-wording-row label small{font-weight:500;color:var(--tegh-muted,#5f7178)}
@@ -426,6 +399,54 @@ html body .srp-grid>.srp-card[style*="--srp-col"]{grid-column:var(--srp-col)}
 .r174-form[data-r174-operator]{grid-template-columns:repeat(2,minmax(0,1fr))}
 .r174-form[data-r174-operator]>:is(.r174-reason,.srp-btn,[role=status]){grid-column:1/-1}
 @media (max-width:760px){.r174-form[data-r174-operator]{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:900px){html .r174-tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:thin}
- html .r174-tabs button{flex:0 0 auto!important;white-space:nowrap!important;width:auto!important;min-width:0!important}}
+@media (max-width:900px){html .r174-tabs{scrollbar-width:thin}}
+}
+@layer tegh-overrides.stack {
+.r157-onb .r157-onb-hero small { color: #9fe3cb }
+.r157-onb .r157-onb-hero p { color: #d9efe7 }
+.r157-onb .r157-ring small { color: #c8eadf }
+.r157-steps button { justify-content: flex-start }
+.r157-detected { display: inline-flex; margin-top: 10px; color: var(--r157-brand) }
+.r157-bank-start .srp-btn,.r157-tour-final .r157-pulse { background: #3ee0ad; border-color: #3ee0ad; color: #062a21 }
+.r157-profile-theme { display: inline-grid }
+.r157-profile-theme button { padding: 6px 8px }
+.topbar [data-r153-theme] { display: none }
+.r157-beta-note { margin: 8px 0 0; color: #6b4a00 }
+html[data-tegh-theme="dark"] .r157-beta-note { color: #ffdf94 }
+@media (prefers-color-scheme:dark) { html[data-tegh-theme="auto"] .r157-beta-note { color: #ffdf94 } }
+tr.r161-more { display: none }
+@media (max-width:600px) { html[data-tegh-shell] .srp-table-wrap>table.srp-table.r163-map-table.r163-map-table.r163-map-table,.r163-map-table tbody,.r163-map-table tr { min-width: 0; width: 100%; max-width: 100% } }
+.r163-side .r28-converter-form { grid-template-columns: minmax(0,1fr) }
+html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar { background: linear-gradient(90deg,#081a16 0%,#0b2821 45%,#0d3028 100%); color: #f3faf6; border-bottom: 1px solid rgba(255,255,255,.08); box-shadow: 0 8px 28px rgba(8,26,22,.18); -webkit-backdrop-filter: none; backdrop-filter: none }
+html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .tegh-top-menubar>button,
+html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar :is(.tegh-top-module,.tegh-top-more)>button { color: rgba(243,250,246,.88); background: transparent; border-color: transparent; box-shadow: none }
+html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .tegh-top-menubar>button:hover,
+html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar :is(.tegh-top-module,.tegh-top-more)>button:is(:hover,[aria-expanded="true"]) { color: #fff; background: rgba(255,255,255,.09) }
+html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .tegh-top-menubar>button:is(.active,[aria-current="page"]),
+html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar :is(.tegh-top-module,.tegh-top-more)>button:is(.active,[aria-current="page"]) { color: #fff; background: #007558; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12) }
+html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar :is(.tegh-top-menubar,.tegh-top-module,.tegh-top-more) svg { color: currentColor }
+html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .srp-company-trigger,
+html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .srp-company-trigger :is(b,span,em,small) { color: #f3faf6; background: transparent }
+html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .srp-company-trigger:hover { background: rgba(255,255,255,.08) }
+html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .srp-global-search { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18); box-shadow: none }
+html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .srp-global-search :is(input,button) { background: transparent; color: #fff; border-color: transparent }
+html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .srp-global-search input::placeholder { color: rgba(243,250,246,.66) }
+html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .top-actions :is(.tegh-shell-utility,.bell,.r17-menu>summary,.r19-mobile-menu) { color: #f3faf6; background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.18); box-shadow: none }
+html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .top-actions :is(.tegh-shell-utility,.bell,.r17-menu>summary):hover { background: rgba(255,255,255,.14); color: #fff }
+html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .top-actions .r17-create-menu>summary { background: #007558; border-color: rgba(255,255,255,.16); color: #fff }
+html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar :is(button,summary):focus-visible { outline: 3px solid #e8c978; outline-offset: 2px }
+html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .r19-mobile-menu { color: #f3faf6; background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.18) }
+html[data-tegh-navigation-layout="top"] body.tegh-top-navigation-mode .topbar .r19-mobile-menu svg { color: currentColor; stroke: currentColor }
+html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav.is-open { gap: 0; row-gap: 0; border-left: 1px solid rgba(243,250,246,.16); background: transparent }
+html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav .srp-subnav-heading { background: rgba(243,250,246,.12); overflow: hidden; border: 0 }
+html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav .srp-subnav-heading:first-child { background: none }
+html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button { background: transparent }
+html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button:is(.active,.tegh-subnav-current,[aria-current="page"]) { color: #fff; background: rgba(255,255,255,.1) }
+html:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav>button:focus-visible { outline: 2px solid #e8c978; outline-offset: 1px }
+html[data-tegh-hide-beta-labels] :is(.r157-beta-badge,.r157-beta-note) { display: none }
+html[data-tegh-hide-version] .srp-sites-release { display: none }
+.r174-chip { position: static; display: inline-flex }
+@media (max-width:760px) { .r174-panel .srp-card[style*="--srp-col"] { grid-column: 1/-1 } }
+@media (max-width:900px) { html .r174-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto } }
+@media (max-width:900px) { html .r174-tabs button { flex: 0 0 auto; white-space: nowrap; width: auto; min-width: 0 } }
 }

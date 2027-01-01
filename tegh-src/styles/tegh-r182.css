@@ -1,12 +1,6 @@
 @layer tegh-stack {
 /* R182: banking entries by hand, description edits, one scroll area in statement windows, mode review, company page. */
 /* ---- One scroll area while a window is open: the page behind does not scroll ---- */
-body.srp-modal-open .r22-primary-scroll,
-body.srp-modal-open .r22-scroll-region,
-body:has(.tegh-converter-scrim) .r22-primary-scroll,
-body:has(.tegh-converter-scrim) .r22-scroll-region,
-body:has(.tegh-import-verification-scrim) .r22-primary-scroll,
-body:has(.tegh-import-verification-scrim) .r22-scroll-region { overflow: hidden !important; }
 html:has(body.srp-modal-open), html:has(.tegh-converter-scrim), html:has(.tegh-import-verification-scrim) { overflow: hidden; }
 /* PDF converter review: header and footer stay in place; only the content scrolls. */
 .tegh-converter-panel > header { position: sticky; top: 0; z-index: 3; background: var(--surface, #fff); }
@@ -14,7 +8,6 @@ html:has(body.srp-modal-open), html:has(.tegh-converter-scrim), html:has(.tegh-i
 .tegh-converter-scrim .tegh-converter-panel { max-height: calc(100dvh - 24px); overscroll-behavior: contain; }
 .tegh-bank-verification-panel { overscroll-behavior: contain; }
 /* Upload Statement: the spreadsheet import collapses to one line while a converted statement waits. */
-.r182-import-collapsed > section { display: none !important; }
 .r182-import-collapsed { display: flex; }
 .r182-import-expand { width: 100%; justify-content: center; }
 /* ---- Import preview: editable description ---- */
@@ -65,7 +58,6 @@ html:has(body.srp-modal-open), html:has(.tegh-converter-scrim), html:has(.tegh-i
 @media (max-width: 640px) { .r182-mode-review li { grid-template-columns: 26px minmax(0, 1fr); } .r182-mode-review li .srp-btn { grid-column: 2; justify-self: start; } }
 .r182-review-state { display: block; margin: 1px 0 0; }
 /* ---- New company page ---- */
-.r182-co-form { display: block !important; }
 .r182-co-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
 .r182-co-main { display: grid; gap: 14px; min-width: 0; }
 .r182-co-sec { border: 1px solid var(--line, #e3e8ec); border-radius: 12px; padding: 16px 18px; background: var(--surface, #fff); }
@@ -85,7 +77,7 @@ html:has(body.srp-modal-open), html:has(.tegh-converter-scrim), html:has(.tegh-i
 .r182-co-choice button small { color: var(--muted, #5b6770); font-size: 12.5px; line-height: 1.35; }
 .r182-co-choice button.on { border-color: var(--brand, #0d6b57); background: color-mix(in srgb, var(--brand, #0d6b57) 7%, transparent); box-shadow: inset 0 0 0 1px var(--brand, #0d6b57); }
 .r182-co-choice button:focus-visible { outline: 2px solid var(--brand, #0d6b57); outline-offset: 2px; }
-.r182-co-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.r182-co-visually-hidden { width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .r182-co-guide { border-top: 1px dashed var(--line, #e3e8ec); padding-top: 8px; }
 .r182-co-guide > summary { cursor: pointer; font-weight: 600; color: var(--brand, #0d6b57); }
 .r182-co-optional { padding: 0; }
@@ -145,7 +137,7 @@ html:has(body.srp-modal-open), html:has(.tegh-converter-scrim), html:has(.tegh-i
 .r182-review-body > * { min-width: 0; }
 .r182-compare .num { white-space: normal; }
 .r182-compare td:first-child { width: 28%; }
-.r182-review-body table { width: 100% !important; min-width: 0 !important; table-layout: fixed; }
+.r182-review-body table { table-layout: fixed; }
 .r182-entry th:first-child, .r182-entry td:first-child { width: 50%; overflow-wrap: anywhere; }
 .r182-entry th:not(:first-child), .r182-entry td:not(:first-child) { width: 25%; }
 @media (max-width: 640px) { .r182-entry th:first-child, .r182-entry td:first-child { width: 44%; } .r182-entry th:not(:first-child), .r182-entry td:not(:first-child) { width: 28%; } .r182-review-body table { font-size: 12.5px; } }
@@ -174,8 +166,7 @@ html[data-tegh-shell] .r28-banking-workspace .r15-recon-table .r27-recon-descrip
 .r183-download-menu button { all: unset; box-sizing: border-box; padding: 8px 10px; border-radius: 6px; cursor: pointer; font: inherit; }
 .r183-download-menu button:hover, .r183-download-menu button:focus-visible { background: var(--surface-2, #eef3f1); }
 .r183-dl { width: min(560px, calc(100vw - 24px)); display: flex; flex-direction: column; padding: 0; }
-.r28-mode-question button.r183-add-tx, .r28-mode-question button.r183-add-tx:hover { min-height: 38px; padding: 7px 14px; border: 1px solid var(--line, #c9d3da) !important; border-radius: 10px; background: var(--surface, #fff) !important; color: var(--ink, #12352d); font-weight: 600; box-shadow: none; }
-.r28-mode-question button.r183-add-tx:hover { background: var(--surface-2, #eef3f1) !important; }
+.r28-mode-question button.r183-add-tx, .r28-mode-question button.r183-add-tx:hover { min-height: 38px; padding: 7px 14px; border-radius: 10px; color: var(--ink, #12352d); font-weight: 600; box-shadow: none; }
 html[data-tegh-shell] .r28-banking-top .r28-mode-question button.r183-add-tx { box-shadow: inset 0 0 0 1px var(--tegh-border, #c9d3da); border-radius: 10px; padding: 7px 14px; }
 /* R186: one Actions menu per line in Match and Post, shown on the ticked or clicked line (and on keyboard focus). */
 html[data-tegh-shell] .r28-banking-workspace .r15-recon-table .r27-recon-description.r183-desc > span.r186-row-actions { grid-column: 2; grid-row: 1; position: relative; min-width: auto; }
@@ -210,5 +201,20 @@ tr.r186-active > td { background: var(--surface-2, #eef3f1); }
 .in2-records td,.in2-rules td,.in2-history td{vertical-align:top}
 .in2-rules{font-size:.92em}
 /* R187: a Download menu panel is anchored to its button; the button's press animation would drag the panel 1px. */
-details.r17-export-menu>summary.srp-btn,details.r17-export-menu>summary.srp-btn:active{transform:none;transition:background .14s ease,box-shadow .14s ease!important}
+details.r17-export-menu>summary.srp-btn,details.r17-export-menu>summary.srp-btn:active{transform:none}
+}
+@layer tegh-overrides.stack {
+body.srp-modal-open .r22-primary-scroll,
+body.srp-modal-open .r22-scroll-region,
+body:has(.tegh-converter-scrim) .r22-primary-scroll,
+body:has(.tegh-converter-scrim) .r22-scroll-region,
+body:has(.tegh-import-verification-scrim) .r22-primary-scroll,
+body:has(.tegh-import-verification-scrim) .r22-scroll-region { overflow: hidden }
+.r182-import-collapsed > section { display: none }
+.r182-co-form { display: block }
+.r182-co-visually-hidden { position: absolute }
+.r182-review-body table { width: 100%; min-width: 0 }
+.r28-mode-question button.r183-add-tx, .r28-mode-question button.r183-add-tx:hover { border: 1px solid var(--line, #c9d3da); background: var(--surface, #fff) }
+.r28-mode-question button.r183-add-tx:hover { background: var(--surface-2, #eef3f1) }
+details.r17-export-menu>summary.srp-btn,details.r17-export-menu>summary.srp-btn:active { transition: background .14s ease,box-shadow .14s ease }
 }

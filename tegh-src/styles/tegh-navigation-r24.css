@@ -114,8 +114,6 @@ html[data-tegh-navigation-revision="r24"] .topbar[data-r24-density="compact"] .t
 /* R31 profile-owned workspace preferences. Accounting mode, appearance and
    navigation have one predictable owner; the sidebar toggle still controls
    only the current sidebar's expanded/minimized state. */
-html[data-tegh-navigation-revision="r24"] .topbar [data-bookkeeping-mode-switcher],
-html[data-tegh-navigation-revision="r24"] .topbar [data-r24-mode-entry]{display:none!important}
 html[data-tegh-navigation-revision="r24"] .r17-profile-menu>.r17-menu-panel{width:min(400px,calc(100vw - 16px));padding:8px;gap:5px}
 html[data-tegh-navigation-revision="r24"] .r31-profile-preferences{display:grid;gap:10px;margin:2px 0 5px;padding:12px;border:1px solid var(--r22-border,#d5e4df);border-radius:10px;background:var(--r22-surface,#fff);color:var(--r22-text,#16352f)}
 html[data-tegh-navigation-revision="r24"] .r31-profile-preferences>header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px solid var(--r22-border,#d5e4df)}
@@ -132,7 +130,7 @@ html[data-tegh-navigation-revision="r24"] :where(.r31-profile-segmented,.r31-pro
 html[data-tegh-navigation-revision="r24"] :where(.r31-profile-segmented,.r31-profile-appearance) svg{width:18px;height:18px;flex:none}
 html[data-tegh-navigation-revision="r24"] [data-profile-theme-toggle][data-bulb="on"] svg{filter:drop-shadow(0 0 4px color-mix(in srgb,#e3ad13 72%,transparent));color:#9a6b00;fill:color-mix(in srgb,#f4c84b 28%,transparent)}
 html[data-tegh-navigation-revision="r24"] [data-profile-theme-toggle][data-bulb="off"] svg{opacity:.68}
-html[data-tegh-navigation-revision="r24"] [data-r17-signout]{margin-top:2px;border-top:1px solid var(--r22-border,#d5e4df)!important;color:var(--r22-danger,#a33131)!important}
+html[data-tegh-navigation-revision="r24"] [data-r17-signout]{margin-top:2px}
 @media(max-width:480px){html[data-tegh-navigation-revision="r24"] .r31-profile-preference{grid-template-columns:1fr}html[data-tegh-navigation-revision="r24"] .r31-profile-preferences>header{align-items:flex-start;flex-direction:column;gap:2px}}
 /* A narrow *available header*, including an expanded desktop sidebar, uses the
    same compact controls. Breakpoints use measured header width, not screen size. */
@@ -212,4 +210,9 @@ html[data-tegh-navigation-revision="r24"] .topbar .srp-company-trigger b{max-wid
  html[data-tegh-navigation-revision="r24"] body.r19-drawer-open .sidebar .srp-company-trigger > span{max-width:none;width:auto;}
  html[data-tegh-navigation-revision="r24"] body.r19-drawer-open .sidebar .srp-company-trigger b{display:block;max-width:none;width:100%;white-space:normal;overflow:visible;text-overflow:clip;}
 }
+}
+@layer tegh-overrides.stack {
+html[data-tegh-navigation-revision="r24"] .topbar [data-bookkeeping-mode-switcher],
+html[data-tegh-navigation-revision="r24"] .topbar [data-r24-mode-entry] { display: none }
+html[data-tegh-navigation-revision="r24"] [data-r17-signout] { border-top: 1px solid var(--r22-border,#d5e4df); color: var(--r22-danger,#a33131) }
 }

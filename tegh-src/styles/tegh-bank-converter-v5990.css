@@ -25,18 +25,23 @@
 .tegh-converter-panel td p{font-size:14px;margin:4px 0}
 .tegh-converter-panel td small{display:block;margin-top:4px;font-size:13px;overflow-wrap:anywhere}
 .tegh-converter-panel details summary{cursor:pointer;padding:4px 0;min-height:24px}
-.tegh-converter-money{font-variant-numeric:tabular-nums;white-space:nowrap!important;text-align:right!important}
+.tegh-converter-money{font-variant-numeric:tabular-nums}
 .tegh-converter-confirm{display:flex;align-items:center;gap:8px;min-width:0;max-width:760px}
 .tegh-converter-panel footer{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 -16px;padding:10px 16px;background:var(--tegh-surface,#fff);border-top:1px solid #c9ded6;box-shadow:0 -3px 12px #0001}
 .tegh-converter-panel footer>div{display:flex;gap:8px;margin-left:auto}
 .tegh-converter-panel [data-converter-error]{color:#a22222}
 .tegh-converter-panel :focus-visible{outline:3px solid #1a9874;outline-offset:2px}
 .tegh-converter-panel [aria-invalid=true]{border-color:#a22222}
-@media(max-width:950px){.tegh-converter-panel thead,.tegh-converter-panel colgroup{display:none}.tegh-converter-panel table,.tegh-converter-panel tbody{display:block}.tegh-converter-panel tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid #c9ded6;border-radius:9px;margin:12px 0;padding:6px}.tegh-converter-panel td{display:block;min-width:0;border:0}.tegh-converter-panel td::before{content:attr(data-label);display:block;font-weight:700;margin-bottom:5px;color:#174837}.tegh-converter-panel td:nth-child(3),.tegh-converter-panel td:last-child{grid-column:1/-1}.tegh-converter-money{text-align:left!important}.tegh-converter-panel th{position:static}.tegh-converter-options{grid-template-columns:1fr 1fr}.tegh-converter-options button{grid-column:1/-1}}
-@media(max-width:480px){.tegh-converter-scrim{padding:4px}.tegh-converter-panel{height:calc(100dvh - 8px);padding:0 10px}.tegh-converter-panel header,.tegh-converter-panel footer{margin-inline:-10px;padding-inline:10px}.tegh-converter-panel header h2{font-size:19px}.tegh-converter-options{grid-template-columns:1fr}.tegh-converter-panel tr{grid-template-columns:1fr}.tegh-converter-panel td{grid-column:1!important}.tegh-converter-panel footer>div{width:100%}.tegh-converter-panel footer>div button{flex:1}}
+@media(max-width:950px){.tegh-converter-panel thead,.tegh-converter-panel colgroup{display:none}.tegh-converter-panel table,.tegh-converter-panel tbody{display:block}.tegh-converter-panel tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid #c9ded6;border-radius:9px;margin:12px 0;padding:6px}.tegh-converter-panel td{display:block;min-width:0;border:0}.tegh-converter-panel td::before{content:attr(data-label);display:block;font-weight:700;margin-bottom:5px;color:#174837}.tegh-converter-panel td:nth-child(3),.tegh-converter-panel td:last-child{grid-column:1/-1}.tegh-converter-panel th{position:static}.tegh-converter-options{grid-template-columns:1fr 1fr}.tegh-converter-options button{grid-column:1/-1}}
+@media(max-width:480px){.tegh-converter-scrim{padding:4px}.tegh-converter-panel{height:calc(100dvh - 8px);padding:0 10px}.tegh-converter-panel header,.tegh-converter-panel footer{margin-inline:-10px;padding-inline:10px}.tegh-converter-panel header h2{font-size:19px}.tegh-converter-options{grid-template-columns:1fr}.tegh-converter-panel tr{grid-template-columns:1fr}.tegh-converter-panel footer>div{width:100%}.tegh-converter-panel footer>div button{flex:1}}
 @media(prefers-reduced-motion:reduce){.tegh-converter-panel *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 .tegh-converter-check{margin:10px 0;padding:10px 12px;border-radius:9px;border:1px solid #9fd3bf;background:#ecf8f3;color:#0f4a36;font-weight:600}
 .tegh-converter-check[data-state=warn]{border-color:#e7b56a;background:#fff6e6;color:#6b3d00}
 html[data-tegh-theme="dark"] .tegh-converter-check{background:#0f2e25;border-color:#2c7a60;color:#cdeee0}
 html[data-tegh-theme="dark"] .tegh-converter-check[data-state=warn]{background:#352605;border-color:#8a5d16;color:#ffe2b0}
+}
+@layer tegh-overrides.stack {
+.tegh-converter-money { white-space: nowrap; text-align: right }
+@media (max-width:950px) { .tegh-converter-money { text-align: left } }
+@media (max-width:480px) { .tegh-converter-panel td { grid-column: 1 } }
 }

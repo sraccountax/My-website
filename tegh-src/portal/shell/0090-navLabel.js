@@ -16,7 +16,10 @@
     $('.sra-nav-badge',button)?.remove();
     button.dataset.srpLabel=label;
     button.title=visibleLabel;
-    button.setAttribute('aria-label',visibleLabel);
+    // V-92 (WCAG 2.5.3): the name holds every word the row shows, including a count the core app adds (Banking 2500).
+    const countEl=$(':scope > em',button),count=countEl?.textContent.replace(/\s+/g,' ').trim();
+    if(countEl&&countEl.previousSibling?.nodeType!==3)countEl.before(' '); // a real space: the shown words read "Banking 2500", not "Banking2500"
+    button.setAttribute('aria-label',count?`${visibleLabel} ${count}`:visibleLabel);
     if(label!=='Dashboard'&&label!=='My account'){
       let chevron=$('.srp-chevron',button);
       if(!chevron){chevron=document.createElement('span');chevron.className='srp-chevron';chevron.setAttribute('aria-hidden','true');button.append(chevron)}

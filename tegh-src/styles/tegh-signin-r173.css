@@ -17,7 +17,6 @@ html[data-tegh-design] body .sr-gate-story p{color:#b9c9cf;font-size:17px}
 html[data-tegh-design] body .sr-gate-story li{color:#fff;font-weight:600}
 html[data-tegh-design] body .sr-gate-story li::before{background:var(--sr-teal);color:#fff;font-weight:900}
 html[data-tegh-design] body .sr-gate-story>small{color:#8fa2aa;opacity:1;letter-spacing:.7px;text-transform:uppercase;font-size:11px}
-html[data-tegh-design] body .sr-gate-story>small::before,html[data-tegh-design] body .sr-gate-story>small::after{background:linear-gradient(90deg,var(--sr-teal),var(--sr-gold))!important}
 /* Right: a white card like the site's contact form */
 html[data-tegh-design] body .sr-gate-panel{position:relative;background:linear-gradient(90deg,var(--sr-teal),var(--sr-gold)) top/100% 7px no-repeat,#fff;color:var(--sr-ink);border:0;border-radius:22px;box-shadow:var(--sr-shadow);backdrop-filter:none}
 html[data-tegh-design] body .sr-gate-choice{background:#f3f7f5;border:1px solid var(--sr-line);border-radius:14px}
@@ -25,25 +24,32 @@ html[data-tegh-design] body .sr-gate-choice button{color:var(--sr-soft);font-fam
 html[data-tegh-design] body .sr-gate-choice button[aria-selected="true"]{background:#fff;color:var(--sr-navy);box-shadow:0 6px 16px rgba(11,42,58,.08),inset 0 -2px 0 var(--sr-teal)}
 html[data-tegh-design] body .sr-gate-form h2{font-family:"Playfair Display",Georgia,serif;font-weight:700;color:var(--sr-navy);font-size:clamp(29px,3vw,38px);letter-spacing:-.5px;line-height:1.1}
 html[data-tegh-design] body .sr-gate-form>p,html[data-tegh-design] body .sr-gate-panel .sr-invite-hint{color:var(--sr-muted)}
-html[data-tegh-design] body .sr-gate-form label{color:var(--sr-navy)!important;font-size:12px;font-weight:800}
+html[data-tegh-design] body .sr-gate-form label{font-size:12px;font-weight:800}
 html[data-tegh-design] body .sr-gate-form .sr-gate-check,html[data-tegh-design] body .sr-gate-form .sr-mfa-trust{color:var(--sr-ink);font-size:13px;font-weight:600}
-html[data-tegh-design] body .sr-gate-panel :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea){background:#fff;color:var(--sr-ink);border:1px solid #ced9d6;border-radius:11px;font-family:inherit!important;font-size:15px!important;font-weight:500}
+html[data-tegh-design] body .sr-gate-panel :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea){background:#fff;color:var(--sr-ink);border:1px solid #ced9d6;border-radius:11px;font-weight:500}
 html[data-tegh-design] body .sr-gate-panel :is(input,select,textarea):focus{outline:2px solid rgba(24,169,153,.25);border-color:var(--sr-teal);box-shadow:none}
 html[data-tegh-design] body .sr-gate-panel input[type="checkbox"]{accent-color:var(--sr-teal-ink)}
 html[data-tegh-design] body .sr-gate-primary{min-height:48px;background:var(--sr-navy);color:#fff;border-radius:12px;font-family:inherit;font-size:15px;font-weight:800;box-shadow:0 12px 30px rgba(11,42,58,.18)}
 html[data-tegh-design] body .sr-gate-primary:hover:not(:disabled){background:var(--sr-navy-2)}
 html[data-tegh-design] body .sr-gate-panel :is(.sr-gate-link,.sr-gate-collection a,.sr-gate-check a,.sr-invite-alt a){color:var(--sr-teal-ink);font-weight:700}
-html[data-tegh-design] body .sr-gate-collection{color:var(--sr-muted)!important}
 html[data-tegh-design] body .sr-gate-panel :is(.sr-gate-progress,.sr-gate-error){background:#f7f9f8;color:var(--sr-ink);border:1px solid var(--sr-line);border-radius:13px}
 html[data-tegh-design] body .sr-gate-panel :is(.sr-gate-progress small,.sr-gate-error p,.sr-gate-note){color:var(--sr-muted)}
 html[data-tegh-design] body .sr-gate-panel .sr-gate-dot{background:var(--sr-teal)}
-html[data-tegh-design] body .sr-gate-panel .sr-gate-progress[data-state="error"] .sr-gate-dot{background:#a73b37!important}
 html[data-tegh-design] body .sr-gate-panel .sr-gate-actions :is(button,a){background:#fff;color:var(--sr-ink);border:1px solid #bdcbc8;border-radius:10px;font-weight:800}
-html[data-tegh-design] body .sr-gate-panel .sr-gate-actions :is(button,a):hover{background:#edf6f3!important;color:var(--sr-navy)!important}
-html[data-tegh-design] body .sr-gate-panel :is(.sr-mfa-key,.sr-mfa-recovery,.srp-mfa-key,.srp-mfa-codes){background:#eef6f4!important;color:var(--sr-navy)!important}
-html[data-tegh-design] body .sr-gate-panel :is(button,a):focus-visible{outline:3px solid #087368!important;outline-offset:3px}
+html[data-tegh-design] body .sr-gate-panel :is(button,a):focus-visible{outline-offset:3px}
 /* While a saved session is being restored */
-html[data-tegh-design] body .sr-session-loader{background:linear-gradient(135deg,#f8faf7,#edf5f2)!important;color:#0b2a3a;font-family:Manrope,Arial,sans-serif}
+html[data-tegh-design] body .sr-session-loader{color:#0b2a3a;font-family:Manrope,Arial,sans-serif}
 html[data-tegh-design] body .sr-session-loader h1{font-family:"Playfair Display",Georgia,serif;color:#0b2a3a}
 html[data-tegh-design] body .sr-session-loader p{color:#63737b}
+}
+@layer tegh-overrides.stack {
+html[data-tegh-design] body .sr-gate-story>small::before,html[data-tegh-design] body .sr-gate-story>small::after { background: linear-gradient(90deg,var(--sr-teal),var(--sr-gold)) }
+html[data-tegh-design] body .sr-gate-form label { color: var(--sr-navy) }
+html[data-tegh-design] body .sr-gate-panel :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea) { font-family: inherit; font-size: 15px }
+html[data-tegh-design] body .sr-gate-collection { color: var(--sr-muted) }
+html[data-tegh-design] body .sr-gate-panel .sr-gate-progress[data-state="error"] .sr-gate-dot { background: #a73b37 }
+html[data-tegh-design] body .sr-gate-panel .sr-gate-actions :is(button,a):hover { background: #edf6f3; color: var(--sr-navy) }
+html[data-tegh-design] body .sr-gate-panel :is(.sr-mfa-key,.sr-mfa-recovery,.srp-mfa-key,.srp-mfa-codes) { background: #eef6f4; color: var(--sr-navy) }
+html[data-tegh-design] body .sr-gate-panel :is(button,a):focus-visible { outline: 3px solid #087368 }
+html[data-tegh-design] body .sr-session-loader { background: linear-gradient(135deg,#f8faf7,#edf5f2) }
 }

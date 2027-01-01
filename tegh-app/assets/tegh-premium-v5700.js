@@ -443,7 +443,10 @@
       }
       if (label.textContent !== compact) label.textContent = compact;
       button.dataset.teghFullLabel = name;
-      button.setAttribute('aria-label', name);
+      // V-92 (WCAG 2.5.3): keep any count the row shows in the name (Banking 2500); the compact code is aria-hidden.
+      const countEl = button.querySelector(':scope > em'), count = countEl?.textContent.replace(/\s+/g, ' ').trim();
+      if (countEl && countEl.previousSibling?.nodeType !== 3) countEl.before(' ');
+      button.setAttribute('aria-label', count ? `${name} ${count}` : name);
       button.title = name;
       if (!button.dataset.teghCompactWired) {
         button.dataset.teghCompactWired = '1';
@@ -1007,7 +1010,7 @@
   function enhanceClippedLabels(scope = document) {
     scope.querySelectorAll?.('.sidebar button,.tegh-top-module-menu button,.tegh-top-more-menu button,.srp-tabs button').forEach((node) => {
       if (node.scrollWidth <= node.clientWidth + 1) { node.removeAttribute('data-tegh-clipped-label'); return; }
-      node.dataset.teghClippedLabel = node.textContent.replace(/\s+/g, ' ').trim(); node.setAttribute('aria-description', `Full label: ${node.dataset.teghClippedLabel}`);
+      node.dataset.teghClippedLabel = (node.innerText || node.textContent).replace(/\s+/g, ' ').trim(); /* V-92: visible words only (not the hidden compact code) */ node.setAttribute('aria-description', `Full label: ${node.dataset.teghClippedLabel}`);
     });
   }
 
