@@ -1,0 +1,100 @@
+{
+ "company": "company_9d794ba7b884d7fd26f5e4a2371e491d",
+ "checks": [
+  {
+   "id": "B1-small-one-step",
+   "ok": true,
+   "info": {
+    "status": 201,
+    "imported": 100
+   }
+  },
+  {
+   "id": "B2-concurrent-continue-once",
+   "ok": true,
+   "info": {
+    "first": {
+     "s": 202,
+     "done": 100,
+     "total": 1000
+    },
+    "customers": 1000,
+    "duplicates": 0,
+    "statuses": [
+     202,
+     409,
+     201
+    ],
+    "finalStatus": 201,
+    "imported": 1000
+   }
+  },
+  {
+   "id": "B3-replay-after-complete-refused",
+   "ok": true,
+   "info": {
+    "status": 409,
+    "code": "import_preview_closed"
+   }
+  },
+  {
+   "id": "B4-in-progress-listed",
+   "ok": true,
+   "info": {
+    "status": 202,
+    "item": {
+     "previewId": "importpreview_04cfea22e29d60060e62158e4c63c395",
+     "importType": "customers",
+     "filename": "customers.csv",
+     "done": 200,
+     "total": 450
+    }
+   }
+  },
+  {
+   "id": "B5-cancel-refused-part-way",
+   "ok": true,
+   "info": {
+    "status": 409,
+    "code": "import_in_progress"
+   }
+  },
+  {
+   "id": "B6-stop-keeps-whole-batches",
+   "ok": true,
+   "info": {
+    "status": 200,
+    "imported": 200,
+    "customers": 200
+   }
+  },
+  {
+   "id": "B7-stopped-import-closed",
+   "ok": true,
+   "info": {
+    "status": 409,
+    "code": "import_preview_closed"
+   }
+  },
+  {
+   "id": "B8-chart-of-accounts-batched",
+   "ok": true,
+   "info": {
+    "status": 201,
+    "calls": 3,
+    "accounts": 250,
+    "accountsCreated": 250
+   }
+  },
+  {
+   "id": "B9-other-user-refused",
+   "ok": true,
+   "info": {
+    "commit": 403,
+    "stop": 403,
+    "ownerFinish": 201
+   }
+  }
+ ],
+ "failed": 0
+}

@@ -1,0 +1,26 @@
+{
+ "company": "company_9d794ba7b884d7fd26f5e4a2371e491d",
+ "importMs": 1060,
+ "commitStatuses": [
+  202,
+  202,
+  202,
+  201
+ ],
+ "progressLabels": [
+  "Importing 100 of 350…",
+  "Importing 200 of 350…",
+  "Importing 300 of 350…"
+ ],
+ "completedText": "Import CompletedCustomers were committed successfully. Opening the refreshed destination now.",
+ "partWay": {
+  "validated": 250,
+  "first": 202,
+  "done": 100,
+  "total": 250
+ },
+ "noticeText": "Customers import of resume.csv is part-way through: 100 of 250 records imported. Continue Import Stop Here",
+ "noticeGone": true,
+ "pageErrors": [],
+ "serverErrors": []
+}

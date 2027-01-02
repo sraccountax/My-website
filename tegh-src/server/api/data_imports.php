@@ -3,6 +3,9 @@ declare(strict_types=1);
 
 /** Tegh 5.1.0 centralized, selectively committed import pipeline. */
 
+/** V-97: one opening-balance journal holds 500 lines: this many balances plus the offset line. */
+const DI_OPENING_BALANCE_MAX=499;
+
 function di_import_types(): array
 {
     // The two opening-document identifiers remain accepted for sealed-package
@@ -364,6 +367,9 @@ function di_validate_rows(array $company,string $type,array $rows): array
     $errors=count(array_filter($issues,static fn(array $x):bool=>$x['severity']==='error'));
     $duplicates=count(array_filter($issues,static fn(array $x):bool=>$x['severity']==='duplicate'));
     $warnings=count(array_filter($issues,static fn(array $x):bool=>$x['severity']==='warning'));
+    // V-97: the opening-balance rows post as one journal entry, which holds at most 500 lines (499 balances and the offset
+    // line). A larger file used to validate as ready and then fail at commit with a generic journal error.
+    if(in_array($type,['opening_balances','coa_opening_balances'],true)){$balanceCount=count(array_filter($prepared,static fn(array $x):bool=>(int)($x['input']['debitCents']??0)>0||(int)($x['input']['creditCents']??0)>0));if($balanceCount>DI_OPENING_BALANCE_MAX)fail('This file has '.number_format($balanceCount).' accounts with an opening balance. One opening-balance journal holds at most '.number_format(DI_OPENING_BALANCE_MAX).'. Split the file into files of up to '.number_format(DI_OPENING_BALANCE_MAX).' balances and import them one after another.',422,'opening_balance_too_many_lines');}
     $summary=['rowsRead'=>count($rows),'ready'=>count($prepared),'warnings'=>$warnings,'errors'=>count(array_filter($issues,static fn(array $x):bool=>($x['severity']??'error')==='error')),'duplicates'=>$duplicates];if(isset($cutover)&&is_array($cutover))$summary=array_merge($summary,$cutover);
     if($type==='coa_opening_balances'){$summary['accountsCreated']=count(array_filter($prepared,static fn(array $x):bool=>($x['classification']??'')==='new_account'));$summary['existingAccountsMatched']=count(array_filter($prepared,static fn(array $x):bool=>($x['classification']??'')==='existing_account_matched'));$summary['balanceRowsReady']=count(array_filter($prepared,static fn(array $x):bool=>(int)($x['input']['debitCents']??0)>0||(int)($x['input']['creditCents']??0)>0));}
     if(in_array($type,['customer_invoices','vendor_invoices'],true)){$summary['openingDocuments']=count(array_filter($prepared,static fn(array $x):bool=>($x['classification']??'')==='opening_document_ready'));$summary['regularDrafts']=count(array_filter($prepared,static fn(array $x):bool=>($x['classification']??'')==='regular_draft'));}
@@ -465,6 +471,7 @@ function di_post_opening_balance_batch(array $user,array $company,array $balance
     $lines=[];$debits=0;$credits=0;$hashRows=[];
     foreach($balanceRows as $row){$debit=(int)$row['debitCents'];$credit=(int)$row['creditCents'];if($debit<=0&&$credit<=0)continue;$lines[]=['accountId'=>(string)$row['accountId'],'debitCents'=>$debit,'creditCents'=>$credit,'memo'=>(string)($row['memo']??'')];$debits+=$debit;$credits+=$credit;$hashRows[]=[(string)$row['accountCode'],$debit,$credit,(string)($row['memo']??'')];}
     if(!$lines)return ['posted'=>false,'rowCount'=>0,'voucherNumber'=>null,'journalEntryId'=>null,'openingBalanceImportId'=>null,'offsetCents'=>0];
+    if(count($lines)>DI_OPENING_BALANCE_MAX)fail('The selection has '.number_format(count($lines)).' accounts with an opening balance. One opening-balance journal holds at most '.number_format(DI_OPENING_BALANCE_MAX).'. Select up to '.number_format(DI_OPENING_BALANCE_MAX).' balances, or split the file.',422,'opening_balance_too_many_lines'); // V-97
     $difference=$debits-$credits;$offset=abs($difference);
     if($difference>0){$lines[]=['accountId'=>(string)$control['id'],'debitCents'=>0,'creditCents'=>$offset,'memo'=>'Automatic opening-balance offset'];$credits+=$offset;}
     elseif($difference<0){$lines[]=['accountId'=>(string)$control['id'],'debitCents'=>$offset,'creditCents'=>0,'memo'=>'Automatic opening-balance offset'];$debits+=$offset;}
@@ -553,11 +560,13 @@ function di_commit_unified_documents(array $user,array $company,string $type,arr
     return array_merge($openingDefaults,$openingResult??[],['created'=>$created,'documentsCreated'=>count($created),'openingDocumentsCreated'=>count($opening),'regularDraftsCreated'=>count($regularCreated),'regularDrafts'=>$regularCreated,'classification'=>['opening'=>count($opening),'regular'=>count($regular)]]);
 }
 
-function di_preview_row(string $previewId,array $user,array $company,bool $forUpdate=false): array
+function di_preview_row(string $previewId,array $user,array $company,bool $forUpdate=false,bool $allowCommitting=false): array
 {
     $sql='SELECT * FROM data_import_previews WHERE id=? AND company_id=? AND user_id=? LIMIT 1'.($forUpdate?' FOR UPDATE':'');
     $stmt=db()->prepare($sql);$stmt->execute([$previewId,(string)$company['id'],(string)$user['id']]);$row=$stmt->fetch();
     if(!$row)fail('That import preview is no longer available.',404,'import_preview_not_found');
+    if($allowCommitting&&(string)$row['status']==='committing')return $row; // V-96: a batched import part-way through (progress kept on the row; not expired while batches run)
+    if((string)$row['status']==='committing')fail('This import is part-way through. Continue it to finish, or stop it to keep the records already imported.',409,'import_in_progress');
     if((string)$row['status']!=='validated')fail('That import preview has already been completed or cancelled.',409,'import_preview_closed');
     if(strtotime((string)$row['expires_at'])<time())fail('That import preview expired. Upload and validate the file again.',409,'import_preview_expired');
     return $row;
@@ -580,6 +589,94 @@ function di_preview_import_type(array $row): string
     return $logical;
 }
 
+/*
+ * V-96 (Stage B): the company voucher-sequence row is the company-wide write lock (audit chain order). One import of
+ * 2,000 invoices held it for about 20 s inside one transaction, so every other save in that company waited and failed
+ * after the 8 s lock timeout. Imports of record types that are created one at a time now commit in batches of
+ * DI_COMMIT_BATCH records, each batch in its own transaction, so other saves run between batches. The checked list of
+ * records is frozen on the preview row by the first batch and later batches never revalidate (the records imported by
+ * earlier batches would otherwise read as duplicates). Imports of DI_COMMIT_BATCH records or fewer, and the types that
+ * post one journal entry (opening balances, opening documents), keep the single-transaction path unchanged.
+ */
+const DI_COMMIT_BATCH=100;
+
+function di_batchable_type(string $type): bool
+{
+    return in_array($type,['customers','vendors','products_services','employees','chart_of_accounts','customer_invoices','vendor_invoices'],true);
+}
+
+/** The records that are created one at a time: for invoices and bills, the regular drafts (opening documents post one journal in the first batch). */
+function di_batch_queue(string $type,array $result): array
+{
+    if(in_array($type,['customer_invoices','vendor_invoices'],true))return array_values(array_filter($result['prepared'],static fn(array $record):bool=>($record['classification']??'')==='regular_draft'));
+    return array_values($result['prepared']);
+}
+
+function di_create_one(array $user,array $company,string $type,array $record): array
+{
+    $payload=$record['input'];
+    return match($type){
+        'customers'=>create_customer_record($user,$company,$payload,'import'),
+        'vendors'=>create_vendor_record($user,$company,$payload,'import'),
+        'products_services'=>create_product_service_record($user,$company,$payload,'import'),
+        'employees'=>di_create_employee_record($user,$company,$payload),
+        'chart_of_accounts'=>di_create_account_record($user,$company,$payload,'data_import'),
+        'customer_invoices'=>array_merge(create_invoice_record($user,$company,$payload,'import'),['isOpeningDocument'=>false]),
+        'vendor_invoices'=>array_merge(create_bill_record($user,$company,$payload,'import'),['isOpeningDocument'=>false]),
+        default=>fail('This import type cannot be committed in batches.',500,'import_batch_type_invalid',false),
+    };
+}
+
+/** The accounting result of a finished batched import, in the same shape as the single-transaction path. */
+function di_batch_accounting_result(string $type,array $state): ?array
+{
+    $created=$state['created'];
+    if($type==='chart_of_accounts')return ['created'=>$created,'accountsCreated'=>count($created),'existingAccountsMatched'=>0,'balanceRowsPosted'=>0,'openingBalance'=>['posted'=>false,'rowCount'=>0,'voucherNumber'=>null,'journalEntryId'=>null,'openingBalanceImportId'=>null,'offsetCents'=>0]];
+    if(!in_array($type,['customer_invoices','vendor_invoices'],true))return null;
+    $customerMode=$type==='customer_invoices';$openingResult=$state['openingResult'];$regularCreated=array_values(array_filter($created,static fn(array $item):bool=>empty($item['isOpeningDocument'])));
+    $openingDefaults=['documentsCreated'=>0,'originalTotalCents'=>0,'previouslyPaidCents'=>0,'outstandingTotalCents'=>0,'openingDocumentImportId'=>null,'journalEntryId'=>null,'voucherNumber'=>null,'sourceType'=>$customerMode?'opening_customer_invoices':'opening_vendor_bills'];
+    return array_merge($openingDefaults,$openingResult??[],['created'=>$created,'documentsCreated'=>count($created),'openingDocumentsCreated'=>(int)$state['openingCount'],'regularDraftsCreated'=>count($regularCreated),'regularDrafts'=>$regularCreated,'classification'=>['opening'=>(int)$state['openingCount'],'regular'=>(int)$state['total']]]);
+}
+
+/**
+ * One batch of a batched import, inside the caller's transaction with the preview row locked. Creates the next
+ * DI_COMMIT_BATCH records, records progress on the preview row, and on the last batch completes the import exactly as
+ * the single-transaction path does. Returns the response body and status.
+ */
+function di_commit_batch(array $user,array $company,string $type,array $row,array $state): array
+{
+    $companyId=(string)$company['id'];$previewId=(string)$row['id'];
+    if(!empty($state['opening'])){
+        $state['openingResult']=di_commit_opening_documents($user,$company,$type==='customer_invoices'?'opening_customer_invoices':'opening_vendor_bills',['prepared'=>$state['opening']],(string)$row['filename'],$previewId);
+        $state['created']=array_merge($state['created'],$state['openingResult']['created']);$state['opening']=[];
+    }
+    $slice=array_slice($state['queue'],(int)$state['done'],DI_COMMIT_BATCH);
+    foreach($slice as $record)$state['created'][]=di_create_one($user,$company,$type,$record);
+    $state['done']=(int)$state['done']+count($slice);
+    if($state['done']<(int)$state['total']){
+        audit_event($user,$companyId,'data_import.batch_committed','data_import',$previewId,['importType'=>$type,'done'=>$state['done'],'total'=>$state['total']]);
+        $json=json_encode(['logicalImportType'=>$type,'batch'=>$state],JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR);
+        $saved=db()->prepare("UPDATE data_import_previews SET validation_json=?,expires_at=? WHERE id=? AND company_id=? AND user_id=? AND status='committing'");$saved->execute([$json,gmdate('Y-m-d H:i:s',time()+1800),$previewId,$companyId,$user['id']]);
+        if($saved->rowCount()!==1)fail('The import progress could not be recorded safely.',500,'import_progress_state_failed');
+        return [['inProgress'=>true,'previewId'=>$previewId,'importType'=>$type,'done'=>$state['done'],'total'=>$state['total']],202];
+    }
+    $accountingResult=di_batch_accounting_result($type,$state);$created=$state['created'];$importedCount=count($created);
+    $summary=$state['summary'];$selectedKeys=$state['selectedKeys'];$skippedCount=max(0,(int)($summary['recordsRead']??$summary['rowsRead'])-count($selectedKeys));
+    $finalValidation=json_encode(['logicalImportType'=>$type,'summary'=>$summary,'issues'=>$state['issues'],'importedCount'=>$importedCount,'accountingResult'=>$accountingResult],JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR);
+    $done=db()->prepare("UPDATE data_import_previews SET status='imported',validation_json=? WHERE id=? AND company_id=? AND user_id=? AND status='committing'");$done->execute([$finalValidation,$previewId,$companyId,$user['id']]);if($done->rowCount()!==1)fail('The import completion state could not be recorded safely.',500,'import_completion_state_failed');
+    audit_event($user,$companyId,'data_import.completed','data_import',$previewId,['importType'=>$type,'filename'=>(string)$row['filename'],'rowsRead'=>$summary['rowsRead'],'selectedCount'=>count($selectedKeys),'selectedKeys'=>$selectedKeys,'importedCount'=>$importedCount,'skippedCount'=>$skippedCount,'errorCount'=>$summary['errors'],'duplicateCount'=>$summary['duplicates'],'warningCount'=>$summary['warnings'],'batches'=>(int)ceil((int)$state['total']/DI_COMMIT_BATCH)]);
+    return [['importType'=>$type,'importedCount'=>$importedCount,'skippedCount'=>$skippedCount,'selectedCount'=>count($selectedKeys),'selectedKeys'=>$selectedKeys,'summary'=>$summary,'issues'=>$state['issues'],'created'=>$created,'accountingResult'=>$accountingResult],201];
+}
+
+/** The batch state of a preview that is part-way through a batched import. */
+function di_batch_state(array $row): array
+{
+    try{$validation=json_decode((string)$row['validation_json'],true,512,JSON_THROW_ON_ERROR);}catch(JsonException){fail('The stored import progress failed its integrity check.',500,'import_preview_corrupt',false);}
+    $state=is_array($validation)?($validation['batch']??null):null;
+    if(!is_array($state)||!is_array($state['queue']??null)||!isset($state['done'],$state['total']))fail('The stored import progress failed its integrity check.',500,'import_preview_corrupt',false);
+    return $state;
+}
+
 function handle_data_imports(string $suffix): never
 {
     $user=require_user();$company=require_company($user);$companyId=(string)$company['id'];
@@ -596,6 +693,27 @@ function handle_data_imports(string $suffix): never
     if($suffix==='cancel'){
         require_method('POST');require_csrf();$input=request_json();$previewId=clean_text($input['previewId']??'','Import preview',64);$row=di_preview_row($previewId,$user,$company);$type=di_preview_import_type($row);require_company_permission($company,di_permission($type));db()->prepare("UPDATE data_import_previews SET status='cancelled' WHERE id=? AND company_id=? AND user_id=? AND status='validated'")->execute([$previewId,$companyId,$user['id']]);audit_event($user,$companyId,'data_import.cancelled','data_import',$previewId,['importType'=>$type]);json_response(['cancelled'=>true]);
     }
+    if($suffix==='in-progress'){
+        // V-96: batched imports of this user that are part-way through (for example after the browser was closed), so the import screen can offer Continue or Stop.
+        require_method('GET');$stmt=db()->prepare("SELECT * FROM data_import_previews WHERE company_id=? AND user_id=? AND status='committing' ORDER BY created_at");$stmt->execute([$companyId,$user['id']]);$items=[];
+        foreach($stmt->fetchAll() as $row){try{$state=di_batch_state($row);}catch(Throwable){continue;}$items[]=['previewId'=>(string)$row['id'],'importType'=>di_preview_import_type($row),'filename'=>(string)$row['filename'],'done'=>(int)$state['done'],'total'=>(int)$state['total']];}
+        json_response(['imports'=>$items]);
+    }
+    if($suffix==='stop'){
+        // V-96: end a batched import that is part-way through. The records of the batches already committed stay (each batch is a complete, balanced set of records); the rest are not imported.
+        require_method('POST');require_csrf();$input=request_json();$previewId=clean_text($input['previewId']??'','Import preview',64);
+        db()->beginTransaction();
+        try{
+            $row=di_preview_row($previewId,$user,$company,true,true);if((string)$row['status']!=='committing')fail('Only an import that is part-way through can be stopped.',409,'import_not_in_progress');
+            $type=di_preview_import_type($row);require_company_permission($company,di_permission($type));$state=di_batch_state($row);
+            $accountingResult=di_batch_accounting_result($type,$state);$importedCount=count($state['created']);
+            $finalValidation=json_encode(['logicalImportType'=>$type,'summary'=>$state['summary'],'issues'=>$state['issues'],'importedCount'=>$importedCount,'accountingResult'=>$accountingResult,'stopped'=>['done'=>(int)$state['done'],'total'=>(int)$state['total']]],JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR);
+            $done=db()->prepare("UPDATE data_import_previews SET status='imported',validation_json=? WHERE id=? AND company_id=? AND user_id=? AND status='committing'");$done->execute([$finalValidation,$previewId,$companyId,$user['id']]);if($done->rowCount()!==1)fail('The import completion state could not be recorded safely.',500,'import_completion_state_failed');
+            audit_event($user,$companyId,'data_import.stopped','data_import',$previewId,['importType'=>$type,'filename'=>(string)$row['filename'],'done'=>(int)$state['done'],'total'=>(int)$state['total'],'importedCount'=>$importedCount]);
+            db()->commit();
+        }catch(Throwable $error){if(db()->inTransaction())db()->rollBack();throw $error;}
+        json_response(['stopped'=>true,'importType'=>$type,'importedCount'=>$importedCount,'done'=>(int)$state['done'],'total'=>(int)$state['total'],'created'=>$state['created'],'accountingResult'=>$accountingResult]);
+    }
     if($suffix==='commit'){
         require_method('POST');require_csrf();$input=request_json();$previewId=clean_text($input['previewId']??'','Import preview',64);$created=[];$accountingResult=null;$result=[];$row=[];$type='';$importedCount=0;$skippedCount=0;
         // The preview row is the idempotency record. Lock it and keep that lock in
@@ -604,12 +722,18 @@ function handle_data_imports(string $suffix): never
         // then observes the committed state and cannot execute the import twice.
         db()->beginTransaction();
         try{
-            $row=di_preview_row($previewId,$user,$company,true);$type=di_preview_import_type($row);require_company_permission($company,di_permission($type));
+            $row=di_preview_row($previewId,$user,$company,true,true);$type=di_preview_import_type($row);require_company_permission($company,di_permission($type));
+            if((string)$row['status']==='committing'){[$body,$status]=di_commit_batch($user,$company,$type,$row,di_batch_state($row));db()->commit();json_response($body,$status);}
             db()->prepare("UPDATE data_import_previews SET status='committing' WHERE id=? AND company_id=? AND user_id=? AND status='validated'")->execute([$previewId,$companyId,$user['id']]);
             audit_event($user,$companyId,'data_import.started','data_import',$previewId,['importType'=>$type,'filename'=>(string)$row['filename']]);
             try{$rows=json_decode((string)$row['rows_json'],true,64,JSON_THROW_ON_ERROR);}catch(JsonException){fail('The stored import preview failed its integrity check. Cancel it and validate the source file again.',500,'import_preview_corrupt',false);}if(!is_array($rows))fail('The stored import preview failed its integrity check. Cancel it and validate the source file again.',500,'import_preview_corrupt',false);$result=di_attach_selection($type,$rows,di_validate_rows($company,$type,$rows));$requestedKeys=$input['selectedKeys']??array_values(array_map(static fn(array $record):string=>(string)$record['key'],array_filter($result['records'],static fn(array $record):bool=>!empty($record['eligible']))));$result=di_selected_result($result,$requestedKeys);
             $hasSelectedOpening=(bool)array_filter($result['prepared'],static fn(array $record):bool=>($record['classification']??'')==='opening_document_ready');
             if((in_array($type,['opening_balances','coa_opening_balances','opening_customer_invoices','opening_vendor_bills'],true)||$hasSelectedOpening)&&empty($input['financialConfirmed']))fail('Confirm the financial opening-balance posting before importing.',422,'financial_confirmation_required');
+            if(di_batchable_type($type)&&count($queue=di_batch_queue($type,$result))>DI_COMMIT_BATCH){
+                $opening=in_array($type,['customer_invoices','vendor_invoices'],true)?array_values(array_filter($result['prepared'],static fn(array $record):bool=>($record['classification']??'')==='opening_document_ready')):[];
+                $state=['queue'=>$queue,'done'=>0,'total'=>count($queue),'opening'=>$opening,'openingCount'=>count($opening),'openingResult'=>null,'created'=>[],'summary'=>$result['summary'],'issues'=>$result['issues'],'selectedKeys'=>$result['selectedKeys']??[]];
+                [$body,$status]=di_commit_batch($user,$company,$type,$row,$state);db()->commit();json_response($body,$status);
+            }
             if(in_array($type,['customer_invoices','vendor_invoices'],true)){$accountingResult=di_commit_unified_documents($user,$company,$type,$result,(string)$row['filename'],$previewId);$created=$accountingResult['created'];}
             elseif(in_array($type,['opening_customer_invoices','opening_vendor_bills'],true)){$accountingResult=di_commit_opening_documents($user,$company,$type,$result,(string)$row['filename'],$previewId);$created=$accountingResult['created'];}
             elseif(in_array($type,['chart_of_accounts','opening_balances','coa_opening_balances'],true)){$accountingResult=di_commit_accounting_import($user,$company,$type,$result,(string)$row['filename'],$previewId);$created=$accountingResult['created'];}
