@@ -8,7 +8,7 @@ tegh_test_load('migration_runtime_p6.php', ['tegh_runtime_schema_registry']);
 $registered = [];
 foreach (tegh_runtime_schema_registry() as [$file, $fn]) $registered["$file|$fn"] = true;
 // Functions that hold schema text but run no change themselves, or take request input: not steps.
-$notSteps = ['entitlements_v5610.php|tegh_schema40_table_sql', 'site_settings_r174.php|handle_site_admin'];
+$notSteps = ['entitlements_schema40_v5610.php|tegh_schema40_table_sql', 'site_settings_r174.php|handle_site_admin'];
 $re = '/CREATE TABLE|ALTER TABLE|CREATE (UNIQUE )?INDEX|schema_add_column\(|schema_add_index\(|schema_try_add_check\(/i';
 $found = [];
 foreach (glob(__DIR__ . '/../api/*.php') as $path) {

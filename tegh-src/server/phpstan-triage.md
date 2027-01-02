@@ -2,6 +2,14 @@
 
 Every finding was read in the source. **None of the 52 changes what a user sees or what gets posted.** All stay in `phpstan-baseline.neon`. Server code was not changed: a change with no effect is not worth a new package and test round. The findings are reviewed again when the level is raised in Stage 4.
 
+> **Stage B file split (2 Jan 2027).** Functions moved unchanged out of the six largest files, so some findings now
+> sit in the new files: `accounting.php` → `accounting_workspace.php`, `accounting_documents.php` (for example
+> `create_invoice_record`), `accounting_bank.php`; `operations.php` → `operations_statements.php`,
+> `operations_reconciliation.php`, `operations_company_delete.php`; `migrations.php` → `migrations_v18_v32.php`,
+> `migrations_v33_v39.php`; `ai_agent.php` → `ai_agent_*.php`; `ai_actions_v5600.php` → `ai_actions_*_v5600.php`;
+> `entitlements_v5610.php` → `entitlements_schema40_v5610.php`, `entitlements_platform_v5610.php`. Line numbers
+> below are from before the split. The regenerated baseline holds the same 211 findings (same messages and counts).
+
 | Findings | Where | Verdict | Why |
 |---|---|---|---|
 | 33 × "might not be defined" | `accounting.php` 1228–1295 (`create_invoice_record`) | False positive | The variables come from `extract(prepare_invoice_record_r20(...))`, which PHPStan cannot follow. |

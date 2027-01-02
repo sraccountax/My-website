@@ -1,37 +1,7 @@
 parameters:
 	ignoreErrors:
 		-
-			message: "#^Negated boolean expression is always false\\.$#"
-			count: 1
-			path: api/accounting.php
-
-		-
-			message: "#^Offset '1100' on array\\<string, array\\{id\\: string, code\\: string, name\\: string, description\\: string\\|null, systemControl\\: bool, type\\: string, normalBalance\\: string, isControl\\: bool, \\.\\.\\.\\}\\> on left side of \\?\\? does not exist\\.$#"
-			count: 1
-			path: api/accounting.php
-
-		-
-			message: "#^Offset '1200' on array\\<string, array\\{id\\: string, code\\: string, name\\: string, description\\: string\\|null, systemControl\\: bool, type\\: string, normalBalance\\: string, isControl\\: bool, \\.\\.\\.\\}\\> on left side of \\?\\? does not exist\\.$#"
-			count: 1
-			path: api/accounting.php
-
-		-
-			message: "#^Offset '2050' on array\\<string, array\\{id\\: string, code\\: string, name\\: string, description\\: string\\|null, systemControl\\: bool, type\\: string, normalBalance\\: string, isControl\\: bool, \\.\\.\\.\\}\\> on left side of \\?\\? does not exist\\.$#"
-			count: 1
-			path: api/accounting.php
-
-		-
-			message: "#^Offset '2100' on array\\<string, array\\{id\\: string, code\\: string, name\\: string, description\\: string\\|null, systemControl\\: bool, type\\: string, normalBalance\\: string, isControl\\: bool, \\.\\.\\.\\}\\> on left side of \\?\\? does not exist\\.$#"
-			count: 1
-			path: api/accounting.php
-
-		-
 			message: "#^Offset 'accountId' on array\\{accountId\\: string, debitCents\\: int, creditCents\\: int, memo\\?\\: string, fxRoundingCents\\?\\: int\\} on left side of \\?\\? always exists and is not nullable\\.$#"
-			count: 1
-			path: api/accounting.php
-
-		-
-			message: "#^Offset 'accountId' on array\\{accountId\\: string, debitCents\\: int, creditCents\\: int, memo\\?\\: string\\} on left side of \\?\\? always exists and is not nullable\\.$#"
 			count: 1
 			path: api/accounting.php
 
@@ -46,22 +16,12 @@ parameters:
 			path: api/accounting.php
 
 		-
-			message: "#^Offset 'creditCents' on array\\{accountId\\: string, debitCents\\: int, creditCents\\: int, memo\\?\\: string\\} on left side of \\?\\? always exists and is not nullable\\.$#"
-			count: 1
-			path: api/accounting.php
-
-		-
 			message: "#^Offset 'credit_cents' on \\*NEVER\\* on left side of \\?\\? always exists and is not nullable\\.$#"
 			count: 1
 			path: api/accounting.php
 
 		-
 			message: "#^Offset 'debitCents' on array\\{accountId\\: string, debitCents\\: int, creditCents\\: int, memo\\?\\: string, fxRoundingCents\\?\\: int\\} on left side of \\?\\? always exists and is not nullable\\.$#"
-			count: 1
-			path: api/accounting.php
-
-		-
-			message: "#^Offset 'debitCents' on array\\{accountId\\: string, debitCents\\: int, creditCents\\: int, memo\\?\\: string\\} on left side of \\?\\? always exists and is not nullable\\.$#"
 			count: 1
 			path: api/accounting.php
 
@@ -76,149 +36,189 @@ parameters:
 			path: api/accounting.php
 
 		-
-			message: "#^Offset 'templateSnapshot' on array\\{id\\: string, number\\: string, customerId\\: string, customerName\\: string, issueDate\\: string, dueDate\\: string, status\\: string, displayStatus\\: 'Draft'\\|'Overdue'\\|'Paid'\\|'Sent'\\|'Void', \\.\\.\\.\\} in isset\\(\\) always exists and is not nullable\\.$#"
+			message: "#^Offset 'accountId' on array\\{accountId\\: string, debitCents\\: int, creditCents\\: int, memo\\?\\: string\\} on left side of \\?\\? always exists and is not nullable\\.$#"
 			count: 1
-			path: api/accounting.php
+			path: api/accounting_bank.php
 
 		-
-			message: "#^Result of \\|\\| is always false\\.$#"
+			message: "#^Offset 'creditCents' on array\\{accountId\\: string, debitCents\\: int, creditCents\\: int, memo\\?\\: string\\} on left side of \\?\\? always exists and is not nullable\\.$#"
 			count: 1
-			path: api/accounting.php
+			path: api/accounting_bank.php
 
 		-
-			message: "#^Variable \\$calculatedLines might not be defined\\.$#"
+			message: "#^Offset 'debitCents' on array\\{accountId\\: string, debitCents\\: int, creditCents\\: int, memo\\?\\: string\\} on left side of \\?\\? always exists and is not nullable\\.$#"
 			count: 1
-			path: api/accounting.php
-
-		-
-			message: "#^Variable \\$codesMode might not be defined\\.$#"
-			count: 1
-			path: api/accounting.php
-
-		-
-			message: "#^Variable \\$companyId might not be defined\\.$#"
-			count: 4
-			path: api/accounting.php
-
-		-
-			message: "#^Variable \\$currency might not be defined\\.$#"
-			count: 2
-			path: api/accounting.php
-
-		-
-			message: "#^Variable \\$customer might not be defined\\.$#"
-			count: 1
-			path: api/accounting.php
-
-		-
-			message: "#^Variable \\$customerId might not be defined\\.$#"
-			count: 1
-			path: api/accounting.php
-
-		-
-			message: "#^Variable \\$customerSnapshot might not be defined\\.$#"
-			count: 1
-			path: api/accounting.php
-
-		-
-			message: "#^Variable \\$dueDate might not be defined\\.$#"
-			count: 1
-			path: api/accounting.php
-
-		-
-			message: "#^Variable \\$exchangeRateMicros might not be defined\\.$#"
-			count: 1
-			path: api/accounting.php
-
-		-
-			message: "#^Variable \\$foreignSubtotal might not be defined\\.$#"
-			count: 1
-			path: api/accounting.php
-
-		-
-			message: "#^Variable \\$foreignTax might not be defined\\.$#"
-			count: 1
-			path: api/accounting.php
-
-		-
-			message: "#^Variable \\$foreignTotal might not be defined\\.$#"
-			count: 2
-			path: api/accounting.php
-
-		-
-			message: "#^Variable \\$importReference might not be defined\\.$#"
-			count: 2
-			path: api/accounting.php
-
-		-
-			message: "#^Variable \\$indiaGst might not be defined\\.$#"
-			count: 1
-			path: api/accounting.php
-
-		-
-			message: "#^Variable \\$issue might not be defined\\.$#"
-			count: 1
-			path: api/accounting.php
-
-		-
-			message: "#^Variable \\$issueDate might not be defined\\.$#"
-			count: 2
-			path: api/accounting.php
+			path: api/accounting_bank.php
 
 		-
 			message: "#^Variable \\$periodEnd might not be defined\\.$#"
 			count: 1
-			path: api/accounting.php
+			path: api/accounting_bank.php
+
+		-
+			message: "#^Variable \\$calculatedLines might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$codesMode might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$companyId might not be defined\\.$#"
+			count: 4
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$currency might not be defined\\.$#"
+			count: 2
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$customer might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$customerId might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$customerSnapshot might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$dueDate might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$exchangeRateMicros might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$foreignSubtotal might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$foreignTax might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$foreignTotal might not be defined\\.$#"
+			count: 2
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$importReference might not be defined\\.$#"
+			count: 2
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$indiaGst might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$issue might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$issueDate might not be defined\\.$#"
+			count: 2
+			path: api/accounting_documents.php
 
 		-
 			message: "#^Variable \\$pst might not be defined\\.$#"
 			count: 1
-			path: api/accounting.php
+			path: api/accounting_documents.php
 
 		-
 			message: "#^Variable \\$purchaseOrder might not be defined\\.$#"
 			count: 1
-			path: api/accounting.php
+			path: api/accounting_documents.php
 
 		-
 			message: "#^Variable \\$subtotal might not be defined\\.$#"
 			count: 1
-			path: api/accounting.php
+			path: api/accounting_documents.php
 
 		-
 			message: "#^Variable \\$tax might not be defined\\.$#"
 			count: 1
-			path: api/accounting.php
+			path: api/accounting_documents.php
 
 		-
 			message: "#^Variable \\$taxOverrides might not be defined\\.$#"
 			count: 1
-			path: api/accounting.php
+			path: api/accounting_documents.php
 
 		-
 			message: "#^Variable \\$taxRows might not be defined\\.$#"
 			count: 1
-			path: api/accounting.php
+			path: api/accounting_documents.php
 
 		-
 			message: "#^Variable \\$template might not be defined\\.$#"
 			count: 1
-			path: api/accounting.php
+			path: api/accounting_documents.php
 
 		-
 			message: "#^Variable \\$templateSnapshot might not be defined\\.$#"
 			count: 1
-			path: api/accounting.php
+			path: api/accounting_documents.php
 
 		-
 			message: "#^Variable \\$total might not be defined\\.$#"
 			count: 2
-			path: api/accounting.php
+			path: api/accounting_documents.php
 
 		-
 			message: "#^Comparison operation \"\\>\" between int\\<1, max\\> and 0 is always true\\.$#"
 			count: 1
 			path: api/accounting_notes.php
+
+		-
+			message: "#^Negated boolean expression is always false\\.$#"
+			count: 1
+			path: api/accounting_workspace.php
+
+		-
+			message: "#^Offset '1100' on array\\<string, array\\{id\\: string, code\\: string, name\\: string, description\\: string\\|null, systemControl\\: bool, type\\: string, normalBalance\\: string, isControl\\: bool, \\.\\.\\.\\}\\> on left side of \\?\\? does not exist\\.$#"
+			count: 1
+			path: api/accounting_workspace.php
+
+		-
+			message: "#^Offset '1200' on array\\<string, array\\{id\\: string, code\\: string, name\\: string, description\\: string\\|null, systemControl\\: bool, type\\: string, normalBalance\\: string, isControl\\: bool, \\.\\.\\.\\}\\> on left side of \\?\\? does not exist\\.$#"
+			count: 1
+			path: api/accounting_workspace.php
+
+		-
+			message: "#^Offset '2050' on array\\<string, array\\{id\\: string, code\\: string, name\\: string, description\\: string\\|null, systemControl\\: bool, type\\: string, normalBalance\\: string, isControl\\: bool, \\.\\.\\.\\}\\> on left side of \\?\\? does not exist\\.$#"
+			count: 1
+			path: api/accounting_workspace.php
+
+		-
+			message: "#^Offset '2100' on array\\<string, array\\{id\\: string, code\\: string, name\\: string, description\\: string\\|null, systemControl\\: bool, type\\: string, normalBalance\\: string, isControl\\: bool, \\.\\.\\.\\}\\> on left side of \\?\\? does not exist\\.$#"
+			count: 1
+			path: api/accounting_workspace.php
+
+		-
+			message: "#^Offset 'templateSnapshot' on array\\{id\\: string, number\\: string, customerId\\: string, customerName\\: string, issueDate\\: string, dueDate\\: string, status\\: string, displayStatus\\: 'Draft'\\|'Overdue'\\|'Paid'\\|'Sent'\\|'Void', \\.\\.\\.\\} in isset\\(\\) always exists and is not nullable\\.$#"
+			count: 1
+			path: api/accounting_workspace.php
+
+		-
+			message: "#^Result of \\|\\| is always false\\.$#"
+			count: 1
+			path: api/accounting_workspace.php
 
 		-
 			message: "#^Anonymous function has an unused use \\$action\\.$#"
@@ -233,12 +233,12 @@ parameters:
 		-
 			message: "#^If condition is always false\\.$#"
 			count: 1
-			path: api/ai_actions_v5600.php
+			path: api/ai_actions_authorization_v5600.php
 
 		-
 			message: "#^Offset 'mime' on array\\{0\\: int\\<0, max\\>, 1\\: int\\<0, max\\>, 2\\: int, 3\\: string, mime\\: string, channels\\?\\: int, bits\\?\\: int\\} on left side of \\?\\? always exists and is not nullable\\.$#"
 			count: 1
-			path: api/ai_agent.php
+			path: api/ai_agent_incidents.php
 
 		-
 			message: "#^Ternary operator condition is always false\\.$#"
@@ -396,13 +396,13 @@ parameters:
 			path: api/data_imports.php
 
 		-
-			message: "#^Function tegh_feature_seed_catalog\\(\\) should return array\\<string, array\\<string, mixed\\>\\> but returns array\\<string, array\\<int, bool\\|int\\|string\\>\\>\\.$#"
-			count: 1
-			path: api/entitlements_v5610.php
-
-		-
 			message: "#^Strict comparison using \\=\\=\\= between int and null will always evaluate to false\\.$#"
 			count: 5
+			path: api/entitlements_platform_v5610.php
+
+		-
+			message: "#^Function tegh_feature_seed_catalog\\(\\) should return array\\<string, array\\<string, mixed\\>\\> but returns array\\<string, array\\<int, bool\\|int\\|string\\>\\>\\.$#"
+			count: 1
 			path: api/entitlements_v5610.php
 
 		-
@@ -651,42 +651,7 @@ parameters:
 			path: api/native_ap_ar_v5600.php
 
 		-
-			message: "#^If condition is always false\\.$#"
-			count: 1
-			path: api/operations.php
-
-		-
 			message: "#^Offset '3600' on array\\<string, array\\{accounts\\: non\\-empty\\-array\\<int\\<0, max\\>, array\\{accountId\\: string, glCode\\: string, accountName\\: string, accountType\\: string, taxCode\\: mixed, reportingGroup\\: mixed, amountCents\\: int\\}\\>, amountCents\\: int, taxCode\\: string\\}\\> in isset\\(\\) does not exist\\.$#"
-			count: 1
-			path: api/operations.php
-
-		-
-			message: "#^Offset 'description' does not exist on array\\{engine\\: string, format\\: string, pageCount\\: int, accountLastFour\\: string\\|null, excludedRows\\: int, rows\\: array\\<int, array\\{date\\: string, description\\: string, amountCents\\: int\\}\\>\\}\\.$#"
-			count: 1
-			path: api/operations.php
-
-		-
-			message: "#^Offset 0 on array\\{array\\<int, string\\>\\} on left side of \\?\\? always exists and is not nullable\\.$#"
-			count: 1
-			path: api/operations.php
-
-		-
-			message: "#^PHPDoc tag @param references unknown parameter\\: \\$rows$#"
-			count: 1
-			path: api/operations.php
-
-		-
-			message: "#^Result of && is always false\\.$#"
-			count: 1
-			path: api/operations.php
-
-		-
-			message: "#^Strict comparison using \\=\\=\\= between int and null will always evaluate to false\\.$#"
-			count: 1
-			path: api/operations.php
-
-		-
-			message: "#^Ternary operator condition is always true\\.$#"
 			count: 1
 			path: api/operations.php
 
@@ -694,6 +659,41 @@ parameters:
 			message: "#^Variable \\$to on left side of \\?\\? always exists and is not nullable\\.$#"
 			count: 1
 			path: api/operations.php
+
+		-
+			message: "#^If condition is always false\\.$#"
+			count: 1
+			path: api/operations_reconciliation.php
+
+		-
+			message: "#^Offset 0 on array\\{array\\<int, string\\>\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/operations_reconciliation.php
+
+		-
+			message: "#^PHPDoc tag @param references unknown parameter\\: \\$rows$#"
+			count: 1
+			path: api/operations_reconciliation.php
+
+		-
+			message: "#^Ternary operator condition is always true\\.$#"
+			count: 1
+			path: api/operations_reconciliation.php
+
+		-
+			message: "#^Offset 'description' does not exist on array\\{engine\\: string, format\\: string, pageCount\\: int, accountLastFour\\: string\\|null, excludedRows\\: int, rows\\: array\\<int, array\\{date\\: string, description\\: string, amountCents\\: int\\}\\>\\}\\.$#"
+			count: 1
+			path: api/operations_statements.php
+
+		-
+			message: "#^Result of && is always false\\.$#"
+			count: 1
+			path: api/operations_statements.php
+
+		-
+			message: "#^Strict comparison using \\=\\=\\= between int and null will always evaluate to false\\.$#"
+			count: 1
+			path: api/operations_statements.php
 
 		-
 			message: "#^Right side of && is always true\\.$#"
