@@ -574,3 +574,14 @@ function tegh_india_party_address_get(string $companyId, string $type, string $i
     return $r ? array_map(static fn($x) => (string)($x ?? ''), $r) : null;
 }
 
+
+// IN-7a: route handlers (moved unchanged from index.php; see routes.php).
+function handle_india_party_address_in7a(): void
+{
+    require_method('GET'); $u = require_user(); $c = require_company($u); if (!function_exists('tegh_company_edition') || tegh_company_edition($c) !== 'IN') fail('Not found.', 404, 'india_only'); $t = ($_GET['type'] ?? '') === 'vendor' ? 'vendor' : 'customer'; require_company_permission($c, $t === 'vendor' ? 'vendors.view' : 'customers.view'); json_response(['address' => tegh_india_party_address_get((string)$c['id'], $t, clean_text($_GET['id'] ?? '', 'Record', 64))]);
+}
+
+function handle_india_company_in7a(): void
+{
+    $u = require_user(); $c = require_company($u); if (!function_exists('tegh_company_edition') || tegh_company_edition($c) !== 'IN') fail('Not found.', 404, 'india_only'); if (request_method() === 'GET') json_response(tegh_india_company_details($c)); require_method('POST'); require_csrf(); json_response(tegh_india_company_update($u, $c, request_json()));
+}
