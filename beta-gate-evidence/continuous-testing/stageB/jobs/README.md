@@ -64,6 +64,29 @@ validated as ready and then failed at commit with "A journal entry must contain 
   - No page errors and no server errors.
 - **Repository checks:** the portal builds, the JS tests, typecheck, `php -l`, server tests and PHPStan all pass.
 
+## Round r255a proof (2 Jan, 14:18 to 15:51 IST, gate2 test server)
+
+The package with both fixes (`Tegh-test-r255a.zip`, sha256 `39524fcc…8da6`, not shipped) was installed by the normal
+round. The installed `data_imports.php` is byte-identical to the repository, and the installed portal contains the
+batched commit.
+
+- **Full round:** gate 1,413 PASS, 14 INFO, 0 FAIL, with results by area identical to r254c. The crawl found 0 issues
+  on 16 setups, with 0 server errors (`../../r255/gate1-r255a`, `../../r255/gate2-r255a`).
+- **2,000 invoices, installed package** (`evidence/latency-r255a-2000.json`): 20 commit requests in 23.5 s, all 2,000
+  imported. During the import, same-company new customers saved in max 1.03 s (20 of 20), same-company reads stayed
+  under 0.35 s, and other-company requests under 0.73 s. No request took over 2 s and none failed. Totals 22,826,000
+  and tax 2,626,000 cents are the same as the single-step import. The audit chain has 0 broken links in 2,105
+  entries.
+- **Edge cases** (`evidence/batches-r255a.json`): B1 to B9 all pass. The audit chain of that company has 0 broken
+  links in 1,731 entries.
+- **Browser, installed portal, no substitute build** (`evidence/ui-import-r255a`): commit statuses 202, 202, 202, 201
+  in 1.5 s. The button showed "Importing 100/200/300 of 350…", then Import Completed. The part-way notice (100 of
+  250) appeared, and Continue finished it. No page errors and no server errors.
+
+V-97 was not re-run on the installed package; the installed server file is byte-identical to the one it was checked with.
+
+These results come from the gate2 test server only. They are not a check of the IONOS deployment.
+
 ## Tools
 
 - `tools/import-latency.mjs <invoices> <other company> <out.json> [lines per invoice] [invoice date]` creates a

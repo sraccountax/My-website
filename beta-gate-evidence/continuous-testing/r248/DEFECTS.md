@@ -14,5 +14,5 @@
 - V-93: fixed in `tegh-src/styles/tegh-r157.css` (R253 sheets); passed rounds r254a and r254b.
 - V-94: fixed; passed rounds r254a and r254b (0 gate FAILs).
 - V-95: fixed 2 Jan; passed round r254b (crawl 0 findings on 16 setups, Q8 0 violations).
-- V-96 and V-97: fixed in the working tree 2 Jan; checked on gate2 with the candidate server file and a candidate portal build served to the browser (stageB/jobs/README.md). Round r255a is the proof.
+- V-96 and V-97: fixed in the working tree 2 Jan; checked on gate2 with the candidate server file and a candidate portal build served to the browser (stageB/jobs/README.md). Passed round r255a on the installed package (2 Jan, 15:51 IST): gate 1,413 PASS / 0 FAIL, crawl 0 findings, batch checks B1–B9 pass, 2,000-invoice import with no request over 2 s, browser check passed. Closed (gate2 test server; IONOS not yet checked).
 
