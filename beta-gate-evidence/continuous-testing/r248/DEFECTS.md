@@ -8,7 +8,7 @@
 
 ## Status, 2 Jan 2027 (IST)
 
-- V-89: the 42,900-invoice company opens (workspace 200, about 41 MB, peak about 84 MB; it was 500 at 256 MB). Invoice lines load on demand. Not closed yet: opening still takes about 6 s on the server and 6.2 s in the browser (r254b; 8.7 s before). The target is under 2 s; see stageB/v89/README.md.
+- V-89: closed with a documented limit (owner decision, 2 Jan 2027, 06:50 IST: stay with the 12 Jan sign-off; no server-side invoice paging). The 42,900-invoice company opens and works on the r254c install: browser open 5.6 s, dashboard 9.2 s, balance sheet 3.9 s, dashboard peak 112.5 MB of 256 MB. The supported and tested size is stated in stageB/v89/README.md ("Documented limit"). Measured on the gate2 test server, not IONOS.
 - V-93: fixed in `tegh-src/styles/tegh-r157.css` (R253 sheets); passed rounds r254a and r254b.
 - V-94: fixed; passed rounds r254a and r254b (0 gate FAILs).
 - V-95: fixed 2 Jan; passed round r254b (crawl 0 findings on 16 setups, Q8 0 violations).

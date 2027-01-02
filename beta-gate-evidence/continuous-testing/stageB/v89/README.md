@@ -131,3 +131,16 @@ The response is 40.8 MB, 913 bytes per invoice. Template snapshots are already s
   V-89 stays open until the company opens within the budget or the owner accepts a documented budget for companies of this size.
 - **Memory headroom.** Dashboard peak reduced from 169 MB to 113 MB (CLI) on 2 Jan with identical output on 188 companies (see `r254/RESULT.md`, `tools/mem/`). Round r254c confirmed it on the installed code: dashboard 112.5 MB and 9.2 s, balance sheet 3.9 s, browser open 5.6 s.
 - **Full round.** None of this is in a full test round yet. The next package (in /srv only, not shipped) carries V-89, V-93 and V-94.
+
+## Documented limit (owner decision, 2 Jan 2027, 06:50 IST)
+
+The owner chose to keep the 12 Jan sign-off and not build server-side invoice paging. V-89 is closed with this limit:
+
+- **Tested and supported:** up to about 43,000 invoices and 230,000 invoice lines in one company.
+- **At that size** (round r254c, gate2 test server, not IONOS): the company opens in about 6 s in the browser, the
+  dashboard takes about 9 s, the balance sheet about 4 s, and the trial balance and profit and loss under 2 s. Peak
+  memory is 112.5 MB of the 256 MB limit. Smaller companies are not affected (Limits L1 opens in 1.7 s).
+- **Not tested:** larger companies. Opening time grows with the number of invoices, because the workspace still
+  sends every invoice header (about 41 MB at 43,000 invoices).
+- **If a customer goes past the limit:** server-side invoice paging (3–5 days of work) is the planned fix; it is not
+  in this release.
