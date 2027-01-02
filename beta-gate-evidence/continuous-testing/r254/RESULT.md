@@ -64,3 +64,24 @@ Measured with `stageB/v89/tools/mem/` against a copy of the installed `api/` fol
   forecast event) identical on all 188 companies of both servers. Server tests and PHPStan pass.
 - Package `Tegh-test-r254c.zip` (sha256 `9172aad0d136b2aac2289734ca9182e837d299b9a83e2453dae007f54f1276b2`, in /srv,
   not shipped) started round r254c at 04:53 IST.
+
+## Round r254c (2 Jan, 04:53 to 06:31 IST) — test servers gate and gate2, not IONOS
+
+- **Gate:** 1,413 PASS, 14 INFO, 0 FAIL; every area identical to r254b (`gate1-r254c/summary.json`).
+- **gate2:** 0 server errors after seeding and during crawls, V58 80/80. Crawl of 16 setups: 0 findings
+  (`gate2-r254c/findings/`).
+- **42,900-invoice company rebuilt** on the r254c install (230,529 lines, debits minus credits 0). Measured on gate2:
+
+  | Request (through the web server) | r254a/b | r254c |
+  |---|---|---|
+  | Dashboard | 200, about 12 s | 200, 9.2 s |
+  | Balance sheet | 200, about 5 s | 200, 3.9 s |
+  | Profit and loss | 200, 1.4 s | 200, 0.8 s |
+  | Trial balance | 200, 3.0 s | 200, 1.5 s |
+  | `/api/workspace` | 200, about 6 s | 200, 4.2 s, 40.8 MB |
+
+  Peak memory of the installed code (harness `stageB/v89/tools/mem/`, same code as the server): dashboard
+  **112.5 MB**, balance sheet reclassification **87.7 MB**; the limit is 256 MB. No "Allowed memory" errors in the log.
+- **Browser** (`stageB/v89/evidence/ui-v89-r254c`, `ui-l1-r254c`): 42,900 invoices open in 5.6 s (6.2 s in r254b),
+  Return button ready 5.0 s (7.8 s); "Return items from INV-2100-9" loaded lines with 3 and 2 available, total
+  $4,289.68, equal to the database balance. Limits L1 opens in 1.7 s. No page or server errors.

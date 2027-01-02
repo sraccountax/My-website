@@ -1,0 +1,22 @@
+zip: /srv/pkg-r254c/Tegh-test-r254c.zip
+9172aad0d136b2aac2289734ca9182e837d299b9a83e2453dae007f54f1276b2  /srv/pkg-r254c/Tegh-test-r254c.zip
+tag: r254c
+FILE-MANIFEST: all 505 entries OK
+=== 01-install
+=== 02-setup
+{
+  BC: 'company_314d27b015b73ebb98b0b6e3304df8aa',
+  QC: 'company_d34765d9503ef8293beedb1dcd2d1e4b',
+  ON: 'company_9d30dbe99200dd36bf9be75bab19ebd9',
+  X: 'company_5f4ae42159d6e61f7eaca41dde5a8656'
+}
+=== 02b-invite
+seed L1 rc=0
+p0-setup rc=0
+server errors after seeding: 0
+L=company_be7ffbc067f41f17afde582132a50702 IN=company_c4bfa388e7d6c9d27445684f3510b801 INE=company_45c9f2927abc236204a4a9920bd006fc UK=company_0e34738ab69ed11882e0d46260b66d98
+parallel-4 crawl done 23:54
+server errors during crawls: 0
+v58 rc=0
+{"ok":80,"fail":0,"codes":{"201":80}}
+GATE2 ROUND DONE

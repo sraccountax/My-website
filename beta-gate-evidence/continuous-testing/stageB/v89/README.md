@@ -129,5 +129,5 @@ The response is 40.8 MB, 913 bytes per invoice. Template snapshots are already s
   Measured costs inside the workspace: account balances about 0.95 s, invoice mapping about 1.85 s, ledger totals and the reduces about 1.8 s, ledger lines about 0.35 s.
 
   V-89 stays open until the company opens within the budget or the owner accepts a documented budget for companies of this size.
-- **Memory headroom.** Dashboard peak reduced from 169 MB to 113 MB (CLI) on 2 Jan with identical output on 188 companies (see `r254/RESULT.md`, `tools/mem/`). Round r254c proves it; the server-side peak is re-measured after that round.
+- **Memory headroom.** Dashboard peak reduced from 169 MB to 113 MB (CLI) on 2 Jan with identical output on 188 companies (see `r254/RESULT.md`, `tools/mem/`). Round r254c confirmed it on the installed code: dashboard 112.5 MB and 9.2 s, balance sheet 3.9 s, browser open 5.6 s.
 - **Full round.** None of this is in a full test round yet. The next package (in /srv only, not shipped) carries V-89, V-93 and V-94.
