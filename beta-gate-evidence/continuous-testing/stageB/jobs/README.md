@@ -130,6 +130,26 @@ trial balance, new-customer and new-journal requests in that company and in anot
 The other bulk actions are capped lower: bank posting at 100 rows, reconciliation matching at 40 groups and bulk
 journals at 5,000 lines. Each finished in about 2 s or less.
 
+### Round r255b proof (2 Jan, 16:05 to 17:38 IST, gate and gate2)
+
+Package `Tegh-test-r255b.zip` (sha256 `7955f5f5…dcbda4e`, not shipped). The installed `platform.php`,
+`operations.php` and `data_imports.php` are byte-identical to the repository. Round: gate 1,413 PASS / 14 INFO /
+0 FAIL (by area identical to r255a); crawl 0 findings on 16 setups; 0 server errors.
+
+Reruns on the installed package (other company = the round's Canada company):
+
+| Check | Result |
+|---|---|
+| 5,000-row statement approval | 7.4 s; same-company saves max 38 ms, none failed; 5,018 vouchers gap-free |
+| 250 journals (5,000 lines) | 2.1 s; 258 vouchers gap-free; one same-company save waited 1.8 s (under 2 s), none failed |
+| 2,000-invoice import, 1 line | 15.4 s in 20 batches; same-company new customer max 0.69 s; nothing over 2 s |
+| Import totals | 2,000 invoices, 22,826,000 total, 2,626,000 tax (same as before) |
+| Batch edge cases B1 to B9 | all pass |
+| Audit chains | 0 broken (2,100, 40 and 269 entries) |
+
+Evidence: `evidence/lock-statement-r255b.json`, `lock-journals-r255b.json`, `latency-r255b-2000.json`,
+`batches-r255b.json`. V-98 is closed on gate2.
+
 ## Tools
 
 - `tools/import-latency.mjs <invoices> <other company> <out.json> [lines per invoice] [invoice date]` creates a
