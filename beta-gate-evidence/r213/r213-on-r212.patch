@@ -1,0 +1,325 @@
+diff --git a/api/index.php b/api/index.php
+index 57bab4f..ba44ad4 100644
+--- a/api/index.php
++++ b/api/index.php
+@@ -230,6 +230,7 @@ require_once __DIR__ . '/report_comparison_r20.php';
+     require_once __DIR__ . '/regions_r141.php';
+     require_once __DIR__ . '/currencies_r181.php';
+     require_once __DIR__ . '/ledger_currency_r211.php';
++    require_once __DIR__ . '/trade_documents_r213.php'; // R213
+     tegh_r211_schema_ready(); // R211: transaction-currency fields on ledger lines (added outside any transaction)
+     require_once __DIR__ . '/banking_entries_r182.php';
+     require_once __DIR__ . '/bank_unpost_r186.php';
+@@ -273,6 +274,7 @@ require_once __DIR__ . '/report_comparison_r20.php';
+     if (str_starts_with($route, 'companies/') && in_array(substr($route, 10), ['archived', 'archive', 'restore', 'deletion-request', 'deletion-request/cancel'], true)) handle_company_lifecycle(substr($route, 10));
+     if ($route === 'companies') handle_companies();
+     if (str_starts_with($route, 'ledger-currency/')) handle_ledger_currency_r211(substr($route, 16)); // R211
++    if ($route === 'documents/trade' || str_starts_with($route, 'documents/trade/')) handle_trade_documents_r213(substr($route, 15)); // R213
+     if ($route === 'workspace') handle_workspace();
+     if ($route === 'customers') handle_customers();
+     if ($route === 'party-opening-balance') handle_party_opening_balance();
+diff --git a/api/report_builder_r184.php b/api/report_builder_r184.php
+index 3540831..cc3b40a 100644
+--- a/api/report_builder_r184.php
++++ b/api/report_builder_r184.php
+@@ -51,6 +51,7 @@ function tegh_rb_sources(): array
+ {
+     // R192: an India company's customers and vendors have a state, not a province.
+     $sources = tegh_rb_sources_base();
++    if (function_exists('tegh_r213_rb_source')) $sources['documents'] = tegh_r213_rb_source(); // R213
+     if (function_exists('tegh_r212_rb_currency_fields')) $sources = tegh_r212_rb_currency_fields($sources); // R212
+     if (($GLOBALS['tegh_company_edition'] ?? '') === 'IN') foreach ($sources as &$src) if (isset($src['fields']['province'])) $src['fields']['province'][0] = 'State';
+     return $sources;
+@@ -658,10 +659,16 @@ function tegh_rb_build(array $company, array $spec): array
+     }
+     if ($colExpr !== null) foreach ($spec['values'] as $j => $k) { $colKeys[] = ["t_m$j", -1, $j, 'total']; $columns[] = ['key' => "t_m$j", 'label' => ($multi ? ($isPeriod ? 'Whole period · ' : 'All · ') . $valueMeta[$j][0] : 'Total'), 'type' => tegh_rb_column_type($valueMeta[$j][1]), 'width' => 15]; }
+ 
+-    $makeRow = static function (array $cells, array $labels) use ($colKeys, $bucketList, $valueMeta): array {
++    // R213: an amount in its own currency is only added up within one currency. A subtotal or
++    // total that would mix currencies is left blank; home-currency amounts are always added.
++    $ownMeasure = []; foreach ($spec['values'] as $j => $k) if (defined('TEGH_R212_TXN_MEASURES') && in_array($k, TEGH_R212_TXN_MEASURES, true)) $ownMeasure[$j] = true;
++    $curRow = null; foreach ($spec['rows'] as $i => $k) if (in_array($k, ['txnCurrency', 'currency'], true)) { $curRow = $i; break; }
++    $curCol = in_array((string)($spec['columns'] ?? ''), ['txnCurrency', 'currency'], true) && count($bucketList) > 1;
++    $makeRow = static function (array $cells, array $labels, bool $mixed = false) use ($colKeys, $bucketList, $valueMeta, $ownMeasure, $curCol): array {
+         $row = $labels;
+         foreach ($colKeys as [$key, $bi, $j, $kind]) {
+             $type = $valueMeta[$j][1];
++            if (isset($ownMeasure[$j]) && ($mixed || ($curCol && $kind !== 'value'))) { $row[$key] = null; continue; }
+             $raw = static fn(int $b) => $cells[$bucketList[$b]][$j] ?? 0;
+             if ($kind === 'value') $v = $raw($bi);
+             elseif ($kind === 'total') { $v = 0; foreach ($bucketList as $b) $v += $cells[$b][$j] ?? 0; }
+@@ -687,22 +694,23 @@ function tegh_rb_build(array $company, array $spec): array
+     });
+     $rows = []; $layout['rowKeys'] = [];
+     $withSubtotals = $spec['subtotals'] && count($spec['rows']) >= 2 && $sortKey !== '__total';
+-    $flush = static function (?array $acc, ?string $label) use (&$rows, &$layout, $makeRow, $spec) {
++    $flush = static function (?array $acc, ?string $label, bool $mixed = false) use (&$rows, &$layout, $makeRow, $spec) {
+         if ($acc === null) return;
+         $labels = ['d0' => 'Subtotal: ' . $label]; for ($i = 1; $i < count($spec['rows']); $i++) $labels["d$i"] = '';
+-        $row = $makeRow($acc, $labels); $row['id'] = 's' . count($rows); $row['__rowType'] = 'subtotal'; $rows[] = $row; $layout['rowKeys'][] = null;
++        $row = $makeRow($acc, $labels, $mixed); $row['id'] = 's' . count($rows); $row['__rowType'] = 'subtotal'; $rows[] = $row; $layout['rowKeys'][] = null;
+     };
+-    $acc = null; $accLabel = null; $grand = [];
++    $acc = null; $accLabel = null; $grand = []; $accCur = []; $allCur = [];
+     foreach ($entries as $e) {
+-        if ($withSubtotals && $acc !== null && $accLabel !== $e['labels']['d0']) { $flush($acc, $accLabel); $acc = null; }
++        if ($withSubtotals && $acc !== null && $accLabel !== $e['labels']['d0']) { $flush($acc, $accLabel, count($accCur) > 1); $acc = null; $accCur = []; }
++        if ($curRow !== null) { $accCur[(string)$e['keys'][$curRow]] = true; $allCur[(string)$e['keys'][$curRow]] = true; }
+         $row = $makeRow($e['cells'], $e['labels']); $row['id'] = 'g' . count($rows); $rows[] = $row; $layout['rowKeys'][] = $e['keys'];
+         foreach ($e['cells'] as $b => $vals) foreach ($vals as $j => $v) { $grand[$b][$j] = ($grand[$b][$j] ?? 0) + $v; if ($withSubtotals) $acc[$b][$j] = ($acc[$b][$j] ?? 0) + $v; }
+         $accLabel = $e['labels']['d0'];
+     }
+-    if ($withSubtotals) $flush($acc, $accLabel);
+-    $totalRow = $makeRow($grand, []);
++    if ($withSubtotals) $flush($acc, $accLabel, count($accCur) > 1);
++    $totalRow = $makeRow($grand, [], $curRow !== null && count($allCur) > 1);
+     $totals = [];
+-    foreach ($colKeys as [$key, , $j, $kind]) if ($kind !== 'percent' && in_array($valueMeta[$j][1], ['money', 'integer'], true)) $totals[$key] = (int)($totalRow[$key] ?? 0);
++    foreach ($colKeys as [$key, , $j, $kind]) if ($kind !== 'percent' && in_array($valueMeta[$j][1], ['money', 'integer'], true) && $totalRow[$key] !== null) $totals[$key] = (int)($totalRow[$key] ?? 0);
+     $layout['grandTotal'] = $totalRow;
+     $layout['valueLabels'] = array_map(static fn($m) => $m[0], $valueMeta);
+     return ['columns' => $columns, 'rows' => $rows, 'totals' => $totals, 'layout' => $layout];
+diff --git a/api/report_loaders_v5980.php b/api/report_loaders_v5980.php
+index b37e9cc..ea9c11c 100644
+--- a/api/report_loaders_v5980.php
++++ b/api/report_loaders_v5980.php
+@@ -152,14 +152,30 @@ function tegh_report_directory_5980(array $company,array $d,array $p): array
+ }
+ function tegh_report_documents_5980(array $company,array $d,array $p): array
+ {
++    if($d['key']==='document-register')return tegh_r213_register_model($company,$d,$p); // R213
++    $ar=$d['key']==='invoice-register';$overdueOnly=$ar&&$p['status']==='overdue';
++    $rows=tegh_r213_side_rows($company,$ar?'sale':'purchase',$p); // R213: one document service
++    $totals=['subtotalCents'=>0,'taxCents'=>0,'totalCents'=>0,'balanceCents'=>0];$active=['subtotalCents'=>0,'taxCents'=>0,'totalCents'=>0,'balanceCents'=>0];
++    foreach($rows as $row)foreach($totals as $key=>$unused){$totals[$key]+=$row[$key];if(in_array($row['status'],$ar?['sent','paid','posted']:['open','paid','posted'],true))$active[$key]+=$row[$key];}
++    if($overdueOnly){$rows=array_values(array_filter($rows,static fn(array $row): bool=>$row['displayStatus']==='Overdue'));$totals=['subtotalCents'=>0,'taxCents'=>0,'totalCents'=>0,'balanceCents'=>0];$active=['subtotalCents'=>0,'taxCents'=>0,'totalCents'=>0,'balanceCents'=>0];foreach($rows as $row)foreach($totals as $key=>$unused){$totals[$key]+=$row[$key];if(in_array($row['status'],['sent','paid'],true))$active[$key]+=$row[$key];}}
++    $m=tegh_report_model_5980($d,$company,$p,tegh_report_columns_5980([['date','Date','date',12],['number',$ar?'Document':'Bill / Note','identifier',16],['documentKind','Document Type','text',18],['originalNumber','Original Document','identifier',16],['party',$ar?'Customer':'Vendor','text',27],['dueDate','Due Date','date',12],['reference','Reference','text',20],['displayStatus','Status','text',16],['foreignSubtotalCents','Subtotal','money',15],['foreignTaxCents','Tax Amount','money',14],['foreignTotalCents','Total Amount','money',15],['foreignBalanceCents','Outstanding','money',16],['foreignCurrency','Transaction Currency','text',12],['rate','Rate to Home','text',12],['homeCurrency','Home Currency','identifier',11],['termsDays',$ar?'Terms (Days From Dates)':'Terms (Days)','integer',15],['termsSource','Terms Source','text',20],['subtotalCents','Subtotal (Base)','money',15],['taxCents','Tax (Base)','money',14],['totalCents','Total (Base)','money',15],['balanceCents','Outstanding (Base)','money',16]]),$rows,$totals);
++    $m['title']=$ar?'Customer Invoice & Note Register':'Vendor Invoice & Note Register';
++    $m['totalsLabel']='All selected register rows, net of credit notes, including selected draft/void history';$m['controlTotals']['issuedNonvoid']=$active;$m['postingScope']='Invoice dates · Outstanding is current · Draft/void rows are not posted totals.';$m['foreignColumns']=['foreignSubtotalCents','foreignTaxCents','foreignTotalCents','foreignBalanceCents'];$m['rowCurrencyKey']='foreignCurrency';return $m;
++}
++/* R213: one document service. Returns the register rows for one side
++   (sale: invoices, customer credit and debit notes; purchase: bills,
++   supplier credit and debit notes). Every register, the combined document
++   register and the documents API read through this function. */
++function tegh_r213_side_rows(array $company,string $direction,array $p): array
++{
++    $d=['key'=>$direction==='sale'?'invoice-register':'bill-register'];
+     $ar=$d['key']==='invoice-register';$table=$ar?'invoices':'bills';$party=$ar?'customers':'vendors';$partyKey=$ar?'customer_id':'vendor_id';$date=$ar?'issue_date':'bill_date';$params=[$company['id'],$p['start'],$p['end']];$overdueOnly=$ar&&$p['status']==='overdue';
+     $where=tegh_report_status_sql_5980('d.status',$overdueOnly?'all':$p['status'],$ar?['draft','sent','paid','void']:['draft','submitted_for_approval','approved','open','paid','void'],$params);
+     if($p['partyId']!==''){$where.=" AND d.$partyKey=?";$params[]=$p['partyId'];}
+     $where.=tegh_report_search_sql_5980(['d.number','p.name','d.import_reference'],$p['q'],$params);
+     $termsSql=$ar?'NULL':'d.payment_terms_days';
+     $rows=tegh_report_query_5980("SELECT $termsSql termsDays,d.is_opening_document isOpeningDocument,d.id,d.number,d.$date date,d.due_date dueDate,p.name party,d.import_reference reference,d.status,d.currency foreignCurrency,d.exchange_rate_micros rateMicros,d.subtotal_cents subtotalCents,d.tax_cents taxCents,d.total_cents totalCents,d.balance_cents balanceCents,d.foreign_subtotal_cents foreignSubtotalCents,d.foreign_tax_cents foreignTaxCents,d.foreign_total_cents foreignTotalCents,d.foreign_balance_cents foreignBalanceCents,d.issued_journal_entry_id journalId FROM $table d JOIN $party p ON p.id=d.$partyKey AND p.company_id=d.company_id WHERE d.company_id=? AND d.$date BETWEEN ? AND ? $where ORDER BY d.$date,d.number,d.id",$params);
+-    $totals=['subtotalCents'=>0,'taxCents'=>0,'totalCents'=>0,'balanceCents'=>0];$active=['subtotalCents'=>0,'taxCents'=>0,'totalCents'=>0,'balanceCents'=>0];
+-    foreach($rows as &$r){foreach(['subtotalCents','taxCents','totalCents','balanceCents','foreignSubtotalCents','foreignTaxCents','foreignTotalCents','foreignBalanceCents'] as $key)$r[$key]=(int)$r[$key];foreach($totals as $key=>$unused){$totals[$key]+=$r[$key];if(in_array($r['status'],$ar?['sent','paid']:['open','paid'],true))$active[$key]+=$r[$key];}$r['documentDefinition']=$ar?'customer-invoice':'vendor-bill';$r['isOpeningDocument']=(bool)$r['isOpeningDocument'];$r['documentKind']=$r['isOpeningDocument']?'Opening balance':'Invoice';
++    foreach($rows as &$r){foreach(['subtotalCents','taxCents','totalCents','balanceCents','foreignSubtotalCents','foreignTaxCents','foreignTotalCents','foreignBalanceCents'] as $key)$r[$key]=(int)$r[$key];$r['documentDefinition']=$ar?'customer-invoice':'vendor-bill';$r['isOpeningDocument']=(bool)$r['isOpeningDocument'];$r['documentKind']=$r['isOpeningDocument']?'Opening balance':'Invoice';
+         // Sales invoices have no saved terms-days column: use document dates,
+         // never today's customer default. Vendor terms are saved on the bill.
+         if($ar){$r['termsDays']=null;if(!empty($r['date'])&&!empty($r['dueDate'])){try{$r['termsDays']=(int)(new DateTimeImmutable($r['date']))->diff(new DateTimeImmutable($r['dueDate']))->format('%r%a');}catch(Throwable $e){$r['termsDays']=null;}}}
+@@ -167,13 +183,9 @@ function tegh_report_documents_5980(array $company,array $d,array $p): array
+         $r['termsSource']=$ar?'Invoice / Due Dates':'Saved Invoice Terms';$r['displayStatus']=$ar&&$r['foreignBalanceCents']>0&&!empty($r['dueDate'])&&$r['dueDate']<canadian_today()&&in_array($r['status'],['sent','open'],true)?'Overdue':ucwords(str_replace('_',' ',(string)$r['status']));}unset($r);
+     // R119: one register per side for invoices, credit notes and debit notes.
+     $rows=tegh_report_documents_with_notes_r119($company,$ar,$p,$rows,$overdueOnly);
+-    $totals=['subtotalCents'=>0,'taxCents'=>0,'totalCents'=>0,'balanceCents'=>0];$active=['subtotalCents'=>0,'taxCents'=>0,'totalCents'=>0,'balanceCents'=>0];
+-    foreach($rows as $row)foreach($totals as $key=>$unused){$totals[$key]+=$row[$key];if(in_array($row['status'],$ar?['sent','paid','posted']:['open','paid','posted'],true))$active[$key]+=$row[$key];}
+-    if($overdueOnly){$rows=array_values(array_filter($rows,static fn(array $row): bool=>$row['displayStatus']==='Overdue'));$totals=['subtotalCents'=>0,'taxCents'=>0,'totalCents'=>0,'balanceCents'=>0];$active=['subtotalCents'=>0,'taxCents'=>0,'totalCents'=>0,'balanceCents'=>0];foreach($rows as $row)foreach($totals as $key=>$unused){$totals[$key]+=$row[$key];if(in_array($row['status'],['sent','paid'],true))$active[$key]+=$row[$key];}}
+     foreach($rows as &$r212){$r212['rate']=function_exists('tegh_r212_rate_text')?tegh_r212_rate_text((int)($r212['rateMicros']??1000000)?:1000000):'';$r212['homeCurrency']=(string)$company['currency'];unset($r212['rateMicros']);}unset($r212); // R212
+-    $m=tegh_report_model_5980($d,$company,$p,tegh_report_columns_5980([['date','Date','date',12],['number',$ar?'Document':'Bill / Note','identifier',16],['documentKind','Document Type','text',18],['originalNumber','Original Document','identifier',16],['party',$ar?'Customer':'Vendor','text',27],['dueDate','Due Date','date',12],['reference','Reference','text',20],['displayStatus','Status','text',16],['foreignSubtotalCents','Subtotal','money',15],['foreignTaxCents','Tax Amount','money',14],['foreignTotalCents','Total Amount','money',15],['foreignBalanceCents','Outstanding','money',16],['foreignCurrency','Transaction Currency','text',12],['rate','Rate to Home','text',12],['homeCurrency','Home Currency','identifier',11],['termsDays',$ar?'Terms (Days From Dates)':'Terms (Days)','integer',15],['termsSource','Terms Source','text',20],['subtotalCents','Subtotal (Base)','money',15],['taxCents','Tax (Base)','money',14],['totalCents','Total (Base)','money',15],['balanceCents','Outstanding (Base)','money',16]]),$rows,$totals);
+-    $m['title']=$ar?'Customer Invoice & Note Register':'Vendor Invoice & Note Register';
+-    $m['totalsLabel']='All selected register rows, net of credit notes, including selected draft/void history';$m['controlTotals']['issuedNonvoid']=$active;$m['postingScope']='Invoice dates · Outstanding is current · Draft/void rows are not posted totals.';$m['foreignColumns']=['foreignSubtotalCents','foreignTaxCents','foreignTotalCents','foreignBalanceCents'];$m['rowCurrencyKey']='foreignCurrency';return $m;
++    foreach($rows as &$r213){$r213['direction']=$direction;$r213['kind']=$r213['noteKind']??($direction==='sale'?'invoice':'bill');if(!empty($r213['noteId'])&&($r213['documentDefinition']??'')!=='accounting-note')$r213['kind']='customer_debit_document';}unset($r213);
++    return $rows;
+ }
+ /* R119: merge accounting notes into the invoice/bill register.
+    Credit notes (and supplier debit notes, which also reduce what is owed) are
+diff --git a/api/report_output_v5980.php b/api/report_output_v5980.php
+index 15e7a42..b3e3917 100644
+--- a/api/report_output_v5980.php
++++ b/api/report_output_v5980.php
+@@ -35,6 +35,7 @@ function tegh_report_definitions_5980(): array
+         'vendor-directory'=>['Vendor Directory','bills.view','directory','current','landscape'],
+         'invoice-register'=>['Customer Invoice & Note Register','invoices.view','documents','range','landscape'],
+         'bill-register'=>['Vendor Invoice & Note Register','bills.view','documents','range','landscape'],
++        'document-register'=>['Sales & Purchase Document Register','invoices.view','documents','range','landscape'], // R213
+         'expense-register'=>['Expense Register','bills.view','expenses','range','landscape'],
+         'bank-transactions'=>['Bank Transaction Report','banking.view','bank','range','landscape'],
+         'bank-general-ledger'=>['Bank General Ledger Report','banking.view','bank_ledger','range','landscape'],
+@@ -54,6 +55,7 @@ function tegh_report_definitions_5980(): array
+             'maxRows'=>TEGH_REPORT_LIMIT_5980,'completenessPolicy'=>'Fail explicitly before sealing when the complete result exceeds the bound.',
+             'disclosure'=>'Management report — unaudited'];
+         if(in_array($key,['customer-invoice','vendor-bill'],true))$definitions[$key]['permissions']=[$permission];
++        if($key==='document-register')$definitions[$key]['permissions']=['reports.view','invoices.view','bills.view']; // R213: both sides
+     }return $definitions;
+ }
+ function tegh_report_columns_5980(array $spec): array
+diff --git a/assets/tegh-gate-v5990.js b/assets/tegh-gate-v5990.js
+index ac0287b..2b5e459 100644
+--- a/assets/tegh-gate-v5990.js
++++ b/assets/tegh-gate-v5990.js
+@@ -3,7 +3,7 @@
+ 
+   const VERSION = '5.9.9';
+   const BUILD = '5990';
+-  const ASSET_REVISION = '5990-r212-reports';
++  const ASSET_REVISION = '5990-r213-documents';
+   const AUTH_CACHE_MS = 60000;
+   const POST_COMMIT_SESSION_GRACE_MS = 45000;
+   const RECOVERY_MARKER_KEY = 'tegh-session-recovery-v5990';
+diff --git a/assets/tegh-portal-v5990.js b/assets/tegh-portal-v5990.js
+index 8b2787b..5ddf21e 100644
+--- a/assets/tegh-portal-v5990.js
++++ b/assets/tegh-portal-v5990.js
+@@ -2574,6 +2574,7 @@ const TeghPortal = (() => {
+     {group:'Receivables',name:'Receivable Ageing',desc:'Open invoices grouped by overdue period.',action:()=>openAgeing('receivable','Reports')},
+     {group:'Receivables',name:'Customer Balances',desc:'Outstanding balances summarized by customer.',action:()=>openWorkspaceReport('customer-balances')},
+     {group:'Receivables',name:'Customer Invoice & Note Register',desc:'Invoices, credit notes and debit notes with totals and open balances.',action:()=>openInvoices({returnModule:'Reports',route:'report-invoice-register'})},
++    {group:'Receivables',name:'Sales & Purchase Document Register',desc:'Invoices, vendor bills and their credit and debit notes in one list, checked against the ledger.',action:()=>openTradeDocuments()},
+     {group:'Payables and Expenses',name:'Payable Ageing',desc:'Open vendor invoices grouped by overdue period.',action:()=>openAgeing('payable','Reports')},
+     {group:'Payables and Expenses',name:'Vendor Balances',desc:'Outstanding balances summarized by vendor.',action:()=>openWorkspaceReport('vendor-balances')},
+     {group:'Payables and Expenses',name:'Vendor Invoice & Note Register',desc:'Vendor invoices, supplier credit notes and debit notes with totals and open balances.',action:()=>openBills('','',{returnModule:'Reports',route:'report-bill-register'})},
+@@ -3080,6 +3081,46 @@ const TeghPortal = (() => {
+     },{module:returnModule,route:`report-bank-general-ledger-context:${encodeRouteContext({...context,bankAccountId:context.bankAccountId||'',currency:context.currency||''})}`,back:bankReportReturn(context),cache:false});
+   }
+   let lastBankReportContext={returnModule:'Banking'};
++  /* R213: one register for sales and purchases, read from the shared document
++     service (api/documents/trade). Editing still opens each document's own form. */
++  function openTradeDocuments(options={}){
++    const returnModule=options.returnModule||'Reports';
++    showPage('report-document-register','Sales & Purchase Document Register','Invoices, vendor bills and their credit and debit notes in one list, with each document checked against its ledger posting.',async body=>{
++      if(oneCompanyNotice(body,'The document register reads one company at a time.'))return;
++      const a=await auth(),company=companyAccess(a)||{},fiscalEnd=String(company.fiscalYearEnd||'12-31'),home=(await workspace()).organization?.currency||baseCur();
++      const period=standardPeriod('fiscal-ytd',fiscalEnd);
++      const state={direction:options.direction||'all',status:'all',start:period.start,end:period.end,q:''};
++      const openDoc=d=>{if(d.kind==='invoice'||d.kind==='customer_debit_document')return openInvoiceDetails(d.id);if(d.kind==='bill')return openDocumentView('bill',d.id);return openDocumentView('note',d.id,{side:d.direction==='purchase'?'vendor':'customer'})};
++      const problems={differs:'Ledger amount differs from the document',missing_entry:'No ledger entry found',no_control_account:'No receivable or payable control account'};
++      const render=async()=>{
++        body.innerHTML=`<section class="srp-card r213-documents"><form class="srp-report-period" data-r213-filter>
++          <label>Direction<select name="direction"><option value="all">Sales and purchases</option><option value="sale">Sales (customers)</option><option value="purchase">Purchases (vendors)</option></select></label>
++          <label>Status<select name="status"><option value="all">All</option><option value="draft">Draft</option><option value="paid">Paid</option><option value="void">Void</option></select></label>
++          <label>From<input name="start" type="date" required></label><label>To<input name="end" type="date" required></label>
++          <label>Search<input name="q" type="search" maxlength="200" placeholder="Number, customer or vendor"></label>
++          <button class="srp-btn">Show</button><button type="button" class="srp-btn secondary" data-r213-check>Check postings</button></form>
++          <div data-r213-check-result hidden></div><div class="srp-kpis" data-r213-kpis></div><div class="srp-table-wrap" data-r213-table><p>Loading…</p></div></section>`;
++        const form=$('[data-r213-filter]',body);Object.entries(state).forEach(([k,v])=>{if(form.elements[k])form.elements[k].value=v});
++        form.onsubmit=e=>{e.preventDefault();if(form.elements.start.value>form.elements.end.value){toast('Date Range Is Invalid','The From date must be on or before the To date.','error');return}Object.keys(state).forEach(k=>{if(form.elements[k])state[k]=form.elements[k].value});render()};
++        $('[data-r213-check]',body).onclick=async ev=>{const btn=ev.currentTarget,box=$('[data-r213-check-result]',body);btn.disabled=true;try{
++          const r=await api('documents/trade/check',{params:{direction:state.direction,start:state.start,end:state.end}});
++          const s=r.summary||{},bad=(r.exceptions||[]).filter(x=>problems[x.result]);
++          box.hidden=false;box.innerHTML=`<div class="srp-card r213-check ${bad.length?'warn':'ok'}" role="status" data-r213-check-status="${bad.length?'review':'ok'}"><b>${bad.length?`${bad.length} document${bad.length===1?'':'s'} need review`:'Every posted document matches its ledger entry'}</b>
++            <p>${esc(`${s.matches||0} match · ${s.not_posted||0} not posted (draft, awaiting approval or void) · ${s.opening_balance||0} opening balances · ${s.carried_by_document||0} debit notes carried by their invoice`)}</p>
++            ${bad.length?`<div class="srp-table-wrap"><table class="srp-table"><thead><tr><th>Document</th><th>Problem</th><th class="num">Expected (${esc(home)})</th><th class="num">Posted (${esc(home)})</th></tr></thead><tbody>${bad.map(x=>`<tr><td>${esc(x.number)}</td><td>${esc(problems[x.result])}</td><td class="num">${x.expectedCents==null?'':esc(money(x.expectedCents,home))}</td><td class="num">${x.postedCents==null?'':esc(money(x.postedCents,home))}</td></tr>`).join('')}</tbody></table></div>`:''}</div>`;
++        }catch(error){toast('Check unavailable',userFacingError(error,'The check did not run.'),'error')}finally{btn.disabled=false}};
++        const table=$('[data-r213-table]',body);
++        let data;try{data=await api('documents/trade',{params:{...state}})}catch(error){table.innerHTML=`<p class="srp-error">${esc(userFacingError(error,'The documents could not be loaded.'))}</p>`;return}
++        if(!body.isConnected)return;
++        const docs=data.documents||[],sum=(dir,key)=>docs.filter(d=>d.direction===dir&&!['draft','void'].includes(d.status)).reduce((t,d)=>t+Number(d[key]||0),0);
++        $('[data-r213-kpis]',body).innerHTML=[['Documents',String(docs.length)],...(state.direction!=='purchase'?[['Sales, net of credit notes',money(sum('sale','totalCents'),home)],['Owed by customers',money(sum('sale','balanceCents'),home)]]:[]),...(state.direction!=='sale'?[['Purchases, net of credit notes',money(sum('purchase','totalCents'),home)],['Owed to vendors',money(sum('purchase','balanceCents'),home)]]:[])].map(([l,v])=>`<div class="srp-kpi"><small>${esc(l)}</small><b>${esc(v)}</b></div>`).join('');
++        table.innerHTML=docs.length?`<table class="srp-table"><thead><tr><th>Date</th><th>Document</th><th>Type</th><th>Customer / Vendor</th><th>Status</th><th class="num">Total (Transaction Currency)</th><th>Transaction Currency</th><th>Rate to Home</th><th class="num">Total (${esc(home)})</th><th class="num">Outstanding (${esc(home)})</th></tr></thead><tbody>${docs.map((d,i)=>`<tr class="r213-${esc(d.direction)}"><td>${esc(date(d.date))}</td><td><button type="button" class="srp-link" data-r213-open="${i}">${esc(d.number)}</button></td><td>${esc(d.kindLabel)}${d.originalNumber?` <small>for ${esc(d.originalNumber)}</small>`:''}</td><td>${esc(d.party)}</td><td>${esc(d.displayStatus)}</td><td class="num">${esc(money(d.foreignTotalCents,d.currency))}</td><td>${esc(d.currency)}</td><td>${esc(d.rate)}</td><td class="num">${esc(money(d.totalCents,home))}</td><td class="num">${esc(money(d.balanceCents,home))}</td></tr>`).join('')}</tbody></table>`:'<p>No documents in this period.</p>';
++        $$('[data-r213-open]',body).forEach(b=>b.onclick=()=>openDoc(docs[Number(b.dataset.r213Open)]));
++        setPageReportOutput(body,{route:'report-document-register',params:{start:state.start,end:state.end,...(state.status!=='all'?{status:state.status}:{}),...(state.q?{q:state.q}:{})}});
++      };
++      await render();
++    },{module:returnModule,route:'report-document-register'});
++  }
+   function openWorkspaceReport(kind,initialContext='Reports'){
+     const reportContext=typeof initialContext==='string'?{returnModule:initialContext}:{...(initialContext||{})},returnModule=reportContext.returnModule||'Reports';
+     if(kind==='bank-reconciliation')return openBankReconciliationReport(returnModule);
+@@ -9561,7 +9602,7 @@ const TeghPortal = (() => {
+       const direct={
+         customers:()=>openCustomers(),'customer-invoice':()=>openCustomerInvoice(),invoices:()=>openInvoices(),'customer-notes':()=>openAccountingNotes('customer'),'customer-payments':()=>openPayments('customer'),products:()=>openProducts(),'ledger-customer':()=>openLedgers('customer'),'aging-receivable':()=>openAgeing('receivable'),
+         vendors:()=>openVendors(),bills:()=>openBills(),'vendor-notes':()=>openAccountingNotes('vendor'),'vendor-payments':()=>openPayments('vendor'),'ledger-vendor':()=>openLedgers('vendor'),'aging-payable':()=>openAgeing('payable'),
+-        'expense-register':()=>openExpenseVouchers(),'expense-vouchers':()=>openExpenseVouchers(),'report-invoice-register':()=>openInvoices({returnModule:'Reports',route:'report-invoice-register'}),'report-bill-register':()=>openBills('','',{returnModule:'Reports',route:'report-bill-register'}),'bank-review':()=>openBankReconciliation('','','','post'),'bank-transactions':()=>openImportedTransactions(),'financial-accounts':()=>openFinancialAccounts(),'bank-reconciliation':()=>openBankReconciliation(),'bank-reconciliation-complete':()=>openBankReconciliationCompletion(),'bank-imports':()=>openCurrentStatementImporter(),'bank-transfers':()=>openBankTransfers(),'gl-journal-entry':()=>openManualJournals(),
++        'expense-register':()=>openExpenseVouchers(),'expense-vouchers':()=>openExpenseVouchers(),'report-invoice-register':()=>openInvoices({returnModule:'Reports',route:'report-invoice-register'}),'report-document-register':()=>openTradeDocuments(),'report-bill-register':()=>openBills('','',{returnModule:'Reports',route:'report-bill-register'}),'bank-review':()=>openBankReconciliation('','','','post'),'bank-transactions':()=>openImportedTransactions(),'financial-accounts':()=>openFinancialAccounts(),'bank-reconciliation':()=>openBankReconciliation(),'bank-reconciliation-complete':()=>openBankReconciliationCompletion(),'bank-imports':()=>openCurrentStatementImporter(),'bank-transfers':()=>openBankTransfers(),'gl-journal-entry':()=>openManualJournals(),
+         'opening-balances':()=>openOpeningBalances(),'data-import':()=>openDataImport(),'day-book':()=>openDayBook(),'trial-balance-general-ledger':()=>openPeriodTrialBalance('general-ledger','General ledger'),'trial-balance-receivables':()=>openPeriodTrialBalance('receivables','Receivables'),'trial-balance-payables':()=>openPeriodTrialBalance('payables','Payables'),
+         'payroll-quick-calculator':()=>openPayrollQuickCalculator(),'payroll-employees':()=>openPayrollManager('employees'),'payroll-runs':()=>openPayrollManager('runs'),'payroll-run-edit':()=>openPayrollManager('runs'),'payroll-history':()=>openPayrollHistory(),'payroll-verification':()=>openPayrollVerification(),'payroll-remittance':()=>openPayrollRemittance(),
+         'bookkeeping-workspace':()=>openBookkeepingWorkspace(),'guided-bookkeeping':()=>openGuidedBookkeeping(),'guided-review':()=>openGuidedTransactionQueue(),'guided-month-end':()=>openGuidedMonthEnd(),'guided-statements':()=>openGuidedStatements(),'guided-financial-statements':()=>openGuidedFinancialStatements(),'agent-center':()=>openAgentCenter(),'payroll-tax-center':()=>openPayrollTaxCenter(),'document-intake':()=>openDocumentIntake(),'collection-drafts':()=>openCollectionDrafts(),'month-end-close':()=>openMonthEndClose(),'native-agent-settings':()=>openNativeAgentSettings(),'reports-centre':()=>openReportsDashboard(),'financial-analyst':()=>openFinancialAnalyst(),'financial-trial-balance':()=>openPeriodTrialBalance('general-ledger','Reports'),'cash-flow':()=>openCashFlow(),'cash-forecast':()=>openFlexibleCashForecast(),'report-gl-account-ledger':()=>openGlAccountLedger('','Reports'),'report-inventory':()=>openInventoryReport(),'account-access':()=>openAccount(),'bookkeeping-mode-settings':()=>openBookkeepingModeSettings(),'requested-downloads':()=>openRequestedDownloads(),'workspace-preferences':()=>openWorkspacePreferences(),'tegh-preferences':()=>openTeghPreferences(),'tegh-connections':()=>openTeghConnections(),'tegh-ai-licences':()=>openTeghAiLicences(),'tegh-learned-rules':()=>openTeghLearnedRules(),'tegh-improvement-lab':()=>openTeghImprovementLab(),'sales-purchase-defaults':()=>openSalesPurchaseDefaults(),'company-setup':()=>openCompanySetup(),'insights':()=>openInsights(),'company-details':()=>openCompanyDetails(),'india-masters':()=>openIndiaMasters(),'gst-summary':()=>openGstSummary(),'gst-returns':()=>openGstReturns(),'india-payroll':()=>openIndiaPayroll(),'india-tds':()=>openIndiaTds(),'india-home':()=>openIndiaHome(),'india-help':()=>openIndiaHelp(),'sales-tax-rates':()=>openSalesTaxRates(),'tax-codes':()=>openTaxCodes(),'invoice-templates':()=>openInvoiceTemplates(),'company-create':()=>openCreateCompany(),'company-delete':()=>openAccount(),backup:()=>openBackup(),users:()=>openUsers(),rates:()=>openRates(),currencies:()=>openCurrencies(),'period-locking':()=>openPeriodLocks(),support:()=>openSupport(),faq:()=>openFaq(),'tutorial-hub':()=>openTutorialHub(),'audit-history':()=>openAuditHistory(),
+@@ -9696,6 +9737,7 @@ const TeghPortal = (() => {
+     // R187.
+     openJournalEntry,openInterbankJournal,openReportsDashboard,openBankReconciliationCompletion,openBankReconciliationReport,openDocumentEditor,openDocumentView,openGifiReport,openDayBook,openIndiaMasters,openGstSummary,openGstReturns,openIndiaPayroll,openIndiaGstSetup,openIndiaTaxSetup,openIndiaPayrollSetup,openIndiaTds,openIndiaHome,openIndiaHelp,openCompanyDetails,openCompanySetup,openCustomers,
+     openGuidedStatements,openGuidedMapping,openConnectAccountant,
++    openTradeDocuments, // R213
+     quickActions:quickActionService
+   };
+ })();
+diff --git a/assets/tegh-preflight-v5990.js b/assets/tegh-preflight-v5990.js
+index 3262a4b..def0404 100644
+--- a/assets/tegh-preflight-v5990.js
++++ b/assets/tegh-preflight-v5990.js
+@@ -44,7 +44,7 @@
+     // R141: invitation and password-reset tokens arrive after '#'.
+     new URLSearchParams((location.hash || '').replace(/^#/, '')).forEach((value, key) => { if (['accountSetup','passwordReset'].includes(key) && !params.has(key)) params.set(key, value); });
+     const version = '5990';
+-    const assetRevision = '5990-r212-reports';
++    const assetRevision = '5990-r213-documents';
+     const signedOut = params.get('signed-out') === '1';
+     if (signedOut) {
+       document.documentElement.dataset.signedOut = '1';
+diff --git a/assets/tegh-professional-output-v5990.js b/assets/tegh-professional-output-v5990.js
+index cb236bc..8da5e81 100644
+--- a/assets/tegh-professional-output-v5990.js
++++ b/assets/tegh-professional-output-v5990.js
+@@ -161,7 +161,7 @@
+     'financial-profit-loss':'profit-loss','financial-balance-sheet':'balance-sheet','financial-trial-balance':'trial-balance','trial-balance-general-ledger':'trial-balance','trial-balance-receivables':'ar-trial-balance','trial-balance-payables':'ap-trial-balance',
+     'cash-flow':'cash-flow','day-book':'day-book','report-general-ledger':'general-ledger','gl-account-ledger':'gl-account-ledger','advanced-budgets':'budget-vs-actual','advanced-assets':'fixed-assets','cash-forecast':'cash-forecast',
+     'report-audit-trail':'audit-history','report-tax-summary':'tax-summary','report-currency-exposure':'currency-exposure','report-bank-reconciliation':'reconciliation-summary',
+-    'report-invoice-register':'invoice-register','report-bill-register':'bill-register','report-expense-register':'expense-register','report-bank-transactions':'bank-transactions','report-bank-general-ledger':'bank-general-ledger',
++    'report-invoice-register':'invoice-register','report-document-register':'document-register','report-bill-register':'bill-register','report-expense-register':'expense-register','report-bank-transactions':'bank-transactions','report-bank-general-ledger':'bank-general-ledger',
+     'invoices':'invoice-register','bills':'bill-register','expenses':'expense-register','customers':'customer-directory','vendors':'vendor-directory',
+     'ledger-customer':'customer-ledger','ledger-vendor':'vendor-ledger','ar-aging':'ar-ageing','ap-aging':'ap-ageing','aging-ar':'ar-ageing','aging-ap':'ap-ageing',
+     'report-customer-balances':'customer-balances','report-vendor-balances':'vendor-balances','payroll-history':'payroll-runs','payroll-runs':'payroll-runs','inventory':'inventory',
+diff --git a/assets/tegh-registers-r23.js b/assets/tegh-registers-r23.js
+index 66d3962..a13bc9c 100644
+--- a/assets/tegh-registers-r23.js
++++ b/assets/tegh-registers-r23.js
+@@ -44,7 +44,7 @@
+     if(s.sort){const {key,dir}=s.sort,c=s.columns.find(c=>c.key===key),groups=[...new Set(s.entries.map(e=>String(e.row[s.m.groupBy]??'')))];rows=rows.slice().sort((a,b)=>{if(s.m.groupBy){const g=groups.indexOf(String(a.row[s.m.groupBy]??''))-groups.indexOf(String(b.row[s.m.groupBy]??''));if(g)return g;}const av=a.row[key],bv=b.row[key];if(av==null)return bv==null?a.index-b.index:1;if(bv==null)return -1;return (isNumeric(c)?Number(av)-Number(bv):String(av).localeCompare(String(bv),undefined,{numeric:true}))*dir||a.index-b.index;});}
+     return rows;
+   }
+-  function defaults(m){const keys=m.columns.filter(c=>c?.key).map(c=>c.key);if(['invoice-register','bill-register'].includes(m.definitionKey))return ['number','documentKind','originalNumber','party','date','dueDate','foreignCurrency','foreignTaxCents','foreignTotalCents','foreignBalanceCents','rate','homeCurrency','totalCents','balanceCents','displayStatus','status'].filter(k=>keys.includes(k)).concat(!keys.includes('foreignTotalCents')?['totalCents','balanceCents'].filter(k=>keys.includes(k)):[]).filter((k,i,a)=>a.indexOf(k)===i);
++  function defaults(m){const keys=m.columns.filter(c=>c?.key).map(c=>c.key);if(['invoice-register','bill-register','document-register'].includes(m.definitionKey))return ['number','documentKind','originalNumber','party','date','dueDate','foreignCurrency','foreignTaxCents','foreignTotalCents','foreignBalanceCents','rate','homeCurrency','totalCents','balanceCents','displayStatus','status'].filter(k=>keys.includes(k)).concat(!keys.includes('foreignTotalCents')?['totalCents','balanceCents'].filter(k=>keys.includes(k)):[]).filter((k,i,a)=>a.indexOf(k)===i);
+     if(m.definitionKey==='bank-transactions')return ['date','bankAccount','description','reference','currency','moneyOutCents','moneyInCents','balanceCents','rate','homeAmountCents','accountName','status'].filter(k=>keys.includes(k));
+     if(m.definitionKey==='bank-general-ledger')return ['date','voucher','reference','description','txnCurrency','txnDebitCents','txnCreditCents','rate','debitCents','creditCents','balanceCents'].filter(k=>keys.includes(k));
+     if(m.definitionKey==='profit-loss')return keys.filter(k=>k!==m.groupBy);return keys.filter(k=>k!==m.groupBy);
+@@ -112,15 +112,15 @@
+     const widths=new Map();let used=0;for(const c of columns){const w=desired(c);widths.set(c.key,w);used+=w;}
+     return {mobile,shown:columns,spill:[],widths,total:used+40+114};
+   }
+-  function cellContent(s,row,c){const text=display(s.m,row,c);if(c.key==='number'&&isNoteRow(row))return button(text,()=>openNote(s,row),{'class':'r23-record-link','aria-label':'View note '+text,'data-tegh-route':'document-view:note:'+String(row.noteId||row.id||''),title:'Ctrl+click to open in a new tab'});if(c.key==='number'&&s.m.definitionKey==='invoice-register')return button(text,()=>openInvoice(s,row),{'class':'r23-record-link','aria-label':'Open invoice '+text,'data-tegh-route':'invoice-detail:'+String(documentID(row)||''),title:'Ctrl+click to open in a new tab'});
++  function cellContent(s,row,c){const text=display(s.m,row,c);if(c.key==='number'&&isNoteRow(row))return button(text,()=>openNote(s,row),{'class':'r23-record-link','aria-label':'View note '+text,'data-tegh-route':'document-view:note:'+String(row.noteId||row.id||''),title:'Ctrl+click to open in a new tab'});if(c.key==='number'&&s.m.definitionKey==='document-register')return button(text,()=>{const P=window.TeghPortal,id=documentID(row);if(row.direction==='purchase')P?.openDocumentView?.('bill',id);else P?.openInvoiceDetails?.(id);},{'class':'r23-record-link','aria-label':'Open '+text,'data-tegh-route':(row.direction==='purchase'?'document-view:bill:':'invoice-detail:')+String(documentID(row)||''),title:'Ctrl+click to open in a new tab'}); /* R213 */if(c.key==='number'&&s.m.definitionKey==='invoice-register')return button(text,()=>openInvoice(s,row),{'class':'r23-record-link','aria-label':'Open invoice '+text,'data-tegh-route':'invoice-detail:'+String(documentID(row)||''),title:'Ctrl+click to open in a new tab'});
+     if(c.key==='status'||c.key==='displayStatus'){const wrap=el('span','r23-status-group'),span=el('span','r23-status-pill',text);span.dataset.state=String(row.displayStatus||row.status||'').toLowerCase();wrap.append(span);if(row.isOpeningDocument)wrap.append(el('small','r23-opening-label','Opening Balance'));return wrap;}return document.createTextNode(text);}
+   function openInvoice(s,row){try{assertActive(s);const id=documentID(row);if(!id)throw Error('This invoice has no document identifier. Reload the register.');const f=$('[data-invoice-filter]',s.page),options={focusId:id,state:f?Object.fromEntries(new FormData(f)):{},view:{page:s.number,size:s.size},scroll:s.scroll?.scrollTop||0};viewCache.set(s.key||s.m.companyId+':'+s.m.definitionKey,{filters:structuredClone(s.filters),sort:s.sort?{...s.sort}:null,number:s.number});const open=window.TeghPortal?.openInvoiceDetails;if(typeof open!=='function')throw Error('Invoice details are temporarily unavailable.');open(id,options);}catch(e){status(s,e.message);}}
+   /* R119: the invoice registers also list credit and debit notes. A note row has
+      no invoice PDF; it opens the side's Credit/Debit Note tab instead. */
+   function isNoteRow(r){return r?.documentDefinition==='accounting-note';}
+   /* R165: "View note" opens the note itself; before, it re-opened the note register with the row highlighted. */
+-  function openNote(s,row){try{assertActive(s);const open=window.TeghPortal?.openDocumentView;if(typeof open!=='function')throw Error('Credit and debit notes are temporarily unavailable.');open('note',String(row.noteId||row.id||''),{side:s.m.definitionKey==='bill-register'?'vendor':'customer'});}catch(e){status(s,e.message);}}
+-  function openNoteRegister(s,row){try{assertActive(s);const open=window.TeghPortal?.openAccountingNotes;if(typeof open!=='function')throw Error('Credit and debit notes are temporarily unavailable.');open(s.m.definitionKey==='bill-register'?'vendor':'customer',String(row.noteKind||''),'',String(row.noteId||row.id||''));}catch(e){status(s,e.message);}}
++  function openNote(s,row){try{assertActive(s);const open=window.TeghPortal?.openDocumentView;if(typeof open!=='function')throw Error('Credit and debit notes are temporarily unavailable.');open('note',String(row.noteId||row.id||''),{side:s.m.definitionKey==='bill-register'||row.direction==='purchase'?'vendor':'customer'});}catch(e){status(s,e.message);}}
++  function openNoteRegister(s,row){try{assertActive(s);const open=window.TeghPortal?.openAccountingNotes;if(typeof open!=='function')throw Error('Credit and debit notes are temporarily unavailable.');open(s.m.definitionKey==='bill-register'||row.direction==='purchase'?'vendor':'customer',String(row.noteKind||''),'',String(row.noteId||row.id||''));}catch(e){status(s,e.message);}}
+   function openBill(s,id){try{assertActive(s);const open=window.TeghPortal?.openDocumentView;if(typeof open!=='function')throw Error('Vendor invoice details are temporarily unavailable.');if(!id)throw Error('This vendor invoice has no document identifier. Reload the register.');open('bill',id,{module:'Reports'});}catch(e){status(s,e.message);}}
+   function rowActions(s,entry,anchor,options={}){try{assertActive(s);menu(s,anchor,p=>{const r=entry.row,id=documentID(r);if(options.details){const open=s.expanded.has(entry.id);p.append(button(open?'Hide record details':'Show record details',()=>{open?s.expanded.delete(entry.id):s.expanded.add(entry.id);closeLayers(s);render(s);}));}const portal=window.TeghPortal,bills=s.m.definitionKey==='bill-register',live=String(r?.status||'').toLowerCase()!=='void';
+       /* R151: Edit opens the document on the main screen (no pop-up). Drafts edit in full; issued documents edit their dates and notes. */
+@@ -164,8 +164,8 @@
+     const docKind=id=>String(id||'').startsWith('bill_')?'bill':String(id||'').startsWith('invoice_')?'invoice':'';
+     const viewDoc=(id,primary=true)=>{const k=docKind(id);if(k==='invoice')add('View invoice',()=>P.openInvoiceDetails(id),primary);else if(k==='bill')add('View vendor invoice',()=>P.openDocumentView('bill',id),primary)};
+     if(!rows.length)return acts;
+-    if(key==='invoice-register'||key==='bill-register'){
+-      const vendor=key==='bill-register',side=vendor?'vendor':'customer';
++    if(key==='invoice-register'||key==='bill-register'||key==='document-register'){
++      const vendor=key==='bill-register'||(key==='document-register'&&one?.direction==='purchase'),side=vendor?'vendor':'customer'; // R213
+       if(one){const r=one,id=documentID(r),state=lower(r.status),open=Number(r.foreignBalanceCents??r.balanceCents??0)>0;
+         if(isNoteRow(r)){add('View note',()=>openNote(s,r),true);if(state==='draft'){const noteId=String(r.noteId||r.id||'');add('Post note',()=>{openNoteRegister(s,r);clickWhenReady(`[data-note-post="${CSS.escape(noteId)}"]`)});}}
+         else if(!vendor){add('View invoice',()=>P.openInvoiceDetails(id),true);if(state==='draft'){add('Edit',()=>{P.openInvoiceDetails(id);clickWhenReady(/^Edit$/)});add('Record and Post',()=>{P.openInvoiceDetails(id);clickWhenReady(/^Record and Post/)});}
+diff --git a/assets/tegh-theme-r203.css b/assets/tegh-theme-r203.css
+index c35d3ec..23fa46d 100644
+--- a/assets/tegh-theme-r203.css
++++ b/assets/tegh-theme-r203.css
+@@ -3061,3 +3061,8 @@ html[data-tegh-design] body .sr-gate-story :is(p, small) { color: rgba(233, 228,
+ html[data-tegh-design] body .sidebar :is(nav > button, nav > a, nav .srp-nav-parent, .side-foot > button):not(.active):not([aria-current="page"]) { color: var(--rail-ink) !important; }
+ /* R209: dashboard chart axis labels inherited a slate blue (#344d6b) */
+ html[data-tegh-design] body .r17-dashboard svg text { fill: var(--secondary-ink) !important; color: var(--secondary-ink) !important; }
++
++/* R213: document views (invoice, vendor invoice, notes) kept white panels in dark mode,
++   leaving light text on white. Panels follow the theme surface. */
++html[data-tegh-theme="dark"] :is(.r19-detail-grid,.r19-detail-summary,.r19-invoice-lines,.r19-detail-grid .srp-table,.r19-invoice-lines .srp-table){background:var(--card)!important;border-color:var(--edge)!important;color:var(--graphite)}
++html[data-tegh-theme="dark"] .r19-detail-summary .r19-outstanding{background:var(--inset)!important}

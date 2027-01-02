@@ -1,0 +1,27 @@
+56 screens, 325 labels, 0 page errors
+57 screens, 316 labels, 0 page errors
+56 screens, 325 labels, 0 page errors
+57 screens, 316 labels, 0 page errors
+restored
+ca page errors 0 0 []
+  DIFF Banking › Reconcile Account 4 4
+    r233: <label><span class="srp-label-text">Period Start<span class="srp-required-marker" title="Mandatory field" aria-label="Mandatory field">•</span></span><input type="date" name="start" required="" aria-required="true"></lab
+    p3:   <label><span class="srp-label-text">Period start<span class="srp-required-marker" title="Mandatory field" aria-label="Mandatory field">•</span></span><input type="date" name="start" required="" aria-required="true"></lab
+  DIFF Banking › Bank Reconciliation 15 15
+    r233: <label class="grow"><span class="srp-label-text">Financial Account<span class="srp-required-marker" title="Mandatory field" aria-label="Mandatory field">•</span></span><select name="bankAccountId" required="" aria-requir
+    p3:   <label class="grow"><span class="srp-label-text">Financial account<span class="srp-required-marker" title="Mandatory field" aria-label="Mandatory field">•</span></span><select name="bankAccountId" required="" aria-requir
+  DIFF Inventory › Inventory Valuation 1 1
+    r233: <label><span class="srp-label-text">As Of<span class="srp-required-marker" title="Mandatory field" aria-label="Mandatory field">•</span></span><input name="asOf" type="date" required="" aria-required="true"></label>
+    p3:   <label><span class="srp-label-text">As of<span class="srp-required-marker" title="Mandatory field" aria-label="Mandatory field">•</span></span><input name="asOf" type="date" required="" aria-required="true"></label>
+ca labels compared 325 screens differing 3
+ine page errors 0 0 []
+  DIFF Banking › Reconcile Account 4 4
+    r233: <label><span class="srp-label-text">Period Start<span class="srp-required-marker" title="Mandatory field" aria-label="Mandatory field">•</span></span><input type="date" name="start" required="" aria-required="true"></lab
+    p3:   <label><span class="srp-label-text">Period start<span class="srp-required-marker" title="Mandatory field" aria-label="Mandatory field">•</span></span><input type="date" name="start" required="" aria-required="true"></lab
+  DIFF Banking › Bank Reconciliation 15 15
+    r233: <label class="grow"><span class="srp-label-text">Financial Account<span class="srp-required-marker" title="Mandatory field" aria-label="Mandatory field">•</span></span><select name="bankAccountId" required="" aria-requir
+    p3:   <label class="grow"><span class="srp-label-text">Financial account<span class="srp-required-marker" title="Mandatory field" aria-label="Mandatory field">•</span></span><select name="bankAccountId" required="" aria-requir
+  DIFF Inventory › Inventory Valuation 1 1
+    r233: <label><span class="srp-label-text">As Of<span class="srp-required-marker" title="Mandatory field" aria-label="Mandatory field">•</span></span><input name="asOf" type="date" required="" aria-required="true"></label>
+    p3:   <label><span class="srp-label-text">As of<span class="srp-required-marker" title="Mandatory field" aria-label="Mandatory field">•</span></span><input name="asOf" type="date" required="" aria-required="true"></label>
+ine labels compared 316 screens differing 3

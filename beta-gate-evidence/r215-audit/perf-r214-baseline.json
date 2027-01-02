@@ -1,0 +1,132 @@
+{
+ "company": "company_320c0facd0fa0080a689b52046601e85",
+ "api": {
+  "auth/me": {
+   "status": 200,
+   "medianMs": 28,
+   "bytes": 131805
+  },
+  "workspace": {
+   "status": 200,
+   "medianMs": 105,
+   "bytes": 56767
+  },
+  "workspace/summary": {
+   "status": 200,
+   "medianMs": 12,
+   "bytes": 3393
+  },
+  "dashboard/summary": {
+   "status": 403,
+   "medianMs": 11,
+   "bytes": 103
+  },
+  "invoices": {
+   "status": 405,
+   "medianMs": 9,
+   "bytes": 59
+  },
+  "bills": {
+   "status": 405,
+   "medianMs": 8,
+   "bytes": 59
+  },
+  "bank-transactions/list": {
+   "status": 200,
+   "medianMs": 25,
+   "bytes": 32672
+  },
+  "journals": {
+   "status": 405,
+   "medianMs": 9,
+   "bytes": 59
+  },
+  "professional-output/v5980/trial-balance?start=2026-01-01&end=2026-12-31": {
+   "status": 200,
+   "medianMs": 19,
+   "bytes": 5198
+  },
+  "professional-output/v5980/balance-sheet?asOf=2026-12-31": {
+   "status": 200,
+   "medianMs": 27,
+   "bytes": 3942
+  },
+  "professional-output/v5980/profit-loss?start=2026-01-01&end=2026-12-31": {
+   "status": 200,
+   "medianMs": 18,
+   "bytes": 7981
+  },
+  "professional-output/v5980/general-ledger?start=2026-01-01&end=2026-12-31": {
+   "status": 200,
+   "medianMs": 23,
+   "bytes": 19731
+  },
+  "professional-output/v5980/day-book?start=2026-01-01&end=2026-12-31": {
+   "status": 200,
+   "medianMs": 27,
+   "bytes": 25150
+  },
+  "professional-output/v5980/invoice-register?start=2026-01-01&end=2026-12-31": {
+   "status": 200,
+   "medianMs": 21,
+   "bytes": 4643
+  },
+  "professional-output/v5980/ar-ageing?asOf=2026-12-31": {
+   "status": 200,
+   "medianMs": 26,
+   "bytes": 4095
+  },
+  "documents/trade?start=2026-01-01&end=2026-12-31": {
+   "status": 200,
+   "medianMs": 12,
+   "bytes": 85
+  }
+ },
+ "loads": [
+  {
+   "usableMs": 2703,
+   "settledMs": 2704,
+   "requests": 19,
+   "apiCalls": 12,
+   "kb": 650,
+   "heapMb": 13,
+   "nav": {
+    "reports": 90,
+    "customers": 79,
+    "invoices": 49,
+    "dayBook": 45
+   },
+   "errors": []
+  },
+  {
+   "usableMs": 1275,
+   "settledMs": 1276,
+   "requests": 30,
+   "apiCalls": 11,
+   "kb": 884,
+   "heapMb": 13,
+   "nav": {
+    "reports": 103,
+    "customers": 66,
+    "invoices": 34,
+    "dayBook": 34
+   },
+   "errors": []
+  },
+  {
+   "usableMs": 1322,
+   "settledMs": 1322,
+   "requests": 22,
+   "apiCalls": 11,
+   "kb": 791,
+   "heapMb": 12,
+   "nav": {
+    "reports": 129,
+    "customers": 60,
+    "invoices": 43,
+    "dayBook": 36
+   },
+   "errors": []
+  }
+ ]
+}

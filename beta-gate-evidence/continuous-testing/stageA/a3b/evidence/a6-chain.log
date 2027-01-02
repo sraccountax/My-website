@@ -1,0 +1,34 @@
+{"important":2901,"removed":727,"left":2174,"keptBySetProbe":500}
+ca-light-1440: rc=0 77 screens (0 skipped), 165640 elements, 2635 distinct styles → /srv/gate2/styles/cand6/ca-light-1440.json.gz
+ca-dark-1440: rc=0 77 screens (0 skipped), 165640 elements, 2722 distinct styles → /srv/gate2/styles/cand6/ca-dark-1440.json.gz
+ca-light-390: rc=0 67 screens (0 skipped), 149149 elements, 2544 distinct styles → /srv/gate2/styles/cand6/ca-light-390.json.gz
+ca-dark-390: rc=0 67 screens (0 skipped), 149139 elements, 2592 distinct styles → /srv/gate2/styles/cand6/ca-dark-390.json.gz
+ca-light-768: rc=0 67 screens (0 skipped), 149165 elements, 2627 distinct styles → /srv/gate2/styles/cand6/ca-light-768.json.gz
+ca-light-1920: rc=0 77 screens (0 skipped), 165795 elements, 2616 distinct styles → /srv/gate2/styles/cand6/ca-light-1920.json.gz
+guided-light-1440: rc=0 45 screens (0 skipped), 100184 elements, 1591 distinct styles → /srv/gate2/styles/cand6/guided-light-1440.json.gz
+guided-dark-390: rc=0 54 screens (0 skipped), 118473 elements, 2110 distinct styles → /srv/gate2/styles/cand6/guided-dark-390.json.gz
+uk-light-1440: rc=0 76 screens (0 skipped), 69071 elements, 2115 distinct styles → /srv/gate2/styles/cand6/uk-light-1440.json.gz
+ine-light-1440: rc=0 77 screens (0 skipped), 70520 elements, 2136 distinct styles → /srv/gate2/styles/cand6/ine-light-1440.json.gz
+a3b-done snap cand6 02:34
+diff written
+q7 base light-1440: 56 screens to /srv/gate2/styles/q78r247/q7-base-light-1440
+q7 base dark-1440: 56 screens to /srv/gate2/styles/q78r247/q7-base-dark-1440
+q7 base light-390: 56 screens to /srv/gate2/styles/q78r247/q7-base-light-390
+q7 base light-768: 56 screens to /srv/gate2/styles/q78r247/q7-base-light-768
+q7 base light-1920: 56 screens to /srv/gate2/styles/q78r247/q7-base-light-1920
+q8 base light: 56 screens; rules violated: 0
+q8 base dark: 56 screens; rules violated: 0
+q7 c6 light-1440: 56 screens to /srv/gate2/styles/q78r247/q7-c6-light-1440
+q7 c6 dark-1440: 56 screens to /srv/gate2/styles/q78r247/q7-c6-dark-1440
+q7 c6 light-390: 56 screens to /srv/gate2/styles/q78r247/q7-c6-light-390
+q7 c6 light-768: 56 screens to /srv/gate2/styles/q78r247/q7-c6-light-768
+q7 c6 light-1920: 56 screens to /srv/gate2/styles/q78r247/q7-c6-light-1920
+q8 c6 light: 56 screens; rules violated: 0
+q8 c6 dark: 56 screens; rules violated: 0
+q7diff light-1440: {"same":56}
+q7diff dark-1440: {"same":56}
+q7diff light-390: {"same":56}
+q7diff light-768: {"same":56}
+q7diff light-1920: {"same":56}
+q78-done 03:05
+a6-chain-done 03:05

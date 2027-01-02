@@ -1,0 +1,4 @@
+zip: /srv/pkg-r253/Tegh-test-r253.zip
+66a10f50519bc794fc3ffad65c49bcd0bdac9499dbc202f71e5c0b5913a9a54c  /srv/pkg-r253/Tegh-test-r253.zip
+tag: r253a
+FILE-MANIFEST: all 505 entries OK

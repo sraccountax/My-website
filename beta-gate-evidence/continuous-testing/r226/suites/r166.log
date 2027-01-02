@@ -1,0 +1,10 @@
+PASS     TB-01      Top navigation: the bar is the sidebar colour with light text (contrast at least 7:1) | bar rgb(46, 45, 43) · sidebar rgb(46, 45, 43) · text color(srgb 0.913726 0.894118 0.866667 / 0.88) · contrast 10.9:1
+PASS     TB-02      Top navigation: the current page is highlighted in the sidebar's active colour | {"top":"rgb(136, 71, 33)","side":"rgb(136, 71, 33)"}
+PASS     DD-01      Top bar menu (first module on the bar) is painted in one place | 468,53
+PASS     DD-02      Profile menu is painted in one place | 864,53
+PASS     DD-03      Invoice details › Document menu is painted in one place (it used to appear about 180 px to | 1004,106
+PASS     DD-04      Customers › row menu is painted in one place | 694,106
+PASS     DD-05      Report row Actions menu is painted in one place | 999,345
+PASS     DD-06      Menus still open and work after the change (Create menu lists its items) | 10 items
+PASS     TB-03      Side navigation is unchanged (white header bar) | none rgb(255, 255, 255)
+PASS     TB-04      No browser errors during these checks | none

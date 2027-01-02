@@ -1,0 +1,3199 @@
+{
+ "source": "R228 tegh-portal-v5990.js with the release token 5990-r227-p1 (the package step sets the real token)",
+ "sha256": "dc9b4067a9e6d1585cb7e9ed8a6da1783ac990c31d0444b71b47b99d0cbaf750",
+ "bytes": 2264301,
+ "chunks": [
+  {
+   "file": "core/0000-TeghPortal.js",
+   "area": "core",
+   "declarations": [
+    "TeghPortal",
+    "TEGH_DEPLOYMENT_REVISION"
+   ]
+  },
+  {
+   "file": "ai/0001-nativeFetch.js",
+   "area": "ai",
+   "declarations": [
+    "nativeFetch"
+   ]
+  },
+  {
+   "file": "core/0002-_.js",
+   "area": "core",
+   "declarations": [
+    "$",
+    "$$",
+    "esc",
+    "plainObject",
+    "moneyFormats"
+   ]
+  },
+  {
+   "file": "core/0002a-countryPacks.js",
+   "area": "core",
+   "declarations": [
+    "teghCountryPacks",
+    "countryHook",
+    "countryValue"
+   ]
+  },
+  {
+   "file": "india/0003-indiaEdition.js",
+   "area": "india",
+   "declarations": [
+    "indiaEdition"
+   ]
+  },
+  {
+   "file": "india/0003a-indiaPack.js",
+   "area": "india",
+   "declarations": []
+  },
+  {
+   "file": "canada/0003b-canadaPack.js",
+   "area": "canada",
+   "declarations": []
+  },
+  {
+   "file": "world/0003c-worldPack.js",
+   "area": "world",
+   "declarations": []
+  },
+  {
+   "file": "core/0004-money.js",
+   "area": "core",
+   "declarations": [
+    "money",
+    "byIdIndex",
+    "findById",
+    "formatCanadianAmount",
+    "parseCanadianAmountCents",
+    "workflowProgressKey",
+    "workflowManuallyDone",
+    "setWorkflowManuallyDone",
+    "displayDate",
+    "date",
+    "longDate",
+    "formatDateTime",
+    "inclusiveNetCents"
+   ]
+  },
+  {
+   "file": "ui/0004b-uiBlocks.js",
+   "area": "ui",
+   "declarations": [
+    "uiDateRange",
+    "uiPeriodSelect",
+    "uiGenerateButton",
+    "uiField",
+    "uiTableHead",
+    "uiEmptyRow",
+    "uiModal"
+   ]
+  },
+  {
+   "file": "settings/0005-selectedCompanyIds.js",
+   "area": "settings",
+   "declarations": [
+    "selectedCompanyIds",
+    "companyId"
+   ]
+  },
+  {
+   "file": "core/0006-isConsolidated.js",
+   "area": "core",
+   "declarations": [
+    "isConsolidated",
+    "coLabel",
+    "coHead",
+    "coCell"
+   ]
+  },
+  {
+   "file": "payroll-canada/0007-payrollWorkspaceAll.js",
+   "area": "payroll-canada",
+   "declarations": [
+    "payrollWorkspaceAll"
+   ]
+  },
+  {
+   "file": "settings/0008-oneCompanyNotice.js",
+   "area": "settings",
+   "declarations": [
+    "oneCompanyNotice"
+   ]
+  },
+  {
+   "file": "reports/0009-reportApi.js",
+   "area": "reports",
+   "declarations": [
+    "reportApi"
+   ]
+  },
+  {
+   "file": "settings/0010-companyAccess.js",
+   "area": "settings",
+   "declarations": [
+    "companyAccess"
+   ]
+  },
+  {
+   "file": "core/0011-baseCur.js",
+   "area": "core",
+   "declarations": [
+    "baseCur",
+    "R157_ICON",
+    "r157Icon",
+    "R157_STEPS"
+   ]
+  },
+  {
+   "file": "shell/0012-R157_ALLOWED_PAGES.js",
+   "area": "shell",
+   "declarations": [
+    "R157_ALLOWED_PAGES"
+   ]
+  },
+  {
+   "file": "guided/0013-r157Cache.js",
+   "area": "guided",
+   "declarations": [
+    "r157Cache",
+    "r157Allowed",
+    "r157Locked",
+    "r157LockBadges",
+    "r157Apply"
+   ]
+  },
+  {
+   "file": "guided/0014-loadOnboarding.js",
+   "area": "guided",
+   "declarations": [
+    "loadOnboarding",
+    "onboardingGate"
+   ]
+  },
+  {
+   "file": "guided/0015-r157StepIndex.js",
+   "area": "guided",
+   "declarations": [
+    "r157StepIndex",
+    "r157SetStep",
+    "r157DetectedText",
+    "r157OptionCards"
+   ]
+  },
+  {
+   "file": "tax/0016-r157TaxTemplateCsv.js",
+   "area": "tax",
+   "declarations": [
+    "r157TaxTemplateCsv"
+   ]
+  },
+  {
+   "file": "tax/0017-r157ParseCsv.js",
+   "area": "tax",
+   "declarations": [
+    "r157ParseCsv"
+   ]
+  },
+  {
+   "file": "tax/0018-r157TaxRows.js",
+   "area": "tax",
+   "declarations": [
+    "r157TaxRows"
+   ]
+  },
+  {
+   "file": "guided/0019-openOnboarding.js",
+   "area": "guided",
+   "declarations": [
+    "openOnboarding"
+   ]
+  },
+  {
+   "file": "guided/0020-r157StepPanel.js",
+   "area": "guided",
+   "declarations": [
+    "r157StepPanel",
+    "r157FinishedPanel",
+    "r157WireRevisit",
+    "r157Celebrate",
+    "r157ReturnBar",
+    "R157_BETA_NOTES"
+   ]
+  },
+  {
+   "file": "dashboard/0021-r157BetaNotice.js",
+   "area": "dashboard",
+   "declarations": [
+    "r157BetaNotice"
+   ]
+  },
+  {
+   "file": "purchases/0022-r157VendorIntake.js",
+   "area": "purchases",
+   "declarations": [
+    "r157VendorIntake"
+   ]
+  },
+  {
+   "file": "dashboard/0023-r157ModifierKeys.js",
+   "area": "dashboard",
+   "declarations": [
+    "r157ModifierKeys"
+   ]
+  },
+  {
+   "file": "banking/0024-r157StartBankImport.js",
+   "area": "banking",
+   "declarations": [
+    "r157StartBankImport"
+   ]
+  },
+  {
+   "file": "guided/0025-r157TourStops.js",
+   "area": "guided",
+   "declarations": [
+    "r157TourStops",
+    "openTeghTour",
+    "r157TourEnd"
+   ]
+  },
+  {
+   "file": "banking/0026-r157ShowBankStart.js",
+   "area": "banking",
+   "declarations": [
+    "r157ShowBankStart"
+   ]
+  },
+  {
+   "file": "settings/0027-userFacingError.js",
+   "area": "settings",
+   "declarations": [
+    "userFacingError"
+   ]
+  },
+  {
+   "file": "banking/0028-reconcileCompanySelection.js",
+   "area": "banking",
+   "declarations": [
+    "reconcileCompanySelection"
+   ]
+  },
+  {
+   "file": "core/0029-enhanceObserver.js",
+   "area": "core",
+   "declarations": [
+    "enhanceObserver",
+    "clientScopeGeneration",
+    "clientReadControllers"
+   ]
+  },
+  {
+   "file": "guided/0030-clientBookkeepingModeKey.js",
+   "area": "guided",
+   "declarations": [
+    "clientBookkeepingModeKey"
+   ]
+  },
+  {
+   "file": "core/0031-clientScopeKey.js",
+   "area": "core",
+   "declarations": [
+    "clientScopeKey",
+    "staleClientRead",
+    "canLeaveClientScope",
+    "invalidateClientReads",
+    "clearClientScope",
+    "observeClientScope"
+   ]
+  },
+  {
+   "file": "settings/0032-observeEntitlementRevision.js",
+   "area": "settings",
+   "declarations": [
+    "observeEntitlementRevision"
+   ]
+  },
+  {
+   "file": "core/0033-invalidateWorkspaceState.js",
+   "area": "core",
+   "declarations": [
+    "invalidateWorkspaceState",
+    "refreshAfterCommittedMutation",
+    "quickCreatedEntities"
+   ]
+  },
+  {
+   "file": "shell/0034-coreRoutes.js",
+   "area": "shell",
+   "declarations": [
+    "coreRoutes",
+    "corePageModules"
+   ]
+  },
+  {
+   "file": "shell/0035-screenContextCatalog.js",
+   "area": "shell",
+   "declarations": [
+    "screenContextCatalog",
+    "coreScreenContextCatalog"
+   ]
+  },
+  {
+   "file": "shell/0036-historyRestoring.js",
+   "area": "shell",
+   "declarations": [
+    "historyRestoring"
+   ]
+  },
+  {
+   "file": "shell/0037-slug.js",
+   "area": "shell",
+   "declarations": [
+    "slug"
+   ]
+  },
+  {
+   "file": "shell/0038-historyRouteFromLocation.js",
+   "area": "shell",
+   "declarations": [
+    "historyRouteFromLocation"
+   ]
+  },
+  {
+   "file": "settings/0039-companyHashSuffix.js",
+   "area": "settings",
+   "declarations": [
+    "companyHashSuffix"
+   ]
+  },
+  {
+   "file": "shell/0040-syncHistoryRoute.js",
+   "area": "shell",
+   "declarations": [
+    "syncHistoryRoute"
+   ]
+  },
+  {
+   "file": "core/0041-openInNewTab.js",
+   "area": "core",
+   "declarations": [
+    "openInNewTab",
+    "newTabTarget",
+    "installNewTabLinks",
+    "apiUrl",
+    "auth",
+    "confirmedAccountingCommit",
+    "API_READ_TTL_MS",
+    "apiRequestsInFlight",
+    "cloneApiValue",
+    "apiReadCacheAllowed",
+    "apiRequestKey"
+   ]
+  },
+  {
+   "file": "ai/0042-askStepUpPassword.js",
+   "area": "ai",
+   "declarations": [
+    "askStepUpPassword"
+   ]
+  },
+  {
+   "file": "core/0043-api.js",
+   "area": "core",
+   "declarations": [
+    "api"
+   ]
+  },
+  {
+   "file": "shell/0044-toast.js",
+   "area": "shell",
+   "declarations": [
+    "toast",
+    "teghActionDialog",
+    "teghDialog"
+   ]
+  },
+  {
+   "file": "core/0045-teghConfirm.js",
+   "area": "core",
+   "declarations": [
+    "teghConfirm",
+    "teghPrompt"
+   ]
+  },
+  {
+   "file": "shell/0046-teghDialogAction.js",
+   "area": "shell",
+   "declarations": [
+    "teghDialogAction"
+   ]
+  },
+  {
+   "file": "settings/0047-rememberTeghDialogAction.js",
+   "area": "settings",
+   "declarations": [
+    "rememberTeghDialogAction"
+   ]
+  },
+  {
+   "file": "shell/0048-replayTeghDialogAction.js",
+   "area": "shell",
+   "declarations": [
+    "replayTeghDialogAction"
+   ]
+  },
+  {
+   "file": "core/0049-openMatchPicker.js",
+   "area": "core",
+   "declarations": [
+    "openMatchPicker",
+    "wireMatchPicker",
+    "applyRequiredMarkers",
+    "smallTitleWords",
+    "preservedWords",
+    "titleCasePhrase",
+    "headingCasePhrase"
+   ]
+  },
+  {
+   "file": "shell/0050-closeMobileSidebar.js",
+   "area": "shell",
+   "declarations": [
+    "closeMobileSidebar",
+    "navMenuPick",
+    "setActiveNavigation"
+   ]
+  },
+  {
+   "file": "reports/0051-reportUiIssue.js",
+   "area": "reports",
+   "declarations": [
+    "reportUiIssue"
+   ]
+  },
+  {
+   "file": "core/0052-confirmDiscard.js",
+   "area": "core",
+   "declarations": [
+    "confirmDiscard",
+    "hasCancelControl",
+    "findByText",
+    "clickByText",
+    "waitFor",
+    "coreContent"
+   ]
+  },
+  {
+   "file": "shell/0053-coreRouteReadyObserver.js",
+   "area": "shell",
+   "declarations": [
+    "coreRouteReadyObserver",
+    "emitCoreRouteReady",
+    "installCoreRouteReadyBridge",
+    "waitForCoreRoute"
+   ]
+  },
+  {
+   "file": "core/0054-waitForCoreAction.js",
+   "area": "core",
+   "declarations": [
+    "waitForCoreAction"
+   ]
+  },
+  {
+   "file": "shell/0055-moduleFromCorePage.js",
+   "area": "shell",
+   "declarations": [
+    "moduleFromCorePage",
+    "getPageContext"
+   ]
+  },
+  {
+   "file": "core/0056-setCoreRouting.js",
+   "area": "core",
+   "declarations": [
+    "setCoreRouting",
+    "cancelCoreRouting"
+   ]
+  },
+  {
+   "file": "ai/0057-nativeNavigate.js",
+   "area": "ai",
+   "declarations": [
+    "nativeNavigate"
+   ]
+  },
+  {
+   "file": "shell/0058-coreRouteModule.js",
+   "area": "shell",
+   "declarations": [
+    "coreRouteModule",
+    "navigateCoreRoute",
+    "PAGE_ROUTE_CACHE_LIMIT",
+    "activePageViewTransition",
+    "cancelPageViewTransition",
+    "pageCacheEligible",
+    "scopedPageCacheKey"
+   ]
+  },
+  {
+   "file": "settings/0059-rememberCustomPage.js",
+   "area": "settings",
+   "declarations": [
+    "rememberCustomPage"
+   ]
+  },
+  {
+   "file": "shell/0060-takeCustomPage.js",
+   "area": "shell",
+   "declarations": [
+    "takeCustomPage",
+    "clearPageRouteCache",
+    "closeRouteOwnedOverlays"
+   ]
+  },
+  {
+   "file": "core/0061-closeCustom.js",
+   "area": "core",
+   "declarations": [
+    "closeCustom"
+   ]
+  },
+  {
+   "file": "shell/0062-pageModule.js",
+   "area": "shell",
+   "declarations": [
+    "pageModule"
+   ]
+  },
+  {
+   "file": "payroll-canada/0063-PAYROLL_SUPPORT_NOTICE.js",
+   "area": "payroll-canada",
+   "declarations": [
+    "PAYROLL_SUPPORT_NOTICE",
+    "PAYROLL_REVIEW_CONFIRMATION",
+    "payrollSupportNoticeMarkup",
+    "payrollRateTables",
+    "fillPayrollRateTables",
+    "payrollFinalizeDialog"
+   ]
+  },
+  {
+   "file": "shell/0064-showPage.js",
+   "area": "shell",
+   "declarations": [
+    "showPage"
+   ]
+  },
+  {
+   "file": "core/0065-clickCore.js",
+   "area": "core",
+   "declarations": [
+    "clickCore",
+    "openAdvancedWorkspace"
+   ]
+  },
+  {
+   "file": "reports/0066-budgetsMulti.js",
+   "area": "reports",
+   "declarations": [
+    "budgetsMulti"
+   ]
+  },
+  {
+   "file": "advanced/0067-openAdvancedTab.js",
+   "area": "advanced",
+   "declarations": [
+    "openAdvancedTab",
+    "returnFromAdvanced",
+    "P1 registries"
+   ]
+  },
+  {
+   "file": "dashboard/0068-Dashboard_menu_items_.js",
+   "area": "dashboard",
+   "declarations": [
+    "Dashboard menu items "
+   ]
+  },
+  {
+   "file": "sales/0069-Receivables_menu_items_.js",
+   "area": "sales",
+   "declarations": [
+    "Receivables menu items "
+   ]
+  },
+  {
+   "file": "purchases/0070-Payables_menu_items_.js",
+   "area": "purchases",
+   "declarations": [
+    "Payables menu items "
+   ]
+  },
+  {
+   "file": "payroll-world/0071-Payroll_menu_items_.js",
+   "area": "payroll-world",
+   "declarations": [
+    "Payroll menu items "
+   ]
+  },
+  {
+   "file": "banking/0072-Banking_menu_items_.js",
+   "area": "banking",
+   "declarations": [
+    "Banking menu items "
+   ]
+  },
+  {
+   "file": "ledger/0073-General_ledger_menu_items_.js",
+   "area": "ledger",
+   "declarations": [
+    "General ledger menu items "
+   ]
+  },
+  {
+   "file": "inventory/0074-Inventory_menu_items_.js",
+   "area": "inventory",
+   "declarations": [
+    "Inventory menu items "
+   ]
+  },
+  {
+   "file": "advanced/0075-Advanced_accounting_menu_items_.js",
+   "area": "advanced",
+   "declarations": [
+    "Advanced accounting menu items "
+   ]
+  },
+  {
+   "file": "reports/0076-Reports_menu_items_.js",
+   "area": "reports",
+   "declarations": [
+    "Reports menu items "
+   ]
+  },
+  {
+   "file": "settings/0077-My_account_menu_items_.js",
+   "area": "settings",
+   "declarations": [
+    "My account menu items "
+   ]
+  },
+  {
+   "file": "shell/0078-the_menus.js",
+   "area": "shell",
+   "declarations": [
+    "the menus",
+    "menus",
+    "moduleSections"
+   ]
+  },
+  {
+   "file": "settings/0079-settingsGroups.js",
+   "area": "settings",
+   "declarations": [
+    "settingsGroups",
+    "platformSettingsItems",
+    "settingsDisplayNames",
+    "settingsDisplayName"
+   ]
+  },
+  {
+   "file": "shell/0080-menuItemDisplayNames.js",
+   "area": "shell",
+   "declarations": [
+    "menuItemDisplayNames",
+    "menuItemDisplayName",
+    "menuItemDisplayLookup",
+    "topMenuLabel",
+    "fullModuleDisplayNames"
+   ]
+  },
+  {
+   "file": "guided/0081-guidedModuleDisplayNames.js",
+   "area": "guided",
+   "declarations": [
+    "guidedModuleDisplayNames"
+   ]
+  },
+  {
+   "file": "shell/0082-fullNavigationOrder.js",
+   "area": "shell",
+   "declarations": [
+    "fullNavigationOrder"
+   ]
+  },
+  {
+   "file": "guided/0083-guidedNavigationOrder.js",
+   "area": "guided",
+   "declarations": [
+    "guidedNavigationOrder"
+   ]
+  },
+  {
+   "file": "shell/0084-moduleDisplayName.js",
+   "area": "shell",
+   "declarations": [
+    "moduleDisplayName",
+    "menuActionId",
+    "menuActionRegistry",
+    "invokeMenuAction",
+    "moduleInfo"
+   ]
+  },
+  {
+   "file": "core/0085-standalone.js",
+   "area": "core",
+   "declarations": [
+    "standalone"
+   ]
+  },
+  {
+   "file": "shell/0086-navCodes.js",
+   "area": "shell",
+   "declarations": [
+    "navCodes"
+   ]
+  },
+  {
+   "file": "guided/0087-guidedNavCodes.js",
+   "area": "guided",
+   "declarations": [
+    "guidedNavCodes"
+   ]
+  },
+  {
+   "file": "shell/0088-navigationIconMarkup.js",
+   "area": "shell",
+   "declarations": [
+    "navigationIconMarkup"
+   ]
+  },
+  {
+   "file": "shell/0089-sideUtilityIconMarkup.js",
+   "area": "shell",
+   "declarations": [
+    "sideUtilityIconMarkup",
+    "ensureSideUtilityVisual"
+   ]
+  },
+  {
+   "file": "shell/0090-navLabel.js",
+   "area": "shell",
+   "declarations": [
+    "navLabel",
+    "navigationLabelFromButton",
+    "mobileNavigation",
+    "setMenuState",
+    "navCollapsedKey",
+    "navCollapsed"
+   ]
+  },
+  {
+   "file": "settings/0091-rememberNavCollapsed.js",
+   "area": "settings",
+   "declarations": [
+    "rememberNavCollapsed"
+   ]
+  },
+  {
+   "file": "core/0092-collapseOther.js",
+   "area": "core",
+   "declarations": [
+    "collapseOther"
+   ]
+  },
+  {
+   "file": "shell/0093-moduleItemDescriptions.js",
+   "area": "shell",
+   "declarations": [
+    "moduleItemDescriptions",
+    "moduleItemDescription",
+    "moduleCounts",
+    "moduleChartData",
+    "moduleChartMarkup"
+   ]
+  },
+  {
+   "file": "settings/0094-menuPermissionRules.js",
+   "area": "settings",
+   "declarations": [
+    "menuPermissionRules",
+    "permissionAllowed"
+   ]
+  },
+  {
+   "file": "india/0095-INDIA_PAYROLL_ITEMS.js",
+   "area": "india",
+   "declarations": [
+    "INDIA_PAYROLL_ITEMS",
+    "INDIA_HIDDEN_ITEMS"
+   ]
+  },
+  {
+   "file": "settings/0096-MODULE_VIEW_PERMISSION.js",
+   "area": "settings",
+   "declarations": [
+    "MODULE_VIEW_PERMISSION"
+   ]
+  },
+  {
+   "file": "shell/0097-menuItemAllowed.js",
+   "area": "shell",
+   "declarations": [
+    "menuItemAllowed",
+    "moduleOptionMarkup"
+   ]
+  },
+  {
+   "file": "dashboard/0098-dashboardMenuCardMarkup.js",
+   "area": "dashboard",
+   "declarations": [
+    "dashboardMenuCardMarkup"
+   ]
+  },
+  {
+   "file": "settings/0099-settingsOptionMarkup.js",
+   "area": "settings",
+   "declarations": [
+    "settingsOptionMarkup",
+    "settingsCategoryIcon",
+    "settingsDashboardFocusCategory",
+    "settingsCategoriesForAccess",
+    "openSettingsCategory",
+    "renderSettingsDashboard"
+   ]
+  },
+  {
+   "file": "shell/0100-moduleSectionGuidance.js",
+   "area": "shell",
+   "declarations": [
+    "moduleSectionGuidance"
+   ]
+  },
+  {
+   "file": "dashboard/0101-moduleDashboard.js",
+   "area": "dashboard",
+   "declarations": [
+    "moduleDashboard"
+   ]
+  },
+  {
+   "file": "reports/0102-dashboardCashFlow.js",
+   "area": "reports",
+   "declarations": [
+    "dashboardCashFlow"
+   ]
+  },
+  {
+   "file": "guided/0103-experienceModeUser.js",
+   "area": "guided",
+   "declarations": [
+    "experienceModeUser",
+    "experienceModeLegacyKey",
+    "experienceModeKey",
+    "guidedAllowed",
+    "guidedBlockedNote",
+    "normalizeExperienceMode",
+    "experienceMode",
+    "setExperienceMode",
+    "guidedConfidenceBand",
+    "guidedConfidenceLabel",
+    "guidedPlainAccount",
+    "guidedPending",
+    "guidedBankCoverage",
+    "guidedCheckup",
+    "guidedAction",
+    "guidedMonthLabel",
+    "guidedCompanyCard",
+    "guidedCategoryLegend",
+    "guidedTaskState",
+    "guidedTaskCardMarkup",
+    "openGuidedBookkeeping",
+    "guidedModalShell",
+    "guidedExtractStatement"
+   ]
+  },
+  {
+   "file": "banking/0104-createBankStatementPreview.js",
+   "area": "banking",
+   "declarations": [
+    "createBankStatementPreview",
+    "openBankVerificationContinuous",
+    "openBankStatementVerificationModal"
+   ]
+  },
+  {
+   "file": "guided/0105-openGuidedStatementUploadModal.js",
+   "area": "guided",
+   "declarations": [
+    "openGuidedStatementUploadModal",
+    "guidedAccountGroup",
+    "guidedAccountOptions",
+    "guidedReviewDate"
+   ]
+  },
+  {
+   "file": "ai/0106-teghNativePortalRuntime.js",
+   "area": "ai",
+   "declarations": [
+    "teghNativePortalRuntime",
+    "nativePortalRuntime",
+    "nativeConfidence"
+   ]
+  },
+  {
+   "file": "banking/0107-openNativeBankSuggestions.js",
+   "area": "banking",
+   "declarations": [
+    "openNativeBankSuggestions",
+    "runTeghBankDraft"
+   ]
+  },
+  {
+   "file": "guided/0108-openGuidedQuestionModalLegacy.js",
+   "area": "guided",
+   "declarations": [
+    "openGuidedQuestionModalLegacy",
+    "openGuidedTransactionQueue",
+    "openGuidedCategoryPopup",
+    "openGuidedCompanySetupModal",
+    "openGuidedMonthEnd",
+    "guidedStatementState",
+    "guidedTaxPairs",
+    "guidedAccountChoices",
+    "guidedTaxAllowed",
+    "guidedResumeText",
+    "guidedResumeOpen",
+    "guidedResumeBanner",
+    "openGuidedStatements",
+    "guidedNextStepMarkup",
+    "wireGuidedNextStep",
+    "openGuidedFinancialStatements",
+    "openGuidedMapping",
+    "guidedOutlookUrl",
+    "guidedMailtoUrl"
+   ]
+  },
+  {
+   "file": "settings/0109-openConnectAccountant.js",
+   "area": "settings",
+   "declarations": [
+    "openConnectAccountant",
+    "bookkeepingWorkflowSteps",
+    "runBookkeepingWorkflowAction",
+    "bookkeepingWorkflowMarkup"
+   ]
+  },
+  {
+   "file": "dashboard/0110-bookkeepingDashboardStripMarkup.js",
+   "area": "dashboard",
+   "declarations": [
+    "bookkeepingDashboardStripMarkup"
+   ]
+  },
+  {
+   "file": "core/0111-openBookkeepingWorkspace.js",
+   "area": "core",
+   "declarations": [
+    "openBookkeepingWorkspace",
+    "quickActionLimit",
+    "quickActionLegacyIds"
+   ]
+  },
+  {
+   "file": "shell/0112-quickActionModuleOrder.js",
+   "area": "shell",
+   "declarations": [
+    "quickActionModuleOrder"
+   ]
+  },
+  {
+   "file": "shell/0113-quickActionCatalogueCache.js",
+   "area": "shell",
+   "declarations": [
+    "quickActionCatalogueCache",
+    "quickActionAuthoritative",
+    "quickActionMode",
+    "quickActionPreferenceKey",
+    "quickActionScope",
+    "defaultQuickActionIds",
+    "uniqueQuickActionIds",
+    "cachedQuickActionIds",
+    "quickActionIds",
+    "saveQuickActionIds"
+   ]
+  },
+  {
+   "file": "shell/0114-quickActionSearchText.js",
+   "area": "shell",
+   "declarations": [
+    "quickActionSearchText",
+    "normalizeQuickActionSearch",
+    "quickActionSearchScore",
+    "searchQuickActionCatalogue"
+   ]
+  },
+  {
+   "file": "shell/0115-resolveQuickActionMetadata.js",
+   "area": "shell",
+   "declarations": [
+    "resolveQuickActionMetadata",
+    "quickActionRegistryFilter"
+   ]
+  },
+  {
+   "file": "shell/0116-registeredNavigationFilter.js",
+   "area": "shell",
+   "declarations": [
+    "registeredNavigationFilter"
+   ]
+  },
+  {
+   "file": "shell/0117-quickActionCatalogueKey.js",
+   "area": "shell",
+   "declarations": [
+    "quickActionCatalogueKey",
+    "peekQuickActionCatalogue",
+    "getQuickActionCatalogue"
+   ]
+  },
+  {
+   "file": "shell/0118-getRegisteredNavigationCatalogue.js",
+   "area": "shell",
+   "declarations": [
+    "getRegisteredNavigationCatalogue",
+    "invokeRegisteredNavigation"
+   ]
+  },
+  {
+   "file": "shell/0119-selectedQuickActions.js",
+   "area": "shell",
+   "declarations": [
+    "selectedQuickActions",
+    "quickActionTone"
+   ]
+  },
+  {
+   "file": "banking/0120-quickActionImportType.js",
+   "area": "banking",
+   "declarations": [
+    "quickActionImportType"
+   ]
+  },
+  {
+   "file": "shell/0121-canonicalGuidanceAction.js",
+   "area": "shell",
+   "declarations": [
+    "canonicalGuidanceAction"
+   ]
+  },
+  {
+   "file": "shell/0122-invokeGuidanceNavigation.js",
+   "area": "shell",
+   "declarations": [
+    "invokeGuidanceNavigation",
+    "navigateRegisteredAction"
+   ]
+  },
+  {
+   "file": "shell/0123-invokeQuickAction.js",
+   "area": "shell",
+   "declarations": [
+    "invokeQuickAction"
+   ]
+  },
+  {
+   "file": "reports/0124-quickActionCatalogueAudit.js",
+   "area": "reports",
+   "declarations": [
+    "quickActionCatalogueAudit"
+   ]
+  },
+  {
+   "file": "shell/0125-openQuickActionPicker.js",
+   "area": "shell",
+   "declarations": [
+    "openQuickActionPicker",
+    "quickActionService",
+    "R177_CHOICE_KEY",
+    "r181Allowed",
+    "r181CatalogPromise",
+    "r181Catalog"
+   ]
+  },
+  {
+   "file": "settings/0126-r181CurrencyLabel.js",
+   "area": "settings",
+   "declarations": [
+    "r181CurrencyLabel"
+   ]
+  },
+  {
+   "file": "settings/0127-r181FillBase.js",
+   "area": "settings",
+   "declarations": [
+    "r181FillBase"
+   ]
+  },
+  {
+   "file": "dashboard/0128-r177DashboardAllowed.js",
+   "area": "dashboard",
+   "declarations": [
+    "r177DashboardAllowed",
+    "r177DashboardChoice",
+    "r177SetDashboardChoice",
+    "r177UseNewDashboard"
+   ]
+  },
+  {
+   "file": "shell/0129-R177_ROUTES.js",
+   "area": "shell",
+   "declarations": [
+    "R177_ROUTES"
+   ]
+  },
+  {
+   "file": "dashboard/0130-R178_DEMO_LABELS.js",
+   "area": "dashboard",
+   "declarations": [
+    "R178_DEMO_LABELS"
+   ]
+  },
+  {
+   "file": "dashboard/0131-openClientDashboardDemo.js",
+   "area": "dashboard",
+   "declarations": [
+    "openClientDashboardDemo",
+    "openDashboard177",
+    "openDashboard",
+    "dashboardFriendlyShortcut"
+   ]
+  },
+  {
+   "file": "reports/0132-dashboardForecastChartMarkup.js",
+   "area": "reports",
+   "declarations": [
+    "dashboardForecastChartMarkup",
+    "financialForecastChartMarkup",
+    "financialAdjustmentRowMarkup",
+    "financialScenarioEditorMarkup",
+    "openFinancialAnalyst",
+    "reportCatalog",
+    "consolidatedFinancialReport",
+    "openFinancialReportLegacy",
+    "reportPermissionAllowed",
+    "visibleReportCatalog"
+   ]
+  },
+  {
+   "file": "guided/0133-openGuidedCashPosition.js",
+   "area": "guided",
+   "declarations": [
+    "openGuidedCashPosition",
+    "renderGuidedReportsDashboard"
+   ]
+  },
+  {
+   "file": "reports/0134-renderFullReportsDashboard.js",
+   "area": "reports",
+   "declarations": [
+    "renderFullReportsDashboard",
+    "openReportsDashboard"
+   ]
+  },
+  {
+   "file": "dashboard/0135-openAdvancedDashboard.js",
+   "area": "dashboard",
+   "declarations": [
+    "openAdvancedDashboard",
+    "moduleDashboardSimple"
+   ]
+  },
+  {
+   "file": "core/0136-triggerDownload.js",
+   "area": "core",
+   "declarations": [
+    "triggerDownload",
+    "csvSafeCell",
+    "downloadCsv"
+   ]
+  },
+  {
+   "file": "reports/0137-registerReportOutput.js",
+   "area": "reports",
+   "declarations": [
+    "registerReportOutput"
+   ]
+  },
+  {
+   "file": "core/0138-downloadExcel.js",
+   "area": "core",
+   "declarations": [
+    "downloadExcel",
+    "parseDelimitedRows",
+    "normalizeHeader",
+    "normalizeAccountType"
+   ]
+  },
+  {
+   "file": "banking/0139-importMoneyCents.js",
+   "area": "banking",
+   "declarations": [
+    "importMoneyCents"
+   ]
+  },
+  {
+   "file": "banking/0140-parseSpreadsheetRows.js",
+   "area": "banking",
+   "declarations": [
+    "parseSpreadsheetRows"
+   ]
+  },
+  {
+   "file": "banking/0141-retainImportFile.js",
+   "area": "banking",
+   "declarations": [
+    "retainImportFile",
+    "DATA_IMPORT_CONFIG",
+    "DATA_IMPORT_VERIFICATION_FIELDS",
+    "DATA_IMPORT_CARD_DETAILS",
+    "IMPORT_MONEY_FIELDS",
+    "importVerificationMoney",
+    "dataImportVerificationModel",
+    "openImportVerificationDialogLegacy",
+    "openImportVerificationDialog",
+    "importColumn",
+    "importValidationPayload",
+    "dataImportRows",
+    "importTemplateLink",
+    "importSampleLink",
+    "importedBatchTokens",
+    "applyRecentImportBatch",
+    "dataImportView",
+    "openDataImport"
+   ]
+  },
+  {
+   "file": "core/0142-downloadPdf.js",
+   "area": "core",
+   "declarations": [
+    "downloadPdf",
+    "glEntryLabel",
+    "glEntryMarkup",
+    "transactionRefMarkup"
+   ]
+  },
+  {
+   "file": "reports/0143-openDayBookEntry.js",
+   "area": "reports",
+   "declarations": [
+    "openDayBookEntry",
+    "openDayBook",
+    "reportRowsInPeriod",
+    "glAccountLedgerMulti"
+   ]
+  },
+  {
+   "file": "banking/0144-bankLedgerMulti.js",
+   "area": "banking",
+   "declarations": [
+    "bankLedgerMulti"
+   ]
+  },
+  {
+   "file": "reports/0145-openGlAccountLedger.js",
+   "area": "reports",
+   "declarations": [
+    "openGlAccountLedger"
+   ]
+  },
+  {
+   "file": "banking/0146-reconciliationDetailExportModel.js",
+   "area": "banking",
+   "declarations": [
+    "reconciliationDetailExportModel",
+    "openBankReconciliationReport",
+    "bankDirectoryStateKey",
+    "readBankDirectoryState",
+    "writeBankDirectoryState"
+   ]
+  },
+  {
+   "file": "shell/0147-encodeRouteContext.js",
+   "area": "shell",
+   "declarations": [
+    "encodeRouteContext",
+    "decodeRouteContext"
+   ]
+  },
+  {
+   "file": "banking/0148-bankReportReturn.js",
+   "area": "banking",
+   "declarations": [
+    "bankReportReturn",
+    "openBankGeneralLedgerReport",
+    "lastBankReportContext"
+   ]
+  },
+  {
+   "file": "sales/0149-openTradeDocuments.js",
+   "area": "sales",
+   "declarations": [
+    "openTradeDocuments"
+   ]
+  },
+  {
+   "file": "inventory/0150-inventoryModulePromise.js",
+   "area": "inventory",
+   "declarations": [
+    "inventoryModulePromise",
+    "openInventory"
+   ]
+  },
+  {
+   "file": "shell/0151-ordersModulePromise.js",
+   "area": "shell",
+   "declarations": [
+    "ordersModulePromise"
+   ]
+  },
+  {
+   "file": "sales/0152-openOrders.js",
+   "area": "sales",
+   "declarations": [
+    "openOrders"
+   ]
+  },
+  {
+   "file": "inventory/0153-inventoryModuleAllowed.js",
+   "area": "inventory",
+   "declarations": [
+    "inventoryModuleAllowed",
+    "openInventoryReport"
+   ]
+  },
+  {
+   "file": "reports/0154-openWorkspaceReport.js",
+   "area": "reports",
+   "declarations": [
+    "openWorkspaceReport",
+    "REPORT_COLUMN_PAGE_REGISTRY",
+    "reportColumnCacheKey",
+    "loadReportColumnCache",
+    "saveReportColumnCache",
+    "reportColumnId"
+   ]
+  },
+  {
+   "file": "reports/0155-tableExportRows.js",
+   "area": "reports",
+   "declarations": [
+    "tableExportRows"
+   ]
+  },
+  {
+   "file": "reports/0156-enhanceReportColumns.js",
+   "area": "reports",
+   "declarations": [
+    "enhanceReportColumns"
+   ]
+  },
+  {
+   "file": "core/0157-teghPreferencesKey.js",
+   "area": "core",
+   "declarations": [
+    "teghPreferencesKey",
+    "teghPreferences",
+    "saveTeghPreferenceCache",
+    "removeGlobalTeghLauncher",
+    "installGlobalTeghLauncherRemoval",
+    "applyTopUtilityRailCollapsed"
+   ]
+  },
+  {
+   "file": "settings/0158-THEME_ICONS.js",
+   "area": "settings",
+   "declarations": [
+    "THEME_ICONS",
+    "THEME_LABELS"
+   ]
+  },
+  {
+   "file": "core/0159-systemDarkQuery.js",
+   "area": "core",
+   "declarations": [
+    "systemDarkQuery"
+   ]
+  },
+  {
+   "file": "settings/0160-currentThemeChoice.js",
+   "area": "settings",
+   "declarations": [
+    "currentThemeChoice"
+   ]
+  },
+  {
+   "file": "core/0161-applySiteFlags.js",
+   "area": "core",
+   "declarations": [
+    "applySiteFlags"
+   ]
+  },
+  {
+   "file": "dashboard/0162-installBetaNotice.js",
+   "area": "dashboard",
+   "declarations": [
+    "installBetaNotice"
+   ]
+  },
+  {
+   "file": "settings/0163-installThemeSwitch.js",
+   "area": "settings",
+   "declarations": [
+    "installThemeSwitch",
+    "setThemeChoice"
+   ]
+  },
+  {
+   "file": "core/0164-applyTeghPreferences.js",
+   "area": "core",
+   "declarations": [
+    "applyTeghPreferences"
+   ]
+  },
+  {
+   "file": "shell/0165-topNavigationActions.js",
+   "area": "shell",
+   "declarations": [
+    "topNavigationActions",
+    "topNavigationGroups",
+    "topNavigationModuleMark",
+    "topNavigationMenuMarkup",
+    "positionTopNavigationMenu",
+    "closeTopNavigationMenus",
+    "syncTopNavigationState",
+    "wireTopMenuKeyboard"
+   ]
+  },
+  {
+   "file": "shell/0166-signOutPending.js",
+   "area": "shell",
+   "declarations": [
+    "signOutPending",
+    "notifySignedOutTabs",
+    "triggerTeghSignOut"
+   ]
+  },
+  {
+   "file": "shell/0167-openWorkspaceSearch.js",
+   "area": "shell",
+   "declarations": [
+    "openWorkspaceSearch"
+   ]
+  },
+  {
+   "file": "shell/0168-workspaceUtilityIcon.js",
+   "area": "shell",
+   "declarations": [
+    "workspaceUtilityIcon",
+    "installPersistentUtilityActions"
+   ]
+  },
+  {
+   "file": "shell/0169-actionSearchControllers.js",
+   "area": "shell",
+   "declarations": [
+    "actionSearchControllers",
+    "installActionSearchLifecycle",
+    "wireRegisteredActionSearch",
+    "installCanonicalSearchShortcut",
+    "wireUtilitySearch"
+   ]
+  },
+  {
+   "file": "shell/0170-buildTopUtilityRail.js",
+   "area": "shell",
+   "declarations": [
+    "buildTopUtilityRail"
+   ]
+  },
+  {
+   "file": "settings/0171-topNavigationAccessKeys.js",
+   "area": "settings",
+   "declarations": [
+    "topNavigationAccessKeys"
+   ]
+  },
+  {
+   "file": "shell/0172-actionKeyboardShortcutMap.js",
+   "area": "shell",
+   "declarations": [
+    "actionKeyboardShortcutMap",
+    "decorateKeyboardShortcuts",
+    "updateTopNavigationOverflow",
+    "topNavigationItemLimit",
+    "observeTopNavigationFit",
+    "buildTopPrimaryNavigation",
+    "mountTopNavigation"
+   ]
+  },
+  {
+   "file": "settings/0173-profilePreferenceIcon.js",
+   "area": "settings",
+   "declarations": [
+    "profilePreferenceIcon",
+    "closeProfilePreferences",
+    "syncProfilePreferences"
+   ]
+  },
+  {
+   "file": "shell/0174-refreshNavigationHeader.js",
+   "area": "shell",
+   "declarations": [
+    "refreshNavigationHeader",
+    "applyNavigationLayout",
+    "sidebarDesktop",
+    "updateSidebarToggle",
+    "applySidebarHidden",
+    "cachedSidebarPreference",
+    "syncSidebarPreference",
+    "installRequiredSidebarToggle"
+   ]
+  },
+  {
+   "file": "ai/0175-teghNativeCacheBytes.js",
+   "area": "ai",
+   "declarations": [
+    "teghNativeCacheBytes",
+    "teghNativeClearCache"
+   ]
+  },
+  {
+   "file": "settings/0176-openTeghPreferences.js",
+   "area": "settings",
+   "declarations": [
+    "openTeghPreferences",
+    "openTeghConnections",
+    "openTeghAiLicences",
+    "teghAiMetric",
+    "teghAiRuleAccount",
+    "openTeghLearnedRules",
+    "openTeghImprovementLab"
+   ]
+  },
+  {
+   "file": "guided/0177-openBookkeepingModeSettings.js",
+   "area": "guided",
+   "declarations": [
+    "openBookkeepingModeSettings"
+   ]
+  },
+  {
+   "file": "dashboard/0178-openDashboardFigures.js",
+   "area": "dashboard",
+   "declarations": [
+    "openDashboardFigures"
+   ]
+  },
+  {
+   "file": "dashboard/0179-r144OpenLink.js",
+   "area": "dashboard",
+   "declarations": [
+    "r144OpenLink"
+   ]
+  },
+  {
+   "file": "dashboard/0180-r144BriefListHtml.js",
+   "area": "dashboard",
+   "declarations": [
+    "r144BriefListHtml"
+   ]
+  },
+  {
+   "file": "dashboard/0181-wireR144Links.js",
+   "area": "dashboard",
+   "declarations": [
+    "wireR144Links"
+   ]
+  },
+  {
+   "file": "dashboard/0182-mountDashboardBrief.js",
+   "area": "dashboard",
+   "declarations": [
+    "mountDashboardBrief"
+   ]
+  },
+  {
+   "file": "dashboard/0183-r144CashChart.js",
+   "area": "dashboard",
+   "declarations": [
+    "r144CashChart"
+   ]
+  },
+  {
+   "file": "dashboard/0184-openInsights.js",
+   "area": "dashboard",
+   "declarations": [
+    "openInsights"
+   ]
+  },
+  {
+   "file": "settings/0185-openCompanySetup.js",
+   "area": "settings",
+   "declarations": [
+    "openCompanySetup"
+   ]
+  },
+  {
+   "file": "india/0186-openIndiaCompanyDetails.js",
+   "area": "india",
+   "declarations": [
+    "openIndiaCompanyDetails"
+   ]
+  },
+  {
+   "file": "india/0187-openGstSummary.js",
+   "area": "india",
+   "declarations": [
+    "openGstSummary",
+    "openGstReturns"
+   ]
+  },
+  {
+   "file": "india/0188-r196Rupees.js",
+   "area": "india",
+   "declarations": [
+    "r196Rupees",
+    "openIndiaGstSetup",
+    "openIndiaTaxSetup",
+    "openIndiaPayrollSetup"
+   ]
+  },
+  {
+   "file": "payroll-world/0189-openWorldPayroll.js",
+   "area": "payroll-world",
+   "declarations": [
+    "openWorldPayroll"
+   ]
+  },
+  {
+   "file": "india/0190-openIndiaPayroll.js",
+   "area": "india",
+   "declarations": [
+    "openIndiaPayroll",
+    "openIndiaTds",
+    "openIndiaHome",
+    "openIndiaHelp",
+    "in7EnhanceAddressForm"
+   ]
+  },
+  {
+   "file": "india/0191-IN_TERMS.js",
+   "area": "india",
+   "declarations": [
+    "IN_TERMS",
+    "inTerm",
+    "inRewrite"
+   ]
+  },
+  {
+   "file": "canada/0192-canadaCompany.js",
+   "area": "canada",
+   "declarations": [
+    "canadaCompany"
+   ]
+  },
+  {
+   "file": "canada/0193-gifiCanadaOnly.js",
+   "area": "canada",
+   "declarations": [
+    "gifiCanadaOnly"
+   ]
+  },
+  {
+   "file": "canada/0194-outsideCanada.js",
+   "area": "canada",
+   "declarations": [
+    "outsideCanada",
+    "caOnly"
+   ]
+  },
+  {
+   "file": "shell/0195-r186PlaceMenu.js",
+   "area": "shell",
+   "declarations": [
+    "r186PlaceMenu"
+   ]
+  },
+  {
+   "file": "india/0196-openIndiaMasters.js",
+   "area": "india",
+   "declarations": [
+    "openIndiaMasters"
+   ]
+  },
+  {
+   "file": "settings/0197-openCompanyDetails.js",
+   "area": "settings",
+   "declarations": [
+    "openCompanyDetails"
+   ]
+  },
+  {
+   "file": "settings/0198-R182_PROVINCE_ZONE.js",
+   "area": "settings",
+   "declarations": [
+    "R182_PROVINCE_ZONE",
+    "R182_COUNTRY_ZONE"
+   ]
+  },
+  {
+   "file": "settings/0199-r182LayoutCompanyForm.js",
+   "area": "settings",
+   "declarations": [
+    "r182LayoutCompanyForm"
+   ]
+  },
+  {
+   "file": "india/0200-openCreateIndiaCompany.js",
+   "area": "india",
+   "declarations": [
+    "openCreateIndiaCompany"
+   ]
+  },
+  {
+   "file": "settings/0201-openCreateCompany.js",
+   "area": "settings",
+   "declarations": [
+    "openCreateCompany",
+    "transitionAfterCompanyDeletion",
+    "invitationCompanyFields"
+   ]
+  },
+  {
+   "file": "settings/0202-collectInvitationAssignments.js",
+   "area": "settings",
+   "declarations": [
+    "collectInvitationAssignments"
+   ]
+  },
+  {
+   "file": "settings/0203-wireInvitationCompanyFields.js",
+   "area": "settings",
+   "declarations": [
+    "wireInvitationCompanyFields"
+   ]
+  },
+  {
+   "file": "settings/0204-invitationDeliveryText.js",
+   "area": "settings",
+   "declarations": [
+    "invitationDeliveryText",
+    "invitationErrorText"
+   ]
+  },
+  {
+   "file": "settings/0205-openReleaseAdministration.js",
+   "area": "settings",
+   "declarations": [
+    "openReleaseAdministration",
+    "r160InviteFlow",
+    "openDeleteCompany",
+    "r159ArchiveCompany"
+   ]
+  },
+  {
+   "file": "settings/0206-r159AfterRemoval.js",
+   "area": "settings",
+   "declarations": [
+    "r159AfterRemoval",
+    "r159ArchivedCard"
+   ]
+  },
+  {
+   "file": "settings/0207-installCompanySwitcher.js",
+   "area": "settings",
+   "declarations": [
+    "installCompanySwitcher"
+   ]
+  },
+  {
+   "file": "shell/0208-installSidebarNavigator.js",
+   "area": "shell",
+   "declarations": [
+    "installSidebarNavigator"
+   ]
+  },
+  {
+   "file": "settings/0209-installSettingsUtility.js",
+   "area": "settings",
+   "declarations": [
+    "installSettingsUtility"
+   ]
+  },
+  {
+   "file": "ai/0210-installAgentCenterUtility.js",
+   "area": "ai",
+   "declarations": [
+    "installAgentCenterUtility"
+   ]
+  },
+  {
+   "file": "shell/0211-installSideUtilityControls.js",
+   "area": "shell",
+   "declarations": [
+    "installSideUtilityControls"
+   ]
+  },
+  {
+   "file": "shell/0212-installSidebarSearch.js",
+   "area": "shell",
+   "declarations": [
+    "installSidebarSearch",
+    "navRowHandlers",
+    "setNavRowHandler",
+    "installNavigation",
+    "installNavigationDelegation"
+   ]
+  },
+  {
+   "file": "shell/0213-installCoreBack.js",
+   "area": "shell",
+   "declarations": [
+    "installCoreBack"
+   ]
+  },
+  {
+   "file": "dashboard/0214-guardLegacyDashboard.js",
+   "area": "dashboard",
+   "declarations": [
+    "guardLegacyDashboard"
+   ]
+  },
+  {
+   "file": "shell/0215-installSidebarBrandHome.js",
+   "area": "shell",
+   "declarations": [
+    "installSidebarBrandHome",
+    "ensureSidebarBrand"
+   ]
+  },
+  {
+   "file": "shell/0216-installFind.js",
+   "area": "shell",
+   "declarations": [
+    "installFind",
+    "installFindInteractiveLegacy5530",
+    "installFindInteractive",
+    "fixLabelsAndVisibility",
+    "mergeNumericObjects"
+   ]
+  },
+  {
+   "file": "settings/0217-mergeCompanyWorkspaces.js",
+   "area": "settings",
+   "declarations": [
+    "mergeCompanyWorkspaces"
+   ]
+  },
+  {
+   "file": "core/0218-workspace.js",
+   "area": "core",
+   "declarations": [
+    "workspace",
+    "workspaceSummary",
+    "accountsOptions",
+    "accountingTimeZone",
+    "todayIso"
+   ]
+  },
+  {
+   "file": "canada/0219-standardGifiByGlCode.js",
+   "area": "canada",
+   "declarations": [
+    "standardGifiByGlCode",
+    "gifiNames",
+    "ensureStandardGifiMappings"
+   ]
+  },
+  {
+   "file": "core/0220-addDaysIso.js",
+   "area": "core",
+   "declarations": [
+    "addDaysIso",
+    "centsFromInput",
+    "isoLocal",
+    "dateShift"
+   ]
+  },
+  {
+   "file": "settings/0221-standardPeriod.js",
+   "area": "settings",
+   "declarations": [
+    "standardPeriod",
+    "periodOptions"
+   ]
+  },
+  {
+   "file": "core/0222-bindDirtyForm.js",
+   "area": "core",
+   "declarations": [
+    "bindDirtyForm",
+    "submittedControl"
+   ]
+  },
+  {
+   "file": "purchases/0223-isVendorCostAccount.js",
+   "area": "purchases",
+   "declarations": [
+    "isVendorCostAccount",
+    "vendorAccountOptions"
+   ]
+  },
+  {
+   "file": "core/0224-openCreateAccountPopup.js",
+   "area": "core",
+   "declarations": [
+    "openCreateAccountPopup",
+    "wireCreateAccountOption"
+   ]
+  },
+  {
+   "file": "ai/0225-setNativeSelectValue.js",
+   "area": "ai",
+   "declarations": [
+    "setNativeSelectValue"
+   ]
+  },
+  {
+   "file": "core/0226-openQuickEntityPopup.js",
+   "area": "core",
+   "declarations": [
+    "openQuickEntityPopup",
+    "wireQuickEntityOption"
+   ]
+  },
+  {
+   "file": "settings/0227-currencyOptions.js",
+   "area": "settings",
+   "declarations": [
+    "currencyOptions"
+   ]
+  },
+  {
+   "file": "core/0228-termsChoice.js",
+   "area": "core",
+   "declarations": [
+    "termsChoice",
+    "paymentTermsOptions"
+   ]
+  },
+  {
+   "file": "sales/0229-customerStatusLabel.js",
+   "area": "sales",
+   "declarations": [
+    "customerStatusLabel"
+   ]
+  },
+  {
+   "file": "shell/0230-applyCompactFormLayout.js",
+   "area": "shell",
+   "declarations": [
+    "applyCompactFormLayout"
+   ]
+  },
+  {
+   "file": "ledger/0231-openingBalancePostMarkup.js",
+   "area": "ledger",
+   "declarations": [
+    "openingBalancePostMarkup"
+   ]
+  },
+  {
+   "file": "sales/0232-openCustomers.js",
+   "area": "sales",
+   "declarations": [
+    "openCustomers",
+    "salesTaxPresetKey"
+   ]
+  },
+  {
+   "file": "tax/0233-sharedTaxPresetCache.js",
+   "area": "tax",
+   "declarations": [
+    "sharedTaxPresetCache"
+   ]
+  },
+  {
+   "file": "sales/0234-browserSalesTaxPresets.js",
+   "area": "sales",
+   "declarations": [
+    "browserSalesTaxPresets",
+    "salesTaxPresets",
+    "loadSalesTaxPresets"
+   ]
+  },
+  {
+   "file": "tax/0235-taxCodeLabel.js",
+   "area": "tax",
+   "declarations": [
+    "taxCodeLabel"
+   ]
+  },
+  {
+   "file": "banking/0236-bankTaxOptionPairs.js",
+   "area": "banking",
+   "declarations": [
+    "bankTaxOptionPairs",
+    "bankTaxDecisionFields",
+    "bankTaxCodeSplit"
+   ]
+  },
+  {
+   "file": "purchases/0237-purchaseTaxCodeField.js",
+   "area": "purchases",
+   "declarations": [
+    "purchaseTaxCodeField",
+    "purchaseTaxCodeBreakdown"
+   ]
+  },
+  {
+   "file": "tax/0238-taxRatePctText.js",
+   "area": "tax",
+   "declarations": [
+    "taxRatePctText",
+    "taxCodeStarter",
+    "taxRegionLabel"
+   ]
+  },
+  {
+   "file": "reports/0239-openTaxCodeReport.js",
+   "area": "reports",
+   "declarations": [
+    "openTaxCodeReport"
+   ]
+  },
+  {
+   "file": "tax/0240-openTaxCodes.js",
+   "area": "tax",
+   "declarations": [
+    "openTaxCodes"
+   ]
+  },
+  {
+   "file": "canada/0241-openSalesTaxRates.js",
+   "area": "canada",
+   "declarations": [
+    "openSalesTaxRates",
+    "SALES_TAX_PROVINCES",
+    "salesTaxPstDefaultBps",
+    "salesTaxGuideHtml"
+   ]
+  },
+  {
+   "file": "tax/0242-orgPstBps.js",
+   "area": "tax",
+   "declarations": [
+    "orgPstBps"
+   ]
+  },
+  {
+   "file": "core/0243-ratePctLabel.js",
+   "area": "core",
+   "declarations": [
+    "ratePctLabel",
+    "TEGH_COUNTRIES",
+    "CA_PROVINCE_CODES",
+    "countryCodeOf",
+    "countryNameOf",
+    "countryIsCanada",
+    "countryOptionsHtml",
+    "provinceFieldHtml",
+    "R157_TIMEZONES",
+    "timezoneOptionsHtml"
+   ]
+  },
+  {
+   "file": "settings/0244-companyProfileFieldsHtml.js",
+   "area": "settings",
+   "declarations": [
+    "companyProfileFieldsHtml"
+   ]
+  },
+  {
+   "file": "core/0245-locationFieldsHtml.js",
+   "area": "core",
+   "declarations": [
+    "locationFieldsHtml",
+    "wireLocationFields"
+   ]
+  },
+  {
+   "file": "sales/0246-salesTaxPstName.js",
+   "area": "sales",
+   "declarations": [
+    "salesTaxPstName",
+    "customerSalesTaxRateBps",
+    "showCustomerHoldBlocked",
+    "openCustomerInvoice"
+   ]
+  },
+  {
+   "file": "ledger/0247-accountingNotePdf.js",
+   "area": "ledger",
+   "declarations": [
+    "accountingNotePdf",
+    "openDocumentEditor",
+    "keepScroll",
+    "openAccountingNotes"
+   ]
+  },
+  {
+   "file": "sales/0248-openInvoices.js",
+   "area": "sales",
+   "declarations": [
+    "openInvoices",
+    "openInvoiceDetails"
+   ]
+  },
+  {
+   "file": "purchases/0249-openDocumentView.js",
+   "area": "purchases",
+   "declarations": [
+    "openDocumentView"
+   ]
+  },
+  {
+   "file": "purchases/0250-openVendors.js",
+   "area": "purchases",
+   "declarations": [
+    "openVendors",
+    "openBills"
+   ]
+  },
+  {
+   "file": "core/0251-openPayments.js",
+   "area": "core",
+   "declarations": [
+    "openPayments",
+    "openReviewPaymentSuggestions"
+   ]
+  },
+  {
+   "file": "guided/0252-openGuidedQuestionModal.js",
+   "area": "guided",
+   "declarations": [
+    "openGuidedQuestionModal"
+   ]
+  },
+  {
+   "file": "settings/0253-reviewWorkspaceStates.js",
+   "area": "settings",
+   "declarations": [
+    "reviewWorkspaceStates"
+   ]
+  },
+  {
+   "file": "banking/0254-teghBankMutation.js",
+   "area": "banking",
+   "declarations": [
+    "teghBankMutation",
+    "openCurrentStatementImporter",
+    "bankWorkflowDate",
+    "openBankCategoryWorkbook",
+    "openBankCategoryWorkbookUpload",
+    "openBankReview",
+    "openImportedTransactions",
+    "bankImportTemplate",
+    "openBankImports"
+   ]
+  },
+  {
+   "file": "banking/0255-converterSafeText.js",
+   "area": "banking",
+   "declarations": [
+    "converterSafeText",
+    "converterCsvBlob"
+   ]
+  },
+  {
+   "file": "banking/0256-renderBankStatementConverterPanel.js",
+   "area": "banking",
+   "declarations": [
+    "renderBankStatementConverterPanel",
+    "openBankStatementConverter",
+    "renderCurrentBankImporter"
+   ]
+  },
+  {
+   "file": "reports/0257-openFinancialAccounts.js",
+   "area": "reports",
+   "declarations": [
+    "openFinancialAccounts"
+   ]
+  },
+  {
+   "file": "banking/0258-openBankReconciliationCompletion.js",
+   "area": "banking",
+   "declarations": [
+    "openBankReconciliationCompletion"
+   ]
+  },
+  {
+   "file": "shell/0259-r15Dialog.js",
+   "area": "shell",
+   "declarations": [
+    "r15Dialog"
+   ]
+  },
+  {
+   "file": "banking/0260-openLegacyBankReconciliation.js",
+   "area": "banking",
+   "declarations": [
+    "openLegacyBankReconciliation",
+    "openBankReconciliation"
+   ]
+  },
+  {
+   "file": "banking/0261-late.js",
+   "area": "banking",
+   "declarations": [
+    "late"
+   ]
+  },
+  {
+   "file": "banking/0262-openBankTransfers.js",
+   "area": "banking",
+   "declarations": [
+    "openBankTransfers"
+   ]
+  },
+  {
+   "file": "reports/0263-openPeriodTrialBalance.js",
+   "area": "reports",
+   "declarations": [
+    "openPeriodTrialBalance"
+   ]
+  },
+  {
+   "file": "purchases/0264-openExpenseVouchers.js",
+   "area": "purchases",
+   "declarations": [
+    "openExpenseVouchers"
+   ]
+  },
+  {
+   "file": "ledger/0265-journalEntryTabs.js",
+   "area": "ledger",
+   "declarations": [
+    "journalEntryTabs",
+    "openJournalEntry"
+   ]
+  },
+  {
+   "file": "banking/0266-openInterbankJournal.js",
+   "area": "banking",
+   "declarations": [
+    "openInterbankJournal"
+   ]
+  },
+  {
+   "file": "ledger/0267-R187_ADD.js",
+   "area": "ledger",
+   "declarations": [
+    "R187_ADD",
+    "R187_SKIP",
+    "r187QuickAddKind",
+    "r187QuickAddCanWrite",
+    "r187EnhanceSelect",
+    "r187AccountTypes"
+   ]
+  },
+  {
+   "file": "shell/0268-r187QuickAddDialog.js",
+   "area": "shell",
+   "declarations": [
+    "r187QuickAddDialog"
+   ]
+  },
+  {
+   "file": "ledger/0269-r187InstallQuickAdd.js",
+   "area": "ledger",
+   "declarations": [
+    "r187InstallQuickAdd",
+    "openManualJournals"
+   ]
+  },
+  {
+   "file": "payroll-canada/0270-payrollModeCopy.js",
+   "area": "payroll-canada",
+   "declarations": [
+    "payrollModeCopy",
+    "deletePayrollRun",
+    "payrollEmployeePayload"
+   ]
+  },
+  {
+   "file": "sales/0271-openSalesPurchaseDefaults.js",
+   "area": "sales",
+   "declarations": [
+    "openSalesPurchaseDefaults",
+    "openInvoiceTemplates"
+   ]
+  },
+  {
+   "file": "payroll-canada/0272-openPayrollQuickCalculator.js",
+   "area": "payroll-canada",
+   "declarations": [
+    "openPayrollQuickCalculator",
+    "quickPayrollResultMarkup",
+    "openPayrollRemittance",
+    "nextPayrollEmployeeId",
+    "openPayrollManager",
+    "openPayrollNewRun",
+    "openPayrollRunEditor"
+   ]
+  },
+  {
+   "file": "banking/0273-gifiStatementForType.js",
+   "area": "banking",
+   "declarations": [
+    "gifiStatementForType"
+   ]
+  },
+  {
+   "file": "canada/0274-gifiWholeDollars.js",
+   "area": "canada",
+   "declarations": [
+    "gifiWholeDollars",
+    "gifiDownloadRows",
+    "openGifiMapping",
+    "openGifiReport"
+   ]
+  },
+  {
+   "file": "ledger/0275-openOpeningBalances.js",
+   "area": "ledger",
+   "declarations": [
+    "openOpeningBalances",
+    "openChartOfAccounts"
+   ]
+  },
+  {
+   "file": "reports/0276-openLedgers.js",
+   "area": "reports",
+   "declarations": [
+    "openLedgers"
+   ]
+  },
+  {
+   "file": "inventory/0277-openProducts.js",
+   "area": "inventory",
+   "declarations": [
+    "openProducts",
+    "openProductActivityReport"
+   ]
+  },
+  {
+   "file": "reports/0278-dayBookCsv.js",
+   "area": "reports",
+   "declarations": [
+    "dayBookCsv"
+   ]
+  },
+  {
+   "file": "ledger/0279-VOID_SOURCE_TYPES.js",
+   "area": "ledger",
+   "declarations": [
+    "VOID_SOURCE_TYPES",
+    "voidTargetForEntry",
+    "restoreVoided",
+    "openVoidTransaction",
+    "openSourceRecord",
+    "openVoidRegister"
+   ]
+  },
+  {
+   "file": "reports/0280-openAgeing.js",
+   "area": "reports",
+   "declarations": [
+    "openAgeing"
+   ]
+  },
+  {
+   "file": "payroll-canada/0281-openPayrollHistory.js",
+   "area": "payroll-canada",
+   "declarations": [
+    "openPayrollHistory",
+    "openPayrollVerification"
+   ]
+  },
+  {
+   "file": "settings/0282-openBackup.js",
+   "area": "settings",
+   "declarations": [
+    "openBackup"
+   ]
+  },
+  {
+   "file": "settings/0283-openClientViewLinks.js",
+   "area": "settings",
+   "declarations": [
+    "openClientViewLinks",
+    "openClientPortalManager"
+   ]
+  },
+  {
+   "file": "settings/0284-openUsers.js",
+   "area": "settings",
+   "declarations": [
+    "openUsers"
+   ]
+  },
+  {
+   "file": "settings/0285-r159DeletionRequestsHtml.js",
+   "area": "settings",
+   "declarations": [
+    "r159DeletionRequestsHtml",
+    "r159BindDeletionRequests",
+    "r174LoadSiteRenderer"
+   ]
+  },
+  {
+   "file": "shell/0286-r174PageToText.js",
+   "area": "shell",
+   "declarations": [
+    "r174PageToText"
+   ]
+  },
+  {
+   "file": "reports/0287-reportBuilderAllowed.js",
+   "area": "reports",
+   "declarations": [
+    "reportBuilderAllowed",
+    "openReportBuilder"
+   ]
+  },
+  {
+   "file": "settings/0288-openSiteReleaseSettings.js",
+   "area": "settings",
+   "declarations": [
+    "openSiteReleaseSettings",
+    "openPlatformAdmin"
+   ]
+  },
+  {
+   "file": "settings/0289-openQaGuardian.js",
+   "area": "settings",
+   "declarations": [
+    "openQaGuardian",
+    "openSystemIncidents"
+   ]
+  },
+  {
+   "file": "settings/0290-openCurrencies.js",
+   "area": "settings",
+   "declarations": [
+    "openCurrencies"
+   ]
+  },
+  {
+   "file": "core/0291-r181Policies.js",
+   "area": "core",
+   "declarations": [
+    "r181Policies",
+    "r181NotePolicy"
+   ]
+  },
+  {
+   "file": "settings/0292-r181DatedCompany.js",
+   "area": "settings",
+   "declarations": [
+    "r181DatedCompany"
+   ]
+  },
+  {
+   "file": "core/0293-R181_DATE_FIELDS.js",
+   "area": "core",
+   "declarations": [
+    "R181_DATE_FIELDS",
+    "r181PrefillRate"
+   ]
+  },
+  {
+   "file": "settings/0294-r181RenderCurrencies.js",
+   "area": "settings",
+   "declarations": [
+    "r181RenderCurrencies"
+   ]
+  },
+  {
+   "file": "shell/0295-r182CloseModal.js",
+   "area": "shell",
+   "declarations": [
+    "r182CloseModal"
+   ]
+  },
+  {
+   "file": "banking/0296-r182AddBankTransaction.js",
+   "area": "banking",
+   "declarations": [
+    "r182AddBankTransaction",
+    "r182EditBankDescription",
+    "r186UnpostBankLine",
+    "r186UnmatchBankLine",
+    "r186EditBankLine"
+   ]
+  },
+  {
+   "file": "sales/0297-r182DecorateInvoiceDetails.js",
+   "area": "sales",
+   "declarations": [
+    "r182DecorateInvoiceDetails"
+   ]
+  },
+  {
+   "file": "shell/0298-r182Modal.js",
+   "area": "shell",
+   "declarations": [
+    "r182Modal"
+   ]
+  },
+  {
+   "file": "sales/0299-r182EntryTable.js",
+   "area": "sales",
+   "declarations": [
+    "r182EntryTable",
+    "r182CorrectionReview"
+   ]
+  },
+  {
+   "file": "sales/0300-r182InvoiceHistory.js",
+   "area": "sales",
+   "declarations": [
+    "r182InvoiceHistory"
+   ]
+  },
+  {
+   "file": "banking/0301-r183SortBank.js",
+   "area": "banking",
+   "declarations": [
+    "r183SortBank",
+    "r183BankReportDownload"
+   ]
+  },
+  {
+   "file": "settings/0302-openPeriodLocks.js",
+   "area": "settings",
+   "declarations": [
+    "openPeriodLocks"
+   ]
+  },
+  {
+   "file": "settings/0303-openRates.js",
+   "area": "settings",
+   "declarations": [
+    "openRates",
+    "openSupport",
+    "qrLibrary",
+    "loadQrLibrary",
+    "qrSvg",
+    "renderMfaCard",
+    "openAccount"
+   ]
+  },
+  {
+   "file": "reports/0304-auditActionLabel.js",
+   "area": "reports",
+   "declarations": [
+    "auditActionLabel",
+    "auditRecordLabel",
+    "openAuditHistory"
+   ]
+  },
+  {
+   "file": "reports/0305-openIntegrity.js",
+   "area": "reports",
+   "declarations": [
+    "openIntegrity"
+   ]
+  },
+  {
+   "file": "guided/0306-tutorialSteps.js",
+   "area": "guided",
+   "declarations": [
+    "tutorialSteps",
+    "tutorialStorageKey",
+    "welcomeStorageKey",
+    "openTutorial",
+    "guidedChoices",
+    "openWelcomeScreen",
+    "openTutorialHub",
+    "maybeOpenTutorial"
+   ]
+  },
+  {
+   "file": "shell/0307-faqs.js",
+   "area": "shell",
+   "declarations": [
+    "faqs",
+    "openFaq"
+   ]
+  },
+  {
+   "file": "reports/0308-openCashFlowLegacy.js",
+   "area": "reports",
+   "declarations": [
+    "openCashFlowLegacy",
+    "reportPeriodStorageKey",
+    "reportPeriodPreference",
+    "saveReportPeriodPreference",
+    "reportPeriodFormMarkup",
+    "bindReportPeriodForm",
+    "typedFinancialReport",
+    "setPageReportOutput",
+    "screenReportOutput",
+    "openFinancialReport",
+    "openCashFlow",
+    "forecastWeekParams",
+    "openFlexibleCashForecast"
+   ]
+  },
+  {
+   "file": "settings/0309-openWorkspacePreferences.js",
+   "area": "settings",
+   "declarations": [
+    "openWorkspacePreferences",
+    "openRequestedDownloads"
+   ]
+  },
+  {
+   "file": "dashboard/0310-canonicalNotificationBell.js",
+   "area": "dashboard",
+   "declarations": [
+    "canonicalNotificationBell",
+    "syncUtilityNotificationButtons",
+    "refreshNotices",
+    "routeNotice"
+   ]
+  },
+  {
+   "file": "shell/0311-legacyGlobalSearchItems.js",
+   "area": "shell",
+   "declarations": [
+    "legacyGlobalSearchItems",
+    "globalSearchItems",
+    "installGlobalSearch"
+   ]
+  },
+  {
+   "file": "settings/0312-installProfileMenuActions.js",
+   "area": "settings",
+   "declarations": [
+    "installProfileMenuActions"
+   ]
+  },
+  {
+   "file": "guided/0313-bookkeepingModeMeta.js",
+   "area": "guided",
+   "declarations": [
+    "bookkeepingModeMeta",
+    "bookkeepingModeSaving",
+    "switchBookkeepingMode"
+   ]
+  },
+  {
+   "file": "guided/0314-r182ModeReviewItems.js",
+   "area": "guided",
+   "declarations": [
+    "r182ModeReviewItems",
+    "r182ShowModeReview"
+   ]
+  },
+  {
+   "file": "guided/0315-wireBookkeepingModeMenu.js",
+   "area": "guided",
+   "declarations": [
+    "wireBookkeepingModeMenu"
+   ]
+  },
+  {
+   "file": "shell/0316-installBookkeepingTopButton.js",
+   "area": "shell",
+   "declarations": [
+    "installBookkeepingTopButton"
+   ]
+  },
+  {
+   "file": "dashboard/0317-openTeghNotificationCenter.js",
+   "area": "dashboard",
+   "declarations": [
+    "openTeghNotificationCenter"
+   ]
+  },
+  {
+   "file": "shell/0318-installBell.js",
+   "area": "shell",
+   "declarations": [
+    "installBell"
+   ]
+  },
+  {
+   "file": "inventory/0319-loadProducts.js",
+   "area": "inventory",
+   "declarations": [
+    "loadProducts"
+   ]
+  },
+  {
+   "file": "core/0320-setReactValue.js",
+   "area": "core",
+   "declarations": [
+    "setReactValue",
+    "enhanceCorePartyDropdowns",
+    "setReactChecked"
+   ]
+  },
+  {
+   "file": "sales/0321-findInvoicePage.js",
+   "area": "sales",
+   "declarations": [
+    "findInvoicePage",
+    "enhanceInvoiceForm"
+   ]
+  },
+  {
+   "file": "core/0322-enhanceCoreForms.js",
+   "area": "core",
+   "declarations": [
+    "enhanceCoreForms"
+   ]
+  },
+  {
+   "file": "payroll-canada/0323-installPayrollSetupReturnRepair.js",
+   "area": "payroll-canada",
+   "declarations": [
+    "installPayrollSetupReturnRepair",
+    "repairPayrollSetupReturn"
+   ]
+  },
+  {
+   "file": "core/0324-enhanceCustomForms.js",
+   "area": "core",
+   "declarations": [
+    "enhanceCustomForms",
+    "applyTitleCase"
+   ]
+  },
+  {
+   "file": "reports/0325-applyFinancialTableSemantics.js",
+   "area": "reports",
+   "declarations": [
+    "applyFinancialTableSemantics"
+   ]
+  },
+  {
+   "file": "settings/0326-enhanceCompanyWizard.js",
+   "area": "settings",
+   "declarations": [
+    "enhanceCompanyWizard"
+   ]
+  },
+  {
+   "file": "core/0327-interceptRateLinks.js",
+   "area": "core",
+   "declarations": [
+    "interceptRateLinks",
+    "repairScrollLock",
+    "removeOldSetup",
+    "enhancementTouchesShell",
+    "documentTabSets",
+    "documentTabTarget",
+    "setDocumentTabActive",
+    "installDocumentTabs",
+    "queueEnhance",
+    "scheduleMaintenance"
+   ]
+  },
+  {
+   "file": "ai/0328-scheduleNativeAgentOpportunistic.js",
+   "area": "ai",
+   "declarations": [
+    "scheduleNativeAgentOpportunistic",
+    "nativeAPARModulePromise",
+    "nativeAPARAdapter",
+    "nativeAPARModule"
+   ]
+  },
+  {
+   "file": "sales/0329-openInvoiceIntelligence.js",
+   "area": "sales",
+   "declarations": [
+    "openInvoiceIntelligence"
+   ]
+  },
+  {
+   "file": "settings/0330-mountCompanyFeed.js",
+   "area": "settings",
+   "declarations": [
+    "mountCompanyFeed"
+   ]
+  },
+  {
+   "file": "purchases/0331-openDocumentIntake.js",
+   "area": "purchases",
+   "declarations": [
+    "openDocumentIntake",
+    "openCollectionDrafts"
+   ]
+  },
+  {
+   "file": "payroll-canada/0332-payrollTaxAdapter.js",
+   "area": "payroll-canada",
+   "declarations": [
+    "payrollTaxAdapter",
+    "payrollTaxModule",
+    "openPayrollTaxCenter"
+   ]
+  },
+  {
+   "file": "ai/0333-nativeAgentViews.js",
+   "area": "ai",
+   "declarations": [
+    "nativeAgentViews",
+    "nativeAgentViewLabels",
+    "nativeAgentNames",
+    "nativeAgentStatusLabels",
+    "nativeCloseStatuses"
+   ]
+  },
+  {
+   "file": "settings/0334-nativeAgentDefaultPeriod.js",
+   "area": "settings",
+   "declarations": [
+    "nativeAgentDefaultPeriod"
+   ]
+  },
+  {
+   "file": "ai/0335-nativeAgentClassLabel.js",
+   "area": "ai",
+   "declarations": [
+    "nativeAgentClassLabel",
+    "contextualAssistTypedContext",
+    "contextualAssistClass",
+    "openContextualTeghAssist",
+    "openExplicitTeghAssistant",
+    "nativeAgentAsk",
+    "nativeAgentRecordTitle",
+    "nativeAgentOpenRecord",
+    "nativeAgentEvidenceMarkup",
+    "nativeAgentFindingMarkup",
+    "nativeAgentNavigationContext",
+    "nativeAgentRun",
+    "openAgentCenter",
+    "nativeCloseAction"
+   ]
+  },
+  {
+   "file": "reports/0336-openMonthEndClose.js",
+   "area": "reports",
+   "declarations": [
+    "openMonthEndClose"
+   ]
+  },
+  {
+   "file": "settings/0337-openNativeAgentSettings.js",
+   "area": "settings",
+   "declarations": [
+    "openNativeAgentSettings",
+    "entitlementState",
+    "featureRequestStage",
+    "featureRequestOwner",
+    "platformRequestDecisionMarkup",
+    "featureRequestAge",
+    "loadCompanyAccessPanels",
+    "openFeatureRequestDialog",
+    "openModulesAccess",
+    "openPlatformFeatureControlLegacy",
+    "openPlatformFeatureControl5600",
+    "openPlatformFeatureControl"
+   ]
+  },
+  {
+   "file": "ai/0338-commandExecutionParameters.js",
+   "area": "ai",
+   "declarations": [
+    "commandExecutionParameters"
+   ]
+  },
+  {
+   "file": "settings/0339-assistPeriodLabel.js",
+   "area": "settings",
+   "declarations": [
+    "assistPeriodLabel"
+   ]
+  },
+  {
+   "file": "reports/0340-assistReportParameters.js",
+   "area": "reports",
+   "declarations": [
+    "assistReportParameters"
+   ]
+  },
+  {
+   "file": "ai/0341-assistInterpretationReady.js",
+   "area": "ai",
+   "declarations": [
+    "assistInterpretationReady",
+    "assistPlanMayReview",
+    "assistPlanStepNeedsCommit",
+    "assistTable",
+    "assistResultMarkup"
+   ]
+  },
+  {
+   "file": "banking/0342-assistReconciliationChoices.js",
+   "area": "banking",
+   "declarations": [
+    "assistReconciliationChoices"
+   ]
+  },
+  {
+   "file": "ai/0343-assistSelectedDecisions.js",
+   "area": "ai",
+   "declarations": [
+    "assistSelectedDecisions",
+    "assistDecisionKey",
+    "assistAuthorizationDeadline"
+   ]
+  },
+  {
+   "file": "banking/0344-assistReconciliationMarkup.js",
+   "area": "banking",
+   "declarations": [
+    "assistReconciliationMarkup",
+    "bindAssistReconciliation"
+   ]
+  },
+  {
+   "file": "ai/0345-commandParameterForm.js",
+   "area": "ai",
+   "declarations": [
+    "commandParameterForm"
+   ]
+  },
+  {
+   "file": "ai/0346-assistNiceDate.js",
+   "area": "ai",
+   "declarations": [
+    "assistNiceDate"
+   ]
+  },
+  {
+   "file": "settings/0347-assistNicePeriod.js",
+   "area": "settings",
+   "declarations": [
+    "assistNicePeriod"
+   ]
+  },
+  {
+   "file": "ai/0348-assistPlainSummary.js",
+   "area": "ai",
+   "declarations": [
+    "assistPlainSummary",
+    "assistFriendlyLabels",
+    "assistHiddenFields",
+    "assistActionHint",
+    "assistHiddenAction"
+   ]
+  },
+  {
+   "file": "reports/0349-assistFullReportAction.js",
+   "area": "reports",
+   "declarations": [
+    "assistFullReportAction"
+   ]
+  },
+  {
+   "file": "ai/0350-assistNameFromQuestion.js",
+   "area": "ai",
+   "declarations": [
+    "assistNameFromQuestion",
+    "assistRecentQuestions"
+   ]
+  },
+  {
+   "file": "settings/0351-assistRememberQuestion.js",
+   "area": "settings",
+   "declarations": [
+    "assistRememberQuestion"
+   ]
+  },
+  {
+   "file": "ai/0352-openCommandCentre.js",
+   "area": "ai",
+   "declarations": [
+    "openCommandCentre"
+   ]
+  },
+  {
+   "file": "banking/0353-openAdvancedReconciliation.js",
+   "area": "banking",
+   "declarations": [
+    "openAdvancedReconciliation"
+   ]
+  },
+  {
+   "file": "shell/0354-keyboardShortcuts.js",
+   "area": "shell",
+   "declarations": [
+    "keyboardShortcuts",
+    "pruneTopBar"
+   ]
+  },
+  {
+   "file": "shell/0355-removeLegacyTopQuickActions.js",
+   "area": "shell",
+   "declarations": [
+    "removeLegacyTopQuickActions"
+   ]
+  },
+  {
+   "file": "shell/0356-openKeyboardShortcutHelp.js",
+   "area": "shell",
+   "declarations": [
+    "openKeyboardShortcutHelp"
+   ]
+  },
+  {
+   "file": "shell/0357-installQuickKeys.js",
+   "area": "shell",
+   "declarations": [
+    "installQuickKeys"
+   ]
+  },
+  {
+   "file": "sales/0358-routes_.js",
+   "area": "sales",
+   "declarations": [
+    "routes "
+   ]
+  },
+  {
+   "file": "core/0359-routes_.js",
+   "area": "core",
+   "declarations": [
+    "routes "
+   ]
+  },
+  {
+   "file": "inventory/0360-routes_.js",
+   "area": "inventory",
+   "declarations": [
+    "routes "
+   ]
+  },
+  {
+   "file": "reports/0361-routes_.js",
+   "area": "reports",
+   "declarations": [
+    "routes "
+   ]
+  },
+  {
+   "file": "purchases/0362-routes_.js",
+   "area": "purchases",
+   "declarations": [
+    "routes "
+   ]
+  },
+  {
+   "file": "banking/0363-routes_.js",
+   "area": "banking",
+   "declarations": [
+    "routes "
+   ]
+  },
+  {
+   "file": "payroll-world/0364-routes_.js",
+   "area": "payroll-world",
+   "declarations": [
+    "routes "
+   ]
+  },
+  {
+   "file": "payroll-canada/0365-routes_.js",
+   "area": "payroll-canada",
+   "declarations": [
+    "routes "
+   ]
+  },
+  {
+   "file": "guided/0366-routes_.js",
+   "area": "guided",
+   "declarations": [
+    "routes "
+   ]
+  },
+  {
+   "file": "ai/0367-routes_.js",
+   "area": "ai",
+   "declarations": [
+    "routes "
+   ]
+  },
+  {
+   "file": "settings/0368-routes_.js",
+   "area": "settings",
+   "declarations": [
+    "routes "
+   ]
+  },
+  {
+   "file": "dashboard/0369-routes_.js",
+   "area": "dashboard",
+   "declarations": [
+    "routes "
+   ]
+  },
+  {
+   "file": "india/0370-routes_.js",
+   "area": "india",
+   "declarations": [
+    "routes "
+   ]
+  },
+  {
+   "file": "tax/0371-routes_.js",
+   "area": "tax",
+   "declarations": [
+    "routes "
+   ]
+  },
+  {
+   "file": "shell/0372-restoreHistoryRoute.js",
+   "area": "shell",
+   "declarations": [
+    "restoreHistoryRoute",
+    "installHistoryRouting"
+   ]
+  },
+  {
+   "file": "core/0373-init.js",
+   "area": "core",
+   "declarations": [
+    "init",
+    "STEP",
+    "holder",
+    "footer",
+    "apply",
+    "observer"
+   ]
+  }
+ ]
+}

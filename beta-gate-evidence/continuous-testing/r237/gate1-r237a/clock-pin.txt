@@ -1,0 +1,1 @@
+clock: pinned -7602069s → PHP 2026-12-28 (cli unshifted); DB 2026-10-01

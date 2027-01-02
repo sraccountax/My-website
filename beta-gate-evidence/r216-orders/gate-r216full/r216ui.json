@@ -1,0 +1,58 @@
+[
+ {
+  "id": "UI-01",
+  "area": "R216UI",
+  "title": "Payables menu has \"Purchase Orders\" and Receivables has \"Sales Orders\"; the purchase order list opens empty with a New button",
+  "status": "PASS",
+  "evidence": "{\"menu\":{\"po\":null},\"so\":true,\"errs\":[]}"
+ },
+ {
+  "id": "UI-02",
+  "area": "R216UI",
+  "title": "Create a purchase order in the browser (vendor, Gadget × 4 at 5.00, Save and confirm): it opens as PO-00001, Open, with nothing posted",
+  "status": "PASS",
+  "evidence": "{\"grni\":0,\"errs\":[]}"
+ },
+ {
+  "id": "UI-03",
+  "area": "R216UI",
+  "title": "Receive all 4 from the order screen: GRN-00001 is listed; Inventory 20.00 Dr, GRNI 20.00 Cr",
+  "status": "PASS",
+  "evidence": "{\"inv\":2000,\"grni\":-2000,\"errs\":[]}"
+ },
+ {
+  "id": "UI-04",
+  "area": "R216UI",
+  "title": "Create the vendor invoice from the order (number entered, posted now): it appears under Vendor invoices, GRNI clears to 0, AP 22.60 (20.00 + 13% HST), the order closes",
+  "status": "PASS",
+  "evidence": "{\"grni\":0,\"ap\":-2260,\"inv\":2000,\"errs\":[]}"
+ },
+ {
+  "id": "UI-05",
+  "area": "R216UI",
+  "title": "Sales order in the browser: create (Gadget × 3 at 9.00), deliver 3, invoice: Cost of Sales 15.00 at weighted average 5.00; revenue 27.00; GDNI 0",
+  "status": "PASS",
+  "evidence": "{\"gdniAfterDelivery\":1500,\"gdni\":0,\"cogs\":1500,\"rev\":-2700,\"errs\":[]}"
+ },
+ {
+  "id": "UI-06",
+  "area": "R216UI",
+  "title": "Accessibility, light: no WCAG 2.1 A/AA violations on the order list, form, panels and detail",
+  "status": "PASS",
+  "evidence": "[]"
+ },
+ {
+  "id": "UI-07",
+  "area": "R216UI",
+  "title": "Accessibility, dark: no WCAG 2.1 A/AA violations (including colour contrast) on the list and detail",
+  "status": "PASS",
+  "evidence": "{\"ad\":[],\"errs\":[]}"
+ },
+ {
+  "id": "UI-08",
+  "area": "R216UI",
+  "title": "Phone width 390 px: no sideways page scroll on the list and the order (tables scroll inside their frame)",
+  "status": "PASS",
+  "evidence": "{\"list\":0,\"detail\":0,\"errs\":[]}"
+ }
+]

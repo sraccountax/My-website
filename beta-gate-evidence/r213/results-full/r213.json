@@ -1,0 +1,51 @@
+[
+ {
+  "id": "R213-01",
+  "area": "R213",
+  "title": "One document list for both sides: the USD and CAD invoices, the draft, the vendor bill and the credit note, each with its direction and kind; the credit note is negative; the sale and purchase filters split them",
+  "status": "PASS",
+  "evidence": "{\"k\":[\"purchase:bill:CAD:20000\",\"sale:customer_credit:CAD:-10000\",\"sale:invoice:CAD:1000\",\"sale:invoice:CAD:50000\",\"sale:invoice:USD:136500\"],\"sale\":4,\"buy\":1}"
+ },
+ {
+  "id": "R213-02",
+  "area": "R213",
+  "title": "One document view for every kind: lines, the posted ledger entry with transaction currency, and a check that the receivable or payable moved by the document total",
+  "status": "PASS",
+  "evidence": "{\"inv\":[\"invoice\",1,{\"date\":\"2026-09-15\",\"entryStatus\":\"posted\",\"sourceType\":\"invoice\",\"accountId\":\"account_fb181a6c6ccc4ea133fad02d73ec02a0\",\"account\":\"1200 Accounts Receivable\",\"debitCents\":136500,\"creditCents\":0,\"txnCurrency\":\"USD\",\"txnDebitCents\":100000,\"txnCreditCents\":0},{\"kind\":\"invoice\",\"id\":\"invoice_699f08fa1eb110a4abef96cf707b8cd6\",\"number\":\"INV-1001\",\"status\":\"sent\",\"totalCents\":136500,\"journalEntryId\":\"journal_accb1739e12d74e8477b87e6c3d65fed\",\"result\":\"matches\",\"controlAccount\":\"1200 Accounts Receivable\",\"expectedCents\":136500,\"postedCents\":136500}],\"bill\":{\"kind\":\"bill\",\"id\":\"bil"
+ },
+ {
+  "id": "R213-03",
+  "area": "R213",
+  "title": "Posting check: every posted document matches; drafts are counted as not posted; a document whose ledger entry link is missing is reported (synthetic company, link restored afterwards)",
+  "status": "PASS",
+  "evidence": "{\"first\":{\"matches\":4,\"not_posted\":1},\"ex\":[],\"second\":{\"matches\":3,\"missing_entry\":1,\"not_posted\":1},\"miss\":[\"invoice_ff13623e05cc0a647cb3c80a8f17d5b1\"]}"
+ },
+ {
+  "id": "R213-04",
+  "area": "R213",
+  "title": "The customer and vendor registers still give the same rows through the shared reader; the combined Sales & Purchase Document Register keeps separate totals for sales and purchases",
+  "status": "PASS",
+  "evidence": "{\"inv\":4,\"bill\":1,\"comb\":5,\"g\":{\"sale\":{\"subtotalCents\":177500,\"taxCents\":0,\"totalCents\":177500,\"balanceCents\":177500},\"purchase\":{\"subtotalCents\":20000,\"taxCents\":0,\"totalCents\":20000,\"balanceCents\":20000}},\"kinds\":[\"Invoice\",\"Invoice\",\"Invoice\",\"Credit Note\"]}"
+ },
+ {
+  "id": "R213-05",
+  "area": "R213",
+  "title": "Report Builder has one \"Sales and purchase documents\" source: totals by direction and currency, credit notes negative; own-currency totals need a currency split, and a subtotal that would mix USD and CAD is left blank (home amounts still add up)",
+  "status": "PASS",
+  "evidence": "{\"got\":{\"Purchases|CAD\":[20000,20000],\"Subtotal: Purchases|\":[20000,20000],\"Sales|CAD\":[41000,41000],\"Sales|USD\":[136500,100000],\"Subtotal: Sales|\":[177500,null]},\"refused\":[422,\"report_builder_currency_split_required\"]}"
+ },
+ {
+  "id": "R213-06",
+  "area": "R213",
+  "title": "Access: a bad direction is refused; a document of another company is not found",
+  "status": "PASS",
+  "evidence": "[422,404]"
+ },
+ {
+  "id": "R213-07",
+  "area": "R213",
+  "title": "Screen: the Sales & Purchase Document Register lists the five documents, Check postings reports every posted document matching, and a number opens that document",
+  "status": "PASS",
+  "evidence": "{\"n\":5,\"status\":\"ok\",\"moved\":\"INV-1001 Awaiting payment\"}"
+ }
+]

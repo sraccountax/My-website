@@ -1,0 +1,19 @@
+regress rc=0 pass=32 fail=0 215s
+regress-r223 rc=0 pass=33 fail=0 89s
+regress-r224 rc=0 pass=11 fail=0 560s
+r157 rc=0 pass=21 fail=0 146s
+r145 rc=0 pass=45 fail=0 90s
+r166 rc=0 pass=10 fail=0 31s
+r172 rc=0 pass=16 fail=0 108s
+r183 rc=0 pass=5 fail=0 43s
+r200 rc=0 pass=2 fail=0 17s
+payroll-coverage rc=0 pass=0 fail=0 12s
+payroll-journey rc=0 pass=0 fail=0 63s
+create-again rc=0 pass=0 fail=0 31s
+ftux rc=0 pass=28 fail=5 95s
+FAIL     FT-13-first-customer First customer: Money In › Create Customer, fill name and email, save | 2 clicks, 16.3s; locator.click: Timeout 15000ms exceeded.
+FAIL     FT-14-first-invoice First invoice: Money In › Customer Invoices, one line of $500 × 2, issue it; it posts Dr A | 1 clicks, 15.7s; locator.click: Timeout 15000ms exceeded.
+FAIL     FV-15-first-statement-import Readable text on the screen after: First bank statement: Banking › Upload Statement, a CSV | "Not uploaded" 3.91:1 (needs 4.5) rgb(160, 106, 8) on rgb(243, 236, 223)
+FAIL     FT-15-first-statement-import First bank statement: Banking › Upload Statement, a CSV with the customer’s $1,130 deposit | 2 clicks, 19.3s; locator.waitFor: Timeout 15000ms exceeded.
+FAIL     FT-16-first-profit-and-loss First statement: Reports › Profit and Loss shows the $1,000 sale as income | 2 clicks, 7.9s; income not shown: Profit and Loss CAD · accrual Download ▾ From• To• Columns Mont
+DONE

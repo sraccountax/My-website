@@ -1,0 +1,1313 @@
+{
+ "company": "company_4b6558e0c6037f46856bf493ed56ece8",
+ "invoices": 2000,
+ "lines": 2000,
+ "validateMs": 336,
+ "commit": {
+  "s": 201,
+  "ms": 15378,
+  "batches": 20,
+  "imported": 2000
+ },
+ "before": {
+  "same customers": {
+   "n": 5,
+   "max": 107,
+   "p50": 14,
+   "over2s": 0,
+   "errors": 0
+  },
+  "other customers": {
+   "n": 3,
+   "max": 18,
+   "p50": 15,
+   "over2s": 0,
+   "errors": 0
+  },
+  "same trial balance": {
+   "n": 4,
+   "max": 17,
+   "p50": 17,
+   "over2s": 0,
+   "errors": 0
+  },
+  "other trial balance": {
+   "n": 3,
+   "max": 282,
+   "p50": 60,
+   "over2s": 0,
+   "errors": 0
+  },
+  "same dashboard": {
+   "n": 4,
+   "max": 59,
+   "p50": 52,
+   "over2s": 0,
+   "errors": 0
+  },
+  "same new customer": {
+   "n": 4,
+   "max": 16,
+   "p50": 16,
+   "over2s": 0,
+   "errors": 0
+  },
+  "other dashboard": {
+   "n": 2,
+   "max": 419,
+   "p50": 419,
+   "over2s": 0,
+   "errors": 0
+  },
+  "other new customer": {
+   "n": 2,
+   "max": 18,
+   "p50": 18,
+   "over2s": 0,
+   "errors": 0
+  }
+ },
+ "during": {
+  "same trial balance": {
+   "n": 15,
+   "max": 219,
+   "p50": 12,
+   "over2s": 0,
+   "errors": 0
+  },
+  "other dashboard": {
+   "n": 15,
+   "max": 590,
+   "p50": 375,
+   "over2s": 0,
+   "errors": 0
+  },
+  "same dashboard": {
+   "n": 15,
+   "max": 52,
+   "p50": 44,
+   "over2s": 0,
+   "errors": 0
+  },
+  "other new customer": {
+   "n": 14,
+   "max": 232,
+   "p50": 13,
+   "over2s": 0,
+   "errors": 0
+  },
+  "other customers": {
+   "n": 14,
+   "max": 292,
+   "p50": 13,
+   "over2s": 0,
+   "errors": 0
+  },
+  "other trial balance": {
+   "n": 14,
+   "max": 58,
+   "p50": 55,
+   "over2s": 0,
+   "errors": 0
+  },
+  "same new customer": {
+   "n": 15,
+   "max": 690,
+   "p50": 127,
+   "over2s": 0,
+   "errors": 0
+  },
+  "same customers": {
+   "n": 14,
+   "max": 277,
+   "p50": 12,
+   "over2s": 0,
+   "errors": 0
+  }
+ },
+ "samples": [
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 11,
+   "at": 1798891780736
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 13,
+   "at": 1798891780736
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 17,
+   "at": 1798891780898
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 58,
+   "at": 1798891780899
+  },
+  {
+   "tag": "same",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 52,
+   "at": 1798891781066
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 13,
+   "at": 1798891781269
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 13,
+   "at": 1798891781432
+  },
+  {
+   "tag": "other",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 406,
+   "at": 1798891781107
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 17,
+   "at": 1798891781595
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 17,
+   "at": 1798891781664
+  },
+  {
+   "tag": "same",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 49,
+   "at": 1798891781762
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 18,
+   "at": 1798891781831
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 16,
+   "at": 1798891781962
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 107,
+   "at": 1798891782128
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 282,
+   "at": 1798891781999
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 15,
+   "at": 1798891782386
+  },
+  {
+   "tag": "same",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 59,
+   "at": 1798891782551
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 14,
+   "at": 1798891782761
+  },
+  {
+   "tag": "other",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 419,
+   "at": 1798891782431
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 17,
+   "at": 1798891782925
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 18,
+   "at": 1798891783000
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 17,
+   "at": 1798891783091
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 15,
+   "at": 1798891783168
+  },
+  {
+   "tag": "same",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 46,
+   "at": 1798891783258
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 60,
+   "at": 1798891783334
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 16,
+   "at": 1798891783454
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 14,
+   "at": 1798891783621
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 15,
+   "at": 1798891783785
+  },
+  {
+   "tag": "other",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 369,
+   "at": 1798891783544
+  },
+  {
+   "tag": "same",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 38,
+   "at": 1798891783951
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 15,
+   "at": 1798891784063
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 14,
+   "at": 1798891784228
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 55,
+   "at": 1798891784393
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 690,
+   "at": 1798891784139
+  },
+  {
+   "tag": "other",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 383,
+   "at": 1798891784598
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 12,
+   "at": 1798891784981
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 219,
+   "at": 1798891785143
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 232,
+   "at": 1798891785131
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 18,
+   "at": 1798891785512
+  },
+  {
+   "tag": "same",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 48,
+   "at": 1798891785512
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 52,
+   "at": 1798891785680
+  },
+  {
+   "tag": "other",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 395,
+   "at": 1798891785882
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 614,
+   "at": 1798891785710
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 19,
+   "at": 1798891786427
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 11,
+   "at": 1798891786473
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 12,
+   "at": 1798891786596
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 9,
+   "at": 1798891786635
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 58,
+   "at": 1798891786759
+  },
+  {
+   "tag": "same",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 46,
+   "at": 1798891786795
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 145,
+   "at": 1798891786991
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 13,
+   "at": 1798891787286
+  },
+  {
+   "tag": "other",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 387,
+   "at": 1798891786967
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 11,
+   "at": 1798891787450
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 13,
+   "at": 1798891787503
+  },
+  {
+   "tag": "same",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 52,
+   "at": 1798891787612
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 15,
+   "at": 1798891787666
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 58,
+   "at": 1798891787831
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 108,
+   "at": 1798891787815
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 192,
+   "at": 1798891788073
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 14,
+   "at": 1798891788415
+  },
+  {
+   "tag": "same",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 41,
+   "at": 1798891788579
+  },
+  {
+   "tag": "other",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 590,
+   "at": 1798891788039
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 12,
+   "at": 1798891788780
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 17,
+   "at": 1798891788942
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 58,
+   "at": 1798891789110
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 655,
+   "at": 1798891788770
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 11,
+   "at": 1798891789576
+  },
+  {
+   "tag": "other",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 385,
+   "at": 1798891789319
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 12,
+   "at": 1798891789737
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 12,
+   "at": 1798891789854
+  },
+  {
+   "tag": "same",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 47,
+   "at": 1798891789899
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 12,
+   "at": 1798891790016
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 127,
+   "at": 1798891790098
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 54,
+   "at": 1798891790178
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 11,
+   "at": 1798891790375
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 12,
+   "at": 1798891790537
+  },
+  {
+   "tag": "same",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 42,
+   "at": 1798891790699
+  },
+  {
+   "tag": "other",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 361,
+   "at": 1798891790382
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 12,
+   "at": 1798891790894
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 72,
+   "at": 1798891790891
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 229,
+   "at": 1798891791114
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 292,
+   "at": 1798891791056
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 13,
+   "at": 1798891791494
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 46,
+   "at": 1798891791498
+  },
+  {
+   "tag": "same",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 41,
+   "at": 1798891791657
+  },
+  {
+   "tag": "other",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 390,
+   "at": 1798891791694
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 13,
+   "at": 1798891792235
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 14,
+   "at": 1798891792399
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 612,
+   "at": 1798891791848
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 57,
+   "at": 1798891792563
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 10,
+   "at": 1798891792610
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 11,
+   "at": 1798891792770
+  },
+  {
+   "tag": "same",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 41,
+   "at": 1798891792932
+  },
+  {
+   "tag": "other",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 368,
+   "at": 1798891792770
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 56,
+   "at": 1798891793123
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 13,
+   "at": 1798891793288
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 12,
+   "at": 1798891793330
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 13,
+   "at": 1798891793451
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 13,
+   "at": 1798891793492
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 54,
+   "at": 1798891793614
+  },
+  {
+   "tag": "same",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 43,
+   "at": 1798891793655
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 82,
+   "at": 1798891793849
+  },
+  {
+   "tag": "other",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 369,
+   "at": 1798891793818
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 276,
+   "at": 1798891794081
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 21,
+   "at": 1798891794337
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 12,
+   "at": 1798891794507
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 13,
+   "at": 1798891794508
+  },
+  {
+   "tag": "same",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 46,
+   "at": 1798891794669
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 56,
+   "at": 1798891794671
+  },
+  {
+   "tag": "other",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 373,
+   "at": 1798891794876
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 533,
+   "at": 1798891794866
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 13,
+   "at": 1798891795399
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 12,
+   "at": 1798891795551
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 10,
+   "at": 1798891795562
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 12,
+   "at": 1798891795713
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 53,
+   "at": 1798891795723
+  },
+  {
+   "tag": "same",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 47,
+   "at": 1798891795876
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 111,
+   "at": 1798891796073
+  },
+  {
+   "tag": "other",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 377,
+   "at": 1798891795927
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 11,
+   "at": 1798891796334
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 12,
+   "at": 1798891796454
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 13,
+   "at": 1798891796495
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 11,
+   "at": 1798891796617
+  },
+  {
+   "tag": "same",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 44,
+   "at": 1798891796659
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 47,
+   "at": 1798891796778
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 84,
+   "at": 1798891796853
+  },
+  {
+   "tag": "other",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 373,
+   "at": 1798891796975
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 277,
+   "at": 1798891797088
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 13,
+   "at": 1798891797498
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 11,
+   "at": 1798891797515
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 13,
+   "at": 1798891797662
+  },
+  {
+   "tag": "same",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 42,
+   "at": 1798891797676
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 54,
+   "at": 1798891797825
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 516,
+   "at": 1798891797868
+  },
+  {
+   "tag": "other",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 375,
+   "at": 1798891798030
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 9,
+   "at": 1798891798535
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 12,
+   "at": 1798891798556
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 13,
+   "at": 1798891798695
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 12,
+   "at": 1798891798718
+  },
+  {
+   "tag": "same",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 47,
+   "at": 1798891798859
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 55,
+   "at": 1798891798880
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 47,
+   "at": 1798891799056
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 12,
+   "at": 1798891799253
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 12,
+   "at": 1798891799415
+  },
+  {
+   "tag": "other",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 371,
+   "at": 1798891799086
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 18,
+   "at": 1798891799607
+  },
+  {
+   "tag": "same",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 48,
+   "at": 1798891799578
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 13,
+   "at": 1798891799776
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 14,
+   "at": 1798891799776
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 12,
+   "at": 1798891799939
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 59,
+   "at": 1798891799940
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 222,
+   "at": 1798891800101
+  },
+  {
+   "tag": "same",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 43,
+   "at": 1798891800473
+  },
+  {
+   "tag": "other",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 525,
+   "at": 1798891800150
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 13,
+   "at": 1798891800667
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 16,
+   "at": 1798891800825
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 12,
+   "at": 1798891800830
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 13,
+   "at": 1798891800992
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 14,
+   "at": 1798891800992
+  },
+  {
+   "tag": "same",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 39,
+   "at": 1798891801155
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 57,
+   "at": 1798891801157
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 14,
+   "at": 1798891801344
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 13,
+   "at": 1798891801508
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 13,
+   "at": 1798891801671
+  },
+  {
+   "tag": "other",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 377,
+   "at": 1798891801364
+  },
+  {
+   "tag": "same",
+   "name": "dashboard",
+   "s": 200,
+   "ms": 45,
+   "at": 1798891801834
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 14,
+   "at": 1798891801892
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 16,
+   "at": 1798891802029
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 15,
+   "at": 1798891802056
+  }
+ ]
+}

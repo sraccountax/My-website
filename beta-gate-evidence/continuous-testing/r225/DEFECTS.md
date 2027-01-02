@@ -1,0 +1,21 @@
+# R225 defect register (round 21, started 26 Dec 2026 IST)
+
+Owner request (26 Dec, 01:20 IST): fix the open items, make Guided mode for Canadian companies only, then start the next test.
+Every fix has a regression in `tools/monkey/regress-r225.mjs`. Each check was run against the R224 files (`OLD=1` serves them to the browser) and failed, and against R225 and passed: `regress-r225-on-r224.json` 0/8, `regress-r225-on-r225.json` 8/8.
+
+| ID | Where | Expected | Actual on R224 | Root cause | Fix (R225) | Regression | Status |
+|---|---|---|---|---|---|---|---|
+| G-21 | Guided mode (owner decision) | Guided only for Canadian companies | A UK company with a saved Guided choice opened Guided Home with GST/HST and CRA screens; the switch, settings and welcome screen offered Guided | Only the India edition fell back to Full Accounting | One check, `guidedAllowed()`: company outside Canada or on the India edition → Full Accounting. Switch refused with a note; Bookkeeping Mode settings and profile disable Guided with "Guided mode is for Canadian companies. Companies in <country> use Full Accounting."; welcome screen hides Guided; Guided Home opens the dashboard. A Canadian company is unchanged. The first-company screen already offered Guided only for Canada | MR-81, MR-82 | FIXED |
+| V-40 | Stock keeper on finance screens by link | Only title, back and role message | New Invoice, New Customer, New Vendor, More, search box, filters and Generate Report shown (server refused them) | The R224 role state replaced the report body but left the page head | The page is marked role-locked; its head actions, search and filters are hidden. Message now "This screen is not part of your role" (lists are not reports) | MR-83 | FIXED |
+| V-41 | Payroll for a company outside Canada | Its own payroll screens | Employees, Payroll History and Payroll Verification said "Canadian payroll is available only when the company base currency is CAD" | The Canadian payroll manager was reachable from links and search | `openPayrollManager` and Payroll History open the company's own payroll (Set-up, Registers); Payroll Verification (CRA) shows the Canada-only note | MR-84 | FIXED |
+| V-42 | Canada-only note | Note under its own title | "Payroll updates is for Canadian companies" under the heading "Payroll Remittance Records" | All Canada-only notes shared one page key, so a later note kept the first title | One page key per screen | MR-84 | FIXED |
+| V-43 | Tax Codes, Company Setup (outside Canada) | Country-neutral wording | "Add Canadian tax codes", "GST/HST + PST rules", "GST, HST, PST, QST", "GIFI mapping" | Texts written for Canada | Neutral texts and no Canadian starter-code button outside Canada | MR-85 | FIXED |
+| V-44 | Bookkeeping Guide | Follows the selected company | Every company got "GST/HST or PST settings" and "GIFI" | The steps were built when the script loaded, before the company was known | Step texts are read when shown | MR-86 | FIXED |
+| V-45 | New dashboard | Tegh brief, as on the classic dashboard | No brief | Only the classic dashboard mounted it | Brief card under the three summary cards, same lines and "See all insights" | MR-87 | FIXED |
+| P-02 | Reconcile Account | Loads only what it needs | Downloaded the whole company workspace (about 6 MB on a large company) for the bank list | Used `workspace()` | Reads `bank-accounts` (2 KB on the test company against 40 KB) | MR-88 | FIXED |
+
+## Coverage rebuilt
+- **26-r158 (company deletion, 4 checks) and 27-r159 (own onboarding, archive and restore, deletion by request, 10 checks):** rebuilt from R158-CHANGES.md and R159-CHANGES.md as API suites. All pass.
+  - Not rebuilt: the browser steps of the originals (DEL-05, PC-03, AR-04, DR-07). This is still a coverage gap.
+  - The platform incident log keeps the deleted company's ID by design (`operations_company_delete_retained_tables`, diagnostic only). The checks exclude the five tables kept on purpose. R158-CHANGES.md says "their company is cleared"; the code comment says the incident history is immutable. Recorded here as a documentation mismatch, not a data defect.
+- **India edition in the matrix:** the crawl matrix now has a fourth country value, `India (India edition)`, next to Canada, India and the United Kingdom. `runtime.mjs` tags India-edition runs separately and `merge.mjs` requires one.

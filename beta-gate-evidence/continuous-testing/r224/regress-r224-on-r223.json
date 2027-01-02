@@ -1,0 +1,16 @@
+[
+ {
+  "id": "MR-65",
+  "area": "R224",
+  "title": "TOP-01 Top navigation keeps at least five modules on the bar at 1280 and 1440 px (R223: none at 1280, two at 1440; the rest were behind More)",
+  "status": "FAIL",
+  "evidence": "{\"1280\":[],\"1440\":[\"BankingBKBankingBank\",\"ReceivablesARReceiva\"],\"1280overlap\":-12,\"1440overlap\":-12}"
+ },
+ {
+  "id": "MR-66",
+  "area": "R224",
+  "title": "Every literal menu call in the shipped scripts opens a real menu item (R223: 4 General Ledger calls, including GIFI Report, opened nothing); the General Ledger page no longer points to the GIFI report",
+  "status": "FAIL",
+  "evidence": "{\"calls\":34,\"dead\":[\"General ledger|Journal Entries\",\"General ledger|Expense Vouchers\",\"General ledger|GL Account Ledger\",\"General ledger|GIFI Report\"],\"glMentionsGifi\":false}"
+ }
+]

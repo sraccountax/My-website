@@ -1,0 +1,1 @@
+  const MODULE_VIEW_PERMISSION={'Banking':'banking.view','Receivables':'customers.view','Payables':'vendors.view','Expenses':'bills.view','General ledger':'journals.view','Reports':'reports.view','Advanced accounting':'journals.view'};

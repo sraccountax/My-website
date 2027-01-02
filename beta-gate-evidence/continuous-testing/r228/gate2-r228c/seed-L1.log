@@ -1,0 +1,13 @@
+Limits L1 company_e0d6a530d2247c404b1e7e720e9f3daa
+setup 0s
+parties 300/90 3s
+invoices 1100 20s
+credit notes 39 21s
+voids 27 22s
+customer payments 811 33s
+bills 450 39s
+vendor payments 254 42s
+journals 120 44s
+bank lines 2500 imported 2500 201
+bank 57s
+{"name":"Limits L1","id":"company_e0d6a530d2247c404b1e7e720e9f3daa","tag":"L1","counts":{"customers":300,"vendors":90,"invoices":1100,"creditNotes":39,"voids":27,"customerPayments":811,"bills":450,"vendorPayments":254,"journals":120,"bankLines":2500,"invoiceLines":0},"gl":{"1000":10741718651,"1010":352368640,"1020":286429085,"1100":35215700,"1200":2212288456,"2050":-189129188,"2100":-781650383,"3000":-2500000000,"4000":-10561718044,"6100":64955973,"6200":65520356,"6300":72373156,"6400":72185298,"6500":59869036,"6700":73249039,"6850":-3675775},"arOpen":2212288456,"apOpen":189129188,"seconds":57}

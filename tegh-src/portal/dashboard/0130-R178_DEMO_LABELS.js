@@ -1,0 +1,3 @@
+  // R178: Client Dashboard Demo (platform owner). The new dashboard with built-in sample figures, to show a client
+  // what they will see. It never calls the server for figures and never opens or changes a company.
+  const R178_DEMO_LABELS={banking:'the bank accounts','bank-import':'the bank statement import','bank-review':'the bank lines to sort',reconcile:'the bank reconciliation',forecast:'the cash forecast','aged-ar':'the list of who owes them','aged-ap':'the list of what they owe',bills:'their bills',pl:'their profit and loss',tax:'their sales tax summary','new-invoice':'a new invoice','new-bill':'a new supplier bill','new-expense':'a new expense','opening-balances':'their opening balances'};

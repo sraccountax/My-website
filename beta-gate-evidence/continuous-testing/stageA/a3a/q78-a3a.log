@@ -1,0 +1,18 @@
+q7 a3a light-1440: 56 screens to /srv/gate2/styles/q78r247/q7-a3a-light-1440
+q7 a3a dark-1440: 56 screens to /srv/gate2/styles/q78r247/q7-a3a-dark-1440
+q7 a3a light-390: 56 screens to /srv/gate2/styles/q78r247/q7-a3a-light-390
+q7 a3a light-768: 56 screens to /srv/gate2/styles/q78r247/q7-a3a-light-768
+q7 a3a light-1920: 56 screens to /srv/gate2/styles/q78r247/q7-a3a-light-1920
+q8 a3a light: 56 screens; rules violated: 0
+q8 a3a dark: 56 screens; rules violated: 0
+q7diff light-1440: small General ledger › General Ledger 0.00008 98 px
+q7diff light-1440: small General ledger › Trial Balance 0.00016 207 px
+q7diff dark-1440: small General ledger › General Ledger 0.00007 96 px
+q7diff dark-1440: small General ledger › Trial Balance 0.00015 200 px
+q7diff light-390: small General ledger › General Ledger Account Report 0.00009 28 px
+q7diff light-390: small General ledger › Period Trial Balance 0.00051 167 px
+q7diff light-768: small General ledger › General Ledger Account Report 0.00012 85 px
+q7diff light-768: small General ledger › Period Trial Balance 0.00029 197 px
+q7diff light-1920: small General ledger › General Ledger 0.00006 98 px
+q7diff light-1920: small General ledger › Trial Balance 0.00012 207 px
+q78-done 12:15

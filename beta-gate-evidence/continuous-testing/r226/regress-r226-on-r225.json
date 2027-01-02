@@ -1,0 +1,58 @@
+[
+ {
+  "id": "MR-89",
+  "area": "R226",
+  "title": "Company Details of a UK company says \"Registered to charge sales tax, VAT or GST\" and \"Tax registration number\", hides the GST/HST rate and PST fields; a Canadian company still says GST/HST (R225: the UK company showed \"Registered for GST/HST\" and a GST/HST rate)",
+  "status": "FAIL",
+  "evidence": "{\"uk\":{\"gst\":true,\"reg\":[\"Registered for GST/HST\"],\"pst\":false},\"ca\":{\"gst\":true,\"reg\":[\"Registered for GST/HST\"],\"pst\":false}}"
+ },
+ {
+  "id": "MR-90",
+  "area": "R226",
+  "title": "Audit History › Run integrity check records the check and redraws the page without a browser error (R225, shown by answering the audit list 1.5 s late: the POST ran while the audit list was loading, the list read was thrown away as \"workspace changed\" and the click raised an unhandled error)",
+  "status": "FAIL",
+  "evidence": "{\"head\":[\"Audit History\",\"Critical Checks Passed\"],\"alert\":false,\"text\":false,\"errors\":[\"The workspace changed while this request was loading. Refresh the current screen.\"]}"
+ },
+ {
+  "id": "MR-91",
+  "area": "R226",
+  "title": "Help Centre: the heading band's small heading, sentence and search label are readable (contrast 4.5:1 or more against the band) in light and dark (R225: dark brown text on the copper band, about 1.5:1)",
+  "status": "FAIL",
+  "evidence": "{\"light\":[{\"t\":\"Tegh Knowledge Base\",\"r\":2.1},{\"t\":\"Search concise, task-foc\",\"r\":1.1},{\"t\":\"Search the Help Centre\",\"r\":1.1}],\"dark\":[{\"t\":\"Tegh Knowledge Base\",\"r\":2.9},{\"t\":\"Search concise, task-foc\",\"r\":1.7},{\"t\":\"Search the Help Centre\",\"r\":1.7}]}"
+ },
+ {
+  "id": "MR-92",
+  "area": "R226",
+  "title": "India edition: the India payroll pages (Pay Runs, Salary Structures, Payroll Registers) each have their own title and route, with no tab row repeating the Payroll menu, and a page reload keeps the page (R225: one \"Payroll\" page with Pay runs / Salary structures / Registers tabs)",
+  "status": "FAIL",
+  "evidence": "{\"india-payroll-runs\":{\"h1\":\"Good Evening, Gate\",\"key\":\"dashboard\",\"tabs\":0,\"want\":\"Pay Runs\"},\"india-payroll-structures\":{\"h1\":\"Good Evening, Gate\",\"key\":\"dashboard\",\"tabs\":0,\"want\":\"Salary Structures\"},\"india-payroll-registers\":{\"h1\":\"Good Evening, Gate\",\"key\":\"dashboard\",\"tabs\":0,\"want\":\"Payroll Registers\"},\"afterReload\":\"Good Evening, Gate\"}"
+ },
+ {
+  "id": "MR-93",
+  "area": "R226",
+  "title": "Account & Access: short values (Standard, Company Owner) are never split inside a word, at 1440 and 1920 (R225: the Mode column showed \"Standar / d\")",
+  "status": "FAIL",
+  "evidence": "{\"splitCells\":{\"1440\":30,\"1920\":0}}"
+ },
+ {
+  "id": "MR-94",
+  "area": "R226",
+  "title": "New Expense Voucher: Amount Entry, Amount and Expense Category boxes start at the same height; the \"(net, before tax)\" note sits under the Amount box (R225: the note pushed the Amount box 26 px lower)",
+  "status": "FAIL",
+  "evidence": "{\"entry\":302,\"amount\":395,\"category\":369,\"hintBelow\":false}"
+ },
+ {
+  "id": "MR-95",
+  "area": "R226",
+  "title": "Bank Transactions filters at 768 and 1440: every label sits above its box, no two fields overlap, the search box is wide enough for its hint, and Apply / Clear / Refresh newest are together on one row (R225: inline From / To / Bank Account beside stacked labels, a 83 px search box at 768 and buttons scattered)",
+  "status": "FAIL",
+  "evidence": "{\"768\":{\"overlap\":0,\"inline\":[\"From\",\"To\",\"Bank AccountAl\"],\"search\":83,\"buttonRows\":1},\"1440\":{\"overlap\":0,\"inline\":[\"From\",\"To\",\"Bank AccountAl\"],\"search\":318,\"buttonRows\":2}}"
+ },
+ {
+  "id": "MR-96",
+  "area": "R226",
+  "title": "Phone (390 px): Account & Access cards use the full width and Tegh Native Intelligence keeps space between \"Not checked\" and Check Local Storage (R225: the Company Access card used 228 of 347 px and the button touched the text)",
+  "status": "FAIL",
+  "evidence": "{\"access\":66,\"storage\":{\"gapX\":0,\"gapY\":-32}}"
+ }
+]

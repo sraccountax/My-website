@@ -1,0 +1,20 @@
+setprobe: round r247a
+ca-light-1440: pass 1: kept 0 more (total kept 257)
+ca-light-1440: set probe: 56 screens, 1 passes, kept 257 of 1527, css served 40
+ca-dark-1440: pass 1: kept 0 more (total kept 257)
+ca-dark-1440: set probe: 56 screens, 1 passes, kept 257 of 1527, css served 40
+ca-light-390: pass 2: kept 0 more (total kept 262)
+ca-light-390: set probe: 56 screens, 2 passes, kept 262 of 1527, css served 40
+ca-light-768: pass 2: kept 0 more (total kept 263)
+ca-light-768: set probe: 56 screens, 2 passes, kept 263 of 1527, css served 40
+ca-light-1920: pass 1: kept 0 more (total kept 263)
+ca-light-1920: set probe: 56 screens, 1 passes, kept 263 of 1527, css served 40
+guided-light-1440: pass 1: kept 0 more (total kept 263)
+guided-light-1440: set probe: 24 screens, 1 passes, kept 263 of 1527, css served 40
+guided-dark-390: pass 1: kept 0 more (total kept 263)
+guided-dark-390: set probe: 43 screens, 1 passes, kept 263 of 1527, css served 40
+uk-light-1440: pass 1: kept 0 more (total kept 263)
+uk-light-1440: set probe: 56 screens, 1 passes, kept 263 of 1527, css served 40
+ine-light-1440: pass 1: kept 0 more (total kept 263)
+ine-light-1440: set probe: 57 screens, 1 passes, kept 263 of 1527, css served 40
+setprobe-done setp5 08:10

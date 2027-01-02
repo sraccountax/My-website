@@ -1,0 +1,72 @@
+{
+ "company": "company_cd005ec8e040536eb1718505df919d7d",
+ "seed": "53",
+ "valid": {
+  "posted": 157,
+  "refused": {
+   "409 Opening Balance Control account 9999 cannot be selected for this transaction.": 17,
+   "409 Account 2050 Trade Payables follows your customer and vendor documents, so a jou": 12,
+   "409 Account 1200 Trade Receivables follows your customer and vendor documents, so a ": 14
+  }
+ },
+ "invalid": {
+  "unbalanced": {
+   "status": 400,
+   "left": 0
+  },
+  "zero": {
+   "status": 400,
+   "left": 0
+  },
+  "negative": {
+   "status": 400,
+   "left": 0
+  },
+  "bothSides": {
+   "status": 400,
+   "left": 0
+  },
+  "fraction": {
+   "status": 400,
+   "left": 0
+  },
+  "string": {
+   "status": 400,
+   "left": 0
+  },
+  "oneLine": {
+   "status": 400,
+   "left": 0
+  },
+  "otherCompanyAccount": {
+   "status": 400,
+   "left": 0
+  },
+  "unknownAccount": {
+   "status": 400,
+   "left": 0
+  },
+  "huge": {
+   "status": 400,
+   "left": 0
+  },
+  "badDate": {
+   "status": 400
+  },
+  "noDate": {
+   "status": 400
+  },
+  "farFuture": {
+   "status": 400
+  }
+ },
+ "problems": [],
+ "invariants": {
+  "unbalancedEntries": 0,
+  "trialBalanceOff": 0,
+  "bothSides": 0,
+  "negative": 0,
+  "crossCompany": 0
+ },
+ "entriesAdded": 157
+}

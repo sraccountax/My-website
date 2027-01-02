@@ -1,0 +1,12 @@
+=== 24-beta 00:16
+FAIL     BS-07      Accepting an invitation records the terms and privacy versions shown on the published Term | pages: terms undefined, privacy undefined; recorded 2026-10-21-beta.1|2026-10-21-beta.1
+FAIL     BS-09      Terms and Privacy pages: the operator, contacts, hosting, beta conditions, deletion proced | terms missing: Gate Test Operator Inc., support@gate.test, Private beta, Invitation only, Free, Sample data only, Data may be reset, No guarantee of availability, Not for real filings or payroll, 2026
+=== 25-r157 00:17
+=== 49-r175 00:19
+FAIL     MK-04      Desktop 1440: the same captures are the desktop ones | overview.webp?v=r210, matching.webp?v=r210, invoicing.webp?v=r210, expenses.webp?v=r210, reports.webp?v=r210, payroll.webp?v=r210, 
+=== 70-r192 00:20
+=== 71-r193 00:21
+=== 72-r194 00:22
+=== 73-r195 00:22
+=== 80-r210 00:23
+SEL-DONE

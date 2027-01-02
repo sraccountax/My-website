@@ -1,0 +1,1 @@
+  function r144BriefListHtml(lines=[]){return `<ul class="r144-brief-list">${lines.map((l,i)=>`<li data-tone="${esc(l.tone||'neutral')}"><span class="r144-dot" aria-hidden="true"></span><button type="button" data-r144-brief-link="${i}">${esc(l.text)}</button></li>`).join('')}</ul>`}

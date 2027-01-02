@@ -1,0 +1,225 @@
+diff --git a/api/bootstrap.php b/api/bootstrap.php
+index 1a44e4a..3b9b5ff 100644
+--- a/api/bootstrap.php
++++ b/api/bootstrap.php
+@@ -706,7 +706,7 @@ function tegh_pst_rate_precision_ready(): bool
+     if (!function_exists('schema_column_exists')) return false;
+     if (!schema_column_exists('companies', 'pst_rate_mpct')) {
+         if (db()->inTransaction()) return false; // DDL would commit an open transaction
+-        db()->exec('ALTER TABLE `companies` ADD COLUMN `pst_rate_mpct` INT NULL DEFAULT NULL AFTER `pst_rate_bps`');
++        schema_add_column('companies', 'pst_rate_mpct', 'INT NULL DEFAULT NULL AFTER `pst_rate_bps`'); // R228 V-58: safe when a concurrent request adds it
+         db()->exec('UPDATE companies SET pst_rate_mpct = pst_rate_bps * 10 WHERE pst_rate_mpct IS NULL');
+     }
+     return $ready = true;
+diff --git a/api/client_view_r133.php b/api/client_view_r133.php
+index e3e94e5..163d468 100644
+--- a/api/client_view_r133.php
++++ b/api/client_view_r133.php
+@@ -87,10 +87,10 @@ function client_view_require_schema(): void
+ ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+     }
+     if (!schema_column_exists('client_view_links', 'customer_id')) {
+-        db()->exec('ALTER TABLE client_view_links ADD COLUMN customer_id VARCHAR(64) NULL AFTER client_email');
++        schema_add_column('client_view_links', 'customer_id', 'VARCHAR(64) NULL AFTER client_email'); // R228 V-58
+     }
+     if (!schema_column_exists('client_view_links', 'capabilities_json')) {
+-        db()->exec("ALTER TABLE client_view_links ADD COLUMN capabilities_json TEXT NOT NULL AFTER reports_json");
++        schema_add_column('client_view_links', 'capabilities_json', 'TEXT NOT NULL AFTER reports_json'); // R228 V-58
+         db()->exec("UPDATE client_view_links SET capabilities_json='[\"dashboard\",\"reports\"]' WHERE capabilities_json='' OR capabilities_json IS NULL");
+     }
+     db()->exec("CREATE TABLE IF NOT EXISTS client_portal_documents (
+diff --git a/api/company_lifecycle_r159.php b/api/company_lifecycle_r159.php
+index 183d824..d7abc78 100644
+--- a/api/company_lifecycle_r159.php
++++ b/api/company_lifecycle_r159.php
+@@ -25,8 +25,8 @@ function tegh_lifecycle_ready(): bool
+     static $ready = null;
+     if ($ready !== null) return $ready;
+     try {
+-        if (!schema_column_exists('companies', 'archived_at')) db()->exec('ALTER TABLE companies ADD COLUMN archived_at DATETIME NULL DEFAULT NULL');
+-        if (!schema_column_exists('companies', 'archived_by')) db()->exec('ALTER TABLE companies ADD COLUMN archived_by VARCHAR(64) NULL DEFAULT NULL');
++        schema_add_column('companies', 'archived_at', 'DATETIME NULL DEFAULT NULL'); // R228 V-58
++        schema_add_column('companies', 'archived_by', 'VARCHAR(64) NULL DEFAULT NULL');
+         if (!schema_table_exists('company_deletion_requests')) {
+             db()->exec("CREATE TABLE IF NOT EXISTS company_deletion_requests (
+                 id VARCHAR(64) NOT NULL PRIMARY KEY,
+diff --git a/api/currencies_r181.php b/api/currencies_r181.php
+index 74b6e66..83bcfc2 100644
+--- a/api/currencies_r181.php
++++ b/api/currencies_r181.php
+@@ -138,8 +138,8 @@ function tegh_r181_schema_ready(): bool
+           CONSTRAINT company_exchange_rates_company_fk FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE,
+           CONSTRAINT company_exchange_rates_rate_ck CHECK (rate_to_base_micros > 0)
+         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+-        if (!schema_column_exists('companies', 'fx_rate_policy')) db()->exec("ALTER TABLE companies ADD COLUMN fx_rate_policy VARCHAR(10) NOT NULL DEFAULT 'current'");
+-        if (!schema_column_exists('companies', 'fx_rate_max_age_days')) db()->exec('ALTER TABLE companies ADD COLUMN fx_rate_max_age_days TINYINT UNSIGNED NOT NULL DEFAULT ' . TEGH_R181_DEFAULT_MAX_AGE_DAYS);
++        schema_add_column('companies', 'fx_rate_policy', "VARCHAR(10) NOT NULL DEFAULT 'current'"); // R228 V-58
++        schema_add_column('companies', 'fx_rate_max_age_days', 'TINYINT UNSIGNED NOT NULL DEFAULT ' . TEGH_R181_DEFAULT_MAX_AGE_DAYS);
+         return $ready = true;
+     } catch (Throwable $e) {
+         error_log('Tegh R181 schema not ready: ' . $e->getMessage());
+diff --git a/api/edition_in1.php b/api/edition_in1.php
+index 1fa1723..29a4a6c 100644
+--- a/api/edition_in1.php
++++ b/api/edition_in1.php
+@@ -61,8 +61,8 @@ function tegh_edition_schema_ready(): void
+ {
+     static $ready = false;
+     if ($ready) return;
+-    if (!schema_column_exists('sessions', 'edition')) db()->exec("ALTER TABLE sessions ADD COLUMN edition CHAR(2) NOT NULL DEFAULT 'CA'");
+-    if (!schema_column_exists('companies', 'edition')) db()->exec("ALTER TABLE companies ADD COLUMN edition CHAR(2) NOT NULL DEFAULT 'CA'");
++    schema_add_column('sessions', 'edition', "CHAR(2) NOT NULL DEFAULT 'CA'"); // R228 V-58
++    schema_add_column('companies', 'edition', "CHAR(2) NOT NULL DEFAULT 'CA'");
+     db()->exec("CREATE TABLE IF NOT EXISTS company_india_profile (
+         company_id VARCHAR(64) NOT NULL PRIMARY KEY,
+         constitution VARCHAR(20) NOT NULL,
+@@ -79,7 +79,7 @@ function tegh_edition_schema_ready(): void
+         CONSTRAINT fk_company_india_profile_company FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE
+     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+     // IN-7a: full Indian address, financial year start and the first bank account type (India-only table).
+-    if (!schema_column_exists('company_india_profile', 'address_json')) db()->exec('ALTER TABLE company_india_profile ADD COLUMN address_json LONGTEXT NULL, ADD COLUMN fy_start_date DATE NULL');
++    schema_add_column('company_india_profile', 'address_json', 'LONGTEXT NULL'); schema_add_column('company_india_profile', 'fy_start_date', 'DATE NULL'); // R228 V-58: one column per change
+     tegh_edition_columns_present(true);
+     $ready = true;
+ }
+diff --git a/api/fixed_assets_r214.php b/api/fixed_assets_r214.php
+index cf00419..fee96e8 100644
+--- a/api/fixed_assets_r214.php
++++ b/api/fixed_assets_r214.php
+@@ -16,7 +16,7 @@ function tegh_r214_asset_schema(): bool
+     try {
+         $col = db()->query("SELECT COLUMN_TYPE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='fixed_assets' AND COLUMN_NAME='method'")->fetchColumn();
+         if ($col !== false && !str_contains((string)$col, 'declining_balance')) db()->exec("ALTER TABLE fixed_assets MODIFY method ENUM('straight_line','declining_balance') NOT NULL DEFAULT 'straight_line'");
+-        if (!schema_column_exists('fixed_assets', 'declining_factor_bps')) db()->exec('ALTER TABLE fixed_assets ADD COLUMN declining_factor_bps INT NULL');
++        schema_add_column('fixed_assets', 'declining_factor_bps', 'INT NULL'); // R228 V-58
+         if (!schema_table_exists('asset_impairments')) db()->exec("CREATE TABLE IF NOT EXISTS asset_impairments (
+  id VARCHAR(64) NOT NULL PRIMARY KEY,
+  company_id VARCHAR(64) NOT NULL,
+diff --git a/api/inventory_r214.php b/api/inventory_r214.php
+index 225eeac..e35b9ed 100644
+--- a/api/inventory_r214.php
++++ b/api/inventory_r214.php
+@@ -40,6 +40,7 @@ function tegh_r214_framework_enum(): void
+ 
+ function tegh_r214_role_enum(): void
+ {
++    if (db()->inTransaction()) return; // R228 V-59: a column change would commit the caller's transaction early
+     foreach (['company_members' => 'owner', 'company_invitations' => 'editor'] as $table => $default) {
+         if (!schema_table_exists($table)) continue;
+         $t = db()->query("SELECT COLUMN_TYPE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='$table' AND COLUMN_NAME='role'")->fetchColumn();
+diff --git a/api/ledger_currency_r211.php b/api/ledger_currency_r211.php
+index a5fba54..68a1b21 100644
+--- a/api/ledger_currency_r211.php
++++ b/api/ledger_currency_r211.php
+@@ -29,7 +29,7 @@ function tegh_r211_schema_ready(): bool
+         if ((int)$have === 4) return $ready = true;
+         if (db()->inTransaction()) return $ready = false;
+         foreach (['txn_currency' => 'CHAR(3) NULL', 'txn_rate_micros' => 'BIGINT NULL', 'txn_debit_cents' => 'BIGINT NULL', 'txn_credit_cents' => 'BIGINT NULL'] as $col => $def) {
+-            if (!schema_column_exists('journal_lines', $col)) db()->exec("ALTER TABLE journal_lines ADD COLUMN `$col` $def");
++            schema_add_column('journal_lines', $col, $def); // R228 V-58
+         }
+         return $ready = true;
+     } catch (Throwable $e) {
+diff --git a/api/migration_schema42_v5900.php b/api/migration_schema42_v5900.php
+index 0e5bc85..131682d 100644
+--- a/api/migration_schema42_v5900.php
++++ b/api/migration_schema42_v5900.php
+@@ -280,14 +280,14 @@ function tegh_schema42_repair_columns(): void
+     schema_add_column('accounting_controls','materiality_threshold_cents','BIGINT NOT NULL DEFAULT 1000000 AFTER closed_through_date');
+     $journalStatus=tegh_schema_column_actual('journal_entries','status');
+     if($journalStatus===null||!str_contains((string)$journalStatus['type'],"'pending_post'"))db()->exec("ALTER TABLE journal_entries MODIFY COLUMN status ENUM('pending_post','posted','reversed') NOT NULL DEFAULT 'posted'");
+-    if(!schema_column_exists('journal_entries','content_hash'))db()->exec('ALTER TABLE journal_entries ADD COLUMN content_hash CHAR(64) NULL AFTER reversal_of_id');
++    schema_add_column('journal_entries','content_hash','CHAR(64) NULL AFTER reversal_of_id'); // R228 V-58
+     schema_add_column('journal_entries','voided_at','DATETIME NULL AFTER content_hash');
+     schema_add_column('journal_entries','voided_by','VARCHAR(64) NULL AFTER voided_at');
+     schema_add_column('journal_lines','fx_rounding_cents','BIGINT NOT NULL DEFAULT 0 AFTER memo');
+     $billStatus=tegh_schema_column_actual('bills','status');
+     if($billStatus===null||!str_contains((string)$billStatus['type'],"'submitted_for_approval'"))db()->exec("ALTER TABLE bills MODIFY COLUMN status ENUM('draft','submitted_for_approval','approved','open','paid','void') NOT NULL DEFAULT 'draft'");
+     schema_add_column('bank_match_groups','unreconcile_reason_code',"ENUM('bank_error','duplicate','wrong_book_entry','wrong_period','reconciliation_reopened','other') NULL AFTER unreconciled_at");
+-    if(!schema_column_exists('native_agent_runs','lease_renewed_at'))db()->exec('ALTER TABLE native_agent_runs ADD COLUMN lease_renewed_at DATETIME NULL AFTER lease_expires_at');
++    schema_add_column('native_agent_runs','lease_renewed_at','DATETIME NULL AFTER lease_expires_at');
+     db()->exec('UPDATE native_agent_runs SET lease_renewed_at=COALESCE(lease_renewed_at,started_at,created_at,UTC_TIMESTAMP()) WHERE lease_renewed_at IS NULL');
+     if(schema_column_nullable('native_agent_runs','lease_renewed_at'))db()->exec('ALTER TABLE native_agent_runs MODIFY COLUMN lease_renewed_at DATETIME NOT NULL');
+     if(!schema_index_exists('journal_entries','journal_entries_source_uq')){
+diff --git a/api/migrations.php b/api/migrations.php
+index c4f9854..c1f791f 100644
+--- a/api/migrations.php
++++ b/api/migrations.php
+@@ -88,10 +88,22 @@ function schema_column_exists(string $table, string $column): bool
+     return $exists;
+ }
+ 
++/** R228 V-58: true when a failed ALTER failed only because a concurrent request already made the same change
++ *  (1060 duplicate column, 1061 duplicate index name). Schema set-up runs inside ordinary requests, so two first
++ *  requests on a new or upgraded database can both try to add the same column. */
++function schema_change_already_applied(Throwable $e, int $code): bool
++{
++    return $e instanceof PDOException && (int)($e->errorInfo[1] ?? 0) === $code;
++}
++
+ function schema_add_column(string $table, string $column, string $definition): void
+ {
+     if (!schema_column_exists($table, $column)) {
+-        db()->exec("ALTER TABLE `$table` ADD COLUMN `$column` $definition");
++        try {
++            db()->exec("ALTER TABLE `$table` ADD COLUMN `$column` $definition");
++        } catch (Throwable $e) {
++            if (!schema_change_already_applied($e, 1060) || !schema_column_exists($table, $column)) throw $e;
++        }
+     }
+ }
+ 
+@@ -123,7 +135,12 @@ function schema_add_index(string $table,string $index,string $columns,bool $uniq
+ {
+     if(!schema_index_exists($table,$index)){
+         $kind=$unique?'UNIQUE INDEX':'INDEX';
+-        db()->exec("ALTER TABLE `$table` ADD $kind `$index` ($columns)");
++        try{
++            db()->exec("ALTER TABLE `$table` ADD $kind `$index` ($columns)");
++        }catch(Throwable $e){
++            // R228 V-58: a concurrent request added the same index.
++            if(!schema_change_already_applied($e,1061)||!schema_index_exists($table,$index))throw $e;
++        }
+     }
+ }
+ 
+diff --git a/api/platform.php b/api/platform.php
+index 843eadc..717eef8 100644
+--- a/api/platform.php
++++ b/api/platform.php
+@@ -328,6 +328,9 @@ function platform_members(array $user,array $company): never
+     if($memberId===(string)$user['id']&&in_array($action,['change_role','suspend','remove','transfer_ownership'],true))fail('You cannot change your own company access through this action.',409,'self_membership_change_blocked');
+     // R164: changing another user's company access needs a recent sign-in or the current password.
+     tegh_require_recent_auth($user,$input);
++    // R228 V-59: the stock-keeper role is added to the role column before the transaction. A column change inside the
++    // transaction commits it early, and the final commit then failed although the new role was saved.
++    if($action==='change_role'&&(string)($input['role']??'')==='stock_keeper'&&function_exists('tegh_r214_role_enum'))tegh_r214_role_enum();
+     $stmt=db()->prepare('SELECT cm.role,cm.status,u.email,u.display_name FROM company_members cm JOIN users u ON u.id=cm.user_id WHERE cm.company_id=? AND cm.user_id=? FOR UPDATE');
+     db()->beginTransaction();
+     try{
+diff --git a/api/regions_r141.php b/api/regions_r141.php
+index e9a5cd0..3d668cd 100644
+--- a/api/regions_r141.php
++++ b/api/regions_r141.php
+@@ -74,7 +74,7 @@ function tegh_regions_ready(): bool
+     $probe = db()->query("SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=DATABASE() AND ((table_name='companies' AND column_name='country') OR (table_name IN ('companies','customers','vendors') AND column_name='province' AND character_maximum_length>=10))")->fetchColumn();
+     if ((int)$probe === 4) return $ready = true;
+     if (db()->inTransaction()) return $ready = false;
+-    if (!schema_column_exists('companies', 'country')) db()->exec("ALTER TABLE companies ADD COLUMN country VARCHAR(80) NOT NULL DEFAULT 'Canada' AFTER province");
++    schema_add_column('companies', 'country', "VARCHAR(80) NOT NULL DEFAULT 'Canada' AFTER province"); // R228 V-58
+     foreach (['companies' => "VARCHAR(10) NOT NULL DEFAULT 'ON'", 'customers' => 'VARCHAR(10) NULL DEFAULT NULL', 'vendors' => 'VARCHAR(10) NULL DEFAULT NULL'] as $table => $definition) {
+         $len = db()->prepare("SELECT character_maximum_length FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name=? AND column_name='province'");
+         $len->execute([$table]);
+diff --git a/api/tax_codes_r137.php b/api/tax_codes_r137.php
+index 01c300c..a85b79d 100644
+--- a/api/tax_codes_r137.php
++++ b/api/tax_codes_r137.php
+@@ -77,7 +77,7 @@ function tegh_tax_codes_ready(): bool
+       KEY document_tax_lines_doc (company_id, document_type, document_id)
+     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+     foreach ([['invoice_lines','tax_code_id','VARCHAR(64) NULL DEFAULT NULL'],['bills','tax_code_id','VARCHAR(64) NULL DEFAULT NULL'],['expenses','tax_code_id','VARCHAR(64) NULL DEFAULT NULL'],['companies','tax_setup_mode',"VARCHAR(10) NOT NULL DEFAULT 'legacy'"]] as [$t,$c,$d]) {
+-        if (schema_table_exists($t) && !schema_column_exists($t, $c)) db()->exec("ALTER TABLE `$t` ADD COLUMN `$c` $d");
++        if (schema_table_exists($t)) schema_add_column($t, $c, $d); // R228 V-58
+     }
+     return $ready = true;
+ }

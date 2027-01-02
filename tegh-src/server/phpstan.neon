@@ -1,0 +1,9 @@
+# Stage 4 (Q2): PHPStan on the server code at level 4. The findings present on 29 Dec 2026 are in phpstan-baseline.neon,
+# each read and classified in phpstan-triage.md (0 real defects); a new finding fails the check.
+includes:
+  - phpstan-baseline.neon
+parameters:
+  level: 4
+  paths:
+    - api
+  reportUnmatchedIgnoredErrors: false

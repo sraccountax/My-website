@@ -1,0 +1,24 @@
+zip: /tmp/claude-0/-home-user-My-website/834fb1bf-17e8-5e8f-899f-8d592ddf4b34/scratchpad/r228/Tegh-5_9_9-Build-5990-Schema-46-R228-Fixes.zip
+5f06eab05b248603c6cc1b81ef5de86d077952a68f551184094525c995df1624  /tmp/claude-0/-home-user-My-website/834fb1bf-17e8-5e8f-899f-8d592ddf4b34/scratchpad/r228/Tegh-5_9_9-Build-5990-Schema-46-R228-Fixes.zip
+tag: r228c
+FILE-MANIFEST: all 513 entries OK
+=== 01-install
+FAIL     H-06       Schema tables created on fresh DB | 0 tables
+=== 02-setup
+{
+  BC: 'company_9f62707800f3fee78984c61996bb20fa',
+  QC: 'company_f6ad2c0e1ef406a81be5590672b27961',
+  ON: 'company_3e9d05f2354c0645f1b389bffada51d5',
+  X: 'company_2252838379f97a0b57dee2fcef493d4a'
+}
+=== 02b-invite
+seed L1 rc=0
+p0-setup rc=0
+server errors after seeding: 0
+L=company_e0d6a530d2247c404b1e7e720e9f3daa IN=company_e82e95979e81c7d57f901769cbfc5c4d INE=company_034d861c2b8a653af36aa2330f215fac UK=company_059ed9176a7bcb1dee61e4aba5c4dbc6
+sequential crawl done 22:23
+parallel-4 crawl done 22:49
+server errors during crawls: 0
+v58 rc=0
+{"ok":80,"fail":0,"codes":{"201":80}}
+GATE2 ROUND DONE

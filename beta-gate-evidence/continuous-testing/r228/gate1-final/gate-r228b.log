@@ -1,0 +1,12 @@
+clock: pinned -7439185s → PHP 2026-12-26 (cli unshifted); DB 2026-10-01
+ZIP-PERMS: 0 file entries not 0644
+zip: /tmp/claude-0/-home-user-My-website/834fb1bf-17e8-5e8f-899f-8d592ddf4b34/scratchpad/r228/Tegh-5_9_9-Build-5990-Schema-46-R228-Fresh-Install-Fixes.zip
+b9bd1421cdd7f541b0461a4beb1bc0da49aed8b6d496277c13b03673b33cdb59  /tmp/claude-0/-home-user-My-website/834fb1bf-17e8-5e8f-899f-8d592ddf4b34/scratchpad/r228/Tegh-5_9_9-Build-5990-Schema-46-R228-Fresh-Install-Fixes.zip
+tag: r228b
+FILE-MANIFEST: all 513 entries OK
+PASS /?invite= goes to the app: 302 https://gate.test/app.html?invite=x
+FAIL     BK-05      Upload Statement preview: one scroll area (page behind locked), descriptions editable in p | locator.setInputFiles: Timeout 30000ms exceeded.
+{'PASS': 790, 'INFO': 8}
+{'H-INST': {'PASS': 12}, 'H-MAIL': {'PASS': 19}, 'ACCT': {'PASS': 63}, 'TAX': {'PASS': 20, 'INFO': 1}, 'FX': {'PASS': 5}, 'SEC': {'PASS': 43, 'INFO': 1}, 'CVL': {'PASS': 20}, 'PAY': {'PASS': 7, 'INFO': 2}, 'REC': {'PASS': 9}, 'OPS': {'PASS': 5, 'INFO': 2}, 'R141': {'PASS': 38}, 'R142': {'PASS': 11}, 'R144': {'PASS': 35}, 'E2E': {'PASS': 53}, 'R144UI': {'PASS': 22}, 'R145': {'PASS': 45, 'INFO': 2}, 'R149': {'PASS': 20}, 'R151': {'PASS': 40}, 'R151UI': {'PASS': 19}, 'R152': {'PASS': 31}, 'R153': {'PASS': 20}, 'R154': {'PASS': 11}, 'BETA': {'PASS': 18}, 'R157': {'PASS': 21}, 'R158': {'PASS': 4}, 'R159': {'PASS': 10}, 'R160': {'PASS': 9}, 'R161': {'PASS': 22}, 'GUIDED': {'PASS': 23}, 'R163': {'PASS': 46}, 'R163SEC': {'PASS': 10}, 'SEC2': {'PASS': 13}, 'MFA': {'PASS': 17}, 'SESSION': {'PASS': 14}, 'MONITOR': {'PASS': 10}, 'AUDIT': {'PASS': 7}, 'FILES': {'PASS': 11}, 'RESTORE': {'PASS': 7}}
+SLOW-QUERIES: 0
+GATE-RUN-DONE

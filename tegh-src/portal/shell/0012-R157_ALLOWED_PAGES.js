@@ -1,0 +1,1 @@
+  const R157_ALLOWED_PAGES=new Set(['onboarding','chart-of-accounts','tax-codes','tax-code-report','opening-balances','data-import','financial-accounts','company-details','company-setup','account-access','tegh-preferences','invoice-templates','sales-purchase-defaults','currencies','bookkeeping-mode-settings','support','faq','tutorial-hub','company-create']);

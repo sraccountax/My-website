@@ -1,0 +1,4 @@
+22c22
+<     const fields = [...form.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select, textarea')].map(e => [e, vis(e)]).filter(([, r]) => r && r.width > 40);
+---
+>     const fields = [...form.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select, textarea')].map(e => [e, vis(e)]).filter(([e, r]) => r && r.width > 40 && !designedHidden(e)); // R246: a visually hidden control (e.g. the select behind Accrual/Cash cards) is not a field in the row

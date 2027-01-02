@@ -1,0 +1,20 @@
+=== 62-in1 22:41
+FAIL     UI-01      R210: the sign-in screen has no edition choice (plain link and the old ?edition=in link);  | {"plain":0,"company":"ModulesSRCompany booksAlpine Ledger Partners mxs1wnfbBayview Trading AssociatesBeta Alpha Studio mxs1yqdnBeta Alpha Studio mxs1yqdn (Restored copy)Beta Birch Works mxs1yqdnBeta D
+FAIL     UI-04      No Canadian wording, $ amounts or CAD on the India screens (Dashboard, chart, customers, i | {"found":{"Customers":["Province","province","Canada"],"Add company":["province","Province","CAD","Canadian","Canada"]},"errs":[]}
+=== 63-in2 22:42
+FAIL     IN2-06     GST registrations: another PAN is refused for the company; a second state is added; a chan | {"foreign":"india_gstin_pan","badCheck":"india_field_invalid","noDate":"india_field_required","old":"superseded|2026-10-31","nw":"active|inrec_68391b6011771ed2da75dff708feaf62","stale":"india_record_s
+FAIL     UI-01      India Masters page: in Settings for the India company only; profile, records and rules tab | {"profileFields":15,"msme":"medium","gstRows":2,"db":"active|3","canadian":[],"errs":[]}
+=== 65-in3 22:43
+=== 66-in4 22:43
+=== 67-in5 22:43
+=== 68-in6 22:44
+=== 69-in7 22:44
+FAIL     UI-01      First company of an India sign-in: the India form replaces the Canadian wizard (every time | page.waitForSelector: Timeout 45000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-in7-first] [data-in7-company-form]') to be visible[22m
+
+=== 55-r181 22:45
+=== 74-r196 22:46
+=== 76-r198 22:46
+=== 77-r199 22:46
+SEL-DONE

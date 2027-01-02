@@ -1,0 +1,1 @@
+DB date during check after the round: 2026-10-01 (pinned)

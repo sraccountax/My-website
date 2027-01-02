@@ -1,0 +1,111 @@
+{
+ "kind": "balance-sheet",
+ "end": "2026-09-30",
+ "currency": "CAD",
+ "rows": [
+  {
+   "id": "account_abfa21083087e1cd18cfedbc8758ac9f",
+   "code": "1000",
+   "name": "Business Chequing",
+   "type": "asset",
+   "amountCents": 861300,
+   "presentationSection": "Current assets",
+   "bankAccountId": "bank_7315331814ef221d0b2dcd24ac4ff4c4",
+   "classificationSource": "bank_account_profile"
+  },
+  {
+   "id": "account_08e84fa4cc7963387825a0f68c9125b7",
+   "code": "1100",
+   "name": "GST/HST Recoverable",
+   "type": "asset",
+   "amountCents": 23800,
+   "presentationSection": "Other assets"
+  },
+  {
+   "id": "account_2d84457009568d1705070dbf1ec8f0af",
+   "code": "1115",
+   "name": "QST Recoverable",
+   "type": "asset",
+   "amountCents": 19950,
+   "presentationSection": "Other assets"
+  },
+  {
+   "id": "account_e2331dca5dd5320820614586cd806bc4",
+   "code": "1200",
+   "name": "Accounts Receivable",
+   "type": "asset",
+   "amountCents": 321776,
+   "presentationSection": "Other assets"
+  },
+  {
+   "id": "account_bc76e5b982ad8ece0174820943f3c061",
+   "code": "2050",
+   "name": "Accounts Payable",
+   "type": "liability",
+   "amountCents": 226975,
+   "presentationSection": "Other liabilities"
+  },
+  {
+   "id": "account_d09a720f3428396b0962d902b0eccd06",
+   "code": "2100",
+   "name": "GST/HST Payable",
+   "type": "liability",
+   "amountCents": 30100,
+   "presentationSection": "Other liabilities"
+  },
+  {
+   "id": "account_67e5f739e957fd3bcd1c0b044e1c9c68",
+   "code": "2110",
+   "name": "PST Payable",
+   "type": "liability",
+   "amountCents": 6300,
+   "presentationSection": "Other liabilities"
+  },
+  {
+   "id": "account_117c3954525d63da31a33ffed2fd40a6",
+   "code": "2115",
+   "name": "QST Payable",
+   "type": "liability",
+   "amountCents": 19950,
+   "presentationSection": "Other liabilities"
+  },
+  {
+   "id": "current-earnings",
+   "code": "",
+   "name": "Current earnings through 2026-09-30",
+   "type": "equity",
+   "amountCents": -18844,
+   "calculated": true,
+   "presentationSection": "Equity"
+  },
+  {
+   "id": "account_5d5f406b350e42c96b8707883844b85d",
+   "code": "3000",
+   "name": "Owner Capital / Share Capital",
+   "type": "equity",
+   "amountCents": 962345,
+   "presentationSection": "Equity"
+  }
+ ],
+ "totals": {
+  "assetsCents": 1226826,
+  "liabilitiesCents": 283325,
+  "equityCents": 943501,
+  "liabilitiesEquityCents": 1226826,
+  "differenceCents": 0
+ },
+ "asOf": "2026-09-30",
+ "period": {
+  "mode": "as_of",
+  "count": null,
+  "unit": null,
+  "start": "2026-09-30",
+  "end": "2026-09-30",
+  "asOf": "2026-09-30",
+  "preset": null,
+  "direction": "historical",
+  "inclusive": true,
+  "days": 1
+ },
+ "accountingWrites": 0
+}

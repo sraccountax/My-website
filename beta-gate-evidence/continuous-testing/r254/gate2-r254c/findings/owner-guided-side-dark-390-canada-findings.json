@@ -1,0 +1,733 @@
+{
+ "findings": [],
+ "visited": [
+  {
+   "where": "Dashboard › (module page)",
+   "ms": 1460,
+   "stuck": false,
+   "title": "Guided Home",
+   "len": 962
+  },
+  {
+   "where": "Receivables › (module page)",
+   "ms": 1403,
+   "stuck": false,
+   "title": "Receivables",
+   "len": 926
+  },
+  {
+   "where": "Receivables › Create CustomerAdd a customer before invoicingOpen",
+   "ms": 3068,
+   "stuck": false,
+   "title": "New Customer",
+   "len": 3155
+  },
+  {
+   "where": "Receivables › Products and ServicesReusable items, prices and ac",
+   "ms": 3531,
+   "stuck": false,
+   "title": "Products & services",
+   "len": 292
+  },
+  {
+   "where": "Receivables › Sales OrdersTake customer orders, deliver goods an",
+   "ms": 3014,
+   "stuck": false,
+   "title": "Sales Orders",
+   "len": 118
+  },
+  {
+   "where": "Receivables › Customer InvoicesCreate and review customer invoic",
+   "ms": 2807,
+   "stuck": false,
+   "title": "New Customer Document",
+   "len": 9206
+  },
+  {
+   "where": "Receivables › Customer PaymentsReceipts, allocations and bank ma",
+   "ms": 4204,
+   "stuck": false,
+   "title": "New Customer Receipt",
+   "len": 110736
+  },
+  {
+   "where": "Receivables › Collection DraftsReminder emails ready to send to ",
+   "ms": 3750,
+   "stuck": false,
+   "title": "Collection Drafts",
+   "len": 578
+  },
+  {
+   "where": "Receivables › CustomersCustomer directory, balances, contact det",
+   "ms": 3188,
+   "stuck": false,
+   "title": "Customers",
+   "len": 2990
+  },
+  {
+   "where": "Receivables › Customer Invoice & Note RegisterEvery invoice, cre",
+   "ms": 4114,
+   "stuck": false,
+   "title": "Customer Invoice & Note Register",
+   "len": 2815
+  },
+  {
+   "where": "Receivables › Customer LedgersCustomer-by-customer account activ",
+   "ms": 6830,
+   "stuck": false,
+   "title": "Customer Ledgers",
+   "len": 16412
+  },
+  {
+   "where": "Receivables › Receivable AgeingOutstanding balances by overdue p",
+   "ms": 4419,
+   "stuck": false,
+   "title": "Receivable Ageing",
+   "len": 11201
+  },
+  {
+   "where": "Receivables › AR Trial BalanceEach customer's opening balance, p",
+   "ms": 3612,
+   "stuck": false,
+   "title": "Customer Trial Balance",
+   "len": 2381
+  },
+  {
+   "where": "Payables › (module page)",
+   "ms": 1788,
+   "stuck": false,
+   "title": "Payables",
+   "len": 983
+  },
+  {
+   "where": "Payables › Create VendorAdd a vendor before recording invoice",
+   "ms": 3188,
+   "stuck": false,
+   "title": "New Vendor",
+   "len": 3821
+  },
+  {
+   "where": "Payables › Products and ServicesReusable items, prices and ac",
+   "ms": 2911,
+   "stuck": false,
+   "title": "Products & services",
+   "len": 292
+  },
+  {
+   "where": "Payables › Purchase OrdersOrder from vendors, receive goods a",
+   "ms": 2858,
+   "stuck": false,
+   "title": "Purchase Orders",
+   "len": 127
+  },
+  {
+   "where": "Payables › Vendor InvoicesCreate and review vendor invoicesOp",
+   "ms": 2996,
+   "stuck": false,
+   "title": "New Vendor Document",
+   "len": 3954
+  },
+  {
+   "where": "Payables › Invoice IntelligenceRead supplier invoice PDFs and",
+   "ms": 3634,
+   "stuck": false,
+   "title": "Invoice Intelligence",
+   "len": 2572
+  },
+  {
+   "where": "Payables › Vendor PaymentsPayments, allocations and bank matc",
+   "ms": 4224,
+   "stuck": false,
+   "title": "New Vendor Payment",
+   "len": 103220
+  },
+  {
+   "where": "Payables › Document IntakeUpload receipts and bills and turn ",
+   "ms": 3258,
+   "stuck": false,
+   "title": "Document IntakeBeta",
+   "len": 790
+  },
+  {
+   "where": "Payables › VendorsVendor directory, balances, contact details",
+   "ms": 2873,
+   "stuck": false,
+   "title": "Vendors",
+   "len": 1608
+  },
+  {
+   "where": "Payables › Vendor Invoice & Note RegisterVendor invoices, fil",
+   "ms": 3903,
+   "stuck": false,
+   "title": "Vendor Invoice & Note Register",
+   "len": 2804
+  },
+  {
+   "where": "Payables › Vendor LedgersVendor-by-vendor account activityOpe",
+   "ms": 4033,
+   "stuck": false,
+   "title": "Vendor Ledgers",
+   "len": 3169
+  },
+  {
+   "where": "Payables › Payable AgeingOutstanding vendor invoices by overd",
+   "ms": 4594,
+   "stuck": false,
+   "title": "Payable Ageing",
+   "len": 5095
+  },
+  {
+   "where": "Payables › AP Trial BalanceEach vendor's opening balance, per",
+   "ms": 3393,
+   "stuck": false,
+   "title": "Vendor Trial Balance",
+   "len": 2123
+  },
+  {
+   "where": "Inventory › (module page)",
+   "ms": 1692,
+   "stuck": false,
+   "title": "Inventory",
+   "len": 1076
+  },
+  {
+   "where": "Inventory › Stocked ItemsItems you stock, quantities on hand b",
+   "ms": 2495,
+   "stuck": false,
+   "title": "Stocked Items",
+   "len": 559
+  },
+  {
+   "where": "Inventory › Stock CountsRecord a count; differences post at co",
+   "ms": 2827,
+   "stuck": false,
+   "title": "Stock Counts",
+   "len": 407
+  },
+  {
+   "where": "Inventory › Stock TransfersMove stock between locationsOpen →",
+   "ms": 3221,
+   "stuck": false,
+   "title": "Stock Transfers",
+   "len": 350
+  },
+  {
+   "where": "Inventory › Stock AdjustmentsDamaged, lost, found or own-use s",
+   "ms": 2968,
+   "stuck": false,
+   "title": "Stock Adjustments",
+   "len": 493
+  },
+  {
+   "where": "Inventory › Inventory Write-downsReduce stock to net realisabl",
+   "ms": 3019,
+   "stuck": false,
+   "title": "Inventory Write-downs",
+   "len": 510
+  },
+  {
+   "where": "Inventory › Purchase OrdersOrder from vendors, receive goods a",
+   "ms": 2941,
+   "stuck": false,
+   "title": "Purchase Orders",
+   "len": 127
+  },
+  {
+   "where": "Inventory › Sales OrdersTake customer orders, deliver goods an",
+   "ms": 2792,
+   "stuck": false,
+   "title": "Sales Orders",
+   "len": 118
+  },
+  {
+   "where": "Inventory › Inventory SettingsTurn inventory on, choose the co",
+   "ms": 2929,
+   "stuck": false,
+   "title": "Inventory Settings",
+   "len": 640
+  },
+  {
+   "where": "Inventory › Inventory ValuationQuantity, cost and carrying val",
+   "ms": 3051,
+   "stuck": false,
+   "title": "Inventory Valuation",
+   "len": 203
+  },
+  {
+   "where": "Inventory › Stock Movement HistoryEvery stock movement in a pe",
+   "ms": 3037,
+   "stuck": false,
+   "title": "Inventory Movement History",
+   "len": 213
+  },
+  {
+   "where": "Inventory › Cost of Goods Sold and Gross MarginCost and margin",
+   "ms": 2929,
+   "stuck": false,
+   "title": "Cost of Goods Sold and Gross Margin",
+   "len": 222
+  },
+  {
+   "where": "Inventory › Stock Movements LogThe movement log with costs and",
+   "ms": 2888,
+   "stuck": false,
+   "title": "Stock Movements",
+   "len": 381
+  },
+  {
+   "where": "Inventory › Product ActivitySales and purchase invoice activit",
+   "ms": 3332,
+   "stuck": false,
+   "title": "Product Activity",
+   "len": 1368
+  },
+  {
+   "where": "Banking › (module page)",
+   "ms": 1584,
+   "stuck": false,
+   "title": "Banking Workspace",
+   "len": 771
+  },
+  {
+   "where": "Banking › Upload StatementUpload a bank or credit-card state",
+   "ms": 3086,
+   "stuck": false,
+   "title": "Bank Statements",
+   "len": 1886
+  },
+  {
+   "where": "Banking › Match and Post TransactionsMatch bank transactions",
+   "ms": 4635,
+   "stuck": false,
+   "title": "Match and Post Transactions",
+   "len": 3438
+  },
+  {
+   "where": "Banking › Reconcile Bank AccountTick cleared items against t",
+   "ms": 7125,
+   "stuck": false,
+   "title": "Reconcile Bank Account",
+   "len": 1532
+  },
+  {
+   "where": "Banking › Manage Bank AccountsView existing bank and credit-",
+   "ms": 3051,
+   "stuck": false,
+   "title": "Manage Bank Accounts",
+   "len": 1067
+  },
+  {
+   "where": "Banking › Bank Transaction ReportReview imported bank activi",
+   "ms": 4339,
+   "stuck": false,
+   "title": "Bank Transaction Report",
+   "len": 5579
+  },
+  {
+   "where": "Banking › Bank General Ledger ReportReview all posted moveme",
+   "ms": 3760,
+   "stuck": false,
+   "title": "Bank General Ledger Report",
+   "len": 6601
+  },
+  {
+   "where": "Banking › Bank Reconciliation ReportReconcile statement and ",
+   "ms": 3374,
+   "stuck": false,
+   "title": "Bank Reconciliation Report",
+   "len": 788
+  },
+  {
+   "where": "Reports › (module page)",
+   "ms": 1480,
+   "stuck": false,
+   "title": "How Is My Business Doing?",
+   "len": 895
+  },
+  {
+   "where": "route: payroll-tax-center",
+   "ms": 1041,
+   "stuck": false,
+   "title": "Payroll & Tax Center",
+   "len": 929
+  },
+  {
+   "where": "route: guided-financial-statements",
+   "ms": 940,
+   "stuck": false,
+   "title": "Your Financial Statements",
+   "len": 505
+  },
+  {
+   "where": "route: bookkeeping-workspace",
+   "ms": 1200,
+   "stuck": false,
+   "title": "Bookkeeping Workflow",
+   "len": 1870
+  },
+  {
+   "where": "route: client-dashboard-demo",
+   "ms": 2284,
+   "stuck": false,
+   "title": "Client Dashboard Demo",
+   "len": 2256
+  },
+  {
+   "where": "route: dashboard",
+   "ms": 2284,
+   "stuck": false,
+   "title": "Good Afternoon, Gate",
+   "len": 1883
+  },
+  {
+   "where": "route: financial-analyst",
+   "ms": 1316,
+   "stuck": false,
+   "title": "Financial Analyst",
+   "len": 757
+  },
+  {
+   "where": "route: data-import",
+   "ms": 906,
+   "stuck": false,
+   "title": "Data Import",
+   "len": 207
+  },
+  {
+   "where": "route: day-book",
+   "ms": 3004,
+   "stuck": false,
+   "title": "Day Book",
+   "len": 12013
+  },
+  {
+   "where": "route: report-gl-account-ledger",
+   "ms": 823,
+   "stuck": false,
+   "title": "General Ledger Account Report",
+   "len": 2045
+  },
+  {
+   "where": "route: report-document-register",
+   "ms": 3083,
+   "stuck": false,
+   "title": "Sales & Purchase Document Register",
+   "len": 2502
+  },
+  {
+   "where": "route: tegh-preferences",
+   "ms": 788,
+   "stuck": false,
+   "title": "Appearance",
+   "len": 1005
+  },
+  {
+   "where": "route: tegh-connections",
+   "ms": 968,
+   "stuck": false,
+   "title": "Tegh Native Intelligence",
+   "len": 542
+  },
+  {
+   "where": "route: tegh-ai-licences",
+   "ms": 877,
+   "stuck": false,
+   "title": "Open Source / AI Licences",
+   "len": 1556
+  },
+  {
+   "where": "route: tegh-learned-rules",
+   "ms": 889,
+   "stuck": false,
+   "title": "Tegh AI Learned Rules",
+   "len": 1041
+  },
+  {
+   "where": "route: tegh-improvement-lab",
+   "ms": 1237,
+   "stuck": false,
+   "title": "Improve Tegh Assist",
+   "len": 1346
+  },
+  {
+   "where": "route: bookkeeping-mode-settings",
+   "ms": 869,
+   "stuck": false,
+   "title": "Bookkeeping Mode",
+   "len": 319
+  },
+  {
+   "where": "route: insights",
+   "ms": 2839,
+   "stuck": false,
+   "title": "Tegh Intelligence",
+   "len": 87785
+  },
+  {
+   "where": "route: company-setup",
+   "ms": 706,
+   "stuck": false,
+   "title": "Company Setup",
+   "len": 858
+  },
+  {
+   "where": "route: company-details",
+   "ms": 1074,
+   "stuck": false,
+   "title": "Company Details",
+   "len": 5297
+  },
+  {
+   "where": "route: company-create",
+   "ms": 1185,
+   "stuck": false,
+   "title": "Add Company or Client File",
+   "len": 4957
+  },
+  {
+   "where": "route: release-administration",
+   "ms": 846,
+   "stuck": false,
+   "title": "Invitations & Access",
+   "len": 234
+  },
+  {
+   "where": "route: tax-code-report",
+   "ms": 1097,
+   "stuck": false,
+   "title": "Tax Code Report",
+   "len": 2572
+  },
+  {
+   "where": "route: tax-codes",
+   "ms": 1310,
+   "stuck": false,
+   "title": "Tax Codes",
+   "len": 7393
+  },
+  {
+   "where": "route: sales-tax-rates",
+   "ms": 939,
+   "stuck": false,
+   "title": "Sales Tax Rates",
+   "len": 870
+  },
+  {
+   "where": "route: bank-transactions",
+   "ms": 2128,
+   "stuck": false,
+   "title": "Bank Transactions",
+   "len": 8915
+  },
+  {
+   "where": "route: bank-imports",
+   "ms": 930,
+   "stuck": false,
+   "title": "Upload StatementBeta",
+   "len": 1103
+  },
+  {
+   "where": "route: bank-transfers",
+   "ms": 883,
+   "stuck": false,
+   "title": "Transfers",
+   "len": 731
+  },
+  {
+   "where": "route: expense-vouchers",
+   "ms": 1823,
+   "stuck": false,
+   "title": "New Expense Voucher",
+   "len": 60314
+  },
+  {
+   "where": "route: gl-journal-entry",
+   "ms": 905,
+   "stuck": false,
+   "title": "Journal Entry",
+   "len": 1818
+  },
+  {
+   "where": "route: sales-purchase-defaults",
+   "ms": 761,
+   "stuck": false,
+   "title": "Sales & Purchase Defaults",
+   "len": 652
+  },
+  {
+   "where": "route: invoice-templates",
+   "ms": 941,
+   "stuck": false,
+   "title": "Invoice Templates",
+   "len": 683
+  },
+  {
+   "where": "route: payroll-remittance",
+   "ms": 1227,
+   "stuck": false,
+   "title": "Payroll Remittance Records",
+   "len": 603
+  },
+  {
+   "where": "route: gifi-report",
+   "ms": 1462,
+   "stuck": false,
+   "title": "GIFI Report",
+   "len": 3009
+  },
+  {
+   "where": "route: opening-balances",
+   "ms": 1370,
+   "stuck": false,
+   "title": "Opening Trial Balance",
+   "len": 3658
+  },
+  {
+   "where": "route: payroll-history",
+   "ms": 876,
+   "stuck": false,
+   "title": "Payroll History & Deletion",
+   "len": 333
+  },
+  {
+   "where": "route: payroll-verification",
+   "ms": 911,
+   "stuck": false,
+   "title": "Payroll Verification",
+   "len": 191
+  },
+  {
+   "where": "route: backup",
+   "ms": 741,
+   "stuck": false,
+   "title": "Backup & Restore",
+   "len": 652
+  },
+  {
+   "where": "route: account-access",
+   "ms": 878,
+   "stuck": false,
+   "title": "Account & Access",
+   "len": 1312
+  },
+  {
+   "where": "route: report-builder",
+   "ms": 903,
+   "stuck": false,
+   "title": "Report",
+   "len": 96
+  },
+  {
+   "where": "route: currencies",
+   "ms": 1002,
+   "stuck": false,
+   "title": "Currency Exchange Rates",
+   "len": 3849
+  },
+  {
+   "where": "route: period-locking",
+   "ms": 923,
+   "stuck": false,
+   "title": "Period Locking",
+   "len": 414
+  },
+  {
+   "where": "route: rates",
+   "ms": 876,
+   "stuck": false,
+   "title": "Payroll Updates",
+   "len": 507
+  },
+  {
+   "where": "route: support",
+   "ms": 884,
+   "stuck": false,
+   "title": "Support Centre",
+   "len": 345
+  },
+  {
+   "where": "route: audit-history",
+   "ms": 4560,
+   "stuck": false,
+   "title": "Audit History",
+   "len": 24466
+  },
+  {
+   "where": "route: tutorial-hub",
+   "ms": 884,
+   "stuck": false,
+   "title": "Bookkeeping Guide",
+   "len": 627
+  },
+  {
+   "where": "route: faq",
+   "ms": 746,
+   "stuck": false,
+   "title": "Help Centre",
+   "len": 2640
+  },
+  {
+   "where": "route: cash-flow",
+   "ms": 1851,
+   "stuck": false,
+   "title": "Cash Flow Statement",
+   "len": 20541
+  },
+  {
+   "where": "route: financial-profit-loss",
+   "ms": 1037,
+   "stuck": false,
+   "title": "Profit and Loss",
+   "len": 1272
+  },
+  {
+   "where": "route: cash-forecast",
+   "ms": 1112,
+   "stuck": false,
+   "title": "Cash Forecast",
+   "len": 1242
+  },
+  {
+   "where": "route: workspace-preferences",
+   "ms": 870,
+   "stuck": false,
+   "title": "Dashboard & Reconciliation",
+   "len": 129
+  },
+  {
+   "where": "route: requested-downloads",
+   "ms": 849,
+   "stuck": false,
+   "title": "Requested Downloads",
+   "len": 482
+  },
+  {
+   "where": "route: agent-center",
+   "ms": 1147,
+   "stuck": false,
+   "title": "Tegh Assist",
+   "len": 486
+  },
+  {
+   "where": "route: month-end-close",
+   "ms": 1084,
+   "stuck": false,
+   "title": "Month-End Review & Lock",
+   "len": 916
+  },
+  {
+   "where": "route: native-agent-settings",
+   "ms": 835,
+   "stuck": false,
+   "title": "Tegh Agent Settings",
+   "len": 1605
+  },
+  {
+   "where": "route: modules-access",
+   "ms": 1109,
+   "stuck": false,
+   "title": "Included Native Features",
+   "len": 2048
+  }
+ ]
+}

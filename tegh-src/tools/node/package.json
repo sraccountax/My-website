@@ -1,0 +1,1 @@
+{ "name": "tegh-src-tools", "private": true, "type": "module", "description": "Build-time tools for the Tegh source tree (not shipped).", "dependencies": { "acorn": "8.14.0" } }

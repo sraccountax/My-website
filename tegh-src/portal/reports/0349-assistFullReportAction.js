@@ -1,0 +1,1 @@
+  function assistFullReportAction(id){return({'receivables.overdue':'report.ar_aging','receivables.expected_collections':'report.ar_aging','payables.overdue':'report.ap_aging','payables.upcoming':'report.ap_aging','payables.payment_history':'nav.vendor_payments','report.pay_run_register':'nav.payroll_runs','payroll.readiness':'nav.payroll'})[id]||id}

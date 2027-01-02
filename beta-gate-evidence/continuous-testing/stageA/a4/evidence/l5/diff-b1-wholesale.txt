@@ -1,0 +1,697 @@
+== ca-light-1440
+{"screens":77,"same":64,"differ":13}
+- sign-in › Create account: 1 element styles changed, 0 only in A, 0 only in B
+    font-family ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: Manrope, Arial, sans-serif → Consolas, Menlo, SFMono-Regular, monospace
+    font-size ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 15px → 18.4px
+    letter-spacing ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 2.7px → 3.312px
+    line-height ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 21px → 25.76px
+- Banking › Match and Post: 1 element styles changed, 0 only in A, 0 only in B
+    flex-basis ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: auto → 0%
+    flex-grow ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 0 → 1
+    inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 319.125px → 676.188px
+    min-inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 0px → 220px
+    min-width ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 0px → 220px
+    perspective-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 159.562px 18px → 338.094px 18px
+- Banking › Bank Accounts: 2 element styles changed, 0 only in A, 0 only in B
+    flex-shrink ×1  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 1 → 0
+    inline-size ×2  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 320px → 180px | 0.1.2.0.1.2.0.0.1.0.0.0 select: 180px → 150px
+    min-inline-size ×1  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 0px → 160px
+    min-width ×1  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 0px → 160px
+    perspective-origin ×2  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 160px 16px → 90px 16px | 0.1.2.0.1.2.0.0.1.0.0.0 select: 90px 16px → 75px 16px
+    transform-origin ×2  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 160px 16px → 90px 16px | 0.1.2.0.1.2.0.0.1.0.0.0 select: 90px 16px → 75px 16px
+- Banking › Transactions Report: 54 element styles changed, 0 only in A, 0 only in B
+    block-size ×13  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 134px → 152.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 120px → 138.594px
+    grid-template-rows ×5  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 120px → 138.594px | 0.1.2.0.1.2.0.0.1.0.0 label.r28-bank-account-field.r26-inline-field: none → 15.5938px 36px
+    height ×13  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 134px → 152.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 120px → 138.594px
+    perspective-origin ×37  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 67px → 600px 76.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 350.375px 60px → 350.375px 69.2969px
+    transform-origin ×37  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 67px → 600px 76.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 350.375px 60px → 350.375px 69.2969px
+    ::after inset-block-start ×1  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 133px → 151.594px
+- Banking › Bank General Ledger: 23 element styles changed, 0 only in A, 0 only in B
+    block-size ×13  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 92px → 110.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 78px → 96.5938px
+    grid-template-rows ×5  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 78px → 96.5938px | 0.1.2.0.1.2.0.0.1.0.0 label.r28-bank-account-field: none → 15.5938px 36px
+    height ×13  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 92px → 110.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 78px → 96.5938px
+    perspective-origin ×18  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 46px → 600px 55.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 322.781px 39px → 322.781px 48.2969px
+    transform-origin ×18  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 46px → 600px 55.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 322.781px 39px → 322.781px 48.2969px
+    ::after inset-block-start ×1  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 91px → 109.594px
+- Receivables › Receivable Ageing: 1 element styles changed, 0 only in A, 0 only in B
+    padding-inline-end ×1  e.g. 0.1.2.0.1.2.0.1.1.1.1.0.2.0.10 th.r23-actions-head: 4px → 6px
+    padding-inline-start ×1  e.g. 0.1.2.0.1.2.0.1.1.1.1.0.2.0.10 th.r23-actions-head: 4px → 6px
+    padding-left ×1  e.g. 0.1.2.0.1.2.0.1.1.1.1.0.2.0.10 th.r23-actions-head: 4px → 6px
+    padding-right ×1  e.g. 0.1.2.0.1.2.0.1.1.1.1.0.2.0.10 th.r23-actions-head: 4px → 6px
+- Payables › Invoice Intelligence: 5 element styles changed, 0 only in A, 0 only in B
+    block-size ×3  e.g. 0.1.2.0.1.2.0.1.1 div.ii-shell: 540.609px → 543.984px | 0.1.2.0.1.2.0.1.1.2 form.ii-filters: 103.375px → 106.75px
+    grid-template-rows ×2  e.g. 0.1.2.0.1.2.0.1.1 div.ii-shell: 220.938px 36px 103.375px 138.297px → 220.938px 36px 106.75px 138.297px | 0.1.2.0.1.2.0.1.1.2.2 label.ii-check: none → 18px 18.375px
+    height ×3  e.g. 0.1.2.0.1.2.0.1.1 div.ii-shell: 540.609px → 543.984px | 0.1.2.0.1.2.0.1.1.2 form.ii-filters: 103.375px → 106.75px
+    perspective-origin ×3  e.g. 0.1.2.0.1.2.0.1.1 div.ii-shell: 584px 270.297px → 584px 271.984px | 0.1.2.0.1.2.0.1.1.2 form.ii-filters: 584px 51.6875px → 584px 53.375px
+    transform-origin ×3  e.g. 0.1.2.0.1.2.0.1.1 div.ii-shell: 584px 270.305px → 584px 271.992px | 0.1.2.0.1.2.0.1.1.2 form.ii-filters: 584px 51.6875px → 584px 53.375px
+    -webkit-text-fill-color ×2  e.g. 0.1.2.0.1.2.0.1.1.0.1.0 p.ii-note-important: rgb(41, 40, 39) → rgb(97, 91, 85) | 0.1.2.0.1.2.0.1.1.0.1.0.0 b: rgb(41, 40, 39) → rgb(97, 91, 85)
+- Payables › Payable Ageing: 1 element styles changed, 0 only in A, 0 only in B
+    padding-inline-end ×1  e.g. 0.1.2.0.1.2.0.1.1.1.1.0.2.0.10 th.r23-actions-head: 4px → 6px
+    padding-inline-start ×1  e.g. 0.1.2.0.1.2.0.1.1.1.1.0.2.0.10 th.r23-actions-head: 4px → 6px
+    padding-left ×1  e.g. 0.1.2.0.1.2.0.1.1.1.1.0.2.0.10 th.r23-actions-head: 4px → 6px
+    padding-right ×1  e.g. 0.1.2.0.1.2.0.1.1.1.1.0.2.0.10 th.r23-actions-head: 4px → 6px
+- Inventory › Stock Counts: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 121.891px → 0px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 121.891px → 0px
+- General ledger › Trial Balance: 1 element styles changed, 0 only in A, 0 only in B
+    padding-inline-end ×1  e.g. 0.1.2.0.1.2.0.1.1.1.1.0.2.0.9 th.r23-actions-head: 4px → 6px
+    padding-inline-start ×1  e.g. 0.1.2.0.1.2.0.1.1.1.1.0.2.0.9 th.r23-actions-head: 4px → 6px
+    padding-left ×1  e.g. 0.1.2.0.1.2.0.1.1.1.1.0.2.0.9 th.r23-actions-head: 4px → 6px
+    padding-right ×1  e.g. 0.1.2.0.1.2.0.1.1.1.1.0.2.0.9 th.r23-actions-head: 4px → 6px
+- top › Search: 1 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-inline ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-x ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-y ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+- top › Tegh Assist: 1 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-inline ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-x ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-y ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+== ca-dark-1440
+{"screens":77,"same":65,"differ":12}
+- sign-in › Create account: 1 element styles changed, 0 only in A, 0 only in B
+    font-family ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: Manrope, Arial, sans-serif → Consolas, Menlo, SFMono-Regular, monospace
+    font-size ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 15px → 18.4px
+    letter-spacing ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 2.7px → 3.312px
+    line-height ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 21px → 25.76px
+- Banking › Match and Post: 1 element styles changed, 0 only in A, 0 only in B
+    flex-basis ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: auto → 0%
+    flex-grow ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 0 → 1
+    inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 319.125px → 676.188px
+    min-inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 0px → 220px
+    min-width ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 0px → 220px
+    perspective-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 159.562px 18px → 338.094px 18px
+- Banking › Bank Accounts: 2 element styles changed, 0 only in A, 0 only in B
+    flex-shrink ×1  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 1 → 0
+    inline-size ×2  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 320px → 180px | 0.1.2.0.1.2.0.0.1.0.0.0 select: 180px → 150px
+    min-inline-size ×1  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 0px → 160px
+    min-width ×1  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 0px → 160px
+    perspective-origin ×2  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 160px 16px → 90px 16px | 0.1.2.0.1.2.0.0.1.0.0.0 select: 90px 16px → 75px 16px
+    transform-origin ×2  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 160px 16px → 90px 16px | 0.1.2.0.1.2.0.0.1.0.0.0 select: 90px 16px → 75px 16px
+- Banking › Transactions Report: 54 element styles changed, 0 only in A, 0 only in B
+    block-size ×13  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 134px → 152.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 120px → 138.594px
+    grid-template-rows ×5  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 120px → 138.594px | 0.1.2.0.1.2.0.0.1.0.0 label.r28-bank-account-field.r26-inline-field: none → 15.5938px 36px
+    height ×13  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 134px → 152.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 120px → 138.594px
+    perspective-origin ×37  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 67px → 600px 76.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 350.375px 60px → 350.375px 69.2969px
+    transform-origin ×37  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 67px → 600px 76.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 350.375px 60px → 350.375px 69.2969px
+    ::after inset-block-start ×1  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 133px → 151.594px
+- Banking › Bank General Ledger: 23 element styles changed, 0 only in A, 0 only in B
+    block-size ×13  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 92px → 110.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 78px → 96.5938px
+    grid-template-rows ×5  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 78px → 96.5938px | 0.1.2.0.1.2.0.0.1.0.0 label.r28-bank-account-field: none → 15.5938px 36px
+    height ×13  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 92px → 110.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 78px → 96.5938px
+    perspective-origin ×18  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 46px → 600px 55.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 322.781px 39px → 322.781px 48.2969px
+    transform-origin ×18  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 46px → 600px 55.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 322.781px 39px → 322.781px 48.2969px
+    ::after inset-block-start ×1  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 91px → 109.594px
+- Receivables › Receivable Ageing: 1 element styles changed, 0 only in A, 0 only in B
+    padding-inline-end ×1  e.g. 0.1.2.0.1.2.0.1.1.1.1.0.2.0.10 th.r23-actions-head: 4px → 6px
+    padding-inline-start ×1  e.g. 0.1.2.0.1.2.0.1.1.1.1.0.2.0.10 th.r23-actions-head: 4px → 6px
+    padding-left ×1  e.g. 0.1.2.0.1.2.0.1.1.1.1.0.2.0.10 th.r23-actions-head: 4px → 6px
+    padding-right ×1  e.g. 0.1.2.0.1.2.0.1.1.1.1.0.2.0.10 th.r23-actions-head: 4px → 6px
+- Payables › Invoice Intelligence: 5 element styles changed, 0 only in A, 0 only in B
+    block-size ×3  e.g. 0.1.2.0.1.2.0.1.1 div.ii-shell: 540.609px → 543.984px | 0.1.2.0.1.2.0.1.1.2 form.ii-filters: 103.375px → 106.75px
+    grid-template-rows ×2  e.g. 0.1.2.0.1.2.0.1.1 div.ii-shell: 220.938px 36px 103.375px 138.297px → 220.938px 36px 106.75px 138.297px | 0.1.2.0.1.2.0.1.1.2.2 label.ii-check: none → 18px 18.375px
+    height ×3  e.g. 0.1.2.0.1.2.0.1.1 div.ii-shell: 540.609px → 543.984px | 0.1.2.0.1.2.0.1.1.2 form.ii-filters: 103.375px → 106.75px
+    perspective-origin ×3  e.g. 0.1.2.0.1.2.0.1.1 div.ii-shell: 584px 270.297px → 584px 271.984px | 0.1.2.0.1.2.0.1.1.2 form.ii-filters: 584px 51.6875px → 584px 53.375px
+    transform-origin ×3  e.g. 0.1.2.0.1.2.0.1.1 div.ii-shell: 584px 270.305px → 584px 271.992px | 0.1.2.0.1.2.0.1.1.2 form.ii-filters: 584px 51.6875px → 584px 53.375px
+    -webkit-text-fill-color ×2  e.g. 0.1.2.0.1.2.0.1.1.0.1.0 p.ii-note-important: rgb(241, 238, 234) → rgb(189, 184, 178) | 0.1.2.0.1.2.0.1.1.0.1.0.0 b: rgb(241, 238, 234) → rgb(189, 184, 178)
+- Payables › Payable Ageing: 1 element styles changed, 0 only in A, 0 only in B
+    padding-inline-end ×1  e.g. 0.1.2.0.1.2.0.1.1.1.1.0.2.0.10 th.r23-actions-head: 4px → 6px
+    padding-inline-start ×1  e.g. 0.1.2.0.1.2.0.1.1.1.1.0.2.0.10 th.r23-actions-head: 4px → 6px
+    padding-left ×1  e.g. 0.1.2.0.1.2.0.1.1.1.1.0.2.0.10 th.r23-actions-head: 4px → 6px
+    padding-right ×1  e.g. 0.1.2.0.1.2.0.1.1.1.1.0.2.0.10 th.r23-actions-head: 4px → 6px
+- General ledger › Trial Balance: 1 element styles changed, 0 only in A, 0 only in B
+    padding-inline-end ×1  e.g. 0.1.2.0.1.2.0.1.1.1.1.0.2.0.9 th.r23-actions-head: 4px → 6px
+    padding-inline-start ×1  e.g. 0.1.2.0.1.2.0.1.1.1.1.0.2.0.9 th.r23-actions-head: 4px → 6px
+    padding-left ×1  e.g. 0.1.2.0.1.2.0.1.1.1.1.0.2.0.9 th.r23-actions-head: 4px → 6px
+    padding-right ×1  e.g. 0.1.2.0.1.2.0.1.1.1.1.0.2.0.9 th.r23-actions-head: 4px → 6px
+- top › Search: 1 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-inline ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-x ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-y ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+- top › Tegh Assist: 1 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-inline ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-x ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-y ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+- top › Connect with an accountant: 1 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-inline ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-x ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-y ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+== ca-light-390
+{"screens":78,"same":2,"differ":76}
+- sign-in › Create account: 1 element styles changed, 0 only in A, 0 only in B
+    font-family ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: Manrope, Arial, sans-serif → Consolas, Menlo, SFMono-Regular, monospace
+    font-size ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 15px → 18.4px
+    letter-spacing ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 2.7px → 3.312px
+    line-height ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 21px → 25.76px
+- Banking › Upload Statement: 1 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×1  e.g. 0.1.2.0.1.2.0.0.0.2.0 h1: visible → hidden
+    overflow-inline ×1  e.g. 0.1.2.0.1.2.0.0.0.2.0 h1: visible → hidden
+    overflow-x ×1  e.g. 0.1.2.0.1.2.0.0.0.2.0 h1: visible → hidden
+    overflow-y ×1  e.g. 0.1.2.0.1.2.0.0.0.2.0 h1: visible → hidden
+- Banking › Match and Post Transactions: 3 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×2  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.2.0.3 div.srp-table-wrap.r28-bank-scroll.r27-native-scroll: auto → visible
+    overflow-inline ×2  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.2.0.3 div.srp-table-wrap.r28-bank-scroll.r27-native-scroll: auto → visible
+    overflow-x ×2  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.2.0.3 div.srp-table-wrap.r28-bank-scroll.r27-native-scroll: auto → visible
+    overflow-y ×2  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.2.0.3 div.srp-table-wrap.r28-bank-scroll.r27-native-scroll: auto → visible
+    flex-basis ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: auto → 0%
+    flex-grow ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 0 → 1
+- Banking › Reconcile Bank Account: 4 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×4  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1.2.1.0.2.0.1.1 div.srp-table-wrap.r27-native-scroll: auto → visible
+    overflow-inline ×4  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1.2.1.0.2.0.1.1 div.srp-table-wrap.r27-native-scroll: auto → visible
+    overflow-x ×4  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1.2.1.0.2.0.1.1 div.srp-table-wrap.r27-native-scroll: auto → visible
+    overflow-y ×4  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1.2.1.0.2.0.1.1 div.srp-table-wrap.r27-native-scroll: auto → visible
+- Banking › Manage Bank Accounts: 4 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×3  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+    overflow-inline ×3  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+    overflow-x ×3  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+    overflow-y ×3  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+    flex-basis ×1  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: auto → 130px
+    flex-grow ×1  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 0 → 1
+- Banking › Bank Transaction Report: 871 element styles changed, 0 only in A, 0 only in B
+    block-size ×687  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 4029.22px → 3821.22px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 4029.22px → 3821.22px
+    height ×687  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 4029.22px → 3821.22px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 4029.22px → 3821.22px
+    perspective-origin ×757  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 195px 2014.61px → 195px 1910.61px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 181.359px 2014.61px → 181.359px 1910.61px
+    transform-origin ×757  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 195px 2014.61px → 195px 1910.61px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 181.359px 2014.61px → 181.359px 1910.61px
+    overflow-block ×2  e.g. 0.1.2.0.1.2.0.0.0.2.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1.0.1 div.r23-scroll.srp-table-wrap.r22-scroll-region: hidden → visible
+    overflow-inline ×2  e.g. 0.1.2.0.1.2.0.0.0.2.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1.0.1 div.r23-scroll.srp-table-wrap.r22-scroll-region: auto → visible
+- Banking › Bank General Ledger Report: 583 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×5  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+    overflow-inline ×5  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+    overflow-x ×5  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+    overflow-y ×5  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+    flex-basis ×1  e.g. 0.1.2.0.1.2.0.0.1.0.1 label.r28-currency-field.r26-inline-field: auto → 130px
+    flex-grow ×1  e.g. 0.1.2.0.1.2.0.0.1.0.1 label.r28-currency-field.r26-inline-field: 0 → 1
+- Banking › Bank Reconciliation Report: 4 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×4  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1 section.r28-recon-report.r22-fill-path: visible → hidden
+    overflow-inline ×4  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1 section.r28-recon-report.r22-fill-path: visible → hidden
+    overflow-x ×4  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1 section.r28-recon-report.r22-fill-path: visible → hidden
+    overflow-y ×4  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1 section.r28-recon-report.r22-fill-path: visible → hidden
+- Receivables › Create Customer: 1 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×1  e.g. 0.1.2.0.1.2.0.0.0.2.0 h1: visible → hidden
+    overflow-inline ×1  e.g. 0.1.2.0.1.2.0.0.0.2.0 h1: visible → hidden
+    overflow-x ×1  e.g. 0.1.2.0.1.2.0.0.0.2.0 h1: visible → hidden
+    overflow-y ×1  e.g. 0.1.2.0.1.2.0.0.0.2.0 h1: visible → hidden
+- Receivables › Products and Services: 5 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×5  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+    overflow-inline ×5  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+    overflow-x ×5  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+    overflow-y ×5  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+- Receivables › Sales Orders: 1 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×1  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden
+    overflow-inline ×1  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden
+    overflow-x ×1  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden
+    overflow-y ×1  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden
+- Receivables › Customer Invoices: 1 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×1  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden
+    overflow-inline ×1  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden
+    overflow-x ×1  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden
+    overflow-y ×1  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden
+== ca-dark-390
+{"screens":78,"same":2,"differ":76}
+- sign-in › Create account: 1 element styles changed, 0 only in A, 0 only in B
+    font-family ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: Manrope, Arial, sans-serif → Consolas, Menlo, SFMono-Regular, monospace
+    font-size ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 15px → 18.4px
+    letter-spacing ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 2.7px → 3.312px
+    line-height ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 21px → 25.76px
+- Banking › Upload Statement: 1 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×1  e.g. 0.1.2.0.1.2.0.0.0.2.0 h1: visible → hidden
+    overflow-inline ×1  e.g. 0.1.2.0.1.2.0.0.0.2.0 h1: visible → hidden
+    overflow-x ×1  e.g. 0.1.2.0.1.2.0.0.0.2.0 h1: visible → hidden
+    overflow-y ×1  e.g. 0.1.2.0.1.2.0.0.0.2.0 h1: visible → hidden
+- Banking › Match and Post Transactions: 3 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×2  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.2.0.3 div.srp-table-wrap.r28-bank-scroll.r27-native-scroll: auto → visible
+    overflow-inline ×2  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.2.0.3 div.srp-table-wrap.r28-bank-scroll.r27-native-scroll: auto → visible
+    overflow-x ×2  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.2.0.3 div.srp-table-wrap.r28-bank-scroll.r27-native-scroll: auto → visible
+    overflow-y ×2  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.2.0.3 div.srp-table-wrap.r28-bank-scroll.r27-native-scroll: auto → visible
+    flex-basis ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: auto → 0%
+    flex-grow ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 0 → 1
+- Banking › Reconcile Bank Account: 4 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×4  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1.2.1.0.2.0.1.1 div.srp-table-wrap.r27-native-scroll: auto → visible
+    overflow-inline ×4  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1.2.1.0.2.0.1.1 div.srp-table-wrap.r27-native-scroll: auto → visible
+    overflow-x ×4  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1.2.1.0.2.0.1.1 div.srp-table-wrap.r27-native-scroll: auto → visible
+    overflow-y ×4  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1.2.1.0.2.0.1.1 div.srp-table-wrap.r27-native-scroll: auto → visible
+- Banking › Manage Bank Accounts: 4 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×3  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+    overflow-inline ×3  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+    overflow-x ×3  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+    overflow-y ×3  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+    flex-basis ×1  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: auto → 130px
+    flex-grow ×1  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 0 → 1
+- Banking › Bank Transaction Report: 871 element styles changed, 0 only in A, 0 only in B
+    block-size ×687  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 4029.22px → 3821.22px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 4029.22px → 3821.22px
+    height ×687  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 4029.22px → 3821.22px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 4029.22px → 3821.22px
+    perspective-origin ×757  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 195px 2014.61px → 195px 1910.61px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 181.359px 2014.61px → 181.359px 1910.61px
+    transform-origin ×757  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 195px 2014.61px → 195px 1910.61px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 181.359px 2014.61px → 181.359px 1910.61px
+    overflow-block ×2  e.g. 0.1.2.0.1.2.0.0.0.2.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1.0.1 div.r23-scroll.srp-table-wrap.r22-scroll-region: hidden → visible
+    overflow-inline ×2  e.g. 0.1.2.0.1.2.0.0.0.2.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1.0.1 div.r23-scroll.srp-table-wrap.r22-scroll-region: auto → visible
+- Banking › Bank General Ledger Report: 583 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×5  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+    overflow-inline ×5  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+    overflow-x ×5  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+    overflow-y ×5  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+    flex-basis ×1  e.g. 0.1.2.0.1.2.0.0.1.0.1 label.r28-currency-field.r26-inline-field: auto → 130px
+    flex-grow ×1  e.g. 0.1.2.0.1.2.0.0.1.0.1 label.r28-currency-field.r26-inline-field: 0 → 1
+- Banking › Bank Reconciliation Report: 4 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×4  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1 section.r28-recon-report.r22-fill-path: visible → hidden
+    overflow-inline ×4  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1 section.r28-recon-report.r22-fill-path: visible → hidden
+    overflow-x ×4  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1 section.r28-recon-report.r22-fill-path: visible → hidden
+    overflow-y ×4  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1 section.r28-recon-report.r22-fill-path: visible → hidden
+- Receivables › Create Customer: 1 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×1  e.g. 0.1.2.0.1.2.0.0.0.2.0 h1: visible → hidden
+    overflow-inline ×1  e.g. 0.1.2.0.1.2.0.0.0.2.0 h1: visible → hidden
+    overflow-x ×1  e.g. 0.1.2.0.1.2.0.0.0.2.0 h1: visible → hidden
+    overflow-y ×1  e.g. 0.1.2.0.1.2.0.0.0.2.0 h1: visible → hidden
+- Receivables › Products and Services: 5 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×5  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+    overflow-inline ×5  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+    overflow-x ×5  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+    overflow-y ×5  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+- Receivables › Sales Orders: 1 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×1  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden
+    overflow-inline ×1  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden
+    overflow-x ×1  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden
+    overflow-y ×1  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden
+- Receivables › Customer Invoices: 1 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×1  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden
+    overflow-inline ×1  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden
+    overflow-x ×1  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden
+    overflow-y ×1  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden
+== ca-light-768
+{"screens":78,"same":20,"differ":58}
+- sign-in › Create account: 1 element styles changed, 0 only in A, 0 only in B
+    font-family ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: Manrope, Arial, sans-serif → Consolas, Menlo, SFMono-Regular, monospace
+    font-size ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 15px → 18.4px
+    letter-spacing ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 2.7px → 3.312px
+    line-height ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 21px → 25.76px
+- Banking › Match and Post Transactions: 2 element styles changed, 0 only in A, 0 only in B
+    flex-basis ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: auto → 0%
+    flex-grow ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 0 → 1
+    overflow-block ×1  e.g. 0.1.2.0.1.2.0.1.2.0.3 div.srp-table-wrap.r28-bank-scroll.r27-native-scroll: auto → visible
+    overflow-inline ×1  e.g. 0.1.2.0.1.2.0.1.2.0.3 div.srp-table-wrap.r28-bank-scroll.r27-native-scroll: auto → visible
+    overflow-x ×1  e.g. 0.1.2.0.1.2.0.1.2.0.3 div.srp-table-wrap.r28-bank-scroll.r27-native-scroll: auto → visible
+    overflow-y ×1  e.g. 0.1.2.0.1.2.0.1.2.0.3 div.srp-table-wrap.r28-bank-scroll.r27-native-scroll: auto → visible
+- Banking › Reconcile Bank Account: 3 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×3  e.g. 0.1.2.0.1.2.0.1.1.2.1.0.2.0.1.1 div.srp-table-wrap.r27-native-scroll: auto → visible | 0.1.2.0.1.2.0.1.1.2.1.0.4.0.1.1 div.srp-table-wrap.r27-native-scroll: auto → visible
+    overflow-inline ×3  e.g. 0.1.2.0.1.2.0.1.1.2.1.0.2.0.1.1 div.srp-table-wrap.r27-native-scroll: auto → visible | 0.1.2.0.1.2.0.1.1.2.1.0.4.0.1.1 div.srp-table-wrap.r27-native-scroll: auto → visible
+    overflow-x ×3  e.g. 0.1.2.0.1.2.0.1.1.2.1.0.2.0.1.1 div.srp-table-wrap.r27-native-scroll: auto → visible | 0.1.2.0.1.2.0.1.1.2.1.0.4.0.1.1 div.srp-table-wrap.r27-native-scroll: auto → visible
+    overflow-y ×3  e.g. 0.1.2.0.1.2.0.1.1.2.1.0.2.0.1.1 div.srp-table-wrap.r27-native-scroll: auto → visible | 0.1.2.0.1.2.0.1.1.2.1.0.4.0.1.1 div.srp-table-wrap.r27-native-scroll: auto → visible
+- Banking › Manage Bank Accounts: 3 element styles changed, 10 only in A, 0 only in B
+    flex-shrink ×1  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 1 → 0
+    overflow-block ×2  e.g. 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden | 0.1.2.0.1.2.0.1.1 section.srp-card.r28-bank-directory.r22-fill-path: visible → hidden
+    overflow-inline ×2  e.g. 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden | 0.1.2.0.1.2.0.1.1 section.srp-card.r28-bank-directory.r22-fill-path: visible → hidden
+    overflow-x ×2  e.g. 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden | 0.1.2.0.1.2.0.1.1 section.srp-card.r28-bank-directory.r22-fill-path: visible → hidden
+    overflow-y ×2  e.g. 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden | 0.1.2.0.1.2.0.1.1 section.srp-card.r28-bank-directory.r22-fill-path: visible → hidden
+- Banking › Bank Transaction Report: 884 element styles changed, 0 only in A, 0 only in B
+    block-size ×696  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 3132.22px → 3054.16px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 3132.22px → 3054.16px
+    height ×696  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 3132.22px → 3054.16px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 3132.22px → 3054.16px
+    perspective-origin ×771  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 384px 1566.11px → 384px 1527.08px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 384px 1566.11px → 384px 1527.08px
+    transform-origin ×771  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 384px 1566.11px → 384px 1527.08px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 384px 1566.11px → 384px 1527.08px
+    ::after inset-block-start ×1  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 458px → 582.375px
+    ::after top ×1  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 458px → 582.375px
+- Banking › Bank General Ledger Report: 599 element styles changed, 0 only in A, 0 only in B
+    block-size ×9  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 6089.55px → 6213.92px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 6089.55px → 6213.92px
+    height ×9  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 6089.55px → 6213.92px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 6089.55px → 6213.92px
+    perspective-origin ×18  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 384px 3044.77px → 384px 3106.95px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 384px 3044.77px → 384px 3106.95px
+    transform-origin ×18  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 384px 3044.77px → 384px 3106.96px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 384px 3044.77px → 384px 3106.96px
+    ::after inset-block-start ×1  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 310px → 434.375px
+    ::after top ×1  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 310px → 434.375px
+- Banking › Bank Reconciliation Report: 17 element styles changed, 0 only in A, 0 only in B
+    block-size ×4  e.g. 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 638.641px → 738.641px | 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 287px → 387px
+    height ×4  e.g. 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 638.641px → 738.641px | 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 287px → 387px
+    perspective-origin ×12  e.g. 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 384px 319.312px → 384px 369.312px | 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 384px 143.5px → 384px 193.5px
+    transform-origin ×12  e.g. 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 384px 319.32px → 384px 369.32px | 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 384px 143.5px → 384px 193.5px
+    ::after inset-block-start ×1  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 286px → 386px
+    ::after top ×1  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 286px → 386px
+- Receivables › Create Customer: 23 element styles changed, 0 only in A, 0 only in B
+    block-size ×10  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 1287.84px → 1526.62px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 1287.84px → 1526.62px
+    height ×10  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 1287.84px → 1526.62px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 1287.84px → 1526.62px
+    perspective-origin ×23  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 384px 643.922px → 384px 763.312px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 384px 643.922px → 384px 763.312px
+    transform-origin ×23  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 384px 643.922px → 384px 763.312px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 384px 643.922px → 384px 763.312px
+    grid-template-rows ×3  e.g. 0.1.2.0.1.2.0.1.1.0.0 div.r29-party-layout: 723.75px 239.094px → 882.938px 318.688px | 0.1.2.0.1.2.0.1.1.0.0.0 section.r29-form-column.r29-form-primary: 182.688px 501.062px → 341.875px 501.062px
+    grid-template-columns ×8  e.g. 0.1.2.0.1.2.0.1.1.0.0.0.0 fieldset.tegh-form-section: repeat(2, minmax(0px, 1fr)) → minmax(0px, 1fr) | 0.1.2.0.1.2.0.1.1.0.0.0.0.1 label: 352px → 714px
+- Receivables › Products and Services: 4 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×4  e.g. 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden | 0.1.2.0.1.2.0.1.1 div.srp-grid.r22-product-grid.r22-fill-path: visible → hidden
+    overflow-inline ×4  e.g. 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden | 0.1.2.0.1.2.0.1.1 div.srp-grid.r22-product-grid.r22-fill-path: visible → hidden
+    overflow-x ×4  e.g. 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden | 0.1.2.0.1.2.0.1.1 div.srp-grid.r22-product-grid.r22-fill-path: visible → hidden
+    overflow-y ×4  e.g. 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden | 0.1.2.0.1.2.0.1.1 div.srp-grid.r22-product-grid.r22-fill-path: visible → hidden
+- Receivables › Customer Payments: 0 element styles changed, 10 only in A, 0 only in B
+- Receivables › Customers: 368 element styles changed, 0 only in A, 0 only in B
+    block-size ×28  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 2739.69px → 2740.69px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 2739.69px → 2740.69px
+    height ×28  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 2739.69px → 2740.69px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 2739.69px → 2740.69px
+    perspective-origin ×28  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 384px 1369.84px → 384px 1370.34px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 384px 1369.84px → 384px 1370.34px
+    transform-origin ×28  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 384px 1369.84px → 384px 1370.34px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 384px 1369.84px → 384px 1370.34px
+    overflow-block ×4  e.g. 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden | 0.1.2.0.1.2.0.1.1 section.srp-card.r22-fill-path: visible → hidden
+    overflow-inline ×4  e.g. 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden | 0.1.2.0.1.2.0.1.1 section.srp-card.r22-fill-path: visible → hidden
+- Receivables › Customer Invoice & Note Register: 376 element styles changed, 0 only in A, 0 only in B
+    block-size ×31  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 2545.52px → 2596.52px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 2545.52px → 2596.52px
+    height ×31  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 2545.52px → 2596.52px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 2545.52px → 2596.52px
+    perspective-origin ×35  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 384px 1272.75px → 384px 1298.25px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 384px 1272.75px → 384px 1298.25px
+    transform-origin ×35  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 384px 1272.76px → 384px 1298.26px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 384px 1272.76px → 384px 1298.26px
+    ::after inset-block-start ×1  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 360px → 410px
+    ::after top ×1  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 360px → 410px
+== ca-light-1920
+{"screens":77,"same":67,"differ":10}
+- sign-in › Create account: 1 element styles changed, 0 only in A, 0 only in B
+    font-family ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: Manrope, Arial, sans-serif → Consolas, Menlo, SFMono-Regular, monospace
+    font-size ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 15px → 18.4px
+    letter-spacing ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 2.7px → 3.312px
+    line-height ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 21px → 25.76px
+- Banking › Match and Post: 1 element styles changed, 0 only in A, 0 only in B
+    flex-basis ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: auto → 0%
+    flex-grow ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 0 → 1
+    inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 319.125px → 1156.19px
+    min-inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 0px → 220px
+    min-width ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 0px → 220px
+    perspective-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 159.562px 18px → 578.094px 18px
+- Banking › Bank Accounts: 2 element styles changed, 0 only in A, 0 only in B
+    flex-shrink ×1  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 1 → 0
+    inline-size ×2  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 320px → 180px | 0.1.2.0.1.2.0.0.1.0.0.0 select: 180px → 150px
+    min-inline-size ×1  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 0px → 160px
+    min-width ×1  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 0px → 160px
+    perspective-origin ×2  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 160px 16px → 90px 16px | 0.1.2.0.1.2.0.0.1.0.0.0 select: 90px 16px → 75px 16px
+    transform-origin ×2  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 160px 16px → 90px 16px | 0.1.2.0.1.2.0.0.1.0.0.0 select: 90px 16px → 75px 16px
+- Banking › Transactions Report: 22 element styles changed, 0 only in A, 0 only in B
+    block-size ×13  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 134px → 110.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 120px → 96.5938px
+    grid-template-rows ×5  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 120px → 96.5938px | 0.1.2.0.1.2.0.0.1.0.0 label.r28-bank-account-field.r26-inline-field: none → 15.5938px 36px
+    height ×13  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 134px → 110.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 120px → 96.5938px
+    perspective-origin ×17  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 840px 67px → 840px 55.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 590.375px 60px → 590.375px 48.2969px
+    transform-origin ×17  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 840px 67px → 840px 55.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 590.375px 60px → 590.375px 48.2969px
+    ::after inset-block-start ×1  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 133px → 109.594px
+- Banking › Bank General Ledger: 22 element styles changed, 0 only in A, 0 only in B
+    block-size ×13  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 54px → 68.5938px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 36px → 54.5938px
+    grid-template-rows ×5  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 40px → 54.5938px | 0.1.2.0.1.2.0.0.1.0.0 label.r28-bank-account-field: none → 15.5938px 36px
+    height ×13  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 54px → 68.5938px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 36px → 54.5938px
+    perspective-origin ×18  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 840px 27px → 840px 34.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 562.781px 18px → 562.781px 27.2969px
+    transform-origin ×18  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 840px 27px → 840px 34.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 562.781px 18px → 562.781px 27.2969px
+    ::after inset-block-start ×1  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 53px → 67.5938px
+- Payables › Invoice Intelligence: 5 element styles changed, 0 only in A, 0 only in B
+    block-size ×3  e.g. 0.1.2.0.1.2.0.1.1 div.ii-shell: 540.609px → 543.984px | 0.1.2.0.1.2.0.1.1.2 form.ii-filters: 103.375px → 106.75px
+    grid-template-rows ×2  e.g. 0.1.2.0.1.2.0.1.1 div.ii-shell: 220.938px 36px 103.375px 138.297px → 220.938px 36px 106.75px 138.297px | 0.1.2.0.1.2.0.1.1.2.2 label.ii-check: none → 18px 18.375px
+    height ×3  e.g. 0.1.2.0.1.2.0.1.1 div.ii-shell: 540.609px → 543.984px | 0.1.2.0.1.2.0.1.1.2 form.ii-filters: 103.375px → 106.75px
+    perspective-origin ×3  e.g. 0.1.2.0.1.2.0.1.1 div.ii-shell: 824px 270.297px → 824px 271.984px | 0.1.2.0.1.2.0.1.1.2 form.ii-filters: 824px 51.6875px → 824px 53.375px
+    transform-origin ×3  e.g. 0.1.2.0.1.2.0.1.1 div.ii-shell: 824px 270.305px → 824px 271.992px | 0.1.2.0.1.2.0.1.1.2 form.ii-filters: 824px 51.6875px → 824px 53.375px
+    -webkit-text-fill-color ×2  e.g. 0.1.2.0.1.2.0.1.1.0.1.0 p.ii-note-important: rgb(41, 40, 39) → rgb(97, 91, 85) | 0.1.2.0.1.2.0.1.1.0.1.0.0 b: rgb(41, 40, 39) → rgb(97, 91, 85)
+- top › Search: 1 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-inline ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-x ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-y ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+- top › Tegh Assist: 1 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-inline ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-x ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-y ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+- top › Connect with an accountant: 1 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-inline ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-x ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-y ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+- Create › Import Customer Invoices: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 601.891px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 601.891px
+== guided-light-1440
+{"screens":45,"same":32,"differ":13}
+- sign-in › Create account: 1 element styles changed, 0 only in A, 0 only in B
+    font-family ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: Manrope, Arial, sans-serif → Consolas, Menlo, SFMono-Regular, monospace
+    font-size ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 15px → 18.4px
+    letter-spacing ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 2.7px → 3.312px
+    line-height ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 21px → 25.76px
+- Payables › Read Supplier Bills: 5 element styles changed, 0 only in A, 0 only in B
+    block-size ×3  e.g. 0.1.2.0.1.2.0.1.1 div.ii-shell: 540.609px → 543.984px | 0.1.2.0.1.2.0.1.1.2 form.ii-filters: 103.375px → 106.75px
+    grid-template-rows ×2  e.g. 0.1.2.0.1.2.0.1.1 div.ii-shell: 220.938px 36px 103.375px 138.297px → 220.938px 36px 106.75px 138.297px | 0.1.2.0.1.2.0.1.1.2.2 label.ii-check: none → 18px 18.375px
+    height ×3  e.g. 0.1.2.0.1.2.0.1.1 div.ii-shell: 540.609px → 543.984px | 0.1.2.0.1.2.0.1.1.2 form.ii-filters: 103.375px → 106.75px
+    perspective-origin ×3  e.g. 0.1.2.0.1.2.0.1.1 div.ii-shell: 584px 270.297px → 584px 271.984px | 0.1.2.0.1.2.0.1.1.2 form.ii-filters: 584px 51.6875px → 584px 53.375px
+    transform-origin ×3  e.g. 0.1.2.0.1.2.0.1.1 div.ii-shell: 584px 270.305px → 584px 271.992px | 0.1.2.0.1.2.0.1.1.2 form.ii-filters: 584px 51.6875px → 584px 53.375px
+    -webkit-text-fill-color ×2  e.g. 0.1.2.0.1.2.0.1.1.0.1.0 p.ii-note-important: rgb(41, 40, 39) → rgb(97, 91, 85) | 0.1.2.0.1.2.0.1.1.0.1.0.0 b: rgb(41, 40, 39) → rgb(97, 91, 85)
+- Banking › Match and Post: 1 element styles changed, 0 only in A, 0 only in B
+    flex-basis ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: auto → 0%
+    flex-grow ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 0 → 1
+    inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 319.125px → 676.188px
+    min-inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 0px → 220px
+    min-width ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 0px → 220px
+    perspective-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 159.562px 18px → 338.094px 18px
+- Banking › Bank Accounts: 2 element styles changed, 0 only in A, 0 only in B
+    flex-shrink ×1  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 1 → 0
+    inline-size ×2  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 320px → 180px | 0.1.2.0.1.2.0.0.1.0.0.0 select: 180px → 150px
+    min-inline-size ×1  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 0px → 160px
+    min-width ×1  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 0px → 160px
+    perspective-origin ×2  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 160px 16px → 90px 16px | 0.1.2.0.1.2.0.0.1.0.0.0 select: 90px 16px → 75px 16px
+    transform-origin ×2  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 160px 16px → 90px 16px | 0.1.2.0.1.2.0.0.1.0.0.0 select: 90px 16px → 75px 16px
+- Banking › Bank General Ledger: 23 element styles changed, 0 only in A, 0 only in B
+    block-size ×13  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 92px → 110.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 78px → 96.5938px
+    grid-template-rows ×5  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 78px → 96.5938px | 0.1.2.0.1.2.0.0.1.0.0 label.r28-bank-account-field: none → 15.5938px 36px
+    height ×13  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 92px → 110.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 78px → 96.5938px
+    perspective-origin ×18  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 46px → 600px 55.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 322.781px 39px → 322.781px 48.2969px
+    transform-origin ×18  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 46px → 600px 55.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 322.781px 39px → 322.781px 48.2969px
+    ::after inset-block-start ×1  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 91px → 109.594px
+- top › Search: 21 element styles changed, 0 only in A, 0 only in B
+    block-size ×11  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 92px → 110.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 78px → 96.5938px
+    grid-template-rows ×5  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 78px → 96.5938px | 0.1.2.0.1.2.0.0.1.0.0 label.r28-bank-account-field: none → 15.5938px 36px
+    height ×11  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 92px → 110.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 78px → 96.5938px
+    perspective-origin ×16  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 46px → 600px 55.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 322.781px 39px → 322.781px 48.2969px
+    transform-origin ×16  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 46px → 600px 55.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 322.781px 39px → 322.781px 48.2969px
+    ::after inset-block-start ×1  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 91px → 109.594px
+- top › Tegh Assist: 21 element styles changed, 0 only in A, 0 only in B
+    block-size ×11  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 92px → 110.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 78px → 96.5938px
+    grid-template-rows ×5  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 78px → 96.5938px | 0.1.2.0.1.2.0.0.1.0.0 label.r28-bank-account-field: none → 15.5938px 36px
+    height ×11  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 92px → 110.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 78px → 96.5938px
+    perspective-origin ×16  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 46px → 600px 55.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 322.781px 39px → 322.781px 48.2969px
+    transform-origin ×16  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 46px → 600px 55.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 322.781px 39px → 322.781px 48.2969px
+    ::after inset-block-start ×1  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 91px → 109.594px
+- top › Connect with an accountant: 21 element styles changed, 0 only in A, 0 only in B
+    block-size ×11  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 92px → 110.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 78px → 96.5938px
+    grid-template-rows ×5  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 78px → 96.5938px | 0.1.2.0.1.2.0.0.1.0.0 label.r28-bank-account-field: none → 15.5938px 36px
+    height ×11  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 92px → 110.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 78px → 96.5938px
+    perspective-origin ×16  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 46px → 600px 55.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 322.781px 39px → 322.781px 48.2969px
+    transform-origin ×16  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 46px → 600px 55.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 322.781px 39px → 322.781px 48.2969px
+    ::after inset-block-start ×1  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 91px → 109.594px
+- top › Notifications: 23 element styles changed, 0 only in A, 0 only in B
+    block-size ×13  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 92px → 110.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 78px → 96.5938px
+    grid-template-rows ×5  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 78px → 96.5938px | 0.1.2.0.1.2.0.0.1.0.0 label.r28-bank-account-field: none → 15.5938px 36px
+    height ×13  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 92px → 110.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 78px → 96.5938px
+    perspective-origin ×18  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 46px → 600px 55.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 322.781px 39px → 322.781px 48.2969px
+    transform-origin ×18  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 46px → 600px 55.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 322.781px 39px → 322.781px 48.2969px
+    ::after inset-block-start ×1  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 91px → 109.594px
+- top › Profile: 23 element styles changed, 0 only in A, 0 only in B
+    block-size ×13  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 92px → 110.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 78px → 96.5938px
+    grid-template-rows ×5  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 78px → 96.5938px | 0.1.2.0.1.2.0.0.1.0.0 label.r28-bank-account-field: none → 15.5938px 36px
+    height ×13  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 92px → 110.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 78px → 96.5938px
+    perspective-origin ×18  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 46px → 600px 55.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 322.781px 39px → 322.781px 48.2969px
+    transform-origin ×18  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 46px → 600px 55.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 322.781px 39px → 322.781px 48.2969px
+    ::after inset-block-start ×1  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 91px → 109.594px
+- top › Limits: 23 element styles changed, 0 only in A, 0 only in B
+    block-size ×13  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 92px → 110.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 78px → 96.5938px
+    grid-template-rows ×5  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 78px → 96.5938px | 0.1.2.0.1.2.0.0.1.0.0 label.r28-bank-account-field: none → 15.5938px 36px
+    height ×13  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 92px → 110.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 78px → 96.5938px
+    perspective-origin ×18  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 46px → 600px 55.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 322.781px 39px → 322.781px 48.2969px
+    transform-origin ×18  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 46px → 600px 55.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 322.781px 39px → 322.781px 48.2969px
+    ::after inset-block-start ×1  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 91px → 109.594px
+- top › Private beta: 23 element styles changed, 0 only in A, 0 only in B
+    block-size ×13  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 92px → 110.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 78px → 96.5938px
+    grid-template-rows ×5  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 78px → 96.5938px | 0.1.2.0.1.2.0.0.1.0.0 label.r28-bank-account-field: none → 15.5938px 36px
+    height ×13  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 92px → 110.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 78px → 96.5938px
+    perspective-origin ×18  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 46px → 600px 55.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 322.781px 39px → 322.781px 48.2969px
+    transform-origin ×18  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 46px → 600px 55.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 322.781px 39px → 322.781px 48.2969px
+    ::after inset-block-start ×1  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 91px → 109.594px
+== guided-dark-390
+{"screens":65,"same":2,"differ":63}
+- sign-in › Create account: 1 element styles changed, 0 only in A, 0 only in B
+    font-family ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: Manrope, Arial, sans-serif → Consolas, Menlo, SFMono-Regular, monospace
+    font-size ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 15px → 18.4px
+    letter-spacing ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 2.7px → 3.312px
+    line-height ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 21px → 25.76px
+- Receivables › Create Customer: 1 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×1  e.g. 0.1.2.0.1.2.0.0.0.2.0 h1: visible → hidden
+    overflow-inline ×1  e.g. 0.1.2.0.1.2.0.0.0.2.0 h1: visible → hidden
+    overflow-x ×1  e.g. 0.1.2.0.1.2.0.0.0.2.0 h1: visible → hidden
+    overflow-y ×1  e.g. 0.1.2.0.1.2.0.0.0.2.0 h1: visible → hidden
+- Receivables › Products and Services: 5 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×5  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+    overflow-inline ×5  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+    overflow-x ×5  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+    overflow-y ×5  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+- Receivables › Sales Orders: 1 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×1  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden
+    overflow-inline ×1  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden
+    overflow-x ×1  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden
+    overflow-y ×1  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden
+- Receivables › Customer Invoices: 1 element styles changed, 10 only in A, 0 only in B
+    overflow-block ×1  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden
+    overflow-inline ×1  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden
+    overflow-x ×1  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden
+    overflow-y ×1  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden
+- Receivables › Customer Payments: 1 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×1  e.g. 0.1.2.0.1.2.0.0.0.2.0 h1: visible → hidden
+    overflow-inline ×1  e.g. 0.1.2.0.1.2.0.0.0.2.0 h1: visible → hidden
+    overflow-x ×1  e.g. 0.1.2.0.1.2.0.0.0.2.0 h1: visible → hidden
+    overflow-y ×1  e.g. 0.1.2.0.1.2.0.0.0.2.0 h1: visible → hidden
+- Receivables › Collection Drafts: 1 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×1  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden
+    overflow-inline ×1  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden
+    overflow-x ×1  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden
+    overflow-y ×1  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden
+- Receivables › Customers: 369 element styles changed, 0 only in A, 0 only in B
+    block-size ×28  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 2180px → 2181px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 2180px → 2181px
+    height ×28  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 2180px → 2181px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 2180px → 2181px
+    perspective-origin ×28  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 195px 1090px → 195px 1090.5px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 181.359px 1090px → 181.359px 1090.5px
+    transform-origin ×28  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 195px 1090px → 195px 1090.5px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 181.359px 1090px → 181.359px 1090.5px
+    overflow-block ×5  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+    overflow-inline ×5  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+- Receivables › Customer Invoice & Note Register: 369 element styles changed, 0 only in A, 10 only in B
+    block-size ×28  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 2672.61px → 2673.61px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 2672.61px → 2673.61px
+    height ×28  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 2672.61px → 2673.61px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 2672.61px → 2673.61px
+    perspective-origin ×28  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 195px 1336.3px → 195px 1336.8px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 181.359px 1336.3px → 181.359px 1336.8px
+    transform-origin ×28  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 195px 1336.3px → 195px 1336.8px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 181.359px 1336.3px → 181.359px 1336.8px
+    overflow-block ×5  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+    overflow-inline ×5  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1 section.r22-workspace.r22-reflow.r22-task-grid: visible → hidden
+- Receivables › Customer Ledgers: 2 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×2  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1.1 div.srp-table-wrap.r27-native-scroll.r22-scroll-region: auto → visible
+    overflow-inline ×2  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1.1 div.srp-table-wrap.r27-native-scroll.r22-scroll-region: auto → visible
+    overflow-x ×2  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1.1 div.srp-table-wrap.r27-native-scroll.r22-scroll-region: auto → visible
+    overflow-y ×2  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1.1 div.srp-table-wrap.r27-native-scroll.r22-scroll-region: auto → visible
+- Receivables › Receivable Ageing: 361 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×2  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1.1.1 div.r23-scroll.srp-table-wrap.r22-scroll-region: hidden → visible
+    overflow-inline ×2  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1.1.1 div.r23-scroll.srp-table-wrap.r22-scroll-region: auto → visible
+    overflow-x ×2  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1.1.1 div.r23-scroll.srp-table-wrap.r22-scroll-region: auto → visible
+    overflow-y ×2  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1.1.1 div.r23-scroll.srp-table-wrap.r22-scroll-region: hidden → visible
+    max-inline-size ×1  e.g. 0.1.2.0.1.2.0.0.1.0.0 label: min(420px, 100%) → 100%
+    max-width ×1  e.g. 0.1.2.0.1.2.0.0.1.0.0 label: min(420px, 100%) → 100%
+- Receivables › AR Trial Balance: 319 element styles changed, 0 only in A, 0 only in B
+    block-size ×28  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 2641.39px → 2642.39px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 2641.39px → 2642.39px
+    height ×28  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 2641.39px → 2642.39px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 2641.39px → 2642.39px
+    perspective-origin ×28  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 195px 1320.69px → 195px 1321.19px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 181.359px 1320.69px → 181.359px 1321.19px
+    transform-origin ×28  e.g. 0.1.2.0.1.2 main.srp-page.tegh-motion-settled: 195px 1320.7px → 195px 1321.2px | 0.1.2.0.1.2.0 div.srp-page-body.r22-render-root: 181.359px 1320.7px → 181.359px 1321.2px
+    overflow-block ×2  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1.1.1 div.r23-scroll.srp-table-wrap.r22-scroll-region: hidden → visible
+    overflow-inline ×2  e.g. 0.1.2.0.1.2.0.0.0.1.0 h1: visible → hidden | 0.1.2.0.1.2.0.1.1.1.1 div.r23-scroll.srp-table-wrap.r22-scroll-region: auto → visible
+== uk-light-1440
+{"screens":76,"same":66,"differ":10}
+- sign-in › Create account: 1 element styles changed, 0 only in A, 0 only in B
+    font-family ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: Manrope, Arial, sans-serif → Consolas, Menlo, SFMono-Regular, monospace
+    font-size ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 15px → 18.4px
+    letter-spacing ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 2.7px → 3.312px
+    line-height ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 21px → 25.76px
+- Banking › Match and Post: 1 element styles changed, 0 only in A, 0 only in B
+    flex-basis ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: auto → 0%
+    flex-grow ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 0 → 1
+    inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 317.125px → 676.188px
+    min-inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 0px → 220px
+    min-width ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 0px → 220px
+    perspective-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 158.562px 18px → 338.094px 18px
+- Banking › Bank Accounts: 2 element styles changed, 0 only in A, 0 only in B
+    flex-shrink ×1  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 1 → 0
+    inline-size ×2  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 320px → 180px | 0.1.2.0.1.2.0.0.1.0.0.0 select: 180px → 150px
+    min-inline-size ×1  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 0px → 160px
+    min-width ×1  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 0px → 160px
+    perspective-origin ×2  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 160px 16px → 90px 16px | 0.1.2.0.1.2.0.0.1.0.0.0 select: 90px 16px → 75px 16px
+    transform-origin ×2  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 160px 16px → 90px 16px | 0.1.2.0.1.2.0.0.1.0.0.0 select: 90px 16px → 75px 16px
+- Banking › Transactions Report: 55 element styles changed, 0 only in A, 0 only in B
+    block-size ×11  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 134px → 152.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 120px → 138.594px
+    grid-template-rows ×5  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 120px → 138.594px | 0.1.2.0.1.2.0.0.1.0.0 label.r28-bank-account-field.r26-inline-field: none → 15.5938px 36px
+    height ×11  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 134px → 152.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 120px → 138.594px
+    perspective-origin ×37  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 67px → 600px 76.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 350.375px 60px → 350.375px 69.2969px
+    transform-origin ×37  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 67px → 600px 76.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 350.375px 60px → 350.375px 69.2969px
+    ::after inset-block-start ×1  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 133px → 151.594px
+- Banking › Bank General Ledger: 21 element styles changed, 0 only in A, 0 only in B
+    block-size ×11  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 92px → 110.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 78px → 96.5938px
+    grid-template-rows ×5  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 78px → 96.5938px | 0.1.2.0.1.2.0.0.1.0.0 label.r28-bank-account-field: none → 15.5938px 36px
+    height ×11  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 92px → 110.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 78px → 96.5938px
+    perspective-origin ×16  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 46px → 600px 55.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 322.781px 39px → 322.781px 48.2969px
+    transform-origin ×16  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 46px → 600px 55.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 322.781px 39px → 322.781px 48.2969px
+    ::after inset-block-start ×1  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 91px → 109.594px
+- Payables › Invoice Intelligence: 3 element styles changed, 0 only in A, 0 only in B
+    -webkit-text-fill-color ×2  e.g. 0.1.2.0.1.2.0.1.1.0.1.0 p.ii-note-important: rgb(41, 40, 39) → rgb(97, 91, 85) | 0.1.2.0.1.2.0.1.1.0.1.0.0 b: rgb(41, 40, 39) → rgb(97, 91, 85)
+    -webkit-text-stroke-color ×2  e.g. 0.1.2.0.1.2.0.1.1.0.1.0 p.ii-note-important: rgb(41, 40, 39) → rgb(97, 91, 85) | 0.1.2.0.1.2.0.1.1.0.1.0.0 b: rgb(41, 40, 39) → rgb(97, 91, 85)
+    border-block-end-color ×2  e.g. 0.1.2.0.1.2.0.1.1.0.1.0 p.ii-note-important: rgb(41, 40, 39) → rgb(97, 91, 85) | 0.1.2.0.1.2.0.1.1.0.1.0.0 b: rgb(41, 40, 39) → rgb(97, 91, 85)
+    border-block-start-color ×2  e.g. 0.1.2.0.1.2.0.1.1.0.1.0 p.ii-note-important: rgb(41, 40, 39) → rgb(97, 91, 85) | 0.1.2.0.1.2.0.1.1.0.1.0.0 b: rgb(41, 40, 39) → rgb(97, 91, 85)
+    border-bottom-color ×2  e.g. 0.1.2.0.1.2.0.1.1.0.1.0 p.ii-note-important: rgb(41, 40, 39) → rgb(97, 91, 85) | 0.1.2.0.1.2.0.1.1.0.1.0.0 b: rgb(41, 40, 39) → rgb(97, 91, 85)
+    border-inline-end-color ×2  e.g. 0.1.2.0.1.2.0.1.1.0.1.0 p.ii-note-important: rgb(41, 40, 39) → rgb(97, 91, 85) | 0.1.2.0.1.2.0.1.1.0.1.0.0 b: rgb(41, 40, 39) → rgb(97, 91, 85)
+- General ledger › Day Book: 4 element styles changed, 0 only in A, 0 only in B
+    block-size ×3  e.g. 0.1.2.0.1.2.0.1.0 section.srp-card.srp-day-book.r28-daybook-compact: 250.547px → 325px | 0.1.2.0.1.2.0.1.0.1 section.tegh-authoritative-report.r23-table-host.r28-daybook-compact: 248.547px → 323px
+    height ×3  e.g. 0.1.2.0.1.2.0.1.0 section.srp-card.srp-day-book.r28-daybook-compact: 250.547px → 325px | 0.1.2.0.1.2.0.1.0.1 section.tegh-authoritative-report.r23-table-host.r28-daybook-compact: 248.547px → 323px
+    perspective-origin ×3  e.g. 0.1.2.0.1.2.0.1.0 section.srp-card.srp-day-book.r28-daybook-compact: 584px 125.266px → 584px 162.5px | 0.1.2.0.1.2.0.1.0.1 section.tegh-authoritative-report.r23-table-host.r28-daybook-compact: 583px 124.266px → 583px 161.5px
+    transform-origin ×3  e.g. 0.1.2.0.1.2.0.1.0 section.srp-card.srp-day-book.r28-daybook-compact: 584px 125.273px → 584px 162.5px | 0.1.2.0.1.2.0.1.0.1 section.tegh-authoritative-report.r23-table-host.r28-daybook-compact: 583px 124.273px → 583px 161.5px
+    flex-basis ×1  e.g. 0.1.2.0.1.2.0.1.0.1.2 div.r23-scroll.srp-table-wrap.r28-daybook-scroll: auto → 160px
+    flex-grow ×1  e.g. 0.1.2.0.1.2.0.1.0.1.2 div.r23-scroll.srp-table-wrap.r28-daybook-scroll: 0 → 1
+- top › Search: 1 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-inline ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-x ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-y ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+- top › Tegh Assist: 1 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-inline ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-x ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-y ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+- top › Connect with an accountant: 1 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-inline ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-x ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-y ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+== ine-light-1440
+{"screens":77,"same":67,"differ":10}
+- sign-in › Create account: 1 element styles changed, 0 only in A, 0 only in B
+    font-family ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: Manrope, Arial, sans-serif → Consolas, Menlo, SFMono-Regular, monospace
+    font-size ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 15px → 18.4px
+    letter-spacing ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 2.7px → 3.312px
+    line-height ×1  e.g. 0.1.1.0.1.3.4.0 input.sr-invite-code: 21px → 25.76px
+- Banking › Match and Post: 1 element styles changed, 0 only in A, 0 only in B
+    flex-basis ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: auto → 0%
+    flex-grow ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 0 → 1
+    inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 282.125px → 676.188px
+    min-inline-size ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 0px → 220px
+    min-width ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 0px → 220px
+    perspective-origin ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0 label.r26-inline-field: 141.062px 18px → 338.094px 18px
+- Banking › Bank Accounts: 2 element styles changed, 0 only in A, 0 only in B
+    flex-shrink ×1  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 1 → 0
+    inline-size ×2  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 320px → 180px | 0.1.2.0.1.2.0.0.1.0.0.0 select: 180px → 150px
+    min-inline-size ×1  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 0px → 160px
+    min-width ×1  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 0px → 160px
+    perspective-origin ×2  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 160px 16px → 90px 16px | 0.1.2.0.1.2.0.0.1.0.0.0 select: 90px 16px → 75px 16px
+    transform-origin ×2  e.g. 0.1.2.0.1.2.0.0.1.0.0 label.r26-inline-field: 160px 16px → 90px 16px | 0.1.2.0.1.2.0.0.1.0.0.0 select: 90px 16px → 75px 16px
+- Banking › Transactions Report: 55 element styles changed, 0 only in A, 0 only in B
+    block-size ×11  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 134px → 152.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 120px → 138.594px
+    grid-template-rows ×5  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 120px → 138.594px | 0.1.2.0.1.2.0.0.1.0.0 label.r28-bank-account-field.r26-inline-field: none → 15.5938px 36px
+    height ×11  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 134px → 152.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 120px → 138.594px
+    perspective-origin ×37  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 67px → 600px 76.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 350.375px 60px → 350.375px 69.2969px
+    transform-origin ×37  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 67px → 600px 76.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 350.375px 60px → 350.375px 69.2969px
+    ::after inset-block-start ×1  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 133px → 151.594px
+- Banking › Bank General Ledger: 21 element styles changed, 0 only in A, 0 only in B
+    block-size ×11  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 92px → 110.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 78px → 96.5938px
+    grid-template-rows ×5  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 78px → 96.5938px | 0.1.2.0.1.2.0.0.1.0.0 label.r28-bank-account-field: none → 15.5938px 36px
+    height ×11  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 92px → 110.594px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 78px → 96.5938px
+    perspective-origin ×16  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 46px → 600px 55.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 322.781px 39px → 322.781px 48.2969px
+    transform-origin ×16  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 600px 46px → 600px 55.2969px | 0.1.2.0.1.2.0.0.1 div.r22-toolbar-controls: 322.781px 39px → 322.781px 48.2969px
+    ::after inset-block-start ×1  e.g. 0.1.2.0.1.2.0.0 header.srp-page-head.r22-toolbar: 91px → 109.594px
+- Payables › Invoice Intelligence: 3 element styles changed, 0 only in A, 0 only in B
+    -webkit-text-fill-color ×2  e.g. 0.1.2.0.1.2.0.1.1.0.1.0 p.ii-note-important: rgb(41, 40, 39) → rgb(97, 91, 85) | 0.1.2.0.1.2.0.1.1.0.1.0.0 b: rgb(41, 40, 39) → rgb(97, 91, 85)
+    -webkit-text-stroke-color ×2  e.g. 0.1.2.0.1.2.0.1.1.0.1.0 p.ii-note-important: rgb(41, 40, 39) → rgb(97, 91, 85) | 0.1.2.0.1.2.0.1.1.0.1.0.0 b: rgb(41, 40, 39) → rgb(97, 91, 85)
+    border-block-end-color ×2  e.g. 0.1.2.0.1.2.0.1.1.0.1.0 p.ii-note-important: rgb(41, 40, 39) → rgb(97, 91, 85) | 0.1.2.0.1.2.0.1.1.0.1.0.0 b: rgb(41, 40, 39) → rgb(97, 91, 85)
+    border-block-start-color ×2  e.g. 0.1.2.0.1.2.0.1.1.0.1.0 p.ii-note-important: rgb(41, 40, 39) → rgb(97, 91, 85) | 0.1.2.0.1.2.0.1.1.0.1.0.0 b: rgb(41, 40, 39) → rgb(97, 91, 85)
+    border-bottom-color ×2  e.g. 0.1.2.0.1.2.0.1.1.0.1.0 p.ii-note-important: rgb(41, 40, 39) → rgb(97, 91, 85) | 0.1.2.0.1.2.0.1.1.0.1.0.0 b: rgb(41, 40, 39) → rgb(97, 91, 85)
+    border-inline-end-color ×2  e.g. 0.1.2.0.1.2.0.1.1.0.1.0 p.ii-note-important: rgb(41, 40, 39) → rgb(97, 91, 85) | 0.1.2.0.1.2.0.1.1.0.1.0.0 b: rgb(41, 40, 39) → rgb(97, 91, 85)
+- General ledger › Day Book: 4 element styles changed, 0 only in A, 0 only in B
+    block-size ×3  e.g. 0.1.2.0.1.2.0.1.0 section.srp-card.srp-day-book.r28-daybook-compact: 250.547px → 325px | 0.1.2.0.1.2.0.1.0.1 section.tegh-authoritative-report.r23-table-host.r28-daybook-compact: 248.547px → 323px
+    height ×3  e.g. 0.1.2.0.1.2.0.1.0 section.srp-card.srp-day-book.r28-daybook-compact: 250.547px → 325px | 0.1.2.0.1.2.0.1.0.1 section.tegh-authoritative-report.r23-table-host.r28-daybook-compact: 248.547px → 323px
+    perspective-origin ×3  e.g. 0.1.2.0.1.2.0.1.0 section.srp-card.srp-day-book.r28-daybook-compact: 584px 125.266px → 584px 162.5px | 0.1.2.0.1.2.0.1.0.1 section.tegh-authoritative-report.r23-table-host.r28-daybook-compact: 583px 124.266px → 583px 161.5px
+    transform-origin ×3  e.g. 0.1.2.0.1.2.0.1.0 section.srp-card.srp-day-book.r28-daybook-compact: 584px 125.273px → 584px 162.5px | 0.1.2.0.1.2.0.1.0.1 section.tegh-authoritative-report.r23-table-host.r28-daybook-compact: 583px 124.273px → 583px 161.5px
+    flex-basis ×1  e.g. 0.1.2.0.1.2.0.1.0.1.2 div.r23-scroll.srp-table-wrap.r28-daybook-scroll: auto → 160px
+    flex-grow ×1  e.g. 0.1.2.0.1.2.0.1.0.1.2 div.r23-scroll.srp-table-wrap.r28-daybook-scroll: 0 → 1
+- top › Search: 1 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-inline ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-x ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-y ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+- top › Tegh Assist: 1 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-inline ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-x ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-y ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+- top › Connect with an accountant: 1 element styles changed, 0 only in A, 0 only in B
+    overflow-block ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-inline ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-x ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto
+    overflow-y ×1  e.g. 0.1.2.0.1.2.0.1.1.0.0.1.0 div.sra-table-wrap.r27-native-scroll.r22-scroll-region: hidden → auto

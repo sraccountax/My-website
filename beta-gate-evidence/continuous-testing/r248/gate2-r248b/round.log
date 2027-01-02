@@ -1,0 +1,22 @@
+zip: /srv/gate/Tegh-test-r248-rebuild.zip
+8f584515ad5170bd3ef550d032f80caed5eb7149e8fb13a56e396f1fba1218f5  /srv/gate/Tegh-test-r248-rebuild.zip
+tag: r248b
+FILE-MANIFEST: all 505 entries OK
+=== 01-install
+=== 02-setup
+{
+  BC: 'company_8359ae8cde867517ff98c664345153a8',
+  QC: 'company_a9db05e71cc95015ddd76be0ec7460ef',
+  ON: 'company_0f6a893594fa9d326f34147b09ff433d',
+  X: 'company_21b85db43a8db6ad6388e3f7754c0859'
+}
+=== 02b-invite
+seed L1 rc=0
+p0-setup rc=0
+server errors after seeding: 0
+L=company_ebb79d8be362a9d449ed6e8fb4bef590 IN=company_0cd27f584515b908c3971f4e8ac791e6 INE=company_ad6437cd19c1785a070457e617dcd22d UK=company_84e5bd52a4125442053a5892b77f7538
+parallel-4 crawl done 14:38
+server errors during crawls: 0
+v58 rc=0
+{"ok":80,"fail":0,"codes":{"201":80}}
+GATE2 ROUND DONE

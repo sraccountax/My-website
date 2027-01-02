@@ -1,0 +1,20 @@
+q7 base light-1440: 56 screens to /srv/gate2/styles/q78r247/q7-base-light-1440
+q7 base dark-1440: 56 screens to /srv/gate2/styles/q78r247/q7-base-dark-1440
+q7 base light-390: 56 screens to /srv/gate2/styles/q78r247/q7-base-light-390
+q7 base light-768: 56 screens to /srv/gate2/styles/q78r247/q7-base-light-768
+q7 base light-1920: 56 screens to /srv/gate2/styles/q78r247/q7-base-light-1920
+q8 base light: 56 screens; rules violated: 0
+q8 base dark: 56 screens; rules violated: 0
+q7 cand light-1440: 56 screens to /srv/gate2/styles/q78r247/q7-cand-light-1440
+q7 cand dark-1440: 56 screens to /srv/gate2/styles/q78r247/q7-cand-dark-1440
+q7 cand light-390: 56 screens to /srv/gate2/styles/q78r247/q7-cand-light-390
+q7 cand light-768: 56 screens to /srv/gate2/styles/q78r247/q7-cand-light-768
+q7 cand light-1920: 56 screens to /srv/gate2/styles/q78r247/q7-cand-light-1920
+q8 cand light: 56 screens; rules violated: 0
+q8 cand dark: 56 screens; rules violated: 0
+q7diff light-1440: {"same":56}
+q7diff dark-1440: {"same":56}
+q7diff light-390: {"same":56}
+q7diff light-768: {"same":56}
+q7diff light-1920: {"same":56}
+q78-done 09:20

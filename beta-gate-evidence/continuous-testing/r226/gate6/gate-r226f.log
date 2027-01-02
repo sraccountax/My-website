@@ -1,0 +1,7 @@
+clock: pinned -7407902s → PHP 2026-12-26 (cli unshifted); DB 2026-10-01
+ZIP-PERMS: 0 file entries not 0644
+zip: /tmp/claude-0/-home-user-My-website/834fb1bf-17e8-5e8f-899f-8d592ddf4b34/scratchpad/r226/Tegh-5_9_9-Build-5990-Schema-46-R226-Premium-Quality.zip
+1df7a1c5e762ac390f224f937b7bd6e6ce855986bccdd3514c0729d75a8d7f58  /tmp/claude-0/-home-user-My-website/834fb1bf-17e8-5e8f-899f-8d592ddf4b34/scratchpad/r226/Tegh-5_9_9-Build-5990-Schema-46-R226-Premium-Quality.zip
+tag: r226f
+FILE-MANIFEST: all 511 entries OK
+PASS /?invite= goes to the app: 302 https://gate.test/app.html?invite=x

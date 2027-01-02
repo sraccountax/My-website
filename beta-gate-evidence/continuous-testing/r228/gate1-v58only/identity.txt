@@ -1,0 +1,4 @@
+zip: /tmp/claude-0/-home-user-My-website/834fb1bf-17e8-5e8f-899f-8d592ddf4b34/scratchpad/r228/Tegh-5_9_9-Build-5990-Schema-46-R228-Schema-Race.zip
+3ae9e8f0dd96e130bb54f83baaca9fb3e2bb0a3eeff446e7ffabac6680b7c53a  /tmp/claude-0/-home-user-My-website/834fb1bf-17e8-5e8f-899f-8d592ddf4b34/scratchpad/r228/Tegh-5_9_9-Build-5990-Schema-46-R228-Schema-Race.zip
+tag: r228a
+FILE-MANIFEST: all 513 entries OK

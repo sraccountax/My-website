@@ -1,0 +1,4 @@
+zip: /srv/gate/r210.zip
+4f64982fc3e7c5694a5bfe8dbb2a8d55249e20dedb1150202171eae4bdb9f91c  /srv/gate/r210.zip
+tag: r210full
+FILE-MANIFEST: all 484 entries OK

@@ -1,0 +1,288 @@
+{
+ "configsA": 16,
+ "configsB": 16,
+ "onlyA": [],
+ "onlyB": [],
+ "totals": {
+  "screensA": 2458,
+  "screensB": 2458,
+  "controlsA": 116267,
+  "controlsB": 116122,
+  "findingsA": 4,
+  "findingsB": 0
+ },
+ "configs": {
+  "admin-full-side-light-1440-canada": {
+   "menuSame": true,
+   "screens": [
+    163,
+    163
+   ],
+   "controls": [
+    9719,
+    9719
+   ],
+   "findings": [
+    0,
+    0
+   ],
+   "findingsGone": 0,
+   "findingsNew": []
+  },
+  "editor-full-side-light-1440-canada": {
+   "menuSame": true,
+   "screens": [
+    156,
+    156
+   ],
+   "controls": [
+    9507,
+    9507
+   ],
+   "findings": [
+    0,
+    0
+   ],
+   "findingsGone": 0,
+   "findingsNew": []
+  },
+  "owner-full-side-dark-1440-canada": {
+   "menuSame": true,
+   "screens": [
+    163,
+    163
+   ],
+   "controls": [
+    9872,
+    9872
+   ],
+   "findings": [
+    0,
+    0
+   ],
+   "findingsGone": 0,
+   "findingsNew": []
+  },
+  "owner-full-side-light-1440-canada": {
+   "menuSame": true,
+   "screens": [
+    163,
+    163
+   ],
+   "controls": [
+    9967,
+    9858
+   ],
+   "findings": [
+    0,
+    0
+   ],
+   "findingsGone": 0,
+   "findingsNew": []
+  },
+  "owner-full-side-light-1440-india": {
+   "menuSame": true,
+   "screens": [
+    162,
+    162
+   ],
+   "controls": [
+    2992,
+    2990
+   ],
+   "findings": [
+    1,
+    0
+   ],
+   "findingsGone": 1,
+   "findingsNew": []
+  },
+  "owner-full-side-light-1440-india-inedition": {
+   "menuSame": true,
+   "screens": [
+    169,
+    169
+   ],
+   "controls": [
+    3062,
+    3062
+   ],
+   "findings": [
+    0,
+    0
+   ],
+   "findingsGone": 0,
+   "findingsNew": []
+  },
+  "owner-full-side-light-1440-unitedkingdom": {
+   "menuSame": true,
+   "screens": [
+    162,
+    162
+   ],
+   "controls": [
+    2998,
+    2996
+   ],
+   "findings": [
+    1,
+    0
+   ],
+   "findingsGone": 1,
+   "findingsNew": []
+  },
+  "owner-full-side-light-1920-canada": {
+   "menuSame": true,
+   "screens": [
+    163,
+    163
+   ],
+   "controls": [
+    9903,
+    9903
+   ],
+   "findings": [
+    0,
+    0
+   ],
+   "findingsGone": 0,
+   "findingsNew": []
+  },
+  "owner-full-side-light-390-canada": {
+   "menuSame": true,
+   "screens": [
+    170,
+    170
+   ],
+   "controls": [
+    10069,
+    10039
+   ],
+   "findings": [
+    0,
+    0
+   ],
+   "findingsGone": 0,
+   "findingsNew": []
+  },
+  "owner-full-side-light-768-canada": {
+   "menuSame": true,
+   "screens": [
+    170,
+    170
+   ],
+   "controls": [
+    9924,
+    9924
+   ],
+   "findings": [
+    1,
+    0
+   ],
+   "findingsGone": 1,
+   "findingsNew": []
+  },
+  "owner-full-top-light-1440-canada": {
+   "menuSame": true,
+   "screens": [
+    169,
+    169
+   ],
+   "controls": [
+    9483,
+    9483
+   ],
+   "findings": [
+    0,
+    0
+   ],
+   "findingsGone": 0,
+   "findingsNew": []
+  },
+  "owner-guided-side-dark-390-canada": {
+   "menuSame": true,
+   "screens": [
+    131,
+    131
+   ],
+   "controls": [
+    8352,
+    8352
+   ],
+   "findings": [
+    0,
+    0
+   ],
+   "findingsGone": 0,
+   "findingsNew": []
+  },
+  "owner-guided-side-light-1440-canada": {
+   "menuSame": true,
+   "screens": [
+    113,
+    113
+   ],
+   "controls": [
+    6839,
+    6839
+   ],
+   "findings": [
+    0,
+    0
+   ],
+   "findingsGone": 0,
+   "findingsNew": []
+  },
+  "owner-guided-side-light-1440-unitedkingdom": {
+   "menuSame": true,
+   "screens": [
+    162,
+    162
+   ],
+   "controls": [
+    2998,
+    2997
+   ],
+   "findings": [
+    1,
+    0
+   ],
+   "findingsGone": 1,
+   "findingsNew": []
+  },
+  "stock_keeper-full-side-light-1440-canada": {
+   "menuSame": true,
+   "screens": [
+    103,
+    103
+   ],
+   "controls": [
+    1772,
+    1772
+   ],
+   "findings": [
+    0,
+    0
+   ],
+   "findingsGone": 0,
+   "findingsNew": []
+  },
+  "viewer-full-side-light-1440-canada": {
+   "menuSame": true,
+   "screens": [
+    139,
+    139
+   ],
+   "controls": [
+    8810,
+    8809
+   ],
+   "findings": [
+    0,
+    0
+   ],
+   "findingsGone": 0,
+   "findingsNew": []
+  }
+ }
+}

@@ -1,0 +1,4 @@
+zip: /srv/pkg-r255b/Tegh-test-r255b.zip
+7955f5f555c263e2f7c54935d471183ce1c7d6cbd0d23170377a42d89dcbda4e  /srv/pkg-r255b/Tegh-test-r255b.zip
+tag: r255b
+FILE-MANIFEST: all 505 entries OK

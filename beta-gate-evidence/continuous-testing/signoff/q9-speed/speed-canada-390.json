@@ -1,0 +1,520 @@
+{
+ "company": "company_d139071a05f7380ab82132d247f8b759",
+ "width": 390,
+ "scheme": "light",
+ "repeat": 3,
+ "screens": {
+  "Banking › Upload Statement": {
+   "median": 640,
+   "runs": [
+    662,
+    638,
+    640
+   ],
+   "budget": 1500
+  },
+  "Banking › Match and Post Transactions": {
+   "median": 1157,
+   "runs": [
+    1371,
+    1116,
+    1157
+   ],
+   "budget": 2045
+  },
+  "Banking › Reconcile Bank Account": {
+   "median": 1309,
+   "runs": [
+    1309,
+    1383,
+    1250
+   ],
+   "budget": 2204
+  },
+  "Banking › Manage Bank Accounts": {
+   "median": 810,
+   "runs": [
+    622,
+    838,
+    810
+   ],
+   "budget": 1500
+  },
+  "Banking › Bank Transaction Report": {
+   "median": 1190,
+   "runs": [
+    1237,
+    1190,
+    941
+   ],
+   "budget": 1676
+  },
+  "Banking › Bank General Ledger Report": {
+   "median": 826,
+   "runs": [
+    830,
+    826,
+    734
+   ],
+   "budget": 1500
+  },
+  "Banking › Bank Reconciliation Report": {
+   "median": 577,
+   "runs": [
+    609,
+    469,
+    577
+   ],
+   "budget": 1500
+  },
+  "Receivables › Create Customer": {
+   "median": 825,
+   "runs": [
+    831,
+    814,
+    825
+   ],
+   "budget": 1500
+  },
+  "Receivables › Products and Services": {
+   "median": 540,
+   "runs": [
+    540,
+    541,
+    462
+   ],
+   "budget": 1500
+  },
+  "Receivables › Sales Orders": {
+   "median": 434,
+   "runs": [
+    510,
+    434,
+    393
+   ],
+   "budget": 1500
+  },
+  "Receivables › Customer Invoices": {
+   "median": 646,
+   "runs": [
+    463,
+    670,
+    646
+   ],
+   "budget": 1500
+  },
+  "Receivables › Customer Payments": {
+   "median": 1586,
+   "runs": [
+    1586,
+    1706,
+    1333
+   ],
+   "budget": 2105
+  },
+  "Receivables › Collection Drafts": {
+   "median": 520,
+   "runs": [
+    521,
+    488,
+    520
+   ],
+   "budget": 1500
+  },
+  "Receivables › Customers": {
+   "median": 758,
+   "runs": [
+    804,
+    758,
+    632
+   ],
+   "budget": 1500
+  },
+  "Receivables › Customer Invoice & Note Register": {
+   "median": 1069,
+   "runs": [
+    1069,
+    1023,
+    1093
+   ],
+   "budget": 2706
+  },
+  "Receivables › Customer Ledgers": {
+   "median": 2430,
+   "runs": [
+    2430,
+    2440,
+    2427
+   ],
+   "budget": 3533
+  },
+  "Receivables › Receivable Ageing": {
+   "median": 766,
+   "runs": [
+    783,
+    766,
+    752
+   ],
+   "budget": 1500
+  },
+  "Receivables › AR Trial Balance": {
+   "median": 599,
+   "runs": [
+    716,
+    599,
+    587
+   ],
+   "budget": 1500
+  },
+  "Payables › Create Vendor": {
+   "median": 964,
+   "runs": [
+    1154,
+    964,
+    809
+   ],
+   "budget": 1500
+  },
+  "Payables › Products and Services": {
+   "median": 511,
+   "runs": [
+    501,
+    511,
+    785
+   ],
+   "budget": 1500
+  },
+  "Payables › Purchase Orders": {
+   "median": 423,
+   "runs": [
+    432,
+    423,
+    416
+   ],
+   "budget": 1500
+  },
+  "Payables › Vendor Invoices": {
+   "median": 593,
+   "runs": [
+    656,
+    593,
+    463
+   ],
+   "budget": 1500
+  },
+  "Payables › Invoice Intelligence": {
+   "median": 543,
+   "runs": [
+    768,
+    464,
+    543
+   ],
+   "budget": 1500
+  },
+  "Payables › Vendor Payments": {
+   "median": 1340,
+   "runs": [
+    1521,
+    1340,
+    1265
+   ],
+   "budget": 1738
+  },
+  "Payables › Document Intake": {
+   "median": 502,
+   "runs": [
+    496,
+    502,
+    546
+   ],
+   "budget": 1500
+  },
+  "Payables › Vendors": {
+   "median": 674,
+   "runs": [
+    674,
+    681,
+    659
+   ],
+   "budget": 1500
+  },
+  "Payables › Vendor Invoice & Note Register": {
+   "median": 779,
+   "runs": [
+    779,
+    816,
+    759
+   ],
+   "budget": 1500
+  },
+  "Payables › Vendor Ledgers": {
+   "median": 1123,
+   "runs": [
+    1043,
+    1123,
+    1134
+   ],
+   "budget": 1500
+  },
+  "Payables › Payable Ageing": {
+   "median": 659,
+   "runs": [
+    668,
+    659,
+    620
+   ],
+   "budget": 1500
+  },
+  "Payables › AP Trial Balance": {
+   "median": 585,
+   "runs": [
+    585,
+    594,
+    514
+   ],
+   "budget": 1500
+  },
+  "Inventory › Stocked Items": {
+   "median": 494,
+   "runs": [
+    478,
+    500,
+    494
+   ],
+   "budget": 1500
+  },
+  "Inventory › Stock Counts": {
+   "median": 448,
+   "runs": [
+    418,
+    471,
+    448
+   ],
+   "budget": 1500
+  },
+  "Inventory › Stock Transfers": {
+   "median": 431,
+   "runs": [
+    426,
+    431,
+    467
+   ],
+   "budget": 1500
+  },
+  "Inventory › Stock Adjustments": {
+   "median": 437,
+   "runs": [
+    437,
+    419,
+    530
+   ],
+   "budget": 1500
+  },
+  "Inventory › Inventory Write-downs": {
+   "median": 471,
+   "runs": [
+    471,
+    481,
+    463
+   ],
+   "budget": 1500
+  },
+  "Inventory › Purchase Orders": {
+   "median": 443,
+   "runs": [
+    443,
+    429,
+    444
+   ],
+   "budget": 1500
+  },
+  "Inventory › Sales Orders": {
+   "median": 436,
+   "runs": [
+    439,
+    436,
+    435
+   ],
+   "budget": 1500
+  },
+  "Inventory › Inventory Settings": {
+   "median": 463,
+   "runs": [
+    463,
+    436,
+    497
+   ],
+   "budget": 1500
+  },
+  "Inventory › Inventory Valuation": {
+   "median": 551,
+   "runs": [
+    539,
+    551,
+    561
+   ],
+   "budget": 1500
+  },
+  "Inventory › Stock Movement History": {
+   "median": 550,
+   "runs": [
+    549,
+    550,
+    565
+   ],
+   "budget": 1500
+  },
+  "Inventory › Cost of Goods Sold and Gross Margin": {
+   "median": 549,
+   "runs": [
+    549,
+    535,
+    550
+   ],
+   "budget": 1500
+  },
+  "Inventory › Stock Movements Log": {
+   "median": 474,
+   "runs": [
+    474,
+    475,
+    432
+   ],
+   "budget": 1500
+  },
+  "Inventory › Product Activity": {
+   "median": 795,
+   "runs": [
+    930,
+    795,
+    614
+   ],
+   "budget": 1500
+  },
+  "General ledger › Journal Entry": {
+   "median": 601,
+   "runs": [
+    700,
+    461,
+    601
+   ],
+   "budget": 1500
+  },
+  "General ledger › Day Book": {
+   "median": 1394,
+   "runs": [
+    1323,
+    1653,
+    1394
+   ],
+   "budget": 2426
+  },
+  "General ledger › General Ledger Account Report": {
+   "median": 573,
+   "runs": [
+    572,
+    575,
+    573
+   ],
+   "budget": 1500
+  },
+  "General ledger › Period Trial Balance": {
+   "median": 594,
+   "runs": [
+    594,
+    592,
+    600
+   ],
+   "budget": 1500
+  },
+  "Payroll › Payroll Set-up": {
+   "median": 445,
+   "runs": [
+    405,
+    445,
+    495
+   ],
+   "budget": 1500
+  },
+  "Payroll › Salary Structures": {
+   "median": 493,
+   "runs": [
+    493,
+    554,
+    468
+   ],
+   "budget": 1500
+  },
+  "Payroll › Pay Runs": {
+   "median": 442,
+   "runs": [
+    442,
+    447,
+    434
+   ],
+   "budget": 1500
+  },
+  "Payroll › Payroll Registers": {
+   "median": 546,
+   "runs": [
+    546,
+    545,
+    777
+   ],
+   "budget": 1500
+  },
+  "Advanced accounting › Budgets": {
+   "median": 529,
+   "runs": [
+    544,
+    529,
+    519
+   ],
+   "budget": 1500
+  },
+  "Advanced accounting › Fixed Assets": {
+   "median": 722,
+   "runs": [
+    726,
+    722,
+    712
+   ],
+   "budget": 1500
+  },
+  "Advanced accounting › Recurring Transactions": {
+   "median": 823,
+   "runs": [
+    748,
+    826,
+    823
+   ],
+   "budget": 1500
+  },
+  "Advanced accounting › Analytics": {
+   "median": 708,
+   "runs": [
+    464,
+    716,
+    708
+   ],
+   "budget": 1500
+  },
+  "Advanced accounting › Collections": {
+   "median": 3700,
+   "runs": [
+    2168,
+    3760,
+    3700
+   ],
+   "budget": 3408
+  }
+ },
+ "overBudget": [
+  {
+   "screen": "Advanced accounting › Collections",
+   "median": 3700,
+   "budget": 3408,
+   "baseline": 2726
+  }
+ ]
+}

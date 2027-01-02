@@ -1,0 +1,122 @@
+{
+ "9764dd workspace": {
+  "s": 200,
+  "sha": "05eb4fa882222216",
+  "bytes": 4110655
+ },
+ "9764dd financial-analysis/dashboard": {
+  "s": 200,
+  "sha": "7424c8e49e8683e6",
+  "bytes": 467843
+ },
+ "9764dd portal/financial-report?kind=balance-sheet&start=2026-10-01&end=2026-10-01": {
+  "s": 200,
+  "sha": "f05ba841e16a9b6f",
+  "bytes": 2077
+ },
+ "9764dd portal/financial-report?kind=balance-sheet&start=2025-12-31&end=2025-12-31": {
+  "s": 200,
+  "sha": "2aa1c229c5f596f1",
+  "bytes": 202
+ },
+ "9764dd portal/financial-report?kind=profit-loss&start=2026-01-01&end=2026-10-01": {
+  "s": 200,
+  "sha": "526dcccf8e6c6c11",
+  "bytes": 1243
+ },
+ "9764dd portal/financial-report?kind=trial-balance&start=2026-01-01&end=2026-10-01": {
+  "s": 200,
+  "sha": "7816d77e4128c843",
+  "bytes": 2516
+ },
+ "bac8f3 workspace": {
+  "s": 200,
+  "sha": "7c2938c4c95977a8",
+  "bytes": 29383
+ },
+ "bac8f3 financial-analysis/dashboard": {
+  "s": 200,
+  "sha": "2302045730191f32",
+  "bytes": 5915
+ },
+ "bac8f3 portal/financial-report?kind=balance-sheet&start=2026-10-01&end=2026-10-01": {
+  "s": 200,
+  "sha": "08fead3fb2ed4fff",
+  "bytes": 202
+ },
+ "bac8f3 portal/financial-report?kind=balance-sheet&start=2025-12-31&end=2025-12-31": {
+  "s": 200,
+  "sha": "2aa1c229c5f596f1",
+  "bytes": 202
+ },
+ "bac8f3 portal/financial-report?kind=profit-loss&start=2026-01-01&end=2026-10-01": {
+  "s": 200,
+  "sha": "56c568c7d9ca47f6",
+  "bytes": 152
+ },
+ "bac8f3 portal/financial-report?kind=trial-balance&start=2026-01-01&end=2026-10-01": {
+  "s": 200,
+  "sha": "dfb202507da13878",
+  "bytes": 153
+ },
+ "dd36cd workspace": {
+  "s": 200,
+  "sha": "103d3b82d2906e81",
+  "bytes": 24814
+ },
+ "dd36cd financial-analysis/dashboard": {
+  "s": 200,
+  "sha": "cf758d744dd2b978",
+  "bytes": 5931
+ },
+ "dd36cd portal/financial-report?kind=balance-sheet&start=2026-10-01&end=2026-10-01": {
+  "s": 200,
+  "sha": "7e1cbb766441de8b",
+  "bytes": 202
+ },
+ "dd36cd portal/financial-report?kind=balance-sheet&start=2025-12-31&end=2025-12-31": {
+  "s": 200,
+  "sha": "891c9ed5526eeed8",
+  "bytes": 202
+ },
+ "dd36cd portal/financial-report?kind=profit-loss&start=2026-01-01&end=2026-10-01": {
+  "s": 200,
+  "sha": "fc82eed5bc6fe607",
+  "bytes": 152
+ },
+ "dd36cd portal/financial-report?kind=trial-balance&start=2026-01-01&end=2026-10-01": {
+  "s": 200,
+  "sha": "d9f209cb10c8147d",
+  "bytes": 153
+ },
+ "dc5bd8 workspace": {
+  "s": 200,
+  "sha": "7436f800b1a6c914",
+  "bytes": 28721
+ },
+ "dc5bd8 financial-analysis/dashboard": {
+  "s": 200,
+  "sha": "cf968b8082e00a04",
+  "bytes": 5925
+ },
+ "dc5bd8 portal/financial-report?kind=balance-sheet&start=2026-10-01&end=2026-10-01": {
+  "s": 200,
+  "sha": "f585ec303d084650",
+  "bytes": 202
+ },
+ "dc5bd8 portal/financial-report?kind=balance-sheet&start=2025-12-31&end=2025-12-31": {
+  "s": 200,
+  "sha": "239b8b0fa46b5d20",
+  "bytes": 202
+ },
+ "dc5bd8 portal/financial-report?kind=profit-loss&start=2026-01-01&end=2026-10-01": {
+  "s": 200,
+  "sha": "ac79dc9199b6c8b3",
+  "bytes": 152
+ },
+ "dc5bd8 portal/financial-report?kind=trial-balance&start=2026-01-01&end=2026-10-01": {
+  "s": 200,
+  "sha": "8ba7eb029d84e9aa",
+  "bytes": 153
+ }
+}

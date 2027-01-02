@@ -1,0 +1,10 @@
+PASS     R196-02    Companies created at the same moment (16 at once, 3 rounds): every one is created (a deadl | {"statuses":{"201":48},"made":48,"audits":48}
+PASS     UI-01      GST Set-up: suggested rates 5% and 18% ticked; nothing is saved until the rates are confir | {"ticked":["5","18"],"refused":"Tick \"I have checked these rates\" to confirm them.","before":0,"rules":"B2CL:active:src,GST18:active:src,GST5:active:src","codes":"GST18,GST5,IGST18,IGST5","comp":"CG
+PASS     R196-01    GST set-up API: unconfirmed is refused; repeating the same rates changes nothing; the same | {"un":422,"again":200,"statuses":["unchanged","unchanged"],"n0":3,"n1":3,"payroll":200,"conflict":[409,"india_setup_rule_conflict"],"ca":404}
+FAIL     UI-02      Payroll Set-up: EPF, ESIC and Professional Tax confirmed on one screen create the statutor | employee row missing: {"form":false,"err":"","toasts":"","rows":0,"page":"Payroll Set-up The workspace changed while this request was loading. Refresh the current screen."}
+FAIL     UI-03      Pay Runs from the screen (September 2026): EPF 12% of Basic capped at ₹15,000, ESIC only u | page.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-r196-runs]')[22m
+
+PASS     UI-04      Salary Structures: Save structure from the screen saves (the request is JSON; before R196  | {"n0":1,"n1":2,"errs":[]}
+PASS     UI-05      Phone (390 px): GST Set-up and Payroll Set-up (with the employee form open) fit the screen | {"gstOverflow":false,"payrollOverflow":false,"errs":[]}

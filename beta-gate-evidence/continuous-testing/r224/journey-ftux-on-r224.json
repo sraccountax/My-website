@@ -1,0 +1,328 @@
+{
+ "email": "ftux-my33dsg1@gate.test",
+ "steps": [
+  {
+   "id": "01-invite",
+   "title": "The invitation email arrives with a code and a clear next step",
+   "contrast": [],
+   "ok": true,
+   "clicks": 0,
+   "seconds": 1.4,
+   "info": "code received",
+   "seen": {
+    "heading": [],
+    "toasts": []
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/round20/ftux/01-01-invite.png"
+  },
+  {
+   "id": "02-accept",
+   "title": "Accept the invitation: email + code, then name, password and terms",
+   "contrast": [],
+   "ok": true,
+   "clicks": 4,
+   "seconds": 6.1,
+   "info": "signed in; first-company set-up shown",
+   "seen": {
+    "heading": [
+     "Create your first set of books",
+     "Where is the business?"
+    ],
+    "toasts": []
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/round20/ftux/02-02-accept.png"
+  },
+  {
+   "id": "03-country",
+   "title": "Choose where the business is (Canada) and continue",
+   "contrast": [],
+   "ok": true,
+   "clicks": 1,
+   "seconds": 2.7,
+   "info": "",
+   "seen": {
+    "heading": [
+     "Create your first set of books",
+     "How would you like to keep your books?"
+    ],
+    "toasts": []
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/round20/ftux/03-03-country.png"
+  },
+  {
+   "id": "04-experience",
+   "title": "Choose how to keep the books: Guided (a business owner)",
+   "contrast": [],
+   "ok": true,
+   "clicks": 1,
+   "seconds": 2.4,
+   "info": "Let’s set up your business. | What is your business called? | What is the legal name? | What type of business is it? | Where is the business located? | When should Tegh start your books? | What is your business year-end? | Which time zone is the business in? | Are you registered for GST/HST? | Will ",
+   "seen": {
+    "heading": [
+     "Create your first set of books",
+     "Let’s set up your business."
+    ],
+    "toasts": []
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/round20/ftux/04-04-experience.png"
+  },
+  {
+   "id": "05-owner-questions",
+   "title": "Answer the first-company questions (name, type, province, start date, sales tax) and create the company",
+   "contrast": [],
+   "ok": true,
+   "clicks": 2,
+   "seconds": 5.8,
+   "info": "fields: name*, legalName, businessType, province, booksStartDate*, fiscalYearEndDate*, timezone, taxRegistered, employees; company created",
+   "seen": {
+    "heading": [
+     "Set Up Your Company",
+     "Let’s set up your books",
+     "Sales Tax Codes"
+    ],
+    "toasts": []
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/round20/ftux/05-05-owner-questions.png"
+  },
+  {
+   "id": "06-setup-page",
+   "title": "After creating the company, the next screen loads and says what to do next",
+   "contrast": [],
+   "ok": true,
+   "clicks": 0,
+   "seconds": 0.8,
+   "info": "loaded in 0.1s; {\"title\":[\"Set Up Your Company\",\"Let’s set up your books\",\"Sales Tax Codes\"],\"actions\":[\"MF Maple Fresh Bakery Ltd my33dsg1 ⌄\",\"Private beta · sample data only\",\"Your company Complete\",\"Chart of accounts Complete\",\"3 Sales tax codes To do\",\"4 Bank and card accounts To do\",\"5 Bring in your data To do\",\"6 Team and invoices To do\",\"Import tax codes A CSV file with one row per tax. Download the template to see the columns. Choose a file →\",\"Use Tegh’s Canadian codes One code per province and territory, plus GST only, with the right rates. Needs accounts 2100, 1100 and 2110. Add the starter codes →\",\"Create tax codes yourself Name each code, its rates and the GL accounts it posts to. Open Tax Codes →\",\"Mark Step 3 Complete\",\"Back\",\"Next Step →\"],\"text\":\"MF Maple Fresh Bakery Ltd my33dsg1 ⌄ Private beta · sample data only Create ▾ Set Up Your Company T ONBOARDING · MAPLE FRESH BAKERY LTD MY33D",
+   "seen": {
+    "heading": [
+     "Set Up Your Company",
+     "Let’s set up your books",
+     "Sales Tax Codes"
+    ],
+    "toasts": []
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/round20/ftux/06-06-setup-page.png"
+  },
+  {
+   "id": "07-chart",
+   "title": "Onboarding step 2: use Tegh's standard chart and mark the step complete",
+   "contrast": [],
+   "ok": true,
+   "clicks": 0,
+   "seconds": 0.8,
+   "info": "Guided: the standard chart was set up with the company (45 accounts), step already complete; screen: [\"Sales Tax Codes\"]",
+   "seen": {
+    "heading": [
+     "Set Up Your Company",
+     "Let’s set up your books",
+     "Sales Tax Codes"
+    ],
+    "toasts": []
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/round20/ftux/07-07-chart.png"
+  },
+  {
+   "id": "08-step3",
+   "title": "Onboarding step 3 (Sales tax codes): what it offers, then mark it complete",
+   "contrast": [],
+   "ok": true,
+   "clicks": 2,
+   "seconds": 5.7,
+   "info": "offers [\"Your company Complete\",\"Chart of accounts Complete\",\"3 Sales tax codes To do\",\"4 Bank and card accounts To do\",\"5 Bring in your data To do\",\"6 Team and invoices To do\"]; step complete; said: Canadian tax codes added\n16 codes were added. Review the rates and GL accounts on the Tax Codes screen.",
+   "seen": {
+    "heading": [
+     "Set Up Your Company",
+     "Let’s set up your books",
+     "Bank and Card Accounts"
+    ],
+    "toasts": [
+     "Canadian tax codes added\n16 codes were added. Review the rates and GL accounts on the Tax Codes screen."
+    ]
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/round20/ftux/08-08-step3.png"
+  },
+  {
+   "id": "09-step4",
+   "title": "Onboarding step 4 (Bank and card accounts): what it offers, then mark it complete",
+   "contrast": [],
+   "ok": true,
+   "clicks": 1,
+   "seconds": 3,
+   "info": "offers [\"Your company Complete\",\"Chart of accounts Complete\",\"Sales tax codes Complete\",\"4 Bank and card accounts To do\",\"5 Bring in your data To do\",\"6 Team and invoices To do\"]; step complete",
+   "seen": {
+    "heading": [
+     "Set Up Your Company",
+     "Let’s set up your books",
+     "Bring in Your Data"
+    ],
+    "toasts": []
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/round20/ftux/09-09-step4.png"
+  },
+  {
+   "id": "010-step5",
+   "title": "Onboarding step 5 (Bring in your data): what it offers, then mark it complete",
+   "contrast": [],
+   "ok": true,
+   "clicks": 1,
+   "seconds": 3,
+   "info": "offers [\"Your company Complete\",\"Chart of accounts Complete\",\"Sales tax codes Complete\",\"Bank and card accounts Complete\",\"5 Bring in your data To do\",\"6 Team and invoices To do\",\"Customers Names, emails, terms 0\",\"Vendors Suppliers and default accounts 0\"]; step complete",
+   "seen": {
+    "heading": [
+     "Set Up Your Company",
+     "Let’s set up your books",
+     "Team and Invoices"
+    ],
+    "toasts": []
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/round20/ftux/10-010-step5.png"
+  },
+  {
+   "id": "011-step6",
+   "title": "Onboarding step 6 (Team and invoices): what it offers, then mark it complete",
+   "contrast": [],
+   "ok": true,
+   "clicks": 1,
+   "seconds": 3,
+   "info": "offers [\"Your company Complete\",\"Chart of accounts Complete\",\"Sales tax codes Complete\",\"Bank and card accounts Complete\",\"Bring in your data Complete\",\"6 Team and invoices To do\"]; step complete; said: Setup complete\nEvery part of Tegh is now unlocked for this company.",
+   "seen": {
+    "heading": [
+     "Set Up Your Company",
+     "Your books are ready",
+     "Tegh Is Unlocked"
+    ],
+    "toasts": [
+     "Setup complete\nEvery part of Tegh is now unlocked for this company."
+    ]
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/round20/ftux/11-011-step6.png"
+  },
+  {
+   "id": "12-mode",
+   "title": "After set-up, the owner who chose Guided is in Guided mode (as the set-up screen promised)",
+   "contrast": [],
+   "ok": true,
+   "clicks": 0,
+   "seconds": 0.7,
+   "info": "mode guided; storage: sr-accountax-company=company_7a5e56df156a638010124fec1059642f ; tegh-experience-mode-v2:user_aecbfecaeba95933e381df49a41b7ff0:new-company=owner ; tegh-experience-mode-v2:user_aecbfecaeba95933e381df49a41b7ff0:company_7a5e56df156a638010124fec1059642f=owner; sidebar: General ledger, Payroll, Advanced accounting, Dashboard, Receivables, Payables, Inventory, Banking, Reports",
+   "seen": {
+    "heading": [
+     "Set Up Your Company",
+     "Your books are ready",
+     "Tegh Is Unlocked"
+    ],
+    "toasts": [
+     "Setup complete\nEvery part of Tegh is now unlocked for this company."
+    ]
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/round20/ftux/12-12-mode.png"
+  },
+  {
+   "id": "13-first-customer",
+   "title": "First customer: Money In › Customers › New Customer, fill name and email, save",
+   "contrast": [],
+   "ok": true,
+   "clicks": 4,
+   "seconds": 9.3,
+   "info": "customer saved: 1",
+   "seen": {
+    "heading": [
+     "New Customer",
+     "Customer Created"
+    ],
+    "toasts": []
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/round20/ftux/13-13-first-customer.png"
+  },
+  {
+   "id": "14-first-invoice",
+   "title": "First invoice: Money In › Invoices › New Invoice, one line of $500 × 2, issue it; it posts Dr AR $1,130 / Cr sales $1,000 / Cr HST $130",
+   "contrast": [],
+   "ok": true,
+   "clicks": 3,
+   "seconds": 14.2,
+   "info": "total 113000 sent; journal Dr 113000 Cr 113000 accounts 1200,2100,4000; form showed $1,130.00: true",
+   "seen": {
+    "heading": [
+     "Customer Invoice & Note Register"
+    ],
+    "toasts": [
+     "Invoice issued\nINV-1001 was issued."
+    ]
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/round20/ftux/14-14-first-invoice.png"
+  },
+  {
+   "id": "15-first-statement-import",
+   "title": "First bank statement: Banking › Upload Statement › this month, a CSV with the customer’s $1,130 deposit, preview, import",
+   "contrast": [],
+   "ok": true,
+   "clicks": 5,
+   "seconds": 13.9,
+   "info": "bank lines with $1,130.00: 1",
+   "seen": {
+    "heading": [
+     "Review and Post",
+     "1 Line to Post in 1 Group"
+    ],
+    "toasts": []
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/round20/ftux/15-15-first-statement-import.png"
+  },
+  {
+   "id": "16-first-profit-and-loss",
+   "title": "First statement: Reports › Profit and Loss shows the $1,000 sale as income",
+   "contrast": [],
+   "ok": true,
+   "clicks": 2,
+   "seconds": 8,
+   "info": "{\"monthly\":false,\"netLabels\":1,\"income\":true}",
+   "seen": {
+    "heading": [
+     "Profit and Loss"
+    ],
+    "toasts": [
+     "Report ready. Exports include every month and account."
+    ]
+   },
+   "browserErrors": [],
+   "serverErrors": [],
+   "shot": "/srv/gate/ev/round20/ftux/16-16-first-profit-and-loss.png"
+  }
+ ],
+ "inviteRequests": [
+  "platform%2Finvite-details&v=5990 {\"email\":\"ftux-my33dsg1@gate.test\",\"code\":\"XD255U5RXN\"}",
+  "  -> 200 {\"invitation\":{\"email\":\"ftux-my33dsg1@gate.test\",\"scope\":\"workspace\",\"existingUser\":false,\"suggestedName\":\"Ftux My33dsg1\",\"assignments\":[],\"termsVersion\":\"2026-10-21-beta.1\",\"privacyVersion\":\"2026-10-21-beta.1\"}}",
+  "platform%2Finvite-accept&v=5990 {\"email\":\"ftux-my33dsg1@gate.test\",\"code\":\"XD255U5RXN\",\"displayName\":\"Priya Fresh\",\"password\":\"*\",\"confirmPassword\":\"*\",\"acceptTerms\":true,\"termsVersion\":\"2026-10-21-beta.1\",\"privacyVersion\":\"2026-10-21-beta.1\"}",
+  "  -> 200 {\"accepted\":true,\"auth\":{\"user\":{\"id\":\"user_aecbfecaeba95933e381df49a41b7ff0\",\"email\":\"ftux-my33dsg1@gate.test\",\"displayName\":\"Priya Fresh\",\"platformRole\":\"member\",\"accountPlan\":\"standard\"},\"csrfToken\":\"p7RkmO7n6nPrz7JVAQiwiKaPyD-OtGGmRT6LnL9o2II\",\"sessionExpiresAt\":\"2026-10-02T14:27:12+00:00\",\"comp"
+ ]
+}

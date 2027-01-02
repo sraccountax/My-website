@@ -1,0 +1,16 @@
+--- /tmp/claude-0/-home-user-My-website/834fb1bf-17e8-5e8f-899f-8d592ddf4b34/scratchpad/r231/activity-r22.orig.js	2026-12-27 13:34:40.516886496 +0000
++++ /tmp/claude-0/-home-user-My-website/834fb1bf-17e8-5e8f-899f-8d592ddf4b34/scratchpad/r231/pkg/assets/tegh-activity-r22.js	2026-12-27 15:07:16.513677941 +0000
+@@ -1178,7 +1178,12 @@
+     // From / To and Bank / Credit account beside their field rather than
+     // consuming a second line. This only changes geometry; labels remain real
+     // label elements and still wrap safely at narrow widths.
+-    $$('label',s.page).forEach(label=>{const control=$(':scope > input[type="date"],:scope > select',label);if(!control)return;const direct=[...label.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join(' ').replace(/\s+/g,' ').trim();if(/^(?:from(?: date)?|to(?: date)?|bank account|bank \/ credit account|current bank \/ credit account)$/i.test(direct))label.classList.add('r26-inline-field');});
++    $$('label',s.page).forEach(label=>{const control=$(':scope > input[type="date"],:scope > select',label);if(!control)return;
++      // R231 V-68: a required field's label is wrapped (with its dot) by applyRequiredMarkers, which usually runs first, so
++      // required From / To labels normally stayed under their words; when this pass ran first they went beside the field
++      // and no longer lined up with their neighbours. Required fields are left stacked, whichever runs first.
++      if(control.required)return;
++      const direct=[...label.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join(' ').replace(/\s+/g,' ').trim();if(/^(?:from(?: date)?|to(?: date)?|bank account|bank \/ credit account|current bank \/ credit account)$/i.test(direct))label.classList.add('r26-inline-field');});
+     // Required fields are kept visible; "full" was a legacy span, not a domain rule.
+     $$('form.srp-form,form.sra-form,.r20-fields',s.work).forEach(form=>form.classList.add('r22-form-grid'));
+     $$('.srp-actions',s.work).filter(n=>n.parentElement?.matches('form')).forEach(n=>n.classList.add('r22-form-actions'));

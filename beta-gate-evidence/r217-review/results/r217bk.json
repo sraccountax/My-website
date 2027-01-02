@@ -1,0 +1,58 @@
+[
+ {
+  "id": "BK-01",
+  "area": "R217BK",
+  "title": "Export and restore of a company with orders and FIFO inventory succeed into a new company",
+  "status": "PASS",
+  "evidence": "{\"export\":200,\"bytes\":30545,\"restore\":201,\"body\":\"{\\\"restored\\\":true,\\\"companyId\\\":\\\"company_77d744bfbb2dd1f4f61e365d7de6dd17\\\",\\\"companyName\\\":\\\"R216 Orders mxxmeu6a (Restored copy) (Restored copy)\\\",\\\"payloadSha256\\\":\\\"edfe5e51113508b79c7303f7aea5a321be1dd67e2eabaeb3cc03478a8b560fa2\\\",\\\"restoredMemberCount\\\":1,\\\"membersNeedingInvitation\\\":1,\\\"warnings\\\":[\\\"Review com\"}"
+ },
+ {
+  "id": "BK-02",
+  "area": "R217BK",
+  "title": "Restored trial balance equals the source, account by account (including GRNI 2150, GDNI 1410, PPV 6030, Inventory 1400)",
+  "status": "PASS",
+  "evidence": "{\"src\":\"1100:3159,1200:3600,1400:3500,2050:-27459,2150:-1000,4000:-3600,6000:1500,6030:300,6700:20000\",\"dst\":\"1100:3159,1200:3600,1400:3500,2050:-27459,2150:-1000,4000:-3600,6000:1500,6030:300,6700:20000\"}"
+ },
+ {
+  "id": "BK-03",
+  "area": "R217BK",
+  "title": "Restored stock quantities, values and FIFO layers equal the source",
+  "status": "PASS",
+  "evidence": "{\"stock\":[\"Widget:7000:3500\",\"Widget:7000:3500\"],\"layers\":[\"6000/0/0,2000/0/0,2000/2000/1000,2000/2000/1000,3000/3000/1500\",\"6000/0/0,2000/0/0,2000/2000/1000,2000/2000/1000,3000/3000/1500\"]}"
+ },
+ {
+  "id": "BK-04",
+  "area": "R217BK",
+  "title": "Restored orders: same numbers, statuses and per-line ordered/received/billed quantities and clearing values; same event, link, movement and sequence counts",
+  "status": "PASS",
+  "evidence": "{\"src\":[\"PO-00001:open:10000/10000/8000/4000/3000,PO-00002:closed:1000/1000/1000/20000/20000,SO-00001:open:5000/0/0/0/0,SO-00002:open:4000/3000/3000/0/0\",\"4|active,active,active,active,void|8|delivery=2,purchase=3,receipt=4,sales=3\"],\"dst\":[\"PO-00001:open:10000/10000/8000/4000/3000,PO-00002:closed:1000/1000/1000/20000/20000,SO-00001:open:5000/0/0/0/0,SO-00002:open:4000/3000/3000/0/0\",\"4|active,active,active,active,void|8|delivery=2,purchase=3,receipt=4,sales=3\"]}"
+ },
+ {
+  "id": "BK-05",
+  "area": "R217BK",
+  "title": "No dangling references in the restored company (order lines, links to documents and document lines, event lines, stock movements, layers, journals)",
+  "status": "PASS",
+  "evidence": "0|0|0|0|0|0|0|0"
+ },
+ {
+  "id": "BK-06",
+  "area": "R217BK",
+  "title": "Order check and inventory check are clean in the restored company",
+  "status": "PASS",
+  "evidence": "{\"orders\":\"ok\",\"g\":[0,0],\"inv\":\"ok\"}"
+ },
+ {
+  "id": "BK-07",
+  "area": "R217BK",
+  "title": "After restore, a new purchase order continues the numbering (PO-00003) and its receipt posts 10.00 into stock with the order and inventory checks still clean",
+  "status": "PASS",
+  "evidence": "{\"po\":\"PO-00003\",\"rc\":201,\"grn\":\"GRN-00004\",\"delta\":1000,\"orders\":\"ok\",\"inv\":\"ok\",\"open\":true}"
+ },
+ {
+  "id": "BK-08",
+  "area": "R217BK",
+  "title": "The same backup restores a second time (no duplicate keys from order or stock records); the source company is unchanged",
+  "status": "PASS",
+  "evidence": "{\"s\":201,\"body\":\"{\\\"restored\\\":true,\\\"companyId\\\":\\\"company_367924a687ac33711afa37b34f8830d9\\\",\\\"companyName\\\":\\\"R216 Orders mxxmeu6a (Restored copy) (Restored copy)\\\",\\\"payloadSha256\\\":\\\"edfe5e51113508b79c7303f7aea5a321be1dd67e2eabaeb3cc03478a8b560fa2\\\",\\\"restoredMemberCount\\\":1,\\\"membersNeedingInvitation\\\":1,\\\"warnings\\\":[\\\"Review com\"}"
+ }
+]

@@ -1,0 +1,12 @@
+R224 full gate tally (as run, before reruns): {'PASS': 1349, 'INFO': 14, 'FAIL': 11}
+r144ui.json: UI-01-desk 
+r144ui.json: UI-02-desk 
+r144ui.json: UI-03-desk 
+r144ui.json: UI-04-desk 
+r144ui.json: UI-05-desk 
+r144ui.json: UI-01-phone 
+r144ui.json: UI-02-phone 
+r144ui.json: UI-03-phone 
+r144ui.json: UI-04-phone 
+r144ui.json: UI-05-phone 
+r161.json: P-01 

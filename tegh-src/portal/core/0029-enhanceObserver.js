@@ -1,0 +1,4 @@
+  let enhanceObserver=null, authCache=null, productsCache=null, customPage=null, enhanceFrame=0, pendingEnhanceRoots=new Set(), noticeTimer=0, notificationOpenGeneration=0, dashboardOpened=false,tutorialQueued=false,activeModule='',coreModule='',coreTransitioning=false,coreRouteToken=0,advancedReturnModule='Advanced accounting',coreRefreshPending=false,sidebarHiddenPreference=false,sidebarPreferenceSyncStarted=false,interfacePreferenceLoad=null,reportColumnPreferences={},recentImportBatch=null,dashboardInsightGeneration=0;
+  // 5920: scope and data generations protect both stored values and late responses.
+  let clientScopeGeneration=0,clientDataGeneration=0,knownClientScope='',knownClientUser='',authLoadedAt=0,authRequestGeneration=0;
+  const clientReadControllers=new Set(),clientEntitlementRevisions=new Map(),clientEntitlementEpochs=new Map();

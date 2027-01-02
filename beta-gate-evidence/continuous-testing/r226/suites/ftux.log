@@ -1,0 +1,33 @@
+PASS     FV-01-invite Readable text on the screen after: The invitation email arrives with a code and a clear ne | 
+PASS     FT-01-invite The invitation email arrives with a code and a clear next step | 0 clicks, 1.1s; code received
+PASS     FV-02-accept Readable text on the screen after: Accept the invitation: email + code, then name, passwor | 
+PASS     FT-02-accept Accept the invitation: email + code, then name, password and terms | 4 clicks, 3.5s; signed in; first-company set-up shown
+PASS     FL-01      First company: no time zone question before the country, and no large gap between the onbo | {"barTimeZone":false,"gap":36}
+PASS     FV-03-country Readable text on the screen after: Choose where the business is (Canada) and continue | 
+PASS     FT-03-country Choose where the business is (Canada) and continue | 1 clicks, 2.6s; 
+PASS     FV-04-experience Readable text on the screen after: Choose how to keep the books: Guided (a business owner) | 
+PASS     FT-04-experience Choose how to keep the books: Guided (a business owner) | 1 clicks, 2.3s; Let’s set up your business. | What is your business called? | What is the legal name? | What type of business is it? | Where is the business located? | When should Tegh start your book
+PASS     FV-05-owner-questions Readable text on the screen after: Answer the first-company questions (name, type, provinc | 
+PASS     FT-05-owner-questions Answer the first-company questions (name, type, province, start date, sales tax) and creat | 2 clicks, 5s; fields: name*, legalName, businessType, province, booksStartDate*, fiscalYearEndDate*, timezone, taxRegistered, employees; company created
+PASS     FV-06-setup-page Readable text on the screen after: After creating the company, the next screen loads and s | 
+PASS     FT-06-setup-page After creating the company, the next screen loads and says what to do next | 0 clicks, 0.7s; loaded in 0s; {"title":["Set Up Your Company","Let’s set up your books","Sales Tax Codes"],"actions":["MF Maple Fresh Bakery Ltd my3s1dtz ⌄","Private beta · sample data only","Your com
+PASS     FV-07-chart Readable text on the screen after: Onboarding step 2: use Tegh's standard chart and mark t | 
+PASS     FT-07-chart Onboarding step 2: use Tegh's standard chart and mark the step complete | 0 clicks, 0.7s; Guided: the standard chart was set up with the company (45 accounts), step already complete; screen: ["Sales Tax Codes"]
+PASS     FV-08-step3 Readable text on the screen after: Onboarding step 3 (Sales tax codes): what it offers, th | 
+PASS     FT-08-step3 Onboarding step 3 (Sales tax codes): what it offers, then mark it complete | 2 clicks, 5.5s; offers ["Your company Complete","Chart of accounts Complete","3 Sales tax codes To do","4 Bank and card accounts To do","5 Bring in your data To do","6 Team and invoices To do"]; step 
+PASS     FV-09-step4 Readable text on the screen after: Onboarding step 4 (Bank and card accounts): what it off | 
+PASS     FT-09-step4 Onboarding step 4 (Bank and card accounts): what it offers, then mark it complete | 1 clicks, 2.9s; offers ["Your company Complete","Chart of accounts Complete","Sales tax codes Complete","4 Bank and card accounts To do","5 Bring in your data To do","6 Team and invoices To do"]; step
+PASS     FV-010-step5 Readable text on the screen after: Onboarding step 5 (Bring in your data): what it offers, | 
+PASS     FT-010-step5 Onboarding step 5 (Bring in your data): what it offers, then mark it complete | 1 clicks, 2.9s; offers ["Your company Complete","Chart of accounts Complete","Sales tax codes Complete","Bank and card accounts Complete","5 Bring in your data To do","6 Team and invoices To do","Cust
+PASS     FV-011-step6 Readable text on the screen after: Onboarding step 6 (Team and invoices): what it offers,  | 
+PASS     FT-011-step6 Onboarding step 6 (Team and invoices): what it offers, then mark it complete | 1 clicks, 2.9s; offers ["Your company Complete","Chart of accounts Complete","Sales tax codes Complete","Bank and card accounts Complete","Bring in your data Complete","6 Team and invoices To do"]; st
+PASS     FV-12-mode Readable text on the screen after: After set-up, the owner who chose Guided is in Guided m | 
+PASS     FT-12-mode After set-up, the owner who chose Guided is in Guided mode (as the set-up screen promised) | 0 clicks, 0.7s; mode guided; storage: tegh-experience-mode-v2:user_7a64793d2ae3c1983e09381aee96d8dd:company_8557a29827eaffd0bb52ddcd87386eb7=owner ; tegh-experience-mode-v2:user_7a64793d2ae3c1983e0938
+PASS     FV-13-first-customer Readable text on the screen after: First customer: Money In › Customers › New Customer, fi | 
+PASS     FT-13-first-customer First customer: Money In › Customers › New Customer, fill name and email, save | 4 clicks, 8.9s; customer saved: 1
+PASS     FV-14-first-invoice Readable text on the screen after: First invoice: Money In › Invoices › New Invoice, one l | 
+PASS     FT-14-first-invoice First invoice: Money In › Invoices › New Invoice, one line of $500 × 2, issue it; it posts | 3 clicks, 13.9s; total 113000 sent; journal Dr 113000 Cr 113000 accounts 1200,2100,4000; form showed $1,130.00: true
+PASS     FV-15-first-statement-import Readable text on the screen after: First bank statement: Banking › Upload Statement › this | 
+PASS     FT-15-first-statement-import First bank statement: Banking › Upload Statement › this month, a CSV with the customer’s $ | 5 clicks, 13.5s; bank lines with $1,130.00: 1
+PASS     FV-16-first-profit-and-loss Readable text on the screen after: First statement: Reports › Profit and Loss shows the $1 | 
+PASS     FT-16-first-profit-and-loss First statement: Reports › Profit and Loss shows the $1,000 sale as income | 2 clicks, 7.8s; {"monthly":false,"netLabels":1,"income":true}

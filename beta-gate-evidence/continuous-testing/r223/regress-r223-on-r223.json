@@ -1,0 +1,233 @@
+[
+ {
+  "id": "MR-33",
+  "area": "R223-AUDIT",
+  "title": "P0-01 Repeat last pay run: a new hire is included and an employee moved to monthly is left out of the next weekly run",
+  "status": "PASS",
+  "evidence": "{\"s\":201,\"people\":1,\"hasNew\":true,\"hasMoved\":false}"
+ },
+ {
+  "id": "MR-34",
+  "area": "R223-AUDIT",
+  "title": "P0-02 Repeat last pay run: an earlier override and a one-off bonus are not paid again, and the new allowance amount is used",
+  "status": "PASS",
+  "evidence": "{\"regular\":500000,\"allowance\":30000,\"bonus\":0}"
+ },
+ {
+  "id": "MR-35",
+  "area": "R223-AUDIT",
+  "title": "P0-03 Posting uses the component accounts in effect on the period end (a January change of account did not move the December posting)",
+  "status": "PASS",
+  "evidence": "{\"april_on_first_account\":10000,\"april_on_new_account\":0}"
+ },
+ {
+  "id": "MR-36",
+  "area": "R223-AUDIT",
+  "title": "P0-04 Payroll register includes every posted run of the year (65 runs; the screen summed only the 60 the workspace returned)",
+  "status": "PASS",
+  "evidence": "{\"s\":200,\"runs\":65,\"wes\":[40,4000000],\"created\":65}"
+ },
+ {
+  "id": "MR-37",
+  "area": "R223-AUDIT",
+  "title": "P0-05 Reports: the Pay Run Register report includes posted runs of the payroll for every country (it read only the old Canadian tables)",
+  "status": "PASS",
+  "evidence": "{\"s\":200,\"s2\":200,\"hasRun\":true,\"snippet\":\"{\\\"output\\\":{\\\"kind\\\":\\\"report\\\",\\\"definitionKey\\\":\\\"payroll-runs\\\",\\\"title\\\":\\\"Payroll / Pay Run Register\\\",\\\"orientation\\\":\\\"landscape\\\",\\\"paper\\\":\\\"letter\\\",\\\"company\\\":{\\\"name\\\":\\\"R223 report my2kr0tq\\\",\\\"legalName\\\":\\\"R223 rep\"}"
+ },
+ {
+  "id": "MR-38",
+  "area": "R223-AUDIT",
+  "title": "P0-06 Net pay cannot be recorded from a bank account in another currency (a CAD run was paid from a USD account with no conversion)",
+  "status": "PASS",
+  "evidence": "{\"s\":422,\"code\":\"world_payroll_bank_currency\",\"error\":\"USD Operating is a USD account. Net pay is CAD, so pay it from a CAD bank account (or record a transfer between the accounts first).\"}"
+ },
+ {
+  "id": "MR-39",
+  "area": "R223-AUDIT",
+  "title": "P0-07 India: turning inventory on does not post cost of goods sold to 6000 Salaries and Wages",
+  "status": "PASS",
+  "evidence": "{\"s\":200,\"cogs\":\"6000 Cost of Sales\"}"
+ },
+ {
+  "id": "MR-40",
+  "area": "R223-AUDIT",
+  "title": "P0-08 With payroll suspended for a company, the payroll for every country cannot be changed or run (only its records can be read)",
+  "status": "PASS",
+  "evidence": "{\"add\":[403,\"feature_not_entitled\"],\"run\":[403,\"feature_not_entitled\"],\"read\":200}"
+ },
+ {
+  "id": "MR-41",
+  "area": "R223-AUDIT",
+  "title": "P0-09 A pay run whose payment is matched in Bank Reconciliation cannot be reversed until it is unmatched",
+  "status": "PASS",
+  "evidence": "{\"s\":409,\"code\":\"bank_reconciliation_unmatch_required\"}"
+ },
+ {
+  "id": "MR-42",
+  "area": "R223-AUDIT",
+  "title": "P1-01 Pay run numbers: after a draft is deleted the next run gets a new number (it reused PAY-0002 and failed)",
+  "status": "PASS",
+  "evidence": "{\"s\":201,\"num\":\"PAY-0003\"}"
+ },
+ {
+  "id": "MR-43",
+  "area": "R223-AUDIT",
+  "title": "P1-02 Regular pay cannot be made inactive while employees are paid from a salary or rate",
+  "status": "PASS",
+  "evidence": "{\"s\":409,\"code\":\"world_payroll_regular_in_use\"}"
+ },
+ {
+  "id": "MR-44",
+  "area": "R223-AUDIT",
+  "title": "P1-03 A component in employees' pay cannot silently change between a percentage and a fixed amount",
+  "status": "PASS",
+  "evidence": "{\"s\":409,\"code\":\"world_payroll_method_in_use\"}"
+ },
+ {
+  "id": "MR-45",
+  "area": "R223-AUDIT",
+  "title": "P1-04 Repeat last pay run never copies a later run backwards (only a run that ended before the new period)",
+  "status": "PASS",
+  "evidence": "{\"s\":409,\"code\":\"world_payroll_no_previous_run\"}"
+ },
+ {
+  "id": "MR-46",
+  "area": "R223-AUDIT",
+  "title": "P1-05 An employee moved from weekly to monthly cannot be paid twice for the same days",
+  "status": "PASS",
+  "evidence": "{\"s\":409,\"code\":\"world_payroll_employee_overlap\",\"error\":\"These employees are already paid for some of these days: Ola Overlap (PAY-0001, 2026-06-01 to 2026-06-07). Reverse or change that run, or choose dates that do not overlap.\"}"
+ },
+ {
+  "id": "MR-47",
+  "area": "R223-AUDIT",
+  "title": "P1-06 A posted run keeps its component names and taxable earnings when the component is later renamed or made non-taxable",
+  "status": "PASS",
+  "evidence": "{\"before\":525000,\"after\":525000,\"name\":\"Meal allowance\",\"register\":525000}"
+ },
+ {
+  "id": "MR-49",
+  "area": "R223-AUDIT",
+  "title": "P1-08 A change to an existing employee always needs its effective date (the API skipped the check without requireEffectiveDate)",
+  "status": "PASS",
+  "evidence": "{\"s\":422,\"code\":\"world_payroll_effective_required\"}"
+ },
+ {
+  "id": "MR-50",
+  "area": "R223-AUDIT",
+  "title": "P1-09 Several changes with the same effective date apply in the order they were saved",
+  "status": "PASS",
+  "evidence": "{\"amount\":541667,\"seq\":\"1,2,3,4,5,6\"}"
+ },
+ {
+  "id": "MR-52",
+  "area": "R223-AUDIT",
+  "title": "P1-11 Inventory settings that are refused do not change the company's reporting framework",
+  "status": "PASS",
+  "evidence": "{\"s\":422,\"code\":\"inventory_requires_accrual\",\"before\":\"not_set\",\"after\":\"not_set\"}"
+ },
+ {
+  "id": "MR-54",
+  "area": "R223-AUDIT",
+  "title": "P1-13 Employees of the earlier Canadian payroll are listed and can be brought into Payroll Set-up (they were silently left out)",
+  "status": "PASS",
+  "evidence": "{\"before\":1,\"s\":201,\"lee\":[\"Lee Legacy\",\"biweekly\",5200000,\"2026-03-01\"],\"after\":0}"
+ },
+ {
+  "id": "MR-55",
+  "area": "R223-AUDIT",
+  "title": "P1-14 Recording net pay clears the liability the run was posted to, even if the default net pay account changes afterwards",
+  "status": "PASS",
+  "evidence": "{\"s\":200,\"clearedPosted\":true}"
+ },
+ {
+  "id": "MR-56",
+  "area": "R223-AUDIT",
+  "title": "P1-15 A pay run cannot list the same employee twice (two rows were written and paid)",
+  "status": "PASS",
+  "evidence": "{\"s\":422,\"code\":\"world_payroll_employee_duplicate\"}"
+ },
+ {
+  "id": "MR-48",
+  "area": "R223-AUDIT",
+  "title": "P1-07 Add employee: \"Pay starts on\" is empty and must be chosen (it defaulted to the start of the books)",
+  "status": "PASS",
+  "evidence": "{\"value\":\"\",\"savedWithoutDate\":0}"
+ },
+ {
+  "id": "MR-53",
+  "area": "R223-AUDIT",
+  "title": "P1-12 Payroll pages have their own routes: Back from Salary Structures returns to Payroll Set-up",
+  "status": "PASS",
+  "evidence": "{\"h1\":\"Payroll Set-up\",\"h2\":\"Salary Structures\",\"h3\":\"Payroll Set-up\",\"hash2\":\"#tegh=world-payroll-components&co=company_7623d0e4d252070ff3\",\"hash3\":\"#tegh=world-payroll-people&co=company_7623d0e4d252070ff3440a\"}"
+ },
+ {
+  "id": "MR-58",
+  "area": "R223-AUDIT",
+  "title": "P2-02 Draft grid: after typing over a calculated amount the ↺ reset shows at once, and reset puts the calculated amount back without saving",
+  "status": "PASS",
+  "evidence": "{\"calc\":\"4800.00\",\"shown\":true,\"after\":\"4800.00\",\"savedByReset\":0}"
+ },
+ {
+  "id": "MR-59",
+  "area": "R223-AUDIT",
+  "title": "P2-03 Draft grid: hours that are not a number are refused on screen and nothing is saved",
+  "status": "PASS",
+  "evidence": "{\"saved\":0,\"toast\":\"Not saved\\nQuinn Hourly: hours must be a number from 0 to 744, with up to two decimals.\",\"totals\":\"Quinn Hourly: hours must be a number from 0 to 744, with up to two decimals.\"}"
+ },
+ {
+  "id": "MR-60",
+  "area": "R223-AUDIT",
+  "title": "P2-04 Payroll Registers: a period, an employee filter, Export CSV and Print (only the current year, no export)",
+  "status": "PASS",
+  "evidence": "{\"from\":true,\"to\":true,\"emp\":true,\"csv\":true,\"print\":true}"
+ },
+ {
+  "id": "MR-64",
+  "area": "R223-AUDIT",
+  "title": "P2-08 Add pay component shows the date it takes effect from",
+  "status": "PASS",
+  "evidence": "{\"dateFields\":1}"
+ },
+ {
+  "id": "MR-63",
+  "area": "R223-AUDIT",
+  "title": "P2-07 Day Book: the source link of a payroll journal opens that pay run (it opened the old Canadian payroll history)",
+  "status": "PASS",
+  "evidence": "{\"exported\":true,\"h\":[\"Pay Runs\",\"PAY-0001 · Monthly · Sep 1, 2026 – Sep 30, 2026 · Posted\"],\"journal\":\"journal_b7bc3d36f94f49479d5b1d501eb2f2e7\"}"
+ },
+ {
+  "id": "MR-61",
+  "area": "R223-AUDIT",
+  "title": "P2-05 Stocked Items: Edit opens a form for unit, reorder level and tracking (it was a browser prompt for the reorder level only)",
+  "status": "PASS",
+  "evidence": "{\"prompted\":false,\"fields\":3}"
+ },
+ {
+  "id": "MR-51",
+  "area": "R223-AUDIT",
+  "title": "P1-10 Add a product: a bad reorder level is refused before anything is saved (the product was created and the screen said Not saved)",
+  "status": "PASS",
+  "evidence": "{\"productsCreated\":0}"
+ },
+ {
+  "id": "MR-62",
+  "area": "R223-AUDIT",
+  "title": "P2-06 Product Activity no longer says Tegh does not track stock (the Inventory module does)",
+  "status": "PASS",
+  "evidence": "{\"stale\":false}"
+ },
+ {
+  "id": "MR-57",
+  "area": "R223-AUDIT",
+  "title": "P2-01 Add the first employee: the preview shows regular pay from the salary before any component exists (it showed 0.00)",
+  "status": "PASS",
+  "evidence": "{\"totals\":\"Monthly · Regular pay $5,000.00 · Gross $5,000.00 · Deductions $0.00 · Net pay $5,000.00 · Employer contributions $0.00\"}"
+ },
+ {
+  "id": "MR-R223-JS",
+  "area": "R223-AUDIT",
+  "title": "No JavaScript errors on the R223 payroll and inventory screens",
+  "status": "PASS",
+  "evidence": "[]"
+ }
+]

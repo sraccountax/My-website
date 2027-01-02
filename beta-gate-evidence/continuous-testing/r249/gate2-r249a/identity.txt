@@ -1,0 +1,4 @@
+zip: /srv/gate/Tegh-test-r249.zip
+40363d223ee9c94f758b6960dfd00dda7fabcde728f6805fca1007768036471c  /srv/gate/Tegh-test-r249.zip
+tag: r249a
+FILE-MANIFEST: all 505 entries OK

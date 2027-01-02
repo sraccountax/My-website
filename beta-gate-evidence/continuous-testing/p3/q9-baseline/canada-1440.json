@@ -1,0 +1,456 @@
+{
+ "company": "company_15fee6b2056720ecb3c9cfdf07ba95b4",
+ "width": 1440,
+ "scheme": "light",
+ "repeat": 3,
+ "screens": {
+  "Banking › Upload Statement": {
+   "median": 308,
+   "runs": [
+    1205,
+    286,
+    308
+   ]
+  },
+  "Banking › Match and Post": {
+   "median": 1548,
+   "runs": [
+    1548,
+    1444,
+    1825
+   ]
+  },
+  "Banking › Reconcile Account": {
+   "median": 2132,
+   "runs": [
+    2065,
+    2132,
+    2247
+   ]
+  },
+  "Banking › Bank Accounts": {
+   "median": 251,
+   "runs": [
+    251,
+    217,
+    271
+   ]
+  },
+  "Banking › Transactions Report": {
+   "median": 925,
+   "runs": [
+    931,
+    925,
+    912
+   ]
+  },
+  "Banking › Bank General Ledger": {
+   "median": 460,
+   "runs": [
+    460,
+    337,
+    656
+   ]
+  },
+  "Banking › Bank Reconciliation": {
+   "median": 258,
+   "runs": [
+    275,
+    228,
+    258
+   ]
+  },
+  "Receivables › Create Customer": {
+   "median": 656,
+   "runs": [
+    567,
+    685,
+    656
+   ]
+  },
+  "Receivables › Products": {
+   "median": 221,
+   "runs": [
+    303,
+    221,
+    209
+   ]
+  },
+  "Receivables › Sales Orders": {
+   "median": 142,
+   "runs": [
+    176,
+    142,
+    140
+   ]
+  },
+  "Receivables › Customer Invoices": {
+   "median": 416,
+   "runs": [
+    416,
+    436,
+    397
+   ]
+  },
+  "Receivables › Payments": {
+   "median": 1551,
+   "runs": [
+    1510,
+    1551,
+    1761
+   ]
+  },
+  "Receivables › Collection Drafts": {
+   "median": 328,
+   "runs": [
+    411,
+    248,
+    328
+   ]
+  },
+  "Receivables › Customers": {
+   "median": 517,
+   "runs": [
+    507,
+    517,
+    563
+   ]
+  },
+  "Receivables › Invoice Register": {
+   "median": 1335,
+   "runs": [
+    1335,
+    1677,
+    1087
+   ]
+  },
+  "Receivables › Customer Ledgers": {
+   "median": 1876,
+   "runs": [
+    2166,
+    1876,
+    1763
+   ]
+  },
+  "Receivables › Receivable Ageing": {
+   "median": 761,
+   "runs": [
+    761,
+    647,
+    858
+   ]
+  },
+  "Receivables › AR Trial Balance": {
+   "median": 317,
+   "runs": [
+    346,
+    315,
+    317
+   ]
+  },
+  "Payables › Create Vendor": {
+   "median": 570,
+   "runs": [
+    607,
+    554,
+    570
+   ]
+  },
+  "Payables › Products": {
+   "median": 536,
+   "runs": [
+    536,
+    588,
+    221
+   ]
+  },
+  "Payables › Purchase Orders": {
+   "median": 158,
+   "runs": [
+    476,
+    158,
+    156
+   ]
+  },
+  "Payables › Vendor Invoices": {
+   "median": 326,
+   "runs": [
+    325,
+    453,
+    326
+   ]
+  },
+  "Payables › Invoice Intelligence": {
+   "median": 491,
+   "runs": [
+    548,
+    491,
+    397
+   ]
+  },
+  "Payables › Payments": {
+   "median": 1329,
+   "runs": [
+    1329,
+    1079,
+    1741
+   ]
+  },
+  "Payables › Document Intake": {
+   "median": 615,
+   "runs": [
+    615,
+    619,
+    232
+   ]
+  },
+  "Payables › Vendors": {
+   "median": 502,
+   "runs": [
+    502,
+    452,
+    1260
+   ]
+  },
+  "Payables › Invoice Register": {
+   "median": 799,
+   "runs": [
+    799,
+    719,
+    807
+   ]
+  },
+  "Payables › Vendor Ledgers": {
+   "median": 671,
+   "runs": [
+    1128,
+    671,
+    664
+   ]
+  },
+  "Payables › Payable Ageing": {
+   "median": 604,
+   "runs": [
+    412,
+    604,
+    880
+   ]
+  },
+  "Payables › AP Trial Balance": {
+   "median": 229,
+   "runs": [
+    229,
+    223,
+    428
+   ]
+  },
+  "Inventory › Stocked Items": {
+   "median": 520,
+   "runs": [
+    520,
+    218,
+    546
+   ]
+  },
+  "Inventory › Stock Counts": {
+   "median": 237,
+   "runs": [
+    167,
+    549,
+    237
+   ]
+  },
+  "Inventory › Stock Transfers": {
+   "median": 149,
+   "runs": [
+    149,
+    151,
+    142
+   ]
+  },
+  "Inventory › Stock Adjustments": {
+   "median": 199,
+   "runs": [
+    199,
+    218,
+    168
+   ]
+  },
+  "Inventory › Inventory Write-downs": {
+   "median": 156,
+   "runs": [
+    516,
+    144,
+    156
+   ]
+  },
+  "Inventory › Purchase Orders": {
+   "median": 207,
+   "runs": [
+    207,
+    149,
+    517
+   ]
+  },
+  "Inventory › Sales Orders": {
+   "median": 163,
+   "runs": [
+    163,
+    500,
+    144
+   ]
+  },
+  "Inventory › Inventory Settings": {
+   "median": 149,
+   "runs": [
+    142,
+    149,
+    169
+   ]
+  },
+  "Inventory › Inventory Valuation": {
+   "median": 167,
+   "runs": [
+    154,
+    167,
+    180
+   ]
+  },
+  "Inventory › Stock Movement History": {
+   "median": 142,
+   "runs": [
+    142,
+    141,
+    164
+   ]
+  },
+  "Inventory › Cost of Goods Sold and Gross Margin": {
+   "median": 422,
+   "runs": [
+    422,
+    157,
+    455
+   ]
+  },
+  "Inventory › Stock Movements Log": {
+   "median": 149,
+   "runs": [
+    149,
+    497,
+    145
+   ]
+  },
+  "Inventory › Product Activity": {
+   "median": 248,
+   "runs": [
+    235,
+    806,
+    248
+   ]
+  },
+  "General ledger › Journal Entry": {
+   "median": 351,
+   "runs": [
+    351,
+    314,
+    359
+   ]
+  },
+  "General ledger › Day Book": {
+   "median": 2437,
+   "runs": [
+    2322,
+    2437,
+    2474
+   ]
+  },
+  "General ledger › General Ledger": {
+   "median": 195,
+   "runs": [
+    1019,
+    195,
+    169
+   ]
+  },
+  "General ledger › Trial Balance": {
+   "median": 568,
+   "runs": [
+    499,
+    660,
+    568
+   ]
+  },
+  "Payroll › Payroll Set-up": {
+   "median": 203,
+   "runs": [
+    199,
+    240,
+    203
+   ]
+  },
+  "Payroll › Salary Structures": {
+   "median": 273,
+   "runs": [
+    476,
+    273,
+    190
+   ]
+  },
+  "Payroll › Pay Runs": {
+   "median": 303,
+   "runs": [
+    301,
+    647,
+    303
+   ]
+  },
+  "Payroll › Payroll Registers": {
+   "median": 269,
+   "runs": [
+    269,
+    244,
+    685
+   ]
+  },
+  "Advanced accounting › Budgets": {
+   "median": 513,
+   "runs": [
+    526,
+    513,
+    404
+   ]
+  },
+  "Advanced accounting › Fixed Assets": {
+   "median": 437,
+   "runs": [
+    584,
+    437,
+    390
+   ]
+  },
+  "Advanced accounting › Recurring": {
+   "median": 1050,
+   "runs": [
+    1050,
+    1164,
+    958
+   ]
+  },
+  "Advanced accounting › Analytics": {
+   "median": 453,
+   "runs": [
+    416,
+    501,
+    453
+   ]
+  },
+  "Advanced accounting › Collections": {
+   "median": 3102,
+   "runs": [
+    3061,
+    3307,
+    3102
+   ]
+  }
+ }
+}

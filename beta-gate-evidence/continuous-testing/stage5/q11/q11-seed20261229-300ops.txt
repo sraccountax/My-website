@@ -1,0 +1,4 @@
+PASS     Q11-04     Tamper control: an invariant catches each deliberate corruption, and the books are clean a | invoice balance -1 cent: caught (I3); journal line debit +1 cent: caught (I1,I2,I7,I11); vendor invoice balance -1 cent: caught (I4); after undo clean
+PASS     Q11-01     300 random operations (seed 20261229): every invariant holds after each of 12 batches (I1  | 75 invoices, 58 vendor invoices, 76 payments, 268 journal entries; ops {"invoice":{"ok":75,"refused":0},"journal":{"ok":34,"refused":0},"credit":{"ok":12,"refused":4},"voidInv":{"ok":13,"refused":0},"
+PASS     Q11-02     Every overpayment and every unbalanced journal is refused; no server error (5xx) in any op | none
+PASS     Q11-03     No other company's ledger changed (hash of every other company's journal lines before and  | before 06086370157e after 06086370157e

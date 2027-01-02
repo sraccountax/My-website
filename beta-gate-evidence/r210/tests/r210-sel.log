@@ -1,0 +1,101 @@
+=== 62-in1 22:30
+FAIL     IN-01      Switch Off: the sign-in screen offers no edition, and choosing India at sign-in is refused | {"pub":"off","india":[200,null],"canada":"CA"}
+FAIL     IN-02      Switch "Platform owner only": the platform owner signs in to India; another person choosin | {"edition":"CA","companies":155,"states":36,"editor":"allowed"}
+FAIL     IN-05      Editions never mix: India sign-in cannot open a Canadian company; Canada sign-in cannot op | {"indiaOpensCanada":[200,null],"canadaOpensIndia":[200,null],"canadaListsIndia":true,"indiaList":156}
+FAIL     UI-01      Sign-in screen: with the switch on "Platform owner only" the Edition choice appears only o | page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#sr-login-form [name=edition]') to be visible[22m
+
+FAIL     UI-02      India menus have no Canadian payroll items (IN-5 adds India payroll), GIFI, Tax Code Repor | page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#sr-login-form [name=edition]') to be visible[22m
+
+FAIL     UI-03      Money and dates in the India edition: ₹ with Indian digit grouping and DD-MM-YYYY | page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#sr-login-form [name=edition]') to be visible[22m
+
+FAIL     UI-04      No Canadian wording, $ amounts or CAD on the India screens (Dashboard, chart, customers, i | page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#sr-login-form [name=edition]') to be visible[22m
+
+=== 63-in2 22:32
+FAIL     IN2-06     GST registrations: another PAN is refused for the company; a second state is added; a chan | {"foreign":"india_gstin_pan","badCheck":"india_field_invalid","noDate":"india_field_required","old":"superseded|2026-10-31","nw":"active|inrec_079dd72b5662e3351432b3114f31cd65","stale":"india_record_s
+FAIL     UI-01      India Masters page: in Settings for the India company only; profile, records and rules tab | page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#sr-login-form [name=edition]') to be visible[22m
+
+=== 65-in3 22:32
+FAIL     UI-01      India Masters › GST codes lists the codes made from rules; the GST Summary page shows the  | page.selectOption: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#sr-login-form [name=edition]')[22m
+
+FAIL     UI-02      Invoice form: the place of supply follows the customer; an out-of-state customer lists onl | page.selectOption: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#sr-login-form [name=edition]')[22m
+
+=== 66-in4 22:34
+FAIL     UI-01      GST Returns page (India): GSTR-1 tables show the B2B, B2C and export rows; GSTR-3B shows t | page.selectOption: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#sr-login-form [name=edition]')[22m
+
+FAIL     UI-02      GSTR-2B tab: the reconciliation lists matched, differing and missing documents with counts | page.selectOption: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#sr-login-form [name=edition]')[22m
+
+=== 67-in5 22:35
+FAIL     UI-01      India payroll screens: the Payroll menu offers Pay Runs, Salary Structures and Payroll Reg | page.selectOption: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#sr-login-form [name=edition]')[22m
+
+=== 68-in6 22:35
+FAIL     UI-01      TDS and TCS page: the register lists the deductions with PAN and quarter; India Home shows | page.selectOption: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#sr-login-form [name=edition]')[22m
+
+=== 69-in7 22:36
+FAIL     UI-01      First company of an India sign-in: the India form replaces the Canadian wizard (every time | page.selectOption: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#sr-login-form [name=edition]')[22m
+
+FAIL     UI-02      In the app: Company details shows the registrations and edits in place; the customer form  | page.selectOption: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#sr-login-form [name=edition]')[22m
+
+=== 55-r181 22:37
+FAIL     FX-01      Switch off (default): a company outside Canada is still kept in CAD, and auth/me reports t | auth/me off; INR company 201 undefined
+=== 74-r196 22:38
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.selectOption: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#sr-login-form [name=edition]')[22m
+
+    at /srv/gate/t/74-r196.mjs:38:11 {
+  log: [ "  - waiting for locator('#sr-login-form [name=edition]')" ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.5
+=== 76-r198 22:38
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.selectOption: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#sr-login-form [name=edition]')[22m
+
+    at /srv/gate/t/76-r198.mjs:141:11 {
+  log: [ "  - waiting for locator('#sr-login-form [name=edition]')" ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.5
+=== 77-r199 22:39
+FAIL     R199-02    India details (PAN, GSTIN, constitution) on a Canada-edition company request are refused w | 201 undefined "undefined" companies 0->1
+FAIL     R199-05    The Users page offers only the signed-in edition's companies (Canada sign-in: no India com | Canada sign-in 226 companies (CA,IN); India sign-in 226 (CA,IN)
+=== 78-r200 22:40
+FAIL     UI-01      No menu item and no group sections for a person with two companies: Settings, Company Deta | {"noApi":true,"noMenu":true,"seen":{"companyDetails":{"host":0,"ic":false},"invoiceRegister":{"host":0,"ic":false},"monthEnd":{"host":0,"ic":false}},"errs":["api 422 native-agent%2Fmonth-end-attestati
+SEL-DONE

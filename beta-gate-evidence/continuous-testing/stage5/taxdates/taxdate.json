@@ -1,0 +1,65 @@
+[
+ {
+  "id": "TD-01",
+  "area": "TAXDATE",
+  "title": "Schedule ON HST 13% → 15% from 2026-10-15 (server today 2026-10-01); the code lists it as scheduled and today's rate is unchanged",
+  "status": "PASS",
+  "evidence": "status 201; change {\"effectiveFrom\":\"2026-10-15\",\"inEffect\":false,\"components\":[{\"name\":\"HST\",\"rateMpct\":15000}]}; today's HST 13000"
+ },
+ {
+  "id": "TD-02",
+  "area": "TAXDATE",
+  "title": "When the date arrives (moved to 2026-09-26): invoice dated the day before = $1,000 + 13% = $1,130.00; on the date and today = $1,000 + 15% = $1,150.00",
+  "status": "PASS",
+  "evidence": "2026-09-25: 13000/113000; 2026-09-26: 15000/115000; 2026-10-01: 15000/115000; code now shows HST 15000, change in effect true"
+ },
+ {
+  "id": "TD-03",
+  "area": "TAXDATE",
+  "title": "The 15% invoice posts $150.00 to 2100 GST/HST Payable, saves the 15% rate on the document, and the ledger balances",
+  "status": "PASS",
+  "evidence": "2100 credit 15000; unbalanced entries 0; saved tax rows HST:15000:15000"
+ },
+ {
+  "id": "TD-04",
+  "area": "TAXDATE",
+  "title": "Refused: a change dated today or earlier, a tax that is not in the code, a rate over 50%, and a second rate for the same tax on one date",
+  "status": "PASS",
+  "evidence": "422 tax_rate_change_date_invalid; 422 tax_rate_change_component_unknown; 422 tax_code_rate_invalid; 422 tax_rate_change_components_invalid"
+ },
+ {
+  "id": "TD-05",
+  "area": "TAXDATE",
+  "title": "Company isolation: another company cannot schedule or cancel a change on this code, and its own codes are unaffected",
+  "status": "PASS",
+  "evidence": "schedule 404, cancel 404; their codes with changes 0; changes on this code 1"
+ },
+ {
+  "id": "TD-06",
+  "area": "TAXDATE",
+  "title": "Cancel a scheduled change: it disappears from the code; cancelling again finds nothing",
+  "status": "PASS",
+  "evidence": "cancel 200, again 404 tax_rate_change_not_found; changes left 2026-09-26"
+ },
+ {
+  "id": "TD-07",
+  "area": "TAXDATE",
+  "title": "A change in effect since 2026-09-11: vendor invoices dated before it use 13%, from it 14%, and from 2026-09-26 the 15% change",
+  "status": "PASS",
+  "evidence": "2026-09-10: 13000/113000; 2026-09-11: 14000/114000; 2026-10-01: 15000/115000"
+ },
+ {
+  "id": "TD-08",
+  "area": "TAXDATE",
+  "title": "Editing the code's rate while a change is in effect edits today's rate (the change) and keeps the original 13% for earlier dates; a past change cannot be cancelled",
+  "status": "PASS",
+  "evidence": "save 200; original 13000, latest change in effect (2026-09-26) 14500, earlier change 14000; invoice 2026-09-10 13000/113000, 2026-10-01 14500/114500; cancel past 422 tax_rate_change_date_invalid"
+ },
+ {
+  "id": "TD-09",
+  "area": "TAXDATE",
+  "title": "Backup export includes the rate changes and a restore into a new company brings them back; the audit log records schedule and cancel",
+  "status": "PASS",
+  "evidence": "export 200, archive mentions 2; restore 201; restored changes 2026-09-11:14000,2026-09-26:14500 (source 2026-09-11:14000,2026-09-26:14500); audit tax_code.rate_scheduled,tax_code.rate_unscheduled"
+ }
+]

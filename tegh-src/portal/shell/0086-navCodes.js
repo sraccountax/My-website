@@ -1,0 +1,1 @@
+  const navCodes={'Dashboard':'home','Receivables':'receivables','Payables':'payables','Inventory':'inventory','Payroll':'payroll','Banking':'banking','General ledger':'ledger','Advanced accounting':'advanced','Reports':'reports','My account':'settings'};

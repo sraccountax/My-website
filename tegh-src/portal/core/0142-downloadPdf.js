@@ -1,0 +1,5 @@
+  function downloadPdf(filename,title,headers,rows){return (async()=>{try{if(!window.TeghProfessionalOutput?.pdfReport)throw Error('The report exporter is unavailable. Reload this page and try again.');triggerDownload(await window.TeghProfessionalOutput.pdfReport(registerReportOutput(title,headers,rows)),filename.replace(/\.pdf$/i,'')+'.pdf')}catch(error){toast('PDF download unavailable',userFacingError(error),'error')}})()}
+
+  function glEntryLabel(id){return id?'Posted To General Ledger':'Not Posted To General Ledger'}
+  function glEntryMarkup(id,source,transactionNumber=''){return id?`<span class="srp-gl-ref"><code>${esc(transactionNumber||'Posted')}</code><small>${esc(source)} · Posted To General Ledger</small></span>`:`<span class="srp-gl-ref muted"><code>${esc(transactionNumber||'Not posted')}</code><small>${esc(source)} · Not Posted To General Ledger</small></span>`}
+  function transactionRefMarkup(transactionNumber,journalEntryId,source){return glEntryMarkup(journalEntryId,source,transactionNumber||'')}

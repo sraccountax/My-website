@@ -1,0 +1,344 @@
+[
+ {
+  "where": "Banking › Upload Statement",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Banking › Match and Post",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Banking › Reconcile Account",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Banking › Bank Accounts",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Banking › Transactions Report",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Banking › Bank General Ledger",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Banking › Bank Reconciliation",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Receivables › Create Customer",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Receivables › Products",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Receivables › Sales Orders",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Receivables › Customer Invoices",
+  "pixels": 212,
+  "share": 0.00016,
+  "result": "small"
+ },
+ {
+  "where": "Receivables › Payments",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Receivables › Collection Drafts",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Receivables › Customers",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Receivables › Invoice Register",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Receivables › Customer Ledgers",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Receivables › Receivable Ageing",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Receivables › AR Trial Balance",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Payables › Create Vendor",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Payables › Products",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Payables › Purchase Orders",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Payables › Vendor Invoices",
+  "pixels": 532,
+  "share": 0.00041,
+  "result": "small"
+ },
+ {
+  "where": "Payables › Invoice Intelligence",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Payables › Payments",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Payables › TDS and TCS",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Payables › Document Intake",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Payables › Vendors",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Payables › Invoice Register",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Payables › Vendor Ledgers",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Payables › Payable Ageing",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Payables › AP Trial Balance",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Inventory › Stocked Items",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Inventory › Stock Counts",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Inventory › Stock Transfers",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Inventory › Stock Adjustments",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Inventory › Inventory Write-downs",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Inventory › Purchase Orders",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Inventory › Sales Orders",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Inventory › Inventory Settings",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Inventory › Inventory Valuation",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Inventory › Stock Movement History",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Inventory › Cost of Goods Sold and Gross Margin",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Inventory › Stock Movements Log",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Inventory › Product Activity",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "General ledger › Journal Entry",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "General ledger › Day Book",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "General ledger › General Ledger",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "General ledger › Trial Balance",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Payroll › Payroll Set-up",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Payroll › Salary Structures",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Payroll › Pay Runs",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Payroll › Payroll Registers",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Advanced accounting › Budgets",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Advanced accounting › Fixed Assets",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Advanced accounting › Recurring",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Advanced accounting › Analytics",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ },
+ {
+  "where": "Advanced accounting › Collections",
+  "pixels": 0,
+  "share": 0,
+  "result": "same"
+ }
+]

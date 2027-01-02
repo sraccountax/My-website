@@ -1,0 +1,9 @@
+PASS     V-011      Northwind: Trial Balance after 5000 invoices, 2000 bills, 4890 payments and 400 journals e | 200 in 608 ms; 14 accounts; debits $83,162,478.27 credits $83,162,478.27; all equal
+PASS     V-012      Northwind: customer and vendor balances (400 customers, 150 vendors) add up to the open re | AR $24,439,946.44 (expected $24,439,946.44, GL 1200 $24,439,946.44) in 317 ms; AP $1,987,690.34 (expected $1,987,690.34, GL 2050 $1,987,690.34) in 260 ms
+PASS     V-013      Northwind: Profit and Loss net income equals revenue less expenses summed independently; B | net income $67,832,249.10 expected $67,832,249.10; balance sheet 200 in 1053 ms; P&L 200 in 375 ms
+PASS     V-014      Northwind: the Trial Balance and party balances each answer in under 10 seconds | GL 608 ms, receivables 317 ms, payables 260 ms
+PASS     V-021      Lakeshore: Trial Balance after 1500 invoices, 600 bills, 1483 payments and 150 journals eq | 200 in 94 ms; 14 accounts; debits $26,062,593.45 credits $26,062,593.45; all equal
+PASS     V-022      Lakeshore: customer and vendor balances (150 customers, 60 vendors) add up to the open rec | AR $7,498,410.37 (expected $7,498,410.37, GL 1200 $7,498,410.37) in 109 ms; AP $623,457.16 (expected $623,457.16, GL 2050 $623,457.16) in 49 ms
+PASS     V-023      Lakeshore: Profit and Loss net income equals revenue less expenses summed independently; B | net income $21,127,851.34 expected $21,127,851.34; balance sheet 200 in 279 ms; P&L 200 in 33 ms
+PASS     V-024      Lakeshore: the Trial Balance and party balances each answer in under 10 seconds | GL 94 ms, receivables 109 ms, payables 49 ms
+PASS     P-01       Northwind: the complete output of all 22 report definitions (registers, ledgers, Bank Gene | general-ledger 200 588 ms; gl-account-ledger 200 676 ms; audit-history 200 23 ms; tax-summary 200 189 ms; currency-exposure 200 47 ms; reconciliation-summary 200 22 ms; ar-ageing 200 659 ms; ap-ageing

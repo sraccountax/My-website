@@ -1,0 +1,4412 @@
+[
+    {
+        "route": "",
+        "expect": null
+    },
+    {
+        "route": "public/operator",
+        "expect": [
+            "handle_public_operator",
+            []
+        ]
+    },
+    {
+        "route": "public/operator/",
+        "expect": null
+    },
+    {
+        "route": "public/operator/x",
+        "expect": null
+    },
+    {
+        "route": "public/operator/x/y",
+        "expect": null
+    },
+    {
+        "route": "public/operatorz",
+        "expect": null
+    },
+    {
+        "route": "site/public",
+        "expect": [
+            "handle_site_public",
+            []
+        ]
+    },
+    {
+        "route": "site/public/",
+        "expect": null
+    },
+    {
+        "route": "site/public/x",
+        "expect": null
+    },
+    {
+        "route": "site/public/x/y",
+        "expect": null
+    },
+    {
+        "route": "site/publicz",
+        "expect": null
+    },
+    {
+        "route": "site/policy",
+        "expect": [
+            "handle_site_policy_public",
+            []
+        ]
+    },
+    {
+        "route": "site/policy/",
+        "expect": null
+    },
+    {
+        "route": "site/policy/x",
+        "expect": null
+    },
+    {
+        "route": "site/policy/x/y",
+        "expect": null
+    },
+    {
+        "route": "site/policyz",
+        "expect": null
+    },
+    {
+        "route": "auth/feature-catalog",
+        "expect": [
+            "handle_public_feature_catalog",
+            []
+        ]
+    },
+    {
+        "route": "auth/feature-catalog/",
+        "expect": null
+    },
+    {
+        "route": "auth/feature-catalog/x",
+        "expect": null
+    },
+    {
+        "route": "auth/feature-catalog/x/y",
+        "expect": null
+    },
+    {
+        "route": "auth/feature-catalogz",
+        "expect": null
+    },
+    {
+        "route": "auth/security",
+        "expect": [
+            "handle_auth_security",
+            []
+        ]
+    },
+    {
+        "route": "auth/security/",
+        "expect": null
+    },
+    {
+        "route": "auth/security/x",
+        "expect": null
+    },
+    {
+        "route": "auth/security/x/y",
+        "expect": null
+    },
+    {
+        "route": "auth/securityz",
+        "expect": null
+    },
+    {
+        "route": "auth/setup",
+        "expect": [
+            "handle_setup",
+            []
+        ]
+    },
+    {
+        "route": "auth/setup/",
+        "expect": null
+    },
+    {
+        "route": "auth/setup/x",
+        "expect": null
+    },
+    {
+        "route": "auth/setup/x/y",
+        "expect": null
+    },
+    {
+        "route": "auth/setupz",
+        "expect": null
+    },
+    {
+        "route": "auth/login",
+        "expect": [
+            "handle_login",
+            []
+        ]
+    },
+    {
+        "route": "auth/login/",
+        "expect": null
+    },
+    {
+        "route": "auth/login/x",
+        "expect": null
+    },
+    {
+        "route": "auth/login/x/y",
+        "expect": null
+    },
+    {
+        "route": "auth/loginz",
+        "expect": null
+    },
+    {
+        "route": "auth/register",
+        "expect": [
+            "handle_register",
+            []
+        ]
+    },
+    {
+        "route": "auth/register/",
+        "expect": null
+    },
+    {
+        "route": "auth/register/x",
+        "expect": null
+    },
+    {
+        "route": "auth/register/x/y",
+        "expect": null
+    },
+    {
+        "route": "auth/registerz",
+        "expect": null
+    },
+    {
+        "route": "auth/me",
+        "expect": [
+            "handle_me",
+            []
+        ]
+    },
+    {
+        "route": "auth/me/",
+        "expect": null
+    },
+    {
+        "route": "auth/me/x",
+        "expect": null
+    },
+    {
+        "route": "auth/me/x/y",
+        "expect": null
+    },
+    {
+        "route": "auth/mez",
+        "expect": null
+    },
+    {
+        "route": "auth/client-incident",
+        "expect": [
+            "handle_client_incident",
+            []
+        ]
+    },
+    {
+        "route": "auth/client-incident/",
+        "expect": null
+    },
+    {
+        "route": "auth/client-incident/x",
+        "expect": null
+    },
+    {
+        "route": "auth/client-incident/x/y",
+        "expect": null
+    },
+    {
+        "route": "auth/client-incidentz",
+        "expect": null
+    },
+    {
+        "route": "auth/logout",
+        "expect": [
+            "handle_logout",
+            []
+        ]
+    },
+    {
+        "route": "auth/logout/",
+        "expect": null
+    },
+    {
+        "route": "auth/logout/x",
+        "expect": null
+    },
+    {
+        "route": "auth/logout/x/y",
+        "expect": null
+    },
+    {
+        "route": "auth/logoutz",
+        "expect": null
+    },
+    {
+        "route": "auth/profile",
+        "expect": [
+            "handle_update_profile",
+            []
+        ]
+    },
+    {
+        "route": "auth/profile/",
+        "expect": null
+    },
+    {
+        "route": "auth/profile/x",
+        "expect": null
+    },
+    {
+        "route": "auth/profile/x/y",
+        "expect": null
+    },
+    {
+        "route": "auth/profilez",
+        "expect": null
+    },
+    {
+        "route": "auth/change-password",
+        "expect": [
+            "handle_change_password",
+            []
+        ]
+    },
+    {
+        "route": "auth/change-password/",
+        "expect": null
+    },
+    {
+        "route": "auth/change-password/x",
+        "expect": null
+    },
+    {
+        "route": "auth/change-password/x/y",
+        "expect": null
+    },
+    {
+        "route": "auth/change-passwordz",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/status",
+        "expect": [
+            "handle_mfa_status",
+            []
+        ]
+    },
+    {
+        "route": "auth/mfa/status/",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/status/x",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/status/x/y",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/statusz",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/enroll-begin",
+        "expect": [
+            "handle_mfa_enroll_begin",
+            []
+        ]
+    },
+    {
+        "route": "auth/mfa/enroll-begin/",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/enroll-begin/x",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/enroll-begin/x/y",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/enroll-beginz",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/enroll-confirm",
+        "expect": [
+            "handle_mfa_enroll_confirm",
+            []
+        ]
+    },
+    {
+        "route": "auth/mfa/enroll-confirm/",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/enroll-confirm/x",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/enroll-confirm/x/y",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/enroll-confirmz",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/verify",
+        "expect": [
+            "handle_mfa_verify",
+            []
+        ]
+    },
+    {
+        "route": "auth/mfa/verify/",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/verify/x",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/verify/x/y",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/verifyz",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/email-send",
+        "expect": [
+            "handle_mfa_email_send",
+            []
+        ]
+    },
+    {
+        "route": "auth/mfa/email-send/",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/email-send/x",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/email-send/x/y",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/email-sendz",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/devices",
+        "expect": [
+            "handle_mfa_devices",
+            []
+        ]
+    },
+    {
+        "route": "auth/mfa/devices/",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/devices/x",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/devices/x/y",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/devicesz",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/disable",
+        "expect": [
+            "handle_mfa_disable",
+            []
+        ]
+    },
+    {
+        "route": "auth/mfa/disable/",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/disable/x",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/disable/x/y",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/disablez",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/recovery-codes",
+        "expect": [
+            "handle_mfa_recovery_regenerate",
+            []
+        ]
+    },
+    {
+        "route": "auth/mfa/recovery-codes/",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/recovery-codes/x",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/recovery-codes/x/y",
+        "expect": null
+    },
+    {
+        "route": "auth/mfa/recovery-codesz",
+        "expect": null
+    },
+    {
+        "route": "startup/migration-preflight",
+        "expect": [
+            "handle_tegh_notes_r67_preflight",
+            []
+        ]
+    },
+    {
+        "route": "startup/migration-preflight/",
+        "expect": null
+    },
+    {
+        "route": "startup/migration-preflight/x",
+        "expect": null
+    },
+    {
+        "route": "startup/migration-preflight/x/y",
+        "expect": null
+    },
+    {
+        "route": "startup/migration-preflightz",
+        "expect": null
+    },
+    {
+        "route": "startup/migration-diagnostic",
+        "expect": [
+            "handle_tegh_notes_r67_diagnostic",
+            []
+        ]
+    },
+    {
+        "route": "startup/migration-diagnostic/",
+        "expect": null
+    },
+    {
+        "route": "startup/migration-diagnostic/x",
+        "expect": null
+    },
+    {
+        "route": "startup/migration-diagnostic/x/y",
+        "expect": null
+    },
+    {
+        "route": "startup/migration-diagnosticz",
+        "expect": null
+    },
+    {
+        "route": "startup/migrate",
+        "expect": [
+            "handle_tegh_notes_r67_upgrade",
+            []
+        ]
+    },
+    {
+        "route": "startup/migrate/",
+        "expect": null
+    },
+    {
+        "route": "startup/migrate/x",
+        "expect": null
+    },
+    {
+        "route": "startup/migrate/x/y",
+        "expect": null
+    },
+    {
+        "route": "startup/migratez",
+        "expect": null
+    },
+    {
+        "route": "startup/schema46-migrate",
+        "expect": [
+            "handle_tegh_schema46_upgrade",
+            []
+        ]
+    },
+    {
+        "route": "startup/schema46-migrate/",
+        "expect": null
+    },
+    {
+        "route": "startup/schema46-migrate/x",
+        "expect": null
+    },
+    {
+        "route": "startup/schema46-migrate/x/y",
+        "expect": null
+    },
+    {
+        "route": "startup/schema46-migratez",
+        "expect": null
+    },
+    {
+        "route": "startup/status",
+        "expect": [
+            "handle_startup_status",
+            [
+                "startup/status"
+            ]
+        ]
+    },
+    {
+        "route": "startup/status/",
+        "expect": null
+    },
+    {
+        "route": "startup/status/x",
+        "expect": null
+    },
+    {
+        "route": "startup/status/x/y",
+        "expect": null
+    },
+    {
+        "route": "startup/statusz",
+        "expect": null
+    },
+    {
+        "route": "startup/prepare",
+        "expect": [
+            "handle_startup_status",
+            [
+                "startup/prepare"
+            ]
+        ]
+    },
+    {
+        "route": "startup/prepare/",
+        "expect": null
+    },
+    {
+        "route": "startup/prepare/x",
+        "expect": null
+    },
+    {
+        "route": "startup/prepare/x/y",
+        "expect": null
+    },
+    {
+        "route": "startup/preparez",
+        "expect": null
+    },
+    {
+        "route": "startup/ai-storage",
+        "expect": [
+            "handle_startup_ai_storage",
+            []
+        ]
+    },
+    {
+        "route": "startup/ai-storage/",
+        "expect": null
+    },
+    {
+        "route": "startup/ai-storage/x",
+        "expect": null
+    },
+    {
+        "route": "startup/ai-storage/x/y",
+        "expect": null
+    },
+    {
+        "route": "startup/ai-storagez",
+        "expect": null
+    },
+    {
+        "route": "workspace/summary",
+        "expect": [
+            "handle_tegh_workspace_summary",
+            []
+        ]
+    },
+    {
+        "route": "workspace/summary/",
+        "expect": null
+    },
+    {
+        "route": "workspace/summary/x",
+        "expect": null
+    },
+    {
+        "route": "workspace/summary/x/y",
+        "expect": null
+    },
+    {
+        "route": "workspace/summaryz",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/list",
+        "expect": [
+            "handle_tegh_bank_register",
+            []
+        ]
+    },
+    {
+        "route": "bank-transactions/list/",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/list/x",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/list/x/y",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/listz",
+        "expect": null
+    },
+    {
+        "route": "native-agent-scheduler",
+        "expect": [
+            "handle_native_agent_scheduler",
+            []
+        ]
+    },
+    {
+        "route": "native-agent-scheduler/",
+        "expect": null
+    },
+    {
+        "route": "native-agent-scheduler/x",
+        "expect": null
+    },
+    {
+        "route": "native-agent-scheduler/x/y",
+        "expect": null
+    },
+    {
+        "route": "native-agent-schedulerz",
+        "expect": null
+    },
+    {
+        "route": "qa-guardian-scheduler",
+        "expect": [
+            "handle_qa_guardian_scheduler",
+            []
+        ]
+    },
+    {
+        "route": "qa-guardian-scheduler/",
+        "expect": null
+    },
+    {
+        "route": "qa-guardian-scheduler/x",
+        "expect": null
+    },
+    {
+        "route": "qa-guardian-scheduler/x/y",
+        "expect": null
+    },
+    {
+        "route": "qa-guardian-schedulerz",
+        "expect": null
+    },
+    {
+        "route": "auth/password-reset-request",
+        "expect": [
+            "handle_password_reset_request",
+            []
+        ]
+    },
+    {
+        "route": "auth/password-reset-request/",
+        "expect": null
+    },
+    {
+        "route": "auth/password-reset-request/x",
+        "expect": null
+    },
+    {
+        "route": "auth/password-reset-request/x/y",
+        "expect": null
+    },
+    {
+        "route": "auth/password-reset-requestz",
+        "expect": null
+    },
+    {
+        "route": "auth/password-reset-details",
+        "expect": [
+            "handle_password_reset_details",
+            []
+        ]
+    },
+    {
+        "route": "auth/password-reset-details/",
+        "expect": null
+    },
+    {
+        "route": "auth/password-reset-details/x",
+        "expect": null
+    },
+    {
+        "route": "auth/password-reset-details/x/y",
+        "expect": null
+    },
+    {
+        "route": "auth/password-reset-detailsz",
+        "expect": null
+    },
+    {
+        "route": "auth/password-reset-complete",
+        "expect": [
+            "handle_password_reset_complete",
+            []
+        ]
+    },
+    {
+        "route": "auth/password-reset-complete/",
+        "expect": null
+    },
+    {
+        "route": "auth/password-reset-complete/x",
+        "expect": null
+    },
+    {
+        "route": "auth/password-reset-complete/x/y",
+        "expect": null
+    },
+    {
+        "route": "auth/password-reset-completez",
+        "expect": null
+    },
+    {
+        "route": "client-view",
+        "expect": [
+            "handle_client_view",
+            [
+                "client-view"
+            ]
+        ]
+    },
+    {
+        "route": "client-view/",
+        "expect": [
+            "handle_client_view",
+            [
+                "client-view/"
+            ]
+        ]
+    },
+    {
+        "route": "client-view/x",
+        "expect": [
+            "handle_client_view",
+            [
+                "client-view/x"
+            ]
+        ]
+    },
+    {
+        "route": "client-view/x/y",
+        "expect": [
+            "handle_client_view",
+            [
+                "client-view/x/y"
+            ]
+        ]
+    },
+    {
+        "route": "client-viewz",
+        "expect": null
+    },
+    {
+        "route": "client-view/z",
+        "expect": [
+            "handle_client_view",
+            [
+                "client-view/z"
+            ]
+        ]
+    },
+    {
+        "route": "onboarding",
+        "expect": [
+            "handle_onboarding",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "onboarding/",
+        "expect": [
+            "handle_onboarding",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "onboarding/x",
+        "expect": [
+            "handle_onboarding",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "onboarding/x/y",
+        "expect": [
+            "handle_onboarding",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "onboardingz",
+        "expect": null
+    },
+    {
+        "route": "onboarding/z",
+        "expect": [
+            "handle_onboarding",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "tax-codes",
+        "expect": [
+            "handle_tax_codes",
+            []
+        ]
+    },
+    {
+        "route": "tax-codes/",
+        "expect": null
+    },
+    {
+        "route": "tax-codes/x",
+        "expect": null
+    },
+    {
+        "route": "tax-codes/x/y",
+        "expect": null
+    },
+    {
+        "route": "tax-codesz",
+        "expect": null
+    },
+    {
+        "route": "dashboard-mappings",
+        "expect": [
+            "handle_dashboard_mappings",
+            []
+        ]
+    },
+    {
+        "route": "dashboard-mappings/",
+        "expect": null
+    },
+    {
+        "route": "dashboard-mappings/x",
+        "expect": null
+    },
+    {
+        "route": "dashboard-mappings/x/y",
+        "expect": null
+    },
+    {
+        "route": "dashboard-mappingsz",
+        "expect": null
+    },
+    {
+        "route": "insights",
+        "expect": [
+            "handle_insights",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "insights/",
+        "expect": [
+            "handle_insights",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "insights/x",
+        "expect": [
+            "handle_insights",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "insights/x/y",
+        "expect": [
+            "handle_insights",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "insightsz",
+        "expect": null
+    },
+    {
+        "route": "insights/z",
+        "expect": [
+            "handle_insights",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "guided/",
+        "expect": [
+            "handle_guided_r163",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "guided",
+        "expect": null
+    },
+    {
+        "route": "guided/x",
+        "expect": [
+            "handle_guided_r163",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "guided/x/y",
+        "expect": [
+            "handle_guided_r163",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "guided/z",
+        "expect": [
+            "handle_guided_r163",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "companies/",
+        "expect": null
+    },
+    {
+        "route": "companies",
+        "expect": [
+            "handle_companies",
+            []
+        ]
+    },
+    {
+        "route": "companies/x",
+        "expect": null
+    },
+    {
+        "route": "companies/x/y",
+        "expect": null
+    },
+    {
+        "route": "companies/z",
+        "expect": null
+    },
+    {
+        "route": "archived",
+        "expect": null
+    },
+    {
+        "route": "archived/",
+        "expect": null
+    },
+    {
+        "route": "archived/x",
+        "expect": null
+    },
+    {
+        "route": "archived/x/y",
+        "expect": null
+    },
+    {
+        "route": "archivedz",
+        "expect": null
+    },
+    {
+        "route": "archive",
+        "expect": null
+    },
+    {
+        "route": "archive/",
+        "expect": null
+    },
+    {
+        "route": "archive/x",
+        "expect": null
+    },
+    {
+        "route": "archive/x/y",
+        "expect": null
+    },
+    {
+        "route": "archivez",
+        "expect": null
+    },
+    {
+        "route": "restore",
+        "expect": null
+    },
+    {
+        "route": "restore/",
+        "expect": null
+    },
+    {
+        "route": "restore/x",
+        "expect": null
+    },
+    {
+        "route": "restore/x/y",
+        "expect": null
+    },
+    {
+        "route": "restorez",
+        "expect": null
+    },
+    {
+        "route": "deletion-request",
+        "expect": null
+    },
+    {
+        "route": "deletion-request/",
+        "expect": null
+    },
+    {
+        "route": "deletion-request/x",
+        "expect": null
+    },
+    {
+        "route": "deletion-request/x/y",
+        "expect": null
+    },
+    {
+        "route": "deletion-requestz",
+        "expect": null
+    },
+    {
+        "route": "deletion-request/cancel",
+        "expect": null
+    },
+    {
+        "route": "deletion-request/cancel/",
+        "expect": null
+    },
+    {
+        "route": "deletion-request/cancel/x",
+        "expect": null
+    },
+    {
+        "route": "deletion-request/cancel/x/y",
+        "expect": null
+    },
+    {
+        "route": "deletion-request/cancelz",
+        "expect": null
+    },
+    {
+        "route": "companiesz",
+        "expect": null
+    },
+    {
+        "route": "ledger-currency/",
+        "expect": [
+            "handle_ledger_currency_r211",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "ledger-currency",
+        "expect": null
+    },
+    {
+        "route": "ledger-currency/x",
+        "expect": [
+            "handle_ledger_currency_r211",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "ledger-currency/x/y",
+        "expect": [
+            "handle_ledger_currency_r211",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "ledger-currency/z",
+        "expect": [
+            "handle_ledger_currency_r211",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "documents/trade",
+        "expect": [
+            "handle_trade_documents_r213",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "documents/trade/",
+        "expect": [
+            "handle_trade_documents_r213",
+            [
+                "/"
+            ]
+        ]
+    },
+    {
+        "route": "documents/trade/x",
+        "expect": [
+            "handle_trade_documents_r213",
+            [
+                "/x"
+            ]
+        ]
+    },
+    {
+        "route": "documents/trade/x/y",
+        "expect": [
+            "handle_trade_documents_r213",
+            [
+                "/x/y"
+            ]
+        ]
+    },
+    {
+        "route": "documents/tradez",
+        "expect": null
+    },
+    {
+        "route": "documents/trade/z",
+        "expect": [
+            "handle_trade_documents_r213",
+            [
+                "/z"
+            ]
+        ]
+    },
+    {
+        "route": "orders",
+        "expect": [
+            "handle_orders_r216",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "orders/",
+        "expect": [
+            "handle_orders_r216",
+            [
+                "/"
+            ]
+        ]
+    },
+    {
+        "route": "orders/x",
+        "expect": [
+            "handle_orders_r216",
+            [
+                "/x"
+            ]
+        ]
+    },
+    {
+        "route": "orders/x/y",
+        "expect": [
+            "handle_orders_r216",
+            [
+                "/x/y"
+            ]
+        ]
+    },
+    {
+        "route": "ordersz",
+        "expect": null
+    },
+    {
+        "route": "orders/z",
+        "expect": [
+            "handle_orders_r216",
+            [
+                "/z"
+            ]
+        ]
+    },
+    {
+        "route": "inventory",
+        "expect": [
+            "handle_inventory_r214",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "inventory/",
+        "expect": [
+            "handle_inventory_r214",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "inventory/x",
+        "expect": [
+            "handle_inventory_r214",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "inventory/x/y",
+        "expect": [
+            "handle_inventory_r214",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "inventoryz",
+        "expect": null
+    },
+    {
+        "route": "inventory/z",
+        "expect": [
+            "handle_inventory_r214",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "workspace",
+        "expect": [
+            "handle_workspace",
+            []
+        ]
+    },
+    {
+        "route": "workspace/",
+        "expect": null
+    },
+    {
+        "route": "workspace/x",
+        "expect": null
+    },
+    {
+        "route": "workspace/x/y",
+        "expect": null
+    },
+    {
+        "route": "workspacez",
+        "expect": null
+    },
+    {
+        "route": "customers",
+        "expect": [
+            "handle_customers",
+            []
+        ]
+    },
+    {
+        "route": "customers/",
+        "expect": null
+    },
+    {
+        "route": "customers/x",
+        "expect": null
+    },
+    {
+        "route": "customers/x/y",
+        "expect": null
+    },
+    {
+        "route": "customersz",
+        "expect": null
+    },
+    {
+        "route": "party-opening-balance",
+        "expect": [
+            "handle_party_opening_balance",
+            []
+        ]
+    },
+    {
+        "route": "party-opening-balance/",
+        "expect": null
+    },
+    {
+        "route": "party-opening-balance/x",
+        "expect": null
+    },
+    {
+        "route": "party-opening-balance/x/y",
+        "expect": null
+    },
+    {
+        "route": "party-opening-balancez",
+        "expect": null
+    },
+    {
+        "route": "invoices/correction",
+        "expect": [
+            "handle_invoice_correction_r182",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "invoices/correction/",
+        "expect": [
+            "handle_invoice_correction_r182",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "invoices/correction/x",
+        "expect": [
+            "handle_invoice_correction_r182",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "invoices/correction/x/y",
+        "expect": [
+            "handle_invoice_correction_r182",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "invoices/correctionz",
+        "expect": null
+    },
+    {
+        "route": "invoices/correction/z",
+        "expect": [
+            "handle_invoice_correction_r182",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "invoices/r20/",
+        "expect": [
+            "handle_invoice_documents_r20",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "invoices/r20",
+        "expect": null
+    },
+    {
+        "route": "invoices/r20/x",
+        "expect": [
+            "handle_invoice_documents_r20",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "invoices/r20/x/y",
+        "expect": [
+            "handle_invoice_documents_r20",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "invoices/r20/z",
+        "expect": [
+            "handle_invoice_documents_r20",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "invoices/lines",
+        "expect": [
+            "handle_invoice_lines",
+            []
+        ]
+    },
+    {
+        "route": "invoices/lines/",
+        "expect": null
+    },
+    {
+        "route": "invoices/lines/x",
+        "expect": null
+    },
+    {
+        "route": "invoices/lines/x/y",
+        "expect": null
+    },
+    {
+        "route": "invoices/linesz",
+        "expect": null
+    },
+    {
+        "route": "invoices",
+        "expect": [
+            "handle_invoices",
+            []
+        ]
+    },
+    {
+        "route": "invoices/",
+        "expect": null
+    },
+    {
+        "route": "invoices/x",
+        "expect": null
+    },
+    {
+        "route": "invoices/x/y",
+        "expect": null
+    },
+    {
+        "route": "invoicesz",
+        "expect": null
+    },
+    {
+        "route": "accounting-notes",
+        "expect": [
+            "handle_accounting_notes",
+            []
+        ]
+    },
+    {
+        "route": "accounting-notes/",
+        "expect": null
+    },
+    {
+        "route": "accounting-notes/x",
+        "expect": null
+    },
+    {
+        "route": "accounting-notes/x/y",
+        "expect": null
+    },
+    {
+        "route": "accounting-notesz",
+        "expect": null
+    },
+    {
+        "route": "tax-presets",
+        "expect": [
+            "handle_company_invoice_tax_presets",
+            []
+        ]
+    },
+    {
+        "route": "tax-presets/",
+        "expect": null
+    },
+    {
+        "route": "tax-presets/x",
+        "expect": null
+    },
+    {
+        "route": "tax-presets/x/y",
+        "expect": null
+    },
+    {
+        "route": "tax-presetsz",
+        "expect": null
+    },
+    {
+        "route": "invoice-templates",
+        "expect": [
+            "handle_invoice_templates",
+            []
+        ]
+    },
+    {
+        "route": "invoice-templates/",
+        "expect": null
+    },
+    {
+        "route": "invoice-templates/x",
+        "expect": null
+    },
+    {
+        "route": "invoice-templates/x/y",
+        "expect": null
+    },
+    {
+        "route": "invoice-templatesz",
+        "expect": null
+    },
+    {
+        "route": "expenses",
+        "expect": [
+            "handle_expenses",
+            []
+        ]
+    },
+    {
+        "route": "expenses/",
+        "expect": null
+    },
+    {
+        "route": "expenses/x",
+        "expect": null
+    },
+    {
+        "route": "expenses/x/y",
+        "expect": null
+    },
+    {
+        "route": "expensesz",
+        "expect": null
+    },
+    {
+        "route": "vendors",
+        "expect": [
+            "handle_vendors",
+            []
+        ]
+    },
+    {
+        "route": "vendors/",
+        "expect": null
+    },
+    {
+        "route": "vendors/x",
+        "expect": null
+    },
+    {
+        "route": "vendors/x/y",
+        "expect": null
+    },
+    {
+        "route": "vendorsz",
+        "expect": null
+    },
+    {
+        "route": "bills",
+        "expect": [
+            "handle_bills",
+            []
+        ]
+    },
+    {
+        "route": "bills/",
+        "expect": null
+    },
+    {
+        "route": "bills/x",
+        "expect": null
+    },
+    {
+        "route": "bills/x/y",
+        "expect": null
+    },
+    {
+        "route": "billsz",
+        "expect": null
+    },
+    {
+        "route": "payments",
+        "expect": [
+            "handle_party_payments",
+            []
+        ]
+    },
+    {
+        "route": "payments/",
+        "expect": null
+    },
+    {
+        "route": "payments/x",
+        "expect": null
+    },
+    {
+        "route": "payments/x/y",
+        "expect": null
+    },
+    {
+        "route": "paymentsz",
+        "expect": null
+    },
+    {
+        "route": "currencies",
+        "expect": [
+            "handle_currencies",
+            []
+        ]
+    },
+    {
+        "route": "currencies/",
+        "expect": [
+            "handle_currencies_r181",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "currencies/x",
+        "expect": [
+            "handle_currencies_r181",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "currencies/x/y",
+        "expect": [
+            "handle_currencies_r181",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "currenciesz",
+        "expect": null
+    },
+    {
+        "route": "currencies/z",
+        "expect": [
+            "handle_currencies_r181",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "india/party-address",
+        "expect": [
+            "handle_india_party_address_in7a",
+            []
+        ]
+    },
+    {
+        "route": "india/party-address/",
+        "expect": null
+    },
+    {
+        "route": "india/party-address/x",
+        "expect": null
+    },
+    {
+        "route": "india/party-address/x/y",
+        "expect": null
+    },
+    {
+        "route": "india/party-addressz",
+        "expect": null
+    },
+    {
+        "route": "india/company",
+        "expect": [
+            "handle_india_company_in7a",
+            []
+        ]
+    },
+    {
+        "route": "india/company/",
+        "expect": null
+    },
+    {
+        "route": "india/company/x",
+        "expect": null
+    },
+    {
+        "route": "india/company/x/y",
+        "expect": null
+    },
+    {
+        "route": "india/companyz",
+        "expect": null
+    },
+    {
+        "route": "india/gst/",
+        "expect": [
+            "handle_india_gst",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "india/gst",
+        "expect": null
+    },
+    {
+        "route": "india/gst/x",
+        "expect": [
+            "handle_india_gst",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "india/gst/x/y",
+        "expect": [
+            "handle_india_gst",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "india/gst/z",
+        "expect": [
+            "handle_india_gst",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "india/tds/",
+        "expect": [
+            "handle_india_tds",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "india/tds",
+        "expect": null
+    },
+    {
+        "route": "india/tds/x",
+        "expect": [
+            "handle_india_tds",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "india/tds/x/y",
+        "expect": [
+            "handle_india_tds",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "india/tds/z",
+        "expect": [
+            "handle_india_tds",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "world-payroll/",
+        "expect": [
+            "handle_world_payroll",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "world-payroll",
+        "expect": null
+    },
+    {
+        "route": "world-payroll/x",
+        "expect": [
+            "handle_world_payroll",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "world-payroll/x/y",
+        "expect": [
+            "handle_world_payroll",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "world-payroll/z",
+        "expect": [
+            "handle_world_payroll",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "india/payroll/",
+        "expect": [
+            "handle_india_payroll",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "india/payroll",
+        "expect": null
+    },
+    {
+        "route": "india/payroll/x",
+        "expect": [
+            "handle_india_payroll",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "india/payroll/x/y",
+        "expect": [
+            "handle_india_payroll",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "india/payroll/z",
+        "expect": [
+            "handle_india_payroll",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "india/setup/",
+        "expect": [
+            "handle_india_setup",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "india/setup",
+        "expect": null
+    },
+    {
+        "route": "india/setup/x",
+        "expect": [
+            "handle_india_setup",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "india/setup/x/y",
+        "expect": [
+            "handle_india_setup",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "india/setup/z",
+        "expect": [
+            "handle_india_setup",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "india/masters/",
+        "expect": [
+            "handle_india_masters",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "india/masters",
+        "expect": null
+    },
+    {
+        "route": "india/masters/x",
+        "expect": [
+            "handle_india_masters",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "india/masters/x/y",
+        "expect": [
+            "handle_india_masters",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "india/masters/z",
+        "expect": [
+            "handle_india_masters",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "journals",
+        "expect": [
+            "handle_manual_journals",
+            []
+        ]
+    },
+    {
+        "route": "journals/",
+        "expect": null
+    },
+    {
+        "route": "journals/x",
+        "expect": null
+    },
+    {
+        "route": "journals/x/y",
+        "expect": null
+    },
+    {
+        "route": "journalsz",
+        "expect": null
+    },
+    {
+        "route": "journals/bulk",
+        "expect": [
+            "handle_bulk_manual_journals",
+            []
+        ]
+    },
+    {
+        "route": "journals/bulk/",
+        "expect": null
+    },
+    {
+        "route": "journals/bulk/x",
+        "expect": null
+    },
+    {
+        "route": "journals/bulk/x/y",
+        "expect": null
+    },
+    {
+        "route": "journals/bulkz",
+        "expect": null
+    },
+    {
+        "route": "setup/opening-balances",
+        "expect": [
+            "handle_opening_balances",
+            []
+        ]
+    },
+    {
+        "route": "setup/opening-balances/",
+        "expect": null
+    },
+    {
+        "route": "setup/opening-balances/x",
+        "expect": null
+    },
+    {
+        "route": "setup/opening-balances/x/y",
+        "expect": null
+    },
+    {
+        "route": "setup/opening-balancesz",
+        "expect": null
+    },
+    {
+        "route": "period-close",
+        "expect": [
+            "handle_period_close",
+            []
+        ]
+    },
+    {
+        "route": "period-close/",
+        "expect": null
+    },
+    {
+        "route": "period-close/x",
+        "expect": null
+    },
+    {
+        "route": "period-close/x/y",
+        "expect": null
+    },
+    {
+        "route": "period-closez",
+        "expect": null
+    },
+    {
+        "route": "imports",
+        "expect": [
+            "handle_imports",
+            []
+        ]
+    },
+    {
+        "route": "imports/",
+        "expect": null
+    },
+    {
+        "route": "imports/x",
+        "expect": null
+    },
+    {
+        "route": "imports/x/y",
+        "expect": null
+    },
+    {
+        "route": "importsz",
+        "expect": null
+    },
+    {
+        "route": "imports/upload-start",
+        "expect": [
+            "handle_import_upload_start",
+            []
+        ]
+    },
+    {
+        "route": "imports/upload-start/",
+        "expect": null
+    },
+    {
+        "route": "imports/upload-start/x",
+        "expect": null
+    },
+    {
+        "route": "imports/upload-start/x/y",
+        "expect": null
+    },
+    {
+        "route": "imports/upload-startz",
+        "expect": null
+    },
+    {
+        "route": "imports/upload-chunk",
+        "expect": [
+            "handle_import_upload_chunk",
+            []
+        ]
+    },
+    {
+        "route": "imports/upload-chunk/",
+        "expect": null
+    },
+    {
+        "route": "imports/upload-chunk/x",
+        "expect": null
+    },
+    {
+        "route": "imports/upload-chunk/x/y",
+        "expect": null
+    },
+    {
+        "route": "imports/upload-chunkz",
+        "expect": null
+    },
+    {
+        "route": "imports/upload-finish",
+        "expect": [
+            "handle_import_upload_finish",
+            []
+        ]
+    },
+    {
+        "route": "imports/upload-finish/",
+        "expect": null
+    },
+    {
+        "route": "imports/upload-finish/x",
+        "expect": null
+    },
+    {
+        "route": "imports/upload-finish/x/y",
+        "expect": null
+    },
+    {
+        "route": "imports/upload-finishz",
+        "expect": null
+    },
+    {
+        "route": "imports/delete",
+        "expect": [
+            "handle_import_delete",
+            []
+        ]
+    },
+    {
+        "route": "imports/delete/",
+        "expect": null
+    },
+    {
+        "route": "imports/delete/x",
+        "expect": null
+    },
+    {
+        "route": "imports/delete/x/y",
+        "expect": null
+    },
+    {
+        "route": "imports/deletez",
+        "expect": null
+    },
+    {
+        "route": "requested-downloads",
+        "expect": [
+            "handle_requested_downloads",
+            []
+        ]
+    },
+    {
+        "route": "requested-downloads/",
+        "expect": null
+    },
+    {
+        "route": "requested-downloads/x",
+        "expect": null
+    },
+    {
+        "route": "requested-downloads/x/y",
+        "expect": null
+    },
+    {
+        "route": "requested-downloadsz",
+        "expect": null
+    },
+    {
+        "route": "attachments",
+        "expect": [
+            "handle_attachments",
+            []
+        ]
+    },
+    {
+        "route": "attachments/",
+        "expect": null
+    },
+    {
+        "route": "attachments/x",
+        "expect": null
+    },
+    {
+        "route": "attachments/x/y",
+        "expect": null
+    },
+    {
+        "route": "attachmentsz",
+        "expect": null
+    },
+    {
+        "route": "bank-post-operations/",
+        "expect": [
+            "handle_tegh_bank_operations",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "bank-post-operations",
+        "expect": null
+    },
+    {
+        "route": "bank-post-operations/x",
+        "expect": [
+            "handle_tegh_bank_operations",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "bank-post-operations/x/y",
+        "expect": [
+            "handle_tegh_bank_operations",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "bank-post-operations/z",
+        "expect": [
+            "handle_tegh_bank_operations",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "interbank-v5990/",
+        "expect": [
+            "handle_tegh_interbank_v5990",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "interbank-v5990",
+        "expect": null
+    },
+    {
+        "route": "interbank-v5990/x",
+        "expect": [
+            "handle_tegh_interbank_v5990",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "interbank-v5990/x/y",
+        "expect": [
+            "handle_tegh_interbank_v5990",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "interbank-v5990/z",
+        "expect": [
+            "handle_tegh_interbank_v5990",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "bank-transactions/post",
+        "expect": [
+            "handle_bank_transaction_post",
+            []
+        ]
+    },
+    {
+        "route": "bank-transactions/post/",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/post/x",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/post/x/y",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/postz",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/reassign",
+        "expect": [
+            "handle_bank_transaction_reassign",
+            []
+        ]
+    },
+    {
+        "route": "bank-transactions/reassign/",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/reassign/x",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/reassign/x/y",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/reassignz",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/categorize",
+        "expect": [
+            "handle_bank_transaction_categorize",
+            []
+        ]
+    },
+    {
+        "route": "bank-transactions/categorize/",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/categorize/x",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/categorize/x/y",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/categorizez",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/exclude",
+        "expect": [
+            "handle_bank_transaction_review_state",
+            [
+                "exclude"
+            ]
+        ]
+    },
+    {
+        "route": "bank-transactions/exclude/",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/exclude/x",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/exclude/x/y",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/excludez",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/restore",
+        "expect": [
+            "handle_bank_transaction_review_state",
+            [
+                "restore"
+            ]
+        ]
+    },
+    {
+        "route": "bank-transactions/restore/",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/restore/x",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/restore/x/y",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/restorez",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/delete",
+        "expect": [
+            "handle_bank_transaction_delete",
+            []
+        ]
+    },
+    {
+        "route": "bank-transactions/delete/",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/delete/x",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/delete/x/y",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/deletez",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/edit",
+        "expect": [
+            "handle_bank_transaction_edit",
+            []
+        ]
+    },
+    {
+        "route": "bank-transactions/edit/",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/edit/x",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/edit/x/y",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/editz",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/add",
+        "expect": [
+            "handle_bank_transaction_add",
+            []
+        ]
+    },
+    {
+        "route": "bank-transactions/add/",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/add/x",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/add/x/y",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/addz",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/unpost-preview",
+        "expect": [
+            "handle_bank_transaction_unpost_r186",
+            [
+                "preview"
+            ]
+        ]
+    },
+    {
+        "route": "bank-transactions/unpost-preview/",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/unpost-preview/x",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/unpost-preview/x/y",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/unpost-previewz",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/unpost",
+        "expect": [
+            "handle_bank_transaction_unpost_r186",
+            [
+                "apply"
+            ]
+        ]
+    },
+    {
+        "route": "bank-transactions/unpost/",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/unpost/x",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/unpost/x/y",
+        "expect": null
+    },
+    {
+        "route": "bank-transactions/unpostz",
+        "expect": null
+    },
+    {
+        "route": "report-builder/",
+        "expect": [
+            "handle_report_builder_r184",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "report-builder",
+        "expect": null
+    },
+    {
+        "route": "report-builder/x",
+        "expect": [
+            "handle_report_builder_r184",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "report-builder/x/y",
+        "expect": [
+            "handle_report_builder_r184",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "report-builder/z",
+        "expect": [
+            "handle_report_builder_r184",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "reconciliations",
+        "expect": [
+            "handle_reconciliations",
+            []
+        ]
+    },
+    {
+        "route": "reconciliations/",
+        "expect": null
+    },
+    {
+        "route": "reconciliations/x",
+        "expect": null
+    },
+    {
+        "route": "reconciliations/x/y",
+        "expect": null
+    },
+    {
+        "route": "reconciliationsz",
+        "expect": null
+    },
+    {
+        "route": "settings",
+        "expect": [
+            "handle_settings",
+            []
+        ]
+    },
+    {
+        "route": "settings/",
+        "expect": null
+    },
+    {
+        "route": "settings/x",
+        "expect": null
+    },
+    {
+        "route": "settings/x/y",
+        "expect": null
+    },
+    {
+        "route": "settingsz",
+        "expect": null
+    },
+    {
+        "route": "accounts",
+        "expect": [
+            "handle_accounts",
+            []
+        ]
+    },
+    {
+        "route": "accounts/",
+        "expect": null
+    },
+    {
+        "route": "accounts/x",
+        "expect": null
+    },
+    {
+        "route": "accounts/x/y",
+        "expect": null
+    },
+    {
+        "route": "accountsz",
+        "expect": null
+    },
+    {
+        "route": "bank-accounts",
+        "expect": [
+            "handle_bank_accounts",
+            []
+        ]
+    },
+    {
+        "route": "bank-accounts/",
+        "expect": null
+    },
+    {
+        "route": "bank-accounts/x",
+        "expect": null
+    },
+    {
+        "route": "bank-accounts/x/y",
+        "expect": null
+    },
+    {
+        "route": "bank-accountsz",
+        "expect": null
+    },
+    {
+        "route": "payroll",
+        "expect": [
+            "handle_payroll",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "payroll/",
+        "expect": [
+            "handle_payroll",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "payroll/x",
+        "expect": [
+            "handle_payroll",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "payroll/x/y",
+        "expect": [
+            "handle_payroll",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "payrollz",
+        "expect": null
+    },
+    {
+        "route": "payroll/z",
+        "expect": [
+            "handle_payroll",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "ai/categorize",
+        "expect": [
+            "handle_ai_categorize",
+            []
+        ]
+    },
+    {
+        "route": "ai/categorize/",
+        "expect": null
+    },
+    {
+        "route": "ai/categorize/x",
+        "expect": null
+    },
+    {
+        "route": "ai/categorize/x/y",
+        "expect": null
+    },
+    {
+        "route": "ai/categorizez",
+        "expect": null
+    },
+    {
+        "route": "ai-research",
+        "expect": [
+            "handle_ai_research",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "ai-research/",
+        "expect": [
+            "handle_ai_research",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "ai-research/x",
+        "expect": [
+            "handle_ai_research",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "ai-research/x/y",
+        "expect": [
+            "handle_ai_research",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "ai-researchz",
+        "expect": null
+    },
+    {
+        "route": "ai-research/z",
+        "expect": [
+            "handle_ai_research",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "agent",
+        "expect": [
+            "handle_ai_agent",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "agent/",
+        "expect": [
+            "handle_ai_agent",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "agent/x",
+        "expect": [
+            "handle_ai_agent",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "agent/x/y",
+        "expect": [
+            "handle_ai_agent",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "agentz",
+        "expect": null
+    },
+    {
+        "route": "agent/z",
+        "expect": [
+            "handle_ai_agent",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "native-agent",
+        "expect": [
+            "handle_native_agent",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "native-agent/",
+        "expect": [
+            "handle_native_agent",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "native-agent/x",
+        "expect": [
+            "handle_native_agent",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "native-agent/x/y",
+        "expect": [
+            "handle_native_agent",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "native-agentz",
+        "expect": null
+    },
+    {
+        "route": "native-agent/z",
+        "expect": [
+            "handle_native_agent",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "native-ap-ar",
+        "expect": [
+            "handle_native_ap_ar",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "native-ap-ar/",
+        "expect": [
+            "handle_native_ap_ar",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "native-ap-ar/x",
+        "expect": [
+            "handle_native_ap_ar",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "native-ap-ar/x/y",
+        "expect": [
+            "handle_native_ap_ar",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "native-ap-arz",
+        "expect": null
+    },
+    {
+        "route": "native-ap-ar/z",
+        "expect": [
+            "handle_native_ap_ar",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "activity-feed",
+        "expect": [
+            "handle_activity_feed",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "activity-feed/",
+        "expect": [
+            "handle_activity_feed",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "activity-feed/x",
+        "expect": [
+            "handle_activity_feed",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "activity-feed/x/y",
+        "expect": [
+            "handle_activity_feed",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "activity-feedz",
+        "expect": null
+    },
+    {
+        "route": "activity-feed/z",
+        "expect": [
+            "handle_activity_feed",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "invoice-intel",
+        "expect": [
+            "handle_invoice_intel",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "invoice-intel/",
+        "expect": [
+            "handle_invoice_intel",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "invoice-intel/x",
+        "expect": [
+            "handle_invoice_intel",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "invoice-intel/x/y",
+        "expect": [
+            "handle_invoice_intel",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "invoice-intelz",
+        "expect": null
+    },
+    {
+        "route": "invoice-intel/z",
+        "expect": [
+            "handle_invoice_intel",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "dashboard/summary",
+        "expect": [
+            "handle_dashboard_summary",
+            []
+        ]
+    },
+    {
+        "route": "dashboard/summary/",
+        "expect": null
+    },
+    {
+        "route": "dashboard/summary/x",
+        "expect": null
+    },
+    {
+        "route": "dashboard/summary/x/y",
+        "expect": null
+    },
+    {
+        "route": "dashboard/summaryz",
+        "expect": null
+    },
+    {
+        "route": "financial-analysis",
+        "expect": [
+            "handle_financial_analysis",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "financial-analysis/",
+        "expect": [
+            "handle_financial_analysis",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "financial-analysis/x",
+        "expect": [
+            "handle_financial_analysis",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "financial-analysis/x/y",
+        "expect": [
+            "handle_financial_analysis",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "financial-analysisz",
+        "expect": null
+    },
+    {
+        "route": "financial-analysis/z",
+        "expect": [
+            "handle_financial_analysis",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "reports/v5600",
+        "expect": [
+            "handle_report_periods_v5600",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "reports/v5600/",
+        "expect": [
+            "handle_report_periods_v5600",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "reports/v5600/x",
+        "expect": [
+            "handle_report_periods_v5600",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "reports/v5600/x/y",
+        "expect": [
+            "handle_report_periods_v5600",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "reports/v5600z",
+        "expect": null
+    },
+    {
+        "route": "reports/v5600/z",
+        "expect": [
+            "handle_report_periods_v5600",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "payroll-tax-agent",
+        "expect": [
+            "handle_payroll_tax_agent",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "payroll-tax-agent/",
+        "expect": [
+            "handle_payroll_tax_agent",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "payroll-tax-agent/x",
+        "expect": [
+            "handle_payroll_tax_agent",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "payroll-tax-agent/x/y",
+        "expect": [
+            "handle_payroll_tax_agent",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "payroll-tax-agentz",
+        "expect": null
+    },
+    {
+        "route": "payroll-tax-agent/z",
+        "expect": [
+            "handle_payroll_tax_agent",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "backup/export",
+        "expect": [
+            "handle_backup_export",
+            []
+        ]
+    },
+    {
+        "route": "backup/export/",
+        "expect": null
+    },
+    {
+        "route": "backup/export/x",
+        "expect": null
+    },
+    {
+        "route": "backup/export/x/y",
+        "expect": null
+    },
+    {
+        "route": "backup/exportz",
+        "expect": null
+    },
+    {
+        "route": "backup/restore",
+        "expect": [
+            "handle_backup_restore",
+            []
+        ]
+    },
+    {
+        "route": "backup/restore/",
+        "expect": null
+    },
+    {
+        "route": "backup/restore/x",
+        "expect": null
+    },
+    {
+        "route": "backup/restore/x/y",
+        "expect": null
+    },
+    {
+        "route": "backup/restorez",
+        "expect": null
+    },
+    {
+        "route": "portal",
+        "expect": [
+            "handle_portal",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "portal/",
+        "expect": [
+            "handle_portal",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "portal/x",
+        "expect": [
+            "handle_portal",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "portal/x/y",
+        "expect": [
+            "handle_portal",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "portalz",
+        "expect": null
+    },
+    {
+        "route": "portal/z",
+        "expect": [
+            "handle_portal",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "marketing",
+        "expect": [
+            "handle_marketing",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "marketing/",
+        "expect": [
+            "handle_marketing",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "marketing/x",
+        "expect": [
+            "handle_marketing",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "marketing/x/y",
+        "expect": [
+            "handle_marketing",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "marketingz",
+        "expect": null
+    },
+    {
+        "route": "marketing/z",
+        "expect": [
+            "handle_marketing",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "privacy-operations",
+        "expect": [
+            "handle_privacy_operations",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "privacy-operations/",
+        "expect": [
+            "handle_privacy_operations",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "privacy-operations/x",
+        "expect": [
+            "handle_privacy_operations",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "privacy-operations/x/y",
+        "expect": [
+            "handle_privacy_operations",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "privacy-operationsz",
+        "expect": null
+    },
+    {
+        "route": "privacy-operations/z",
+        "expect": [
+            "handle_privacy_operations",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "data-imports/bank-transaction-categories/",
+        "expect": [
+            "handle_tegh_bank_categories",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "data-imports/bank-transaction-categories",
+        "expect": [
+            "handle_data_imports",
+            [
+                "bank-transaction-categories"
+            ]
+        ]
+    },
+    {
+        "route": "data-imports/bank-transaction-categories/x",
+        "expect": [
+            "handle_tegh_bank_categories",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "data-imports/bank-transaction-categories/x/y",
+        "expect": [
+            "handle_tegh_bank_categories",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "data-imports/bank-transaction-categories/z",
+        "expect": [
+            "handle_tegh_bank_categories",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "data-imports",
+        "expect": [
+            "handle_data_imports",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "data-imports/",
+        "expect": [
+            "handle_data_imports",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "data-imports/x",
+        "expect": [
+            "handle_data_imports",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "data-imports/x/y",
+        "expect": [
+            "handle_data_imports",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "data-importsz",
+        "expect": null
+    },
+    {
+        "route": "data-imports/z",
+        "expect": [
+            "handle_data_imports",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "site-admin",
+        "expect": [
+            "handle_site_admin",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "site-admin/",
+        "expect": [
+            "handle_site_admin",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "site-admin/x",
+        "expect": [
+            "handle_site_admin",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "site-admin/x/y",
+        "expect": [
+            "handle_site_admin",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "site-adminz",
+        "expect": null
+    },
+    {
+        "route": "site-admin/z",
+        "expect": [
+            "handle_site_admin",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "platform",
+        "expect": [
+            "handle_platform",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "platform/",
+        "expect": [
+            "handle_platform",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "platform/x",
+        "expect": [
+            "handle_platform",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "platform/x/y",
+        "expect": [
+            "handle_platform",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "platformz",
+        "expect": null
+    },
+    {
+        "route": "platform/z",
+        "expect": [
+            "handle_platform",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "admin",
+        "expect": [
+            "handle_admin",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "admin/",
+        "expect": [
+            "handle_admin",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "admin/x",
+        "expect": [
+            "handle_admin",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "admin/x/y",
+        "expect": [
+            "handle_admin",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "adminz",
+        "expect": null
+    },
+    {
+        "route": "admin/z",
+        "expect": [
+            "handle_admin",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "entitlements",
+        "expect": [
+            "handle_entitlements",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "entitlements/",
+        "expect": [
+            "handle_entitlements",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "entitlements/x",
+        "expect": [
+            "handle_entitlements",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "entitlements/x/y",
+        "expect": [
+            "handle_entitlements",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "entitlementsz",
+        "expect": null
+    },
+    {
+        "route": "entitlements/z",
+        "expect": [
+            "handle_entitlements",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "command-centre",
+        "expect": [
+            "handle_command_centre",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "command-centre/",
+        "expect": [
+            "handle_command_centre",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "command-centre/x",
+        "expect": [
+            "handle_command_centre",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "command-centre/x/y",
+        "expect": [
+            "handle_command_centre",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "command-centrez",
+        "expect": null
+    },
+    {
+        "route": "command-centre/z",
+        "expect": [
+            "handle_command_centre",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "contextual-assistance",
+        "expect": [
+            "handle_contextual_assistance",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "contextual-assistance/",
+        "expect": [
+            "handle_contextual_assistance",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "contextual-assistance/x",
+        "expect": [
+            "handle_contextual_assistance",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "contextual-assistance/x/y",
+        "expect": [
+            "handle_contextual_assistance",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "contextual-assistancez",
+        "expect": null
+    },
+    {
+        "route": "contextual-assistance/z",
+        "expect": [
+            "handle_contextual_assistance",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "operations/authorized-match-post",
+        "expect": [
+            "handle_authorized_reconciliation",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "operations/authorized-match-post/",
+        "expect": [
+            "handle_authorized_reconciliation",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "operations/authorized-match-post/x",
+        "expect": [
+            "handle_authorized_reconciliation",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "operations/authorized-match-post/x/y",
+        "expect": [
+            "handle_authorized_reconciliation",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "operations/authorized-match-postz",
+        "expect": [
+            "handle_operations",
+            [
+                "authorized-match-postz"
+            ]
+        ]
+    },
+    {
+        "route": "operations/authorized-match-post/z",
+        "expect": [
+            "handle_authorized_reconciliation",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "professional-output/v5970/x",
+        "expect": [
+            "handle_report_output_5980",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "professional-output/v5990/x",
+        "expect": [
+            "handle_report_output_5980",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "professional-output/v5980/statement-preview",
+        "expect": [
+            "handle_bank_preview_output_v5980",
+            []
+        ]
+    },
+    {
+        "route": "professional-output/v5980/statement-preview/",
+        "expect": [
+            "handle_report_output_5980",
+            [
+                "statement-preview/"
+            ]
+        ]
+    },
+    {
+        "route": "professional-output/v5980/statement-preview/x",
+        "expect": [
+            "handle_report_output_5980",
+            [
+                "statement-preview/x"
+            ]
+        ]
+    },
+    {
+        "route": "professional-output/v5980/statement-preview/x/y",
+        "expect": [
+            "handle_report_output_5980",
+            [
+                "statement-preview/x/y"
+            ]
+        ]
+    },
+    {
+        "route": "professional-output/v5980/statement-previewz",
+        "expect": [
+            "handle_report_output_5980",
+            [
+                "statement-previewz"
+            ]
+        ]
+    },
+    {
+        "route": "professional-output/v5980/",
+        "expect": [
+            "handle_report_output_5980",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "professional-output/v5980",
+        "expect": null
+    },
+    {
+        "route": "professional-output/v5980/x",
+        "expect": [
+            "handle_report_output_5980",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "professional-output/v5980/x/y",
+        "expect": [
+            "handle_report_output_5980",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "professional-output/v5980/z",
+        "expect": [
+            "handle_report_output_5980",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "professional-output/v5710",
+        "expect": [
+            "handle_professional_output_v5710",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "professional-output/v5710/",
+        "expect": [
+            "handle_professional_output_v5710",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "professional-output/v5710/x",
+        "expect": [
+            "handle_professional_output_v5710",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "professional-output/v5710/x/y",
+        "expect": [
+            "handle_professional_output_v5710",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "professional-output/v5710z",
+        "expect": null
+    },
+    {
+        "route": "professional-output/v5710/z",
+        "expect": [
+            "handle_professional_output_v5710",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "professional-output/v5800",
+        "expect": [
+            "handle_professional_output_v5800",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "professional-output/v5800/",
+        "expect": [
+            "handle_professional_output_v5800",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "professional-output/v5800/x",
+        "expect": [
+            "handle_professional_output_v5800",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "professional-output/v5800/x/y",
+        "expect": [
+            "handle_professional_output_v5800",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "professional-output/v5800z",
+        "expect": null
+    },
+    {
+        "route": "professional-output/v5800/z",
+        "expect": [
+            "handle_professional_output_v5800",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "qa-guardian",
+        "expect": [
+            "handle_qa_guardian",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "qa-guardian/",
+        "expect": [
+            "handle_qa_guardian",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "qa-guardian/x",
+        "expect": [
+            "handle_qa_guardian",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "qa-guardian/x/y",
+        "expect": [
+            "handle_qa_guardian",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "qa-guardianz",
+        "expect": null
+    },
+    {
+        "route": "qa-guardian/z",
+        "expect": [
+            "handle_qa_guardian",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "advanced",
+        "expect": [
+            "handle_advanced",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "advanced/",
+        "expect": [
+            "handle_advanced",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "advanced/x",
+        "expect": [
+            "handle_advanced",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "advanced/x/y",
+        "expect": [
+            "handle_advanced",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "advancedz",
+        "expect": null
+    },
+    {
+        "route": "advanced/z",
+        "expect": [
+            "handle_advanced",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "voids",
+        "expect": [
+            "handle_voids",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "voids/",
+        "expect": [
+            "handle_voids",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "voids/x",
+        "expect": [
+            "handle_voids",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "voids/x/y",
+        "expect": [
+            "handle_voids",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "voidsz",
+        "expect": null
+    },
+    {
+        "route": "voids/z",
+        "expect": [
+            "handle_voids",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "operations",
+        "expect": [
+            "handle_operations",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "operations/",
+        "expect": [
+            "handle_operations",
+            [
+                ""
+            ]
+        ]
+    },
+    {
+        "route": "operations/x",
+        "expect": [
+            "handle_operations",
+            [
+                "x"
+            ]
+        ]
+    },
+    {
+        "route": "operations/x/y",
+        "expect": [
+            "handle_operations",
+            [
+                "x/y"
+            ]
+        ]
+    },
+    {
+        "route": "operationsz",
+        "expect": null
+    },
+    {
+        "route": "operations/z",
+        "expect": [
+            "handle_operations",
+            [
+                "z"
+            ]
+        ]
+    },
+    {
+        "route": "companies/archived",
+        "expect": [
+            "handle_company_lifecycle",
+            [
+                "archived"
+            ]
+        ]
+    },
+    {
+        "route": "companies/archive",
+        "expect": [
+            "handle_company_lifecycle",
+            [
+                "archive"
+            ]
+        ]
+    },
+    {
+        "route": "companies/restore",
+        "expect": [
+            "handle_company_lifecycle",
+            [
+                "restore"
+            ]
+        ]
+    },
+    {
+        "route": "companies/deletion-request",
+        "expect": [
+            "handle_company_lifecycle",
+            [
+                "deletion-request"
+            ]
+        ]
+    },
+    {
+        "route": "companies/deletion-request/cancel",
+        "expect": [
+            "handle_company_lifecycle",
+            [
+                "deletion-request/cancel"
+            ]
+        ]
+    },
+    {
+        "route": "companies/other",
+        "expect": null
+    },
+    {
+        "route": "professional-output/v5970/statement-preview",
+        "expect": [
+            "handle_bank_preview_output_v5980",
+            []
+        ]
+    },
+    {
+        "route": "professional-output/v5990/pl",
+        "expect": [
+            "handle_report_output_5980",
+            [
+                "pl"
+            ]
+        ]
+    },
+    {
+        "route": "operations/authorized-match-post/a",
+        "expect": [
+            "handle_authorized_reconciliation",
+            [
+                "a"
+            ]
+        ]
+    },
+    {
+        "route": "inventory/items",
+        "expect": [
+            "handle_inventory_r214",
+            [
+                "items"
+            ]
+        ]
+    }
+]

@@ -1,0 +1,10 @@
+ZIP-PERMS: 0 file entries not 0644
+zip: /tmp/claude-0/-home-user-My-website/834fb1bf-17e8-5e8f-899f-8d592ddf4b34/scratchpad/r226/Tegh-5_9_9-Build-5990-Schema-46-R226-Premium-Quality.zip
+3238223e82726cee5a5fcfc854eb2fb0394f34d90a97ffb5c70c59898158cbf6  /tmp/claude-0/-home-user-My-website/834fb1bf-17e8-5e8f-899f-8d592ddf4b34/scratchpad/r226/Tegh-5_9_9-Build-5990-Schema-46-R226-Premium-Quality.zip
+tag: r226b
+FILE-MANIFEST: all 511 entries OK
+PASS /?invite= goes to the app: 302 https://gate.test/app.html?invite=x
+FAIL     P-01       Northwind: the complete output of all 22 report definitions (registers, ledgers, Bank Gene | general-ledger 200 496 ms; gl-account-ledger 200 34236 ms; audit-history 200 292 ms; tax-summary 200 80 ms; currency-exposure 200 56 ms; reconciliation-summary 200 19 ms; ar-ageing 200 585 ms; ap-agei
+{'PASS': 765, 'INFO': 8, 'FAIL': 1}
+{'H-INST': {'PASS': 12}, 'H-MAIL': {'PASS': 19}, 'ACCT': {'PASS': 63}, 'TAX': {'PASS': 20, 'INFO': 1}, 'FX': {'PASS': 5}, 'SEC': {'PASS': 43, 'INFO': 1}, 'CVL': {'PASS': 20}, 'PAY': {'PASS': 7, 'INFO': 2}, 'REC': {'PASS': 9}, 'OPS': {'PASS': 5, 'INFO': 2}, 'R141': {'PASS': 38}, 'R142': {'PASS': 11}, 'R144': {'PASS': 35}, 'E2E': {'PASS': 53}, 'R145': {'PASS': 45, 'INFO': 2}, 'R149': {'PASS': 20}, 'R151': {'PASS': 40}, 'R151UI': {'PASS': 19}, 'R152': {'PASS': 31}, 'R153': {'PASS': 20}, 'R154': {'PASS': 11}, 'BETA': {'PASS': 18}, 'R157': {'PASS': 21}, 'R158': {'PASS': 4}, 'R159': {'PASS': 10}, 'R160': {'PASS': 9}, 'R161': {'PASS': 19, 'FAIL': 1}, 'GUIDED': {'PASS': 23}, 'R163': {'PASS': 46}, 'R163SEC': {'PASS': 10}, 'SEC2': {'PASS': 13}, 'MFA': {'PASS': 17}, 'SESSION': {'PASS': 14}, 'MONITOR': {'PASS': 10}, 'AUDIT': {'PASS': 7}, 'FILES': {'PASS': 11}, 'RESTORE': {'PASS': 7}}
+GATE-RUN-DONE

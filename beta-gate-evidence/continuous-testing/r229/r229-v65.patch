@@ -1,0 +1,22 @@
+--- r229/portal-r229-installed.js	2026-12-27 06:11:23.615015319 +0000
++++ r229/pkg3/assets/tegh-portal-v5990.js	2026-12-27 06:21:11.159886349 +0000
+@@ -688,13 +688,17 @@
+     if(cid)headers.set('X-Company-Id',cid);if(!['GET','HEAD','OPTIONS'].includes(method))headers.set('X-CSRF-Token',a.csrfToken||'');
+     let body=opt.body;if(opt.json!==undefined){headers.set('Content-Type','application/json');body=JSON.stringify(opt.json)}
+     const started=performance.now(),controller=method==='GET'?new AbortController():null;let r;
++    // R229 V-65: a read overtaken by a save (the data changed while it loaded) is read again, up to twice, while the person is still in
++    // the same companies; only a change of company or access still ends it as stale. A screen reopened during a save had shown
++    // "The workspace changed while this request was loading" instead of its content.
++    const rereadAfterDataChange=()=>scopeGeneration===clientScopeGeneration&&scope===clientScopeKey()&&(opt.__dataReread||0)<2;
+     if(controller)clientReadControllers.add(controller);
+     try{r=await nativeFetch(apiUrl(route,opt.params||{}),{method,headers,body,credentials:'same-origin',cache:'no-store',...(controller?{signal:controller.signal}:{})})}
+-    catch(error){if(method==='GET'&&(controller?.signal.aborted||scopeGeneration!==clientScopeGeneration||dataGeneration!==clientDataGeneration))throw staleClientRead();if(invalidatesWorkspace)invalidateClientReads();throw Object.assign(Error(userFacingError(error,method==='GET'?'Tegh could not reach the server. Check your connection and try again.':'The server response was interrupted. Check the operation status or affected records before submitting again.')),{status:0,code:method==='GET'?'network_error':'operation_outcome_unknown',outcome:method==='GET'?undefined:'unknown'})}
++    catch(error){if(method==='GET'&&(controller?.signal.aborted||scopeGeneration!==clientScopeGeneration||dataGeneration!==clientDataGeneration)){if(rereadAfterDataChange())return api(route,{...opt,__dataReread:(opt.__dataReread||0)+1});throw staleClientRead()}if(invalidatesWorkspace)invalidateClientReads();throw Object.assign(Error(userFacingError(error,method==='GET'?'Tegh could not reach the server. Check your connection and try again.':'The server response was interrupted. Check the operation status or affected records before submitting again.')),{status:0,code:method==='GET'?'network_error':'operation_outcome_unknown',outcome:method==='GET'?undefined:'unknown'})}
+     finally{if(controller)clientReadControllers.delete(controller)}
+     const type=r.headers.get('content-type')||'';let b;
+     try{b=type.includes('json')?teghRehydrateWorkspaceR193(await r.json()):await r.blob()}catch(error){if(invalidatesWorkspace)invalidateClientReads();throw Object.assign(Error(method==='GET'?'The server returned an unreadable response. Retry this view.':'The result could not be read. Check the operation status or affected records before submitting again.'),{status:r.status,code:method==='GET'?'invalid_response':'operation_outcome_unknown',outcome:method==='GET'?undefined:'unknown'})}
+-    if(method==='GET'&&(scopeGeneration!==clientScopeGeneration||dataGeneration!==clientDataGeneration||scope!==clientScopeKey()))throw staleClientRead();
++    if(method==='GET'&&(scopeGeneration!==clientScopeGeneration||dataGeneration!==clientDataGeneration||scope!==clientScopeKey())){if(rereadAfterDataChange())return api(route,{...opt,__dataReread:(opt.__dataReread||0)+1});throw staleClientRead()}
+     if(r.status===403&&b?.code==='recent_authentication_required'&&opt.json&&typeof opt.json==='object'&&!opt.__stepUp){const pw=await askStepUpPassword(b.error);if(pw)return api(route,{...opt,json:{...opt.json,password:pw},__stepUp:true})}
+     // R181: the document's exchange rate differs from the rate recorded for its date. Ask once; on OK resend, marked as confirmed.
+     if(r.status===409&&b?.code==='fx_rate_differs'&&!opt.__fxConfirmed&&((opt.json&&typeof opt.json==='object')||opt.body instanceof FormData)){if(confirm(`${b.error}\n\nChoose OK to keep the rate on this document, or Cancel to go back and change it.`)){if(opt.body instanceof FormData){const fd=new FormData();for(const [k,v] of opt.body.entries())fd.append(k,v);fd.set('exchangeRateConfirmed','true');return api(route,{...opt,body:fd,__fxConfirmed:true})}return api(route,{...opt,json:{...opt.json,exchangeRateConfirmed:true,exchangeRateTyped:true},__fxConfirmed:true})}}

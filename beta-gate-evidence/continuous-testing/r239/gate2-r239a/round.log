@@ -1,0 +1,22 @@
+zip: /tmp/claude-0/-home-user-My-website/834fb1bf-17e8-5e8f-899f-8d592ddf4b34/scratchpad/r239/Tegh-5_9_9-Build-5990-Schema-46-R239-Stage4.zip
+2b6a34d5b91ef4610698740a5fa3f8ed2be3c8bb0cb12110766f4123e99ddc59  /tmp/claude-0/-home-user-My-website/834fb1bf-17e8-5e8f-899f-8d592ddf4b34/scratchpad/r239/Tegh-5_9_9-Build-5990-Schema-46-R239-Stage4.zip
+tag: r239a
+FILE-MANIFEST: all 524 entries OK
+=== 01-install
+=== 02-setup
+{
+  BC: 'company_edc09c827043eb1093a219c30c4e9f50',
+  QC: 'company_9409d8dfc871c5c0875a6865c173b68d',
+  ON: 'company_785f59a6b807f39dca708240e33767e7',
+  X: 'company_be8084378e1151035dd56e2b25fe4787'
+}
+=== 02b-invite
+seed L1 rc=0
+p0-setup rc=0
+server errors after seeding: 0
+L=company_68f6df9dc0a2824378be8c717142ddea IN=company_88c7360294769bab7ec0068d428d9713 INE=company_48217814701e7b18bd8ff3e5246e5762 UK=company_1b8316e98c5151bf33693987ba645755
+parallel-4 crawl done 01:26
+server errors during crawls: 0
+v58 rc=0
+{"ok":80,"fail":0,"codes":{"201":80}}
+GATE2 ROUND DONE

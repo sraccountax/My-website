@@ -1,0 +1,107 @@
+// Stage A proof tool: the computed style of every element (and its ::before / ::after) on every menu screen, so a style-sheet
+// change can be shown to change nothing (or exactly what was intended). Stricter than Q7 pictures: it sees elements below
+// the fold, colours a picture rounds away and properties that only show on hover-free layout.
+// usage: . gate2-env.sh; . test-creds.env; node style-snapshot.mjs <companyId> <menu.json> <out.json.gz> [light|dark] [width]
+// compare: node style-snapshot.mjs --diff <a.json.gz> <b.json.gz> [maxLines]
+import fs from 'fs';
+import zlib from 'zlib';
+const args = process.argv.slice(2);
+if (args[0] === '--diff') {
+  const [, fa, fb, maxS = '40'] = args, max = +maxS;
+  const A = JSON.parse(zlib.gunzipSync(fs.readFileSync(fa))), Bv = JSON.parse(zlib.gunzipSync(fs.readFileSync(fb)));
+  const props = A.props;
+  const style = (D, h) => (D.styles[h] || '').split('\u0001');
+  let screens = 0, same = 0, lines = 0; const diffScreens = [];
+  for (const sa of A.screens) {
+    const sb = Bv.screens.find(x => x.where === sa.where); screens++;
+    if (!sb) { diffScreens.push({ where: sa.where, missing: true }); continue; }
+    if (sa.skipped || sb.skipped) { diffScreens.push({ where: sa.where, skipped: true }); continue; }
+    const mb = new Map(sb.els.map(e => [e[0], e]));
+    const ma = new Map(sa.els.map(e => [e[0], e]));
+    const d = { where: sa.where, onlyA: 0, onlyB: 0, changed: 0, props: {} };
+    for (const ea of sa.els) {
+      const eb = mb.get(ea[0]); if (!eb) { d.onlyA++; continue; }
+      for (let k = 1; k <= 3; k++) {
+        if (ea[k] === eb[k]) continue;
+        const va = style(A, ea[k]), vb = style(Bv, eb[k]); d.changed++;
+        va.forEach((v, i) => { if (v !== vb[i]) { const key = (k === 1 ? '' : k === 2 ? '::before ' : '::after ') + props[i]; (d.props[key] ||= { n: 0, ex: [] }).n++; if (d.props[key].ex.length < 2) d.props[key].ex.push(`${ea[0]} ${ea[4] || ''}: ${v} → ${vb[i]}`); } });
+      }
+    }
+    for (const eb of sb.els) if (!ma.has(eb[0])) d.onlyB++;
+    if (!d.onlyA && !d.onlyB && !d.changed) same++; else diffScreens.push(d);
+  }
+  console.log(JSON.stringify({ screens, same, differ: diffScreens.length }));
+  for (const d of diffScreens) {
+    if (lines++ >= max) break;
+    console.log(`- ${d.where}: ${d.missing ? 'missing in B' : d.skipped ? 'skipped' : `${d.changed} element styles changed, ${d.onlyA} only in A, ${d.onlyB} only in B`}`);
+    for (const [k, v] of Object.entries(d.props || {}).slice(0, 6)) console.log(`    ${k} ×${v.n}  e.g. ${v.ex.join(' | ')}`);
+  }
+  process.exit(diffScreens.length ? 1 : 0);
+}
+const { openItem } = await import('/srv/gate/t/open-item.mjs');
+const { chromium } = await import('/opt/node22/lib/node_modules/playwright/index.mjs');
+const [cid, menuFile, outFile, scheme = 'light', width = '1440'] = args;
+const B = 'https://gate.test:8445', W = +width, H = W < 600 ? 844 : 900;
+const menu = JSON.parse(fs.readFileSync(menuFile, 'utf8')).filter(([m, a]) => a);
+const label = a => typeof a === 'object' ? (a.tab ? a.tab + ' › ' : '') + String(a.card).replace(/([a-z])([A-Z])/, '$1 ¦ $2').split(' ¦ ')[0] : a;
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-proxy-server', '--host-resolver-rules=MAP gate.test 127.0.0.1', '--font-render-hinting=none', '--disable-lcd-text'] });
+const ctx = await b.newContext({ viewport: { width: W, height: H }, ignoreHTTPSErrors: true, colorScheme: scheme, reducedMotion: 'reduce', ...(W < 600 ? { isMobile: true, hasTouch: true } : {}) });
+if (process.env.CSS_DIR) await ctx.route(/\/assets\/[^/?]+\.css(\?|$)/, async route => { // candidate style sheets, served without touching the server
+  const f = `${process.env.CSS_DIR}/${new URL(route.request().url()).pathname.split('/').pop()}`;
+  return fs.existsSync(f) ? route.fulfill({ status: 200, contentType: 'text/css', body: fs.readFileSync(f) }) : route.continue();
+});
+const p = await ctx.newPage();
+await p.goto(B + '/app.html');
+await p.fill('#sr-login-form input[name=email]', 'owner@gate.test'); await p.fill('#sr-login-form input[name=password]', process.env.GATE_OWNER_PW);
+await p.click('#sr-login-form button[type=submit]');
+await p.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar,.topbar'), null, { timeout: 60000 });
+const uidOwner = (await import('child_process')).execSync(`mysql -N -e "SELECT id FROM ${process.env.GATE_DB || 'tegh_gate2'}.users WHERE email='owner@gate.test'"`).toString().trim();
+const wantMode = process.env.MODE === 'guided' ? 'owner' : 'accountant'; // the same experience-mode key the crawl sets
+await p.evaluate(([id, k, g]) => { localStorage.setItem('sr-accountax-company', id); localStorage.setItem('sr-accountax-companies', JSON.stringify([id])); localStorage.setItem(k, g); }, [cid, `tegh-experience-mode-v2:${uidOwner}:${cid}`, wantMode]);
+await p.goto(B + '/app.html'); await p.waitForFunction(() => window.TeghPortal && document.querySelector('.sidebar,.topbar'), null, { timeout: 60000 });
+{ const got = await p.evaluate(() => document.documentElement.dataset.bookkeepingMode); if ((process.env.MODE === 'guided') !== (got === 'guided')) { console.error(`mode not applied: wanted ${process.env.MODE || 'full'}, page ${got}`); process.exit(3); } }
+await p.waitForTimeout(1500);
+// the same freeze as Q7 (animations, transitions, caret); added identically to both builds
+await p.addStyleTag({ content: '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}' });
+if (process.env.EXTRA_CSS) await p.addStyleTag({ content: process.env.EXTRA_CSS }); // only for testing the tool itself
+const props = await p.evaluate(() => [...getComputedStyle(document.body)].filter(n => !n.startsWith('--')).sort());
+const styles = {}; const screens = [];
+// DOMSnapshot gives the computed style of every rendered node (and ::before/::after) in one call; elements that are not
+// rendered (display:none subtrees) have no box and are recorded with an empty style, so showing or hiding one is still seen.
+const cdp = await ctx.newCDPSession(p);
+const fnv = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36); };
+const grab = async () => {
+  const snap = await cdp.send('DOMSnapshot.captureSnapshot', { computedStyles: props });
+  const S = snap.strings, d = snap.documents[0], N = d.nodes, str = i => i < 0 ? '' : S[i];
+  const styleOf = new Map(); d.layout.nodeIndex.forEach((ni, k) => { if (!styleOf.has(ni)) styleOf.set(ni, d.layout.styles[k]); });
+  const pseudo = new Map(); (N.pseudoType?.index || []).forEach((ni, k) => pseudo.set(ni, str(N.pseudoType.value[k])));
+  const dict = {}, els = [], path = new Map(), kids = new Map(), byPath = new Map();
+  const ser = ni => { const st = styleOf.get(ni); if (!st) return ''; const s = st.map(str).join('\u0001'); const h = fnv(s) + s.length.toString(36); dict[h] = s; return h; };
+  const classIdx = new Map();
+  for (let i = 0; i < N.parentIndex.length; i++) {
+    const type = N.nodeType[i], par = N.parentIndex[i];
+    if (pseudo.has(i)) { const e = byPath.get(path.get(par)); const ps = pseudo.get(i); if (e && (ps === 'before' || ps === 'after')) e[ps === 'before' ? 2 : 3] = ser(i); continue; }
+    if (type !== 1) continue;
+    const name = str(N.nodeName[i]).toLowerCase();
+    let pth; if (!path.has(par)) pth = '0'; else { const k = kids.get(par) || 0; kids.set(par, k + 1); pth = path.get(par) + '.' + k; }
+    path.set(i, pth);
+    const attrs = N.attributes[i] || []; let cls = ''; for (let k = 0; k < attrs.length; k += 2) if (str(attrs[k]) === 'class') cls = str(attrs[k + 1]);
+    const e = [pth, ser(i), '', '', name + (cls ? '.' + cls.trim().split(/\s+/).slice(0, 3).join('.') : '')];
+    els.push(e); byPath.set(pth, e);
+  }
+  return { dict, els };
+};
+for (const [m, a] of menu) {
+  const where = `${m} › ${label(a)}`;
+  await p.evaluate(() => document.querySelectorAll('.srp-page').forEach(pg => pg.dataset.q7old = '1'));
+  if (!(await openItem(p, m, a).catch(() => false))) { screens.push({ where, skipped: true }); continue; }
+  await p.waitForFunction(() => { const pg = [...document.querySelectorAll('.srp-page')].pop(); return pg && !pg.querySelector('[aria-busy=true],.srp-loading,.srp-report-loading') && !/Loading…/.test(pg.innerText) }, null, { timeout: 20000 }).catch(() => {});
+  await p.waitForTimeout(700);
+  await p.evaluate(() => { document.activeElement?.blur?.(); window.scrollTo(0, 0); });
+  await p.waitForTimeout(300); await p.evaluate(() => document.activeElement?.blur?.());
+  const g = await grab(); Object.assign(styles, g.dict);
+  screens.push({ where, els: g.els });
+}
+fs.writeFileSync(outFile, zlib.gzipSync(JSON.stringify({ company: cid, scheme, width: W, props, styles, screens })));
+console.log(`${screens.length} screens (${screens.filter(s => s.skipped).length} skipped), ${screens.reduce((n, s) => n + (s.els?.length || 0), 0)} elements, ${Object.keys(styles).length} distinct styles → ${outFile}`);
+await b.close();

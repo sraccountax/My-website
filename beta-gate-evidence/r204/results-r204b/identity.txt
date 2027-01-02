@@ -1,0 +1,4 @@
+zip: /srv/gate/r204.zip
+aa99d0a08dbbc0e659503b15b655a0d61d40ceee7ef3d4eddc9af8abd72b1c85  /srv/gate/r204.zip
+tag: r204b
+FILE-MANIFEST: all 462 entries OK

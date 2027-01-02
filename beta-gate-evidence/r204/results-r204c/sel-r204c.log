@@ -1,0 +1,11 @@
+=== 71-r193 14:21
+=== 41-r166 14:22
+FAIL     DD-01      Top bar menu (Banking) is painted in one place | locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.tegh-top-menubar button').filter({ hasText: 'Banking' }).first()[22m
+[2m    - locator resolved to <button type="butto
+=== 76-r198 14:23
+=== 91-r203-ui 14:23
+=== 61-r187 14:26
+FAIL     UI-13      Journal Entry: each line's account drop-down offers "+ Add new GL account…" | {"lines":2,"withAdd":0,"errs":[]}
+SEL-DONE

@@ -1,0 +1,163 @@
+[
+ {
+  "id": "MR-01",
+  "area": "MONKEY-REG",
+  "title": "Report with edited but unapplied dates: the column \"⌄\" filter button explains \"Apply the date/search filters…\" instead of throwing an uncaught error",
+  "status": "PASS",
+  "evidence": "{\"errs\":[],\"status\":\"Apply the date/search filters before exporting or using row actions.\",\"toast\":\"Action not available\\nApply the date/search filters before exporting or using row actions.\"}"
+ },
+ {
+  "id": "MR-14",
+  "area": "MONKEY-REG",
+  "title": "Create Customer and Create Vendor: choosing Custom terms and then switching back to a standard term still saves (the hidden custom-days box no longer blocks the form)",
+  "status": "PASS",
+  "evidence": "{\"out\":{\"customers_why\":\"form gone\",\"customers\":1,\"vendors_why\":\"form gone\",\"vendors\":1},\"errs\":[]}"
+ },
+ {
+  "id": "MR-02",
+  "area": "MONKEY-REG",
+  "title": "Create menu open while the screen crosses between phone and desktop layouts: the menu re-renders without \"Cannot set properties of null\" errors",
+  "status": "PASS",
+  "evidence": "{\"errs\":[],\"items\":10}"
+ },
+ {
+  "id": "MR-03",
+  "area": "MONKEY-REG",
+  "title": "Profit and Loss run with From after To: it says \"From must not be after To.\" and the report area is not left marked as loading (aria-busy)",
+  "status": "PASS",
+  "evidence": "{\"msg\":\"From must not be after To.\",\"busy\":0,\"errs\":[]}"
+ },
+ {
+  "id": "MR-04",
+  "area": "MONKEY-REG",
+  "title": "A receipt recorded the day after its bank deposit (dated that day): the bank line warns that the payment is already recorded instead of silently offering a second posting",
+  "status": "PASS",
+  "evidence": "{\"inv\":201,\"pay\":[201,null],\"line\":[201,null],\"warn\":true,\"txt\":\"Recorded already? A payment for this amount was recorded after this bank date: Aurora Retail gcqd · INV-1004 · $113.89 · Oct 1, 2026 · LATE-my1ps59i. A bank line cannot be linked to a payment dated af\",\"errs\":[]}"
+ },
+ {
+  "id": "MR-06",
+  "area": "MONKEY-REG",
+  "title": "Payable Ageing with cut-offs that are not increasing (30, 10, 90): the refusal is shown (\"Report not updated\" with the reason), no uncaught browser error, and the report is not left \"Updating…\"",
+  "status": "PASS",
+  "evidence": "{\"errs\":[],\"toast\":\"Report not updated Ageing cut-offs must be increasing positive day values.\",\"busy\":0,\"updating\":false}"
+ },
+ {
+  "id": "MR-07",
+  "area": "MONKEY-REG",
+  "title": "Company set-up wording: a UK company gets no Canadian GST/HST/PST names; a non-profit has net assets (not owner or share capital); a partnership has partners' capital; a sole proprietor has owner's capital",
+  "status": "PASS",
+  "evidence": "{\"uk\":\"1100=Sales Tax / VAT Recoverable|2100=Sales Tax / VAT Payable|2110=Other Sales Tax Payable|2320=Pension Contributions Payable|3000=Share Capital|3100=Shareholder Advances|3200=Retained Earnings\",\"np\":\"1100=GST/HST Recoverable|2100=GST/HST Payable|2110=PST Payable|2320=CPP/QPP Payable|3000=Restricted Net Assets|3100=Internally Restricted Net Assets|3200=Unrestricted Net Assets\",\"pa\":\"1100=GST/HST Recoverable|2100=GST/HST Payable|2110=PST Payable|2320=CPP/QPP Payable|3000=Partners' Capital|3100=Partners' Drawings|3200=Retained Earnings\",\"sp\":\"1100=GST/HST Recoverable|2100=GST/HST Payable|"
+ },
+ {
+  "id": "MR-08",
+  "area": "MONKEY-REG",
+  "title": "A company outside Canada created without a province is not placed in Ontario; an India request handled by the general set-up keeps its state and the business type of its constitution",
+  "status": "PASS",
+  "evidence": "{\"us\":\"|corporation\",\"india\":\"KA|sole_proprietor|INR\"}"
+ },
+ {
+  "id": "MR-09",
+  "area": "MONKEY-REG",
+  "title": "Japanese yen (no minor unit): an invoice of 3 x ¥3.33 (¥9.99) or a ¥0.50 payment is refused with a clear message; whole-yen invoices and payments are accepted and convert exactly",
+  "status": "PASS",
+  "evidence": "{\"bad\":[422,\"Japanese Yen has no smaller unit than one JPY, so this invoice cannot include a fraction of one. Use prices, quantities and tax that give whole JPY amounts.\"],\"good\":201,\"home\":\"1900\",\"p1\":[422,\"currency_whole_units\"],\"p2\":201}"
+ },
+ {
+  "id": "MR-10",
+  "area": "MONKEY-REG",
+  "title": "Inventory: a negative net realisable value in a write-down, or a negative unit cost on a stock-in adjustment, is refused with a clear message (not a server error); stock value is unchanged; a valid write-down still posts",
+  "status": "PASS",
+  "evidence": "{\"negAdj\":[422,\"Stock received must have a positive quantity and a cost of zero or more.\"],\"negWd\":[422,\"Net realisable value per unit cannot be negative. Enter what each unit could be sold for, less the costs to sell it (zero or more).\"],\"before\":\"10000|10000\",\"after\":\"10000|10000\",\"okWd\":201,\"final\":\"10000|6000\"}"
+ },
+ {
+  "id": "MR-13",
+  "area": "MONKEY-REG",
+  "title": "LIFO wording names only the standards that apply: a UAE company with no framework chosen is told IFRS (IAS 2), a Canadian one IFRS or ASPE, and neither mentions Ind AS",
+  "status": "PASS",
+  "evidence": "{\"ae\":[201,200,\"LIFO is not allowed under IFRS (IAS 2). It is offered only to companies reporting under US GAAP.\"],\"ca\":[201,200,\"LIFO is not allowed under IFRS (IAS 2) or ASPE (Section 3031). It is offered only to companies reporting under US GAAP.\"]}"
+ },
+ {
+  "id": "MR-11",
+  "area": "MONKEY-REG",
+  "title": "Companies outside Canada with 3-letter states (Australia NSW, VIC) are created without a server error, get no Canadian employer-levy rows, and payroll is refused with its plain message; a Canadian ON company still gets the Ontario EHT levy",
+  "status": "PASS",
+  "evidence": "{\"au1\":[201,\"0\",[409,\"payroll_requires_cad\"]],\"au2\":[201,\"0\",[409,\"payroll_requires_cad\"]],\"ca\":[201,\"1\",[201,null]]}"
+ },
+ {
+  "id": "MR-12",
+  "area": "MONKEY-REG",
+  "title": "Every input pattern in the app is a valid regular expression as browsers now compile it (v flag), so fields such as State/province outside Canada are really checked",
+  "status": "PASS",
+  "evidence": "{\"patterns\":8,\"invalid\":[]}"
+ },
+ {
+  "id": "MR-05",
+  "area": "MONKEY-REG",
+  "title": "Foreign-currency receipt at an exchange loss (EUR invoice at 1.50, paid at 1.45) and a foreign vendor payment at a lower rate: the AR and AP reports show no false \"unapplied credit\" and reconcile to the control accounts",
+  "status": "PASS",
+  "evidence": "{\"pay\":[201,201,null,null],\"out\":{\"ar-ageing\":[200,0,0,0],\"customer-balances\":[200,0,0,0],\"ap-ageing\":[200,0,0,0],\"vendor-balances\":[200,0,0,0]}}"
+ },
+ {
+  "id": "MR-15",
+  "area": "MONKEY-REG",
+  "title": "Column headings say \"(Home)\" only when a company has other currencies: a CAD-only company's General Ledger shows \"Debit\", the same company after adding EUR shows \"Debit (Home)\"",
+  "status": "PASS",
+  "evidence": "{\"cadOnly\":[200,[\"Transaction Debit\",\"Transaction Credit\",\"Debit\",\"Credit\",\"Running Balance\"]],\"withEur\":[200,[\"Transaction Debit\",\"Transaction Credit\",\"Debit (Home)\",\"Credit (Home)\",\"Running Balance (Home)\"]]}"
+ },
+ {
+  "id": "MR-16",
+  "area": "MONKEY-REG",
+  "title": "Screens that looked wrong to an accountant: an empty new journal is not shown in red as \"Difference\", and the Bank General Ledger has no second Download menu left at the bottom of the page (the stock keeper menu is checked by 90-r218-inventory-nav)",
+  "status": "PASS",
+  "evidence": "{\"journal\":{\"red\":false,\"text\":\"Debits $0.00 Credits $0.00 Enter debit and credit lines\"},\"downloads\":1,\"slots\":1,\"title\":\"Bank General Ledger Report\",\"errs\":[]}"
+ },
+ {
+  "id": "MR-17",
+  "area": "MONKEY-REG",
+  "title": "Layout an accountant noticed: the Bank Accounts frame ends after the last account instead of stretching to the bottom of the page, and the grey background behind a \"New General Ledger account\" window covers the whole screen (no white strip at the bottom or right)",
+  "status": "PASS",
+  "evidence": "{\"bank\":{\"h\":38,\"slack\":-376},\"opened\":true,\"scrim\":[1440,900,1440,900],\"errs\":[]}"
+ },
+ {
+  "id": "MR-18",
+  "area": "MONKEY-REG",
+  "title": "Layout an accountant noticed: on Create Vendor the Payment & accounting boxes line up in each row at 1440 and 1920 wide (a wrapped \"Default Expense or Asset Account\" label no longer pushes its box lower), and Receivable Ageing does not show a strip repeating the report subtitle while the report is still loading",
+  "status": "PASS",
+  "evidence": "{\"v1440\":[0,0],\"v1920\":[0,0],\"scopeSeen\":0,\"errs\":[]}"
+ },
+ {
+  "id": "MR-19",
+  "area": "MONKEY-REG",
+  "title": "Stock keeper: the dashboard shows no refusal error (charts it may not read are left out); clicking Inventory in the sidebar keeps its submenu open (it was rebuilt and closed again on every screen update), and Stock Counts shows the count form without a \"Complete report unavailable\" box (the Product Activity report was attached to the stock workspace)",
+  "status": "PASS",
+  "evidence": "{\"dashErr\":false,\"open\":[true,true],\"count\":{\"heading\":true,\"unavailable\":false},\"errs\":[]}"
+ },
+ {
+  "id": "MR-20",
+  "area": "MONKEY-REG",
+  "title": "Stock keeper sees no company money figures: the workspace and home summary carry no totals, bank lines, invoices, bills or journal lines; trial balance, financial statements, ageing, tax report, payments, journals and accounting notes are refused (the owner still gets them); the dashboard has no money cards and no company feed",
+  "status": "PASS",
+  "evidence": "{\"refused\":{\"portal/trial-balance\":403,\"portal/financial-report\":403,\"portal/aging\":403,\"operations/tax-report\":403,\"payments\":403,\"advanced\":403,\"accounting-notes\":403},\"ownerOk\":{\"portal/trial-balance\":200,\"portal/financial-report\":200,\"portal/aging\":200,\"operations/tax-report\":200,\"payments\":200,\"advanced\":200,\"accounting-notes\":200},\"scope\":[\"restricted\",\"restricted\"],\"figures\":[],\"lists\":[],\"feedSeen\":0,\"ui\":{\"cards\":0,\"stock\":true,\"feed\":false,\"money\":false},\"errs\":[]}"
+ },
+ {
+  "id": "MR-21",
+  "area": "MONKEY-REG",
+  "title": "Module overview pages (e.g. General Ledger): the option count beside each section heading is readable (it was 8px in a colour close to the card, so it showed as a stray dot) and says how many options there are",
+  "status": "PASS",
+  "evidence": "{\"out\":[{\"text\":\"1 option\",\"px\":11,\"contrast\":7.9},{\"text\":\"3 options\",\"px\":11,\"contrast\":7.9}],\"errs\":[]}"
+ },
+ {
+  "id": "MR-22",
+  "area": "MONKEY-REG",
+  "title": "Payroll › Pay Runs: the New pay run form uses the page width (period from, to and pay date side by side, starting under the heading) and every field has its own label (\"to\" was squeezed inline beside a short date box, and the left third was empty)",
+  "status": "PASS",
+  "evidence": "{\"headX\":273,\"from\":{\"x\":273,\"y\":197,\"label\":\"Pay Period From•\"},\"to\":{\"x\":656,\"y\":197,\"label\":\"Pay Period To•\"},\"pay\":{\"x\":1040,\"y\":197,\"label\":\"Pay Date•\"},\"company\":\"company_9978ea749febeec7011c2b3c5a2faa1c\",\"errs\":[]}"
+ },
+ {
+  "id": "MR-23",
+  "area": "MONKEY-REG",
+  "title": "Receivables › Receivable Ageing at 1440×900 on a company with foreign-currency invoices: every column, including the outstanding amount, fits on the page without sideways scrolling, and the headings wrap rather than being cut off (the amount column started past the right edge)",
+  "status": "PASS",
+  "evidence": "{\"scrollW\":1173,\"clientW\":1164,\"amountRight\":1295,\"boxRight\":1422,\"cut\":[],\"company\":\"company_ea238eaa771bf3e74624e0a4844fa9d6\",\"errs\":[]}"
+ }
+]

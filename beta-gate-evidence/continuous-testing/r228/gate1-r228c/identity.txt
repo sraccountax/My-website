@@ -1,0 +1,4 @@
+zip: /tmp/claude-0/-home-user-My-website/834fb1bf-17e8-5e8f-899f-8d592ddf4b34/scratchpad/r228/Tegh-5_9_9-Build-5990-Schema-46-R228-Fixes.zip
+5f06eab05b248603c6cc1b81ef5de86d077952a68f551184094525c995df1624  /tmp/claude-0/-home-user-My-website/834fb1bf-17e8-5e8f-899f-8d592ddf4b34/scratchpad/r228/Tegh-5_9_9-Build-5990-Schema-46-R228-Fixes.zip
+tag: r228c
+FILE-MANIFEST: all 513 entries OK

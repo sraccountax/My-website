@@ -1,0 +1,2 @@
+PASS     R200-01    The group API is gone: every group/ route answers 404 and creates no tables | {"r":[["group/companies",404],["group/pairs",404],["group/reconciliation",404],["group/consolidation",404],["POST group/close",404]],"before":"0","after":"0"}
+PASS     UI-01      No menu item and no group sections for a person with two companies: Settings, Company Deta | {"noApi":true,"noMenu":true,"seen":{"companyDetails":{"host":0,"ic":false},"invoiceRegister":{"host":0,"ic":false},"monthEnd":{"host":0,"ic":false}},"errs":[]}

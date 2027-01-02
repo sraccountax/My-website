@@ -1,0 +1,2 @@
+  const teghConfirm=(message,options={})=>teghDialog({title:options.title||'Confirm action',message:String(message||'Continue?'),confirmLabel:options.confirmLabel||'Continue',danger:options.danger??/delete|remove|void|reverse|discard|unreconcile|reopen/i.test(String(message||''))});
+  const teghPrompt=(message,value='')=>teghDialog({title:'Additional confirmation',message:String(message||'Enter the required value.'),confirmLabel:'Continue',danger:/delete|remove|void|reverse|unreconcile|reopen/i.test(String(message||'')),promptValue:String(value??'')});

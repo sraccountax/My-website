@@ -1,0 +1,76 @@
+{
+ "csrf": [
+  {
+   "route": "native-agent-scheduler",
+   "status": 429,
+   "code": "native_agent_scheduler_rate_limited"
+  },
+  {
+   "route": "qa-guardian-scheduler",
+   "status": 429,
+   "code": "qa_guardian_scheduler_rate_limited"
+  },
+  {
+   "route": "voids",
+   "status": 400,
+   "code": "request_error"
+  }
+ ],
+ "viewer": [],
+ "idor": [
+  {
+   "probe": "X-Company-Id of a foreign company",
+   "status": 403,
+   "code": "company_forbidden",
+   "leaked": false
+  },
+  {
+   "probe": "documents/trade/{foreign invoice}",
+   "status": 404,
+   "code": "document_not_found",
+   "leaked": false
+  },
+  {
+   "probe": "professional-output customer-invoice foreign",
+   "status": 404,
+   "code": "invoice_output_unavailable",
+   "leaked": false
+  },
+  {
+   "probe": "professional-output gl-account-ledger foreign account",
+   "status": 404,
+   "code": "report_account_unavailable",
+   "leaked": false
+  },
+  {
+   "probe": "professional-output bank ledger foreign bank",
+   "status": 404,
+   "code": "report_bank_account_unavailable",
+   "leaked": false
+  },
+  {
+   "probe": "customer ledger foreign party",
+   "status": 404,
+   "code": "report_party_unavailable",
+   "leaked": false
+  },
+  {
+   "probe": "voids preview foreign invoice",
+   "status": 404,
+   "code": "void_entity_not_found",
+   "leaked": false
+  },
+  {
+   "probe": "invoice correction foreign",
+   "status": 405,
+   "code": "method_not_allowed",
+   "leaked": false
+  },
+  {
+   "probe": "attachments foreign invoice",
+   "status": 400,
+   "code": "request_error",
+   "leaked": false
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+zip: /srv/pkg-r254/Tegh-test-r254.zip
+ca586bd1d6858fdd641a1a7f07dd0ebeb2b9b04054fb4f2f4d368ab172d57679  /srv/pkg-r254/Tegh-test-r254.zip
+tag: r254a
+FILE-MANIFEST: all 505 entries OK

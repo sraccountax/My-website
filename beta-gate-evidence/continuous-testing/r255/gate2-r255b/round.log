@@ -1,0 +1,22 @@
+zip: /srv/pkg-r255b/Tegh-test-r255b.zip
+7955f5f555c263e2f7c54935d471183ce1c7d6cbd0d23170377a42d89dcbda4e  /srv/pkg-r255b/Tegh-test-r255b.zip
+tag: r255b
+FILE-MANIFEST: all 505 entries OK
+=== 01-install
+=== 02-setup
+{
+  BC: 'company_9753639e96962d42b6a9b3f0d2384353',
+  QC: 'company_033625245c57037f8b1b9aaf6eab5337',
+  ON: 'company_8341c45bc9591e0a092863a28a055b9c',
+  X: 'company_1ec810f0c218ff2c77aece948be00692'
+}
+=== 02b-invite
+seed L1 rc=0
+p0-setup rc=0
+server errors after seeding: 0
+L=company_60f2924e067c540fe2a88aa9f0d9a9cf IN=company_282f2d5f78ffbe47f0de1634467d450a INE=company_123f3b4607cd4d446fd64c3030392724 UK=company_4e99784a6b55f21c408cfc0baa952214
+parallel-4 crawl done 11:04
+server errors during crawls: 0
+v58 rc=0
+{"ok":80,"fail":0,"codes":{"201":80}}
+GATE2 ROUND DONE

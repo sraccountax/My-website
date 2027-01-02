@@ -1,0 +1,2 @@
+  const selectedCompanyIds = () => {try{const ids=JSON.parse(localStorage.getItem('sr-accountax-companies')||'[]');if(Array.isArray(ids)&&ids.length)return [...new Set(ids.filter(id=>typeof id==='string'&&id))]}catch{}const id=localStorage.getItem('sr-accountax-company')||'';return id?[id]:[]};
+  const companyId = () => selectedCompanyIds()[0] || localStorage.getItem('sr-accountax-company') || '';

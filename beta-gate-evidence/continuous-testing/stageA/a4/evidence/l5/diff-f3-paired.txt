@@ -1,0 +1,81 @@
+== ca-light-1440
+{"screens":77,"same":75,"differ":2}
+- Inventory › Stocked Items: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 121.891px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 121.891px
+- Create › Create Vendor Invoice: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 121.891px → 0px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 121.891px → 0px
+== ca-dark-1440
+{"screens":77,"same":74,"differ":3}
+- Inventory › Stocked Items: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 121.891px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 121.891px
+- Inventory › Stock Counts: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 121.891px → 0px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 121.891px → 0px
+- Create › Create Vendor Invoice: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 121.891px → 0px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 121.891px → 0px
+== ca-light-390
+{"screens":78,"same":75,"differ":3}
+- Receivables › Customer Payments: 0 element styles changed, 10 only in A, 0 only in B
+- Inventory › Stock Movement History: 0 element styles changed, 0 only in A, 10 only in B
+- Create › Create Customer: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 57.5938px → 0px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 57.5938px → 0px
+== ca-dark-390
+{"screens":78,"same":75,"differ":3}
+- Advanced accounting › Budgets: 0 element styles changed, 0 only in A, 10 only in B
+- Create › Create Vendor Invoice: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 57.5938px → 0px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 57.5938px → 0px
+- Create › Create Customer: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 57.5938px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 57.5938px
+== ca-light-768
+{"screens":78,"same":67,"differ":11}
+- Banking › Manage Bank Accounts: 0 element styles changed, 0 only in A, 10 only in B
+- Receivables › Customer Payments: 0 element styles changed, 10 only in A, 0 only in B
+- Payables › Create Vendor: 0 element styles changed, 10 only in A, 0 only in B
+- Payables › Vendor Invoice & Note Register: 0 element styles changed, 10 only in A, 0 only in B
+- Inventory › Stock Movement History: 0 element styles changed, 10 only in A, 0 only in B
+- top › Notifications: 0 element styles changed, 10 only in A, 0 only in B
+- top › Profile: 0 element styles changed, 10 only in A, 0 only in B
+- Create › Create Customer: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 97.5938px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 97.5938px
+- Create › Import Customers: 0 element styles changed, 0 only in A, 10 only in B
+- Create › Create Vendor: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 97.5938px → 0px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 97.5938px → 0px
+- Create › Import Vendors: 0 element styles changed, 10 only in A, 0 only in B
+== ca-light-1920
+{"screens":77,"same":74,"differ":3}
+- Inventory › Stocked Items: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 601.891px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 601.891px
+- Inventory › Stock Counts: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 601.891px → 0px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 601.891px → 0px
+- Create › Create Vendor Invoice: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 601.891px → 0px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 601.891px → 0px
+== guided-light-1440
+{"screens":45,"same":44,"differ":1}
+- Create › Create Customer: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 121.891px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 121.891px
+== guided-dark-390
+{"screens":65,"same":60,"differ":5}
+- Payables › Vendor Invoices: 0 element styles changed, 10 only in A, 0 only in B
+- Inventory › Inventory Valuation: 0 element styles changed, 0 only in A, 10 only in B
+- Banking › Manage Bank Accounts: 0 element styles changed, 0 only in A, 10 only in B
+- top › Create: 1 element styles changed, 0 only in A, 0 only in B
+    margin-inline-start ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 57.5938px
+    margin-left ×1  e.g. 0.1.2.0.1.0.5 div.top-actions: 0px → 57.5938px
+- Create › Create Customer: 0 element styles changed, 0 only in A, 10 only in B
+== uk-light-1440
+{"screens":76,"same":76,"differ":0}
+== ine-light-1440
+{"screens":77,"same":77,"differ":0}

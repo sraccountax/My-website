@@ -1,0 +1,58 @@
+[
+ {
+  "id": "R211-01",
+  "area": "R211",
+  "title": "Ledger lines have the four transaction-currency columns (added on first use; nothing else in the table changes)",
+  "status": "PASS",
+  "evidence": "txn_credit_cents,txn_currency,txn_debit_cents,txn_rate_micros"
+ },
+ {
+  "id": "R211-02",
+  "area": "R211",
+  "title": "A home-currency (CAD) invoice: every line is CAD at rate 1 and the transaction amounts equal the home amounts",
+  "status": "PASS",
+  "evidence": "1200:50000:0:CAD:1000000:50000:0 4000:0:50000:CAD:1000000:0:50000"
+ },
+ {
+  "id": "R211-03",
+  "area": "R211",
+  "title": "A USD 1,000.00 invoice at 1.365: both lines are USD at 1.365, the receivable shows USD 1,000.00 and the home amounts stay CAD 1,365.00",
+  "status": "PASS",
+  "evidence": "1200:136500:0:USD:1365000:100000:0 4000:0:136500:USD:1365000:0:100000"
+ },
+ {
+  "id": "R211-04",
+  "area": "R211",
+  "title": "Receiving USD 400 at 1.40: the bank line is at 1.40 and the receivable at the invoice rate 1.365, both USD 400.00; the realized exchange gain (6850) is a CAD-only line",
+  "status": "PASS",
+  "evidence": "1010:56000:0:USD:1400000:40000:0 1200:0:54600:USD:1365000:0:40000 6850:0:1400:CAD:1000000:0:1400 · pid payment_2f28f9f0e57821a58c42b040ae655b0e"
+ },
+ {
+  "id": "R211-05",
+  "area": "R211",
+  "title": "Every entry of the company balances in each transaction currency as well as in CAD",
+  "status": "PASS",
+  "evidence": "entries unbalanced in a transaction currency: 0; home difference 0"
+ },
+ {
+  "id": "R211-06",
+  "area": "R211",
+  "title": "Correcting a USD invoice: the reversing entry mirrors the original lines (debit and credit swapped, same USD rate) and the corrected entry is in USD",
+  "status": "PASS",
+  "evidence": "correct 200 ; reversal 1200:0:34125:USD:1365000:0:25000 4000:34125:0:USD:1365000:25000:0; corrected 1200:40950:0:USD:1365000:30000:0 4000:0:40950:USD:1365000:0:30000"
+ },
+ {
+  "id": "R211-07",
+  "area": "R211",
+  "title": "Back-fill: after the fields of the company's lines are cleared, the back-fill restores exactly the same values; home amounts are untouched",
+  "status": "PASS",
+  "evidence": "{\"toFill\":6,\"remaining\":0,\"same\":true,\"homeSame\":true,\"byCurrency\":[{\"currency\":\"CAD\",\"txnDebit\":50000,\"txnCredit\":51400,\"homeDebit\":50000,\"homeCredit\":51400},{\"currency\":\"USD\",\"txnDebit\":220000,\"txnCredit\":220000,\"homeDebit\":301700,\"homeCredit\":300300}]}"
+ },
+ {
+  "id": "R211-08",
+  "area": "R211",
+  "title": "Back-fill across the whole test host: every company's older entries get the fields, each balances in its transaction currency, and no home amount changes",
+  "status": "PASS",
+  "evidence": "{\"companies\":1,\"nulls\":0,\"unbalancedInTxn\":0,\"badList\":\"NULL\",\"lines\":\"CAD:55236,EUR:2,INR:217,USD:45\",\"homeSame\":true}"
+ }
+]

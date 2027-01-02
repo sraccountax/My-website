@@ -1,0 +1,6 @@
+=== 62-in1 22:49
+=== 63-in2 22:50
+FAIL     IN2-06     GST registrations: another PAN is refused for the company; a second state is added; a chan | {"foreign":"india_gstin_pan","badCheck":"india_field_invalid","noDate":"india_field_required","old":"superseded|2026-10-31","nw":"active|inrec_42dfb7b998e86ebe529292cad6c2916e","stale":"india_record_s
+FAIL     UI-01      India Masters page: in Settings for the India company only; profile, records and rules tab | {"profileFields":15,"msme":"medium","gstRows":2,"db":"active|3","canadian":[],"errs":[]}
+=== 69-in7 22:50
+SEL-DONE

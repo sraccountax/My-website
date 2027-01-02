@@ -1,0 +1,9 @@
+[
+ {
+  "id": "RACE-01",
+  "area": "R217RACE",
+  "title": "Two simultaneous invoices for 3 of 4 delivered: one posts (201), the other is refused (409); the order shows 3 invoiced and 1 unit (5.00) left in GDNI",
+  "status": "PASS",
+  "evidence": "{\"a\":[201,null],\"b\":[409,\"order_doc_over\"],\"billed\":\"3000\",\"gdni\":\"500\"}"
+ }
+]

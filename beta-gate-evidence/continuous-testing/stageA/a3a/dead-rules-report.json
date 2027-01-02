@@ -1,0 +1,273 @@
+{
+ "corpusFiles": 385,
+ "files": {
+  "tegh-activity-r22.css": {
+   "rules": 815,
+   "deadRules": 16,
+   "deadSelectors": 16,
+   "important": 38,
+   "importantInDead": 0,
+   "examples": [
+    "html[data-tegh-activity-shell=\"r22\"] .r19-register-disclaimer  missing .r19-register-disclaimer",
+    "html[data-tegh-activity-shell=\"r22\"] [data-r22-kind=\"catalogue\"] .srp-report-groups  missing .srp-report-groups",
+    "html[data-tegh-activity-shell=\"r22\"] [data-r22-kind=\"catalogue\"] .srp-sites-report-group  missing .srp-sites-report-group",
+    "html[data-tegh-activity-shell=\"r22\"] [data-r22-kind=\"catalogue\"] .srp-sites-report-group>header  missing .srp-sites-report-group",
+    "html[data-tegh-activity-shell=\"r22\"] [data-r22-kind=\"catalogue\"] .srp-sites-report-group>header h2  missing .srp-sites-report-group",
+    "html[data-tegh-activity-shell=\"r22\"] [data-r22-kind=\"catalogue\"] .srp-sites-report-group>header p  missing .srp-sites-report-group",
+    "html[data-tegh-activity-shell=\"r22\"] [data-r22-kind=\"catalogue\"] .srp-sites-report-group>div  missing .srp-sites-report-group",
+    "html[data-tegh-activity-shell=\"r22\"] .r22-bank-register-summary  missing .r22-bank-register-summary"
+   ]
+  },
+  "tegh-audit-r25.css": {
+   "rules": 50,
+   "deadRules": 0,
+   "deadSelectors": 1,
+   "important": 0,
+   "importantInDead": 0,
+   "examples": []
+  },
+  "tegh-bank-converter-v5990.css": {
+   "rules": 57,
+   "deadRules": 0,
+   "deadSelectors": 0,
+   "important": 7,
+   "importantInDead": 0,
+   "examples": []
+  },
+  "tegh-client-view-r133.css": {
+   "rules": 117,
+   "deadRules": 0,
+   "deadSelectors": 0,
+   "important": 3,
+   "importantInDead": 0,
+   "examples": []
+  },
+  "tegh-dark-r193.css": {
+   "rules": 42,
+   "deadRules": 0,
+   "deadSelectors": 0,
+   "important": 42,
+   "importantInDead": 0,
+   "examples": []
+  },
+  "tegh-dashboard-r177.css": {
+   "rules": 158,
+   "deadRules": 3,
+   "deadSelectors": 3,
+   "important": 1,
+   "importantInDead": 0,
+   "examples": [
+    ".sk-title  missing .sk-title",
+    ".sk-circle  missing .sk-circle",
+    ".r177-amt  missing .r177-amt"
+   ]
+  },
+  "tegh-feed-r171.css": {
+   "rules": 75,
+   "deadRules": 0,
+   "deadSelectors": 0,
+   "important": 3,
+   "importantInDead": 0,
+   "examples": []
+  },
+  "tegh-foundation-r22.css": {
+   "rules": 9025,
+   "deadRules": 1381,
+   "deadSelectors": 1666,
+   "important": 17,
+   "importantInDead": 0,
+   "examples": [
+    ".setup-card  missing .setup-card",
+    ".setup-card h2  missing .setup-card",
+    ".setup-card>p  missing .setup-card",
+    ".setup-actions  missing .setup-actions",
+    ".dash-grid  missing .dash-grid",
+    ".click-row:hover  missing .click-row",
+    ".validation-values  missing .validation-values",
+    ".validation-values span  missing .validation-values"
+   ]
+  },
+  "tegh-invoice-intel-r170.css": {
+   "rules": 139,
+   "deadRules": 0,
+   "deadSelectors": 0,
+   "important": 14,
+   "importantInDead": 0,
+   "examples": []
+  },
+  "tegh-mobile-r30.css": {
+   "rules": 202,
+   "deadRules": 3,
+   "deadSelectors": 4,
+   "important": 393,
+   "importantInDead": 6,
+   "examples": [
+    "html[data-tegh-shell] .r27-report-catalogue-toolbar  missing .r27-report-catalogue-toolbar",
+    "html[data-tegh-shell] .srp-module-route-switch  missing .srp-module-route-switch",
+    "html[data-tegh-shell] .srp-module-route-switch > button  missing .srp-module-route-switch"
+   ]
+  },
+  "tegh-navigation-r24.css": {
+   "rules": 164,
+   "deadRules": 0,
+   "deadSelectors": 0,
+   "important": 3,
+   "importantInDead": 0,
+   "examples": []
+  },
+  "tegh-polish-r32.css": {
+   "rules": 200,
+   "deadRules": 0,
+   "deadSelectors": 0,
+   "important": 204,
+   "importantInDead": 0,
+   "examples": []
+  },
+  "tegh-r119.css": {
+   "rules": 54,
+   "deadRules": 0,
+   "deadSelectors": 0,
+   "important": 85,
+   "importantInDead": 0,
+   "examples": []
+  },
+  "tegh-r120.css": {
+   "rules": 903,
+   "deadRules": 17,
+   "deadSelectors": 18,
+   "important": 472,
+   "importantInDead": 3,
+   "examples": [
+    "#sr-invite-needed .sr-invite-steps  missing .sr-invite-steps",
+    ".r153-theme-switch  missing .r153-theme-switch",
+    ".r153-theme-switch button  missing .r153-theme-switch",
+    ".r153-theme-switch button:hover  missing .r153-theme-switch",
+    ".r153-theme-switch button.is-active  missing .r153-theme-switch",
+    ".r153-theme-switch button:focus-visible  missing .r153-theme-switch",
+    "html[data-tegh-theme=\"dark\"] .r153-theme-switch  missing .r153-theme-switch",
+    "html[data-tegh-theme=\"dark\"] .r153-theme-switch button  missing .r153-theme-switch"
+   ]
+  },
+  "tegh-r157.css": {
+   "rules": 400,
+   "deadRules": 3,
+   "deadSelectors": 3,
+   "important": 114,
+   "importantInDead": 0,
+   "examples": [
+    ".r157-first-tz  missing .r157-first-tz",
+    ".r157-first-tz select  missing .r157-first-tz",
+    "body:has([data-first-owner-setup]) .r157-first-tz  missing .r157-first-tz"
+   ]
+  },
+  "tegh-r182.css": {
+   "rules": 192,
+   "deadRules": 0,
+   "deadSelectors": 0,
+   "important": 12,
+   "importantInDead": 0,
+   "examples": []
+  },
+  "tegh-r26.css": {
+   "rules": 37,
+   "deadRules": 8,
+   "deadSelectors": 8,
+   "important": 80,
+   "importantInDead": 26,
+   "examples": [
+    "html[data-tegh-shell] .r26-recon-row-detail  missing .r26-recon-row-detail",
+    "html[data-tegh-shell] .r26-recon-row-detail>summary  missing .r26-recon-row-detail",
+    "html[data-tegh-shell] .r26-recon-row-detail>summary::-webkit-details-marker  missing .r26-recon-row-detail",
+    "html[data-tegh-shell] .r26-recon-row-detail>summary>span  missing .r26-recon-row-detail",
+    "html[data-tegh-shell] .r26-recon-row-detail>summary>small  missing .r26-recon-row-detail",
+    "html[data-tegh-shell] .r26-recon-row-detail:not([open]) .r26-recon-row-expanded  missing .r26-recon-row-detail .r26-recon-row-expanded",
+    "html[data-tegh-shell] .r26-recon-row-expanded  missing .r26-recon-row-expanded",
+    "html[data-tegh-shell] .r26-recon-row-expanded p  missing .r26-recon-row-expanded"
+   ]
+  },
+  "tegh-r27.css": {
+   "rules": 732,
+   "deadRules": 29,
+   "deadSelectors": 39,
+   "important": 523,
+   "importantInDead": 2,
+   "examples": [
+    ".r26-recon-row-detail  missing .r26-recon-row-detail",
+    ".r23-view  missing .r23-view",
+    "[data-srp-page=\"day-book\"] .r23-view  missing .r23-view",
+    ".r27-report-catalogue  missing .r27-report-catalogue",
+    ".r27-report-catalogue-toolbar  missing .r27-report-catalogue-toolbar",
+    ".r27-report-catalogue-toolbar h2  missing .r27-report-catalogue-toolbar",
+    ".r27-report-catalogue-toolbar label  missing .r27-report-catalogue-toolbar",
+    ".r27-report-catalogue-toolbar input  missing .r27-report-catalogue-toolbar"
+   ]
+  },
+  "tegh-reference-r29.css": {
+   "rules": 165,
+   "deadRules": 1,
+   "deadSelectors": 1,
+   "important": 128,
+   "importantInDead": 9,
+   "examples": [
+    ".r29-sr-only  missing .r29-sr-only"
+   ]
+  },
+  "tegh-registers-r23.css": {
+   "rules": 191,
+   "deadRules": 18,
+   "deadSelectors": 18,
+   "important": 4,
+   "importantInDead": 0,
+   "examples": [
+    "html[data-tegh-activity-shell=\"r22\"] .r17-dashboard-actions .r23-quick-modifiers  missing .r23-quick-modifiers",
+    ".r23-row-detail  missing .r23-row-detail",
+    ".r23-row-detail summary  missing .r23-row-detail",
+    ".r23-row-detail[open]  missing .r23-row-detail",
+    ".r23-row-detail dl  missing .r23-row-detail",
+    ".r23-row-detail dt  missing .r23-row-detail",
+    ".r23-row-detail dd  missing .r23-row-detail",
+    ".r23-row-detail .r23-num  missing .r23-row-detail"
+   ]
+  },
+  "tegh-report-builder-r184.css": {
+   "rules": 72,
+   "deadRules": 0,
+   "deadSelectors": 0,
+   "important": 6,
+   "importantInDead": 0,
+   "examples": []
+  },
+  "tegh-signin-r173.css": {
+   "rules": 40,
+   "deadRules": 0,
+   "deadSelectors": 0,
+   "important": 100,
+   "importantInDead": 0,
+   "examples": []
+  },
+  "tegh-theme-r203.css": {
+   "rules": 2995,
+   "deadRules": 484,
+   "deadSelectors": 562,
+   "important": 699,
+   "importantInDead": 1,
+   "examples": [
+    ".click-row:hover  missing .click-row",
+    ".status.no-tax  missing .no-tax",
+    ".sra-mark  missing .sra-mark",
+    ".sra-mark i:last-child  missing .sra-mark",
+    ".sra-header p  missing .sra-header",
+    ".srctl-shell  missing .srctl-shell",
+    ".srctl-head  missing .srctl-head",
+    ".srctl-head p  missing .srctl-head"
+   ]
+  }
+ },
+ "total": {
+  "rules": 16825,
+  "deadRules": 1963,
+  "deadSelectors": 2339,
+  "important": 2948,
+  "importantInDead": 47
+ }
+}

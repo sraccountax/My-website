@@ -1,0 +1,45 @@
+name: tegh-src check
+on:
+  push:
+    paths: ['tegh-src/**', '.github/workflows/tegh-src-check.yml']
+  pull_request:
+    paths: ['tegh-src/**']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build the portal from its source chunks
+        run: node tegh-src/tools/build_portal.mjs tegh-src/portal "$RUNNER_TEMP/portal.js"
+      - name: Syntax check of the built file
+        run: node --check "$RUNNER_TEMP/portal.js"
+      - name: Unit tests
+        run: for t in tegh-src/tests/*.test.mjs; do echo "== $t"; node "$t" || exit 1; done
+      - name: Type check (Q4, files listed in tegh-src/types/typed-files.json)
+        run: node tegh-src/tools/typecheck.mjs
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+          coverage: none
+      - name: PHP syntax check of the server code
+        run: for f in $(find tegh-src/server -name '*.php'); do php -l "$f" > /dev/null || exit 1; done
+      - name: PHPStan level 4 on the server code (Stage 4; new findings fail, baseline in tegh-src/server)
+        run: |
+          mkdir -p "$RUNNER_TEMP/phpstan" && cd "$RUNNER_TEMP/phpstan" && composer require --no-interaction --quiet phpstan/phpstan:1.12.7
+          cd "$GITHUB_WORKSPACE/tegh-src/server" && "$RUNNER_TEMP/phpstan/vendor/bin/phpstan" analyse --no-progress --memory-limit=3G -c phpstan.neon
+      - name: Start MySQL for the migration runner test (preinstalled on the runner, root/root)
+        run: sudo systemctl start mysql.service
+      - name: Server unit tests (P6 / Q1)
+        env:
+          TEGH_TEST_MYSQL_DSN: 'mysql:host=127.0.0.1;port=3306'
+          TEGH_TEST_MYSQL_USER: root
+          TEGH_TEST_MYSQL_PASSWORD: root
+        run: |
+          for t in tegh-src/server/tests/*.test.php; do echo "== $t"; php "$t" || exit 1; done
+          python3 tegh-src/server/tests/fx-convert-exact.py
+          python3 tegh-src/server/tests/tax-components-exact.py
+          python3 tegh-src/server/tests/tax-code-compute-exact.py

@@ -1,0 +1,1 @@
+FAIL     P-02       Northwind: every report definition (23 outputs, including General Ledger Detail and the GL | general-ledger 200 25373 ms; general-ledger 200 87258 ms; gl-account-ledger 200 78153 ms; audit-history 200 295 ms; tax-summary 200 71 ms; currency-exposure 200 35 ms; reconciliation-summary 200 21 ms

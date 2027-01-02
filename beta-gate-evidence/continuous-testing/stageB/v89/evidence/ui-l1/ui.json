@@ -1,0 +1,16 @@
+{
+ "openCompanyMs": 3474,
+ "company": "Company booksGate Other Firm LtdGate Test BC LtdGate Test ON",
+ "invoicesMs": 153,
+ "invoiceRowsText": "",
+ "source": "INV-2100",
+ "returnButtonMs": 2565,
+ "returnButton": 1,
+ "returnButtonText": "Return items from INV-2100",
+ "linesBefore": 1,
+ "linesAfter": 2,
+ "heapMB": null,
+ "pageErrors": [],
+ "serverErrors": [],
+ "totalMs": 14189
+}

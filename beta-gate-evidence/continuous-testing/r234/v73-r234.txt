@@ -1,0 +1,7 @@
+after Escape (inner should close, outer stay locked) {"scrims":1,"locked":true,"focus":"INPUT name"}
+after 2nd Escape {"scrims":0,"locked":false,"focus":"BODY Skip to main content\n\nT\n\n"}
+after synthetic Escape on document {"scrims":0,"locked":false,"focus":"BODY Skip to main content\n\nT\n\n"}
+after close button {"scrims":0,"locked":false,"focus":"BODY Skip to main content\n\nT\n\n"}
+after backdrop {"scrims":0,"locked":false,"focus":"BODY Skip to main content\n\nT\n\n"}
+after inner close button (vendor should stay, locked) {"scrims":1,"locked":true,"focus":"INPUT name"}
+after vendor close button {"scrims":0,"locked":false,"focus":"BODY Skip to main content\n\nT\n\n"}

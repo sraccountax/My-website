@@ -1,0 +1,2 @@
+migrate 200 schema 46 steps 4 runtime 0 {} 
+status 200 degraded false warning null runtimeSchemaPending undefined

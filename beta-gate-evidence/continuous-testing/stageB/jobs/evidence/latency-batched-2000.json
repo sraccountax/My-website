@@ -1,0 +1,128 @@
+{
+ "company": "company_28333f5218735ea9e03b48737143ac6c",
+ "invoices": 2000,
+ "lines": 2000,
+ "validateMs": 309,
+ "commit": {
+  "s": 201,
+  "ms": 23437,
+  "batches": 20,
+  "imported": 2000
+ },
+ "before": {
+  "same customers": {
+   "n": 5,
+   "max": 13,
+   "p50": 11,
+   "over2s": 0,
+   "errors": 0
+  },
+  "other customers": {
+   "n": 2,
+   "max": 15,
+   "p50": 15,
+   "over2s": 0,
+   "errors": 0
+  },
+  "same trial balance": {
+   "n": 4,
+   "max": 15,
+   "p50": 15,
+   "over2s": 0,
+   "errors": 0
+  },
+  "other trial balance": {
+   "n": 2,
+   "max": 171,
+   "p50": 171,
+   "over2s": 0,
+   "errors": 0
+  },
+  "same dashboard": {
+   "n": 4,
+   "max": 43,
+   "p50": 38,
+   "over2s": 0,
+   "errors": 0
+  },
+  "same new customer": {
+   "n": 4,
+   "max": 282,
+   "p50": 15,
+   "over2s": 0,
+   "errors": 0
+  },
+  "other dashboard": {
+   "n": 2,
+   "max": 683,
+   "p50": 683,
+   "over2s": 0,
+   "errors": 0
+  },
+  "other new customer": {
+   "n": 2,
+   "max": 149,
+   "p50": 149,
+   "over2s": 0,
+   "errors": 0
+  }
+ },
+ "during": {
+  "other customers": {
+   "n": 13,
+   "max": 208,
+   "p50": 14,
+   "over2s": 0,
+   "errors": 0
+  },
+  "same trial balance": {
+   "n": 20,
+   "max": 221,
+   "p50": 13,
+   "over2s": 0,
+   "errors": 0
+  },
+  "same dashboard": {
+   "n": 20,
+   "max": 358,
+   "p50": 51,
+   "over2s": 0,
+   "errors": 0
+  },
+  "other trial balance": {
+   "n": 13,
+   "max": 350,
+   "p50": 250,
+   "over2s": 0,
+   "errors": 0
+  },
+  "same new customer": {
+   "n": 20,
+   "max": 730,
+   "p50": 450,
+   "over2s": 0,
+   "errors": 0
+  },
+  "other dashboard": {
+   "n": 13,
+   "max": 1197,
+   "p50": 981,
+   "over2s": 0,
+   "errors": 0
+  },
+  "same customers": {
+   "n": 19,
+   "max": 276,
+   "p50": 12,
+   "over2s": 0,
+   "errors": 0
+  },
+  "other new customer": {
+   "n": 12,
+   "max": 108,
+   "p50": 14,
+   "over2s": 0,
+   "errors": 0
+  }
+ }
+}

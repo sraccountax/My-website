@@ -1,0 +1,98 @@
+
+/* R203b: tokens the generated layer below uses, and fixes it cannot derive from colours alone. */
+html[data-tegh-design] { --rail-ink: #e9e4dd; --field-edge: #8a8178; --navy: var(--rail); --tegh-forest: var(--rail); --tegh-emerald: var(--copper); }
+html[data-tegh-design][data-tegh-theme="dark"] { --rail-ink: #e9e4dd; --field-edge: #7d7f82; }
+/* Form fields: a visible boundary (3:1 or more against the field and the page), WCAG 1.4.11. */
+html[data-tegh-design] body :is(.sr-gate-panel, .srp-page-body, .srp-form, [data-tegh-preferences]) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]), select, textarea) { border-color: var(--field-edge) !important; }
+/* Data Import drop zone: a near-white panel with light text in the dark theme (also in R201). */
+html[data-tegh-design][data-tegh-theme="dark"] body .srp-import-dropzone { background: var(--inset) !important; border-color: var(--field-edge) !important; color: var(--graphite) !important; }
+html[data-tegh-design][data-tegh-theme="dark"] body .srp-import-dropzone :is(strong, span, small, em) { color: var(--secondary-ink) !important; }
+html[data-tegh-design][data-tegh-theme="dark"] body .srp-import-dropzone strong { color: var(--graphite) !important; }
+html[data-tegh-design] body .srp-import-dropzone.drag { border-color: var(--copper) !important; background: var(--inset) !important; }
+/* Sidebar text and icons sit on the graphite rail in both themes. */
+html[data-tegh-design] body .sidebar { color: var(--rail-ink) !important; }
+
+/* The active navigation item is copper in both themes; its label and icon use the text colour made for copper. */
+/* R208: an active sidebar or top-bar button is always a copper pill with on-copper ink (phone drawer had on-copper ink on a light surface) */
+html[data-tegh-design] body :is(.sidebar, .tegh-top-menubar) :is(button, a):is(.active, [aria-current="page"]) { background: var(--copper-fill) !important; }
+html[data-tegh-design] body :is(.sidebar, .tegh-top-menubar) :is(button, a):is(.active, [aria-current="page"]),
+html[data-tegh-design] body :is(.sidebar, .tegh-top-menubar) :is(button, a):is(.active, [aria-current="page"]) * { color: var(--on-copper) !important; }
+/* R208: plain content links had the browser default blue/purple in both themes */
+html[data-tegh-design] body :where(.srp-page, .srp-card, .panel, .srp-modal, main) a:not([class]) { color: var(--copper); }
+/* R208: a disabled primary button keeps the legacy gradient; give it the theme's quiet disabled look */
+html[data-tegh-design] body .srp-btn:not(.secondary):not(.danger):not(.ghost):disabled { background: var(--inset) !important; color: var(--secondary-ink) !important; border-color: var(--edge) !important; box-shadow: none !important; }
+
+/* Carbon Dark: the phone bottom bar was a white strip in the dark theme (also in R201). */
+html[data-tegh-design][data-tegh-theme="dark"] body #r19-mobile-nav { background: var(--card) !important; border-color: var(--edge) !important; box-shadow: none !important; }
+html[data-tegh-design][data-tegh-theme="dark"] body #r19-mobile-nav :is(button, summary, a) { color: var(--secondary-ink) !important; }
+html[data-tegh-design] body #r19-mobile-nav :is(button[aria-current="page"], [aria-current="page"]) { color: var(--copper) !important; background: transparent !important; }
+html[data-tegh-design] body #r19-mobile-nav [aria-current="page"] * { color: var(--copper) !important; }
+
+/* Carbon Dark: two dashboard controls kept a mint label. */
+html[data-tegh-design] body .r17-dashboard-profit label { color: var(--secondary-ink) !important; }
+html[data-tegh-design] body .r17-dashboard-actions [data-edit-quick-actions] { color: var(--copper) !important; }
+
+/* R204: dark active Journal Entry tab sits on light copper, so it takes the dark on-copper ink */
+html[data-tegh-design][data-tegh-theme="dark"] body .r187-je-tabs > button.active { color: var(--on-copper) !important; }
+/* R204: two legacy white surfaces had no dark rule; copper text on them was 2:1 */
+html[data-tegh-design][data-tegh-theme="dark"] body .srp-support-tabs { background: var(--card) !important; border-color: var(--edge) !important; }
+html[data-tegh-design][data-tegh-theme="dark"] body .tegh-month-stages li > b { background: var(--inset) !important; color: var(--secondary-ink) !important; border-color: var(--edge) !important; }
+html[data-tegh-design][data-tegh-theme="dark"] body .r151-remove { color: #f2a094 !important; }
+/* R208: one primary-button style in both themes: copper fill, on-copper ink (light mode had graphite, gradient and copper variants) */
+html[data-tegh-design] body .srp-btn:not(.secondary):not(.danger):not(.ghost):not(:disabled) { background: var(--copper-fill) !important; color: var(--on-copper) !important; }
+/* R204: legacy light tiles left in Carbon Dark */
+html[data-tegh-design][data-tegh-theme="dark"] body .tegh-guided-task header i { background: var(--inset) !important; color: var(--copper) !important; }
+html[data-tegh-design][data-tegh-theme="dark"] body .tegh-health-error { background: color-mix(in srgb, #e5484d 16%, var(--card)) !important; border-color: color-mix(in srgb, #e5484d 45%, var(--edge)) !important; color: var(--graphite) !important; }
+html[data-tegh-design][data-tegh-theme="dark"] body .tegh-health-error * { color: inherit !important; }
+
+/* Let the footer share the sidebar surface in both navigation layouts. */
+html[data-tegh-design] .sidebar .side-foot { background: transparent !important; }
+/* R208: record and back links were legacy blue (dark #7cc9ff, light #126696/#346086), outside the teal band; one link colour in both themes */
+html[data-tegh-design] body :is(.r23-record-link, .r19-record-link, .r19-link, .r19-detail-heading .r19-back) { color: var(--copper) !important; }
+/* R208: journal line remove button was a pale pink tile in Carbon Dark */
+html[data-tegh-design][data-tegh-theme="dark"] body .srp-journal-grid > button { background: color-mix(in srgb, #e5484d 14%, var(--card)) !important; color: #f2a094 !important; border-color: color-mix(in srgb, #e5484d 40%, var(--edge)) !important; }
+/* R208: month-end stage bar was a white gradient in Carbon Dark */
+html[data-tegh-design][data-tegh-theme="dark"] body .tegh-month-stages { background: var(--card) !important; }
+/* R208: appearance preview image sat on a white plate in Carbon Dark */
+html[data-tegh-design][data-tegh-theme="dark"] body .r25-preview-figure :is(img, a) { background: var(--inset) !important; }
+/* R208: pin star was a light gold (3.1:1) on light cards */
+html[data-tegh-design]:not([data-tegh-theme="dark"]) body .tegh-assist-pin { color: #8a6416 !important; }
+/* R208: Guided Home: the start-here accent edge and the "New to Tegh?" mark were graphite in light and copper in dark; copper in both */
+html[data-tegh-design] body .r163-home-statements { border-left-color: var(--copper) !important; }
+html[data-tegh-design] body .tegh-guided-help-strip > span { background: var(--copper-fill) !important; color: var(--on-copper) !important; }
+/* R208: on a phone the large task figure ("XLSX preferred · CSV supported") ran past the card edge */
+@media (max-width: 760px) { html[data-tegh-design] body .tegh-guided-task > strong { white-space: normal !important; overflow-wrap: anywhere; font-size: 21px; } }
+/* R208: the current sidebar sub-item kept R157's mint edge (#6fd3a8, read as a status green); copper on the graphite rail */
+html[data-tegh-design]:not([data-tegh-navigation-layout="top"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav > button:is(.active, .tegh-subnav-current, [aria-current="page"]) { box-shadow: inset 3px 0 0 #e6a77f !important; }
+/* R209: sidebar: an expanded group is not the current page. Only the current item gets the copper pill; an open group keeps rail ink on a faint rail tint */
+html[data-tegh-design] body .sidebar :is(button, a).srp-nav-open:not(.active):not([aria-current="page"]) { background: rgba(255, 255, 255, 0.06) !important; box-shadow: none !important; }
+html[data-tegh-design] body .sidebar :is(button, a).srp-nav-open:not(.active):not([aria-current="page"]),
+html[data-tegh-design] body .sidebar :is(button, a).srp-nav-open:not(.active):not([aria-current="page"]) * { color: var(--rail-ink) !important; }
+/* R209: the release "live" dot beside the version was green */
+html[data-tegh-design] body .srp-sites-release > span { background: #e6a77f !important; box-shadow: none !important; }
+/* R209: the phone drawer is the same graphite rail as the desktop sidebar in both themes
+   (light had a white legacy drawer; dark had near-black labels left by the old dark-drawer rules) */
+html[data-tegh-design][data-tegh-shell] body.r19-drawer-open .sidebar { background: var(--rail) !important; color: var(--rail-ink) !important; }
+html[data-tegh-design][data-tegh-shell] body.r19-drawer-open .sidebar :is(div, section, label, nav, footer, header, ul, li, a, button, summary, details):not(.active):not([aria-current="page"]):not(.srp-sites-release > span) { background-color: transparent !important; background-image: none !important; }
+html[data-tegh-design][data-tegh-shell] body.r19-drawer-open .sidebar :is(a, button, summary, span, b, strong, small, p, label, [data-srp-label], .nav-copy):not(.active):not([aria-current="page"]) { color: var(--rail-ink) !important; }
+html[data-tegh-design][data-tegh-shell] body.r19-drawer-open .sidebar :is(.active, [aria-current="page"]) { background: var(--copper-fill) !important; color: var(--on-copper) !important; }
+html[data-tegh-design][data-tegh-shell] body.r19-drawer-open .sidebar :is(.active, [aria-current="page"]) * { color: var(--on-copper) !important; }
+html[data-tegh-design][data-tegh-shell] body.r19-drawer-open .sidebar :is(hr, [class*="divider"], .side-foot, section, div, select, input) { border-color: rgba(255, 255, 255, 0.14) !important; }
+html[data-tegh-design][data-tegh-shell] body.r19-drawer-open .sidebar :is(select, input) { background-color: rgba(255, 255, 255, 0.06) !important; color: var(--rail-ink) !important; }
+/* R209: sidebar icons and group chevrons were a legacy blue-grey (#7f9bab); rail ink, softened */
+html[data-tegh-design] body .sidebar :is(nav, .side-foot) :is(button, a):not(.active):not([aria-current="page"]) :is(svg, i) { color: rgba(233, 228, 221, 0.72) !important; }
+html[data-tegh-design] body .sidebar :is(nav, .side-foot) :is(button, a):is(.active, [aria-current="page"]) :is(svg, i) { color: var(--on-copper) !important; }
+/* R209: collapsed-rail expand toggle had a gold outline over the logo */
+html[data-tegh-design] body .sidebar .sr-sidebar-toggle { border-color: rgba(255, 255, 255, 0.16) !important; color: var(--rail-ink) !important; }
+html[data-tegh-design][data-tegh-shell] body.r19-drawer-open aside.sidebar nav :is(button, a):is(.active, [aria-current="page"])[class] { background: var(--copper-fill) !important; color: var(--on-copper) !important; }
+html[data-tegh-design][data-tegh-shell] body.r19-drawer-open aside.sidebar nav :is(button, a):is(.active, [aria-current="page"])[class] * { color: var(--on-copper) !important; }
+/* R209: in the phone drawer the header was a fixed 44px with 32px of padding, so its divider ran through the logo */
+html[data-tegh-design][data-tegh-shell] body.r19-drawer-open .sidebar .side-head { height: auto !important; min-height: 0 !important; padding-top: 10px !important; padding-bottom: 12px !important; }
+/* R209: the "Active" status pill was a green pill; with green removed, dark mode left dark ink on the dark inset */
+html[data-tegh-design][data-tegh-theme="dark"] body .srp-status.active { color: var(--copper) !important; background: var(--inset) !important; border-color: var(--edge) !important; }
+/* R209: sign-in story secondary text was a cool blue-grey (#b9c9cf, #8fa2aa) on the graphite panel; warm rail ink */
+html[data-tegh-design] body .sr-gate-story :is(p, small) { color: rgba(233, 228, 221, 0.78) !important; }
+/* R209: inactive sidebar items inherited a green-grey (#b8ccc5); rail ink */
+html[data-tegh-design] body .sidebar :is(nav > button, nav > a, nav .srp-nav-parent, .side-foot > button):not(.active):not([aria-current="page"]) { color: var(--rail-ink) !important; }
+/* R209: dashboard chart axis labels inherited a slate blue (#344d6b) */
+html[data-tegh-design] body .r17-dashboard svg text { fill: var(--secondary-ink) !important; color: var(--secondary-ink) !important; }

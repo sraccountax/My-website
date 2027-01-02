@@ -1,0 +1,1 @@
+  function tableExportRows(table,visibleIndexes){const rows=[];$$(':scope > tbody > tr',table).forEach(row=>{if(row.hidden)return;const cells=[...row.children];if(cells.length<2||cells[0]?.hasAttribute('colspan'))return;rows.push(visibleIndexes.map(index=>String(cells[index]?.innerText||cells[index]?.textContent||'').replace(/\s+/g,' ').trim()))});return rows}

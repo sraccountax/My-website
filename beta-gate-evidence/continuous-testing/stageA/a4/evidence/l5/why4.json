@@ -1,0 +1,2759 @@
+{
+ "keep": [
+  "tegh-activity-r22#0",
+  "tegh-activity-r22#1",
+  "tegh-activity-r22#2",
+  "tegh-activity-r22#3",
+  "tegh-activity-r22#4",
+  "tegh-activity-r22#5",
+  "tegh-activity-r22#6",
+  "tegh-invoice-intel-r170#0",
+  "tegh-invoice-intel-r170#1",
+  "tegh-mobile-r30#0",
+  "tegh-mobile-r30#1",
+  "tegh-mobile-r30#2",
+  "tegh-mobile-r30#3",
+  "tegh-mobile-r30#4",
+  "tegh-mobile-r30#5",
+  "tegh-mobile-r30#6",
+  "tegh-mobile-r30#7",
+  "tegh-mobile-r30#8",
+  "tegh-mobile-r30#9",
+  "tegh-mobile-r30#10",
+  "tegh-mobile-r30#11",
+  "tegh-mobile-r30#12",
+  "tegh-mobile-r30#13",
+  "tegh-mobile-r30#14",
+  "tegh-mobile-r30#15",
+  "tegh-mobile-r30#16",
+  "tegh-mobile-r30#17",
+  "tegh-mobile-r30#18",
+  "tegh-mobile-r30#19",
+  "tegh-mobile-r30#20",
+  "tegh-mobile-r30#21",
+  "tegh-mobile-r30#22",
+  "tegh-mobile-r30#23",
+  "tegh-mobile-r30#24",
+  "tegh-mobile-r30#25",
+  "tegh-mobile-r30#26",
+  "tegh-mobile-r30#27",
+  "tegh-mobile-r30#28",
+  "tegh-mobile-r30#29",
+  "tegh-mobile-r30#30",
+  "tegh-mobile-r30#31",
+  "tegh-navigation-r24#0",
+  "tegh-r119#0",
+  "tegh-r119#1",
+  "tegh-r119#2",
+  "tegh-r119#3",
+  "tegh-r120#0",
+  "tegh-r120#1",
+  "tegh-r120#2",
+  "tegh-r120#3",
+  "tegh-r120#4",
+  "tegh-r120#5",
+  "tegh-r120#6",
+  "tegh-r120#7",
+  "tegh-r120#8",
+  "tegh-r120#9",
+  "tegh-r120#10",
+  "tegh-r120#11",
+  "tegh-r120#12",
+  "tegh-r120#13",
+  "tegh-r120#14",
+  "tegh-r120#15",
+  "tegh-r120#16",
+  "tegh-r120#17",
+  "tegh-r120#18",
+  "tegh-r157#0",
+  "tegh-r157#1",
+  "tegh-r157#2",
+  "tegh-r157#3",
+  "tegh-r157#4",
+  "tegh-r157#5",
+  "tegh-r157#6",
+  "tegh-r157#7",
+  "tegh-r157#8",
+  "tegh-r26#0",
+  "tegh-r26#1",
+  "tegh-r26#2",
+  "tegh-r26#3",
+  "tegh-r26#4",
+  "tegh-r27#0",
+  "tegh-r27#1",
+  "tegh-r27#2",
+  "tegh-r27#3",
+  "tegh-r27#4",
+  "tegh-r27#5",
+  "tegh-r27#6",
+  "tegh-r27#7",
+  "tegh-r27#8",
+  "tegh-r27#9",
+  "tegh-r27#10",
+  "tegh-r27#11",
+  "tegh-r27#12",
+  "tegh-r27#13",
+  "tegh-r27#14",
+  "tegh-r27#15",
+  "tegh-r27#16",
+  "tegh-r27#17",
+  "tegh-r27#18",
+  "tegh-r27#19",
+  "tegh-r27#20",
+  "tegh-r27#21",
+  "tegh-r27#22",
+  "tegh-r27#23",
+  "tegh-r27#24",
+  "tegh-r27#25",
+  "tegh-r27#26",
+  "tegh-r27#27",
+  "tegh-r27#28",
+  "tegh-r27#29",
+  "tegh-r27#30",
+  "tegh-r27#31",
+  "tegh-r27#32",
+  "tegh-r27#33",
+  "tegh-r27#34",
+  "tegh-r27#35",
+  "tegh-r27#36",
+  "tegh-r27#37",
+  "tegh-r27#38",
+  "tegh-reference-r29#0",
+  "tegh-reference-r29#1",
+  "tegh-reference-r29#2",
+  "tegh-reference-r29#3",
+  "tegh-reference-r29#4",
+  "tegh-reference-r29#5",
+  "tegh-reference-r29#6",
+  "tegh-reference-r29#7",
+  "tegh-reference-r29#8",
+  "tegh-reference-r29#9",
+  "tegh-reference-r29#10",
+  "tegh-registers-r23#0",
+  "tegh-signin-r173#0",
+  "tegh-theme-r203#0",
+  "tegh-theme-r203#1",
+  "tegh-theme-r203#2",
+  "tegh-theme-r203#3",
+  "tegh-theme-r203#4",
+  "tegh-theme-r203#5",
+  "tegh-theme-r203#6",
+  "tegh-theme-r203#7",
+  "tegh-theme-r203#8",
+  "tegh-theme-r203#9",
+  "tegh-theme-r203#10",
+  "tegh-theme-r203#11",
+  "tegh-theme-r203#12",
+  "tegh-theme-r203#13",
+  "tegh-theme-r203#14",
+  "tegh-theme-r203#15",
+  "tegh-theme-r203#16",
+  "tegh-theme-r203#17",
+  "tegh-theme-r203#18",
+  "tegh-theme-r203#19",
+  "tegh-theme-r203#20",
+  "tegh-theme-r203#21",
+  "tegh-theme-r203#22",
+  "tegh-theme-r203#23",
+  "tegh-theme-r203#24",
+  "tegh-theme-r203#25",
+  "tegh-theme-r203#26",
+  "tegh-theme-r203#27",
+  "tegh-theme-r203#28"
+ ],
+ "why": {
+  "tegh-signin-r173#0": {
+   "prop": "font-family",
+   "want": "Manrope, Arial, sans-serif",
+   "got": "Consolas, Menlo, SFMono-Regular, monospace",
+   "el": "input.sr-invite-code",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r120.css",
+    "layer": "tegh-stack",
+    "selector": "#sr-invite-needed .sr-invite-code",
+    "text": "Consolas, Menlo, SFMono-Regular, monospace",
+    "alone": true
+   },
+   "ncands": 11,
+   "where": "sign-in pass: sign-in"
+  },
+  "tegh-theme-r203#16": {
+   "prop": "border-top-color",
+   "want": "rgb(138, 129, 120)",
+   "got": "rgb(213, 207, 198)",
+   "el": "input",
+   "pe": null,
+   "rival": {
+    "wide": true,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ":is(input, select, textarea, .srp-btn.secondary, .r23-btn, .r15-find-menu > summary)",
+    "text": "--tegh-f: tegh-r27#7; background: var(--tegh-surface-elevated); color: var(--tegh-text); border-color: var(--tegh-line);",
+    "alone": true
+   },
+   "ncands": 37,
+   "where": "sign-in pass: sign-in"
+  },
+  "tegh-theme-r203#22": {
+   "prop": "color",
+   "want": "rgba(233, 228, 221, 0.78)",
+   "got": "rgb(97, 91, 85)",
+   "el": "small",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ":is(.srp-note, .r23-muted, small, .srp-page-head p)",
+    "text": "var(--tegh-muted)",
+    "alone": true
+   },
+   "ncands": 8,
+   "where": "sign-in pass: sign-in"
+  },
+  "tegh-theme-r203#13": {
+   "prop": "outline-width",
+   "want": "2px",
+   "got": "3px",
+   "el": "input",
+   "pe": null,
+   "rival": {
+    "wide": true,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ":is(input, select, textarea, button, a, summary, [tabindex]):focus-visible",
+    "text": "--tegh-f: tegh-r27#8; outline: 3px solid color-mix(in srgb,var(--tegh-focus) 45%,transparent);",
+    "alone": true
+   },
+   "ncands": 63,
+   "where": "sign-in pass: sign-in \u203a Forgot"
+  },
+  "tegh-theme-r203#15": {
+   "prop": "outline-color",
+   "want": "rgb(136, 71, 33)",
+   "got": "color(srgb 0.533333 0.278431 0.129412 / 0.25)",
+   "el": "input",
+   "pe": null,
+   "rival": {
+    "wide": true,
+    "sheet": "tegh-theme-r203.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-design] body .sr-gate-panel :is(input, select, textarea):focus",
+    "text": "--tegh-f: tegh-theme-r203#13; outline: 2px solid color-mix(in srgb, var(--copper) 25%, transparent);",
+    "alone": false
+   },
+   "ncands": 63,
+   "where": "sign-in pass: sign-in \u203a Forgot"
+  },
+  "tegh-r27#0": {
+   "prop": "padding-top",
+   "want": "12px",
+   "got": "8px",
+   "el": "main.content",
+   "pe": null,
+   "rival": {
+    "wide": true,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] .stage > .content",
+    "text": "height: 100%; min-height: 0px; overflow: auto; padding: 8px var(--r22-space) 16px;",
+    "alone": true
+   },
+   "ncands": 55,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-r27#1": {
+   "prop": "background-color",
+   "want": "rgb(243, 246, 245)",
+   "got": "rgba(0, 0, 0, 0)",
+   "el": "main.srp-page.tegh-motion-settled",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] .srp-page",
+    "text": "transparent",
+    "alone": true
+   },
+   "ncands": 5,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-r27#2": {
+   "prop": "overflow-y",
+   "want": "auto",
+   "got": "hidden",
+   "el": "div.srp-page-body.r22-render-root",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-audit-r25.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] .r22-render-root",
+    "text": "hidden",
+    "alone": false
+   },
+   "ncands": 13,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-r27#7": {
+   "prop": "background-color",
+   "want": "rgb(255, 253, 250)",
+   "got": "rgba(0, 0, 0, 0)",
+   "el": "input",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-navigation-r24.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-navigation-revision=\"r24\"] .topbar .srp-global-search input",
+    "text": "transparent",
+    "alone": true
+   },
+   "ncands": 6,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-r27#27": {
+   "prop": "grid-template-columns",
+   "want": "448.797px 673.203px 0px",
+   "got": "370px 370px 370px",
+   "el": "form.srp-form.r28-upload-form.r22-form-grid",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] :where(.srp-form, .sra-form).r22-form-grid",
+    "text": "repeat(3, minmax(0px, 1fr))",
+    "alone": true
+   },
+   "ncands": 15,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-r27#28": {
+   "prop": "margin-top",
+   "want": "7px",
+   "got": "4px",
+   "el": "p.r28-accepted-columns",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] :where(.srp-card, .sra-card) p",
+    "text": "4px",
+    "alone": true
+   },
+   "ncands": 1,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-reference-r29#8": {
+   "prop": "display",
+   "want": "grid",
+   "got": "flex",
+   "el": "label.r29-dropzone",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] .r22-form-grid > label",
+    "text": "flex",
+    "alone": true
+   },
+   "ncands": 2,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-r157#0": {
+   "prop": "display",
+   "want": "grid",
+   "got": "flex",
+   "el": "div.r31-profile-segmented.r157-profile-theme",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-navigation-r24.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-navigation-revision=\"r24\"] :where(.r31-profile-segmented, .r31-profile-appearance)",
+    "text": "flex",
+    "alone": true
+   },
+   "ncands": 1,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-r157#1": {
+   "prop": "padding-top",
+   "want": "6px",
+   "got": "7px",
+   "el": "button",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-navigation-r24.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-navigation-revision=\"r24\"] :where(.r31-profile-segmented, .r31-profile-appearance) > button",
+    "text": "7px",
+    "alone": true
+   },
+   "ncands": 1,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-r157#2": {
+   "prop": "margin-top",
+   "want": "8px",
+   "got": "4px",
+   "el": "p.r157-beta-note",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] :where(.srp-card, .sra-card) p",
+    "text": "4px",
+    "alone": true
+   },
+   "ncands": 1,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-r157#8": {
+   "prop": "background-color",
+   "want": "rgba(255, 255, 255, 0.1)",
+   "got": "rgba(0, 0, 0, 0)",
+   "el": "button.tegh-subnav-current.active",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r157.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html:not([data-tegh-navigation-layout=\"top\"]) body:not(.sr-sidebar-collapsed) aside.sidebar .srp-subnav > button",
+    "text": "transparent",
+    "alone": true
+   },
+   "ncands": 25,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-theme-r203#0": {
+   "prop": "color",
+   "want": "rgba(233, 228, 221, 0.72)",
+   "got": "rgb(97, 91, 85)",
+   "el": "small",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ":is(.srp-note, .r23-muted, small, .srp-page-head p)",
+    "text": "var(--tegh-muted)",
+    "alone": true
+   },
+   "ncands": 7,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-theme-r203#1": {
+   "prop": "color",
+   "want": "rgba(233, 228, 221, 0.72)",
+   "got": "rgb(97, 91, 85)",
+   "el": "small",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ":is(.srp-note, .r23-muted, small, .srp-page-head p)",
+    "text": "var(--tegh-muted)",
+    "alone": true
+   },
+   "ncands": 16,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-theme-r203#2": {
+   "prop": "color",
+   "want": "rgba(233, 228, 221, 0.72)",
+   "got": "rgb(97, 91, 85)",
+   "el": "small.srp-subnav-heading",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ":is(.srp-note, .r23-muted, small, .srp-page-head p)",
+    "text": "var(--tegh-muted)",
+    "alone": true
+   },
+   "ncands": 12,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-theme-r203#5": {
+   "prop": "border-top-color",
+   "want": "color(srgb 0.805098 0.758431 0.711765)",
+   "got": "color(srgb 0.811137 0.769098 0.724706)",
+   "el": "section.srp-card.r28-upload-statement.r29-upload-card",
+   "pe": null,
+   "rival": {
+    "wide": true,
+    "sheet": "tegh-theme-r203.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-viewport=\"r17\"][data-tegh-activity-shell=\"r22\"] .r22-workspace :where(.srp-card, .sra-card, .srctl-card, .r20-report-controls, .tegh-authoritative-report)",
+    "text": "--tegh-f: tegh-theme-r203#3; border-color: color-mix(in srgb,var(--tegh-line,var(--edge)) 92%,var(--tegh-accent,var(--edge)));",
+    "alone": false
+   },
+   "ncands": 54,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-r26#3": {
+   "prop": "width",
+   "want": "319.125px",
+   "got": "676.188px",
+   "el": "label.r26-inline-field",
+   "pe": null,
+   "rival": null,
+   "ncands": 37,
+   "where": "Banking \u203a Match and Post"
+  },
+  "tegh-r27#3": {
+   "prop": "background-color",
+   "want": "rgb(255, 253, 250)",
+   "got": "rgb(237, 233, 227)",
+   "el": "th",
+   "pe": null,
+   "rival": {
+    "wide": true,
+    "sheet": "tegh-theme-r203.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] :where(table.srp-table, table.sra-table, table.tegh-authoritative-table) thead th",
+    "text": "background: var(--inset); color: var(--secondary-ink);",
+    "alone": false
+   },
+   "ncands": 64,
+   "where": "Banking \u203a Match and Post"
+  },
+  "tegh-r27#21": {
+   "prop": "overflow-y",
+   "want": "hidden",
+   "got": "auto",
+   "el": "div.srp-page-body.r15-recon.r28-banking-workspace",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ".srp-page-body",
+    "text": "auto",
+    "alone": true
+   },
+   "ncands": 21,
+   "where": "Banking \u203a Match and Post"
+  },
+  "tegh-r27#37": {
+   "prop": "border-right-width",
+   "want": "0px",
+   "got": "1px",
+   "el": "button.active",
+   "pe": null,
+   "rival": {
+    "wide": true,
+    "sheet": "tegh-theme-r203.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-shell] .r28-mode-question button",
+    "text": "border-right: 1px solid var(--tegh-border,var(--edge));",
+    "alone": true
+   },
+   "ncands": 47,
+   "where": "Banking \u203a Match and Post"
+  },
+  "tegh-r120#4": {
+   "prop": "word-break",
+   "want": "normal",
+   "got": "break-word",
+   "el": "td",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-theme-r203.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-shell] .srp-table td:not(.num):not(.srp-money):not(.r23-num):not([data-r22-numeric])",
+    "text": "break-word",
+    "alone": true
+   },
+   "ncands": 4,
+   "where": "Banking \u203a Match and Post"
+  },
+  "tegh-theme-r203#12": {
+   "prop": "border-top-color",
+   "want": "rgb(136, 71, 33)",
+   "got": "rgb(41, 40, 39)",
+   "el": "button.srp-btn.secondary.r183-add-tx",
+   "pe": null,
+   "rival": null,
+   "ncands": 75,
+   "where": "Banking \u203a Match and Post"
+  },
+  "tegh-theme-r203#28": {
+   "prop": "overflow-wrap",
+   "want": "anywhere",
+   "got": "normal",
+   "el": "td",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r120.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-shell] .srp-page table:not(.r22-stacked-table) :is(th, td)",
+    "text": "normal",
+    "alone": true
+   },
+   "ncands": 8,
+   "where": "Banking \u203a Match and Post"
+  },
+  "tegh-r27#6": {
+   "prop": "background-color",
+   "want": "rgb(255, 253, 250)",
+   "got": "rgb(255, 255, 255)",
+   "el": "form.srp-card.r122-recon-filters",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] :where(.srp-card, .sra-card, .srctl-card, .r20-report-controls, .tegh-authoritative-report)",
+    "text": "rgb(255, 255, 255)",
+    "alone": true
+   },
+   "ncands": 7,
+   "where": "Banking \u203a Reconcile Account"
+  },
+  "tegh-r120#7": {
+   "prop": "padding-top",
+   "want": "14px",
+   "got": "12px",
+   "el": "form.srp-card.r122-recon-filters",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] :where(.srp-card, .sra-card, .srctl-card, .r20-report-controls, .tegh-authoritative-report)",
+    "text": "12px",
+    "alone": true
+   },
+   "ncands": 14,
+   "where": "Banking \u203a Reconcile Account"
+  },
+  "tegh-r120#8": {
+   "prop": "padding-top",
+   "want": "14px",
+   "got": "12px",
+   "el": "section.srp-card.r122-recon-statement",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] :where(.srp-card, .sra-card, .srctl-card, .r20-report-controls, .tegh-authoritative-report)",
+    "text": "12px",
+    "alone": true
+   },
+   "ncands": 14,
+   "where": "Banking \u203a Reconcile Account"
+  },
+  "tegh-r120#9": {
+   "prop": "padding-top",
+   "want": "14px",
+   "got": "12px",
+   "el": "details.srp-card.r122-recon-running",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] :where(.srp-card, .sra-card, .srctl-card, .r20-report-controls, .tegh-authoritative-report)",
+    "text": "12px",
+    "alone": true
+   },
+   "ncands": 14,
+   "where": "Banking \u203a Reconcile Account"
+  },
+  "tegh-r120#10": {
+   "prop": "padding-top",
+   "want": "14px",
+   "got": "12px",
+   "el": "form.srp-card.r122-recon-complete",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] :where(.srp-card, .sra-card, .srctl-card, .r20-report-controls, .tegh-authoritative-report)",
+    "text": "12px",
+    "alone": true
+   },
+   "ncands": 14,
+   "where": "Banking \u203a Reconcile Account"
+  },
+  "tegh-r120#11": {
+   "prop": "max-width",
+   "want": "none",
+   "got": "100%",
+   "el": "form.srp-card.r122-recon-filters",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] :where(.srp-card, .sra-card, .srctl-card, .r20-report-controls, .tegh-authoritative-report)",
+    "text": "100%",
+    "alone": true
+   },
+   "ncands": 2,
+   "where": "Banking \u203a Reconcile Account"
+  },
+  "tegh-theme-r203#3": {
+   "prop": "border-top-color",
+   "want": "color(srgb 0.811137 0.769098 0.724706)",
+   "got": "rgb(213, 207, 198)",
+   "el": "form.srp-card.r122-recon-filters",
+   "pe": null,
+   "rival": {
+    "wide": true,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ":is(.srp-card, .panel, .r23-dialog, .srp-modal, .sra-card, .tegh-recon-side, .srp-report-group, .tegh-workspace-search-dialog)",
+    "text": "--tegh-f: tegh-r27#6; background: var(--tegh-surface); border-color: var(--tegh-line);",
+    "alone": true
+   },
+   "ncands": 54,
+   "where": "Banking \u203a Reconcile Account"
+  },
+  "tegh-r26#4": {
+   "prop": "max-width",
+   "want": "360px",
+   "got": "220px",
+   "el": "select",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] .r22-toolbar [data-bank-account-picker]",
+    "text": "220px",
+    "alone": true
+   },
+   "ncands": 6,
+   "where": "Banking \u203a Bank Accounts"
+  },
+  "tegh-r27#33": {
+   "prop": "height",
+   "want": "38px",
+   "got": "32px",
+   "el": "input",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] .r22-toolbar :where(input, select)",
+    "text": "32px",
+    "alone": true
+   },
+   "ncands": 3,
+   "where": "Banking \u203a Bank Accounts"
+  },
+  "tegh-r26#0": {
+   "prop": "display",
+   "want": "flex",
+   "got": "grid",
+   "el": "label",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ".r28-bank-report-filter > label",
+    "text": "grid",
+    "alone": true
+   },
+   "ncands": 7,
+   "where": "Banking \u203a Transactions Report"
+  },
+  "tegh-r26#1": {
+   "prop": "min-width",
+   "want": "132px",
+   "got": "0px",
+   "el": "input",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ".r28-bank-report-filter :is(input, select)",
+    "text": "0px",
+    "alone": true
+   },
+   "ncands": 13,
+   "where": "Banking \u203a Transactions Report"
+  },
+  "tegh-r27#29": {
+   "prop": "grid-template-columns",
+   "want": "minmax(220px, 1fr) 96px 150px 150px auto",
+   "got": "minmax(210px, 1fr) 115px 145px 145px auto",
+   "el": "form.srp-report-period.r28-bank-report-filter.tegh-bank-report-filters",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-reference-r29.css",
+    "layer": "tegh-stack",
+    "selector": ".srp-page[data-r29-reference=\"bank-report\"] .tegh-bank-report-filters",
+    "text": "minmax(210px, 1fr) 115px 145px 145px auto",
+    "alone": true
+   },
+   "ncands": 17,
+   "where": "Banking \u203a Transactions Report"
+  },
+  "tegh-r27#30": {
+   "prop": "display",
+   "want": "grid",
+   "got": "flex",
+   "el": "label.r28-bank-report-search.r23-search-field",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] .r22-toolbar :where(label, .grow)",
+    "text": "flex",
+    "alone": true
+   },
+   "ncands": 5,
+   "where": "Banking \u203a Transactions Report"
+  },
+  "tegh-r27#31": {
+   "prop": "height",
+   "want": "36px",
+   "got": "32px",
+   "el": "select",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] .r22-toolbar :where(input, select)",
+    "text": "32px",
+    "alone": true
+   },
+   "ncands": 3,
+   "where": "Banking \u203a Transactions Report"
+  },
+  "tegh-reference-r29#9": {
+   "prop": "overflow-y",
+   "want": "hidden",
+   "got": "auto",
+   "el": "div.srp-page-body.r22-render-root",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ".srp-page-body",
+    "text": "auto",
+    "alone": true
+   },
+   "ncands": 18,
+   "where": "Banking \u203a Transactions Report"
+  },
+  "tegh-reference-r29#10": {
+   "prop": "padding-top",
+   "want": "0px",
+   "got": "10px",
+   "el": "section.srp-card.r28-bank-transaction-report.r22-fill-path",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ".r28-bank-ledger-report, .r28-bank-transaction-report",
+    "text": "10px",
+    "alone": true
+   },
+   "ncands": 18,
+   "where": "Banking \u203a Transactions Report"
+  },
+  "tegh-theme-r203#26": {
+   "prop": "overflow-wrap",
+   "want": "anywhere",
+   "got": "normal",
+   "el": "td.r23-empty",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r120.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-shell] .srp-page table:not(.r22-stacked-table) :is(th, td)",
+    "text": "normal",
+    "alone": true
+   },
+   "ncands": 9,
+   "where": "Banking \u203a Transactions Report"
+  },
+  "tegh-registers-r23#0": {
+   "prop": "padding-left",
+   "want": "4px",
+   "got": "6px",
+   "el": "th.r23-actions-head",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-theme-r203.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-shell] table.r23-table[data-r224-no-row-actions] th.r23-actions-head, html[data-tegh-shell] table.r23-table[data-r224-no-row-actions] td.r23-row-actions",
+    "text": "6px",
+    "alone": true
+   },
+   "ncands": 7,
+   "where": "Banking \u203a Bank General Ledger"
+  },
+  "tegh-r27#32": {
+   "prop": "padding-top",
+   "want": "10px",
+   "got": "0px",
+   "el": "section.srp-card.r28-bank-ledger-report.r22-fill-path",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] .r22-task-grid > .r22-fill-path",
+    "text": "0px",
+    "alone": false
+   },
+   "ncands": 16,
+   "where": "Banking \u203a Bank General Ledger"
+  },
+  "tegh-r27#24": {
+   "prop": "overflow-y",
+   "want": "hidden",
+   "got": "auto",
+   "el": "div.srp-page-body.r22-render-root",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ".srp-page-body",
+    "text": "auto",
+    "alone": true
+   },
+   "ncands": 17,
+   "where": "Banking \u203a Bank Reconciliation"
+  },
+  "tegh-r27#34": {
+   "prop": "flex-grow",
+   "want": "1",
+   "got": "0",
+   "el": "div.r22-title",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-shell] .srp-page[data-srp-page=\"report-bank-reconciliation\"] .srp-page-head .r22-title",
+    "text": "0",
+    "alone": true
+   },
+   "ncands": 5,
+   "where": "Banking \u203a Bank Reconciliation"
+  },
+  "tegh-r27#20": {
+   "prop": "grid-template-columns",
+   "want": "repeat(3, minmax(0px, 1fr))",
+   "got": "repeat(4, minmax(0px, 1fr))",
+   "el": "form.srp-form.srp-inline-editor.r27-task-form",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] :where([data-customer-form], [data-vendor-form], [data-employee-form]).r22-form-grid",
+    "text": "repeat(4, minmax(0px, 1fr))",
+    "alone": true
+   },
+   "ncands": 15,
+   "where": "Receivables \u203a Create Customer"
+  },
+  "tegh-reference-r29#0": {
+   "prop": "position",
+   "want": "sticky",
+   "got": "static",
+   "el": "div.full.srp-actions.r27-form-actions",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] .r22-form-actions",
+    "text": "static",
+    "alone": true
+   },
+   "ncands": 6,
+   "where": "Receivables \u203a Create Customer"
+  },
+  "tegh-reference-r29#1": {
+   "prop": "margin-right",
+   "want": "11px",
+   "got": "0px",
+   "el": "fieldset.tegh-form-section",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] fieldset",
+    "text": "0px",
+    "alone": true
+   },
+   "ncands": 1,
+   "where": "Receivables \u203a Create Customer"
+  },
+  "tegh-reference-r29#2": {
+   "prop": "overflow-x",
+   "want": "visible",
+   "got": "hidden",
+   "el": "div.srp-page-body.r22-render-root",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ".srp-page-body",
+    "text": "hidden",
+    "alone": true
+   },
+   "ncands": 16,
+   "where": "Receivables \u203a Create Customer"
+  },
+  "tegh-reference-r29#3": {
+   "prop": "display",
+   "want": "flex",
+   "got": "grid",
+   "el": "form.srp-form.srp-inline-editor.r27-task-form",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] :where(.srp-form, .sra-form).r22-form-grid",
+    "text": "grid",
+    "alone": true
+   },
+   "ncands": 3,
+   "where": "Receivables \u203a Create Customer"
+  },
+  "tegh-reference-r29#4": {
+   "prop": "column-gap",
+   "want": "10px",
+   "got": "14px",
+   "el": "fieldset.tegh-form-section",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "form[data-tegh-form-layout=\"compact\"] .tegh-form-section",
+    "text": "14px",
+    "alone": true
+   },
+   "ncands": 1,
+   "where": "Receivables \u203a Create Customer"
+  },
+  "tegh-r120#18": {
+   "prop": "grid-template-columns",
+   "want": "minmax(0px, 1fr)",
+   "got": "repeat(3, minmax(0px, 1fr))",
+   "el": "form.srp-form.r27-task-form.r22-form-grid",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ".r27-task-form",
+    "text": "repeat(3, minmax(0px, 1fr))",
+    "alone": true
+   },
+   "ncands": 17,
+   "where": "Receivables \u203a Products"
+  },
+  "tegh-r120#17": {
+   "prop": "padding-top",
+   "want": "10px",
+   "got": "8px",
+   "el": "th.r151-n",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r120.css",
+    "layer": "tegh-stack",
+    "selector": ".r151-grid th",
+    "text": "8px",
+    "alone": true
+   },
+   "ncands": 5,
+   "where": "Receivables \u203a Customer Invoices"
+  },
+  "tegh-reference-r29#5": {
+   "prop": "padding-top",
+   "want": "0px",
+   "got": "12px",
+   "el": "section.srp-card.half.r29-payment-card",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] :where(.srp-card, .sra-card, .srctl-card, .r20-report-controls, .tegh-authoritative-report)",
+    "text": "12px",
+    "alone": true
+   },
+   "ncands": 14,
+   "where": "Receivables \u203a Payments"
+  },
+  "tegh-reference-r29#6": {
+   "prop": "row-gap",
+   "want": "10px",
+   "got": "9px",
+   "el": "form.srp-form.r27-task-form.r22-form-grid",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ".r27-task-form",
+    "text": "9px",
+    "alone": false
+   },
+   "ncands": 12,
+   "where": "Receivables \u203a Payments"
+  },
+  "tegh-reference-r29#7": {
+   "prop": "margin-top",
+   "want": "10px",
+   "got": "0px",
+   "el": "div.full.srp-actions.r27-form-actions",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] .r22-form-actions",
+    "text": "0px",
+    "alone": true
+   },
+   "ncands": 7,
+   "where": "Receivables \u203a Payments"
+  },
+  "tegh-r120#3": {
+   "prop": "color",
+   "want": "rgba(255, 255, 255, 0.82)",
+   "got": "rgb(97, 91, 85)",
+   "el": "p",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-theme] :is(.tegh-guided-task, .tegh-guided-home-status, .tegh-guided-shortcuts, .tegh-guided-help-strip, .srp-sites-module-section-head, .tegh-interface-choice > label, .r22-guidance, .r22-form-actions) :is(p, small)",
+    "text": "var(--tegh-muted)",
+    "alone": true
+   },
+   "ncands": 3,
+   "where": "Receivables \u203a Collection Drafts"
+  },
+  "tegh-r27#36": {
+   "prop": "justify-content",
+   "want": "center",
+   "got": "flow-start",
+   "el": "button.srp-btn.secondary",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] .r22-row-actions > .r22-menu-panel :is(button, a, [role=\"menuitem\"])",
+    "text": "flex-start",
+    "alone": true
+   },
+   "ncands": 1,
+   "where": "Receivables \u203a Customer Ledgers"
+  },
+  "tegh-invoice-intel-r170#0": {
+   "prop": "color",
+   "want": "rgb(41, 40, 39)",
+   "got": "rgb(97, 91, 85)",
+   "el": "p.ii-note-important",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-invoice-intel-r170.css",
+    "layer": "tegh-stack",
+    "selector": ".ii-upload-notes p",
+    "text": "var(--tegh-muted)",
+    "alone": true
+   },
+   "ncands": 6,
+   "where": "Payables \u203a Invoice Intelligence"
+  },
+  "tegh-invoice-intel-r170#1": {
+   "prop": "display",
+   "want": "flex",
+   "got": "grid",
+   "el": "label.ii-check",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-invoice-intel-r170.css",
+    "layer": "tegh-stack",
+    "selector": ".ii-filters label",
+    "text": "grid",
+    "alone": true
+   },
+   "ncands": 1,
+   "where": "Payables \u203a Invoice Intelligence"
+  },
+  "tegh-r27#11": {
+   "prop": "border-top-color",
+   "want": "rgb(213, 207, 198)",
+   "got": "rgb(41, 40, 39)",
+   "el": "div.r23-scroll.srp-table-wrap.r28-daybook-scroll",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-registers-r23.css",
+    "layer": "tegh-stack",
+    "selector": ".r23-scroll.srp-table-wrap",
+    "text": "currentcolor",
+    "alone": false
+   },
+   "ncands": 3,
+   "where": "General ledger \u203a Day Book"
+  },
+  "tegh-r27#12": {
+   "prop": "background-color",
+   "want": "color(srgb 0.970353 0.959216 0.94251)",
+   "got": "rgb(255, 253, 250)",
+   "el": "th",
+   "pe": null,
+   "rival": {
+    "wide": true,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ".r27-sticky-head th, .srp-table thead th, .r23-table thead th",
+    "text": "--tegh-f: tegh-r27#3; background: var(--tegh-surface-elevated);",
+    "alone": true
+   },
+   "ncands": 42,
+   "where": "General ledger \u203a Day Book"
+  },
+  "tegh-r27#13": {
+   "prop": "background-color",
+   "want": "rgb(255, 253, 250)",
+   "got": "rgb(237, 233, 227)",
+   "el": "tr.r28-daybook-row",
+   "pe": null,
+   "rival": {
+    "wide": true,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-stack",
+    "selector": ":is(.srp-table, .r23-table, .sra-table) tbody tr:nth-child(2n)",
+    "text": "background: var(--tegh-row-alt);",
+    "alone": true
+   },
+   "ncands": 23,
+   "where": "General ledger \u203a Day Book"
+  },
+  "tegh-r27#14": {
+   "prop": "font-size",
+   "want": "11px",
+   "got": "12px",
+   "el": "td.r28-daybook-account",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-stack",
+    "selector": ".r28-daybook-row > td",
+    "text": "12px",
+    "alone": true
+   },
+   "ncands": 4,
+   "where": "General ledger \u203a Day Book"
+  },
+  "tegh-r27#15": {
+   "prop": "min-height",
+   "want": "38px",
+   "got": "36px",
+   "el": "nav.r23-pagination.r28-daybook-pagination",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-stack",
+    "selector": "[data-srp-page=\"day-book\"] .r23-pagination",
+    "text": "36px",
+    "alone": true
+   },
+   "ncands": 1,
+   "where": "General ledger \u203a Day Book"
+  },
+  "tegh-r27#16": {
+   "prop": "min-width",
+   "want": "0px",
+   "got": "88px",
+   "el": "label",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] .r22-toolbar label:has(select)",
+    "text": "88px",
+    "alone": true
+   },
+   "ncands": 8,
+   "where": "General ledger \u203a Day Book"
+  },
+  "tegh-r27#17": {
+   "prop": "border-top-width",
+   "want": "0px",
+   "got": "1px",
+   "el": "section.tegh-authoritative-report.r23-table-host.r22-fill-path",
+   "pe": null,
+   "rival": {
+    "wide": true,
+    "sheet": "tegh-theme-r203.css",
+    "layer": "tegh-stack",
+    "selector": ".srp-page [data-r23-table-host]",
+    "text": "border: 1px solid var(--edge);",
+    "alone": true
+   },
+   "ncands": 41,
+   "where": "General ledger \u203a Day Book"
+  },
+  "tegh-r27#18": {
+   "prop": "flex-basis",
+   "want": "160px",
+   "got": "0px",
+   "el": "div.r23-scroll.srp-table-wrap.r28-daybook-scroll",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-audit-r25.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] .r22-primary-scroll, html[data-tegh-activity-shell=\"r22\"] .r23-scroll.srp-table-wrap, html[data-tegh-activity-shell=\"r22\"] .r22-task-split .r22-scroll-region",
+    "text": "0px",
+    "alone": true
+   },
+   "ncands": 7,
+   "where": "General ledger \u203a Day Book"
+  },
+  "tegh-r27#19": {
+   "prop": "padding-block-start",
+   "want": "7px",
+   "got": "0px",
+   "el": "th",
+   "pe": null,
+   "rival": {
+    "wide": true,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ".r28-daybook-table thead th",
+    "text": "--tegh-f: tegh-r27#12; padding: 0px 10px; border-bottom: 1px solid var(--tegh-line); background: color-mix(in srgb,var(--tegh-accent-soft) 42%,var(--tegh-surfac",
+    "alone": true
+   },
+   "ncands": 42,
+   "where": "General ledger \u203a Day Book"
+  },
+  "tegh-r27#10": {
+   "prop": "border-top-color",
+   "want": "rgb(213, 207, 198)",
+   "got": "rgb(41, 40, 39)",
+   "el": "td.sra-empty",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] table.r22-stacked-table :where(td, th)",
+    "text": "currentcolor",
+    "alone": true
+   },
+   "ncands": 5,
+   "where": "Advanced accounting \u203a Recurring"
+  },
+  "tegh-r27#8": {
+   "prop": "outline-width",
+   "want": "3px",
+   "got": "2px",
+   "el": "input",
+   "pe": null,
+   "rival": {
+    "wide": true,
+    "sheet": "tegh-theme-r203.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] :where(button, input, select, textarea, summary, a):focus-visible",
+    "text": "outline: 2px solid var(--copper);",
+    "alone": false
+   },
+   "ncands": 64,
+   "where": "top \u203a Search"
+  },
+  "tegh-r27#5": {
+   "prop": "pointer-events",
+   "want": "none",
+   "got": "auto",
+   "el": "div.tegh-overlay-layer",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-polish-r32.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-shell] #tegh-overlay-root .tegh-overlay-layer",
+    "text": "auto",
+    "alone": true
+   },
+   "ncands": 1,
+   "where": "top \u203a Notifications"
+  },
+  "tegh-r27#9": {
+   "prop": "color",
+   "want": "rgb(97, 91, 85)",
+   "got": "rgb(255, 253, 250)",
+   "el": "small",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-theme-r203.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-design] body :is(.sidebar, .tegh-top-menubar) :is(button, a):is(.active, [aria-current=\"page\"]), html[data-tegh-design] body :is(.sidebar, .tegh-top-menubar) :is(button, a):is(.active, [aria-current=\"page\"]) *",
+    "text": "var(--on-copper)",
+    "alone": true
+   },
+   "ncands": 8,
+   "where": "Create \u203a Import Customer Invoices"
+  },
+  "tegh-theme-r203#17": {
+   "prop": "color",
+   "want": "rgb(233, 228, 221)",
+   "got": "rgba(233, 228, 221, 0.72)",
+   "el": "svg",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-theme-r203.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-design] body .sidebar :is(nav, .side-foot) :is(button, a):not(.active):not([aria-current=\"page\"]) :is(svg, i)",
+    "text": "rgba(233, 228, 221, 0.72)",
+    "alone": true
+   },
+   "ncands": 5,
+   "where": "Create \u203a Import Customer Invoices"
+  },
+  "tegh-theme-r203#4": {
+   "prop": "border-top-color",
+   "want": "rgb(136, 71, 33)",
+   "got": "rgb(213, 207, 198)",
+   "el": "input",
+   "pe": null,
+   "rival": {
+    "wide": true,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ":is(input, select, textarea, .srp-btn.secondary, .r23-btn, .r15-find-menu > summary)",
+    "text": "--tegh-f: tegh-r27#7; background: var(--tegh-surface-elevated); color: var(--tegh-text); border-color: var(--tegh-line);",
+    "alone": true
+   },
+   "ncands": 61,
+   "where": "Create \u203a Upload Bank Statement"
+  },
+  "tegh-navigation-r24#0": {
+   "prop": "color",
+   "want": "rgb(163, 49, 49)",
+   "got": "rgb(241, 238, 234)",
+   "el": "button",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-theme-r203.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-theme=\"dark\"][data-tegh-activity-shell=\"r22\"] .topbar :where(button, summary, input, select, [data-bookkeeping-mode-trigger], .srp-company-trigger)",
+    "text": "var(--graphite)",
+    "alone": false
+   },
+   "ncands": 5,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-r120#15": {
+   "prop": "background-color",
+   "want": "rgba(0, 0, 0, 0)",
+   "got": "rgb(35, 36, 37)",
+   "el": "input",
+   "pe": null,
+   "rival": {
+    "wide": true,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ":is(input, select, textarea, .srp-btn.secondary, .r23-btn, .r15-find-menu > summary)",
+    "text": "--tegh-f: tegh-r27#7; background: var(--tegh-surface-elevated); color: var(--tegh-text); border-color: var(--tegh-line);",
+    "alone": true
+   },
+   "ncands": 61,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-r157#3": {
+   "prop": "color",
+   "want": "rgb(255, 223, 148)",
+   "got": "rgb(107, 74, 0)",
+   "el": "p.r157-beta-note",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r157.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ".r157-beta-note",
+    "text": "rgb(107, 74, 0)",
+    "alone": true
+   },
+   "ncands": 7,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-theme-r203#9": {
+   "prop": "color",
+   "want": "rgb(241, 238, 234)",
+   "got": "rgb(189, 184, 178)",
+   "el": "div.srp-note",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ":is(.srp-note, .r23-muted, small, .srp-page-head p)",
+    "text": "var(--tegh-muted)",
+    "alone": true
+   },
+   "ncands": 10,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-theme-r203#23": {
+   "prop": "color",
+   "want": "rgb(241, 238, 234)",
+   "got": "rgb(35, 25, 19)",
+   "el": "span.tf-avatar.tf-tone-0",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-theme-r203.css",
+    "layer": "tegh-stack",
+    "selector": ":root[data-tegh-theme=\"dark\"] .tf-avatar",
+    "text": "var(--on-copper)",
+    "alone": false
+   },
+   "ncands": 5,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-theme-r203#14": {
+   "prop": "background-color",
+   "want": "rgb(45, 46, 48)",
+   "got": "rgb(35, 36, 37)",
+   "el": "button.srp-btn.secondary.r183-add-tx",
+   "pe": null,
+   "rival": {
+    "wide": true,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ":is(input, select, textarea, .srp-btn.secondary, .r23-btn, .r15-find-menu > summary)",
+    "text": "--tegh-f: tegh-r27#7; background: var(--tegh-surface-elevated); color: var(--tegh-text); border-color: var(--tegh-line);",
+    "alone": true
+   },
+   "ncands": 79,
+   "where": "Banking \u203a Match and Post"
+  },
+  "tegh-theme-r203#7": {
+   "prop": "border-top-color",
+   "want": "rgb(72, 73, 74)",
+   "got": "color(srgb 0.331922 0.315765 0.306824)",
+   "el": "section.tegh-authoritative-report.r23-table-host.r22-fill-path",
+   "pe": null,
+   "rival": {
+    "wide": true,
+    "sheet": "tegh-theme-r203.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-viewport=\"r17\"][data-tegh-activity-shell=\"r22\"] .r22-workspace :where(.srp-card, .sra-card, .srctl-card, .r20-report-controls, .tegh-authoritative-report)",
+    "text": "--tegh-f: tegh-theme-r203#3; border-color: color-mix(in srgb,var(--tegh-line,var(--edge)) 92%,var(--tegh-accent,var(--edge)));",
+    "alone": true
+   },
+   "ncands": 50,
+   "where": "Banking \u203a Transactions Report"
+  },
+  "tegh-r27#38": {
+   "prop": "border-top-color",
+   "want": "rgb(72, 73, 74)",
+   "got": "rgb(241, 238, 234)",
+   "el": "fieldset.tegh-form-section",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-reference-r29.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ".r29-form-column > fieldset",
+    "text": "currentcolor",
+    "alone": true
+   },
+   "ncands": 3,
+   "where": "Receivables \u203a Create Customer"
+  },
+  "tegh-r120#16": {
+   "prop": "background-color",
+   "want": "rgba(0, 0, 0, 0)",
+   "got": "rgb(35, 36, 37)",
+   "el": "th",
+   "pe": null,
+   "rival": {
+    "wide": true,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ".r27-sticky-head th, .srp-table thead th, .r23-table thead th",
+    "text": "--tegh-f: tegh-r27#3; background: var(--tegh-surface-elevated);",
+    "alone": true
+   },
+   "ncands": 49,
+   "where": "Advanced accounting \u203a Budgets"
+  },
+  "tegh-r27#22": {
+   "prop": "padding-top",
+   "want": "8px",
+   "got": "12px",
+   "el": "main.content",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ".stage > .content",
+    "text": "12px",
+    "alone": true
+   },
+   "ncands": 18,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-r27#35": {
+   "prop": "min-width",
+   "want": "34px",
+   "got": "0px",
+   "el": "button.srp-back.r22-return",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-mobile-r30.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-shell] :is(.srp-page, .srp-card, .r22-workspace, .r22-menu-panel) :is(p, dd, td, th, label, a, button)",
+    "text": "0px",
+    "alone": true
+   },
+   "ncands": 3,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-mobile-r30#0": {
+   "prop": "padding-right",
+   "want": "10px",
+   "got": "8px",
+   "el": "header.topbar",
+   "pe": null,
+   "rival": {
+    "wide": true,
+    "sheet": "tegh-navigation-r24.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-navigation-revision=\"r24\"] .topbar[data-r24-density=\"mobile\"]",
+    "text": "gap: 6px; padding-inline: 8px;",
+    "alone": true
+   },
+   "ncands": 62,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-mobile-r30#1": {
+   "prop": "min-width",
+   "want": "0px",
+   "got": "80px",
+   "el": "div.book-context",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-navigation-r24.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-navigation-revision=\"r24\"] .topbar[data-r24-density=\"mobile\"] .book-context",
+    "text": "80px",
+    "alone": false
+   },
+   "ncands": 13,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-mobile-r30#3": {
+   "prop": "text-wrap-mode",
+   "want": "nowrap",
+   "got": "wrap",
+   "el": "button.srp-btn",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-mobile-r30.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-shell] :is(.srp-btn, .sra-btn, .srctl-btn, .r22-menu > summary, .r29-sticky-actions button, .r23-pagination button)",
+    "text": "wrap",
+    "alone": true
+   },
+   "ncands": 3,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-mobile-r30#4": {
+   "prop": "padding-bottom",
+   "want": "18px",
+   "got": "8px",
+   "el": "main.content",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ".stage > .content",
+    "text": "8px",
+    "alone": false
+   },
+   "ncands": 20,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-mobile-r30#6": {
+   "prop": "max-width",
+   "want": "354px",
+   "got": "374px",
+   "el": "section.srp-company-menu",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-navigation-r24.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-navigation-revision=\"r24\"] .topbar .srp-company-menu",
+    "text": "calc(-16px + 100vw)",
+    "alone": true
+   },
+   "ncands": 3,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-mobile-r30#7": {
+   "prop": "padding-right",
+   "want": "4px",
+   "got": "6px",
+   "el": "nav",
+   "pe": null,
+   "rival": {
+    "wide": true,
+    "sheet": "tegh-navigation-r24.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-navigation-revision=\"r24\"] #r19-mobile-nav",
+    "text": "display: grid; grid-template-columns: repeat(5, minmax(0px, 1fr)); position: fixed; left: 0px; right: 0px; bottom: 0px; width: 100%; height: calc(64px + env(saf",
+    "alone": false
+   },
+   "ncands": 22,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-mobile-r30#8": {
+   "prop": "padding-inline-start",
+   "want": "4px",
+   "got": "3px",
+   "el": "button",
+   "pe": null,
+   "rival": {
+    "wide": true,
+    "sheet": "tegh-navigation-r24.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-navigation-revision=\"r24\"] #r19-mobile-nav button",
+    "text": "min-width: 0px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 3px; border: 0px; background: none; font",
+    "alone": false
+   },
+   "ncands": 36,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-mobile-r30#10": {
+   "prop": "min-height",
+   "want": "44px",
+   "got": "42px",
+   "el": "button.srp-btn",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-reference-r29.css",
+    "layer": "tegh-stack",
+    "selector": ".r29-upload-card .srp-actions .srp-btn:first-child",
+    "text": "42px",
+    "alone": true
+   },
+   "ncands": 10,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-mobile-r30#11": {
+   "prop": "min-width",
+   "want": "0px",
+   "got": "210px",
+   "el": "button.srp-btn",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-reference-r29.css",
+    "layer": "tegh-stack",
+    "selector": ".r29-upload-card .srp-actions .srp-btn:first-child",
+    "text": "210px",
+    "alone": true
+   },
+   "ncands": 1,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-mobile-r30#27": {
+   "prop": "grid-column-start",
+   "want": "1",
+   "got": "auto",
+   "el": "div.srp-actions.r22-form-actions",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-mobile-r30.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-shell] :is(.srp-form, .sra-form).r22-form-grid > *, html[data-tegh-shell] :is(.form-grid, .srp-form-grid) > *",
+    "text": "auto",
+    "alone": true
+   },
+   "ncands": 5,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-mobile-r30#30": {
+   "prop": "font-size",
+   "want": "10px",
+   "got": "12px",
+   "el": "span",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-navigation-r24.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-navigation-revision=\"r24\"] #r19-mobile-nav [data-r17-create] > summary > span:nth-child(2)",
+    "text": "12px",
+    "alone": true
+   },
+   "ncands": 2,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-mobile-r30#31": {
+   "prop": "flex-shrink",
+   "want": "0",
+   "got": "1",
+   "el": "div.book-context",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-mobile-r30.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-shell] .topbar .book-context",
+    "text": "1",
+    "alone": false
+   },
+   "ncands": 12,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-mobile-r30#9": {
+   "prop": "width",
+   "want": "320.719px",
+   "got": "163.797px",
+   "el": "select",
+   "pe": null,
+   "rival": null,
+   "ncands": 52,
+   "where": "Banking \u203a Match and Post Transactions"
+  },
+  "tegh-mobile-r30#22": {
+   "prop": "grid-column-start",
+   "want": "auto",
+   "got": "1",
+   "el": "label.r26-inline-field",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-shell] .r28-banking-top .srp-register-filter label:first-child",
+    "text": "1",
+    "alone": true
+   },
+   "ncands": 1,
+   "where": "Banking \u203a Match and Post Transactions"
+  },
+  "tegh-mobile-r30#20": {
+   "prop": "min-width",
+   "want": "92px",
+   "got": "0px",
+   "el": "th",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-mobile-r30.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-shell] :is(.srp-page, .srp-card, .r22-workspace, .r22-menu-panel) :is(p, dd, td, th, label, a, button)",
+    "text": "0px",
+    "alone": true
+   },
+   "ncands": 4,
+   "where": "Banking \u203a Reconcile Bank Account"
+  },
+  "tegh-mobile-r30#28": {
+   "prop": "padding-right",
+   "want": "11px",
+   "got": "16px",
+   "el": "form.srp-card.r122-recon-filters",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r120.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ".r122-recon-filters",
+    "text": "16px",
+    "alone": true
+   },
+   "ncands": 16,
+   "where": "Banking \u203a Reconcile Bank Account"
+  },
+  "tegh-r120#12": {
+   "prop": "padding-top",
+   "want": "14px",
+   "got": "0px",
+   "el": "td",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] table.r22-stacked-table :where(td, th)",
+    "text": "0px",
+    "alone": true
+   },
+   "ncands": 11,
+   "where": "Banking \u203a Reconcile Bank Account"
+  },
+  "tegh-r157#4": {
+   "prop": "display",
+   "want": "none",
+   "got": "grid",
+   "el": "tr.r161-more",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] table.r22-stacked-table tr",
+    "text": "grid",
+    "alone": true
+   },
+   "ncands": 2,
+   "where": "Banking \u203a Reconcile Bank Account"
+  },
+  "tegh-mobile-r30#5": {
+   "prop": "scrollbar-gutter",
+   "want": "auto",
+   "got": "stable",
+   "el": "section.r22-workspace.r22-reflow.r22-task-grid",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-audit-r25.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] .r22-workspace.r22-task-flow, html[data-tegh-activity-shell=\"r22\"] .r22-workspace.r22-dashboard-flow, html[data-tegh-activity-shell=\"r22\"] .r22-workspace.r22-reflow",
+    "text": "stable",
+    "alone": true
+   },
+   "ncands": 1,
+   "where": "Banking \u203a Manage Bank Accounts"
+  },
+  "tegh-mobile-r30#13": {
+   "prop": "width",
+   "want": "346.719px",
+   "got": "320px",
+   "el": "label.grow.r28-bank-directory-search",
+   "pe": null,
+   "rival": null,
+   "ncands": 33,
+   "where": "Banking \u203a Manage Bank Accounts"
+  },
+  "tegh-r120#2": {
+   "prop": "padding-right",
+   "want": "20px",
+   "got": "11px",
+   "el": "section.srp-card.r28-bank-directory.r22-fill-path",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-mobile-r30.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-shell] :is(.srp-card, .sra-card, .srctl-card, .r29-form-column, .r29-invoice-main, .r29-product-form-card)",
+    "text": "11px",
+    "alone": true
+   },
+   "ncands": 18,
+   "where": "Banking \u203a Manage Bank Accounts"
+  },
+  "tegh-theme-r203#6": {
+   "prop": "border-top-color",
+   "want": "color(srgb 0.708471 0.587765 0.504706)",
+   "got": "color(srgb 0.805098 0.758431 0.711765)",
+   "el": "article.r28-bank-account-row",
+   "pe": null,
+   "rival": {
+    "wide": true,
+    "sheet": "tegh-theme-r203.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-shell] :is(.r28-banking-top, .r28-bank-panel, .r28-detail-panel, .r28-upload-grid .srp-card, .r28-bank-account-row)",
+    "text": "--tegh-f: tegh-theme-r203#5; border-color: color-mix(in srgb,var(--tegh-line,var(--edge)) 90%,var(--tegh-accent,var(--edge)));",
+    "alone": true
+   },
+   "ncands": 26,
+   "where": "Banking \u203a Manage Bank Accounts"
+  },
+  "tegh-r27#25": {
+   "prop": "max-width",
+   "want": "none",
+   "got": "100%",
+   "el": "label.r28-bank-report-search.r23-search-field",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-mobile-r30.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-shell] .r22-toolbar :is(.srp-register-filter, .srp-report-period, .srp-filter, .r20-profit-form, .r22-filter-controls) > *",
+    "text": "100%",
+    "alone": true
+   },
+   "ncands": 7,
+   "where": "Banking \u203a Bank Transaction Report"
+  },
+  "tegh-r27#26": {
+   "prop": "max-width",
+   "want": "none",
+   "got": "100%",
+   "el": "input",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-mobile-r30.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-shell] .srp-page :is(input:not([type=\"checkbox\"]):not([type=\"radio\"]):not([type=\"hidden\"]), select, textarea), html[data-tegh-shell] :is(.srp-modal, .r23-dialog, .tegh-modal, .r22-menu-panel) :is(input, select, textarea)",
+    "text": "100%",
+    "alone": true
+   },
+   "ncands": 5,
+   "where": "Banking \u203a Bank Transaction Report"
+  },
+  "tegh-mobile-r30#15": {
+   "prop": "grid-column-start",
+   "want": "1",
+   "got": "auto",
+   "el": "button.srp-btn",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-mobile-r30.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-shell] .r22-toolbar :is(.srp-register-filter, .srp-report-period, .srp-filter, .r20-profit-form, .r22-filter-controls) > *",
+    "text": "auto",
+    "alone": true
+   },
+   "ncands": 3,
+   "where": "Banking \u203a Bank Transaction Report"
+  },
+  "tegh-mobile-r30#19": {
+   "prop": "display",
+   "want": "block",
+   "got": "flex",
+   "el": "div.srp-page-body.r22-render-root",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ".srp-page-body",
+    "text": "flex",
+    "alone": true
+   },
+   "ncands": 7,
+   "where": "Banking \u203a Bank Transaction Report"
+  },
+  "tegh-mobile-r30#29": {
+   "prop": "grid-template-columns",
+   "want": "346.719px",
+   "got": "169.359px 169.359px",
+   "el": "form.srp-report-period.r28-bank-report-filter.tegh-bank-report-filters",
+   "pe": null,
+   "rival": null,
+   "ncands": 44,
+   "where": "Banking \u203a Bank Transaction Report"
+  },
+  "tegh-r119#2": {
+   "prop": "overflow-x",
+   "want": "auto",
+   "got": "visible",
+   "el": "div.r23-scroll.srp-table-wrap.r22-scroll-region",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r119.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-shell] .srp-page:not([data-srp-page=\"bank-review\"]):not([data-srp-page=\"dashboard\"]) :is(.srp-page-body, .r22-render-root, .r22-workspace, .r22-scroll-region, .r22-primary-scroll, .r22-fill-path, .r22-form-grid, .r23-table-host, .r23-view)",
+    "text": "visible",
+    "alone": false
+   },
+   "ncands": 21,
+   "where": "Banking \u203a Bank Transaction Report"
+  },
+  "tegh-r119#3": {
+   "prop": "overflow-wrap",
+   "want": "break-word",
+   "got": "normal",
+   "el": "th",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r120.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-shell] .srp-page table:not(.r22-stacked-table) :is(th, td)",
+    "text": "normal",
+    "alone": false
+   },
+   "ncands": 6,
+   "where": "Banking \u203a Bank Transaction Report"
+  },
+  "tegh-theme-r203#27": {
+   "prop": "display",
+   "want": "grid",
+   "got": "flex",
+   "el": "label.r28-bank-account-field.r26-inline-field",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r26.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-shell] label.r26-inline-field",
+    "text": "inline-flex",
+    "alone": false
+   },
+   "ncands": 9,
+   "where": "Banking \u203a Bank Transaction Report"
+  },
+  "tegh-mobile-r30#12": {
+   "prop": "grid-template-columns",
+   "want": "346.719px",
+   "got": "220px 96px 150px 150px 24px",
+   "el": "form.srp-report-period.r28-bank-report-filter.tegh-bank-report-filters",
+   "pe": null,
+   "rival": null,
+   "ncands": 37,
+   "where": "Banking \u203a Bank General Ledger Report"
+  },
+  "tegh-r119#0": {
+   "prop": "overflow-x",
+   "want": "visible",
+   "got": "hidden",
+   "el": "div.srp-page-body.r22-render-root",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-shell] .srp-page[data-srp-page=\"report-bank-reconciliation\"] .srp-page-body",
+    "text": "hidden",
+    "alone": true
+   },
+   "ncands": 18,
+   "where": "Banking \u203a Bank Reconciliation Report"
+  },
+  "tegh-r119#1": {
+   "prop": "overflow-x",
+   "want": "auto",
+   "got": "visible",
+   "el": "div.srp-table-wrap.r28-recon-history-scroll.r27-native-scroll",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r119.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-shell] .srp-page:not([data-srp-page=\"bank-review\"]):not([data-srp-page=\"dashboard\"]) :is(.srp-page-body, .r22-render-root, .r22-workspace, .r22-scroll-region, .r22-primary-scroll, .r22-fill-path, .r22-form-grid, .r23-table-host, .r23-view)",
+    "text": "visible",
+    "alone": false
+   },
+   "ncands": 22,
+   "where": "Banking \u203a Bank Reconciliation Report"
+  },
+  "tegh-mobile-r30#18": {
+   "prop": "position",
+   "want": "static",
+   "got": "sticky",
+   "el": "div.full.srp-actions.r27-form-actions",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-reference-r29.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ".r29-sticky-actions",
+    "text": "sticky",
+    "alone": true
+   },
+   "ncands": 6,
+   "where": "Receivables \u203a Create Customer"
+  },
+  "tegh-mobile-r30#25": {
+   "prop": "grid-template-columns",
+   "want": "minmax(0px, 1fr)",
+   "got": "1fr",
+   "el": "form.srp-form.srp-inline-editor.r27-task-form",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ".r27-task-form",
+    "text": "1fr",
+    "alone": false
+   },
+   "ncands": 15,
+   "where": "Receivables \u203a Create Customer"
+  },
+  "tegh-r26#2": {
+   "prop": "flex-grow",
+   "want": "1",
+   "got": "0",
+   "el": "label.r26-inline-field",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r26.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-shell] label.r26-inline-field",
+    "text": "0",
+    "alone": true
+   },
+   "ncands": 7,
+   "where": "Receivables \u203a Customer Invoice & Note Register"
+  },
+  "tegh-mobile-r30#23": {
+   "prop": "width",
+   "want": "auto",
+   "got": "260px",
+   "el": "div.r22-menu-panel",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] .r22-row-actions > .r22-menu-panel",
+    "text": "min(260px, -24px + 100vw)",
+    "alone": true
+   },
+   "ncands": 1,
+   "where": "Receivables \u203a Customer Ledgers"
+  },
+  "tegh-activity-r22#4": {
+   "prop": "max-width",
+   "want": "min(420px, 100%)",
+   "got": "100%",
+   "el": "label",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-mobile-r30.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-shell] .r22-toolbar :is(.srp-register-filter, .srp-report-period, .srp-filter, .r20-profit-form, .r22-filter-controls) > *",
+    "text": "100%",
+    "alone": true
+   },
+   "ncands": 5,
+   "where": "Receivables \u203a Receivable Ageing"
+  },
+  "tegh-mobile-r30#26": {
+   "prop": "grid-column-start",
+   "want": "auto",
+   "got": "1",
+   "el": "div.srp-form-grid",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-registers-r23.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-shell] form:is([data-inv-add], [data-inv-loc], [data-inv-count], [data-inv-transfer], [data-inv-adjust], [data-inv-writedown], [data-inv-settings]) > :is(.srp-form-grid, .srp-actions)",
+    "text": "1",
+    "alone": true
+   },
+   "ncands": 1,
+   "where": "Inventory \u203a Stock Counts"
+  },
+  "tegh-mobile-r30#21": {
+   "prop": "text-wrap-mode",
+   "want": "wrap",
+   "got": "nowrap",
+   "el": "td.r23-row-actions",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r119.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-shell] .r23-table td.r23-row-actions",
+    "text": "nowrap",
+    "alone": true
+   },
+   "ncands": 6,
+   "where": "General ledger \u203a Day Book"
+  },
+  "tegh-r120#0": {
+   "prop": "padding-top",
+   "want": "0px",
+   "got": "7px",
+   "el": "td.r28-daybook-date",
+   "pe": null,
+   "rival": {
+    "wide": true,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "[data-srp-page=\"day-book\"] .r23-table :is(th, td)",
+    "text": "--tegh-f: tegh-r27#19; padding-block: 7px;",
+    "alone": true
+   },
+   "ncands": 51,
+   "where": "General ledger \u203a Day Book"
+  },
+  "tegh-r120#1": {
+   "prop": "justify-content",
+   "want": "flow-start",
+   "got": "center",
+   "el": "button.r28-daybook-ref",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-viewport=\"r17\"][data-tegh-activity-shell=\"r22\"] .r22-workspace :where(.srp-btn, .sra-btn, .srctl-btn, button:not(.r17-detail-toggle))",
+    "text": "center",
+    "alone": true
+   },
+   "ncands": 2,
+   "where": "General ledger \u203a Day Book"
+  },
+  "tegh-r120#5": {
+   "prop": "flex-shrink",
+   "want": "1",
+   "got": "0",
+   "el": "div.sra-table-wrap.tegh-responsive-report.r27-native-scroll",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r119.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-shell] .srp-page:not([data-srp-page=\"bank-review\"]):not([data-srp-page=\"dashboard\"]) :is(.srp-page-body, .r22-render-root, .r22-workspace, .r22-scroll-region, .r22-primary-scroll, .r22-fill-path, .r22-form-grid, .r23-table-host, .r23-view)",
+    "text": "0",
+    "alone": true
+   },
+   "ncands": 6,
+   "where": "Advanced accounting \u203a Fixed Assets"
+  },
+  "tegh-r120#6": {
+   "prop": "grid-column-start",
+   "want": "1",
+   "got": "auto",
+   "el": "div.sra-actions",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-mobile-r30.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-shell] :is(.srp-form, .sra-form).r22-form-grid > *, html[data-tegh-shell] :is(.form-grid, .srp-form-grid) > *",
+    "text": "auto",
+    "alone": true
+   },
+   "ncands": 4,
+   "where": "Advanced accounting \u203a Fixed Assets"
+  },
+  "tegh-r120#14": {
+   "prop": "min-width",
+   "want": "64px",
+   "got": "88px",
+   "el": "button.srp-btn",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r120.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ".tegh-assist-simple .tegh-command-search > .srp-btn",
+    "text": "88px",
+    "alone": false
+   },
+   "ncands": 5,
+   "where": "top \u203a Tegh Assist"
+  },
+  "tegh-theme-r203#24": {
+   "prop": "width",
+   "want": "18px",
+   "got": "340px",
+   "el": "input",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-mobile-r30.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-shell] .srp-page :is(input:not([type=\"checkbox\"]):not([type=\"radio\"]):not([type=\"hidden\"]), select, textarea), html[data-tegh-shell] :is(.srp-modal, .r23-dialog, .tegh-modal, .r22-menu-panel) :is(input, select, textarea)",
+    "text": "100%",
+    "alone": true
+   },
+   "ncands": 6,
+   "where": "top \u203a Connect with an accountant"
+  },
+  "tegh-theme-r203#19": {
+   "prop": "color",
+   "want": "rgb(233, 228, 221)",
+   "got": "rgb(97, 91, 85)",
+   "el": "small",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ":is(.srp-note, .r23-muted, small, .srp-page-head p)",
+    "text": "var(--tegh-muted)",
+    "alone": true
+   },
+   "ncands": 7,
+   "where": "side menu open"
+  },
+  "tegh-theme-r203#20": {
+   "prop": "border-top-color",
+   "want": "rgba(255, 255, 255, 0.14)",
+   "got": "rgb(213, 207, 198)",
+   "el": "select",
+   "pe": null,
+   "rival": {
+    "wide": true,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ":is(input, select, textarea, .srp-btn.secondary, .r23-btn, .r15-find-menu > summary)",
+    "text": "--tegh-f: tegh-r27#7; background: var(--tegh-surface-elevated); color: var(--tegh-text); border-color: var(--tegh-line);",
+    "alone": true
+   },
+   "ncands": 54,
+   "where": "side menu open"
+  },
+  "tegh-theme-r203#21": {
+   "prop": "background-color",
+   "want": "rgba(255, 255, 255, 0.06)",
+   "got": "rgb(255, 253, 250)",
+   "el": "select",
+   "pe": null,
+   "rival": {
+    "wide": true,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ":is(input, select, textarea, .srp-btn.secondary, .r23-btn, .r15-find-menu > summary)",
+    "text": "--tegh-f: tegh-r27#7; background: var(--tegh-surface-elevated); color: var(--tegh-text); border-color: var(--tegh-line);",
+    "alone": true
+   },
+   "ncands": 54,
+   "where": "side menu open"
+  },
+  "tegh-theme-r203#10": {
+   "prop": "color",
+   "want": "rgb(241, 238, 234)",
+   "got": "rgb(233, 228, 221)",
+   "el": "strong",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-theme-r203.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-design][data-tegh-shell] body.r19-drawer-open .sidebar :is(a, button, summary, span, b, strong, small, p, label, [data-srp-label], .nav-copy):not(.active):not([aria-current=\"page\"])",
+    "text": "var(--rail-ink)",
+    "alone": true
+   },
+   "ncands": 10,
+   "where": "side menu open"
+  },
+  "tegh-theme-r203#11": {
+   "prop": "color",
+   "want": "rgb(35, 25, 19)",
+   "got": "rgb(233, 228, 221)",
+   "el": "span.nav-code.tegh-nav-icon",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-theme-r203.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-design][data-tegh-shell] body.r19-drawer-open .sidebar :is(a, button, summary, span, b, strong, small, p, label, [data-srp-label], .nav-copy):not(.active):not([aria-current=\"page\"])",
+    "text": "var(--rail-ink)",
+    "alone": true
+   },
+   "ncands": 23,
+   "where": "side menu open"
+  },
+  "tegh-mobile-r30#2": {
+   "prop": "flex-basis",
+   "want": "auto",
+   "got": "0px",
+   "el": "div.book-context",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-navigation-r24.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-navigation-revision=\"r24\"] .topbar .book-context, html[data-tegh-navigation-revision=\"r24\"][data-tegh-navigation-layout=\"top\"] .topbar .book-context, html[data-tegh-navigation-revision=\"r24\"] .topbar[data-r24-density] .book-context",
+    "text": "0px",
+    "alone": false
+   },
+   "ncands": 12,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-mobile-r30#16": {
+   "prop": "grid-template-columns",
+   "want": "726px",
+   "got": "282.391px 423.609px 0px",
+   "el": "form.srp-form.r28-upload-form.r22-form-grid",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ".r28-upload-grid :is(.r28-upload-form, .r28-converter-form)",
+    "text": "minmax(220px, 0.8fr) minmax(280px, 1.2fr) auto",
+    "alone": true
+   },
+   "ncands": 15,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-mobile-r30#24": {
+   "prop": "padding-right",
+   "want": "0px",
+   "got": "4px",
+   "el": "button",
+   "pe": null,
+   "rival": {
+    "wide": true,
+    "sheet": "tegh-mobile-r30.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "#r19-mobile-nav :is(button, a)",
+    "text": "--tegh-f: tegh-mobile-r30#8; padding-inline: 4px; overflow: hidden;",
+    "alone": true
+   },
+   "ncands": 36,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-theme-r203#8": {
+   "prop": "background-color",
+   "want": "rgb(237, 233, 227)",
+   "got": "rgba(0, 0, 0, 0)",
+   "el": "button",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-mobile-r30.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-viewport][data-tegh-layout-revision][data-tegh-reference][data-tegh-design][data-tegh-shell] #r19-mobile-nav > button, html[data-tegh-viewport][data-tegh-layout-revision][data-tegh-reference][data-tegh-design][data-tegh-shell] #r19-mobile-nav summary",
+    "text": "transparent",
+    "alone": true
+   },
+   "ncands": 8,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-mobile-r30#14": {
+   "prop": "grid-template-columns",
+   "want": "repeat(2, minmax(0px, 1fr))",
+   "got": "1fr",
+   "el": "form.srp-report-period.r28-bank-report-filter.tegh-bank-report-filters",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-mobile-r30.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-shell] .r22-toolbar :is(.srp-register-filter, .srp-report-period, .srp-filter, .r20-profit-form, .srp-faq-search, .r17-filter-row, .r22-filter-controls)",
+    "text": "1fr",
+    "alone": false
+   },
+   "ncands": 17,
+   "where": "Banking \u203a Bank Transaction Report"
+  },
+  "tegh-activity-r22#3": {
+   "prop": "grid-template-columns",
+   "want": "repeat(2, minmax(0px, 1fr))",
+   "got": "minmax(0px, 1fr)",
+   "el": "fieldset.tegh-form-section",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-mobile-r30.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-shell] :is(.r29-party-layout, .r29-product-layout, .r29-invoice-layout, .r29-payment-card, .r29-upload-card form, .r29-product-form-card .srp-form, .r29-payment-form, .r29-form-column > fieldset, .r29-invoice-main .r22-invoice-header, .r29-invoice-main .srp-ci-line-grid)",
+    "text": "minmax(0px, 1fr)",
+    "alone": true
+   },
+   "ncands": 7,
+   "where": "Receivables \u203a Create Customer"
+  },
+  "tegh-activity-r22#6": {
+   "prop": "grid-template-columns",
+   "want": "repeat(2, minmax(0px, 1fr))",
+   "got": "minmax(0px, 1fr)",
+   "el": "fieldset.tegh-form-section",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-mobile-r30.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-shell] :is(.r29-party-layout, .r29-product-layout, .r29-invoice-layout, .r29-payment-card, .r29-upload-card form, .r29-product-form-card .srp-form, .r29-payment-form, .r29-form-column > fieldset, .r29-invoice-main .r22-invoice-header, .r29-invoice-main .srp-ci-line-grid)",
+    "text": "minmax(0px, 1fr)",
+    "alone": true
+   },
+   "ncands": 8,
+   "where": "Receivables \u203a Create Customer"
+  },
+  "tegh-r27#23": {
+   "prop": "grid-template-columns",
+   "want": "1fr",
+   "got": "repeat(3, minmax(0px, 1fr))",
+   "el": "form.srp-form.srp-inline-editor.r27-task-form",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": ".r27-task-form",
+    "text": "repeat(3, minmax(0px, 1fr))",
+    "alone": false
+   },
+   "ncands": 15,
+   "where": "Receivables \u203a Create Customer"
+  },
+  "tegh-mobile-r30#17": {
+   "prop": "grid-column-start",
+   "want": "auto",
+   "got": "1",
+   "el": "label.full.srp-bank-source.r29-payment-bank-source",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] [data-r22-shell=\"1\"][data-r22-kind=\"payment-form\"] [data-payment-form] > .srp-bank-source, html[data-tegh-activity-shell=\"r22\"] [data-r22-shell=\"1\"][data-r22-kind=\"payment-form\"] [data-payment-form] > .srp-actions",
+    "text": "1",
+    "alone": false
+   },
+   "ncands": 14,
+   "where": "Receivables \u203a Customer Payments"
+  },
+  "tegh-theme-r203#25": {
+   "prop": "background-color",
+   "want": "rgb(237, 233, 227)",
+   "got": "rgb(255, 253, 250)",
+   "el": "td.r23-row-actions",
+   "pe": null,
+   "rival": {
+    "wide": true,
+    "sheet": "tegh-r120.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-shell] .r23-table tbody tr:hover td.r23-row-actions, html[data-tegh-shell] .r23-table tbody tr.is-selected td.r23-row-actions",
+    "text": "background: var(--tegh-surface-elevated,var(--tegh-surface,#fff));",
+    "alone": true
+   },
+   "ncands": 49,
+   "where": "Receivables \u203a Customer Invoice & Note Register"
+  },
+  "tegh-r120#13": {
+   "prop": "min-width",
+   "want": "88px",
+   "got": "0px",
+   "el": "button.srp-btn",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-mobile-r30.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-shell] :is(.srp-page, .srp-card, .r22-workspace, .r22-menu-panel) :is(p, dd, td, th, label, a, button)",
+    "text": "0px",
+    "alone": true
+   },
+   "ncands": 5,
+   "where": "top \u203a Tegh Assist"
+  },
+  "tegh-theme-r203#18": {
+   "prop": "color",
+   "want": "rgb(233, 228, 221)",
+   "got": "rgb(41, 40, 39)",
+   "el": "aside.sidebar",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-theme-r203.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-viewport][data-tegh-layout-revision][data-tegh-reference][data-tegh-design][data-tegh-shell] .sidebar, html[data-tegh-viewport][data-tegh-layout-revision][data-tegh-reference][data-tegh-design][data-tegh-shell] body.tegh-top-navigation-mode .sidebar, html[data-tegh-viewport][data-tegh",
+    "text": "var(--graphite)",
+    "alone": false
+   },
+   "ncands": 11,
+   "where": "side menu open"
+  },
+  "tegh-activity-r22#2": {
+   "prop": "display",
+   "want": "grid",
+   "got": "flex",
+   "el": "label.r26-inline-field",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r26.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "html[data-tegh-shell] label.r26-inline-field",
+    "text": "inline-flex",
+    "alone": true
+   },
+   "ncands": 3,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-r157#5": {
+   "prop": "grid-template-columns",
+   "want": "326px",
+   "got": "98px 98px 98px",
+   "el": "form.srp-form.r28-converter-form.r22-form-grid",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-activity-r22.css",
+    "layer": "tegh-stack",
+    "selector": "html[data-tegh-activity-shell=\"r22\"] :where(.srp-form, .sra-form).r22-form-grid",
+    "text": "repeat(3, minmax(0px, 1fr))",
+    "alone": true
+   },
+   "ncands": 9,
+   "where": "Banking \u203a Upload Statement"
+  },
+  "tegh-activity-r22#5": {
+   "prop": "flex-grow",
+   "want": "0",
+   "got": "1",
+   "el": "div.r23-scroll.srp-table-wrap.r28-daybook-scroll",
+   "pe": null,
+   "rival": {
+    "wide": false,
+    "sheet": "tegh-r27.css",
+    "layer": "tegh-overrides.stack",
+    "selector": "[data-srp-page=\"day-book\"] .r23-scroll",
+    "text": "1",
+    "alone": true
+   },
+   "ncands": 10,
+   "where": "General ledger \u203a Day Book"
+  }
+ }
+}

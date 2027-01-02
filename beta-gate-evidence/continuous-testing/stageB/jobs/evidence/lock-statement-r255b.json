@@ -1,0 +1,1103 @@
+{
+ "op": "statement",
+ "company": "company_0fa979ffd631026f2a0c81feacb9900b",
+ "result": [
+  {
+   "step": "statement-approve",
+   "rows": 5000,
+   "s": 201,
+   "ms": 7360
+  }
+ ],
+ "opMs": 7361,
+ "vouchers": {
+  "count": 5018,
+  "distinctSerials": 5018,
+  "min": 1,
+  "max": 5018,
+  "distinctNumbers": 5018,
+  "gapFree": true
+ },
+ "during": {
+  "other new journal": {
+   "n": 11,
+   "max": 0,
+   "p50": 0,
+   "over2s": 0,
+   "errors": 0
+  },
+  "same trial balance": {
+   "n": 10,
+   "max": 340,
+   "p50": 13,
+   "over2s": 0,
+   "errors": 0
+  },
+  "other customers": {
+   "n": 10,
+   "max": 283,
+   "p50": 15,
+   "over2s": 0,
+   "errors": 0
+  },
+  "same new customer": {
+   "n": 10,
+   "max": 18,
+   "p50": 14,
+   "over2s": 0,
+   "errors": 0
+  },
+  "other trial balance": {
+   "n": 10,
+   "max": 76,
+   "p50": 52,
+   "over2s": 0,
+   "errors": 0
+  },
+  "same new journal": {
+   "n": 10,
+   "max": 38,
+   "p50": 26,
+   "over2s": 0,
+   "errors": 0
+  },
+  "other new customer": {
+   "n": 10,
+   "max": 30,
+   "p50": 15,
+   "over2s": 0,
+   "errors": 0
+  },
+  "same customers": {
+   "n": 10,
+   "max": 13,
+   "p50": 12,
+   "over2s": 0,
+   "errors": 0
+  }
+ },
+ "samples": [
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 19,
+   "at": 1798891741591
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 21,
+   "at": 1798891741592
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 18,
+   "at": 1798891741761
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 94,
+   "at": 1798891741763
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 21,
+   "at": 1798891741929
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 18,
+   "at": 1798891742007
+  },
+  {
+   "tag": "same",
+   "name": "new journal",
+   "s": 201,
+   "ms": 51,
+   "at": 1798891742100
+  },
+  {
+   "tag": "other",
+   "name": "new journal",
+   "s": 0,
+   "ms": 0,
+   "at": 1798891742176
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 16,
+   "at": 1798891742301
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 18,
+   "at": 1798891742326
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 18,
+   "at": 1798891742467
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 90,
+   "at": 1798891742495
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 20,
+   "at": 1798891742635
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 20,
+   "at": 1798891742735
+  },
+  {
+   "tag": "same",
+   "name": "new journal",
+   "s": 201,
+   "ms": 39,
+   "at": 1798891742804
+  },
+  {
+   "tag": "other",
+   "name": "new journal",
+   "s": 0,
+   "ms": 0,
+   "at": 1798891742905
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 24,
+   "at": 1798891742993
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 209,
+   "at": 1798891743167
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 322,
+   "at": 1798891743055
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 20,
+   "at": 1798891743527
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 66,
+   "at": 1798891743528
+  },
+  {
+   "tag": "same",
+   "name": "new journal",
+   "s": 201,
+   "ms": 33,
+   "at": 1798891743697
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 14,
+   "at": 1798891743743
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 21,
+   "at": 1798891743880
+  },
+  {
+   "tag": "other",
+   "name": "new journal",
+   "s": 0,
+   "ms": 0,
+   "at": 1798891743908
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 14,
+   "at": 1798891744051
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 13,
+   "at": 1798891744059
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 19,
+   "at": 1798891744215
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 63,
+   "at": 1798891744222
+  },
+  {
+   "tag": "same",
+   "name": "new journal",
+   "s": 201,
+   "ms": 38,
+   "at": 1798891744384
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 28,
+   "at": 1798891744435
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 15,
+   "at": 1798891744573
+  },
+  {
+   "tag": "other",
+   "name": "new journal",
+   "s": 0,
+   "ms": 0,
+   "at": 1798891744614
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 18,
+   "at": 1798891744738
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 16,
+   "at": 1798891744764
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 17,
+   "at": 1798891744906
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 76,
+   "at": 1798891744930
+  },
+  {
+   "tag": "same",
+   "name": "new journal",
+   "s": 201,
+   "ms": 38,
+   "at": 1798891745073
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 19,
+   "at": 1798891745156
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 12,
+   "at": 1798891745261
+  },
+  {
+   "tag": "other",
+   "name": "new journal",
+   "s": 0,
+   "ms": 0,
+   "at": 1798891745326
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 24,
+   "at": 1798891745423
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 20,
+   "at": 1798891745476
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 18,
+   "at": 1798891745597
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 49,
+   "at": 1798891745646
+  },
+  {
+   "tag": "same",
+   "name": "new journal",
+   "s": 201,
+   "ms": 27,
+   "at": 1798891745765
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 16,
+   "at": 1798891745846
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 12,
+   "at": 1798891745943
+  },
+  {
+   "tag": "other",
+   "name": "new journal",
+   "s": 0,
+   "ms": 0,
+   "at": 1798891746013
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 340,
+   "at": 1798891746105
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 283,
+   "at": 1798891746163
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 18,
+   "at": 1798891746595
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 45,
+   "at": 1798891746597
+  },
+  {
+   "tag": "same",
+   "name": "new journal",
+   "s": 201,
+   "ms": 28,
+   "at": 1798891746763
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 30,
+   "at": 1798891746792
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 13,
+   "at": 1798891746942
+  },
+  {
+   "tag": "other",
+   "name": "new journal",
+   "s": 0,
+   "ms": 0,
+   "at": 1798891746972
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 12,
+   "at": 1798891747105
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 12,
+   "at": 1798891747122
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 13,
+   "at": 1798891747267
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 51,
+   "at": 1798891747284
+  },
+  {
+   "tag": "same",
+   "name": "new journal",
+   "s": 201,
+   "ms": 20,
+   "at": 1798891747430
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 12,
+   "at": 1798891747486
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 10,
+   "at": 1798891747601
+  },
+  {
+   "tag": "other",
+   "name": "new journal",
+   "s": 0,
+   "ms": 0,
+   "at": 1798891747649
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 13,
+   "at": 1798891747762
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 13,
+   "at": 1798891747799
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 13,
+   "at": 1798891747925
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 55,
+   "at": 1798891747962
+  },
+  {
+   "tag": "same",
+   "name": "new journal",
+   "s": 201,
+   "ms": 26,
+   "at": 1798891748088
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 15,
+   "at": 1798891748166
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 11,
+   "at": 1798891748264
+  },
+  {
+   "tag": "other",
+   "name": "new journal",
+   "s": 0,
+   "ms": 0,
+   "at": 1798891748331
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 12,
+   "at": 1798891748426
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 13,
+   "at": 1798891748481
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 14,
+   "at": 1798891748589
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 45,
+   "at": 1798891748645
+  },
+  {
+   "tag": "same",
+   "name": "new journal",
+   "s": 201,
+   "ms": 28,
+   "at": 1798891748753
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 13,
+   "at": 1798891748840
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 12,
+   "at": 1798891748931
+  },
+  {
+   "tag": "other",
+   "name": "new journal",
+   "s": 0,
+   "ms": 0,
+   "at": 1798891749004
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 241,
+   "at": 1798891749094
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 182,
+   "at": 1798891749154
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 14,
+   "at": 1798891749485
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 56,
+   "at": 1798891749486
+  },
+  {
+   "tag": "same",
+   "name": "new journal",
+   "s": 201,
+   "ms": 23,
+   "at": 1798891749650
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 12,
+   "at": 1798891749692
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 12,
+   "at": 1798891749824
+  },
+  {
+   "tag": "other",
+   "name": "new journal",
+   "s": 0,
+   "ms": 0,
+   "at": 1798891749854
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 11,
+   "at": 1798891749986
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 13,
+   "at": 1798891750005
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 13,
+   "at": 1798891750147
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 52,
+   "at": 1798891750168
+  },
+  {
+   "tag": "same",
+   "name": "new journal",
+   "s": 201,
+   "ms": 24,
+   "at": 1798891750309
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 15,
+   "at": 1798891750370
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 12,
+   "at": 1798891750484
+  },
+  {
+   "tag": "other",
+   "name": "new journal",
+   "s": 0,
+   "ms": 0,
+   "at": 1798891750535
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 13,
+   "at": 1798891750646
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 15,
+   "at": 1798891750685
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 12,
+   "at": 1798891750809
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 42,
+   "at": 1798891750850
+  },
+  {
+   "tag": "same",
+   "name": "new journal",
+   "s": 201,
+   "ms": 21,
+   "at": 1798891750971
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 12,
+   "at": 1798891751042
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 9,
+   "at": 1798891751143
+  },
+  {
+   "tag": "other",
+   "name": "new journal",
+   "s": 0,
+   "ms": 0,
+   "at": 1798891751203
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 12,
+   "at": 1798891751303
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 13,
+   "at": 1798891751354
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 15,
+   "at": 1798891751466
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 53,
+   "at": 1798891751517
+  },
+  {
+   "tag": "same",
+   "name": "new journal",
+   "s": 201,
+   "ms": 18,
+   "at": 1798891751631
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 13,
+   "at": 1798891751720
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 12,
+   "at": 1798891751799
+  },
+  {
+   "tag": "other",
+   "name": "new journal",
+   "s": 0,
+   "ms": 0,
+   "at": 1798891751883
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 11,
+   "at": 1798891751961
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 288,
+   "at": 1798891752033
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 199,
+   "at": 1798891752123
+  },
+  {
+   "tag": "same",
+   "name": "new journal",
+   "s": 201,
+   "ms": 26,
+   "at": 1798891752472
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 45,
+   "at": 1798891752471
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 13,
+   "at": 1798891752649
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 13,
+   "at": 1798891752666
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 15,
+   "at": 1798891752812
+  },
+  {
+   "tag": "other",
+   "name": "new journal",
+   "s": 0,
+   "ms": 0,
+   "at": 1798891752830
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 12,
+   "at": 1798891752979
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 17,
+   "at": 1798891752977
+  },
+  {
+   "tag": "same",
+   "name": "new journal",
+   "s": 201,
+   "ms": 23,
+   "at": 1798891753144
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 56,
+   "at": 1798891753142
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 13,
+   "at": 1798891753316
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 12,
+   "at": 1798891753348
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 15,
+   "at": 1798891753479
+  },
+  {
+   "tag": "other",
+   "name": "new journal",
+   "s": 0,
+   "ms": 0,
+   "at": 1798891753510
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 17,
+   "at": 1798891753644
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 13,
+   "at": 1798891753661
+  },
+  {
+   "tag": "same",
+   "name": "new journal",
+   "s": 201,
+   "ms": 26,
+   "at": 1798891753812
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 56,
+   "at": 1798891753825
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 11,
+   "at": 1798891753988
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 15,
+   "at": 1798891754030
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 15,
+   "at": 1798891754150
+  },
+  {
+   "tag": "other",
+   "name": "new journal",
+   "s": 0,
+   "ms": 0,
+   "at": 1798891754195
+  },
+  {
+   "tag": "same",
+   "name": "new customer",
+   "s": 201,
+   "ms": 18,
+   "at": 1798891754315
+  },
+  {
+   "tag": "other",
+   "name": "customers",
+   "s": 200,
+   "ms": 13,
+   "at": 1798891754346
+  },
+  {
+   "tag": "same",
+   "name": "new journal",
+   "s": 201,
+   "ms": 25,
+   "at": 1798891754483
+  },
+  {
+   "tag": "other",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 52,
+   "at": 1798891754508
+  },
+  {
+   "tag": "same",
+   "name": "customers",
+   "s": 200,
+   "ms": 13,
+   "at": 1798891754658
+  },
+  {
+   "tag": "other",
+   "name": "new customer",
+   "s": 201,
+   "ms": 14,
+   "at": 1798891754710
+  },
+  {
+   "tag": "same",
+   "name": "trial balance",
+   "s": 200,
+   "ms": 16,
+   "at": 1798891754821
+  },
+  {
+   "tag": "other",
+   "name": "new journal",
+   "s": 0,
+   "ms": 0,
+   "at": 1798891754874
+  }
+ ]
+}

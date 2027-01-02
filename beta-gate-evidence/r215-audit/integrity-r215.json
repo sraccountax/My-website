@@ -1,0 +1,44 @@
+{
+ "companies": 152,
+ "failures": [
+  {
+   "company": "company_f8b23897549964f319dd9e8c717801f1",
+   "name": "Gate Cash Basis ON",
+   "check": "document",
+   "detail": {
+    "kind": "invoice",
+    "number": "INV-1001"
+   }
+  },
+  {
+   "company": "company_b4ad1f677b64e65089bb401290abb4a2",
+   "name": "R151 Cash Basis Inc mxtc1nle",
+   "check": "document",
+   "detail": {
+    "kind": "bill",
+    "number": "CB-1-mxtc1nle"
+   }
+  },
+  {
+   "company": "company_8310cb25359d5943534c5afad0f6cf2a",
+   "name": "R182 Cash mxtd8458",
+   "check": "document",
+   "detail": {
+    "kind": "invoice",
+    "number": "INV-1001"
+   }
+  },
+  {
+   "company": "company_8310cb25359d5943534c5afad0f6cf2a",
+   "name": "R182 Cash mxtd8458",
+   "check": "document",
+   "detail": {
+    "kind": "invoice",
+    "number": "INV-1002"
+   }
+  }
+ ],
+ "byCheck": {
+  "document": 4
+ }
+}

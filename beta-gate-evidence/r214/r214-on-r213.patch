@@ -1,0 +1,644 @@
+diff --git a/api/accounting.php b/api/accounting.php
+index de4a23a..49b077f 100644
+--- a/api/accounting.php
++++ b/api/accounting.php
+@@ -281,6 +281,8 @@ function add_journal_entry(array $user, string $companyId, string $date, string
+         db()->prepare("INSERT INTO journal_approvals (id,company_id,journal_entry_id,source_type,source_id,amount_cents,status,payload_hash,prepared_by,submitted_at) VALUES (?,?,?,?,?,?,'submitted',?,?,UTC_TIMESTAMP())")
+             ->execute([new_id('japproval'),$companyId,$entryId,$sourceType,$sourceId,$debits,$contentHash,$user['id']]);
+     }
++    // R214: a posted invoice, bill or note moves its stocked items in the same transaction.
++    if(!$requiresApproval&&function_exists('tegh_r214_inv_on_entry'))tegh_r214_inv_on_entry($user,$companyId,$sourceType,$sourceId,$reversalOfId);
+     return $entryId;
+ }
+ 
+diff --git a/api/advanced.php b/api/advanced.php
+index 0d07b63..1397e19 100644
+--- a/api/advanced.php
++++ b/api/advanced.php
+@@ -615,7 +615,9 @@ function advanced_workspace_data(array $user, array $company): array
+         'accumulatedDepreciationAccountId' => (string)$row['accumulated_depreciation_account_id'],
+         'accumulatedDepreciationAccount' => (string)$row['accumulated_code'] . ' · ' . (string)$row['accumulated_account_name'],
+         'postedDepreciationCents' => (int)$row['posted_depreciation_cents'],
+-        'bookValueCents' => (int)$row['original_cost_cents'] - (int)$row['posted_depreciation_cents'],
++        'impairmentCents' => function_exists('tegh_r214_impairment_total') ? tegh_r214_impairment_total((string)$row['id']) : 0,
++        'method' => (string)($row['method'] ?? 'straight_line'), 'decliningFactorBps' => isset($row['declining_factor_bps']) ? (int)$row['declining_factor_bps'] : null,
++        'bookValueCents' => (int)$row['original_cost_cents'] - (int)$row['posted_depreciation_cents'] - (function_exists('tegh_r214_impairment_total') ? tegh_r214_impairment_total((string)$row['id']) : 0),
+         'nextDepreciationDate' => $row['next_depreciation_date'] !== null ? (string)$row['next_depreciation_date'] : null,
+         'dueCount' => (int)$row['due_count'], 'updatedAt'=>(string)$row['updated_at'],
+     ], $stmt->fetchAll());
+@@ -980,25 +982,29 @@ function handle_advanced_assets(): never
+         || (string)$accumAccount['account_type'] !== 'asset' || (string)$accumAccount['normal_balance'] !== 'credit') {
+         fail('Choose an asset account, an expense account, and a credit-normal accumulated depreciation asset account.');
+     }
+-    $depreciable = $cost - $salvage;
+-    $base = intdiv($depreciable, $life);
+-    $remainder = $depreciable % $life;
++    // R214: straight-line or declining balance (factor in basis points of the straight-line rate, 200% = double declining).
++    $method = (string)($input['method'] ?? 'straight_line');
++    if (!in_array($method, ['straight_line', 'declining_balance'], true)) fail('Choose straight-line or declining-balance depreciation.', 422, 'asset_method_invalid');
++    $factor = $method === 'declining_balance' ? (int)($input['decliningFactorBps'] ?? 20000) : null;
++    if ($factor !== null && ($factor < 10000 || $factor > 30000)) fail('The declining-balance factor must be between 100% and 300% of the straight-line rate.', 422, 'asset_factor_invalid');
++    if ($method === 'declining_balance' && !tegh_r214_asset_schema()) fail('Declining-balance depreciation is unavailable on this database.', 503, 'asset_method_unavailable');
++    $amounts = tegh_r214_schedule($method, $cost, $salvage, $life, $factor ?? 20000);
+     $assetId = new_id('asset');
+     db()->beginTransaction();
+     try {
+         db()->prepare("INSERT INTO fixed_assets (id, company_id, name, acquisition_date, in_service_date, original_cost_cents,
+             salvage_value_cents, useful_life_months, method, asset_account_id, depreciation_expense_account_id,
+             accumulated_depreciation_account_id, status, created_by)
+-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'straight_line', ?, ?, ?, 'active', ?)")
+-            ->execute([$assetId, $companyId, $name, $acquisitionDate, $inServiceDate, $cost, $salvage, $life,
++            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'active', ?)")
++            ->execute([$assetId, $companyId, $name, $acquisitionDate, $inServiceDate, $cost, $salvage, $life, $method,
+                 $assetAccount['id'], $expenseAccount['id'], $accumAccount['id'], $user['id']]);
++        if ($factor !== null) db()->prepare('UPDATE fixed_assets SET declining_factor_bps=? WHERE id=? AND company_id=?')->execute([$factor, $assetId, $companyId]);
+         $insert = db()->prepare("INSERT INTO asset_depreciation_lines (id, asset_id, sequence_number, period_end, depreciation_cents, status)
+             VALUES (?, ?, ?, ?, ?, 'planned')");
+-        for ($index = 0; $index < $life; $index++) {
+-            $amount = $base + ($index < $remainder ? 1 : 0);
++        foreach ($amounts as $index => $amount) {
+             $insert->execute([new_id('depline'), $assetId, $index + 1, advanced_month_end($inServiceDate, $index), $amount]);
+         }
+-        audit_event($user, $companyId, 'asset.created', 'fixed_asset', $assetId, ['name' => $name, 'costCents' => $cost, 'salvageValueCents' => $salvage, 'usefulLifeMonths' => $life]);
++        audit_event($user, $companyId, 'asset.created', 'fixed_asset', $assetId, ['name' => $name, 'costCents' => $cost, 'salvageValueCents' => $salvage, 'usefulLifeMonths' => $life, 'method' => $method, 'decliningFactorBps' => $factor]);
+         db()->commit();
+     } catch (Throwable $error) {
+         if (db()->inTransaction()) db()->rollBack();
+@@ -1083,7 +1089,7 @@ function handle_advanced_asset_post(): never
+         }
+         $postedTotal=db()->prepare("SELECT COALESCE(SUM(depreciation_cents),0) FROM asset_depreciation_lines WHERE asset_id=? AND status='posted'");
+         $postedTotal->execute([$line['asset_id']]);
+-        $remainingBase=(int)$line['original_cost_cents']-(int)$line['salvage_value_cents']-(int)$postedTotal->fetchColumn();
++        $remainingBase=(int)$line['original_cost_cents']-(int)$line['salvage_value_cents']-(int)$postedTotal->fetchColumn()-(function_exists('tegh_r214_impairment_total')?tegh_r214_impairment_total((string)$line['asset_id']):0); // R214: after impairment the base is lower
+         if((int)$line['depreciation_cents']>$remainingBase)fail('This depreciation would reduce book value below the retained residual value.',409,'depreciation_residual_overrun');
+         advanced_depreciation_test_failure('occurrence_claim',$company,$input);
+         $entryId = add_journal_entry($user, $companyId, $date, 'asset_depreciation', $lineId,
+@@ -1609,6 +1615,8 @@ function handle_advanced_cash_flow_mappings(): never
+ 
+ function handle_advanced(string $subroute): never
+ {
++    require_once __DIR__ . '/fixed_assets_r214.php'; // R214
++    if ($subroute === 'assets/impair') handle_advanced_asset_impair_r214();
+     if ($subroute === '' || $subroute === 'workspace') handle_advanced_workspace();
+     if ($subroute === 'analytic-accounts') handle_advanced_analytic_accounts();
+     if ($subroute === 'analytic-allocations') handle_advanced_analytic_allocations();
+diff --git a/api/bootstrap.php b/api/bootstrap.php
+index d209ee9..7dfd28c 100644
+--- a/api/bootstrap.php
++++ b/api/bootstrap.php
+@@ -130,13 +130,48 @@ function tegh_assert_not_in_maintenance_mode(): void
+     fail('Tegh is completing a protected database upgrade. No accounting request was processed; try again shortly.',503,'maintenance_mode',false);
+ }
+ 
++/* R214: a connection that can run checks just before a transaction commits. Inventory uses it to cost
++   the stock on an invoice or bill inside the same transaction that posts the document: if the stock is
++   short, the whole document is refused and nothing is saved. A hook that throws leaves the transaction
++   open for the caller's rollback. Hooks are dropped on begin and on rollback. */
++final class TeghPDO extends PDO
++{
++    /** @var array<string,callable> */
++    private array $beforeCommit = [];
++    public function beforeCommit(string $key, callable $hook): void
++    {
++        if (!$this->inTransaction()) { $hook(); return; }
++        if (!isset($this->beforeCommit[$key])) $this->beforeCommit[$key] = $hook;
++    }
++    public function beginTransaction(): bool
++    {
++        $this->beforeCommit = [];
++        return parent::beginTransaction();
++    }
++    public function commit(): bool
++    {
++        while ($this->beforeCommit !== []) {
++            $key = array_key_first($this->beforeCommit);
++            $hook = $this->beforeCommit[$key];
++            unset($this->beforeCommit[$key]);
++            $hook();
++        }
++        return parent::commit();
++    }
++    public function rollBack(): bool
++    {
++        $this->beforeCommit = [];
++        return parent::rollBack();
++    }
++}
++
+ function db(): PDO
+ {
+     static $pdo;
+     if ($pdo instanceof PDO) {
+         return $pdo;
+     }
+-    $pdo = new PDO(
++    $pdo = new TeghPDO(
+         (string)config('db.dsn'),
+         (string)config('db.user'),
+         (string)config('db.password'),
+@@ -995,6 +1030,7 @@ function company_role_permissions(string $role): array
+             'ar.credit_note.write','ar.debit_note.write','ap.credit_note.write','ap.debit_note.write',
+             'banking.view','banking.import','banking.match','banking.reconcile',
+             'journals.view','journals.write','reports.view','reports.export','attachments.view','attachments.write','audit.view','payroll.view','payroll.manage',
++            'inventory.keep',
+         ],
+         'admin' => [
+             'company.view','company.settings','customers.view','customers.write','vendors.view','vendors.write',
+@@ -1003,8 +1039,10 @@ function company_role_permissions(string $role): array
+             'banking.view','banking.import','banking.match','banking.reconcile','banking.reverse',
+             'journals.view','journals.write','journals.reverse','reports.view','reports.export',
+             'attachments.view','attachments.write','audit.view','users.view','users.invite','users.manage',
+-            'period.lock','period.unlock','payroll.view','payroll.manage','integrity.run',
++            'period.lock','period.unlock','payroll.view','payroll.manage','integrity.run','inventory.keep','inventory.account',
+         ],
++        // R214: a stock keeper counts and moves stock and sees quantities only.
++        'stock_keeper' => ['company.view','inventory.keep'],
+         'owner' => ['*'],
+         'support' => [
+             'company.view','customers.view','vendors.view','invoices.view','bills.view','banking.view',
+@@ -1031,7 +1069,7 @@ function require_company_permission(array $company,string $permission): void
+ function company_role_label(string $role): string
+ {
+     return match($role){
+-        'owner'=>'Company Owner','admin'=>'Company Admin','editor'=>'Editor','viewer'=>'Viewer','support'=>'Support',default=>ucfirst($role),
++        'owner'=>'Company Owner','admin'=>'Company Admin','editor'=>'Editor','viewer'=>'Viewer','support'=>'Support','stock_keeper'=>'Stock Keeper',default=>ucfirst($role),
+     };
+ }
+ 
+diff --git a/api/companies.php b/api/companies.php
+index f5aa243..713dd37 100644
+--- a/api/companies.php
++++ b/api/companies.php
+@@ -161,7 +161,8 @@ function handle_companies(): never
+     $taxReportingProfile = (string)($input['taxReportingProfile'] ?? ($businessType === 'sole_proprietor' ? 't2125' : ($businessType === 'corporation' ? 'gifi' : 'none')));
+     if (!in_array($taxReportingProfile, ['gifi','t2125','none'], true)) fail('Tax reporting profile is invalid.');
+     $reportingFramework = (string)($input['reportingFramework'] ?? 'not_set');
+-    if (!in_array($reportingFramework, ['not_set','aspe','ifrs','other'], true)) fail('Financial reporting framework is invalid.');
++    if (!in_array($reportingFramework, ['not_set','aspe','ifrs','us_gaap','other'], true)) fail('Financial reporting framework is invalid.');
++    if ($reportingFramework === 'us_gaap' && function_exists('tegh_r214_framework_enum')) tegh_r214_framework_enum(); // R214
+     $testMode = !empty($input['testMode']);
+     if ($testMode && platform_role_for_user((string)$user['id']) !== 'platform_owner') {
+         fail('Test companies can only be created by the platform owner.', 403, 'platform_owner_required');
+@@ -344,7 +345,8 @@ function handle_settings(): never
+     $payrollPostingMode = (string)($input['payrollPostingMode'] ?? $company['payroll_posting_mode']);
+     if (!in_array($payrollPostingMode, ['automatic','draft','none'], true)) fail('Payroll posting selection is invalid.');
+     $reportingFramework = (string)($input['reportingFramework'] ?? ($company['reporting_framework'] ?? 'not_set'));
+-    if (!in_array($reportingFramework, ['not_set','aspe','ifrs','other'], true)) fail('Financial reporting framework is invalid.');
++    if (!in_array($reportingFramework, ['not_set','aspe','ifrs','us_gaap','other'], true)) fail('Financial reporting framework is invalid.');
++    if ($reportingFramework === 'us_gaap' && function_exists('tegh_r214_framework_enum')) tegh_r214_framework_enum(); // R214
+     if (($currency !== (string)$company['currency'] || $accountingBasis !== (string)$company['accounting_basis'])
+         && company_has_accounting_activity((string)$company['id'])) {
+         fail('Base currency and accounting basis are locked after the first document, statement import, payroll setup, or journal entry. Create a new company file or migrate the books under professional supervision.', 409, 'fundamental_setting_locked');
+diff --git a/api/index.php b/api/index.php
+index ba44ad4..34884f7 100644
+--- a/api/index.php
++++ b/api/index.php
+@@ -231,6 +231,8 @@ require_once __DIR__ . '/report_comparison_r20.php';
+     require_once __DIR__ . '/currencies_r181.php';
+     require_once __DIR__ . '/ledger_currency_r211.php';
+     require_once __DIR__ . '/trade_documents_r213.php'; // R213
++    require_once __DIR__ . '/financial_presentation_r214.php'; // R214
++    require_once __DIR__ . '/inventory_r214.php'; // R214
+     tegh_r211_schema_ready(); // R211: transaction-currency fields on ledger lines (added outside any transaction)
+     require_once __DIR__ . '/banking_entries_r182.php';
+     require_once __DIR__ . '/bank_unpost_r186.php';
+@@ -275,6 +277,7 @@ require_once __DIR__ . '/report_comparison_r20.php';
+     if ($route === 'companies') handle_companies();
+     if (str_starts_with($route, 'ledger-currency/')) handle_ledger_currency_r211(substr($route, 16)); // R211
+     if ($route === 'documents/trade' || str_starts_with($route, 'documents/trade/')) handle_trade_documents_r213(substr($route, 15)); // R213
++    if ($route === 'inventory' || str_starts_with($route, 'inventory/')) { require_once __DIR__ . '/inventory_api_r214.php'; handle_inventory_r214(substr($route, 10)); } // R214
+     if ($route === 'workspace') handle_workspace();
+     if ($route === 'customers') handle_customers();
+     if ($route === 'party-opening-balance') handle_party_opening_balance();
+diff --git a/api/invitations_v5980.php b/api/invitations_v5980.php
+index d46f6f1..a554179 100644
+--- a/api/invitations_v5980.php
++++ b/api/invitations_v5980.php
+@@ -26,8 +26,8 @@ function tegh_invitation_assignments(array $user,array $raw,string $scope,bool $
+     foreach($raw as $item){
+         if(!is_array($item))fail('The company assignment is invalid.',422,'invitation_assignments_invalid');
+         $id=clean_text($item['companyId']??'','Company',64);$role=(string)($item['role']??'');
+-        if(isset($seen[$id])||!in_array($role,['admin','editor','viewer'],true))fail('Choose one Company Admin, Editor or Viewer role for each company. Protected roles cannot be assigned.',422,'invitation_role_invalid');
+-        $seen[$id]=true;$rows[]=['companyId'=>$id,'role'=>$role];
++        if(isset($seen[$id])||!in_array($role,['admin','editor','viewer','stock_keeper'],true))fail('Choose one Company Admin, Editor or Viewer role for each company. Protected roles cannot be assigned.',422,'invitation_role_invalid');
++        $seen[$id]=true;$rows[]=['companyId'=>$id,'role'=>$role];if($role==='stock_keeper'&&function_exists('tegh_r214_role_enum')&&!db()->inTransaction())tegh_r214_role_enum(); // R214
+     }
+     usort($rows,static fn($a,$b)=>strcmp($a['companyId'],$b['companyId']));
+     foreach($rows as &$row){
+diff --git a/api/platform.php b/api/platform.php
+index 469be9d..843eadc 100644
+--- a/api/platform.php
++++ b/api/platform.php
+@@ -290,7 +290,7 @@ function platform_invitations(array $user,array $company): never
+     if($scope==='workspace'){$role='viewer';}
+     else{
+         if($role==='')fail('Choose Company Admin, Editor or Viewer before sending the invitation.',422,'company_role_required');
+-        if(!in_array($role,['admin','editor','viewer'],true))fail('Choose Company Admin, Editor or Viewer for company access. Company Owner and Platform Owner are protected roles and cannot be assigned here.',422,'company_role_invalid');
++        if($role==='stock_keeper'&&function_exists('tegh_r214_role_enum'))tegh_r214_role_enum();if(!in_array($role,['admin','editor','viewer','stock_keeper'],true))fail('Choose Company Admin, Editor or Viewer for company access. Company Owner and Platform Owner are protected roles and cannot be assigned here.',422,'company_role_invalid');
+     }
+     if($scope==='company'){
+         if(!$simpleAccountSetup&&empty($input['confirmCompanyAccess']))fail('Confirm that this person may access the selected company before sending an account setup email.',422,'company_access_confirmation_required');
+@@ -352,7 +352,7 @@ function platform_members(array $user,array $company): never
+         }
+         if($action==='change_role'){
+             if($targetStatus!=='active')fail('Reactivate a suspended user, or send a new account setup email to a removed user, before changing the role.',409,'member_not_active');
+-            $role=(string)($input['role']??'viewer');if(!in_array($role,['admin','editor','viewer'],true))fail('Choose Admin, Editor or Viewer. Use Transfer Ownership to change the Company Owner.');
++            $role=(string)($input['role']??'viewer');if($role==='stock_keeper'&&function_exists('tegh_r214_role_enum'))tegh_r214_role_enum();if(!in_array($role,['admin','editor','viewer','stock_keeper'],true))fail('Choose Admin, Editor or Viewer. Use Transfer Ownership to change the Company Owner.');
+             if($targetIsOwner&&$ownerCount<=1)fail('Transfer ownership before changing the last owner.',409,'last_owner_required');
+             db()->prepare('UPDATE company_members SET role=?,updated_by=? WHERE company_id=? AND user_id=?')->execute([$role,$user['id'],$companyId,$memberId]);
+             tegh_end_user_sessions($memberId);audit_event($user,$companyId,'company.member_role_changed','company_member',$memberId,['email'=>$member['email'],'from'=>$member['role'],'to'=>$role]);
+diff --git a/api/portal.php b/api/portal.php
+index bbbe914..17dc699 100644
+--- a/api/portal.php
++++ b/api/portal.php
+@@ -960,7 +960,10 @@ function portal_financial_report_data(array $company,string $kind,string $start,
+             WHERE a.company_id=? GROUP BY a.id,a.code,a.name,a.account_type,a.normal_balance ORDER BY FIELD(a.account_type,'asset','liability','equity','income','expense'),a.code");
+         $stmt->execute([$end,$companyId]);$rows=[];$assets=0;$liabilities=0;$equity=0;$currentEarnings=0;
+         foreach($stmt->fetchAll() as $row){$signed=(int)$row['signed_amount'];$type=(string)$row['account_type'];if($type==='asset'){$amount=$signed;$assets+=$amount;}elseif($type==='liability'){$amount=-$signed;$liabilities+=$amount;}elseif($type==='equity'){$amount=-$signed;$equity+=$amount;}elseif($type==='income'){$currentEarnings+=-$signed;continue;}elseif($type==='expense'){$currentEarnings-=$signed;continue;}else continue;if($amount===0)continue;$rows[]=['id'=>(string)$row['id'],'code'=>(string)$row['code'],'name'=>(string)$row['name'],'type'=>$type,'amountCents'=>$amount];}
+-        if($currentEarnings!==0)$rows[]=['id'=>'current-earnings','code'=>'','name'=>'Current earnings through '.$end,'type'=>'equity','amountCents'=>$currentEarnings,'calculated'=>true];
++        // R214: earlier fiscal years' profit is shown in retained earnings, this year's as current earnings; customer credit
++        // and vendor debit balances are presented on the other side of the balance sheet. Nothing is posted.
++        if(function_exists('tegh_r214_equity_rows')){$rows=tegh_r214_equity_rows($company,$rows,$end);$rows=tegh_r214_party_rows($company,$rows,$end);}
++        elseif($currentEarnings!==0)$rows[]=['id'=>'current-earnings','code'=>'','name'=>'Current earnings through '.$end,'type'=>'equity','amountCents'=>$currentEarnings,'calculated'=>true];
+         $bankStmt=db()->prepare('SELECT * FROM bank_accounts WHERE company_id=?');$bankStmt->execute([$companyId]);$rows=portal_bank_presentation_rows($rows,$bankStmt->fetchAll());
+         $assets=0;$liabilities=0;$equityTotal=0;foreach($rows as $presentationRow){if($presentationRow['type']==='asset')$assets+=(int)$presentationRow['amountCents'];elseif($presentationRow['type']==='liability')$liabilities+=(int)$presentationRow['amountCents'];elseif($presentationRow['type']==='equity')$equityTotal+=(int)$presentationRow['amountCents'];}
+         return ['kind'=>$kind,'start'=>$start,'end'=>$end,'currency'=>$currency,'rows'=>$rows,'totals'=>['assetsCents'=>$assets,'liabilitiesCents'=>$liabilities,'equityCents'=>$equityTotal,'liabilitiesEquityCents'=>$liabilities+$equityTotal,'differenceCents'=>$assets-($liabilities+$equityTotal)]];
+diff --git a/api/report_loaders_v5980.php b/api/report_loaders_v5980.php
+index ea9c11c..548ac3f 100644
+--- a/api/report_loaders_v5980.php
++++ b/api/report_loaders_v5980.php
+@@ -31,6 +31,7 @@ function tegh_report_load_5980(array $user,array $company,array $d,array $p): ar
+         case 'party_ledger':return tegh_subledger_party_output_5980($company,$d,$p);
+         case 'subledger_trial':return tegh_subledger_trial_output_5980($company,$d,$p);
+         case 'inventory':return tegh_report_inventory_5980($company,$d,$p);
++        case 'inventory_r214':require_once __DIR__.'/inventory_api_r214.php';require_once __DIR__.'/inventory_reports_r214.php';return tegh_report_inventory_r214($company,$d,$p); // R214
+         case 'remittances':return tegh_report_remittances_5980($company,$d,$p);
+         case 'tax_mapping':return tegh_report_tax_mapping_5980($company,$d,$p);
+         case 'invoice_document':return tegh_output_invoice_model($user,$company,$p['documentId']);
+diff --git a/api/report_output_v5980.php b/api/report_output_v5980.php
+index b3e3917..af961e6 100644
+--- a/api/report_output_v5980.php
++++ b/api/report_output_v5980.php
+@@ -36,6 +36,9 @@ function tegh_report_definitions_5980(): array
+         'invoice-register'=>['Customer Invoice & Note Register','invoices.view','documents','range','landscape'],
+         'bill-register'=>['Vendor Invoice & Note Register','bills.view','documents','range','landscape'],
+         'document-register'=>['Sales & Purchase Document Register','invoices.view','documents','range','landscape'], // R213
++        'inventory-valuation'=>['Inventory Valuation','inventory.account','inventory_r214','asOf','landscape'], // R214
++        'inventory-movements'=>['Inventory Movement History','inventory.account','inventory_r214','range','landscape'], // R214
++        'inventory-cogs'=>['Cost of Goods Sold and Gross Margin','inventory.account','inventory_r214','range','landscape'], // R214
+         'expense-register'=>['Expense Register','bills.view','expenses','range','landscape'],
+         'bank-transactions'=>['Bank Transaction Report','banking.view','bank','range','landscape'],
+         'bank-general-ledger'=>['Bank General Ledger Report','banking.view','bank_ledger','range','landscape'],
+diff --git a/api/report_subledgers_v5980.php b/api/report_subledgers_v5980.php
+index b5b1720..50e3af9 100644
+--- a/api/report_subledgers_v5980.php
++++ b/api/report_subledgers_v5980.php
+@@ -23,6 +23,11 @@ function tegh_subledger_sources_5980(array $company, bool $ar): array
+     $debitColumns=$hasDebitNotes?'dn.void_date debitNoteVoidDate,dnr.id debitNoteReversalJournalId,dnr.status debitNoteReversalStatus':'NULL debitNoteVoidDate,NULL debitNoteReversalJournalId,NULL debitNoteReversalStatus';
+     $debitJoin=$hasDebitNotes?"LEFT JOIN accounting_notes dn ON dn.company_id=d.company_id AND dn.debit_document_id=d.id AND dn.note_kind='customer_debit' LEFT JOIN journal_entries dnr ON dnr.id=dn.reversal_journal_entry_id AND dnr.company_id=d.company_id":'';
+     $debitVoid=$hasDebitNotes?" OR dn.status='void'":'';
++    // R214: documents voided with a dated reversing entry.
++    $datedVoid=schema_table_exists('document_void_reversals');
++    $dvColumns=$datedVoid?'dv.void_date datedVoidDate,dvj.id datedVoidJournalId,dvj.status datedVoidStatus':'NULL datedVoidDate,NULL datedVoidJournalId,NULL datedVoidStatus';
++    $dvJoin=$datedVoid?"LEFT JOIN document_void_reversals dv ON dv.company_id=d.company_id AND dv.document_type='$documentType' AND dv.document_id=d.id LEFT JOIN journal_entries dvj ON dvj.id=dv.journal_entry_id AND dvj.company_id=d.company_id":'';
++    $dvWhere=$datedVoid?' OR dv.id IS NOT NULL':'';
+     // Identifiers above are application constants; all values are parameterized.
+     $parties = tegh_report_query_5980("SELECT id,name,email,active FROM $partyTable WHERE company_id=? ORDER BY name,id", [$cid]);
+     $documents = tegh_report_query_5980(
+@@ -33,15 +38,15 @@ function tegh_subledger_sources_5980(array $company, bool $ar): array
+             ij.status issuedJournalStatus,oi.cutover_date cutoverDate,
+             oi.journal_entry_id openingJournalId,oj.status openingJournalStatus,
+             vj.id openingVoidJournalId,vj.entry_date openingVoidDate,vj.status openingVoidStatus,
+-            $debitColumns,
++            $debitColumns,$dvColumns,
+             (SELECT COALESCE(SUM(vl.credit_cents),0) FROM journal_lines vl WHERE vl.journal_entry_id=vj.id) openingVoidCents
+          FROM $documentTable d
+          LEFT JOIN journal_entries ij ON ij.id=d.issued_journal_entry_id AND ij.company_id=d.company_id
+          LEFT JOIN opening_document_imports oi ON oi.id=d.opening_import_id AND oi.company_id=d.company_id
+          LEFT JOIN journal_entries oj ON oj.id=oi.journal_entry_id AND oj.company_id=oi.company_id
+          LEFT JOIN journal_entries vj ON vj.company_id=d.company_id AND vj.source_type=? AND vj.source_id=d.id
+-         $debitJoin
+-         WHERE d.company_id=? AND (d.status IN $statuses OR (d.status='void' AND (d.is_opening_document=1$debitVoid)))
++         $debitJoin $dvJoin
++         WHERE d.company_id=? AND (d.status IN $statuses OR (d.status='void' AND (d.is_opening_document=1$debitVoid$dvWhere)))
+          ORDER BY d.$dateKey,d.id", ['opening_'.$documentType.'_void', $cid]
+     );
+     $openings = tegh_report_query_5980(
+@@ -211,6 +216,9 @@ function tegh_subledger_events_5980(array $source, string $basis, bool $ar): arr
+             $add($key,tegh_subledger_date_5980($d['openingVoidDate']??null,$id),-$voidAmount,'Opening document void',(string)$d['number'],$d['openingVoidJournalId']??null,40);
+         } elseif ($opening && ($d['status']??'')==='void') {
+             fail('A void opening document has no dated active adjustment. Resolve its retained posting evidence before producing a complete subledger.',409,'report_opening_void_evidence_missing',false);
++        } elseif (!$opening && ($d['status']??'')==='void' && ($d['datedVoidDate']??null)!==null) {
++            if(($d['datedVoidStatus']??null)!=='posted')fail('A document voided on a date has no active reversing entry.',409,'report_dated_void_evidence_missing',false);
++            $add($key,tegh_subledger_date_5980($d['datedVoidDate'],$id),-$amount,'Void (reversed on date)',(string)$d['number'],$d['datedVoidJournalId']??null,40);
+         } elseif (!$opening && ($d['status']??'')==='void') {
+             if(($d['debitNoteReversalStatus']??null)!=='posted')fail('A void debit note has no dated active reversal journal.',409,'report_debit_note_void_evidence_missing',false);
+             $add($key,tegh_subledger_date_5980($d['debitNoteVoidDate']??null,$id),-$amount,'Debit note void',(string)$d['number'],$d['debitNoteReversalJournalId']??null,40);
+diff --git a/api/voids.php b/api/voids.php
+index 247c01d..056a1f7 100644
+--- a/api/voids.php
++++ b/api/voids.php
+@@ -299,6 +299,25 @@ function void_preview(array $user, array $company): never
+     ]);
+ }
+ 
++/** R214: dated void reversals (created on first use, outside a transaction). */
++function tegh_r214_void_table(): void
++{
++    if (schema_table_exists('document_void_reversals')) return;
++    db()->exec("CREATE TABLE IF NOT EXISTS document_void_reversals (
++ id VARCHAR(64) NOT NULL PRIMARY KEY,
++ company_id VARCHAR(64) NOT NULL,
++ document_type VARCHAR(20) NOT NULL,
++ document_id VARCHAR(64) NOT NULL,
++ void_date DATE NOT NULL,
++ journal_entry_id VARCHAR(64) NOT NULL,
++ original_journal_entry_id VARCHAR(64) NOT NULL,
++ created_by VARCHAR(64) NOT NULL,
++ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
++ UNIQUE KEY document_void_reversals_doc_uq (company_id,document_type,document_id),
++ CONSTRAINT document_void_reversals_company_fk FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE
++) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
++}
++
+ /** POST - void the transaction. */
+ function void_apply(array $user, array $company): never
+ {
+@@ -320,10 +339,15 @@ function void_apply(array $user, array $company): never
+     if (mb_strlen($reason) < 12) fail('Give a reason of at least 12 characters. It is kept with the audit record.', 422, 'void_reason_required');
+     if (empty($input['confirmed'])) fail('Confirm that this transaction should be removed from the financial reports.', 409, 'void_confirmation_required');
+     $voidDate=safe_date($input['voidDate']??canadian_today(),'Void date');assert_not_future_date($voidDate,'Void date');
++    // R214: 'reverse_on_date' keeps the original entry and posts a reversing entry on the void date, so reports for
++    // earlier periods stay as they were. 'remove' (the default) takes the entry out of every report, for mistakes.
++    $voidMode=(string)($input['mode']??'remove');if(!in_array($voidMode,['remove','reverse_on_date'],true))fail('Choose how to void: remove or reverse on a date.',422,'void_mode_invalid');
++    if($voidMode==='reverse_on_date'&&!in_array($entityType,['invoice','bill'],true))fail('Reversing on a date is available for invoices and vendor invoices.',422,'void_mode_unsupported');
+     $approvalId=trim((string)($input['approvalId']??''));
+     if($approvalId!=='')require_company_role($company,'owner');
+ 
+-    $result = db_transaction_retry(static function () use ($user, $companyId, $entityType, $entityId, $reason, $approvalId,$voidDate): array {
++    if($voidMode==='reverse_on_date')tegh_r214_void_table();
++    $result = db_transaction_retry(static function () use ($user, $companyId, $entityType, $entityId, $reason, $approvalId,$voidDate,$voidMode): array {
+         $target = void_load_target($companyId, $entityType, $entityId);
+         $spec = $target['spec'];
+         $row = $target['row'];
+@@ -374,7 +398,23 @@ function void_apply(array $user, array $company): never
+         // ledger and statement query filters on status='posted', so this is the
+         // single switch that removes them - and the rows survive for the Day
+         // Book and the audit trail.
+-        $voidedEntryIds = [];
++        $voidedEntryIds = [];$datedReversalIds=[];
++        if(function_exists('tegh_r214_inv_on_void'))tegh_r214_inv_on_void($user,$companyId,$entityType,$entityId,$voidMode,$voidDate); // R214: stock moves back on the void date
++        if($voidMode==='reverse_on_date'){
++            if($openingDocument)fail('An opening document is voided with its own dated adjustment. Use the standard void.',422,'void_mode_unsupported');
++            if($live===[])fail('This document has no posted entry to reverse.',409,'void_nothing_to_reverse');
++            $dvId=new_id('dvoid');
++            foreach($live as $entry){
++                $date=(string)($entry['entry_date']??'');if($date!==''&&$voidDate<$date)fail('The reversal date must be on or after the original date ('.$date.').',422,'void_date_before_original');
++                $q=db()->prepare('SELECT account_id,debit_cents,credit_cents,memo FROM journal_lines WHERE journal_entry_id=? ORDER BY id');$q->execute([$entry['id']]);
++                $lines=array_map(static fn(array $l):array=>['accountId'=>(string)$l['account_id'],'debitCents'=>(int)$l['credit_cents'],'creditCents'=>(int)$l['debit_cents'],'memo'=>mb_substr('Void: '.(string)($l['memo']??''),0,250)],$q->fetchAll());
++                $src=(string)($entry['source_type']??$entityType);$label=$entityType==='invoice'?'invoice':'vendor invoice';
++                $datedReversalIds[]=add_journal_entry($user,$companyId,$voidDate,'document_void',$dvId.(count($datedReversalIds)?'-'.count($datedReversalIds):''),'Void of '.$label.' '.(string)($row['number']??'').' on '.$voidDate.': '.$reason,$lines,(string)$entry['id']);
++            }
++            db()->prepare('INSERT INTO document_void_reversals (id,company_id,document_type,document_id,void_date,journal_entry_id,original_journal_entry_id,created_by) VALUES (?,?,?,?,?,?,?,?)')
++                ->execute([$dvId,$companyId,$entityType,$entityId,$voidDate,$datedReversalIds[0],(string)$live[0]['id'],$user['id']]);
++            $live=[];
++        }
+         foreach ($live as $entry) {
+             transaction_assert_status_transition('journal',(string)$entry['status'],'reversed');
+             db()->prepare("UPDATE journal_entries SET status='reversed',voided_at=UTC_TIMESTAMP(),voided_by=? WHERE id=? AND company_id=?")
+@@ -411,7 +451,7 @@ function void_apply(array $user, array $company): never
+             'reason' => $reason,
+             'journalEntriesVoided' => $voidedEntryIds,
+             'documentStatus' => $spec['voidStatus'],
+-            'removedFromFinancialReports' => true,
++            'removedFromFinancialReports' => $voidMode==='remove','mode'=>$voidMode,'reversalEntryIds'=>$datedReversalIds,'reversalDate'=>$voidMode==='reverse_on_date'?$voidDate:null,
+             'recordRetained' => true,
+             'approvalId'=>$approvalRow?$approvalId:null,'amountCents'=>$amount,
+             'openingAdjustmentJournalEntryId'=>$openingAdjustmentEntryId,
+@@ -419,7 +459,7 @@ function void_apply(array $user, array $company): never
+ 
+         if($approvalRow)db()->prepare("UPDATE journal_approvals SET status='posted',posted_at=UTC_TIMESTAMP() WHERE id=? AND company_id=? AND status='approved'")->execute([$approvalId,$companyId]);
+ 
+-        return ['pendingApproval'=>false,'voidedEntryIds' => $voidedEntryIds, 'openingAdjustmentEntryId'=>$openingAdjustmentEntryId,'label' => $spec['label']];
++        return ['pendingApproval'=>false,'mode'=>$voidMode,'reversalEntryIds'=>$datedReversalIds,'voidedEntryIds' => $voidedEntryIds, 'openingAdjustmentEntryId'=>$openingAdjustmentEntryId,'label' => $spec['label']];
+     });
+ 
+     if(!empty($result['pendingApproval']))json_response([
+@@ -432,7 +472,10 @@ function void_apply(array $user, array $company): never
+         'entityType' => $entityType,
+         'entityId' => $entityId,
+         'journalEntriesVoided' => count($result['voidedEntryIds']),
+-        'message' => $result['label'] . ' has been voided. It no longer appears in any financial report. The record is kept in the Day Book and the audit history.',
++        'mode' => $result['mode'] ?? 'remove',
++        'message' => ($result['mode'] ?? 'remove') === 'reverse_on_date'
++            ? $result['label'] . ' has been voided with a reversing entry on ' . $voidDate . '. Reports for earlier dates are unchanged.'
++            : $result['label'] . ' has been voided. It no longer appears in any financial report. The record is kept in the Day Book and the audit history.',
+     ]);
+ }
+ 
+@@ -448,6 +491,8 @@ function void_restore(array $user, array $company): never
+     $input = request_json();
+     $entityType = clean_text($input['entityType'] ?? '', 'Transaction type', 40);
+     $entityId = clean_text($input['entityId'] ?? '', 'Transaction', 64);
++    if (schema_table_exists('document_void_reversals')) { $dv = db()->prepare('SELECT void_date FROM document_void_reversals WHERE company_id=? AND document_id=? LIMIT 1'); $dv->execute([(string)$company['id'], $entityId]);
++        if ($dv->fetchColumn() !== false) fail('This document was voided with a dated reversing entry. Restoring it would rewrite that reversal; issue a new document instead.', 409, 'void_restore_dated_reversal'); } // R214
+     $permission = match($entityType){
+         'invoice' => 'invoices.reverse',
+         'bill' => 'bills.reverse',
+diff --git a/assets/tegh-advanced-v5800.js b/assets/tegh-advanced-v5800.js
+index 4cba226..a39b402 100644
+--- a/assets/tegh-advanced-v5800.js
++++ b/assets/tegh-advanced-v5800.js
+@@ -75,11 +75,12 @@ const SRA = (() => {
+     return `<section class="sra-budget-workspace"><header class="sra-budget-hero"><div><span class="sra-eyebrow">Advanced accounting</span><h2>Budgets</h2><p>Plan, monitor and explain performance without losing the accounting trail.</p></div><button type="button" class="sra-btn" data-budget-create>Create Budget</button></header><section class="sra-budget-kpis" aria-label="Budget summary"><article><small>Active budgets</small><b>${all.filter(b=>b.status==='active').length}</b></article><article><small>Total planned</small><b>${money(planned)}</b></article><article><small>Total actual</small><b>${money(actual)}</b></article><article class="${variance>=0?'is-positive':'is-negative'}"><small>Variance</small><b>${money(variance)}</b></article></section><article class="sra-card sra-budget-list"><header><div><h3>Budget overview</h3><p>${filtered.length} of ${all.length} budget${all.length===1?'':'s'}</p></div><label class="sra-budget-search"><span>Find a budget</span><input type="search" value="${esc(state.budgetSearch)}" placeholder="Name, status or period" data-budget-search></label></header><div class="sra-table-wrap"><table class="sra-table sra-budget-table"><thead><tr><th>Budget</th><th>Status</th><th class="num">Planned</th><th class="num">Actual</th><th class="num">Variance</th><th>Actions</th></tr></thead><tbody>${rows||'<tr><td colspan="6" class="sra-empty">No budgets match this view.</td></tr>'}</tbody></table></div><div id="sra-budget-detail" class="sra-budget-detail" aria-live="polite"></div></article>${drawer}</section>`;
+   }
+   function assets(){
+-    const assetRows=state.data.assets.map(a=>`<tr><td><b>${esc(a.name)}</b><br><span class="sra-muted">${esc(a.assetAccount)}</span></td><td>${status(a.status,a.status==='active'?'good':'')}</td><td class="num">${money(a.originalCostCents)}</td><td class="num">${money(a.postedDepreciationCents)}</td><td class="num">${money(a.bookValueCents)}</td><td>${dateText(a.nextDepreciationDate)}${(()=>{const open=state.data.depreciationLines.filter(x=>x.assetId===a.id&&x.due&&!x.periodLocked).length,closed=state.data.depreciationLines.filter(x=>x.assetId===a.id&&x.due&&x.periodLocked).length;return (open?`<br>${status(open+' due','warn')}`:'')+(closed?`<br><span class="sra-muted">${closed} in a closed period</span>`:'')})()}</td></tr>`).join('');
++    const assetRows=state.data.assets.map(a=>`<tr><td><b>${esc(a.name)}</b><br><span class="sra-muted">${esc(a.assetAccount)}</span></td><td>${status(a.status,a.status==='active'?'good':'')}</td><td class="num">${money(a.originalCostCents)}</td><td class="num">${money(a.postedDepreciationCents)}</td><td class="num">${money(a.bookValueCents)}${a.impairmentCents?`<br><span class="sra-muted">after ${money(a.impairmentCents)} impairment</span>`:''}${a.method==='declining_balance'?`<br><span class="sra-muted">Declining balance ${Math.round((a.decliningFactorBps||20000)/100)}%</span>`:''}</td><td>${dateText(a.nextDepreciationDate)}${(()=>{const open=state.data.depreciationLines.filter(x=>x.assetId===a.id&&x.due&&!x.periodLocked).length,closed=state.data.depreciationLines.filter(x=>x.assetId===a.id&&x.due&&x.periodLocked).length;return (open?`<br>${status(open+' due','warn')}`:'')+(closed?`<br><span class="sra-muted">${closed} in a closed period</span>`:'')})()}</td></tr>`).join('');
+     const dueRows=state.data.depreciationLines.filter(x=>x.due).map(x=>`<tr><td>${esc(x.assetName)}</td><td>${dateText(x.periodEnd)}</td><td class="num">${money(x.depreciationCents)}</td><td>${x.periodLocked?'<span class="sra-muted" data-dep-locked>Closed period · reopen it to post</span>':`<button class="sra-btn" data-post-dep="${esc(x.id)}">Post depreciation</button>`}</td></tr>`).join('');
+     return `<div class="sra-grid"><article class="sra-card wide"><h2>Fixed assets</h2><div class="sra-table-wrap"><table class="sra-table"><thead><tr><th>Asset</th><th>Status</th><th class="num">Cost</th><th class="num">Accumulated</th><th class="num">Book value</th><th>Next period</th></tr></thead><tbody>${assetRows||'<tr><td colspan="6" class="sra-empty">No assets yet.</td></tr>'}</tbody></table></div></article>
+-      <article class="sra-card"><h2>Add asset schedule</h2><p class="sra-note">This creates a depreciation schedule only. It does not duplicate the asset acquisition already recorded in the GL.</p><form class="sra-form" id="sra-asset-form"><div class="sra-field full"><label>Asset name</label><input name="name" required></div><div class="sra-field half"><label>Acquisition date</label><input name="acquisitionDate" type="date" required></div><div class="sra-field half"><label>In service date</label><input name="inServiceDate" type="date" required></div><div class="sra-field half"><label>Original cost</label><input name="originalCost" type="number" min="0.01" step="0.01" required></div><div class="sra-field half"><label>Salvage value</label><input name="salvageValue" type="number" min="0" step="0.01" value="0"></div><div class="sra-field full"><label>Useful life (months)</label><input name="usefulLifeMonths" type="number" min="1" max="1200" value="60" required></div><div class="sra-field full"><label>Asset account</label><select name="assetAccountId" required>${accountOptions(a=>a.type==='asset'&&a.normalBalance==='debit'&&!a.isControl&&a.code!=='1070',state.data.accounts.find(a=>a.code==='1500')?.id||'')}</select></div><div class="sra-field full"><label>Depreciation expense</label><select name="depreciationExpenseAccountId" required>${accountOptions(a=>a.type==='expense',state.data.accounts.find(a=>a.code==='6810')?.id||'')}</select></div><div class="sra-field full"><label>Accumulated depreciation</label><select name="accumulatedDepreciationAccountId" required>${accountOptions(a=>a.type==='asset'&&a.normalBalance==='credit',state.data.accounts.find(a=>a.code==='1590')?.id||'')}</select></div><div class="sra-actions"><button class="sra-btn">Create schedule</button></div></form></article>
+-      <article class="sra-card full"><h2>Depreciation ready to post</h2><div class="sra-table-wrap"><table class="sra-table"><thead><tr><th>Asset</th><th>Period end</th><th class="num">Amount</th><th>Action</th></tr></thead><tbody>${dueRows||'<tr><td colspan="4" class="sra-empty">No depreciation is currently due.</td></tr>'}</tbody></table></div></article></div>`;
++      <article class="sra-card"><h2>Add asset schedule</h2><p class="sra-note">This creates a depreciation schedule only. It does not duplicate the asset acquisition already recorded in the GL.</p><form class="sra-form" id="sra-asset-form"><div class="sra-field full"><label>Asset name</label><input name="name" required></div><div class="sra-field half"><label>Acquisition date</label><input name="acquisitionDate" type="date" required></div><div class="sra-field half"><label>In service date</label><input name="inServiceDate" type="date" required></div><div class="sra-field half"><label>Original cost</label><input name="originalCost" type="number" min="0.01" step="0.01" required></div><div class="sra-field half"><label>Salvage value</label><input name="salvageValue" type="number" min="0" step="0.01" value="0"></div><div class="sra-field full"><label>Useful life (months)</label><input name="usefulLifeMonths" type="number" min="1" max="1200" value="60" required></div><div class="sra-field half"><label>Method</label><select name="method" data-r214-method><option value="straight_line">Straight-line</option><option value="declining_balance">Declining balance</option></select></div><div class="sra-field half"><label>Declining rate (% of straight-line)</label><input name="decliningFactor" type="number" min="100" max="300" step="1" value="200" data-r214-factor></div><div class="sra-field full"><label>Asset account</label><select name="assetAccountId" required>${accountOptions(a=>a.type==='asset'&&a.normalBalance==='debit'&&!a.isControl&&a.code!=='1070',state.data.accounts.find(a=>a.code==='1500')?.id||'')}</select></div><div class="sra-field full"><label>Depreciation expense</label><select name="depreciationExpenseAccountId" required>${accountOptions(a=>a.type==='expense',state.data.accounts.find(a=>a.code==='6810')?.id||'')}</select></div><div class="sra-field full"><label>Accumulated depreciation</label><select name="accumulatedDepreciationAccountId" required>${accountOptions(a=>a.type==='asset'&&a.normalBalance==='credit',state.data.accounts.find(a=>a.code==='1590')?.id||'')}</select></div><div class="sra-actions"><button class="sra-btn">Create schedule</button></div></form></article>
++      <article class="sra-card full"><h2>Depreciation ready to post</h2><div class="sra-table-wrap"><table class="sra-table"><thead><tr><th>Asset</th><th>Period end</th><th class="num">Amount</th><th>Action</th></tr></thead><tbody>${dueRows||'<tr><td colspan="4" class="sra-empty">No depreciation is currently due.</td></tr>'}</tbody></table></div></article>
++      <article class="sra-card"><h2>Record an impairment</h2><p class="sra-note">When an asset is worth less than its book value (damage, obsolescence, a fall in use), write it down to its recoverable amount. The loss is expensed and the rest of its depreciation is re-planned. Post any depreciation due first.</p><form class="sra-form" id="sra-impair-form"><div class="sra-field full"><label>Asset</label><select name="assetId" required>${state.data.assets.filter(a=>['active','fully_depreciated'].includes(a.status)).map(a=>`<option value="${esc(a.id)}">${esc(a.name)} · book value ${money(a.bookValueCents)}</option>`).join('')}</select></div><div class="sra-field half"><label>Date</label><input name="date" type="date" required></div><div class="sra-field half"><label>Recoverable amount</label><input name="recoverable" type="number" min="0" step="0.01" required></div><div class="sra-field full"><label>Impairment loss account</label><select name="lossAccountId" required>${accountOptions(a=>a.type==='expense',state.data.accounts.find(a=>a.code==='6810')?.id||'')}</select></div><div class="sra-field full"><label>Reason and how the amount was measured</label><input name="reason" minlength="12" maxlength="500" required></div><div class="sra-actions full"><button class="sra-btn">Record impairment</button></div></form></article></div>`;
+   }
+   function recurring(){
+     const ri=state.data.recurringInvoices.map(r=>`<tr><td><b>${esc(r.name)}</b><br><span class="sra-muted">${esc(r.customerName)}</span></td><td>${esc(r.frequency)}</td><td>${dateText(r.nextInvoiceDate)}</td><td>${r.issueAutomatically?status('Issue','warn'):status('Draft')}</td><td>${r.active?status(r.due?'Due':'Active',r.due?'warn':'good'):status('Paused')}</td><td><div class="sra-row-actions">${r.due?`<button data-run-ri="${esc(r.id)}">Run</button>`:''}<button data-date-ri="${esc(r.id)}" data-active="${r.active?'1':'0'}" data-date="${esc(r.nextInvoiceDate)}">Change date</button><button data-toggle-ri="${esc(r.id)}" data-active="${r.active?'0':'1'}">${r.active?'Pause':'Resume'}</button></div></td></tr>`).join('');
+@@ -141,7 +142,8 @@ const SRA = (() => {
+     $('#sra-budget-form',root)?.addEventListener('submit',e=>{e.preventDefault();const form=e.currentTarget;if(!form.reportValidity())return;const f=formJson(form),rows=$$('.sra-budget-row',form),lines=rows.map(r=>({accountId:$('[data-budget-account]',r).value,analyticAccountId:$('[data-budget-analytic]',r).value||null,plannedCents:cents($('[data-budget-amount]',r).value)}));let invalid=false;rows.forEach((row,index)=>{const error=$('[data-budget-line-error]',row);if(lines[index].plannedCents<0||!Number.isSafeInteger(lines[index].plannedCents)){error.textContent='Enter a valid positive amount with no more than two decimal places.';error.hidden=false;invalid=true}else error.hidden=true});if(invalid)return;mutate('Budget created',async()=>{await api('advanced/budgets',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...f,lines})});state.budgetDrawerOpen=false;});});
+     $$('[data-budget-detail]',root).forEach(b=>b.onclick=()=>{const budget=state.data.budgets.find(x=>x.id===b.dataset.budgetDetail),target=$('#sra-budget-detail',root);target.innerHTML=`<header><div><span class="sra-eyebrow">Budget detail</span><h3>${esc(budget.name)}</h3><p>${dateText(budget.periodStart)} – ${dateText(budget.periodEnd)} · ${esc(budget.status)}</p></div><button type="button" class="sra-icon-button" data-budget-detail-close aria-label="Close budget detail">×</button></header><div class="sra-table-wrap"><table class="sra-table sra-budget-detail-table"><thead><tr><th>Account</th><th>Analytic dimension</th><th class="num">Planned</th><th class="num">Actual</th><th class="num">Variance</th></tr></thead><tbody>${budget.lines.map(l=>`<tr><td data-label="Account"><b>${esc(l.accountCode)}</b> · ${esc(l.accountName)}</td><td data-label="Analytic dimension">${esc(l.analyticName||'—')}</td><td data-label="Planned" class="num">${money(l.plannedCents)}</td><td data-label="Actual" class="num">${money(l.actualCents)}</td><td data-label="Variance" class="num">${money(l.varianceCents)}</td></tr>`).join('')}</tbody></table></div>`;registerReportOutput(budget);target.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});$('[data-budget-detail-close]',target).onclick=()=>{target.innerHTML='';registerReportOutput();b.focus()};});
+     $$('[data-budget-close]').forEach(b=>b.onclick=()=>mutate('Budget closed',()=>api('advanced/budgets',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({budgetId:b.dataset.budgetClose,status:'closed'})})));
+-    $('#sra-asset-form')?.addEventListener('submit',e=>{e.preventDefault();const f=formJson(e.currentTarget);mutate('Asset schedule created',()=>api('advanced/assets',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...f,originalCostCents:cents(f.originalCost),salvageValueCents:cents(f.salvageValue),usefulLifeMonths:Number(f.usefulLifeMonths)})}));});
++    $('#sra-asset-form')?.addEventListener('submit',e=>{e.preventDefault();const f=formJson(e.currentTarget);mutate('Asset schedule created',()=>api('advanced/assets',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...f,originalCostCents:cents(f.originalCost),salvageValueCents:cents(f.salvageValue),usefulLifeMonths:Number(f.usefulLifeMonths),method:f.method||'straight_line',...(f.method==='declining_balance'?{decliningFactorBps:Math.round(Number(f.decliningFactor||200)*100)}:{})})}));});
++    $('#sra-impair-form')?.addEventListener('submit',e=>{e.preventDefault();const f=formJson(e.currentTarget);mutate('Impairment recorded',()=>api('advanced/assets/impair',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({assetId:f.assetId,date:f.date,recoverableAmountCents:cents(f.recoverable),lossAccountId:f.lossAccountId,reason:f.reason})}));});
+     $$('[data-post-dep]').forEach(b=>b.onclick=()=>mutate('Depreciation posted',()=>api('advanced/assets/post-depreciation',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({depreciationLineId:b.dataset.postDep})})));
+     $('#sra-ri-form')?.addEventListener('submit',e=>{e.preventDefault();const f=formJson(e.currentTarget);mutate('Recurring invoice profile created',()=>api('advanced/recurring-invoices',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...f,currency:state.data.organization.currency,paymentTermsDays:Number(f.paymentTermsDays),issueAutomatically:e.currentTarget.issueAutomatically.checked,lines:[{description:f.description,quantity:Number(f.quantity),unitPriceCents:cents(f.unitPrice),taxable:e.currentTarget.taxable.checked}]})}));});
+     $('#sra-rb-form')?.addEventListener('submit',e=>{e.preventDefault();const f=formJson(e.currentTarget);mutate('Recurring vendor invoice profile created',()=>api('advanced/recurring-bills',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...f,currency:state.data.organization.currency,paymentTermsDays:Number(f.paymentTermsDays),foreignAmountCents:cents(f.amount),applyGstHst:e.currentTarget.applyGstHst.checked,applyPst:e.currentTarget.applyPst.checked,issueAutomatically:e.currentTarget.issueAutomatically.checked})}));});
+diff --git a/assets/tegh-gate-v5990.js b/assets/tegh-gate-v5990.js
+index 2b5e459..809fa5d 100644
+--- a/assets/tegh-gate-v5990.js
++++ b/assets/tegh-gate-v5990.js
+@@ -3,7 +3,7 @@
+ 
+   const VERSION = '5.9.9';
+   const BUILD = '5990';
+-  const ASSET_REVISION = '5990-r213-documents';
++  const ASSET_REVISION = '5990-r214-review';
+   const AUTH_CACHE_MS = 60000;
+   const POST_COMMIT_SESSION_GRACE_MS = 45000;
+   const RECOVERY_MARKER_KEY = 'tegh-session-recovery-v5990';
+diff --git a/assets/tegh-portal-v5990.js b/assets/tegh-portal-v5990.js
+index 5ddf21e..2f5acc0 100644
+--- a/assets/tegh-portal-v5990.js
++++ b/assets/tegh-portal-v5990.js
+@@ -1174,7 +1174,7 @@ const TeghPortal = (() => {
+       ['Journal Entry',()=>openManualJournals()],['Day Book',()=>openDayBook()],['General Ledger Account Report',()=>openGlAccountLedger('','General ledger')],['Period Trial Balance',()=>openPeriodTrialBalance('general-ledger','General ledger')]
+     ],
+     'Advanced accounting':[
+-      ['Budgets',()=>openAdvancedWorkspace('budgets')],['Fixed Assets',()=>openAdvancedWorkspace('assets')],['Recurring Transactions',()=>openAdvancedWorkspace('recurring')],['Analytics',()=>openAdvancedWorkspace('analytics')],['Collections',()=>openAdvancedWorkspace('collections')]
++      ['Budgets',()=>openAdvancedWorkspace('budgets')],['Fixed Assets',()=>openAdvancedWorkspace('assets')],['Inventory',()=>openInventory()],['Recurring Transactions',()=>openAdvancedWorkspace('recurring')],['Analytics',()=>openAdvancedWorkspace('analytics')],['Collections',()=>openAdvancedWorkspace('collections')]
+     ],
+     'Reports':[
+       ['Report Builder',()=>openReportBuilder()],['Financial Analyst',()=>openFinancialAnalyst()],['Cash Forecast',()=>openFlexibleCashForecast()],['Profit and Loss',()=>openFinancialReport('profit-loss')],['Balance Sheet',()=>openFinancialReport('balance-sheet')],['Trial Balance',()=>openPeriodTrialBalance('general-ledger','Reports')],['Cash Flow',()=>openCashFlow()],['General Ledger Account Report',()=>openGlAccountLedger('','Reports')],['General Ledger Detail',()=>openWorkspaceReport('general-ledger')],['Receivable Ageing',()=>openAgeing('receivable','Reports')],['Payable Ageing',()=>openAgeing('payable','Reports')],['GIFI Report',()=>openGifiReport()],['GST Summary',()=>openGstSummary()],['GST Returns',()=>openGstReturns()],['Customer Invoice & Note Register',()=>openInvoices({returnModule:'Reports',route:'report-invoice-register'})],['Vendor Invoice & Note Register',()=>openBills('','',{returnModule:'Reports',route:'report-bill-register'})],['Expense Register',()=>openWorkspaceReport('expense-register')],['Pay Run Register',()=>openPayrollManager('runs')]
+@@ -2575,6 +2575,9 @@ const TeghPortal = (() => {
+     {group:'Receivables',name:'Customer Balances',desc:'Outstanding balances summarized by customer.',action:()=>openWorkspaceReport('customer-balances')},
+     {group:'Receivables',name:'Customer Invoice & Note Register',desc:'Invoices, credit notes and debit notes with totals and open balances.',action:()=>openInvoices({returnModule:'Reports',route:'report-invoice-register'})},
+     {group:'Receivables',name:'Sales & Purchase Document Register',desc:'Invoices, vendor bills and their credit and debit notes in one list, checked against the ledger.',action:()=>openTradeDocuments()},
++    {group:'Inventory',name:'Inventory Valuation',desc:'Quantity, cost and carrying value at a date; LIFO reserve for LIFO companies.',action:()=>openInventoryReport('inventory-valuation')},
++    {group:'Inventory',name:'Inventory Movement History',desc:'Every stock movement in a period.',action:()=>openInventoryReport('inventory-movements')},
++    {group:'Inventory',name:'Cost of Goods Sold and Gross Margin',desc:'Cost and margin of each item sold, by invoice and customer.',action:()=>openInventoryReport('inventory-cogs')},
+     {group:'Payables and Expenses',name:'Payable Ageing',desc:'Open vendor invoices grouped by overdue period.',action:()=>openAgeing('payable','Reports')},
+     {group:'Payables and Expenses',name:'Vendor Balances',desc:'Outstanding balances summarized by vendor.',action:()=>openWorkspaceReport('vendor-balances')},
+     {group:'Payables and Expenses',name:'Vendor Invoice & Note Register',desc:'Vendor invoices, supplier credit notes and debit notes with totals and open balances.',action:()=>openBills('','',{returnModule:'Reports',route:'report-bill-register'})},
+@@ -3121,6 +3124,29 @@ const TeghPortal = (() => {
+       await render();
+     },{module:returnModule,route:'report-document-register'});
+   }
++  /* R214: inventory workspace (loaded on demand) and its server reports. */
++  let inventoryModulePromise=null;
++  function openInventory(tab='items'){
++    const run=()=>window.TeghInventory.open({...nativeAPARAdapter(),setPageReportOutput},tab);
++    if(window.TeghInventory)return run();
++    if(!inventoryModulePromise)inventoryModulePromise=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='/assets/tegh-inventory-r214.js?v=5990-r214-review';sc.async=true;sc.onload=()=>window.TeghInventory?resolve():reject(new Error('Inventory did not initialize.'));sc.onerror=()=>reject(new Error('Inventory could not be loaded.'));document.head.append(sc)}).catch(e=>{inventoryModulePromise=null;throw e});
++    inventoryModulePromise.then(run).catch(e=>toast('Inventory unavailable',userFacingError(e,'Reload and try again.'),'error'));
++  }
++  function openInventoryReport(key){
++    const meta={'inventory-valuation':['Inventory Valuation','Quantity, cost and carrying value of each stocked item at a date, with the LIFO reserve for LIFO companies.',true],'inventory-movements':['Inventory Movement History','Every receipt, sale, return, adjustment, count variance, transfer and write-down in a period.',false],'inventory-cogs':['Cost of Goods Sold and Gross Margin','Cost of each item sold against its sales amount, by invoice and customer.',false]}[key];
++    if(!meta)return;
++    showPage(`report-${key}`,meta[0],meta[1],async body=>{
++      if(oneCompanyNotice(body,'Inventory reports read one company at a time.'))return;
++      const a=await auth(),company=companyAccess(a)||{},period=standardPeriod('fiscal-ytd',String(company.fiscalYearEnd||'12-31'));
++      const st={start:period.start,end:period.end,asOf:todayIso()};
++      const render=()=>{
++        body.innerHTML=`<section class="srp-card"><form class="srp-report-period" data-r214-inv-report>${meta[2]?`<label>As of<input name="asOf" type="date" value="${esc(st.asOf)}" required></label>`:`<label>From<input name="start" type="date" value="${esc(st.start)}" required></label><label>To<input name="end" type="date" value="${esc(st.end)}" required></label>`}<button class="srp-btn">Show</button></form><div class="srp-table-wrap"><p>Loading…</p></div></section>`;
++        $('[data-r214-inv-report]',body).onsubmit=e=>{e.preventDefault();const f=e.currentTarget;['start','end','asOf'].forEach(k=>{if(f.elements[k])st[k]=f.elements[k].value});render()};
++        setPageReportOutput(body,{route:`report-${key}`,params:meta[2]?{asOf:st.asOf}:{start:st.start,end:st.end}});
++      };
++      render();
++    },{module:'Reports',route:`report-${key}`});
++  }
+   function openWorkspaceReport(kind,initialContext='Reports'){
+     const reportContext=typeof initialContext==='string'?{returnModule:initialContext}:{...(initialContext||{})},returnModule=reportContext.returnModule||'Reports';
+     if(kind==='bank-reconciliation')return openBankReconciliationReport(returnModule);
+@@ -4256,7 +4282,7 @@ const TeghPortal = (() => {
+     const fiscalDate=c.fiscalYearEndDate||`${new Date().getFullYear()}-${c.fiscalYearEnd||'12-31'}`,booksStart=c.booksStartDate||`${new Date().getFullYear()}-01-01`;
+     body.innerHTML=`<section class="srp-card"><div class="srp-section-title"><div><h2>${esc(c.name)}</h2><p>Dates selected here control opening balances and reporting periods. Tax settings control new accounting entries only.</p></div><div class="srp-actions"><button class="srp-btn secondary" data-open-openings>Opening Balances</button><button class="srp-btn secondary" data-open-currencies>Currency Exchange Rates</button><button class="srp-btn secondary" data-open-sales-tax>Tax Codes</button></div></div><form class="srp-form" data-company-form>
+       <label>Company Name<input name="name" value="${esc(c.name||'')}" required maxlength="160"></label><label>Legal Name<input name="legalName" value="${esc(c.legalName||c.name||'')}" required maxlength="200"></label><label>Business Type<select name="businessType"><option value="sole_proprietor" ${c.businessType==='sole_proprietor'?'selected':''}>Sole Proprietor</option><option value="corporation" ${c.businessType==='corporation'?'selected':''}>Corporation</option><option value="partnership" ${c.businessType==='partnership'?'selected':''}>Partnership</option><option value="non_profit" ${c.businessType==='non_profit'?'selected':''}>Non-Profit</option></select></label>${locationFieldsHtml({country:c.country||'Canada',province:c.province||''})}${companyProfileFieldsHtml({...access,...c})}
+-      <label>Home Currency<input name="currency" value="${esc(c.currency||baseCur())}" readonly aria-readonly="true"><small>${(c.currency||baseCur())==='CAD'?'General Ledger and financial reports remain in CAD.':`General Ledger and financial reports are kept in ${esc(c.currency||baseCur())}.`} The home currency is set when the company is created and cannot be changed. Add other currencies under Currency Exchange Rates.</small></label><label>Accounting Basis<select name="accountingBasis"><option value="accrual" ${c.accountingBasis==='accrual'?'selected':''}>Accrual</option><option value="cash" ${c.accountingBasis==='cash'?'selected':''}>Cash</option></select></label><label>Financial Reporting Framework<select name="reportingFramework"><option value="not_set" ${(c.reportingFramework||'not_set')==='not_set'?'selected':''}>Not Set</option><option value="aspe" ${c.reportingFramework==='aspe'?'selected':''}>ASPE</option><option value="ifrs" ${c.reportingFramework==='ifrs'?'selected':''}>IFRS</option><option value="other" ${c.reportingFramework==='other'?'selected':''}>Other</option></select><small>Guides Ask Tegh's framework-specific explanations. Changing this does not alter posted accounting data.</small></label><label>Payroll GL Posting<select name="payrollPostingMode"><option value="none" ${c.payrollPostingMode==='none'?'selected':''}>Keep Payroll Records Only — No GL</option><option value="draft" ${(c.payrollPostingMode||'draft')==='draft'?'selected':''}>Verify, then Post to GL</option><option value="automatic" ${c.payrollPostingMode==='automatic'?'selected':''}>Record and Post to GL</option></select></label><label>Fiscal Year-End<input name="fiscalYearEndDate" type="date" value="${esc(fiscalDate)}" required></label><label>Start of Books<input name="booksStartDate" type="date" value="${esc(booksStart)}" required></label>
++      <label>Home Currency<input name="currency" value="${esc(c.currency||baseCur())}" readonly aria-readonly="true"><small>${(c.currency||baseCur())==='CAD'?'General Ledger and financial reports remain in CAD.':`General Ledger and financial reports are kept in ${esc(c.currency||baseCur())}.`} The home currency is set when the company is created and cannot be changed. Add other currencies under Currency Exchange Rates.</small></label><label>Accounting Basis<select name="accountingBasis"><option value="accrual" ${c.accountingBasis==='accrual'?'selected':''}>Accrual</option><option value="cash" ${c.accountingBasis==='cash'?'selected':''}>Cash</option></select></label><label>Financial Reporting Framework<select name="reportingFramework"><option value="not_set" ${(c.reportingFramework||'not_set')==='not_set'?'selected':''}>Not Set</option><option value="aspe" ${c.reportingFramework==='aspe'?'selected':''}>ASPE</option><option value="ifrs" ${c.reportingFramework==='ifrs'?'selected':''}>IFRS</option><option value="us_gaap" ${c.reportingFramework==='us_gaap'?'selected':''}>US GAAP</option><option value="other" ${c.reportingFramework==='other'?'selected':''}>Other</option></select><small>Guides Ask Tegh's framework-specific explanations. Changing this does not alter posted accounting data.</small></label><label>Payroll GL Posting<select name="payrollPostingMode"><option value="none" ${c.payrollPostingMode==='none'?'selected':''}>Keep Payroll Records Only — No GL</option><option value="draft" ${(c.payrollPostingMode||'draft')==='draft'?'selected':''}>Verify, then Post to GL</option><option value="automatic" ${c.payrollPostingMode==='automatic'?'selected':''}>Record and Post to GL</option></select></label><label>Fiscal Year-End<input name="fiscalYearEndDate" type="date" value="${esc(fiscalDate)}" required></label><label>Start of Books<input name="booksStartDate" type="date" value="${esc(booksStart)}" required></label>
+       <label class="srp-check"><input type="checkbox" name="taxRegistered" ${c.taxRegistered?'checked':''}> Registered for GST/HST</label><label data-tax-number>GST/HST Number<input name="taxNumber" value="${esc(c.taxNumber||'')}" maxlength="40" ${c.taxRegistered?'required':''}></label><label>GST/HST Rate (from jurisdiction)<input value="${(Number(c.taxRateBps||0)/100).toFixed(2)}%" readonly aria-label="GST HST rate"></label>
+       <label class="srp-check" data-pst-registered><input type="checkbox" name="pstRegistered" ${c.pstRegistered?'checked':''}> PST applies to this company</label><label data-pst-rate>PST Rate (%)<input name="pstRatePercent" type="number" min="0" max="25" step="0.001" value="${ratePctLabel(orgPstBps(c))}"></label><label class="srp-check" data-pst-recover><input type="checkbox" name="pstRecoverable" ${c.pstRecoverable?'checked':''}> PST is recoverable in this configuration</label>
+       <div class="full" data-company-tax-guide></div>
+@@ -4333,7 +4359,7 @@ const TeghPortal = (() => {
+   document.addEventListener('change',event=>{const t=event.target;if(!(t instanceof HTMLSelectElement)||!t.matches('[data-create-company] [data-location-country]'))return;if(/^(india|in)$/i.test(t.value)&&authCache?.indiaPack&&typeof openCreateIndiaCompany==='function')openCreateIndiaCompany()});
+   function openCreateCompany(options={}){showPage('company-create',options.testMode?'Create Temporary Test Company':'Add company or client file',options.testMode?'Create an isolated sample company for testing through the Tegh Chrome extension.':'Create a completely separate accounting database for a business or client.',async body=>{
+     const year=new Date().getFullYear(),provinces=['AB','BC','MB','NB','NL','NS','NT','NU','ON','PE','QC','SK','YT'],a=await auth(true),isPlatformOwner=a.user?.platformRole==='platform_owner';
+-    body.innerHTML=`<section class="srp-card"><form class="srp-form" data-create-company><label>Company Name<input name="name" value="${options.testMode?'Tegh Extension Test '+todayIso():''}" required maxlength="160"></label><label>Legal Name<input name="legalName" maxlength="200"></label><label>Business Type<select name="businessType"><option value="corporation">Corporation</option><option value="sole_proprietor">Sole Proprietor</option><option value="partnership">Partnership</option><option value="non_profit">Non-Profit</option></select></label>${locationFieldsHtml({country:'Canada',province:'ON'})}${companyProfileFieldsHtml({})}${r181Allowed()?`<label>Currency the books are kept in<select name="currency" data-r181-base required><option value="CAD">CAD · Canadian Dollar</option></select><small data-r181-base-note></small><small data-create-currency-note hidden></small></label>`:`<label>Base Currency<input name="currency" value="CAD" maxlength="3" required><small data-create-currency-note hidden>The general ledger reports in CAD in this release. Record sales and purchases in other currencies under Currency Exchange Rates.</small></label>`}<label>Accounting Basis<select name="accountingBasis"><option value="accrual">Accrual</option><option value="cash">Cash</option></select></label><label>Financial Reporting Framework<select name="reportingFramework"><option value="not_set" selected>Not Set</option><option value="aspe">ASPE</option><option value="ifrs">IFRS</option><option value="other">Other</option></select><small>Used by Ask Tegh for framework-specific guidance; it does not change posting rules.</small></label><label>Fiscal Year-End<input name="fiscalYearEndDate" type="date" value="${year}-12-31" required></label><label>Start of Books<input name="booksStartDate" type="date" value="${year}-01-01" required></label><label>Modules<select name="moduleMode"><option value="both">Accounting and Payroll</option><option value="accounting">Accounting</option><option value="payroll">Payroll</option></select></label><label>Payroll GL Posting<select name="payrollPostingMode"><option value="none">Keep Payroll Records Only — No GL</option><option value="draft" selected>Verify, then Post to GL</option><option value="automatic">Record and Post to GL</option></select></label><label class="full">Chart of Accounts & Opening Balances<select name="coaMode"><option value="default" selected>Default Chart — about 40 common Canadian small-business accounts, ready to use</option><option value="manual">Start Empty — add accounts yourself afterward from Settings › Accounting › Chart of Accounts</option></select></label><div class="full r135-tax-heading"><h3 data-create-tax-title>Sales tax (GST/HST and PST)</h3><p data-create-tax-intro>Enter your GST/HST registration. Tegh creates a tax code for each province (with the Default chart) and opens <b>Tax Codes</b> after the company is created so you can review the rates and GL accounts.</p></div><label class="srp-check"><input type="checkbox" name="taxRegistered"> <span data-create-tax-reg-label>Registered for GST/HST</span></label><label data-create-tax-number hidden><span data-create-tax-number-label>GST/HST Number</span><input name="taxNumber" maxlength="40" placeholder="123456789 RT0001"></label><label class="srp-check" data-create-pst hidden><input type="checkbox" name="pstRegistered"> <span data-create-pst-label>PST applies to this company</span></label><label data-create-pst-rate hidden><span data-create-pst-rate-label>PST Rate (%)</span><input name="pstRatePercent" type="number" min="0" max="30" step="0.001"></label><label class="srp-check" data-create-pst-recover hidden><input type="checkbox" name="pstRecoverable"> <span data-create-pst-recover-label>PST is recoverable</span></label><div class="full" data-create-tax-guide></div>${isPlatformOwner?`<label class="full srp-check srp-test-mode-choice"><input type="checkbox" name="testMode" ${options.testMode?'checked':''}> Temporary Test Company <small>Use sample data only; automatically expires after four days.</small></label>`:''}<div class="full srp-actions"><button type="submit" class="srp-btn">${options.testMode?'Create and Open Test Company':'Create Separate Company File'}</button><button type="button" class="srp-btn secondary" data-cancel>Cancel</button></div></form><p class="srp-note">${options.testMode?'Use this protected company only for automated Chrome-extension testing. It expires after four days.':'Users, transactions, payroll, backups and reports stay isolated within this company.'} The Default chart is ready immediately. For bulk Chart of Accounts or Opening Balance files, create the company first and then use Settings → Data Import.</p></section>`;
++    body.innerHTML=`<section class="srp-card"><form class="srp-form" data-create-company><label>Company Name<input name="name" value="${options.testMode?'Tegh Extension Test '+todayIso():''}" required maxlength="160"></label><label>Legal Name<input name="legalName" maxlength="200"></label><label>Business Type<select name="businessType"><option value="corporation">Corporation</option><option value="sole_proprietor">Sole Proprietor</option><option value="partnership">Partnership</option><option value="non_profit">Non-Profit</option></select></label>${locationFieldsHtml({country:'Canada',province:'ON'})}${companyProfileFieldsHtml({})}${r181Allowed()?`<label>Currency the books are kept in<select name="currency" data-r181-base required><option value="CAD">CAD · Canadian Dollar</option></select><small data-r181-base-note></small><small data-create-currency-note hidden></small></label>`:`<label>Base Currency<input name="currency" value="CAD" maxlength="3" required><small data-create-currency-note hidden>The general ledger reports in CAD in this release. Record sales and purchases in other currencies under Currency Exchange Rates.</small></label>`}<label>Accounting Basis<select name="accountingBasis"><option value="accrual">Accrual</option><option value="cash">Cash</option></select></label><label>Financial Reporting Framework<select name="reportingFramework"><option value="not_set" selected>Not Set</option><option value="aspe">ASPE</option><option value="ifrs">IFRS</option><option value="us_gaap">US GAAP</option><option value="other">Other</option></select><small>Used by Ask Tegh for framework-specific guidance; it does not change posting rules.</small></label><label>Fiscal Year-End<input name="fiscalYearEndDate" type="date" value="${year}-12-31" required></label><label>Start of Books<input name="booksStartDate" type="date" value="${year}-01-01" required></label><label>Modules<select name="moduleMode"><option value="both">Accounting and Payroll</option><option value="accounting">Accounting</option><option value="payroll">Payroll</option></select></label><label>Payroll GL Posting<select name="payrollPostingMode"><option value="none">Keep Payroll Records Only — No GL</option><option value="draft" selected>Verify, then Post to GL</option><option value="automatic">Record and Post to GL</option></select></label><label class="full">Chart of Accounts & Opening Balances<select name="coaMode"><option value="default" selected>Default Chart — about 40 common Canadian small-business accounts, ready to use</option><option value="manual">Start Empty — add accounts yourself afterward from Settings › Accounting › Chart of Accounts</option></select></label><div class="full r135-tax-heading"><h3 data-create-tax-title>Sales tax (GST/HST and PST)</h3><p data-create-tax-intro>Enter your GST/HST registration. Tegh creates a tax code for each province (with the Default chart) and opens <b>Tax Codes</b> after the company is created so you can review the rates and GL accounts.</p></div><label class="srp-check"><input type="checkbox" name="taxRegistered"> <span data-create-tax-reg-label>Registered for GST/HST</span></label><label data-create-tax-number hidden><span data-create-tax-number-label>GST/HST Number</span><input name="taxNumber" maxlength="40" placeholder="123456789 RT0001"></label><label class="srp-check" data-create-pst hidden><input type="checkbox" name="pstRegistered"> <span data-create-pst-label>PST applies to this company</span></label><label data-create-pst-rate hidden><span data-create-pst-rate-label>PST Rate (%)</span><input name="pstRatePercent" type="number" min="0" max="30" step="0.001"></label><label class="srp-check" data-create-pst-recover hidden><input type="checkbox" name="pstRecoverable"> <span data-create-pst-recover-label>PST is recoverable</span></label><div class="full" data-create-tax-guide></div>${isPlatformOwner?`<label class="full srp-check srp-test-mode-choice"><input type="checkbox" name="testMode" ${options.testMode?'checked':''}> Temporary Test Company <small>Use sample data only; automatically expires after four days.</small></label>`:''}<div class="full srp-actions"><button type="submit" class="srp-btn">${options.testMode?'Create and Open Test Company':'Create Separate Company File'}</button><button type="button" class="srp-btn secondary" data-cancel>Cancel</button></div></form><p class="srp-note">${options.testMode?'Use this protected company only for automated Chrome-extension testing. It expires after four days.':'Users, transactions, payroll, backups and reports stay isolated within this company.'} The Default chart is ready immediately. For bulk Chart of Accounts or Opening Balance files, create the company first and then use Settings → Data Import.</p></section>`;
+     const form=$('[data-create-company]',body),taxCheckbox=$('[name="taxRegistered"]',form),taxNumberRow=$('[data-create-tax-number]',form),taxNumberInput=$('[name="taxNumber"]',form),testCheckbox=$('[name="testMode"]',form);bindDirtyForm(form);
+     if(!options.testMode){const coa=$('[name="coaMode"]',form),label=coa?.closest('label');if(coa){coa.value='manual';label.hidden=true;const note=document.createElement('p');note.className='full r159-onboarding-note';note.dataset.r159OnboardingNote='1';note.innerHTML='<b>Onboarding follows.</b> After you create the company, Tegh opens its onboarding: you set up <b>this company’s own</b> chart of accounts (import, template or by hand) and tax codes, then bring in its data. Other companies are not affected.';label.after(note)}}
+     const pstCheckbox=$('[name="pstRegistered"]',form),pstRateInput=$('[name="pstRatePercent"]',form),pstRecoverInput=$('[name="pstRecoverable"]',form);let pstProvince='';
+@@ -4380,7 +4406,7 @@ const TeghPortal = (() => {
+     location.replace('/app.html');return true;
+   }
+   function invitationCompanyFields(companies=[],independent=false){
+-    return `<section class="full tegh-invite-companies"><label>Search companies<input type="search" data-invite-company-search placeholder="Company name" autocomplete="off"></label><div data-invite-company-list>${companies.map((c,i)=>`<div class="tegh-invite-company-row" data-invite-company-row data-name="${esc(c.name.toLowerCase())}"><label class="srp-check"><input type="checkbox" data-invite-company value="${esc(c.id)}" ${companies.length===1?'checked':''}><span>${esc(c.name)}</span></label><label>Company role<select data-invite-role aria-label="Role in ${esc(c.name)}"><option value="">Choose a role…</option><option value="admin">Company Admin</option><option value="editor">Editor</option><option value="viewer">Viewer</option></select></label></div>`).join('')||'<p>No companies are available for an authorized invitation.</p>'}</div>${independent?'<label class="srp-check"><input type="checkbox" name="independentWorkspace"> Invite an independent workspace (no existing company access)</label>':''}</section>`;
++    return `<section class="full tegh-invite-companies"><label>Search companies<input type="search" data-invite-company-search placeholder="Company name" autocomplete="off"></label><div data-invite-company-list>${companies.map((c,i)=>`<div class="tegh-invite-company-row" data-invite-company-row data-name="${esc(c.name.toLowerCase())}"><label class="srp-check"><input type="checkbox" data-invite-company value="${esc(c.id)}" ${companies.length===1?'checked':''}><span>${esc(c.name)}</span></label><label>Company role<select data-invite-role aria-label="Role in ${esc(c.name)}"><option value="">Choose a role…</option><option value="admin">Company Admin</option><option value="editor">Editor</option><option value="viewer">Viewer</option><option value="stock_keeper">Stock Keeper</option></select></label></div>`).join('')||'<p>No companies are available for an authorized invitation.</p>'}</div>${independent?'<label class="srp-check"><input type="checkbox" name="independentWorkspace"> Invite an independent workspace (no existing company access)</label>':''}</section>`;
+   }
+   function collectInvitationAssignments(form){
+     if(form.independentWorkspace?.checked)return [];
+@@ -4449,7 +4475,7 @@ const TeghPortal = (() => {
+     const step=n=>steps.forEach(li=>{const k=Number(li.dataset.r160Step);li.classList.toggle('done',k<n);li.classList.toggle('current',k===n)});step(1);
+     const when=v=>v?esc(date(String(v).slice(0,10))):'';
+     const picker=(memberOf=[])=>{const rows=companies.map(c=>({...c,has:memberOf.includes(c.id)}));
+-      return `<div class="r160-companies"><label class="r160-search">Find a company<input type="search" data-invite-company-search placeholder="Company name" autocomplete="off"></label><div data-invite-company-list>${rows.length?rows.map(c=>`<div class="tegh-invite-company-row r160-company" data-invite-company-row data-name="${esc(c.name.toLowerCase())}"><label class="srp-check"><input type="checkbox" data-invite-company value="${esc(c.id)}" ${c.has?'disabled':''}><span>${esc(c.name)}</span></label>${c.has?'<span class="srp-status posted">Already has access</span>':`<label>Role<select data-invite-role aria-label="Role in ${esc(c.name)}"><option value="">Choose…</option><option value="admin">Company Admin</option><option value="editor">Editor</option><option value="viewer">Viewer</option></select></label>`}</div>`).join(''):'<p class="srp-muted">You have no companies to share yet.</p>'}</div></div>`};
++      return `<div class="r160-companies"><label class="r160-search">Find a company<input type="search" data-invite-company-search placeholder="Company name" autocomplete="off"></label><div data-invite-company-list>${rows.length?rows.map(c=>`<div class="tegh-invite-company-row r160-company" data-invite-company-row data-name="${esc(c.name.toLowerCase())}"><label class="srp-check"><input type="checkbox" data-invite-company value="${esc(c.id)}" ${c.has?'disabled':''}><span>${esc(c.name)}</span></label>${c.has?'<span class="srp-status posted">Already has access</span>':`<label>Role<select data-invite-role aria-label="Role in ${esc(c.name)}"><option value="">Choose…</option><option value="admin">Company Admin</option><option value="editor">Editor</option><option value="viewer">Viewer</option><option value="stock_keeper">Stock Keeper</option></select></label>`}</div>`).join(''):'<p class="srp-muted">You have no companies to share yet.</p>'}</div></div>`};
+     const wirePicker=root=>{const search=$('[data-invite-company-search]',root);if(search)search.oninput=()=>{const q=search.value.trim().toLowerCase();$$('[data-invite-company-row]',root).forEach(row=>row.hidden=!row.dataset.name.includes(q))};
+       $$('[data-invite-company]',root).forEach(box=>box.onchange=()=>{const sel=box.closest('[data-invite-company-row]').querySelector('[data-invite-role]');if(sel&&box.checked&&!sel.value)sel.value='viewer'})};
+     const assignments=root=>[...$$('[data-invite-company]:checked',root)].map(box=>{const role=box.closest('[data-invite-company-row]').querySelector('[data-invite-role]')?.value;if(!role)throw new Error('Choose a role for every company you selected.');return {companyId:box.value,role}});
+@@ -7330,8 +7356,12 @@ const TeghPortal = (() => {
+             <label>Why are you voiding this?<textarea name="reason" rows="3" minlength="12" maxlength="500" required
+               placeholder="For example: entered twice by mistake, the second copy is being removed."></textarea>
+               <small>At least 12 characters. This is kept with the audit record.</small></label>
++            ${['invoice','bill'].includes(entityType)?`<fieldset class="srp-void-mode" data-r214-void-mode><legend>How should it be voided?</legend>
++              <label><input type="radio" name="mode" value="remove" checked> <span><b>Remove it from the reports</b> — for a document entered by mistake. Earlier reports change.</span></label>
++              <label><input type="radio" name="mode" value="reverse_on_date"> <span><b>Reverse it on a date</b> — the original stays where it was and a reversing entry is posted on the date below. Use this when earlier periods were already reported.</span></label>
++              <label class="srp-void-date">Reversal date<input type="date" name="voidDate" value="${esc(todayIso())}"></label></fieldset>`:''}
+             <label class="srp-void-confirm"><input type="checkbox" name="confirmed" required>
+-              <span>I understand this removes the transaction from the financial reports. The record is kept and can be restored.</span></label>
++              <span>${['invoice','bill'].includes(entityType)?'I understand how this void changes the financial reports. The record is kept in the Day Book and the audit history.':'I understand this removes the transaction from the financial reports. The record is kept and can be restored.'}</span></label>
+             <div class="srp-void-actions">
+               <button type="button" class="srp-secondary" data-void-close>Cancel</button>
+               <button type="submit" class="srp-danger">Void this transaction</button>
+@@ -7348,6 +7378,7 @@ const TeghPortal = (() => {
+       try{
+         const result=await api('voids/apply',{method:'POST',json:{
+           entityType,entityId,reason:form.reason.value.trim(),confirmed:form.confirmed.checked,
++          ...(form.elements.mode&&form.elements.mode.value==='reverse_on_date'?{mode:'reverse_on_date',voidDate:form.elements.voidDate.value}:{}),
+         }});
+         closeVoid();
+         toast('Transaction voided',result.message||'It no longer appears in any financial report.','success');
+@@ -7512,7 +7543,7 @@ const TeghPortal = (() => {
+         </section>
+         <section class="srp-card" style="grid-column:span 8">
+           <section class="r15-access-people"><div class="srp-section-title"><div><h2>People With Access</h2><p>Change a role after the account is active. Suspending or removing access is immediate and does not erase historical accounting activity.</p></div></div>
+-          <div class="srp-table-wrap"><table class="srp-table"><thead><tr><th>User</th><th>Role</th><th>Status</th><th>Last Activity</th><th>Action</th></tr></thead><tbody>${(membersResult.members||[]).map(x=>{const self=x.id===currentUser,ownerProtected=x.role==='owner'&&actor!=='owner',disabled=self||ownerProtected||x.status!=='active';const roleOptions=x.role==='owner'?`<option value="owner" selected>Company Owner</option><option value="admin">Company Admin</option><option value="editor">Editor</option><option value="viewer">Viewer</option>`:`<option value="viewer" ${x.role==='viewer'?'selected':''}>Viewer</option><option value="editor" ${x.role==='editor'?'selected':''}>Editor</option><option value="admin" ${x.role==='admin'?'selected':''}>Company Admin</option>`;const transfer=actor==='owner'&&!self&&x.status==='active'&&x.role!=='owner'?` <button class="srp-btn secondary" data-transfer-owner>Transfer Ownership</button>`:'';return `<tr data-member-id="${esc(x.id)}"><td><b>${esc(x.displayName)}</b><br><small>${esc(x.email)}</small><br><small>Added ${date(x.addedAt)}</small></td><td><select data-role aria-label="Role of ${esc(x.displayName||x.email)}" ${disabled?'disabled':''}>${roleOptions}</select><br><small>${esc(roleLabel(x.role))}</small></td><td><span class="srp-status ${esc(x.status)}">${esc(titleCasePhrase(x.status))}</span>${x.statusReason?`<br><small>${esc(x.statusReason)}</small>`:''}</td><td>${date(x.lastActivity)}</td><td>${self?'<small>Your account</small>':ownerProtected?'<small>Owner protected</small>':x.status==='active'?`<button class="srp-btn secondary" data-suspend>Suspend</button> <button class="srp-btn danger" data-remove>Remove</button>${transfer}`:x.status==='suspended'?'<button class="srp-btn" data-reactivate>Reactivate</button> <button class="srp-btn danger" data-remove>Remove</button>':'<small>Access removed · send a new setup email to restore access</small>'}</td></tr>`}).join('')||'<tr><td colspan="5" class="srp-empty">No company users.</td></tr>'}</tbody></table></div>
++          <div class="srp-table-wrap"><table class="srp-table"><thead><tr><th>User</th><th>Role</th><th>Status</th><th>Last Activity</th><th>Action</th></tr></thead><tbody>${(membersResult.members||[]).map(x=>{const self=x.id===currentUser,ownerProtected=x.role==='owner'&&actor!=='owner',disabled=self||ownerProtected||x.status!=='active';const roleOptions=x.role==='owner'?`<option value="owner" selected>Company Owner</option><option value="admin">Company Admin</option><option value="editor">Editor</option><option value="viewer">Viewer</option><option value="stock_keeper">Stock Keeper</option>`:`<option value="viewer" ${x.role==='viewer'?'selected':''}>Viewer</option><option value="editor" ${x.role==='editor'?'selected':''}>Editor</option><option value="admin" ${x.role==='admin'?'selected':''}>Company Admin</option>`;const transfer=actor==='owner'&&!self&&x.status==='active'&&x.role!=='owner'?` <button class="srp-btn secondary" data-transfer-owner>Transfer Ownership</button>`:'';return `<tr data-member-id="${esc(x.id)}"><td><b>${esc(x.displayName)}</b><br><small>${esc(x.email)}</small><br><small>Added ${date(x.addedAt)}</small></td><td><select data-role aria-label="Role of ${esc(x.displayName||x.email)}" ${disabled?'disabled':''}>${roleOptions}</select><br><small>${esc(roleLabel(x.role))}</small></td><td><span class="srp-status ${esc(x.status)}">${esc(titleCasePhrase(x.status))}</span>${x.statusReason?`<br><small>${esc(x.statusReason)}</small>`:''}</td><td>${date(x.lastActivity)}</td><td>${self?'<small>Your account</small>':ownerProtected?'<small>Owner protected</small>':x.status==='active'?`<button class="srp-btn secondary" data-suspend>Suspend</button> <button class="srp-btn danger" data-remove>Remove</button>${transfer}`:x.status==='suspended'?'<button class="srp-btn" data-reactivate>Reactivate</button> <button class="srp-btn danger" data-remove>Remove</button>':'<small>Access removed · send a new setup email to restore access</small>'}</td></tr>`}).join('')||'<tr><td colspan="5" class="srp-empty">No company users.</td></tr>'}</tbody></table></div>
+           </section><section class="r15-access-history"><h2>Account Setup History</h2>
+           <div class="srp-table-wrap"><table class="srp-table"><thead><tr><th>Email / details</th><th>Access</th><th>Status</th><th>Action</th></tr></thead><tbody>${(invitesResult.invitations||[]).length?invitesResult.invitations.map(x=>`<tr data-id="${esc(x.id)}"><td>${esc(x.email)}<details><summary>Setup details</summary><p>Invited by ${esc(x.invitedBy||'—')}</p><p>Sent ${date(x.lastSentAt||x.createdAt)}</p><p>Accepted ${x.acceptedAt?date(x.acceptedAt):'—'}</p><p>Link expires ${date(x.expiresAt)}</p></details></td><td title="${esc(roleLabel(x.role))}">${x.scope==='workspace'?'Independent account':esc(titleCasePhrase(x.role))}</td><td><span class="srp-status ${esc(x.status)}">${esc(titleCasePhrase(x.status))}</span></td><td>${x.status==='pending'?'<button class="srp-btn secondary" data-resend>Resend</button> <button class="srp-btn danger" data-revoke>Cancel</button>':'—'}</td></tr>`).join(''):'<tr><td colspan="4" class="srp-empty">No account setup emails.</td></tr>'}</tbody></table></div>
+         </section></section>
+@@ -9738,6 +9769,7 @@ const TeghPortal = (() => {
+     openJournalEntry,openInterbankJournal,openReportsDashboard,openBankReconciliationCompletion,openBankReconciliationReport,openDocumentEditor,openDocumentView,openGifiReport,openDayBook,openIndiaMasters,openGstSummary,openGstReturns,openIndiaPayroll,openIndiaGstSetup,openIndiaTaxSetup,openIndiaPayrollSetup,openIndiaTds,openIndiaHome,openIndiaHelp,openCompanyDetails,openCompanySetup,openCustomers,
+     openGuidedStatements,openGuidedMapping,openConnectAccountant,
+     openTradeDocuments, // R213
++    openInventory,openInventoryReport, // R214
+     quickActions:quickActionService
+   };
+ })();
+diff --git a/assets/tegh-preflight-v5990.js b/assets/tegh-preflight-v5990.js
+index def0404..563b5f3 100644
+--- a/assets/tegh-preflight-v5990.js
++++ b/assets/tegh-preflight-v5990.js
+@@ -44,7 +44,7 @@
+     // R141: invitation and password-reset tokens arrive after '#'.
+     new URLSearchParams((location.hash || '').replace(/^#/, '')).forEach((value, key) => { if (['accountSetup','passwordReset'].includes(key) && !params.has(key)) params.set(key, value); });
+     const version = '5990';
+-    const assetRevision = '5990-r213-documents';
++    const assetRevision = '5990-r214-review';
+     const signedOut = params.get('signed-out') === '1';
+     if (signedOut) {
+       document.documentElement.dataset.signedOut = '1';
+diff --git a/assets/tegh-professional-output-v5990.js b/assets/tegh-professional-output-v5990.js
+index 8da5e81..306e84a 100644
+--- a/assets/tegh-professional-output-v5990.js
++++ b/assets/tegh-professional-output-v5990.js
+@@ -161,7 +161,7 @@
+     'financial-profit-loss':'profit-loss','financial-balance-sheet':'balance-sheet','financial-trial-balance':'trial-balance','trial-balance-general-ledger':'trial-balance','trial-balance-receivables':'ar-trial-balance','trial-balance-payables':'ap-trial-balance',
+     'cash-flow':'cash-flow','day-book':'day-book','report-general-ledger':'general-ledger','gl-account-ledger':'gl-account-ledger','advanced-budgets':'budget-vs-actual','advanced-assets':'fixed-assets','cash-forecast':'cash-forecast',
+     'report-audit-trail':'audit-history','report-tax-summary':'tax-summary','report-currency-exposure':'currency-exposure','report-bank-reconciliation':'reconciliation-summary',
+-    'report-invoice-register':'invoice-register','report-document-register':'document-register','report-bill-register':'bill-register','report-expense-register':'expense-register','report-bank-transactions':'bank-transactions','report-bank-general-ledger':'bank-general-ledger',
++    'report-invoice-register':'invoice-register','report-document-register':'document-register','report-inventory-valuation':'inventory-valuation','report-inventory-movements':'inventory-movements','report-inventory-cogs':'inventory-cogs','report-bill-register':'bill-register','report-expense-register':'expense-register','report-bank-transactions':'bank-transactions','report-bank-general-ledger':'bank-general-ledger',
+     'invoices':'invoice-register','bills':'bill-register','expenses':'expense-register','customers':'customer-directory','vendors':'vendor-directory',
+     'ledger-customer':'customer-ledger','ledger-vendor':'vendor-ledger','ar-aging':'ar-ageing','ap-aging':'ap-ageing','aging-ar':'ar-ageing','aging-ap':'ap-ageing',
+     'report-customer-balances':'customer-balances','report-vendor-balances':'vendor-balances','payroll-history':'payroll-runs','payroll-runs':'payroll-runs','inventory':'inventory',

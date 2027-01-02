@@ -1,0 +1,42 @@
+--- a/api/site_settings_r174.php
++++ b/api/site_settings_r174.php
+@@ -104,7 +104,7 @@
+ 
+ function r174_defaults(string $group): array
+ {
+-    if ($group === 'release') return ['stage' => 'beta', 'newDashboard' => 'off', 'worldCurrencies' => 'off', 'editIssuedInvoices' => 'off', 'reportBuilder' => 'off', 'indiaEdition' => 'off'];
++    if ($group === 'release') return ['stage' => 'beta', 'newDashboard' => 'off', 'worldCurrencies' => 'off', 'editIssuedInvoices' => 'off', 'reportBuilder' => 'off', 'indiaEdition' => 'off', 'screenBlocks' => 'everyone'];
+     if ($group === 'labels') {
+         $notice = mb_substr(trim((string)(config('app.beta_notice') ?? '')), 0, 300);
+         return ['noticeEnabled' => $notice !== '', 'noticeLabel' => 'Private beta · sample data only', 'noticeText' => $notice,
+@@ -161,9 +161,18 @@
+         'reportBuilder' => in_array($rb = (string)(r174_group('release')['value']['reportBuilder'] ?? 'off'), ['off', 'owner', 'everyone'], true) ? $rb : 'off',
+         // IN-1: who can choose the India edition at sign-in.
+         'indiaEdition' => in_array($ie = (string)(r174_group('release')['value']['indiaEdition'] ?? 'off'), ['off', 'owner', 'everyone'], true) ? $ie : 'off',
++        // P3 (Q6): screens drawn with the shared building blocks (on for everyone unless switched back).
++        'screenBlocks' => p3_screen_blocks_mode(),
+     ];
+ }
+ 
++/** P3 (Q6): off, owner (platform owner only) or everyone; a saved release group without the key means everyone. */
++function p3_screen_blocks_mode(): string
++{
++    $mode = (string)(r174_group('release')['value']['screenBlocks'] ?? 'everyone');
++    return in_array($mode, ['off', 'owner', 'everyone'], true) ? $mode : 'everyone';
++}
++
+ /** R177: off, owner (platform owner only) or everyone. */
+ function r177_new_dashboard_mode(): string
+ {
+@@ -318,7 +327,10 @@
+         // IN-1: who can choose the India edition at sign-in. Left out: keep the current choice.
+         $india = $value['indiaEdition'] ?? (string)(r174_group('release')['value']['indiaEdition'] ?? 'off');
+         if (!in_array($india, ['off', 'owner', 'everyone'], true)) fail('Choose who can use the India edition: off, platform owner only, or everyone.', 422, 'site_settings_invalid');
+-        return ['stage' => $stage, 'newDashboard' => $dash, 'worldCurrencies' => $world, 'editIssuedInvoices' => $edit, 'reportBuilder' => $builder, 'indiaEdition' => $india];
++        // P3 (Q6): who sees screens drawn with the shared building blocks; off = every screen uses its old drawing. Left out: keep the current choice.
++        $blocks = $value['screenBlocks'] ?? p3_screen_blocks_mode();
++        if (!in_array($blocks, ['off', 'owner', 'everyone'], true)) fail('Choose who sees screens drawn with the shared building blocks: off, platform owner only, or everyone.', 422, 'site_settings_invalid');
++        return ['stage' => $stage, 'newDashboard' => $dash, 'worldCurrencies' => $world, 'editIssuedInvoices' => $edit, 'reportBuilder' => $builder, 'indiaEdition' => $india, 'screenBlocks' => $blocks];
+     }
+     if ($group === 'labels') {
+         $out = [

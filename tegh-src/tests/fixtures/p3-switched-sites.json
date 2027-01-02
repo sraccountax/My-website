@@ -1,0 +1,870 @@
+{
+ "note": "P3 switched sites as they were before the screenBlocks switch was removed (Stage 4, 29 Dec 2026): ${uiBlocksOn()?<shared part>:`<old markup>`}. tests/ui-blocks.test.mjs checks that each shared part still draws exactly its old markup.",
+ "sites": [
+  {
+   "file": "banking/0144-bankLedgerMulti.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"From\",`<input name=\"start\" type=\"date\" value=\"${esc(start)}\" required>`):`<label>From<input name=\"start\" type=\"date\" value=\"${esc(start)}\" required></label>`}"
+  },
+  {
+   "file": "banking/0144-bankLedgerMulti.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"To\",`<input name=\"end\" type=\"date\" value=\"${esc(end)}\" required>`):`<label>To<input name=\"end\" type=\"date\" value=\"${esc(end)}\" required></label>`}"
+  },
+  {
+   "file": "banking/0146-reconciliationDetailExportModel.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Financial account\",`<select name=\"bankAccountId\" required>${accountOptions()}</select>`,\"grow\"):`<label class=\"grow\">Financial account<select name=\"bankAccountId\" required>${accountOptions()}</select></label>`}"
+  },
+  {
+   "file": "banking/0146-reconciliationDetailExportModel.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"From\",`<input type=\"date\" name=\"start\" value=\"${esc(state.start)}\" required>`):`<label>From<input type=\"date\" name=\"start\" value=\"${esc(state.start)}\" required></label>`}"
+  },
+  {
+   "file": "banking/0146-reconciliationDetailExportModel.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"To\",`<input type=\"date\" name=\"end\" value=\"${esc(state.end)}\" required>`):`<label>To<input type=\"date\" name=\"end\" value=\"${esc(state.end)}\" required></label>`}"
+  },
+  {
+   "file": "banking/0148-bankReportReturn.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"From\",`<input name=\"start\" type=\"date\" value=\"${esc(start)}\" required>`):`<label>From<input name=\"start\" type=\"date\" value=\"${esc(start)}\" required></label>`}"
+  },
+  {
+   "file": "banking/0148-bankReportReturn.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"To\",`<input name=\"end\" type=\"date\" value=\"${esc(end)}\" required>`):`<label>To<input name=\"end\" type=\"date\" value=\"${esc(end)}\" required></label>`}"
+  },
+  {
+   "file": "banking/0254-teghBankMutation.js",
+   "kind": "range",
+   "text": "${uiBlocksOn()?uiDateRange({start:from,end:to,required:false,startName:'from',endName:'to'}):`<label>From<input name=\"from\" type=\"date\" value=\"${esc(from)}\"></label><label>To<input name=\"to\" type=\"date\" value=\"${esc(to)}\"></label>`}"
+  },
+  {
+   "file": "banking/0254-teghBankMutation.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Completed Tegh workbook (.xlsx)\",`<input type=\"file\" name=\"file\" accept=\".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet\" required>`):`<label>Completed Tegh workbook (.xlsx)<input type=\"file\" name=\"file\" accept=\".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet\" required></label>`}"
+  },
+  {
+   "file": "banking/0258-openBankReconciliationCompletion.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Period start\",`<input type=\"date\" name=\"start\" value=\"${esc(start)}\" required>`):`<label>Period start<input type=\"date\" name=\"start\" value=\"${esc(start)}\" required></label>`}"
+  },
+  {
+   "file": "banking/0258-openBankReconciliationCompletion.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Period end\",`<input type=\"date\" name=\"end\" value=\"${esc(end)}\" required>`):`<label>Period end<input type=\"date\" name=\"end\" value=\"${esc(end)}\" required></label>`}"
+  },
+  {
+   "file": "banking/0260-openLegacyBankReconciliation.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"From\",`<input type=\"date\" name=\"start\" value=\"${esc(start)}\" required>`):`<label>From<input type=\"date\" name=\"start\" value=\"${esc(start)}\" required></label>`}"
+  },
+  {
+   "file": "banking/0260-openLegacyBankReconciliation.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"To\",`<input type=\"date\" name=\"end\" value=\"${esc(end)}\" required>`):`<label>To<input type=\"date\" name=\"end\" value=\"${esc(end)}\" required></label>`}"
+  },
+  {
+   "file": "banking/0260-openLegacyBankReconciliation.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"General Ledger Account\",`<select name=\"accountId\" required><option value=\"\">Choose a General Ledger account</option>${accountOptions()}</select>`,\"full\"):`<label class=\"full\">General Ledger Account<select name=\"accountId\" required><option value=\"\">Choose a General Ledger account</option>${accountOptions()}</select></label>`}"
+  },
+  {
+   "file": "banking/0266-openInterbankJournal.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"To (money arrives)\",`<select name=\"to\" required><option value=\"\">Choose the account</option>${opts('')}</select>`):`<label>To (money arrives)<select name=\"to\" required><option value=\"\">Choose the account</option>${opts('')}</select></label>`}"
+  },
+  {
+   "file": "banking/0266-openInterbankJournal.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Memo\",`<input name=\"memo\" maxlength=\"400\" placeholder=\"For example: Move funds to savings\" required>`,\"full\"):`<label class=\"full\">Memo<input name=\"memo\" maxlength=\"400\" placeholder=\"For example: Move funds to savings\" required></label>`}"
+  },
+  {
+   "file": "banking/0296-r182AddBankTransaction.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Amount\",`<input name=\"amount\" type=\"number\" inputmode=\"decimal\" min=\"0.01\" step=\"0.01\" required placeholder=\"0.00\">`):`<label>Amount<input name=\"amount\" type=\"number\" inputmode=\"decimal\" min=\"0.01\" step=\"0.01\" required placeholder=\"0.00\"></label>`}"
+  },
+  {
+   "file": "banking/0296-r182AddBankTransaction.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Date\",`<input name=\"date\" type=\"date\" value=\"${esc(todayIso())}\" max=\"${esc(todayIso())}\" required>`):`<label>Date<input name=\"date\" type=\"date\" value=\"${esc(todayIso())}\" max=\"${esc(todayIso())}\" required></label>`}"
+  },
+  {
+   "file": "banking/0296-r182AddBankTransaction.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Description\",`<input name=\"description\" maxlength=\"500\" required placeholder=\"e.g. Office rent – Main St\">`,\"full\"):`<label class=\"full\">Description<input name=\"description\" maxlength=\"500\" required placeholder=\"e.g. Office rent – Main St\"></label>`}"
+  },
+  {
+   "file": "banking/0296-r182AddBankTransaction.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Description\",`<input name=\"description\" maxlength=\"500\" required value=\"${esc(row.description||'')}\">`,\"full\"):`<label class=\"full\">Description<input name=\"description\" maxlength=\"500\" required value=\"${esc(row.description||'')}\"></label>`}"
+  },
+  {
+   "file": "banking/0296-r182AddBankTransaction.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Amount\",`<input name=\"amount\" type=\"number\" inputmode=\"decimal\" min=\"0.01\" step=\"0.01\" required value=\"${esc(abs)}\">`):`<label>Amount<input name=\"amount\" type=\"number\" inputmode=\"decimal\" min=\"0.01\" step=\"0.01\" required value=\"${esc(abs)}\"></label>`}"
+  },
+  {
+   "file": "banking/0296-r182AddBankTransaction.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Date\",`<input name=\"date\" type=\"date\" value=\"${esc(day)}\" max=\"${esc(todayIso())}\" required>`):`<label>Date<input name=\"date\" type=\"date\" value=\"${esc(day)}\" max=\"${esc(todayIso())}\" required></label>`}"
+  },
+  {
+   "file": "banking/0296-r182AddBankTransaction.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Description\",`<input name=\"description\" maxlength=\"500\" required value=\"${esc(tx.description||'')}\">`,\"full\"):`<label class=\"full\">Description<input name=\"description\" maxlength=\"500\" required value=\"${esc(tx.description||'')}\"></label>`}"
+  },
+  {
+   "file": "banking/0353-openAdvancedReconciliation.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Period start\",`<input type=\"date\" name=\"periodStart\" value=\"${esc(context.periodStart||new Date().toISOString().slice(0,8)+'01')}\" required>`):`<label>Period start<input type=\"date\" name=\"periodStart\" value=\"${esc(context.periodStart||new Date().toISOString().slice(0,8)+'01')}\" required></label>`}"
+  },
+  {
+   "file": "banking/0353-openAdvancedReconciliation.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Period end\",`<input type=\"date\" name=\"periodEnd\" value=\"${esc(context.periodEnd||todayIso())}\" required>`):`<label>Period end<input type=\"date\" name=\"periodEnd\" value=\"${esc(context.periodEnd||todayIso())}\" required></label>`}"
+  },
+  {
+   "file": "canada/0241-openSalesTaxRates.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Name\",`<input name=\"label\" maxlength=\"80\" required value=\"${esc(editing?.label||'')}\">`):`<label>Name<input name=\"label\" maxlength=\"80\" required value=\"${esc(editing?.label||'')}\"></label>`}"
+  },
+  {
+   "file": "canada/0241-openSalesTaxRates.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Effective from\",`<input name=\"effectiveFrom\" type=\"date\" required value=\"${esc(editing?.effectiveFrom||todayIso())}\">`):`<label>Effective from<input name=\"effectiveFrom\" type=\"date\" required value=\"${esc(editing?.effectiveFrom||todayIso())}\"></label>`}"
+  },
+  {
+   "file": "canada/0241-openSalesTaxRates.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Reason for using this rate\",`<input name=\"reason\" minlength=\"12\" maxlength=\"500\" required value=\"${esc(editing?.reason||'')}\">`,\"full\"):`<label class=\"full\">Reason for using this rate<input name=\"reason\" minlength=\"12\" maxlength=\"500\" required value=\"${esc(editing?.reason||'')}\"></label>`}"
+  },
+  {
+   "file": "canada/0274-gifiWholeDollars.js",
+   "kind": "range",
+   "text": "${uiBlocksOn()?uiDateRange({start:range.start,end:range.end,required:false}):`<label>From<input name=\"start\" type=\"date\" value=\"${esc(range.start)}\"></label><label>To<input name=\"end\" type=\"date\" value=\"${esc(range.end)}\"></label>`}"
+  },
+  {
+   "file": "core/0226-openQuickEntityPopup.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Unit Price\",`<input name=\"unitPrice\" type=\"number\" min=\"0\" step=\"0.01\" value=\"0.00\" required>`):`<label>Unit Price<input name=\"unitPrice\" type=\"number\" min=\"0\" step=\"0.01\" value=\"0.00\" required></label>`}"
+  },
+  {
+   "file": "core/0251-openPayments.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Application date\",`<input name=\"applicationDate\" type=\"date\" value=\"${todayIso()}\" min=\"${esc(payment.date)}\" max=\"${todayIso()}\" required>`):`<label>Application date<input name=\"applicationDate\" type=\"date\" value=\"${todayIso()}\" min=\"${esc(payment.date)}\" max=\"${todayIso()}\" required></label>`}"
+  },
+  {
+   "file": "india/0187-openGstSummary.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"From\",`<input type=\"date\" name=\"from\" value=\"${esc(st.from)}\" required>`):`<label>From<input type=\"date\" name=\"from\" value=\"${esc(st.from)}\" required></label>`}"
+  },
+  {
+   "file": "india/0187-openGstSummary.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"To\",`<input type=\"date\" name=\"to\" value=\"${esc(st.to)}\" required>`):`<label>To<input type=\"date\" name=\"to\" value=\"${esc(st.to)}\" required></label>`}"
+  },
+  {
+   "file": "india/0187-openGstSummary.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Financial year\",`<input name=\"fy\" value=\"${esc(fy(st.period))}\" pattern=\"20[0-9]{2}-[0-9]{2}\" required>`):`<label>Financial year<input name=\"fy\" value=\"${esc(fy(st.period))}\" pattern=\"20[0-9]{2}-[0-9]{2}\" required></label>`}"
+  },
+  {
+   "file": "india/0187-openGstSummary.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Return period\",`<input type=\"month\" name=\"period\" value=\"${esc(st.period)}\" required>`):`<label>Return period<input type=\"month\" name=\"period\" value=\"${esc(st.period)}\" required></label>`}"
+  },
+  {
+   "file": "india/0188-r196Rupees.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"From \",`<input type=\"date\" name=\"effectiveFrom\" value=\"${esc(g.effectiveFrom)}\" required>`,\"r196-inline\"):`<label class=\"r196-inline\">From <input type=\"date\" name=\"effectiveFrom\" value=\"${esc(g.effectiveFrom)}\" required></label>`}"
+  },
+  {
+   "file": "india/0188-r196Rupees.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"From \",`<input type=\"date\" name=\"effectiveFrom\" value=\"${esc(s.effectiveFrom)}\" required>`,\"r196-inline\"):`<label class=\"r196-inline\">From <input type=\"date\" name=\"effectiveFrom\" value=\"${esc(s.effectiveFrom)}\" required></label>`}"
+  },
+  {
+   "file": "india/0188-r196Rupees.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Name\",`<input name=\"name\" value=\"${esc(e.name)}\" required autocomplete=\"off\">`):`<label>Name<input name=\"name\" value=\"${esc(e.name)}\" required autocomplete=\"off\"></label>`}"
+  },
+  {
+   "file": "india/0188-r196Rupees.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Date of joining\",`<input type=\"date\" name=\"dateOfJoining\" value=\"${esc(e.dateOfJoining)}\" required>`):`<label>Date of joining<input type=\"date\" name=\"dateOfJoining\" value=\"${esc(e.dateOfJoining)}\" required></label>`}"
+  },
+  {
+   "file": "india/0190-openIndiaPayroll.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Effective from\",`<input type=\"date\" name=\"effectiveFrom\" value=\"${esc(cur?.effectiveFrom||emp.dateOfJoining||todayIso())}\" required>`):`<label>Effective from<input type=\"date\" name=\"effectiveFrom\" value=\"${esc(cur?.effectiveFrom||emp.dateOfJoining||todayIso())}\" required></label>`}"
+  },
+  {
+   "file": "india/0190-openIndiaPayroll.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Month\",`<input type=\"month\" name=\"period\" value=\"${esc(st.period)}\" required>`):`<label>Month<input type=\"month\" name=\"period\" value=\"${esc(st.period)}\" required></label>`}"
+  },
+  {
+   "file": "india/0190-openIndiaPayroll.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Pay date\",`<input type=\"date\" name=\"payDate\" value=\"${esc(todayIso())}\" required>`):`<label>Pay date<input type=\"date\" name=\"payDate\" value=\"${esc(todayIso())}\" required></label>`}"
+  },
+  {
+   "file": "india/0190-openIndiaPayroll.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"From\",`<input type=\"date\" name=\"from\" value=\"${esc(st.from)}\" required>`):`<label>From<input type=\"date\" name=\"from\" value=\"${esc(st.from)}\" required></label>`}"
+  },
+  {
+   "file": "india/0190-openIndiaPayroll.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"To\",`<input type=\"date\" name=\"to\" value=\"${esc(st.to)}\" required>`):`<label>To<input type=\"date\" name=\"to\" value=\"${esc(st.to)}\" required></label>`}"
+  },
+  {
+   "file": "india/0190-openIndiaPayroll.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"From\",`<input type=\"date\" name=\"from\" value=\"${esc(st.from)}\" required>`):`<label>From<input type=\"date\" name=\"from\" value=\"${esc(st.from)}\" required></label>`}"
+  },
+  {
+   "file": "india/0190-openIndiaPayroll.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"To\",`<input type=\"date\" name=\"to\" value=\"${esc(st.to)}\" required>`):`<label>To<input type=\"date\" name=\"to\" value=\"${esc(st.to)}\" required></label>`}"
+  },
+  {
+   "file": "inventory/0153-inventoryModuleAllowed.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"As of\",`<input name=\"asOf\" type=\"date\" value=\"${esc(st.asOf)}\" required>`):`<label>As of<input name=\"asOf\" type=\"date\" value=\"${esc(st.asOf)}\" required></label>`}"
+  },
+  {
+   "file": "inventory/0153-inventoryModuleAllowed.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"From\",`<input name=\"start\" type=\"date\" value=\"${esc(st.start)}\" required>`):`<label>From<input name=\"start\" type=\"date\" value=\"${esc(st.start)}\" required></label>`}"
+  },
+  {
+   "file": "inventory/0153-inventoryModuleAllowed.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"To\",`<input name=\"end\" type=\"date\" value=\"${esc(st.end)}\" required>`):`<label>To<input name=\"end\" type=\"date\" value=\"${esc(st.end)}\" required></label>`}"
+  },
+  {
+   "file": "ledger/0247-accountingNotePdf.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Vendor invoice number\",`<input name=\"number\" value=\"${esc(state.number)}\" maxlength=\"60\" required ${dis}>`):`<label>Vendor invoice number<input name=\"number\" value=\"${esc(state.number)}\" maxlength=\"60\" required ${dis}></label>`}"
+  },
+  {
+   "file": "ledger/0247-accountingNotePdf.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Due date\",`<input name=\"dueDate\" type=\"date\" value=\"${esc(state.dueDate)}\" min=\"${esc(state.date)}\" required ${state.status==='issued'?'':dis}>`):`<label>Due date<input name=\"dueDate\" type=\"date\" value=\"${esc(state.dueDate)}\" min=\"${esc(state.date)}\" required ${state.status==='issued'?'':dis}></label>`}"
+  },
+  {
+   "file": "ledger/0247-accountingNotePdf.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Note date\",`<input name=\"date\" type=\"date\" min=\"${esc(sourceDate(source)||w.organization?.booksStartDate||'')}\" max=\"${todayIso()}\" value=\"${esc(state.date)}\" required>`):`<label>Note date<input name=\"date\" type=\"date\" min=\"${esc(sourceDate(source)||w.organization?.booksStartDate||'')}\" max=\"${todayIso()}\" value=\"${esc(state.date)}\" required></label>`}"
+  },
+  {
+   "file": "ledger/0247-accountingNotePdf.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Refund reference\",`<input name=\"reference\" maxlength=\"120\" required>`):`<label>Refund reference<input name=\"reference\" maxlength=\"120\" required></label>`}"
+  },
+  {
+   "file": "ledger/0269-r187InstallQuickAdd.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Journal File\",`<input type=\"file\" name=\"file\" accept=\".csv,.xlsx,.xls\" required>`,\"full\"):`<label class=\"full\">Journal File<input type=\"file\" name=\"file\" accept=\".csv,.xlsx,.xls\" required></label>`}"
+  },
+  {
+   "file": "ledger/0269-r187InstallQuickAdd.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Journal Date\",`<input name=\"date\" type=\"date\" value=\"${esc(p.date||todayIso())}\" required>`):`<label>Journal Date<input name=\"date\" type=\"date\" value=\"${esc(p.date||todayIso())}\" required></label>`}"
+  },
+  {
+   "file": "ledger/0269-r187InstallQuickAdd.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Memo\",`<input name=\"memo\" value=\"${esc(p.memo||'')}\" required maxlength=\"500\">`):`<label>Memo<input name=\"memo\" value=\"${esc(p.memo||'')}\" required maxlength=\"500\"></label>`}"
+  },
+  {
+   "file": "payroll-canada/0063-PAYROLL_SUPPORT_NOTICE.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Verification reference\",`<input name=\"reference\" maxlength=\"200\" autocomplete=\"off\" required placeholder=\"Example: PDOC checked 2026-07-21 · SR\">`):`<label>Verification reference<input name=\"reference\" maxlength=\"200\" autocomplete=\"off\" required placeholder=\"Example: PDOC checked 2026-07-21 · SR\"></label>`}"
+  },
+  {
+   "file": "payroll-canada/0272-openPayrollQuickCalculator.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Employee Name\",`<input name=\"name\" value=\"Employee ${index}\" required maxlength=\"120\">`):`<label>Employee Name<input name=\"name\" value=\"Employee ${index}\" required maxlength=\"120\"></label>`}"
+  },
+  {
+   "file": "payroll-canada/0272-openPayrollQuickCalculator.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Gross Pay\",`<input name=\"gross\" type=\"number\" min=\"0.01\" step=\"0.01\" required>`):`<label>Gross Pay<input name=\"gross\" type=\"number\" min=\"0.01\" step=\"0.01\" required></label>`}"
+  },
+  {
+   "file": "payroll-canada/0272-openPayrollQuickCalculator.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Period End\",`<input name=\"periodEnd\" type=\"date\" required>`):`<label>Period End<input name=\"periodEnd\" type=\"date\" required></label>`}"
+  },
+  {
+   "file": "payroll-canada/0272-openPayrollQuickCalculator.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Payment Date\",`<input name=\"paymentDate\" type=\"date\" value=\"${todayIso()}\" required>`):`<label>Payment Date<input name=\"paymentDate\" type=\"date\" value=\"${todayIso()}\" required></label>`}"
+  },
+  {
+   "file": "payroll-canada/0272-openPayrollQuickCalculator.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Income Tax\",`<input name=\"employeeTax\" type=\"number\" min=\"0\" step=\"0.01\" value=\"0\" required>`):`<label>Income Tax<input name=\"employeeTax\" type=\"number\" min=\"0\" step=\"0.01\" value=\"0\" required></label>`}"
+  },
+  {
+   "file": "payroll-canada/0272-openPayrollQuickCalculator.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"CPP / CPP2\",`<input name=\"cpp\" type=\"number\" min=\"0\" step=\"0.01\" value=\"0\" required>`):`<label>CPP / CPP2<input name=\"cpp\" type=\"number\" min=\"0\" step=\"0.01\" value=\"0\" required></label>`}"
+  },
+  {
+   "file": "payroll-canada/0272-openPayrollQuickCalculator.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"EI\",`<input name=\"ei\" type=\"number\" min=\"0\" step=\"0.01\" value=\"0\" required>`):`<label>EI<input name=\"ei\" type=\"number\" min=\"0\" step=\"0.01\" value=\"0\" required></label>`}"
+  },
+  {
+   "file": "payroll-canada/0272-openPayrollQuickCalculator.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"First Name\",`<input name=\"firstName\" value=\"${esc(editing?.firstName||'')}\" required>`):`<label>First Name<input name=\"firstName\" value=\"${esc(editing?.firstName||'')}\" required></label>`}"
+  },
+  {
+   "file": "payroll-canada/0272-openPayrollQuickCalculator.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Last Name\",`<input name=\"lastName\" value=\"${esc(editing?.lastName||'')}\" required>`):`<label>Last Name<input name=\"lastName\" value=\"${esc(editing?.lastName||'')}\" required></label>`}"
+  },
+  {
+   "file": "payroll-canada/0272-openPayrollQuickCalculator.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Province of Employment\",`<input name=\"provinceOfEmployment\" value=\"${esc(editing?.provinceOfEmployment||w.organization?.province||'ON')}\" maxlength=\"2\" required>`):`<label>Province of Employment<input name=\"provinceOfEmployment\" value=\"${esc(editing?.provinceOfEmployment||w.organization?.province||'ON')}\" maxlength=\"2\" required></label>`}"
+  },
+  {
+   "file": "payroll-canada/0272-openPayrollQuickCalculator.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Province of Residence\",`<input name=\"provinceOfResidence\" value=\"${esc(editing?.provinceOfResidence||w.organization?.province||'ON')}\" maxlength=\"2\" required>`):`<label>Province of Residence<input name=\"provinceOfResidence\" value=\"${esc(editing?.provinceOfResidence||w.organization?.province||'ON')}\" maxlength=\"2\" required></label>`}"
+  },
+  {
+   "file": "payroll-canada/0272-openPayrollQuickCalculator.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Hire Date\",`<input name=\"hireDate\" type=\"date\" value=\"${esc(editing?.hireDate||todayIso())}\" required>`):`<label>Hire Date<input name=\"hireDate\" type=\"date\" value=\"${esc(editing?.hireDate||todayIso())}\" required></label>`}"
+  },
+  {
+   "file": "payroll-canada/0272-openPayrollQuickCalculator.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Period Start\",`<input name=\"periodStart\" type=\"date\" value=\"${esc(initialStart)}\" required>`):`<label>Period Start<input name=\"periodStart\" type=\"date\" value=\"${esc(initialStart)}\" required></label>`}"
+  },
+  {
+   "file": "payroll-canada/0272-openPayrollQuickCalculator.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Period End\",`<input name=\"periodEnd\" type=\"date\" value=\"${esc(initialEnd)}\" required>`):`<label>Period End<input name=\"periodEnd\" type=\"date\" value=\"${esc(initialEnd)}\" required></label>`}"
+  },
+  {
+   "file": "payroll-canada/0272-openPayrollQuickCalculator.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Pay Date\",`<input name=\"payDate\" type=\"date\" value=\"${esc(initialEnd)}\" required>`):`<label>Pay Date<input name=\"payDate\" type=\"date\" value=\"${esc(initialEnd)}\" required></label>`}"
+  },
+  {
+   "file": "payroll-canada/0272-openPayrollQuickCalculator.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Period Start\",`<input name=\"periodStart\" type=\"date\" value=\"${esc(run.periodStart)}\" required>`):`<label>Period Start<input name=\"periodStart\" type=\"date\" value=\"${esc(run.periodStart)}\" required></label>`}"
+  },
+  {
+   "file": "payroll-canada/0272-openPayrollQuickCalculator.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Period End\",`<input name=\"periodEnd\" type=\"date\" value=\"${esc(run.periodEnd)}\" required>`):`<label>Period End<input name=\"periodEnd\" type=\"date\" value=\"${esc(run.periodEnd)}\" required></label>`}"
+  },
+  {
+   "file": "payroll-canada/0272-openPayrollQuickCalculator.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Pay Date\",`<input name=\"payDate\" type=\"date\" value=\"${esc(run.payDate)}\" required>`):`<label>Pay Date<input name=\"payDate\" type=\"date\" value=\"${esc(run.payDate)}\" required></label>`}"
+  },
+  {
+   "file": "payroll-canada/0281-openPayrollHistory.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Evidence note\",`<input data-verification-note maxlength=\"1000\" placeholder=\"Source, tax year, claim code and assumptions\" required>`,\"full\"):`<label class=\"full\">Evidence note<input data-verification-note maxlength=\"1000\" placeholder=\"Source, tax year, claim code and assumptions\" required></label>`}"
+  },
+  {
+   "file": "payroll-world/0189-openWorldPayroll.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Type\",`<select name=\"kind\" required ${editing?'disabled':''}><option value=\"earning\"${c.kind==='earning'?' selected':''}>Earning (adds to gross pay)</option><option value=\"deduction\"${c.kind==='deduction'?' selected':''}>Deduction (taken from gross pay)</option><option value=\"employer\"${c.kind==='employer'?' selected':''}>Employer contribution (cost, not deducted)</option></select>`):`<label>Type<select name=\"kind\" required ${editing?'disabled':''}><option value=\"earning\"${c.kind==='earning'?' selected':''}>Earning (adds to gross pay)</option><option value=\"deduction\"${c.kind==='deduction'?' selected':''}>Deduction (taken from gross pay)</option><option value=\"employer\"${c.kind==='employer'?' selected':''}>Employer contribution (cost, not deducted)</option></select></label>`}"
+  },
+  {
+   "file": "payroll-world/0189-openWorldPayroll.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Category\",`<select name=\"category\" required>${catOptions(c.kind,c.category)}</select>`):`<label>Category<select name=\"category\" required>${catOptions(c.kind,c.category)}</select></label>`}"
+  },
+  {
+   "file": "payroll-world/0189-openWorldPayroll.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Change takes effect on\",`<input type=\"date\" name=\"effectiveFrom\" required value=\"${esc(ctx.today)}\">`):`<label>Change takes effect on<input type=\"date\" name=\"effectiveFrom\" required value=\"${esc(ctx.today)}\"></label>`}"
+  },
+  {
+   "file": "payroll-world/0189-openWorldPayroll.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Payment date\",`<input type=\"date\" name=\"paymentDate\" required value=\"${esc(run.payDate)}\">`):`<label>Payment date<input type=\"date\" name=\"paymentDate\" required value=\"${esc(run.payDate)}\"></label>`}"
+  },
+  {
+   "file": "payroll-world/0189-openWorldPayroll.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Reversal date\",`<input type=\"date\" name=\"reversalDate\" required value=\"${esc(run.paymentDate||run.payDate)}\">`):`<label>Reversal date<input type=\"date\" name=\"reversalDate\" required value=\"${esc(run.paymentDate||run.payDate)}\"></label>`}"
+  },
+  {
+   "file": "payroll-world/0189-openWorldPayroll.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Reason\",`<input name=\"reason\" required maxlength=\"300\" placeholder=\"e.g. Wrong pay period\">`):`<label>Reason<input name=\"reason\" required maxlength=\"300\" placeholder=\"e.g. Wrong pay period\"></label>`}"
+  },
+  {
+   "file": "payroll-world/0189-openWorldPayroll.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"From\",`<input type=\"date\" name=\"from\" required value=\"${esc(st.reg.from)}\">`):`<label>From<input type=\"date\" name=\"from\" required value=\"${esc(st.reg.from)}\"></label>`}"
+  },
+  {
+   "file": "payroll-world/0189-openWorldPayroll.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"To\",`<input type=\"date\" name=\"to\" required value=\"${esc(st.reg.to)}\">`):`<label>To<input type=\"date\" name=\"to\" required value=\"${esc(st.reg.to)}\"></label>`}"
+  },
+  {
+   "file": "purchases/0250-openVendors.js",
+   "kind": "range",
+   "text": "${uiBlocksOn()?uiDateRange({start:state.from,end:state.to,required:false,startName:'from',endName:'to'}):`<label>From<input name=\"from\" type=\"date\" value=\"${esc(state.from)}\"></label><label>To<input name=\"to\" type=\"date\" value=\"${esc(state.to)}\"></label>`}"
+  },
+  {
+   "file": "purchases/0250-openVendors.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Quantity\",`<input name=\"quantity\" type=\"number\" min=\"0.001\" max=\"1000000\" step=\"0.001\" value=\"${Math.max(.001,Number(p.quantityMilli||1000)/1000)}\" required>`):`<label>Quantity<input name=\"quantity\" type=\"number\" min=\"0.001\" max=\"1000000\" step=\"0.001\" value=\"${Math.max(.001,Number(p.quantityMilli||1000)/1000)}\" required></label>`}"
+  },
+  {
+   "file": "purchases/0250-openVendors.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Vendor Invoice Number\",`<input name=\"number\" value=\"${esc(p.number||'')}\" required maxlength=\"60\">`):`<label>Vendor Invoice Number<input name=\"number\" value=\"${esc(p.number||'')}\" required maxlength=\"60\"></label>`}"
+  },
+  {
+   "file": "purchases/0264-openExpenseVouchers.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Vendor or Payee\",`<input name=\"vendor\" value=\"${esc(p.vendor||'')}\" required maxlength=\"200\">`,\"full\"):`<label class=\"full\">Vendor or Payee<input name=\"vendor\" value=\"${esc(p.vendor||'')}\" required maxlength=\"200\"></label>`}"
+  },
+  {
+   "file": "purchases/0264-openExpenseVouchers.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Expense Date\",`<input name=\"expenseDate\" type=\"date\" value=\"${esc(p.expenseDate||todayIso())}\" required>`):`<label>Expense Date<input name=\"expenseDate\" type=\"date\" value=\"${esc(p.expenseDate||todayIso())}\" required></label>`}"
+  },
+  {
+   "file": "reports/0132-dashboardForecastChartMarkup.js",
+   "kind": "range",
+   "text": "${uiBlocksOn()?uiPeriodSelect(periodOptions(fiscalEnd)):`<label>Standard period<select name=\"preset\">${periodOptions(fiscalEnd)}</select></label>`}"
+  },
+  {
+   "file": "reports/0132-dashboardForecastChartMarkup.js",
+   "kind": "range",
+   "text": "${uiBlocksOn()?uiPeriodSelect(periodOptions(fiscalEnd)):`<label>Standard period<select name=\"preset\">${periodOptions(fiscalEnd)}</select></label>`}"
+  },
+  {
+   "file": "reports/0132-dashboardForecastChartMarkup.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Amount\",`<input type=\"number\" min=\"0.01\" step=\"0.01\" data-fa-adjustment-amount value=\"${esc(amount)}\" required ${lock}>`):`<label>Amount<input type=\"number\" min=\"0.01\" step=\"0.01\" data-fa-adjustment-amount value=\"${esc(amount)}\" required ${lock}></label>`}"
+  },
+  {
+   "file": "reports/0132-dashboardForecastChartMarkup.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Description\",`<input type=\"text\" maxlength=\"500\" data-fa-adjustment-description value=\"${esc(row.description||'')}\" required ${lock}>`,\"grow\"):`<label class=\"grow\">Description<input type=\"text\" maxlength=\"500\" data-fa-adjustment-description value=\"${esc(row.description||'')}\" required ${lock}></label>`}"
+  },
+  {
+   "file": "reports/0132-dashboardForecastChartMarkup.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Customer receipt delay (days)\",`<input name=\"collectionDelayDays\" type=\"number\" min=\"0\" max=\"365\" step=\"1\" value=\"${Number(assumptions.collectionDelayDays||0)}\" required ${disabled}>`):`<label>Customer receipt delay (days)<input name=\"collectionDelayDays\" type=\"number\" min=\"0\" max=\"365\" step=\"1\" value=\"${Number(assumptions.collectionDelayDays||0)}\" required ${disabled}></label>`}"
+  },
+  {
+   "file": "reports/0132-dashboardForecastChartMarkup.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Vendor payment delay (days)\",`<input name=\"paymentDelayDays\" type=\"number\" min=\"0\" max=\"365\" step=\"1\" value=\"${Number(assumptions.paymentDelayDays||0)}\" required ${disabled}>`):`<label>Vendor payment delay (days)<input name=\"paymentDelayDays\" type=\"number\" min=\"0\" max=\"365\" step=\"1\" value=\"${Number(assumptions.paymentDelayDays||0)}\" required ${disabled}></label>`}"
+  },
+  {
+   "file": "reports/0132-dashboardForecastChartMarkup.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Minimum cash threshold\",`<input name=\"minimumCash\" type=\"number\" min=\"0\" step=\"0.01\" value=\"${(Number(assumptions.minimumCashCents||0)/100).toFixed(2)}\" required ${disabled}>`):`<label>Minimum cash threshold<input name=\"minimumCash\" type=\"number\" min=\"0\" step=\"0.01\" value=\"${(Number(assumptions.minimumCashCents||0)/100).toFixed(2)}\" required ${disabled}></label>`}"
+  },
+  {
+   "file": "reports/0132-dashboardForecastChartMarkup.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"From\",`<input name=\"start\" type=\"date\" value=\"${esc(start)}\" required>`):`<label>From<input name=\"start\" type=\"date\" value=\"${esc(start)}\" required></label>`}"
+  },
+  {
+   "file": "reports/0132-dashboardForecastChartMarkup.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"To\",`<input name=\"end\" type=\"date\" value=\"${esc(end)}\" required>`):`<label>To<input name=\"end\" type=\"date\" value=\"${esc(end)}\" required></label>`}"
+  },
+  {
+   "file": "reports/0132-dashboardForecastChartMarkup.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"As of\",`<input name=\"end\" type=\"date\" value=\"${esc(end)}\" required>`):`<label>As of<input name=\"end\" type=\"date\" value=\"${esc(end)}\" required></label>`}"
+  },
+  {
+   "file": "reports/0143-openDayBookEntry.js",
+   "kind": "range",
+   "text": "${uiBlocksOn()?uiPeriodSelect(periodOptions(fiscalEnd),'Standard Period'):`<label>Standard Period<select name=\"preset\">${periodOptions(fiscalEnd)}</select></label>`}"
+  },
+  {
+   "file": "reports/0143-openDayBookEntry.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"From\",`<input name=\"start\" type=\"date\" value=\"${esc(start)}\" required>`):`<label>From<input name=\"start\" type=\"date\" value=\"${esc(start)}\" required></label>`}"
+  },
+  {
+   "file": "reports/0143-openDayBookEntry.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"To\",`<input name=\"end\" type=\"date\" value=\"${esc(end)}\" required>`):`<label>To<input name=\"end\" type=\"date\" value=\"${esc(end)}\" required></label>`}"
+  },
+  {
+   "file": "reports/0143-openDayBookEntry.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"From\",`<input name=\"start\" type=\"date\" value=\"${esc(start)}\" required>`):`<label>From<input name=\"start\" type=\"date\" value=\"${esc(start)}\" required></label>`}"
+  },
+  {
+   "file": "reports/0143-openDayBookEntry.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"To\",`<input name=\"end\" type=\"date\" value=\"${esc(end)}\" required>`):`<label>To<input name=\"end\" type=\"date\" value=\"${esc(end)}\" required></label>`}"
+  },
+  {
+   "file": "reports/0145-openGlAccountLedger.js",
+   "kind": "range",
+   "text": "${uiBlocksOn()?uiPeriodSelect(periodOptions(fiscalEnd),'Standard Period'):`<label>Standard Period<select name=\"preset\">${periodOptions(fiscalEnd)}</select></label>`}"
+  },
+  {
+   "file": "reports/0145-openGlAccountLedger.js",
+   "kind": "range",
+   "text": "${uiBlocksOn()?uiPeriodSelect(periodOptions(fiscalEnd)):`<label>Standard period<select name=\"preset\">${periodOptions(fiscalEnd)}</select></label>`}"
+  },
+  {
+   "file": "reports/0145-openGlAccountLedger.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"General Ledger Account\",`<select name=\"accountId\" required>${accountOptions()}</select>`,\"grow\"):`<label class=\"grow\">General Ledger Account<select name=\"accountId\" required>${accountOptions()}</select></label>`}"
+  },
+  {
+   "file": "reports/0145-openGlAccountLedger.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"From\",`<input name=\"start\" type=\"date\" value=\"${esc(start)}\" required>`):`<label>From<input name=\"start\" type=\"date\" value=\"${esc(start)}\" required></label>`}"
+  },
+  {
+   "file": "reports/0145-openGlAccountLedger.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"To\",`<input name=\"end\" type=\"date\" value=\"${esc(end)}\" required>`):`<label>To<input name=\"end\" type=\"date\" value=\"${esc(end)}\" required></label>`}"
+  },
+  {
+   "file": "reports/0145-openGlAccountLedger.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"General Ledger Account\",`<select name=\"accountId\" required>${accountOptions()}</select>`,\"grow\"):`<label class=\"grow\">General Ledger Account<select name=\"accountId\" required>${accountOptions()}</select></label>`}"
+  },
+  {
+   "file": "reports/0145-openGlAccountLedger.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"From\",`<input name=\"start\" type=\"date\" value=\"${esc(start)}\" required>`):`<label>From<input name=\"start\" type=\"date\" value=\"${esc(start)}\" required></label>`}"
+  },
+  {
+   "file": "reports/0145-openGlAccountLedger.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"To\",`<input name=\"end\" type=\"date\" value=\"${esc(end)}\" required>`):`<label>To<input name=\"end\" type=\"date\" value=\"${esc(end)}\" required></label>`}"
+  },
+  {
+   "file": "reports/0154-openWorkspaceReport.js",
+   "kind": "range",
+   "text": "${uiBlocksOn()?uiPeriodSelect(periodOptions(fiscalEnd),'Standard Period'):`<label>Standard Period<select name=\"preset\">${periodOptions(fiscalEnd)}</select></label>`}"
+  },
+  {
+   "file": "reports/0154-openWorkspaceReport.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"From\",`<input name=\"start\" type=\"date\" value=\"${esc(start)}\" required>`):`<label>From<input name=\"start\" type=\"date\" value=\"${esc(start)}\" required></label>`}"
+  },
+  {
+   "file": "reports/0154-openWorkspaceReport.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"To\",`<input name=\"end\" type=\"date\" value=\"${esc(end)}\" required>`):`<label>To<input name=\"end\" type=\"date\" value=\"${esc(end)}\" required></label>`}"
+  },
+  {
+   "file": "reports/0154-openWorkspaceReport.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"From\",`<input name=\"start\" type=\"date\" value=\"${esc(start)}\" required>`):`<label>From<input name=\"start\" type=\"date\" value=\"${esc(start)}\" required></label>`}"
+  },
+  {
+   "file": "reports/0154-openWorkspaceReport.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"To\",`<input name=\"end\" type=\"date\" value=\"${esc(end)}\" required>`):`<label>To<input name=\"end\" type=\"date\" value=\"${esc(end)}\" required></label>`}"
+  },
+  {
+   "file": "reports/0257-openFinancialAccounts.js",
+   "kind": "range",
+   "text": "${uiBlocksOn()?uiDateRange({start:state.from,end:state.to,required:false,startName:'from',endName:'to'}):`<label>From<input name=\"from\" type=\"date\" value=\"${esc(state.from)}\"></label><label>To<input name=\"to\" type=\"date\" value=\"${esc(state.to)}\"></label>`}"
+  },
+  {
+   "file": "reports/0257-openFinancialAccounts.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Account name\",`<input name=\"name\" maxlength=\"160\" value=\"${esc(account?.name||'')}\" required placeholder=\"Business savings\">`):`<label>Account name<input name=\"name\" maxlength=\"160\" value=\"${esc(account?.name||'')}\" required placeholder=\"Business savings\"></label>`}"
+  },
+  {
+   "file": "reports/0263-openPeriodTrialBalance.js",
+   "kind": "range",
+   "text": "${uiBlocksOn()?uiPeriodSelect(periodOptions(fiscalEnd)):`<label>Standard period<select name=\"preset\">${periodOptions(fiscalEnd)}</select></label>`}"
+  },
+  {
+   "file": "reports/0263-openPeriodTrialBalance.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"From\",`<input name=\"start\" type=\"date\" value=\"${esc(result.start)}\" required>`):`<label>From<input name=\"start\" type=\"date\" value=\"${esc(result.start)}\" required></label>`}"
+  },
+  {
+   "file": "reports/0263-openPeriodTrialBalance.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"To\",`<input name=\"end\" type=\"date\" value=\"${esc(result.end)}\" required>`):`<label>To<input name=\"end\" type=\"date\" value=\"${esc(result.end)}\" required></label>`}"
+  },
+  {
+   "file": "reports/0276-openLedgers.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"From\",`<input type=\"date\" name=\"start\" value=\"${start}\" required>`):`<label>From<input type=\"date\" name=\"start\" value=\"${start}\" required></label>`}"
+  },
+  {
+   "file": "reports/0276-openLedgers.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"To\",`<input type=\"date\" name=\"end\" value=\"${end}\" required>`):`<label>To<input type=\"date\" name=\"end\" value=\"${end}\" required></label>`}"
+  },
+  {
+   "file": "reports/0308-openCashFlowLegacy.js",
+   "kind": "range",
+   "text": "${uiBlocksOn()?uiPeriodSelect(periodOptions(fiscalEnd)):`<label>Standard period<select name=\"preset\">${periodOptions(fiscalEnd)}</select></label>`}"
+  },
+  {
+   "file": "reports/0308-openCashFlowLegacy.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"From\",`<input name=\"start\" type=\"date\" value=\"${esc(start)}\" required>`):`<label>From<input name=\"start\" type=\"date\" value=\"${esc(start)}\" required></label>`}"
+  },
+  {
+   "file": "reports/0308-openCashFlowLegacy.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"To\",`<input name=\"end\" type=\"date\" value=\"${esc(end)}\" required>`):`<label>To<input name=\"end\" type=\"date\" value=\"${esc(end)}\" required></label>`}"
+  },
+  {
+   "file": "reports/0308-openCashFlowLegacy.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"As of\",`<input type=\"date\" name=\"asOf\" value=\"${esc(value.asOf||todayIso())}\" required>`):`<label>As of<input type=\"date\" name=\"asOf\" value=\"${esc(value.asOf||todayIso())}\" required></label>`}"
+  },
+  {
+   "file": "reports/0308-openCashFlowLegacy.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"From\",`<input name=\"start\" type=\"date\" value=\"${esc(start)}\" required>`):`<label>From<input name=\"start\" type=\"date\" value=\"${esc(start)}\" required></label>`}"
+  },
+  {
+   "file": "reports/0308-openCashFlowLegacy.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Weeks\",`<input name=\"weeks\" type=\"number\" min=\"1\" max=\"52\" step=\"1\" value=\"${weeks}\" required>`):`<label>Weeks<input name=\"weeks\" type=\"number\" min=\"1\" max=\"52\" step=\"1\" value=\"${weeks}\" required></label>`}"
+  },
+  {
+   "file": "reports/0336-openMonthEndClose.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Close period\",`<input type=\"month\" name=\"period\" value=\"${esc(period)}\" required>`):`<label>Close period<input type=\"month\" name=\"period\" value=\"${esc(period)}\" required></label>`}"
+  },
+  {
+   "file": "sales/0149-openTradeDocuments.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"From\",`<input name=\"start\" type=\"date\" required>`):`<label>From<input name=\"start\" type=\"date\" required></label>`}"
+  },
+  {
+   "file": "sales/0149-openTradeDocuments.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"To\",`<input name=\"end\" type=\"date\" required>`):`<label>To<input name=\"end\" type=\"date\" required></label>`}"
+  },
+  {
+   "file": "sales/0246-salesTaxPstName.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Quantity\",`<input name=\\\"quantity\\\" type=\\\"number\\\" min=\\\"0.001\\\" max=\\\"1000\\\" step=\\\"0.001\\\" value=\\\"${esc(line.quantity)}\\\" required>`):`<label>Quantity<input name=\\\"quantity\\\" type=\\\"number\\\" min=\\\"0.001\\\" max=\\\"1000\\\" step=\\\"0.001\\\" value=\\\"${esc(line.quantity)}\\\" required></label>`}"
+  },
+  {
+   "file": "sales/0248-openInvoices.js",
+   "kind": "range",
+   "text": "${uiBlocksOn()?uiDateRange({start:state.from,end:state.to,required:false,startName:'from',endName:'to'}):`<label>From<input name=\"from\" type=\"date\" value=\"${esc(state.from)}\"></label><label>To<input name=\"to\" type=\"date\" value=\"${esc(state.to)}\"></label>`}"
+  },
+  {
+   "file": "sales/0271-openSalesPurchaseDefaults.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Template Name\",`<input name=\"name\" maxlength=\"100\" value=\"${esc(t.name||'')}\" required>`):`<label>Template Name<input name=\"name\" maxlength=\"100\" value=\"${esc(t.name||'')}\" required></label>`}"
+  },
+  {
+   "file": "settings/0197-openCompanyDetails.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Fiscal Year-End\",`<input name=\"fiscalYearEndDate\" type=\"date\" value=\"${esc(fiscalDate)}\" required>`):`<label>Fiscal Year-End<input name=\"fiscalYearEndDate\" type=\"date\" value=\"${esc(fiscalDate)}\" required></label>`}"
+  },
+  {
+   "file": "settings/0197-openCompanyDetails.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Start of Books\",`<input name=\"booksStartDate\" type=\"date\" value=\"${esc(booksStart)}\" required>`):`<label>Start of Books<input name=\"booksStartDate\" type=\"date\" value=\"${esc(booksStart)}\" required></label>`}"
+  },
+  {
+   "file": "settings/0205-openReleaseAdministration.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Email address\",`<input name=\"email\" type=\"email\" autocomplete=\"off\" required placeholder=\"name@example.com\">`):`<label>Email address<input name=\"email\" type=\"email\" autocomplete=\"off\" required placeholder=\"name@example.com\"></label>`}"
+  },
+  {
+   "file": "settings/0205-openReleaseAdministration.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Reason\",`<input name=\"reason\" minlength=\"8\" maxlength=\"1000\" required>`,\"full\"):`<label class=\"full\">Reason<input name=\"reason\" minlength=\"8\" maxlength=\"1000\" required></label>`}"
+  },
+  {
+   "file": "settings/0283-openClientViewLinks.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Share a file\",`<input name=\"file\" type=\"file\" required accept=\".pdf,.png,.jpg,.jpeg,.webp,.csv,.xlsx,.txt\">`,\"full\"):`<label class=\"full\">Share a file<input name=\"file\" type=\"file\" required accept=\".pdf,.png,.jpg,.jpeg,.webp,.csv,.xlsx,.txt\"></label>`}"
+  },
+  {
+   "file": "settings/0283-openClientViewLinks.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Response\",`<textarea name=\"response\" maxlength=\"3000\" required></textarea>`,\"full\"):`<label class=\"full\">Response<textarea name=\"response\" maxlength=\"3000\" required></textarea></label>`}"
+  },
+  {
+   "file": "settings/0283-openClientViewLinks.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Exact scope\",`<textarea name=\"scope\" maxlength=\"3000\" required></textarea>`,\"full\"):`<label class=\"full\">Exact scope<textarea name=\"scope\" maxlength=\"3000\" required></textarea></label>`}"
+  },
+  {
+   "file": "settings/0283-openClientViewLinks.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Message\",`<textarea name=\"body\" maxlength=\"3000\" required></textarea>`,\"full\"):`<label class=\"full\">Message<textarea name=\"body\" maxlength=\"3000\" required></textarea></label>`}"
+  },
+  {
+   "file": "settings/0284-openUsers.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Type the new owner email exactly\",`<input name=\"confirmationText\" autocomplete=\"off\" required placeholder=\"${esc(member.email)}\">`,\"full\"):`<label class=\"full\">Type the new owner email exactly<input name=\"confirmationText\" autocomplete=\"off\" required placeholder=\"${esc(member.email)}\"></label>`}"
+  },
+  {
+   "file": "settings/0284-openUsers.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Your current password\",`<input name=\"password\" type=\"password\" autocomplete=\"current-password\" required>`,\"full\"):`<label class=\"full\">Your current password<input name=\"password\" type=\"password\" autocomplete=\"current-password\" required></label>`}"
+  },
+  {
+   "file": "settings/0284-openUsers.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Email Address\",`<input name=\"email\" type=\"email\" autocomplete=\"email\" required>`,\"full\"):`<label class=\"full\">Email Address<input name=\"email\" type=\"email\" autocomplete=\"email\" required></label>`}"
+  },
+  {
+   "file": "settings/0290-openCurrencies.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Rate Date\",`<input name=\"rateDate\" type=\"date\" value=\"${todayIso()}\" required>`):`<label>Rate Date<input name=\"rateDate\" type=\"date\" value=\"${todayIso()}\" required></label>`}"
+  },
+  {
+   "file": "settings/0294-r181RenderCurrencies.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Use an earlier rate up to (days)\",`<input name=\"maxAgeDays\" type=\"number\" min=\"0\" max=\"31\" step=\"1\" value=\"${esc(age)}\" required>`):`<label>Use an earlier rate up to (days)<input name=\"maxAgeDays\" type=\"number\" min=\"0\" max=\"31\" step=\"1\" value=\"${esc(age)}\" required></label>`}"
+  },
+  {
+   "file": "settings/0294-r181RenderCurrencies.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Rate date\",`<input name=\"rateDate\" type=\"date\" value=\"${esc(today)}\" max=\"${esc(today)}\" required>`):`<label>Rate date<input name=\"rateDate\" type=\"date\" value=\"${esc(today)}\" max=\"${esc(today)}\" required></label>`}"
+  },
+  {
+   "file": "settings/0302-openPeriodLocks.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"From\",`<input name=\"periodStart\" type=\"date\" required>`):`<label>From<input name=\"periodStart\" type=\"date\" required></label>`}"
+  },
+  {
+   "file": "settings/0302-openPeriodLocks.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"To\",`<input name=\"periodEnd\" type=\"date\" required>`):`<label>To<input name=\"periodEnd\" type=\"date\" required></label>`}"
+  },
+  {
+   "file": "settings/0302-openPeriodLocks.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Reason\",`<input name=\"reason\" maxlength=\"500\" required placeholder=\"e.g. July 2026 month-end closed\">`,\"full\"):`<label class=\"full\">Reason<input name=\"reason\" maxlength=\"500\" required placeholder=\"e.g. July 2026 month-end closed\"></label>`}"
+  },
+  {
+   "file": "settings/0303-openRates.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Display name\",`<input name=\"displayName\" value=\"${esc(a.user?.displayName||'')}\" autocomplete=\"name\" required maxlength=\"160\">`,\"full\"):`<label class=\"full\">Display name<input name=\"displayName\" value=\"${esc(a.user?.displayName||'')}\" autocomplete=\"name\" required maxlength=\"160\"></label>`}"
+  },
+  {
+   "file": "settings/0303-openRates.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Current password\",`<input name=\"currentPassword\" type=\"password\" autocomplete=\"current-password\" required>`,\"full\"):`<label class=\"full\">Current password<input name=\"currentPassword\" type=\"password\" autocomplete=\"current-password\" required></label>`}"
+  },
+  {
+   "file": "settings/0303-openRates.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"New password\",`<input name=\"newPassword\" type=\"password\" autocomplete=\"new-password\" minlength=\"12\" required>`):`<label>New password<input name=\"newPassword\" type=\"password\" autocomplete=\"new-password\" minlength=\"12\" required></label>`}"
+  },
+  {
+   "file": "settings/0303-openRates.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Confirm new password\",`<input name=\"confirmPassword\" type=\"password\" autocomplete=\"new-password\" minlength=\"12\" required>`):`<label>Confirm new password<input name=\"confirmPassword\" type=\"password\" autocomplete=\"new-password\" minlength=\"12\" required></label>`}"
+  },
+  {
+   "file": "settings/0309-openWorkspacePreferences.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Dashboard forecast weeks\",`<input type=\"number\" name=\"weeks\" value=\"${Number(p.dashboardForecastWeeks||4)}\" min=\"1\" max=\"52\" step=\"1\" required>`):`<label>Dashboard forecast weeks<input type=\"number\" name=\"weeks\" value=\"${Number(p.dashboardForecastWeeks||4)}\" min=\"1\" max=\"52\" step=\"1\" required></label>`}"
+  },
+  {
+   "file": "settings/0326-enhanceCompanyWizard.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Fiscal year-end\",`<input type=\"date\" data-srp-create-fiscal value=\"${esc(fiscalDate)}\" required>`):`<label>Fiscal year-end<input type=\"date\" data-srp-create-fiscal value=\"${esc(fiscalDate)}\" required></label>`}"
+  },
+  {
+   "file": "settings/0326-enhanceCompanyWizard.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Start of books\",`<input type=\"date\" data-srp-create-start value=\"${esc(booksStart)}\" required>`):`<label>Start of books<input type=\"date\" data-srp-create-start value=\"${esc(booksStart)}\" required></label>`}"
+  },
+  {
+   "file": "settings/0337-openNativeAgentSettings.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Warn before a vendor invoice is due (days)\",`<input type=\"number\" min=\"1\" max=\"90\" step=\"1\" name=\"apUpcomingDays\" value=\"${Number(thresholds.apUpcomingDays||7)}\" required>`):`<label>Warn before a vendor invoice is due (days)<input type=\"number\" min=\"1\" max=\"90\" step=\"1\" name=\"apUpcomingDays\" value=\"${Number(thresholds.apUpcomingDays||7)}\" required></label>`}"
+  },
+  {
+   "file": "settings/0337-openNativeAgentSettings.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Friendly customer reminder after (days)\",`<input type=\"number\" min=\"0\" max=\"90\" step=\"1\" name=\"collectionFriendlyDays\" value=\"${Number(thresholds.collectionFriendlyDays??1)}\" required>`):`<label>Friendly customer reminder after (days)<input type=\"number\" min=\"0\" max=\"90\" step=\"1\" name=\"collectionFriendlyDays\" value=\"${Number(thresholds.collectionFriendlyDays??1)}\" required></label>`}"
+  },
+  {
+   "file": "settings/0337-openNativeAgentSettings.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Firm customer reminder after (days)\",`<input type=\"number\" min=\"1\" max=\"180\" step=\"1\" name=\"collectionFirmDays\" value=\"${Number(thresholds.collectionFirmDays||15)}\" required>`):`<label>Firm customer reminder after (days)<input type=\"number\" min=\"1\" max=\"180\" step=\"1\" name=\"collectionFirmDays\" value=\"${Number(thresholds.collectionFirmDays||15)}\" required></label>`}"
+  },
+  {
+   "file": "settings/0337-openNativeAgentSettings.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Final customer reminder after (days)\",`<input type=\"number\" min=\"1\" max=\"365\" step=\"1\" name=\"collectionFinalDays\" value=\"${Number(thresholds.collectionFinalDays||30)}\" required>`):`<label>Final customer reminder after (days)<input type=\"number\" min=\"1\" max=\"365\" step=\"1\" name=\"collectionFinalDays\" value=\"${Number(thresholds.collectionFinalDays||30)}\" required></label>`}"
+  },
+  {
+   "file": "settings/0337-openNativeAgentSettings.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Flag an unprocessed document after (days)\",`<input type=\"number\" min=\"1\" max=\"365\" step=\"1\" name=\"staleDocumentDays\" value=\"${Number(thresholds.staleDocumentDays||14)}\" required>`):`<label>Flag an unprocessed document after (days)<input type=\"number\" min=\"1\" max=\"365\" step=\"1\" name=\"staleDocumentDays\" value=\"${Number(thresholds.staleDocumentDays||14)}\" required></label>`}"
+  },
+  {
+   "file": "settings/0337-openNativeAgentSettings.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Cash forecast length (days)\",`<input type=\"number\" min=\"30\" max=\"366\" step=\"1\" name=\"cashForecastDays\" value=\"${Number(thresholds.cashForecastDays||90)}\" required>`):`<label>Cash forecast length (days)<input type=\"number\" min=\"30\" max=\"366\" step=\"1\" name=\"cashForecastDays\" value=\"${Number(thresholds.cashForecastDays||90)}\" required></label>`}"
+  },
+  {
+   "file": "settings/0337-openNativeAgentSettings.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Review unpaid payroll liabilities after (days)\",`<input type=\"number\" min=\"1\" max=\"365\" step=\"1\" name=\"payrollRemittanceReviewDays\" value=\"${Number(thresholds.payrollRemittanceReviewDays||15)}\" required>`):`<label>Review unpaid payroll liabilities after (days)<input type=\"number\" min=\"1\" max=\"365\" step=\"1\" name=\"payrollRemittanceReviewDays\" value=\"${Number(thresholds.payrollRemittanceReviewDays||15)}\" required></label>`}"
+  },
+  {
+   "file": "settings/0337-openNativeAgentSettings.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Mandatory reason\",`<input name=\"reason\" minlength=\"8\" maxlength=\"1000\" required>`,\"full\"):`<label class=\"full\">Mandatory reason<input name=\"reason\" minlength=\"8\" maxlength=\"1000\" required></label>`}"
+  },
+  {
+   "file": "settings/0337-openNativeAgentSettings.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Mandatory reason\",`<input name=\"reason\" minlength=\"8\" maxlength=\"1000\" required>`,\"full\"):`<label class=\"full\">Mandatory reason<input name=\"reason\" minlength=\"8\" maxlength=\"1000\" required></label>`}"
+  },
+  {
+   "file": "settings/0337-openNativeAgentSettings.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Reason for this decision\",`<input name=\"reason\" minlength=\"8\" maxlength=\"1000\" required autocomplete=\"off\" placeholder=\"Enter at least 8 characters\">`,\"full\"):`<label class=\"full\">Reason for this decision<input name=\"reason\" minlength=\"8\" maxlength=\"1000\" required autocomplete=\"off\" placeholder=\"Enter at least 8 characters\"></label>`}"
+  },
+  {
+   "file": "shell/0044-toast.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Required value\",`<input name=\"value\" value=\"${esc(promptValue)}\" autocomplete=\"off\" required>`):`<label>Required value<input name=\"value\" value=\"${esc(promptValue)}\" autocomplete=\"off\" required></label>`}"
+  },
+  {
+   "file": "tax/0240-openTaxCodes.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Tax code\",`<input name=\"code\" value=\"${esc(f.code||'')}\" maxlength=\"20\" required placeholder=\"e.g. QC or GST-ONLY\">`):`<label>Tax code<input name=\"code\" value=\"${esc(f.code||'')}\" maxlength=\"20\" required placeholder=\"e.g. QC or GST-ONLY\"></label>`}"
+  },
+  {
+   "file": "tax/0240-openTaxCodes.js",
+   "kind": "field",
+   "text": "${uiBlocksOn()?uiField(\"Name\",`<input name=\"name\" value=\"${esc(f.name||'')}\" maxlength=\"120\" required placeholder=\"e.g. Quebec GST + QST\">`):`<label>Name<input name=\"name\" value=\"${esc(f.name||'')}\" maxlength=\"120\" required placeholder=\"e.g. Quebec GST + QST\"></label>`}"
+  }
+ ]
+}

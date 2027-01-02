@@ -1,0 +1,846 @@
+parameters:
+	ignoreErrors:
+		-
+			message: "#^Offset 'accountId' on array\\{accountId\\: string, debitCents\\: int, creditCents\\: int, memo\\?\\: string, fxRoundingCents\\?\\: int\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Offset 'account_id' on \\*NEVER\\* on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Offset 'creditCents' on array\\{accountId\\: string, debitCents\\: int, creditCents\\: int, memo\\?\\: string, fxRoundingCents\\?\\: int\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Offset 'credit_cents' on \\*NEVER\\* on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Offset 'debitCents' on array\\{accountId\\: string, debitCents\\: int, creditCents\\: int, memo\\?\\: string, fxRoundingCents\\?\\: int\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Offset 'debit_cents' on \\*NEVER\\* on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Offset 'fx_rounding_cents' on array\\{accountId\\: string, debitCents\\: int, creditCents\\: int, memo\\?\\: string, fxRoundingCents\\?\\: int\\} on left side of \\?\\? does not exist\\.$#"
+			count: 1
+			path: api/accounting.php
+
+		-
+			message: "#^Offset 'accountId' on array\\{accountId\\: string, debitCents\\: int, creditCents\\: int, memo\\?\\: string\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/accounting_bank.php
+
+		-
+			message: "#^Offset 'creditCents' on array\\{accountId\\: string, debitCents\\: int, creditCents\\: int, memo\\?\\: string\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/accounting_bank.php
+
+		-
+			message: "#^Offset 'debitCents' on array\\{accountId\\: string, debitCents\\: int, creditCents\\: int, memo\\?\\: string\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/accounting_bank.php
+
+		-
+			message: "#^Variable \\$periodEnd might not be defined\\.$#"
+			count: 1
+			path: api/accounting_bank.php
+
+		-
+			message: "#^Variable \\$calculatedLines might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$codesMode might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$companyId might not be defined\\.$#"
+			count: 4
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$currency might not be defined\\.$#"
+			count: 2
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$customer might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$customerId might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$customerSnapshot might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$dueDate might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$exchangeRateMicros might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$foreignSubtotal might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$foreignTax might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$foreignTotal might not be defined\\.$#"
+			count: 2
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$importReference might not be defined\\.$#"
+			count: 2
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$indiaGst might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$issue might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$issueDate might not be defined\\.$#"
+			count: 2
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$pst might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$purchaseOrder might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$subtotal might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$tax might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$taxOverrides might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$taxRows might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$template might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$templateSnapshot might not be defined\\.$#"
+			count: 1
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Variable \\$total might not be defined\\.$#"
+			count: 2
+			path: api/accounting_documents.php
+
+		-
+			message: "#^Comparison operation \"\\>\" between int\\<1, max\\> and 0 is always true\\.$#"
+			count: 1
+			path: api/accounting_notes.php
+
+		-
+			message: "#^Negated boolean expression is always false\\.$#"
+			count: 1
+			path: api/accounting_workspace.php
+
+		-
+			message: "#^Offset '1100' on array\\<string, array\\{id\\: string, code\\: string, name\\: string, description\\: string\\|null, systemControl\\: bool, type\\: string, normalBalance\\: string, isControl\\: bool, \\.\\.\\.\\}\\> on left side of \\?\\? does not exist\\.$#"
+			count: 1
+			path: api/accounting_workspace.php
+
+		-
+			message: "#^Offset '1200' on array\\<string, array\\{id\\: string, code\\: string, name\\: string, description\\: string\\|null, systemControl\\: bool, type\\: string, normalBalance\\: string, isControl\\: bool, \\.\\.\\.\\}\\> on left side of \\?\\? does not exist\\.$#"
+			count: 1
+			path: api/accounting_workspace.php
+
+		-
+			message: "#^Offset '2050' on array\\<string, array\\{id\\: string, code\\: string, name\\: string, description\\: string\\|null, systemControl\\: bool, type\\: string, normalBalance\\: string, isControl\\: bool, \\.\\.\\.\\}\\> on left side of \\?\\? does not exist\\.$#"
+			count: 1
+			path: api/accounting_workspace.php
+
+		-
+			message: "#^Offset '2100' on array\\<string, array\\{id\\: string, code\\: string, name\\: string, description\\: string\\|null, systemControl\\: bool, type\\: string, normalBalance\\: string, isControl\\: bool, \\.\\.\\.\\}\\> on left side of \\?\\? does not exist\\.$#"
+			count: 1
+			path: api/accounting_workspace.php
+
+		-
+			message: "#^Offset 'templateSnapshot' on array\\{id\\: string, number\\: string, customerId\\: string, customerName\\: string, issueDate\\: string, dueDate\\: string, status\\: string, displayStatus\\: 'Draft'\\|'Overdue'\\|'Paid'\\|'Sent'\\|'Void', \\.\\.\\.\\} in isset\\(\\) always exists and is not nullable\\.$#"
+			count: 1
+			path: api/accounting_workspace.php
+
+		-
+			message: "#^Result of \\|\\| is always false\\.$#"
+			count: 1
+			path: api/accounting_workspace.php
+
+		-
+			message: "#^Anonymous function has an unused use \\$action\\.$#"
+			count: 1
+			path: api/admin.php
+
+		-
+			message: "#^Variable \\$receipt on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/advanced.php
+
+		-
+			message: "#^If condition is always false\\.$#"
+			count: 1
+			path: api/ai_actions_authorization_v5600.php
+
+		-
+			message: "#^Offset 'mime' on array\\{0\\: int\\<0, max\\>, 1\\: int\\<0, max\\>, 2\\: int, 3\\: string, mime\\: string, channels\\?\\: int, bits\\?\\: int\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/ai_agent_incidents.php
+
+		-
+			message: "#^Ternary operator condition is always false\\.$#"
+			count: 1
+			path: api/ai_connected.php
+
+		-
+			message: "#^Match arm is unreachable because previous comparison is always true\\.$#"
+			count: 1
+			path: api/ai_human_agent.php
+
+		-
+			message: "#^Comparison operation \"\\>\\=\" between 1 and 3 is always false\\.$#"
+			count: 1
+			path: api/ai_learning.php
+
+		-
+			message: "#^Ternary operator condition is always true\\.$#"
+			count: 1
+			path: api/ai_learning.php
+
+		-
+			message: "#^Match arm is unreachable because previous comparison is always true\\.$#"
+			count: 1
+			path: api/ai_provider.php
+
+		-
+			message: "#^PHPDoc tag @return with type array\\<string, array\\|bool\\|int\\|string\\> is incompatible with native type int\\.$#"
+			count: 1
+			path: api/ai_provider.php
+
+		-
+			message: "#^Ternary operator condition is always true\\.$#"
+			count: 1
+			path: api/ai_research.php
+
+		-
+			message: "#^Offset 1 on array\\{string, '', non\\-falsy\\-string&numeric\\-string\\}\\|array\\{string, non\\-falsy\\-string&numeric\\-string\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/assist_language_r123.php
+
+		-
+			message: "#^Offset 2 on array\\{string, '', '', 'first'\\|'fourth'\\|'second'\\|'third', non\\-falsy\\-string&numeric\\-string\\}\\|array\\{string, numeric\\-string, non\\-falsy\\-string&numeric\\-string\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 2
+			path: api/assist_language_r123.php
+
+		-
+			message: "#^Strict comparison using \\=\\=\\= between non\\-falsy\\-string&numeric\\-string and '' will always evaluate to false\\.$#"
+			count: 1
+			path: api/assist_language_r123.php
+
+		-
+			message: "#^Left side of && is always true\\.$#"
+			count: 1
+			path: api/auth.php
+
+		-
+			message: "#^If condition is always false\\.$#"
+			count: 2
+			path: api/backup.php
+
+		-
+			message: "#^Result of \\|\\| is always true\\.$#"
+			count: 1
+			path: api/bank_operations_v5980.php
+
+		-
+			message: "#^Unreachable statement \\- code above always terminates\\.$#"
+			count: 1
+			path: api/bank_operations_v5980.php
+
+		-
+			message: "#^Strict comparison using \\!\\=\\= between '' and '' will always evaluate to false\\.$#"
+			count: 1
+			path: api/bank_unpost_r186.php
+
+		-
+			message: "#^Else branch is unreachable because ternary operator condition is always true\\.$#"
+			count: 1
+			path: api/books.php
+
+		-
+			message: "#^Offset 'accountId' on array\\{accountId\\: string, debitCents\\: int, creditCents\\: int, memo\\?\\: string\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/books.php
+
+		-
+			message: "#^Offset 'creditCents' on array\\{accountId\\: string, debitCents\\: int, creditCents\\: int, memo\\?\\: string\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/books.php
+
+		-
+			message: "#^Offset 'debitCents' on array\\{accountId\\: string, debitCents\\: int, creditCents\\: int, memo\\?\\: string\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/books.php
+
+		-
+			message: "#^Offset 'expenseCategory' does not exist on array\\{code\\: string, name\\: string, type\\: string, normal\\: string\\}\\.$#"
+			count: 2
+			path: api/books.php
+
+		-
+			message: "#^Offset 'gifiCode' does not exist on array\\{code\\: string, name\\: string, type\\: string, normal\\: string\\}\\.$#"
+			count: 2
+			path: api/books.php
+
+		-
+			message: "#^Offset 'reportingGroup' does not exist on array\\{code\\: string, name\\: string, type\\: string, normal\\: string\\}\\.$#"
+			count: 2
+			path: api/books.php
+
+		-
+			message: "#^Offset 't2125Line' does not exist on array\\{code\\: string, name\\: string, type\\: string, normal\\: string\\}\\.$#"
+			count: 2
+			path: api/books.php
+
+		-
+			message: "#^Property DateInterval\\:\\:\\$days \\(int\\|false\\) on left side of \\?\\? is not nullable\\.$#"
+			count: 1
+			path: api/books.php
+
+		-
+			message: "#^Function password_algorithm\\(\\) never returns int so it can be removed from the return type\\.$#"
+			count: 1
+			path: api/bootstrap.php
+
+		-
+			message: "#^Function password_algorithm\\(\\) never returns null so it can be removed from the return type\\.$#"
+			count: 1
+			path: api/bootstrap.php
+
+		-
+			message: "#^If condition is always false\\.$#"
+			count: 1
+			path: api/bootstrap.php
+
+		-
+			message: "#^Strict comparison using \\=\\=\\= between non\\-empty\\-string and '' will always evaluate to false\\.$#"
+			count: 1
+			path: api/bootstrap.php
+
+		-
+			message: "#^Offset 'error_count' on array\\{warning_count\\: int\\<0, max\\>, warnings\\: array\\<int, string\\>, error_count\\: int\\<0, max\\>, errors\\: array\\<int, string\\>\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/data_imports.php
+
+		-
+			message: "#^Offset 'warning_count' on array\\{warning_count\\: int\\<0, max\\>, warnings\\: array\\<int, string\\>, error_count\\: int\\<0, max\\>, errors\\: array\\<int, string\\>\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/data_imports.php
+
+		-
+			message: "#^Ternary operator condition is always true\\.$#"
+			count: 1
+			path: api/data_imports.php
+
+		-
+			message: "#^Strict comparison using \\=\\=\\= between int and null will always evaluate to false\\.$#"
+			count: 5
+			path: api/entitlements_platform_v5610.php
+
+		-
+			message: "#^Function tegh_feature_seed_catalog\\(\\) should return array\\<string, array\\<string, mixed\\>\\> but returns array\\<string, array\\<int, bool\\|int\\|string\\>\\>\\.$#"
+			count: 1
+			path: api/entitlements_v5610.php
+
+		-
+			message: "#^If condition is always false\\.$#"
+			count: 1
+			path: api/financial_forecast_v5300.php
+
+		-
+			message: "#^Left side of && is always true\\.$#"
+			count: 1
+			path: api/financial_forecast_v5300.php
+
+		-
+			message: "#^Cannot use \\+\\+ on array\\{\\}\\|int\\|string\\|null\\.$#"
+			count: 1
+			path: api/guided_r163.php
+
+		-
+			message: "#^Comparison operation \"\\>\" between 0 and 0 is always false\\.$#"
+			count: 1
+			path: api/guided_r163.php
+
+		-
+			message: "#^Comparison operation \"\\>\" between 0 and 1 is always false\\.$#"
+			count: 1
+			path: api/guided_r163.php
+
+		-
+			message: "#^If condition is always false\\.$#"
+			count: 1
+			path: api/guided_r163.php
+
+		-
+			message: "#^Left side of && is always false\\.$#"
+			count: 3
+			path: api/guided_r163.php
+
+		-
+			message: "#^Offset 'accountId' on null on left side of \\?\\? does not exist\\.$#"
+			count: 1
+			path: api/guided_r163.php
+
+		-
+			message: "#^Offset 'tax' on null on left side of \\?\\? does not exist\\.$#"
+			count: 1
+			path: api/guided_r163.php
+
+		-
+			message: "#^Result of && is always false\\.$#"
+			count: 2
+			path: api/guided_r163.php
+
+		-
+			message: "#^Right side of && is always false\\.$#"
+			count: 2
+			path: api/guided_r163.php
+
+		-
+			message: "#^Ternary operator condition is always false\\.$#"
+			count: 4
+			path: api/guided_r163.php
+
+		-
+			message: "#^Function parse_csv_statement\\(\\) should return array\\<int, array\\{date\\: string, description\\: string, amountCents\\: int\\}\\> but returns array\\<int\\<0, max\\>, array\\{engine\\: string, format\\: string, pageCount\\: int, accountLastFour\\: string\\|null, excludedRows\\: int, rows\\: array\\<int, array\\{date\\: string, description\\: string, amountCents\\: int\\}\\>, date\\: string, reference\\: string\\|null, \\.\\.\\.\\}\\>\\.$#"
+			count: 1
+			path: api/imports.php
+
+		-
+			message: "#^Function parse_ofx_statement\\(\\) should return array\\<int, array\\{date\\: string, description\\: string, amountCents\\: int\\}\\> but returns array\\<int\\<0, max\\>, array\\{engine\\: string, format\\: string, pageCount\\: int, accountLastFour\\: string\\|null, excludedRows\\: int, rows\\: array\\<int, array\\{date\\: string, description\\: string, amountCents\\: int\\}\\>, date\\: string, amountCents\\: int\\}\\>\\.$#"
+			count: 1
+			path: api/imports.php
+
+		-
+			message: "#^Function statement_description_fields\\(\\) should return array\\{engine\\: string, format\\: string, pageCount\\: int, accountLastFour\\: string\\|null, excludedRows\\: int, rows\\: array\\<int, array\\{date\\: string, description\\: string, amountCents\\: int\\}\\>\\} but returns array\\{description\\: string, fullDescription\\: string, descriptionShortened\\: bool\\}\\.$#"
+			count: 1
+			path: api/imports.php
+
+		-
+			message: "#^Offset 'description' does not exist on array\\{engine\\: string, format\\: string, pageCount\\: int, accountLastFour\\: string\\|null, excludedRows\\: int, rows\\: array\\<int, array\\{date\\: string, description\\: string, amountCents\\: int\\}\\>\\}\\.$#"
+			count: 2
+			path: api/imports.php
+
+		-
+			message: "#^Offset 'engine' on null on left side of \\?\\? does not exist\\.$#"
+			count: 1
+			path: api/imports.php
+
+		-
+			message: "#^Offset 'format' on null on left side of \\?\\? does not exist\\.$#"
+			count: 2
+			path: api/imports.php
+
+		-
+			message: "#^Offset 1 on array\\{array\\<int, string\\>, array\\<int, string\\>\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/imports.php
+
+		-
+			message: "#^Comparison operation \"\\>\" between 1 and 20000 is always false\\.$#"
+			count: 1
+			path: api/india_gst_returns_in4.php
+
+		-
+			message: "#^Right side of \\|\\| is always false\\.$#"
+			count: 1
+			path: api/india_gst_returns_in4.php
+
+		-
+			message: "#^Empty array passed to foreach\\.$#"
+			count: 1
+			path: api/india_payroll_in5.php
+
+		-
+			message: "#^Variable \\$single on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/india_tds_in6.php
+
+		-
+			message: "#^Offset 'dismissed' does not exist on array\\{key\\: string, kind\\: string, severity\\: string, title\\: string, why\\: string, link\\: array, amountCents\\: int\\|null\\}\\.$#"
+			count: 1
+			path: api/insights_r144.php
+
+		-
+			message: "#^Expression on left side of \\?\\? is not nullable\\.$#"
+			count: 1
+			path: api/intake_r152.php
+
+		-
+			message: "#^Anonymous function has an unused use \\$payload\\.$#"
+			count: 2
+			path: api/interbank_v5990.php
+
+		-
+			message: "#^Strict comparison using \\!\\=\\= between 2 and 2 will always evaluate to false\\.$#"
+			count: 1
+			path: api/interbank_v5990.php
+
+		-
+			message: "#^Variable \\$input on left side of \\?\\? is never defined\\.$#"
+			count: 1
+			path: api/interbank_v5990.php
+
+		-
+			message: "#^Offset numeric\\-string on array\\<string, \\(int\\|string\\)\\> in isset\\(\\) does not exist\\.$#"
+			count: 1
+			path: api/inventory_r214.php
+
+		-
+			message: "#^Result of && is always false\\.$#"
+			count: 1
+			path: api/inventory_r214.php
+
+		-
+			message: "#^Offset 'mime' on array\\{0\\: int\\<0, max\\>, 1\\: int\\<0, max\\>, 2\\: int, 3\\: string, mime\\: string, channels\\?\\: int, bits\\?\\: int\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/invoice_documents_r20.php
+
+		-
+			message: "#^Offset 1 on array\\{string, '', non\\-empty\\-string\\}\\|array\\{string, non\\-empty\\-string\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/invoice_intel_r170.php
+
+		-
+			message: "#^Result of && is always false\\.$#"
+			count: 1
+			path: api/invoice_intel_r170.php
+
+		-
+			message: "#^Result of \\|\\| is always true\\.$#"
+			count: 3
+			path: api/invoice_intel_r170.php
+
+		-
+			message: "#^Right side of && is always true\\.$#"
+			count: 1
+			path: api/invoice_intel_r170.php
+
+		-
+			message: "#^Strict comparison using \\=\\=\\= between 'blocked'\\|'review' and 'ready' will always evaluate to false\\.$#"
+			count: 1
+			path: api/invoice_intel_r170.php
+
+		-
+			message: "#^Comparison operation \"\\<\" between int\\<2, 3600\\> and 0 is always false\\.$#"
+			count: 1
+			path: api/marketing.php
+
+		-
+			message: "#^Right side of && is always true\\.$#"
+			count: 1
+			path: api/mfa_r164.php
+
+		-
+			message: "#^Comparison operation \"\\<\\=\" between int\\<34, 38\\> and 38 is always true\\.$#"
+			count: 1
+			path: api/migration_recovery_v5600.php
+
+		-
+			message: "#^Comparison operation \"\\>\\=\" between int\\<34, 38\\> and 34 is always true\\.$#"
+			count: 1
+			path: api/migration_recovery_v5600.php
+
+		-
+			message: "#^Negated boolean expression is always false\\.$#"
+			count: 1
+			path: api/migration_recovery_v5600.php
+
+		-
+			message: "#^Result of && is always true\\.$#"
+			count: 1
+			path: api/migration_recovery_v5600.php
+
+		-
+			message: "#^Offset 3 on array\\{string, non\\-empty\\-string, non\\-falsy\\-string, ''\\|numeric\\-string, string\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/migration_schema44_v5980.php
+
+		-
+			message: "#^Offset 3 on array\\{string, non\\-empty\\-string, non\\-falsy\\-string, ''\\|numeric\\-string, string\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/migration_schema46_r20.php
+
+		-
+			message: "#^Negated boolean expression is always true\\.$#"
+			count: 2
+			path: api/migrations.php
+
+		-
+			message: "#^Result of \\|\\| is always true\\.$#"
+			count: 2
+			path: api/migrations.php
+
+		-
+			message: "#^Negated boolean expression is always false\\.$#"
+			count: 2
+			path: api/native_agents.php
+
+		-
+			message: "#^Result of && is always false\\.$#"
+			count: 1
+			path: api/native_agents.php
+
+		-
+			message: "#^Offset 1 on array\\{array\\<int, string\\>, array\\<int, non\\-empty\\-string\\>\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 2
+			path: api/native_ap_ar_v5600.php
+
+		-
+			message: "#^Offset '3600' on array\\<string, array\\{accounts\\: non\\-empty\\-array\\<int\\<0, max\\>, array\\{accountId\\: string, glCode\\: string, accountName\\: string, accountType\\: string, taxCode\\: mixed, reportingGroup\\: mixed, amountCents\\: int\\}\\>, amountCents\\: int, taxCode\\: string\\}\\> in isset\\(\\) does not exist\\.$#"
+			count: 1
+			path: api/operations.php
+
+		-
+			message: "#^Variable \\$to on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/operations.php
+
+		-
+			message: "#^If condition is always false\\.$#"
+			count: 1
+			path: api/operations_reconciliation.php
+
+		-
+			message: "#^Offset 0 on array\\{array\\<int, string\\>\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/operations_reconciliation.php
+
+		-
+			message: "#^PHPDoc tag @param references unknown parameter\\: \\$rows$#"
+			count: 1
+			path: api/operations_reconciliation.php
+
+		-
+			message: "#^Ternary operator condition is always true\\.$#"
+			count: 1
+			path: api/operations_reconciliation.php
+
+		-
+			message: "#^Offset 'description' does not exist on array\\{engine\\: string, format\\: string, pageCount\\: int, accountLastFour\\: string\\|null, excludedRows\\: int, rows\\: array\\<int, array\\{date\\: string, description\\: string, amountCents\\: int\\}\\>\\}\\.$#"
+			count: 1
+			path: api/operations_statements.php
+
+		-
+			message: "#^Result of && is always false\\.$#"
+			count: 1
+			path: api/operations_statements.php
+
+		-
+			message: "#^Strict comparison using \\=\\=\\= between int and null will always evaluate to false\\.$#"
+			count: 1
+			path: api/operations_statements.php
+
+		-
+			message: "#^Right side of && is always true\\.$#"
+			count: 1
+			path: api/orders_r216.php
+
+		-
+			message: "#^Variable \\$acct might not be defined\\.$#"
+			count: 1
+			path: api/orders_r216.php
+
+		-
+			message: "#^Negated boolean expression is always true\\.$#"
+			count: 1
+			path: api/payments.php
+
+		-
+			message: "#^Offset '2300' does not exist on array\\<string, string\\>\\.$#"
+			count: 1
+			path: api/payroll.php
+
+		-
+			message: "#^Offset '2310' does not exist on array\\<string, string\\>\\.$#"
+			count: 1
+			path: api/payroll.php
+
+		-
+			message: "#^Offset '2320' does not exist on array\\<string, string\\>\\.$#"
+			count: 1
+			path: api/payroll.php
+
+		-
+			message: "#^Offset '2330' does not exist on array\\<string, string\\>\\.$#"
+			count: 1
+			path: api/payroll.php
+
+		-
+			message: "#^Offset '2340' does not exist on array\\<string, string\\>\\.$#"
+			count: 1
+			path: api/payroll.php
+
+		-
+			message: "#^Offset '7000' does not exist on array\\<string, string\\>\\.$#"
+			count: 1
+			path: api/payroll.php
+
+		-
+			message: "#^Offset '7010' does not exist on array\\<string, string\\>\\.$#"
+			count: 1
+			path: api/payroll.php
+
+		-
+			message: "#^Variable \\$http_response_header on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/platform.php
+
+		-
+			message: "#^Offset 'status' on array\\{id\\: string, serial\\: int, voucherNumber\\: string, module\\: string, sourceType\\: string, sourceId\\: string, sourceContext\\: array\\{scheduleOccurrenceId\\: string, assetId\\: string, assetName\\: string, depreciationBook\\: string, component\\: mixed, sequenceNumber\\: int, periodEnd\\: string, amountCents\\: int\\}\\|null, date\\: string, \\.\\.\\.\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/portal.php
+
+		-
+			message: "#^Strict comparison using \\!\\=\\= between null and null will always evaluate to false\\.$#"
+			count: 1
+			path: api/portal.php
+
+		-
+			message: "#^Array has 2 duplicate keys with value 'presentationStatus' \\('presentationStatus', 'presentationStatus'\\)\\.$#"
+			count: 1
+			path: api/professional_output_v5800.php
+
+		-
+			message: "#^Array has 2 duplicate keys with value 'reportingFramework' \\('reportingFramework', 'reportingFramework'\\)\\.$#"
+			count: 1
+			path: api/professional_output_v5800.php
+
+		-
+			message: "#^Binary operation \"\\+\" between non\\-falsy\\-string and 1 results in an error\\.$#"
+			count: 1
+			path: api/report_builder_r184.php
+
+		-
+			message: "#^If condition is always false\\.$#"
+			count: 1
+			path: api/report_builder_r184.php
+
+		-
+			message: "#^Match expression does not handle remaining value\\: string$#"
+			count: 2
+			path: api/report_builder_r184.php
+
+		-
+			message: "#^Offset 'gstHstCents' on array\\{subtotalCents\\: int, gstHstCents\\: int, pstCents\\: int, totalCents\\: int\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/report_loaders_v5980.php
+
+		-
+			message: "#^Offset 'pstCents' on array\\{subtotalCents\\: int, gstHstCents\\: int, pstCents\\: int, totalCents\\: int\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/report_loaders_v5980.php
+
+		-
+			message: "#^Offset 2 on array\\{'cpp2Cents', 'CPP2', 'money', 12\\}\\|array\\{'cppCents', 'CPP', 'money', 12\\}\\|array\\{'deductionsCents', 'Deductions', 'money', 14\\}\\|array\\{'eiCents', 'EI', 'money', 12\\}\\|array\\{'employee', 'Employee', 'text', 24\\}\\|array\\{'employeeNumber', 'Employee \\#', 'identifier', 13\\}\\|array\\{'employerCents', 'Employer…', 'money', 14\\}\\|array\\{'frequency', 'Frequency', 'text', 15\\}\\|array\\{'glStatus', 'General Ledger…', 'text', 20\\}\\|array\\{'grossCents', 'Gross', 'money', 14\\}\\|array\\{'incomeTaxCents', 'Income Tax'\\|'Income tax', 'money', 14\\}\\|array\\{'netCents', 'Net', 'money', 14\\}\\|array\\{'otherCents', 'Other Deductions'\\|'Other deductions', 'money', 14\\}\\|array\\{'payDate', 'Pay Date'\\|'Pay date', 'date', 12\\}\\|array\\{'periodEnd', 'Period End', 'date', 12\\}\\|array\\{'periodStart', 'Period Start', 'date', 12\\}\\|array\\{'runReference', 'Run', 'identifier', 12\\|22\\}\\|array\\{'source', 'Payroll', 'text', 18\\}\\|array\\{'status', 'Run Status'\\|'Run status', 'text', 14\\}\\|array\\{'taxableCents', 'Taxable earnings', 'money', 14\\}\\|array\\{'verificationStatus', 'Verification', 'text', 18\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/report_loaders_v5980.php
+
+		-
+			message: "#^If condition is always false\\.$#"
+			count: 1
+			path: api/report_output_v5980.php
+
+		-
+			message: "#^Result of && is always true\\.$#"
+			count: 4
+			path: api/report_subledgers_v5980.php
+
+		-
+			message: "#^Unreachable statement \\- code above always terminates\\.$#"
+			count: 2
+			path: api/report_subledgers_v5980.php
+
+		-
+			message: "#^Variable \\$advanceKey might not be defined\\.$#"
+			count: 3
+			path: api/report_subledgers_v5980.php
+
+		-
+			message: "#^Strict comparison using \\!\\=\\= between 0 and 0 will always evaluate to false\\.$#"
+			count: 2
+			path: api/voids.php
+
+		-
+			message: "#^PHPDoc tag @return with type array\\<string, mixed\\> is incompatible with native type string\\.$#"
+			count: 1
+			path: api/workspace_summary_v5610.php
+
+		-
+			message: "#^Empty array passed to foreach\\.$#"
+			count: 1
+			path: api/world_payroll_r220.php
+
+		-
+			message: "#^Negated boolean expression is always true\\.$#"
+			count: 1
+			path: api/world_payroll_r220.php
+
+		-
+			message: "#^Strict comparison using \\=\\=\\= between mixed and null will always evaluate to false\\.$#"
+			count: 1
+			path: api/world_payroll_r220.php

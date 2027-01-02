@@ -1,0 +1,145 @@
+=== 01-install
+=== 02-setup
+{
+  BC: 'company_d281605e504fa9abdc53bdbd8489c954',
+  QC: 'company_fb25548b58453d8710310e387477935d',
+  ON: 'company_b1eee97cc0062f3287890f81c9f5a30f',
+  X: 'company_415a2ce7b6ea1626a16b400f8c00d86a'
+}
+=== 02b-invite
+=== 03-acct
+expense 6000 equity 3000 bank gl 1000
+=== 04-tax
+INFO     CB-02      Cash basis: invoice issue posting recorded for review | {}
+=== 05-fx
+=== 06-sec
+INFO     XS-01      XSS payload customer stored as text (rendering checked in UI run) | 201
+=== 06b
+=== 07-cv
+=== 08-pay
+INFO     PY-01      Employee with SIN fields submitted: refused or SIN discarded | 422 sin_not_accepted Tegh does not store Social Insurance Numbers (SINs). Remove the SIN and use the Employee ID instead.
+INFO     PY-07      Payroll rate tables: year/version reported for owner verification | "effectiveFrom":"2026-01-01" "effectiveTo":"2026-06-30" "effectiveFrom":"2026-07-01" "effectiveTo":"2026-12-31"
+=== 09-backup
+=== 09b
+=== 10-ops
+INFO     LG-03      PHP error log: warnings recorded (see evidence) | PHP Warning:  POST Content-Length of 11534510 bytes exceeds the limit of 8388608 bytes in Unknown on line 0'
+INFO     SP-02      Public contact page offers a working contact path (form posts to /api/marketing) | mailto:enquiry@sraccountax.ca,mailto:enquiry@sraccountax.ca
+=== 13-r141
+=== 14-r142
+=== 15-r144
+=== 16-r145
+INFO     DI-CMP     Field accuracy across the six documents, R145 reader vs the R144 reader (for information) | R145 47/47 fields; R144 31/47 fields
+INFO     DI-SCAN-OLD For information: how the R144 reader handled the scanned PDF in this browser | ocr
+=== 18-r149
+=== 19-r151
+=== 20-r151ui
+=== 21-r152
+=== 22-r153
+=== 23-r154
+=== 24-beta
+=== 25-r157
+=== 26-r158
+=== 27-r159
+=== 28-r160
+=== 29-r161
+=== 30-guided
+=== 31-r163
+=== 32-r163-sec
+
+10/10 R163 security checks passed
+=== 33-sec
+
+13/13 auth/client-view/payroll security checks passed
+=== 34-mfa
+=== 35-session
+=== 36-monitor
+=== 37-audit
+=== 38-files
+victims {
+  stmt: [
+    'company_f390d1d78e30f2906e2ab81dfe076821',
+    'import_a68323e571dbd05ab0cb18e65e5e1983'
+  ],
+  att: [
+    'company_524f59c64467007d42258cc66801b2bc',
+    'invoice_1d26eab446a19cd1cea7655f7e896e32',
+    'invatt_a73223c462087df99757fd785aede959'
+  ],
+  nd: [
+    'company_6c92be0bbc53daed66c69e9576ecf4e6',
+    'nadoc_82fad7c815647a027fc1bc26c521c3f6'
+  ],
+  inv: [
+    'company_0587c8c7d0f8c8fcce17d4d12ec82d32',
+    'invoice_067e7cda15a6331174c8ad9a1004eaf9'
+  ]
+}
+=== 39-restore
+=== 40-r165
+=== 41-r166
+=== 42-r167
+=== 43-r168
+=== 44-r169
+=== 45-r170
+INFO     II-ACC1    Measured header-field accuracy across the fixtures (number, dates, totals, tax, currency) | 141/147 (95.9%)
+INFO     II-ACC2    Measured line-item accuracy (amount and description found) | 73/75 (97.3%)
+INFO     II-ACC3    Measured supplier-matching accuracy (known suppliers) | 21/21 (100%)
+INFO     II-ACC4    Per file | F01.pdf pdf_text: all right | F01b.pdf no job | F02.pdf pdf_text: all right | F03.pdf pdf_text: all right | F04.pdf ocr: all right | F05.pdf ocr: all right | F06.pdf ocr: invoiceNumber=""≠"PJ-3306"; i
+INFO     II-ACC5    Processing time per file, upload to result (seconds; includes waiting in the queue) | F11.pdf pdf_text 39s, F03.pdf pdf_text 9s, F02.pdf pdf_text 6s, F18.pdf pdf_text 54s, F20.pdf ocr 79s, F01.pdf pdf_text 8s, F08.pdf pdf_text 34s, F13.pdf pdf_text 48s, F22.pdf pdf_text 59s, F05.pdf oc
+INFO     II-ACC6    Exception rate: review classes after reading | {"blocked":3,"review":16,"ready":5}
+      Northgate Paper & Office Ltd. · NG-20418$549.08 · blockedLakeshore Courier Inc. · LC-88255$179.11 · review requiredLakeshore Courier Inc. · LC-88231$179
+=== 46-r171
+=== 47-r172
+=== 48-r174
+=== 49-r175
+=== 50-r176
+=== 51-r177
+=== 52-r178
+=== 53-r179
+=== 54-r180
+=== 55-r181
+=== 56-r182
+=== 57-r183
+=== 58-r184
+=== 59-r185
+=== 60-r186
+=== 61-r187
+=== 62-in1
+=== 63-in2
+=== 64-r189
+=== 65-in3
+=== 66-in4
+=== 67-in5
+=== 68-in6
+=== 69-in7
+=== 70-r192
+=== 71-r193
+=== 72-r194
+=== 73-r195
+=== 74-r196
+=== 75-r197
+=== 76-r198
+=== 77-r199
+=== 78-r200
+=== 80-r210
+=== 81-r211
+=== 82-r212
+=== 83-r213
+=== 84-r214
+=== 85-r215
+=== 86-r216
+=== 87-r216ui
+=== 88-r217
+=== 90-r203-api
+=== 91-r203-ui
+=== e2e
+201 company_2a412c78a260416f86afdcacd2475140
+=== w1
+=== w2
+=== w3
+=== w4
+=== w5
+=== w6
+=== w7
+=== w8
+=== w9
