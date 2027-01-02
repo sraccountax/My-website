@@ -31,7 +31,20 @@ The assignment is by name, so some files are filed approximately. For example, s
 
 ## Not yet done
 - Real ES modules and a Vite build, moved to P2. The files are still one shared scope, and `TeghPortal` is a top-level global that other scripts read, so a bundler would hide it.
-- CSS, the add-on scripts and the server, which are later phases.
+- CSS and the add-on scripts, which are later phases.
+
+## Server (`server/api/`, Stage B)
+- **Route map:** `api/routes.php` lists every API route, grouped by stage (`public`, `auth`, `startup`, `home`,
+  `unauthenticated`, `company`) and by area. `index.php` loads the modules and runs each stage at the point where
+  its routes were checked before. To add a route, add one entry in the right area; keep a more specific route above
+  a general one that starts the same way. `server/tests/routes.test.php` pins 729 routes to the handler and
+  arguments the earlier router chose.
+- **Area files:** the six largest files are split by area. Each original file still exists and loads its parts
+  first (`require_once __DIR__ . '/<part>.php'; // Stage B split`), so everything that loaded the original still
+  works. Parts: `operations_{statements,reconciliation,company_delete}.php`,
+  `accounting_{workspace,documents,bank}.php`, `migrations_v18_v32.php`, `migrations_v33_v39.php`,
+  `ai_actions_{registry,tasks,authorization}_v5600.php`, `ai_agent_{answers,preferences,incidents,knowledge,journal}.php`,
+  `entitlements_{schema40,platform}_v5610.php`.
 
 ## Add-on scripts (`addons/`)
 Shipped scripts outside the portal file are imported here, byte for byte from the last release, when one is first changed.
