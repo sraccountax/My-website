@@ -87,12 +87,56 @@ V-97 was not re-run on the installed package; the installed server file is byte-
 
 These results come from the gate2 test server only. They are not a check of the IONOS deployment.
 
+## Other long writes (2 Jan, 15:55 to 16:35 IST, gate2 test server)
+
+`tools/lock-probe.mjs` runs one large write at its limit on a new synthetic company. Meanwhile it times customers,
+trial balance, new-customer and new-journal requests in that company and in another one.
+
+| Write at its limit | Before | After V-98 fix |
+|---|---|---|
+| Bank statement approval, 5,000 rows | 32.6 s; same-company saves waited 8 s, 3 of 5 failed | 7.3 s; same-company saves max 0.30 s, none failed |
+| Bulk journals, 250 journals of 20 lines | 2.5 s; one same-company save 2.4 s | 2.0 s; one same-company save 1.6 s |
+| Bank posting, 100 rows per request (5 requests) | not measured before | about 2 s each; same-company saves max 0.63 s |
+| 2,000 one-line invoices (batched import) | 23.5 s (r255a) | 17.8 s; same-company saves max 0.80 s |
+
+**V-98, the cause.** The profile (MariaDB query log, every statement) showed two problems:
+- Every voucher reservation re-read the highest existing number with a scan of the company's vouchers of that type.
+  Across 5,000 rows that added up to 17.6 s, and it grows with every row.
+- The statement registered each voucher inside its one long transaction. So the company sequence lock, which every
+  save in the company waits on, was held from the first row until the commit.
+
+**V-98, the fix.**
+- `platform_reserve_voucher` runs the repair reads once per request. It skips them when the sequence row still holds
+  the value this request wrote; a rollback or another writer changes the value, and the reads run again. It can also
+  reserve a block of numbers.
+- The statement approval writes its bank rows first, then numbers all its vouchers at the end in one block with
+  multi-row inserts (`voucher_register_saved_many`). The numbers and their order are the same as before.
+
+**Same data.**
+- Vouchers before and after the fix are identical: BT-001 to BT-5000 with serials 1 to 5,000 and the same dates,
+  amounts, descriptions and statement order (fingerprint `6f427cd0…`).
+- With 19 journals saved during the approval, all 5,019 numbers are unique and gap-free.
+- The 2,000-invoice import gives the same invoices (totals 22,826,000, tax 2,626,000) and identical vouchers
+  (fingerprint `bfd81a00…`).
+- Audit chains have 0 broken links. B1 to B9 pass again on the fix.
+
+**Checks.** `php -l`, the server tests and PHPStan pass.
+
+**Evidence** (in `evidence/`):
+- Before: `lock-statement.json`, `lock-journals.json`.
+- After: `lock-statement-fixed.json`, `lock-statement-fixed2.json` (with journals), `lock-journals-fixed.json`,
+  `lock-post-fixed.json`, `latency-v98-2000.json`, `batches-v98.json`.
+
+The other bulk actions are capped lower: bank posting at 100 rows, reconciliation matching at 40 groups and bulk
+journals at 5,000 lines. Each finished in about 2 s or less.
+
 ## Tools
 
 - `tools/import-latency.mjs <invoices> <other company> <out.json> [lines per invoice] [invoice date]` creates a
   company and imports invoices. Meanwhile it times customers, trial balance, dashboard and new-customer requests in
   that company and in another one. A date before 2026-01-01 imports opening documents.
 - `tools/import-batches.mjs <out.json>` runs the batch edge cases above.
+- `tools/lock-probe.mjs <journals|statement|post> <other company> <out.json>` times requests during one large write.
 - `tools/import-ui.mjs <company> <out dir>` runs the browser check (set `JS_DIR` to serve a candidate portal build).
 
 Run all three from `/srv/gate/t/limits` (they import `../lib.mjs`) with the gate2 environment loaded.

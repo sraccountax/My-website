@@ -485,7 +485,7 @@ function platform_sequence_integer(mixed $value,bool $allowZero=false): int
     return (int)$digits;
 }
 
-function platform_reserve_voucher(string $companyId,string $prefix): array
+function platform_reserve_voucher(string $companyId,string $prefix,int $count=1): array
 {
     $prefix=strtoupper($prefix);if(!preg_match('/^[A-Z]{2,4}$/',$prefix))throw new InvalidArgumentException('Transaction prefix is invalid.');
     // R161: take the company's sequence row lock first, then read and advance both serials. Every reservation in a
@@ -494,19 +494,52 @@ function platform_reserve_voucher(string $companyId,string $prefix): array
     // the sequence lock; two bills saved together each waited on the other's new voucher row and one was aborted.)
     // The MAX() reads below are plain reads used only to repair a sequence that fell behind; voided or deleted
     // numbers are never reused.
-    if(!db()->inTransaction())return db_transaction_retry(static fn():array=>platform_reserve_voucher($companyId,$prefix));
+    if(!db()->inTransaction())return db_transaction_retry(static fn():array=>platform_reserve_voucher($companyId,$prefix,$count));
     $lock=db()->prepare('SELECT next_serial FROM voucher_sequences WHERE company_id=? FOR UPDATE');$lock->execute([$companyId]);$next=$lock->fetchColumn();
     if($next===false){db()->prepare('INSERT IGNORE INTO voucher_sequences (company_id,next_serial) VALUES (?,1)')->execute([$companyId]);$lock->execute([$companyId]);$next=$lock->fetchColumn();}
-    $max=db()->prepare('SELECT COALESCE(MAX(serial_number),0) FROM vouchers WHERE company_id=?');$max->execute([$companyId]);
-    $serial=platform_sequence_integer(max(1,platform_sequence_integer($next),platform_sequence_integer($max->fetchColumn(),true)+1));
-    db()->prepare('UPDATE voucher_sequences SET next_serial=? WHERE company_id=?')->execute([$serial+1,$companyId]);
+    // V-98: the MAX() repair reads scan the company's vouchers. Once this request has advanced a sequence, a later
+    // reservation that finds the sequence still at the value this request wrote knows nothing else moved it, so the
+    // repair read is skipped (a rollback or another writer changes the value, and the read runs again).
+    static $written=[];$seqKey=$companyId."\0";$modKey=$companyId."\0".$prefix;
+    if(isset($written[$seqKey])&&platform_sequence_integer($next)===$written[$seqKey])$serial=$written[$seqKey];
+    else{$max=db()->prepare('SELECT COALESCE(MAX(serial_number),0) FROM vouchers WHERE company_id=?');$max->execute([$companyId]);
+    $serial=platform_sequence_integer(max(1,platform_sequence_integer($next),platform_sequence_integer($max->fetchColumn(),true)+1));}
+    $serialCount=max(1,$count);
+    db()->prepare('UPDATE voucher_sequences SET next_serial=? WHERE company_id=?')->execute([$serial+$serialCount,$companyId]);$written[$seqKey]=$serial+$serialCount;
 
     $mlock=db()->prepare('SELECT next_serial FROM transaction_sequences WHERE company_id=? AND prefix=? FOR UPDATE');$mlock->execute([$companyId,$prefix]);$mnext=$mlock->fetchColumn();
     if($mnext===false){db()->prepare('INSERT IGNORE INTO transaction_sequences (company_id,prefix,next_serial) VALUES (?,?,1)')->execute([$companyId,$prefix]);$mlock->execute([$companyId,$prefix]);$mnext=$mlock->fetchColumn();}
-    $mmax=db()->prepare("SELECT COALESCE(MAX(CASE WHEN voucher_number REGEXP '^[A-Z]{2,4}-[0-9]+$' THEN CAST(SUBSTRING_INDEX(voucher_number,'-',-1) AS UNSIGNED) ELSE 0 END),0) FROM vouchers WHERE company_id=? AND prefix=?");$mmax->execute([$companyId,$prefix]);
-    $moduleSerial=platform_sequence_integer(max(1,platform_sequence_integer($mnext),platform_sequence_integer($mmax->fetchColumn(),true)+1));
-    db()->prepare('UPDATE transaction_sequences SET next_serial=? WHERE company_id=? AND prefix=?')->execute([$moduleSerial+1,$companyId,$prefix]);
+    if(isset($written[$modKey])&&platform_sequence_integer($mnext)===$written[$modKey])$moduleSerial=$written[$modKey];
+    else{$mmax=db()->prepare("SELECT COALESCE(MAX(CASE WHEN voucher_number REGEXP '^[A-Z]{2,4}-[0-9]+$' THEN CAST(SUBSTRING_INDEX(voucher_number,'-',-1) AS UNSIGNED) ELSE 0 END),0) FROM vouchers WHERE company_id=? AND prefix=?");$mmax->execute([$companyId,$prefix]);
+    $moduleSerial=platform_sequence_integer(max(1,platform_sequence_integer($mnext),platform_sequence_integer($mmax->fetchColumn(),true)+1));}
+    db()->prepare('UPDATE transaction_sequences SET next_serial=? WHERE company_id=? AND prefix=?')->execute([$moduleSerial+$serialCount,$companyId,$prefix]);$written[$modKey]=$moduleSerial+$serialCount;
     return ['serial'=>$serial,'moduleSerial'=>$moduleSerial,'number'=>$prefix.'-'.str_pad((string)$moduleSerial,3,'0',STR_PAD_LEFT)];
+}
+
+/**
+ * V-98: register draft vouchers for many new source records at once. One reservation takes a block of consecutive
+ * numbers (the same numbers one-by-one registration would give), and the rows are written in multi-row inserts, so
+ * the company sequence lock is held for a fraction of a second even for a 5,000-row bank statement.
+ * @param list<array{sourceId:string,date:string,description:string,totalCents:int}> $items
+ */
+function voucher_register_saved_many(array $user,string $companyId,string $prefix,string $module,string $sourceType,array $items): int
+{
+    if(!$items||!schema_table_exists('vouchers'))return 0;
+    $prefix=strtoupper($prefix);$fresh=[];
+    foreach(array_chunk($items,500) as $chunk){
+        $ids=array_map(static fn(array $i):string=>(string)$i['sourceId'],$chunk);
+        $q=db()->prepare('SELECT source_id FROM vouchers WHERE company_id=? AND source_type=? AND source_id IN ('.implode(',',array_fill(0,count($ids),'?')).')');$q->execute(array_merge([$companyId,$sourceType],$ids));
+        $have=array_flip(array_map('strval',$q->fetchAll(PDO::FETCH_COLUMN)));
+        foreach($chunk as $i)if(!isset($have[(string)$i['sourceId']]))$fresh[]=$i;
+    }
+    if(!$fresh)return 0;
+    $block=platform_reserve_voucher($companyId,$prefix,count($fresh));$serial=(int)$block['serial'];$moduleSerial=(int)$block['moduleSerial'];
+    foreach(array_chunk($fresh,500) as $chunk){
+        $values=[];$params=[];
+        foreach($chunk as $i){$values[]='(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';array_push($params,new_id('voucher'),$companyId,$serial,$prefix.'-'.str_pad((string)$moduleSerial,3,'0',STR_PAD_LEFT),$prefix,$module,$sourceType,(string)$i['sourceId'],(string)$i['date'],mb_substr((string)$i['description'],0,500),(int)$i['totalCents'],'draft',null,$user['id'],null,null);$serial++;$moduleSerial++;}
+        db()->prepare('INSERT INTO vouchers (id,company_id,serial_number,voucher_number,prefix,module,source_type,source_id,voucher_date,description,amount_cents,status,journal_entry_id,created_by,posted_by,posted_at) VALUES '.implode(',',$values))->execute($params);
+    }
+    return count($fresh);
 }
 
 function voucher_register_saved(array $user,string $companyId,string $prefix,string $module,string $sourceType,string $sourceId,string $date,string $description,int $totalCents,?string $journalEntryId=null,bool $posted=false): string
